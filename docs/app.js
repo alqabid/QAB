@@ -3,7 +3,6 @@ const CONFIG = {
   repo: "QAB",
   branch: "main",
   workflowFile: "qab-autopilot.yml",
-  tokenStorageKey: "qab_gh_pat_v1",
   trackStorageKey: "qab_active_track_v1",
   themeStorageKey: "qab_theme_v1",
 };
@@ -13,97 +12,17 @@ const VALID_PAGES = new Set(["home", "create", "approvals", "tracker", "publishe
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
+  authenticated: false,
+  serverConfigured: true,
   proposals: [],
   calendarRows: [],
   runs: [],
   activeRun: null,
   activeJobSteps: [],
   activeTrack: loadActiveTrack(),
-  latestPairUrl: "",
-  pendingPairPayload: "",
   pollTimer: null,
   toastTimer: null,
 };
-
-function toBase64Url(bytes) {
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) {
-    bin += String.fromCharCode(bytes[i]);
-  }
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function fromBase64Url(str) {
-  let b64 = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
-  while (b64.length % 4) b64 += "=";
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) {
-    bytes[i] = bin.charCodeAt(i);
-  }
-  return bytes;
-}
-
-async function derivePairingKey(code, salt, usage) {
-  const subtle = window.crypto?.subtle;
-  if (!subtle) {
-    throw new Error("Web Crypto is unavailable in this browser.");
-  }
-  const keyMat = await subtle.importKey(
-    "raw",
-    new TextEncoder().encode(String(code).trim()),
-    "PBKDF2",
-    false,
-    ["deriveKey"]
-  );
-  return subtle.deriveKey(
-    { name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" },
-    keyMat,
-    { name: "AES-GCM", length: 256 },
-    false,
-    [usage]
-  );
-}
-
-async function encryptPairingPayload(token, fourDigitCode) {
-  const salt = window.crypto.getRandomValues(new Uint8Array(12));
-  const iv = window.crypto.getRandomValues(new Uint8Array(12));
-  const key = await derivePairingKey(fourDigitCode, salt, "encrypt");
-  const ctBuf = await window.crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
-    key,
-    new TextEncoder().encode(token)
-  );
-  const ct = new Uint8Array(ctBuf);
-  const packed = new Uint8Array(salt.length + iv.length + ct.length);
-  packed.set(salt, 0);
-  packed.set(iv, salt.length);
-  packed.set(ct, salt.length + iv.length);
-  return toBase64Url(packed);
-}
-
-async function decryptPairingPayload(b64url, fourDigitCode) {
-  const packed = fromBase64Url(b64url);
-  if (packed.length < 28) {
-    throw new Error("Invalid pairing link.");
-  }
-  const salt = packed.slice(0, 12);
-  const iv = packed.slice(12, 24);
-  const ct = packed.slice(24);
-  const key = await derivePairingKey(fourDigitCode, salt, "decrypt");
-  const plainBuf = await window.crypto.subtle.decrypt(
-    { name: "AES-GCM", iv },
-    key,
-    ct
-  );
-  return new TextDecoder("utf-8").decode(plainBuf);
-}
-
-function generateFourDigitCode() {
-  const buf = new Uint32Array(1);
-  window.crypto.getRandomValues(buf);
-  return String(1000 + (buf[0] % 9000));
-}
 
 function decodeBase64Utf8(b64) {
   const clean = b64.replace(/\s+/g, "");
@@ -122,19 +41,6 @@ function encodeBase64Utf8(str) {
     bin += String.fromCharCode(bytes[i]);
   }
   return btoa(bin);
-}
-
-function getToken() {
-  return (localStorage.getItem(CONFIG.tokenStorageKey) || "").trim();
-}
-
-function setToken(token) {
-  const clean = (token || "").trim();
-  if (clean) {
-    localStorage.setItem(CONFIG.tokenStorageKey, clean);
-  } else {
-    localStorage.removeItem(CONFIG.tokenStorageKey);
-  }
 }
 
 function loadActiveTrack() {
@@ -192,42 +98,59 @@ function navigateTo(pageName) {
 }
 
 async function ghApi(apiPath, options = {}) {
-  const token = getToken();
   const headers = {
-    Accept: "application/vnd.github+json",
     ...(options.headers || {}),
   };
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+  const url = `/api/github?path=${encodeURIComponent(apiPath)}`;
+  const res = await fetch(url, {
+    ...options,
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+  });
+  if (res.status === 401) {
+    state.authenticated = false;
+    renderConnectionState();
+    throw new Error("Locked — unlock with your access key.");
   }
-  const url = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}${apiPath}`;
-  const res = await fetch(url, { ...options, headers, cache: "no-store" });
   if (!res.ok) {
     let errText = `${res.status}`;
     try {
       const data = await res.json();
-      errText = data.message || errText;
+      errText = data.error || data.message || errText;
     } catch {
       // ignore json parse failure
     }
-    throw new Error(`GitHub API (${res.status}): ${errText}`);
+    throw new Error(errText);
   }
   if (res.status === 204) return null;
   return res.json();
 }
 
 async function readRepoFile(filePath) {
+  const data = await ghApi(
+    `/contents/${filePath}?ref=${encodeURIComponent(CONFIG.branch)}&t=${Date.now()}`
+  );
+  return { text: decodeBase64Utf8(data.content), sha: data.sha };
+}
+
+async function checkAuthSession() {
   try {
-    const data = await ghApi(
-      `/contents/${filePath}?ref=${encodeURIComponent(CONFIG.branch)}&t=${Date.now()}`
-    );
-    return { text: decodeBase64Utf8(data.content), sha: data.sha };
-  } catch (err) {
-    const rawUrl = `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${filePath}?t=${Date.now()}`;
-    const res = await fetch(rawUrl, { cache: "no-store" });
-    if (!res.ok) throw err;
-    return { text: await res.text(), sha: null };
+    const res = await fetch("/api/auth", {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const data = await res.json();
+      state.authenticated = Boolean(data.authenticated);
+      state.serverConfigured = data.configured !== false;
+    } else {
+      state.authenticated = false;
+    }
+  } catch {
+    state.authenticated = false;
   }
+  renderConnectionState();
 }
 
 function parseCsvLine(line) {
@@ -467,14 +390,13 @@ function updateLiveClocks() {
 }
 
 function renderConnectionState() {
-  const hasToken = Boolean(getToken());
   const btn = document.getElementById("connectBtn");
-  if (hasToken) {
+  if (state.authenticated) {
     btn.className = "pill-btn pill-connected";
-    btn.innerHTML = `<span class="icon-dot"></span> Connected`;
+    btn.innerHTML = `<span class="icon-dot"></span> Unlocked`;
   } else {
     btn.className = "pill-btn pill-outline";
-    btn.textContent = "Connect";
+    btn.textContent = "Unlock";
   }
 }
 
@@ -484,11 +406,16 @@ function renderHomeStats() {
   document.getElementById("navBadgeCount").className =
     pendingCount > 0 ? "nav-badge-yellow" : "nav-badge-yellow empty";
 
-  document.getElementById("homePendingVal").textContent = `${pendingCount} ready`;
+  document.getElementById("homePendingVal").textContent = state.authenticated
+    ? `${pendingCount} ready`
+    : "Locked";
 
   const engineVal = document.getElementById("homeEngineVal");
   const engineSub = document.getElementById("homeEngineSub");
-  if (state.activeRun) {
+  if (!state.authenticated) {
+    engineVal.textContent = "Locked";
+    engineSub.textContent = "Unlock to view status";
+  } else if (state.activeRun) {
     engineVal.textContent = state.activeRun.status === "queued" ? "Queued…" : "Building…";
     engineSub.textContent = "Tap to view timing";
   } else if (state.runs[0]) {
@@ -502,6 +429,18 @@ function renderHomeStats() {
 
 function renderProposals() {
   const container = document.getElementById("proposalsContainer");
+  if (!state.authenticated) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <div><strong>Locked.</strong></div>
+        <div>Enter your private access key to view queued Shorts.</div>
+        <button type="button" class="pill-btn pill-dark" id="lockedQueueBtn">Unlock</button>
+      </div>
+    `;
+    document.getElementById("lockedQueueBtn")?.addEventListener("click", openAuthModal);
+    return;
+  }
+
   const pending = state.proposals.filter((p) => p.status === "PENDING");
 
   if (pending.length === 0) {
@@ -618,6 +557,18 @@ function renderProposals() {
 
 function renderTracker() {
   const body = document.getElementById("trackerBody");
+  if (!state.authenticated) {
+    body.innerHTML = `
+      <div class="empty-box">
+        <div><strong>Locked.</strong></div>
+        <div>Unlock with your access key to track live generation timing.</div>
+        <button type="button" class="pill-btn pill-dark" id="trackerUnlockBtn">Unlock</button>
+      </div>
+    `;
+    document.getElementById("trackerUnlockBtn")?.addEventListener("click", openAuthModal);
+    return;
+  }
+
   const track = state.activeTrack;
   const matchedRun = getMatchedTrackRun();
   const displayRun = matchedRun || state.activeRun || (!track ? state.runs[0] : null);
@@ -821,6 +772,12 @@ function renderTracker() {
 
 function renderPublishedHistory() {
   const pubEl = document.getElementById("publishedList");
+  if (!state.authenticated) {
+    pubEl.innerHTML = `<div class="empty-box">Unlock to view uploaded Shorts.</div>`;
+    document.getElementById("runsList").innerHTML = `<div class="empty-box">Unlock to view run logs.</div>`;
+    return;
+  }
+
   const realRows = state.calendarRows
     .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
     .reverse()
@@ -884,6 +841,21 @@ function renderPublishedHistory() {
 }
 
 async function refreshAll() {
+  if (!state.authenticated) {
+    state.proposals = [];
+    state.calendarRows = [];
+    state.runs = [];
+    state.activeRun = null;
+    state.activeJobSteps = [];
+    renderHomeStats();
+    renderProposals();
+    renderTracker();
+    renderPublishedHistory();
+    updateLiveClocks();
+    clearTimeout(state.pollTimer);
+    return;
+  }
+
   try {
     const [proposalsFile, calendarFile, runsRes] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
@@ -957,17 +929,17 @@ function scheduleNextPoll() {
   state.pollTimer = setTimeout(refreshAll, delayMs);
 }
 
-function requireToken() {
-  if (!getToken()) {
-    openTokenModal();
-    showToast("Connect GitHub first.", "error");
+function requireAuth() {
+  if (!state.authenticated) {
+    openAuthModal();
+    showToast("Enter your access key to unlock.", "error");
     return false;
   }
   return true;
 }
 
 async function triggerWorkflow(inputs) {
-  if (!requireToken()) return false;
+  if (!requireAuth()) return false;
   await ghApi(`/actions/workflows/${CONFIG.workflowFile}/dispatches`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -977,7 +949,7 @@ async function triggerWorkflow(inputs) {
 }
 
 async function handleApproveProposal(proposalId) {
-  if (!requireToken()) return;
+  if (!requireAuth()) return;
   const prop = state.proposals.find((p) => p.id === proposalId);
   const card = document.querySelector(`.prop-card[data-prop-id="${CSS.escape(proposalId)}"]`);
   const titleVal = card?.querySelector(".prop-title")?.value?.trim() || prop?.plan?.youtubeTitle || "";
@@ -1029,7 +1001,7 @@ async function handleApproveProposal(proposalId) {
 }
 
 async function handleRejectProposal(proposalId) {
-  if (!requireToken()) return;
+  if (!requireAuth()) return;
   const card = document.querySelector(`.prop-card[data-prop-id="${CSS.escape(proposalId)}"]`);
   const rejectBtn = card?.querySelector(".reject-btn");
   if (rejectBtn) {
@@ -1064,95 +1036,87 @@ async function handleRejectProposal(proposalId) {
   }
 }
 
-async function renderPairingQr() {
-  const token = getToken();
-  const qrBox = document.getElementById("qrBox");
-  const codeDisplay = document.getElementById("pairCodeDisplay");
-  if (!token || !qrBox || !codeDisplay) return;
+function openAuthModal() {
+  const errEl = document.getElementById("authError");
+  const hintEl = document.getElementById("authSetupHint");
+  const keyInput = document.getElementById("accessKeyInput");
 
-  try {
-    const code = generateFourDigitCode();
-    const payload = await encryptPairingPayload(token, code);
-    const baseUrl = `${window.location.origin}${window.location.pathname}`;
-    const pairUrl = `${baseUrl}#pair=${payload}`;
-    state.latestPairUrl = pairUrl;
-
-    codeDisplay.textContent = code.split("").join(" ");
-
-    if (typeof window.qrcode === "function") {
-      const qr = window.qrcode(0, "L");
-      qr.addData(pairUrl);
-      qr.make();
-      qrBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
-    } else {
-      qrBox.textContent = "QR unavailable — use Copy Link.";
-    }
-  } catch (err) {
-    qrBox.textContent = "Use Copy Link below.";
-    showToast(`QR notice: ${err.message}`, "error");
-  }
-}
-
-function openTokenModal() {
-  const hasToken = Boolean(getToken());
-  document.getElementById("pairConnectedView").classList.toggle("hidden", !hasToken);
-  document.getElementById("pairDisconnectedView").classList.toggle("hidden", hasToken);
-  document.getElementById("tokenInput").value = "";
-  const manualInput = document.getElementById("manualTokenInput");
-  if (manualInput) manualInput.value = "";
-  document.getElementById("tokenModal").classList.remove("hidden");
-  if (hasToken) {
-    renderPairingQr();
-  }
-}
-
-function closeTokenModal() {
-  document.getElementById("tokenModal").classList.add("hidden");
-}
-
-function openUnlockModal(payload) {
-  state.pendingPairPayload = payload;
-  const errEl = document.getElementById("unlockPairError");
   errEl.textContent = "";
   errEl.classList.add("hidden");
-  const input = document.getElementById("unlockCodeInput");
-  input.value = "";
-  document.getElementById("unlockPairModal").classList.remove("hidden");
-  setTimeout(() => input.focus(), 50);
+  hintEl?.classList.toggle("hidden", state.serverConfigured);
+
+  document.getElementById("authUnlockedView").classList.toggle("hidden", !state.authenticated);
+  document.getElementById("authLockedView").classList.toggle("hidden", state.authenticated);
+  if (keyInput) keyInput.value = "";
+  document.getElementById("authModal").classList.remove("hidden");
+
+  if (!state.authenticated && keyInput) {
+    setTimeout(() => keyInput.focus(), 50);
+  }
 }
 
-function closeUnlockModal() {
-  state.pendingPairPayload = "";
-  document.getElementById("unlockPairModal").classList.add("hidden");
+function closeAuthModal() {
+  document.getElementById("authModal").classList.add("hidden");
 }
 
-async function handleConfirmUnlock() {
-  const code = (document.getElementById("unlockCodeInput").value || "").trim();
-  const errEl = document.getElementById("unlockPairError");
-  if (!/^\d{4}$/.test(code)) {
-    errEl.textContent = "Enter the 4-digit code shown on your computer.";
+async function handleUnlockSubmit(event) {
+  event.preventDefault();
+  const keyInput = document.getElementById("accessKeyInput");
+  const errEl = document.getElementById("authError");
+  const btn = document.getElementById("unlockSubmitBtn");
+  const key = (keyInput?.value || "").trim();
+
+  errEl.textContent = "";
+  errEl.classList.add("hidden");
+
+  if (!key) {
+    errEl.textContent = "Enter your access key or PIN.";
     errEl.classList.remove("hidden");
     return;
   }
 
-  const btn = document.getElementById("confirmUnlockBtn");
   btn.disabled = true;
-  btn.textContent = "Connecting…";
+  btn.textContent = "Checking…";
   try {
-    const token = await decryptPairingPayload(state.pendingPairPayload, code);
-    if (!token) throw new Error("Empty token");
-    setToken(token);
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ key }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || "Invalid access key.");
+    }
+    state.authenticated = true;
+    state.serverConfigured = true;
     renderConnectionState();
-    closeUnlockModal();
+    closeAuthModal();
     await refreshAll();
-    showToast("Device connected.", "success");
-  } catch {
-    errEl.textContent = "Wrong code or expired link. Check your computer and try again.";
+    showToast("Unlocked.", "success");
+  } catch (err) {
+    errEl.textContent = err.message || "Invalid access key.";
     errEl.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Connect";
+    btn.textContent = "Unlock";
   }
+}
+
+async function handleSignOut() {
+  try {
+    await fetch("/api/auth", {
+      method: "DELETE",
+      credentials: "same-origin",
+    });
+  } catch {
+    // ignore network failure on sign out
+  }
+  state.authenticated = false;
+  renderConnectionState();
+  closeAuthModal();
+  await refreshAll();
+  showToast("Locked.", "info");
 }
 
 function getCurrentTheme() {
@@ -1201,56 +1165,15 @@ function bindEvents() {
     el.addEventListener("click", () => navigateTo(el.dataset.nav));
   });
 
-  document.getElementById("connectBtn").addEventListener("click", openTokenModal);
-  document.getElementById("closeModalBtn").addEventListener("click", closeTokenModal);
-  document
-    .getElementById("closeModalDisconnectedBtn")
-    .addEventListener("click", closeTokenModal);
-  document.getElementById("regenPairBtn").addEventListener("click", renderPairingQr);
-  document.getElementById("copyPairLinkBtn").addEventListener("click", async () => {
-    if (!state.latestPairUrl) return;
-    try {
-      await navigator.clipboard.writeText(state.latestPairUrl);
-      showToast("Pairing link copied.", "success");
-    } catch {
-      showToast("Scan QR code or copy link manually.", "error");
-    }
-  });
-
-  document.getElementById("confirmUnlockBtn").addEventListener("click", handleConfirmUnlock);
-  document.getElementById("cancelUnlockBtn").addEventListener("click", closeUnlockModal);
-  document.getElementById("unlockCodeInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleConfirmUnlock();
-  });
+  document.getElementById("connectBtn").addEventListener("click", openAuthModal);
+  document.getElementById("closeAuthLockedBtn").addEventListener("click", closeAuthModal);
+  document.getElementById("closeAuthUnlockedBtn").addEventListener("click", closeAuthModal);
+  document.getElementById("unlockForm").addEventListener("submit", handleUnlockSubmit);
+  document.getElementById("signOutBtn").addEventListener("click", handleSignOut);
 
   document.getElementById("refreshBtn").addEventListener("click", () => {
     refreshAll();
     showToast("Refreshed.", "info");
-  });
-
-  document.getElementById("saveTokenBtn").addEventListener("click", async () => {
-    setToken(document.getElementById("tokenInput").value);
-    renderConnectionState();
-    closeTokenModal();
-    await refreshAll();
-    showToast("Connected.", "success");
-  });
-
-  document.getElementById("manualSaveBtn").addEventListener("click", async () => {
-    const val = (document.getElementById("manualTokenInput").value || "").trim();
-    if (!val) return;
-    setToken(val);
-    renderConnectionState();
-    await renderPairingQr();
-    await refreshAll();
-    showToast("Token updated.", "success");
-  });
-
-  document.getElementById("disconnectTokenBtn").addEventListener("click", () => {
-    setToken("");
-    renderConnectionState();
-    closeTokenModal();
-    showToast("Disconnected.", "info");
   });
 
   document.querySelectorAll(".cat-card").forEach((card) => {
@@ -1339,29 +1262,27 @@ function bindEvents() {
   });
 }
 
-function init() {
+async function init() {
+  try {
+    localStorage.removeItem("qab_gh_pat_v1");
+  } catch {
+    // ignore storage access issues
+  }
+
   applyTheme(getCurrentTheme(), false);
   renderConnectionState();
   bindEvents();
 
   const rawHash = window.location.hash || "";
-  if (rawHash.startsWith("#pair=")) {
-    const payload = rawHash.slice("#pair=".length).trim();
-    history.replaceState(null, "", "#home");
-    navigateTo("home");
-    if (payload) {
-      openUnlockModal(payload);
-    }
-  } else {
-    const initialHash = rawHash.replace("#", "").trim().toLowerCase();
-    if (VALID_PAGES.has(initialHash)) {
-      navigateTo(initialHash);
-    }
+  const initialHash = rawHash.replace("#", "").trim().toLowerCase();
+  if (VALID_PAGES.has(initialHash)) {
+    navigateTo(initialHash);
   }
 
   updateLiveClocks();
   setInterval(updateLiveClocks, 1000);
-  refreshAll();
+  await checkAuthSession();
+  await refreshAll();
 }
 
 init();

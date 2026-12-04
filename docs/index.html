@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="logo.png?v=9" />
+    <link rel="icon" type="image/png" href="logo.png?v=10" />
     <script>
       (function () {
         try {
@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -34,7 +34,7 @@
         <!-- Navbar -->
         <header class="topbar">
           <button type="button" class="brand-link" data-nav="home">
-            <img src="logo.png?v=9" alt="qab" class="brand-logo-img" />
+            <img src="logo.png?v=10" alt="qab" class="brand-logo-img" />
             <span class="brand-wordmark">qab</span>
           </button>
 
@@ -76,7 +76,7 @@
               </svg>
             </button>
             <button id="connectBtn" type="button" class="pill-btn pill-outline">
-              Connect
+              Unlock
             </button>
           </div>
         </header>
@@ -329,99 +329,54 @@
       </button>
     </nav>
 
-    <!-- Pair Phone / Connect Device Modal -->
-    <div id="tokenModal" class="modal-backdrop hidden">
+    <!-- Unlock Studio Modal -->
+    <div id="authModal" class="modal-backdrop hidden">
       <div class="modal-card">
-        <div id="pairConnectedView" class="hidden">
-          <h2>Pair Phone</h2>
-          <p style="font-size: 13px; color: var(--muted); margin: 0">
-            Scan with your phone camera, then enter the 4-digit code.
-          </p>
-          <div id="qrBox" class="qr-card" aria-label="Device pairing QR code"></div>
-          <div class="pair-code-row">
-            <span class="pair-code-label">Code</span>
-            <span id="pairCodeDisplay" class="pair-code-box mono">0 0 0 0</span>
-          </div>
-          <div class="pair-tools">
-            <button id="regenPairBtn" type="button" class="pill-btn pill-soft">New Code</button>
-            <button id="copyPairLinkBtn" type="button" class="pill-btn pill-soft">Copy Link</button>
-          </div>
-          <details class="advanced-toggle">
-            <summary>Manual token</summary>
-            <div class="advanced-body">
-              <div class="field-wrap">
-                <label for="manualTokenInput">Replace Token</label>
-                <input id="manualTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
-              </div>
-              <div class="modal-actions" style="margin-top: 10px">
-                <button id="manualSaveBtn" type="button" class="pill-btn pill-soft">Update</button>
-              </div>
-            </div>
-          </details>
-          <div class="modal-actions">
-            <button id="disconnectTokenBtn" type="button" class="pill-btn pill-danger">Disconnect</button>
-            <button id="closeModalBtn" type="button" class="pill-btn pill-dark">Done</button>
-          </div>
-        </div>
-
-        <div id="pairDisconnectedView">
-          <h2>Connect Device</h2>
+        <div id="authUnlockedView" class="hidden">
+          <h2>Unlocked</h2>
           <p style="font-size: 13px; color: var(--muted); margin: 0 0 12px">
-            Open qab on your connected computer, click <strong>Connected</strong>, and scan the QR code with this device.
+            Signed in on this device via secure HTTP-only cookie. Your GitHub token never touches this browser.
           </p>
-          <details class="advanced-toggle">
-            <summary>Or paste a GitHub token manually</summary>
-            <div class="advanced-body">
-              <ol class="modal-steps">
-                <li>
-                  Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained Tokens ↗</a>
-                </li>
-                <li>Select <strong>Only select repositories → alqabid/QAB</strong>.</li>
-                <li>Allow <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>.</li>
-              </ol>
-              <div class="field-wrap">
-                <label for="tokenInput">Personal Access Token</label>
-                <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
-              </div>
-              <div class="modal-actions" style="margin-top: 10px">
-                <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save</button>
-              </div>
-            </div>
-          </details>
           <div class="modal-actions">
-            <button id="closeModalDisconnectedBtn" type="button" class="pill-btn pill-soft">Cancel</button>
+            <button id="signOutBtn" type="button" class="pill-btn pill-danger">Lock</button>
+            <button id="closeAuthUnlockedBtn" type="button" class="pill-btn pill-dark">Done</button>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Unlock Scanned Pairing Modal -->
-    <div id="unlockPairModal" class="modal-backdrop hidden">
-      <div class="modal-card" style="text-align: center">
-        <h2>Connect This Device</h2>
-        <p style="font-size: 13px; color: var(--muted); margin: 0 0 14px">
-          Enter the 4-digit code shown on your computer.
-        </p>
-        <input
-          id="unlockCodeInput"
-          type="text"
-          inputmode="numeric"
-          maxlength="4"
-          placeholder="0000"
-          class="pin-input mono"
-          autocomplete="one-time-code"
-        />
-        <div id="unlockPairError" class="pair-error hidden"></div>
-        <div class="modal-actions" style="justify-content: center; margin-top: 16px">
-          <button id="cancelUnlockBtn" type="button" class="pill-btn pill-soft">Cancel</button>
-          <button id="confirmUnlockBtn" type="button" class="pill-btn pill-dark">Connect</button>
+        <div id="authLockedView">
+          <h2>Unlock Studio</h2>
+          <p style="font-size: 13px; color: var(--muted); margin: 0 0 14px">
+            Enter your private access key or PIN.
+          </p>
+          <form id="unlockForm" autocomplete="off">
+            <div class="field-wrap">
+              <label for="accessKeyInput">Access Key / PIN</label>
+              <input
+                id="accessKeyInput"
+                type="password"
+                class="pin-input mono"
+                style="width: 100%; letter-spacing: 0.14em; font-size: 18px"
+                placeholder="Enter PIN or key"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <div id="authError" class="pair-error hidden"></div>
+            <p id="authSetupHint" class="hidden" style="font-size: 12px; color: var(--muted); margin: 10px 0 0">
+              Server keys not set yet. Add <code>QAB_ACCESS_KEY</code> and <code>GITHUB_TOKEN</code> in
+              <a href="https://vercel.com/abdul-qabids-projects/qab-studio/settings/environment-variables" target="_blank" rel="noopener noreferrer">Vercel Environment Variables ↗</a>.
+            </p>
+            <div class="modal-actions">
+              <button id="closeAuthLockedBtn" type="button" class="pill-btn pill-soft">Cancel</button>
+              <button id="unlockSubmitBtn" type="submit" class="pill-btn pill-dark">Unlock</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="qrcode.js?v=9"></script>
-    <script src="app.js?v=9"></script>
+    <script src="app.js?v=10"></script>
   </body>
 </html>
