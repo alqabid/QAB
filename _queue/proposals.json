@@ -64,7 +64,7 @@
   {
     "id": "prop_mx9hhv0c_0797",
     "createdAt": "2026-12-04T21:16:49.596Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "comparison",
     "streamerName": "Kai Cenat",
     "secondaryStreamerName": "IShowSpeed",
@@ -121,7 +121,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "The ultimate showdown between @KAICENAT (https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh) and @ISHOWSPEED (https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv). Who took the W? #KaiCenat #IShowSpeed #Shorts"
-    }
+    },
+    "publishedAt": "2026-12-04T22:08:45.212Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/XhFV4qQGdrA"
   },
   {
     "id": "prop_mx9g59tz_c798",
