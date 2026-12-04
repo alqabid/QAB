@@ -10,6 +10,7 @@ export const loadBrandFonts = (): void => {
   const handle = delayRender("Loading QAB brand fonts");
 
   const specs: Array<{ family: string; file: string; weight: string }> = [
+    { family: "Anton", file: "fonts/Anton-Regular.ttf", weight: "400" },
     { family: "Archivo Black", file: "fonts/ArchivoBlack-Regular.ttf", weight: "400" },
     { family: "Montserrat", file: "fonts/Montserrat-Black.ttf", weight: "900" },
     { family: "Montserrat", file: "fonts/Montserrat-Bold.ttf", weight: "700" },

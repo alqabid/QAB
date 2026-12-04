@@ -29,21 +29,22 @@ const POWER_WORDS = new Set([
 ]);
 
 function buildFallbackDirection(candidate, fullTranscript) {
-  const rawTitle = String(candidate.title || "HE LOST IT INSTANTLY")
+  const cleanRaw = String(candidate.title || "He Lost It On Stream")
     .replace(/[^\w\s'!?-]/g, "")
     .trim();
-  const titleWords = rawTitle.split(/\s+/).filter(Boolean).slice(0, 6);
-  const hookHeadline =
+  const titleWords = cleanRaw.split(/\s+/).filter(Boolean).slice(0, 8);
+  const cleanTitle =
     titleWords.length >= 2
-      ? titleWords.join(" ").toUpperCase()
-      : "NOBODY EXPECTED THIS MOMENT";
+      ? titleWords.join(" ")
+      : `${candidate.streamerName} Was Losing It`;
 
+  const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
   const introVoText = `Wait till you see what ${candidate.streamerName} just did on stream.`;
 
   const crimsonWords = Array.from(POWER_WORDS);
-  const youtubeTitle = `${hookHeadline} (${candidate.streamerName}) #shorts`;
+  const youtubeTitle = `${cleanTitle} 🤯😂 #shorts`.slice(0, 98);
   const youtubeDescription = [
-    `${candidate.streamerName} had stream going crazy in this clip.`,
+    `${candidate.streamerName} had stream losing it in this clip.`,
     "",
     `Clip credit: ${candidate.streamerHandle} on ${candidate.platform}`,
     candidate.sourceUrl ? `Source: ${candidate.sourceUrl}` : "",
@@ -58,8 +59,8 @@ function buildFallbackDirection(candidate, fullTranscript) {
     hookHeadline,
     introVoText,
     crimsonWords,
-    template: candidate.templateHint === "irl" ? "irl" : "split",
-    youtubeTitle: youtubeTitle.slice(0, 98),
+    template: "irl",
+    youtubeTitle,
     youtubeDescription,
     tags: [
       "shorts",
@@ -109,7 +110,7 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
       crimsonWords: Array.isArray(parsed.crimsonWords)
         ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
         : fallback.crimsonWords,
-      template: parsed.template === "irl" ? "irl" : "split",
+      template: parsed.template === "split" ? "split" : "irl",
       youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
       tags: fallback.tags,
@@ -131,12 +132,15 @@ export function buildCaptionPages(words, crimsonWordList = []) {
 
   const flush = () => {
     if (buffer.length === 0) return;
+    const pageIndex = pages.length;
     const styled = buffer.map((w, idx) => {
       const cleanUpper = w.text.replace(/[^a-zA-Z0-9']/g, "").toUpperCase();
       let emphasis = "normal";
       if (crimsonSet.has(cleanUpper) || w.text.includes("!")) {
-        emphasis = "crimson";
-      } else if (idx === buffer.length - 1) {
+        emphasis = "volt";
+      } else if (buffer.length === 1 && pageIndex % 3 === 2) {
+        emphasis = "volt";
+      } else if (buffer.length > 1 && idx === buffer.length - 1 && pageIndex % 2 === 1) {
         emphasis = "volt";
       }
       return {
@@ -160,9 +164,9 @@ export function buildCaptionPages(words, crimsonWordList = []) {
       buffer.length > 0 ? w.startMs - buffer[buffer.length - 1].endMs : 0;
     const currentChars = buffer.map((x) => x.text).join(" ").length;
     if (
-      buffer.length >= 3 ||
-      gap > 420 ||
-      (buffer.length > 0 && currentChars + w.text.length + 1 > 18)
+      buffer.length >= 2 ||
+      gap > 360 ||
+      (buffer.length > 0 && currentChars + w.text.length + 1 > 12)
     ) {
       flush();
     }
@@ -174,7 +178,7 @@ export function buildCaptionPages(words, crimsonWordList = []) {
 }
 
 export async function synthesizeIntroVo(text, outMp3Path) {
-  const enabled = String(process.env.ENABLE_INTRO_VO || "true").toLowerCase() === "true";
+  const enabled = String(process.env.ENABLE_INTRO_VO || "false").toLowerCase() === "true";
   if (!enabled || !text || !commandExists(edgeTtsCmd)) {
     return null;
   }
