@@ -1,1 +1,49 @@
-[]
+[
+  {
+    "id": "prop_mx9d3dfu_b56c",
+    "createdAt": "2026-12-04T19:13:35.178Z",
+    "status": "PENDING",
+    "format": "clip",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "GTA 6 Finale Momen Seru 6",
+      "viewCount": 50,
+      "durationSec": 45,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Loses His Mind During Intense Chase #shorts",
+      "hookHeadline": "SPEED LOSES HIS MIND",
+      "thumbKicker": "ISHOWSPEED LIVE",
+      "thumbHeadline": "CHASE GONE WRONG",
+      "thumbPill": "WATCH MOMENT",
+      "introVoText": "Watch what happens when things go completely crazy.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "IShowSpeed reacts wildly during an intense gaming moment! Full credit to @ISHOWSPEED on TWITCH.\n\n#ishowspeed #gta #streamer #shorts"
+    }
+  }
+]
