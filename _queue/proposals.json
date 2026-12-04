@@ -1,5 +1,67 @@
 [
   {
+    "id": "prop_mx9hhv0c_0797",
+    "createdAt": "2026-12-04T21:16:49.596Z",
+    "status": "PENDING",
+    "format": "comparison",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": "IShowSpeed",
+    "footageStreamers": [
+      "Kai Cenat",
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/908fda44-732c-4429-8e83-f12d034b0cf1/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh",
+    "secondarySourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+    "candidate": {
+      "clipId": "twitch:CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "wwww kai",
+      "viewCount": 34144,
+      "durationSec": 41.7,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/908fda44-732c-4429-8e83-f12d034b0cf1/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": {
+      "clipId": "twitch:ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "GTA 6 Finale Momen Seru 6",
+      "viewCount": 52,
+      "durationSec": 45,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat vs IShowSpeed: Ultimate Creator Showdown! #shorts",
+      "hookHeadline": "THE ULTIMATE STREAMER SHOWDOWN",
+      "thumbKicker": "SHOWDOWN",
+      "thumbHeadline": "KAI CENAT VS ISHOWSPEED",
+      "thumbPill": "VOTE COMMENTS",
+      "introVoText": "Watch Kai Cenat and IShowSpeed battle it out in ultimate chaos.",
+      "bridgeVoText": "Now entering the madness of IShowSpeed.",
+      "outroVoText": "Who won this epic showdown? Drop your vote in the comments.",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "The ultimate showdown between @KAICENAT (https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh) and @ISHOWSPEED (https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv). Who took the W? #KaiCenat #IShowSpeed #Shorts"
+    }
+  },
+  {
     "id": "prop_mx9g59tz_c798",
     "createdAt": "2026-12-04T20:39:02.664Z",
     "status": "PUBLISHED",
