@@ -619,12 +619,6 @@ button {
   color: var(--muted);
 }
 
-.diamond {
-  position: absolute;
-  pointer-events: none;
-  color: var(--ink);
-}
-
 /* Page Headings */
 .page-head {
   display: flex;
