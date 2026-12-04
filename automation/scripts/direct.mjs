@@ -28,6 +28,30 @@ const POWER_WORDS = new Set([
   "REAL",
 ]);
 
+function buildThumbHeadlineWords(text) {
+  const words = String(text || "BRO REALLY LOST IT")
+    .replace(/[^\w\s'!?-]/g, "")
+    .trim()
+    .toUpperCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 5);
+
+  const safeWords = words.length >= 2 ? words : ["BRO", "LOST", "IT"];
+  let highlighted = false;
+
+  return safeWords.map((word, idx) => {
+    const clean = word.replace(/[^A-Z0-9]/g, "");
+    const shouldHighlight =
+      !highlighted && (POWER_WORDS.has(clean) || idx === 1);
+    if (shouldHighlight) {
+      highlighted = true;
+      return { text: word, style: "lightYellow" };
+    }
+    return { text: word, style: "boldWhite" };
+  });
+}
+
 function buildFallbackDirection(candidate, fullTranscript) {
   const cleanRaw = String(candidate.title || "He Lost It On Stream")
     .replace(/[^\w\s'!?-]/g, "")
@@ -60,6 +84,10 @@ function buildFallbackDirection(candidate, fullTranscript) {
     introVoText,
     crimsonWords,
     template: "irl",
+    thumbKicker: `${candidate.streamerName.toUpperCase()} LIVE`,
+    thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
+    thumbPill: "WATCH MOMENT",
+    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
     youtubeTitle,
     youtubeDescription,
     tags: [
@@ -86,7 +114,11 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "hookHeadline": string, ALL CAPS, max 6 punchy words creating curiosity in the first 1.5 seconds
 - "introVoText": string, 1 short spoken sentence (7-12 words) for an automated 2.5s intro voiceover hook
 - "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that represent punchlines/yells/shock
-- "template": "split" (for gaming/desktop facecam clips) or "irl" (for IRL/full-camera clips)
+- "template": "irl" (or "split" only if strictly needed)
+- "thumbKicker": string, 2-3 UPPERCASE words above the thumbnail headline (e.g. "${candidate.streamerName.toUpperCase()} LIVE" or "CAUGHT ON STREAM")
+- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing what the streamer is doing or the core idea of the clip
+- "thumbPill": string, 2-3 UPPERCASE words inside the bottom capsule pill (e.g. "WATCH MOMENT" or "WAIT FOR IT")
+- "thumbScenePrompt": string, 1 vivid sentence describing who is in the frame, their facial expression/action, and atmospheric cinematic lighting (no text)
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
 - "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
 
@@ -111,6 +143,12 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
         ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
         : fallback.crimsonWords,
       template: parsed.template === "split" ? "split" : "irl",
+      thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+      thumbHeadlineWords: parsed.thumbHeadline
+        ? buildThumbHeadlineWords(parsed.thumbHeadline)
+        : fallback.thumbHeadlineWords,
+      thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
+      thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
       youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
       tags: fallback.tags,

@@ -95,12 +95,14 @@ jobs:
             npm run autopilot
           fi
 
-      - name: Upload rendered Shorts as workflow artifact
+      - name: Upload rendered Shorts & thumbnails as workflow artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: qab-rendered-shorts-${{ github.run_number }}
-          path: shorts/**/04_exports/*_FINAL.mp4
+          path: |
+            shorts/**/04_exports/*_FINAL.mp4
+            shorts/**/04_exports/*_THUMB.jpg
           retention-days: 7
           if-no-files-found: ignore
 

@@ -1,7 +1,8 @@
 import React from "react";
-import { Composition, type CalculateMetadataFunction } from "remotion";
+import { Composition, Still, type CalculateMetadataFunction } from "remotion";
 import { QabShort } from "./QabShort";
-import type { ShortJobProps } from "./types";
+import { QabThumb } from "./QabThumb";
+import type { ShortJobProps, ThumbJobProps } from "./types";
 
 const defaultProps: ShortJobProps = {
   projectId: "preview-short",
@@ -29,6 +30,19 @@ const defaultProps: ShortJobProps = {
   zoomPulses: [{ startFrame: 22, durationFrames: 24, scale: 1.22, shakePx: 5 }],
 };
 
+const defaultThumbProps: ThumbJobProps = {
+  bgImageSrc: "",
+  brandName: "QAB",
+  kicker: "KAI CENAT LIVE",
+  headlineWords: [
+    { text: "BRO", style: "boldWhite" },
+    { text: "REALLY", style: "lightYellow" },
+    { text: "LOST", style: "boldWhite" },
+    { text: "IT", style: "boldWhite" },
+  ],
+  pillText: "WATCH FULL MOMENT",
+};
+
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
   props,
 }) => {
@@ -42,15 +56,24 @@ const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="QabShort"
-      component={QabShort}
-      durationInFrames={defaultProps.durationInFrames}
-      fps={defaultProps.fps}
-      width={1080}
-      height={1920}
-      defaultProps={defaultProps}
-      calculateMetadata={calculateMetadata}
-    />
+    <>
+      <Composition
+        id="QabShort"
+        component={QabShort}
+        durationInFrames={defaultProps.durationInFrames}
+        fps={defaultProps.fps}
+        width={1080}
+        height={1920}
+        defaultProps={defaultProps}
+        calculateMetadata={calculateMetadata}
+      />
+      <Still
+        id="QabThumb"
+        component={QabThumb}
+        width={1080}
+        height={1920}
+        defaultProps={defaultThumbProps}
+      />
+    </>
   );
 };

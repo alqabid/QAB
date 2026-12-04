@@ -19,6 +19,7 @@ import {
 } from "./transcribe.mjs";
 import { directShort } from "./direct.mjs";
 import { renderShortProject } from "./render-short.mjs";
+import { renderShortThumbnail } from "./thumbnail.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
 
 const args = new Set(process.argv.slice(2));
@@ -208,7 +209,17 @@ async function main() {
         zoomPulses,
       });
 
+      const thumbnailPath = await renderShortThumbnail({
+        projectId,
+        projectDir: rendered.projectDir,
+        videoPath: compatClipPath,
+        zoomPulses,
+        candidate,
+        direction,
+      });
+
       console.log(`[AUTOPILOT] Final mastered Short ready: ${rendered.finalExportPath}`);
+      console.log(`[AUTOPILOT] 1080x1920 Shorts thumbnail ready: ${thumbnailPath}`);
 
       if (isDryRun) {
         console.log("[AUTOPILOT] --dry-run / --demo active: skipping YouTube upload.");
@@ -240,6 +251,7 @@ async function main() {
           await uploadShortToYouTube({
             projectId,
             videoPath: rendered.finalExportPath,
+            thumbnailPath,
             candidate,
             direction,
           });

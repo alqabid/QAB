@@ -67,9 +67,29 @@ function getAuthenticatedClient() {
   return oauth2Client;
 }
 
+async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {
+  const deadline = Date.now() + maxWaitMs;
+  while (Date.now() < deadline) {
+    const check = await youtube.videos.list({
+      part: ["processingDetails"],
+      id: [videoId],
+    });
+    const status = check.data.items?.[0]?.processingDetails?.processingStatus;
+    if (status === "succeeded") {
+      return true;
+    }
+    if (status === "failed" || status === "terminated") {
+      return false;
+    }
+    await new Promise((r) => setTimeout(r, 6000));
+  }
+  return false;
+}
+
 export async function uploadShortToYouTube({
   projectId,
   videoPath,
+  thumbnailPath,
   candidate,
   direction,
 }) {
@@ -116,6 +136,29 @@ export async function uploadShortToYouTube({
         actualPrivacy +
         "' because your Google Cloud OAuth app is unverified. Submit OAuth verification at https://console.cloud.google.com/auth/verification to unlock instant public uploads."
     );
+  }
+
+  if (thumbnailPath && fs.existsSync(thumbnailPath)) {
+    try {
+      console.log("[UPLOAD] Waiting for YouTube processing before setting 1080x1920 Shorts thumbnail...");
+      const ready = await waitForYouTubeProcessing(youtube, videoId);
+      if (ready) {
+        await youtube.thumbnails.set({
+          videoId,
+          media: {
+            mimeType: "image/jpeg",
+            body: fs.createReadStream(thumbnailPath),
+          },
+        });
+        console.log("[UPLOAD] Custom 1080x1920 Shorts thumbnail applied!");
+      } else {
+        console.warn("[UPLOAD] YouTube processing timed out before thumbnail upload; video is uploaded.");
+      }
+    } catch (err) {
+      console.warn(
+        `[UPLOAD] Custom thumbnail upload skipped (${err.message}). If phone verification is required, verify @qabid1 at https://www.youtube.com/verify.`
+      );
+    }
   }
 
   appendCalendarRow({

@@ -6,7 +6,7 @@ import { PATHS, ffmpegPath, probeMedia, runCommand, tokens } from "./lib/env.mjs
 
 let cachedServeUrl = null;
 
-async function getBundleUrl() {
+export async function getBundleUrl() {
   if (cachedServeUrl) return cachedServeUrl;
   console.log("[RENDER] Bundling Remotion project...");
   cachedServeUrl = await bundle({

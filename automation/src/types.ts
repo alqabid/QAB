@@ -40,3 +40,16 @@ export type ShortJobProps = {
   introVoSrc?: string;
   introVoDurationFrames?: number;
 };
+
+export type ThumbHeadlineWord = {
+  text: string;
+  style: "boldWhite" | "lightYellow";
+};
+
+export type ThumbJobProps = {
+  bgImageSrc: string;
+  brandName: string;
+  kicker: string;
+  headlineWords: ThumbHeadlineWord[];
+  pillText: string;
+};

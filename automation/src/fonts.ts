@@ -9,19 +9,27 @@ export const loadBrandFonts = (): void => {
   fontsLoaded = true;
   const handle = delayRender("Loading QAB brand fonts");
 
-  const specs: Array<{ family: string; file: string; weight: string }> = [
-    { family: "Anton", file: "fonts/Anton-Regular.ttf", weight: "400" },
-    { family: "Archivo Black", file: "fonts/ArchivoBlack-Regular.ttf", weight: "400" },
-    { family: "Montserrat", file: "fonts/Montserrat-Black.ttf", weight: "900" },
-    { family: "Montserrat", file: "fonts/Montserrat-Bold.ttf", weight: "700" },
-    { family: "JetBrains Mono", file: "fonts/JetBrainsMono-Bold.ttf", weight: "700" },
+  const specs: Array<{
+    family: string;
+    file: string;
+    weight: string;
+    style: "normal" | "italic";
+  }> = [
+    { family: "Anton", file: "fonts/Anton-Regular.ttf", weight: "400", style: "normal" },
+    { family: "Archivo Black", file: "fonts/ArchivoBlack-Regular.ttf", weight: "400", style: "normal" },
+    { family: "Montserrat", file: "fonts/Montserrat-Black.ttf", weight: "900", style: "normal" },
+    { family: "Montserrat", file: "fonts/Montserrat-BlackItalic.ttf", weight: "900", style: "italic" },
+    { family: "Montserrat", file: "fonts/Montserrat-Bold.ttf", weight: "700", style: "normal" },
+    { family: "Montserrat", file: "fonts/Montserrat-BoldItalic.ttf", weight: "700", style: "italic" },
+    { family: "Montserrat", file: "fonts/Montserrat-LightItalic.ttf", weight: "300", style: "italic" },
+    { family: "JetBrains Mono", file: "fonts/JetBrainsMono-Bold.ttf", weight: "700", style: "normal" },
   ];
 
   Promise.all(
     specs.map(async (spec) => {
       const face = new FontFace(spec.family, `url(${staticFile(spec.file)})`, {
         weight: spec.weight,
-        style: "normal",
+        style: spec.style,
       });
       const loaded = await face.load();
       document.fonts.add(loaded);
