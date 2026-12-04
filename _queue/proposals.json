@@ -51,7 +51,7 @@
   {
     "id": "prop_mx9dor9o_5b87",
     "createdAt": "2026-12-04T19:30:12.876Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "clip",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -93,7 +93,8 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "IShowSpeed plays GTA 6 and loses his mind during an intense finale moment! \n\nCredit: @ISHOWSPEED on TWITCH\n\n#IShowSpeed #GTA6 #Gaming #Shorts"
-    }
+    },
+    "rejectedAt": "2026-12-04T21:13:37.796Z"
   },
   {
     "id": "prop_mx9d3dfu_b56c",
