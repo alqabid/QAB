@@ -51,33 +51,37 @@ async function scoutTwitchForStreamer(streamerRow, token, clientId, processedSet
   const userId = userData.data?.[0]?.id;
   if (!userId) return [];
 
-  const startedAt = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
-  const clipsRes = await fetch(
-    `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&started_at=${encodeURIComponent(
-      startedAt
-    )}&first=10`,
-    { headers }
-  );
-  if (!clipsRes.ok) return [];
-  const clipsData = await clipsRes.json();
+  let usableClips = [];
+  for (const hoursBack of [48, 168]) {
+    const startedAt = new Date(Date.now() - hoursBack * 3600 * 1000).toISOString();
+    const clipsRes = await fetch(
+      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&started_at=${encodeURIComponent(
+        startedAt
+      )}&first=10`,
+      { headers }
+    );
+    if (!clipsRes.ok) continue;
+    const clipsData = await clipsRes.json();
+    usableClips = (clipsData.data || [])
+      .filter((c) => c.duration >= 12 && c.duration <= 58)
+      .filter((c) => !processedSet.has(`twitch:${c.id}`));
+    if (usableClips.length > 0) break;
+  }
 
-  return (clipsData.data || [])
-    .filter((c) => c.duration >= 12 && c.duration <= 58)
-    .filter((c) => !processedSet.has(`twitch:${c.id}`))
-    .map((c) => ({
-      clipId: `twitch:${c.id}`,
-      sourceType: "url",
-      sourceUrl: c.url,
-      streamerName: streamerRow.Streamer_Name,
-      streamerHandle: `@${handle.toUpperCase()}`,
-      platform: "TWITCH",
-      title: c.title,
-      viewCount: c.view_count,
-      durationSec: c.duration,
-      policyStatus: streamerRow.Policy_Status,
-      permissionProofUrl: streamerRow.Permission_Proof_URL,
-      templateHint: "split",
-    }));
+  return usableClips.map((c) => ({
+    clipId: `twitch:${c.id}`,
+    sourceType: "url",
+    sourceUrl: c.url,
+    streamerName: streamerRow.Streamer_Name,
+    streamerHandle: `@${handle.toUpperCase()}`,
+    platform: "TWITCH",
+    title: c.title,
+    viewCount: c.view_count,
+    durationSec: c.duration,
+    policyStatus: streamerRow.Policy_Status,
+    permissionProofUrl: streamerRow.Permission_Proof_URL,
+    templateHint: "split",
+  }));
 }
 
 async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
@@ -258,6 +262,17 @@ export async function findClipCandidates() {
     }
   }
 
+  const skipYouTubeInCloud =
+    Boolean(twitchToken) &&
+    (process.env.GITHUB_ACTIONS === "true" ||
+      String(process.env.SKIP_YOUTUBE_SCOUT || "").toLowerCase() === "true");
+
+  if (skipYouTubeInCloud) {
+    console.log(
+      "[SCOUT] Cloud mode active with Twitch API credentials — prioritizing official Twitch Helix clips and skipping YouTube downloads."
+    );
+  }
+
   for (const row of clearedStreamers) {
     const primary = String(row.Primary_Platform || "").toUpperCase();
     if (primary === "TWITCH" && twitchToken) {
@@ -268,7 +283,10 @@ export async function findClipCandidates() {
         processedSet
       );
       candidates.push(...twitchClips);
-    } else if (primary === "YOUTUBE" || row.Other_Platforms?.toUpperCase().includes("YOUTUBE")) {
+    } else if (
+      !skipYouTubeInCloud &&
+      (primary === "YOUTUBE" || row.Other_Platforms?.toUpperCase().includes("YOUTUBE"))
+    ) {
       const ytClips = await scoutYouTubeForStreamer(row, processedSet);
       candidates.push(...ytClips);
     }
