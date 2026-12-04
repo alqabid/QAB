@@ -5,6 +5,7 @@ const CONFIG = {
   workflowFile: "qab-autopilot.yml",
   tokenStorageKey: "qab_gh_pat_v1",
   trackStorageKey: "qab_active_track_v1",
+  themeStorageKey: "qab_theme_v1",
 };
 
 const VALID_PAGES = new Set(["home", "create", "approvals", "tracker", "published"]);
@@ -559,7 +560,7 @@ function renderProposals() {
         Array.isArray(p.footageStreamers) && p.footageStreamers.length > 0
           ? p.footageStreamers.join(" & ")
           : streamerTitle;
-      const matchBadge = `<div style="font-size:11.5px;font-weight:700;color:#166534;background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;width:fit-content">Video: ${escapeHtml(
+      const matchBadge = `<div style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;width:fit-content">Video: ${escapeHtml(
         footageList
       )} · Voice: ${escapeHtml(streamerTitle)}</div>`;
 
@@ -650,11 +651,11 @@ function renderTracker() {
 
   if (isSuccess) {
     pct = 100;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:#166534">Done</span>`;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:var(--mint-ink)">Done</span>`;
     phaseHint = `Finished in ${formatDuration(elapsedMs)}`;
   } else if (isFailed) {
     pct = 100;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--crimson-soft);color:#b91c1c">Failed (${escapeHtml(
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--crimson-soft);color:var(--crimson-ink)">Failed (${escapeHtml(
       displayRun.conclusion
     )})</span>`;
     phaseHint = "Check GitHub logs for details.";
@@ -1154,7 +1155,48 @@ async function handleConfirmUnlock() {
   }
 }
 
+function getCurrentTheme() {
+  const active = document.documentElement.dataset.theme;
+  if (active === "dark" || active === "light") return active;
+  try {
+    const saved = localStorage.getItem(CONFIG.themeStorageKey);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {
+    // ignore storage access issues
+  }
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function applyTheme(theme, persist = false) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  if (persist) {
+    try {
+      localStorage.setItem(CONFIG.themeStorageKey, next);
+    } catch {
+      // ignore storage access issues
+    }
+  }
+  const moon = document.getElementById("themeIconMoon");
+  const sun = document.getElementById("themeIconSun");
+  const btn = document.getElementById("themeToggleBtn");
+  const isDark = next === "dark";
+  moon?.classList.toggle("hidden", isDark);
+  sun?.classList.toggle("hidden", !isDark);
+  if (btn) {
+    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+  }
+}
+
 function bindEvents() {
+  document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+    applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+  });
+
   document.querySelectorAll("[data-nav]").forEach((el) => {
     el.addEventListener("click", () => navigateTo(el.dataset.nav));
   });
@@ -1298,6 +1340,7 @@ function bindEvents() {
 }
 
 function init() {
+  applyTheme(getCurrentTheme(), false);
   renderConnectionState();
   bindEvents();
 
