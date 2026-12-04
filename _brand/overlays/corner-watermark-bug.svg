@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="96" viewBox="0 0 320 96">
+  <title>QAB Corner Watermark Bug (35% Opacity)</title>
+  <g opacity="0.35">
+    <rect x="4" y="8" width="312" height="80" rx="14" fill="#0A0A0E" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+    <polygon points="34,26 48,26 38,70 24,70" fill="#FFE600"/>
+    <text x="68" y="65" fill="#FFFFFF" font-family="Archivo Black, Impact, Arial Black, sans-serif" font-size="44" letter-spacing="4">QAB</text>
+    <text x="202" y="60" fill="#A1A1B5" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="700">@qabid1</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+# Ignore heavy raw media, exports, and CapCut project binaries/caches
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.zip
+*.rar
+*.7z
+
+# Project media & editor working directories
+**/01_raw-clips/*
+**/02_audio-vo/*
+**/03_capcut-project/*
+**/04_capcut-project/*
+**/04_exports/*
+**/05_exports/*
+
+# Keep directory structure tracked
+!**/.gitkeep
+
+# Automation engine runtime, secrets, and temp staging
+automation/node_modules/
+automation/.venv/
+automation/.whisper-cpp/
+automation/.tmp-autopilot/
+automation/public/work/
+automation/.env
+automation/secrets/*.json
+_queue/inbox/*.mp4
+_queue/inbox/*.mov
+_queue/inbox/*.mkv
+
+# Keep automation/public/fonts/*.ttf tracked for cloud renders; ignore bulky extracted font packs
+_assets/fonts/*/
+shorts/*_demo-streamer_*/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <title>QAB YouTube Shorts 9:16 Safe-Zone Guide (Hide Before Export)</title>
+  <!-- Top UI Danger Zone (0..180) -->
+  <rect x="0" y="0" width="1080" height="180" fill="#FF2A54" fill-opacity="0.22"/>
+  <line x1="0" y1="180" x2="1080" y2="180" stroke="#FF2A54" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="540" y="102" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle">TOP UI DANGER ZONE (0 - 180px) — KEEP TEXT OUT</text>
+
+  <!-- Bottom UI Danger Zone (1440..1920) -->
+  <rect x="0" y="1440" width="1080" height="480" fill="#FF2A54" fill-opacity="0.22"/>
+  <line x1="0" y1="1440" x2="1080" y2="1440" stroke="#FF2A54" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="540" y="1640" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle">BOTTOM UI DANGER ZONE (1440 - 1920px)</text>
+  <text x="540" y="1685" fill="#FFD4DD" font-family="JetBrains Mono, Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">CHANNEL HANDLE / TITLE / AUDIO PILL COVER THIS AREA</text>
+
+  <!-- Right Action Rail Danger Zone (910..1080) -->
+  <rect x="910" y="180" width="170" height="1260" fill="#FF2A54" fill-opacity="0.18"/>
+  <line x1="910" y1="180" x2="910" y2="1440" stroke="#FF2A54" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="995" y="810" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle" transform="rotate(-90 995 810)">YT BUTTON RAIL (170px)</text>
+
+  <!-- Left Margin Guide (0..60) -->
+  <line x1="60" y1="180" x2="60" y2="1440" stroke="#A1A1B5" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <!-- Hook Banner Zone (Y: 220..380) -->
+  <rect x="60" y="220" width="820" height="160" rx="14" fill="none" stroke="#FFE600" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="470" y="308" fill="#FFE600" font-family="JetBrains Mono, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">HOOK BANNER SAFE POCKET (Y: 220 - 380px)</text>
+
+  <!-- Template A 42% / 58% Split Guide (Y = 806) -->
+  <line x1="0" y1="806" x2="1080" y2="806" stroke="#FFE600" stroke-width="4" stroke-dasharray="18 10"/>
+  <text x="470" y="790" fill="#FFE600" font-family="JetBrains Mono, Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">TEMPLATE A SPLIT LINE (42% CAM / 58% ACTION · Y=806)</text>
+
+  <!-- Caption Safe Band (Y: 1220..1380) -->
+  <rect x="60" y="1220" width="820" height="160" rx="14" fill="none" stroke="#53FC18" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="470" y="1308" fill="#53FC18" font-family="JetBrains Mono, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">CAPTION SAFE BAND (Y: 1220 - 1380px)</text>
+</svg>

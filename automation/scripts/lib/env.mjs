@@ -1,0 +1,216 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawn, spawnSync } from "node:child_process";
+import dotenv from "dotenv";
+import { parse } from "csv-parse/sync";
+import ffmpegStatic from "ffmpeg-static";
+import ffprobeStatic from "ffprobe-static";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export const AUTOMATION_ROOT = path.resolve(__dirname, "..", "..");
+export const WORKSPACE_ROOT = path.resolve(AUTOMATION_ROOT, "..");
+
+dotenv.config({ path: path.join(AUTOMATION_ROOT, ".env") });
+
+function resolveBinary(name) {
+  const isWin = process.platform === "win32";
+  const venvCandidate = isWin
+    ? path.join(AUTOMATION_ROOT, ".venv", "Scripts", `${name}.exe`)
+    : path.join(AUTOMATION_ROOT, ".venv", "bin", name);
+  if (fs.existsSync(venvCandidate)) {
+    return venvCandidate;
+  }
+  return name;
+}
+
+export function commandExists(cmd) {
+  if (!cmd) return false;
+  if (path.isAbsolute(cmd) || cmd.includes(path.sep) || cmd.includes("/")) {
+    return fs.existsSync(cmd);
+  }
+  const probe = process.platform === "win32" ? "where" : "which";
+  const res = spawnSync(probe, [cmd], { stdio: "ignore", windowsHide: true });
+  return res.status === 0;
+}
+
+export const PATHS = {
+  workspace: WORKSPACE_ROOT,
+  automation: AUTOMATION_ROOT,
+  tokensJson: path.join(WORKSPACE_ROOT, "_brand", "tokens.json"),
+  permissionsCsv: path.join(WORKSPACE_ROOT, "_ops", "streamer-permissions.csv"),
+  calendarCsv: path.join(WORKSPACE_ROOT, "_ops", "content-calendar.csv"),
+  processedClipsJson: path.join(WORKSPACE_ROOT, "_ops", "processed-clips.json"),
+  queueJobsJson: path.join(WORKSPACE_ROOT, "_queue", "jobs.json"),
+  queueInboxDir: path.join(WORKSPACE_ROOT, "_queue", "inbox"),
+  shortsDir: path.join(WORKSPACE_ROOT, "shorts"),
+  whisperDir: path.join(AUTOMATION_ROOT, ".whisper-cpp"),
+  publicWorkDir: path.join(AUTOMATION_ROOT, "public", "work"),
+  secretsDir: path.join(AUTOMATION_ROOT, "secrets"),
+  clientSecretJson: path.join(AUTOMATION_ROOT, "secrets", "client_secret.json"),
+  youtubeTokenJson: path.join(AUTOMATION_ROOT, "secrets", "youtube-token.json"),
+  venvPython: resolveBinary("python"),
+  ytDlpExe: resolveBinary("yt-dlp"),
+  edgeTtsExe: resolveBinary("edge-tts"),
+};
+
+export const ytDlpCmd = PATHS.ytDlpExe;
+export const edgeTtsCmd = PATHS.edgeTtsExe;
+export const venvPython = PATHS.venvPython;
+export const ffmpegPath = ffmpegStatic;
+export const ffprobePath = ffprobeStatic.path;
+
+export const tokens = JSON.parse(fs.readFileSync(PATHS.tokensJson, "utf8"));
+
+export function parseJsonSecret(envVarName, fallbackFilePath) {
+  const envVal = process.env[envVarName]?.trim();
+  if (envVal) {
+    const cleaned = envVal.replace(/^\uFEFF/, "");
+    if (cleaned.startsWith("{") || cleaned.startsWith("[")) {
+      return { data: JSON.parse(cleaned), source: `ENV:${envVarName}` };
+    }
+    const decoded = Buffer.from(cleaned, "base64").toString("utf8").replace(/^\uFEFF/, "").trim();
+    return { data: JSON.parse(decoded), source: `ENV:${envVarName}(b64)` };
+  }
+  if (fallbackFilePath && fs.existsSync(fallbackFilePath)) {
+    const raw = fs.readFileSync(fallbackFilePath, "utf8").replace(/^\uFEFF/, "");
+    return { data: JSON.parse(raw), source: `FILE:${fallbackFilePath}` };
+  }
+  return null;
+}
+
+const CLEARED_STATUSES = new Set([
+  "OPEN_WITH_CREDIT",
+  "WRITTEN_PERMISSION",
+  "LICENSED_PROGRAM",
+]);
+
+export function isPermissionCleared(status) {
+  return CLEARED_STATUSES.has(String(status || "").trim().toUpperCase());
+}
+
+export function toKebab(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function loadPermissions() {
+  if (!fs.existsSync(PATHS.permissionsCsv)) {
+    return [];
+  }
+  const raw = fs.readFileSync(PATHS.permissionsCsv, "utf8");
+  return parse(raw, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+  });
+}
+
+export function loadProcessedClips() {
+  if (!fs.existsSync(PATHS.processedClipsJson)) {
+    return [];
+  }
+  try {
+    return JSON.parse(fs.readFileSync(PATHS.processedClipsJson, "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+export function recordProcessedClip(entry) {
+  const list = loadProcessedClips();
+  if (!list.some((x) => x.clipId === entry.clipId)) {
+    list.push({ ...entry, processedAt: new Date().toISOString() });
+    fs.writeFileSync(PATHS.processedClipsJson, JSON.stringify(list, null, 2), "utf8");
+  }
+}
+
+function csvCell(value) {
+  const str = String(value ?? "");
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+export function appendCalendarRow(row) {
+  const columns = [
+    "Project_ID",
+    "Format",
+    "Streamer",
+    "Title_Hook",
+    "Status",
+    "Permission_Cleared",
+    "Transformative_Check",
+    "Publish_Date",
+    "YouTube_URL",
+    "Viewed_Pct",
+    "Avg_View_Duration",
+    "Notes",
+  ];
+  const line = columns.map((col) => csvCell(row[col])).join(",") + "\n";
+  fs.appendFileSync(PATHS.calendarCsv, line, "utf8");
+}
+
+export function runCommand(cmd, args, options = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, args, {
+      stdio: options.capture ? ["ignore", "pipe", "pipe"] : "inherit",
+      cwd: options.cwd || AUTOMATION_ROOT,
+      windowsHide: true,
+    });
+
+    let stdout = "";
+    let stderr = "";
+
+    if (options.capture) {
+      child.stdout.on("data", (d) => {
+        stdout += d.toString();
+      });
+      child.stderr.on("data", (d) => {
+        stderr += d.toString();
+      });
+    }
+
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code !== 0) {
+        reject(new Error(`${cmd} exited with code ${code}: ${stderr || stdout}`));
+      } else {
+        resolve({ stdout, stderr, code });
+      }
+    });
+  });
+}
+
+export async function probeMedia(filePath) {
+  const { stdout } = await runCommand(
+    ffprobePath,
+    [
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate",
+      "-of",
+      "json",
+      filePath,
+    ],
+    { capture: true }
+  );
+  const info = JSON.parse(stdout);
+  const videoStream = (info.streams || []).find((s) => s.codec_type === "video");
+  const audioStream = (info.streams || []).find((s) => s.codec_type === "audio");
+  const durationSec = Number(info.format?.duration || 0);
+  return {
+    durationSec,
+    width: videoStream?.width || 1920,
+    height: videoStream?.height || 1080,
+    hasAudio: Boolean(audioStream),
+    videoCodec: videoStream?.codec_name || null,
+  };
+}

@@ -1,0 +1,149 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { google } from "googleapis";
+import {
+  PATHS,
+  appendCalendarRow,
+  parseJsonSecret,
+  recordProcessedClip,
+} from "./lib/env.mjs";
+
+export function checkYouTubeAuthFiles() {
+  let clientSecret = null;
+  let token = null;
+  let secretError = null;
+  let tokenError = null;
+
+  try {
+    clientSecret = parseJsonSecret("YOUTUBE_CLIENT_SECRET_JSON", PATHS.clientSecretJson);
+  } catch (err) {
+    secretError = err.message;
+  }
+
+  try {
+    token = parseJsonSecret("YOUTUBE_TOKEN_JSON", PATHS.youtubeTokenJson);
+  } catch (err) {
+    tokenError = err.message;
+  }
+
+  return {
+    hasSecret: Boolean(clientSecret),
+    hasToken: Boolean(token),
+    secretSource: clientSecret?.source || (secretError ? `INVALID (${secretError})` : "MISSING"),
+    tokenSource: token?.source || (tokenError ? `INVALID (${tokenError})` : "MISSING"),
+    ready: Boolean(clientSecret && token),
+  };
+}
+
+function getAuthenticatedClient() {
+  const secretEntry = parseJsonSecret("YOUTUBE_CLIENT_SECRET_JSON", PATHS.clientSecretJson);
+  const tokenEntry = parseJsonSecret("YOUTUBE_TOKEN_JSON", PATHS.youtubeTokenJson);
+
+  if (!secretEntry || !tokenEntry) {
+    throw new Error("YouTube OAuth credentials are missing.");
+  }
+
+  const raw = secretEntry.data;
+  const creds = raw.installed || raw.web;
+  if (!creds?.client_id || !creds?.client_secret) {
+    throw new Error("Invalid client_secret JSON (expected .installed or .web credentials).");
+  }
+
+  const oauth2Client = new google.auth.OAuth2(
+    creds.client_id,
+    creds.client_secret,
+    "http://localhost:3849/oauth2callback"
+  );
+  const savedTokens = tokenEntry.data;
+  oauth2Client.setCredentials(savedTokens);
+
+  oauth2Client.on("tokens", (newTokens) => {
+    if (fs.existsSync(PATHS.youtubeTokenJson)) {
+      const merged = { ...savedTokens, ...newTokens };
+      fs.writeFileSync(PATHS.youtubeTokenJson, JSON.stringify(merged, null, 2), "utf8");
+    }
+  });
+  return oauth2Client;
+}
+
+export async function uploadShortToYouTube({
+  projectId,
+  videoPath,
+  candidate,
+  direction,
+}) {
+  const status = checkYouTubeAuthFiles();
+  if (!status.ready) {
+    throw new Error(
+      `YouTube OAuth not configured (client_secret=${status.secretSource}, token=${status.tokenSource}). See automation/CLOUD_GITHUB_SETUP.md or automation/SETUP_GUIDE.md.`
+    );
+  }
+
+  const auth = getAuthenticatedClient();
+  const youtube = google.youtube({ version: "v3", auth });
+
+  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "private";
+  const categoryId = process.env.YOUTUBE_CATEGORY_ID?.trim() || "24";
+
+  console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (${privacyStatus})...`);
+  const res = await youtube.videos.insert({
+    part: ["snippet", "status"],
+    requestBody: {
+      snippet: {
+        title: direction.youtubeTitle,
+        description: direction.youtubeDescription,
+        tags: direction.tags,
+        categoryId,
+      },
+      status: {
+        privacyStatus,
+        selfDeclaredMadeForKids: false,
+      },
+    },
+    media: {
+      body: fs.createReadStream(videoPath),
+    },
+  });
+
+  const videoId = res.data.id;
+  const youtubeUrl = `https://www.youtube.com/shorts/${videoId}`;
+  console.log(`[UPLOAD] Published! ${youtubeUrl}`);
+
+  appendCalendarRow({
+    Project_ID: projectId,
+    Format: "Short (9:16)",
+    Streamer: candidate.streamerName,
+    Title_Hook: direction.hookHeadline,
+    Status: `PUBLISHED_${privacyStatus.toUpperCase()}`,
+    Permission_Cleared: "YES",
+    Transformative_Check: "YES",
+    Publish_Date: new Date().toISOString().slice(0, 10),
+    YouTube_URL: youtubeUrl,
+    Viewed_Pct: "",
+    Avg_View_Duration: "",
+    Notes: `Auto-generated via Remotion + Whisper (${candidate.platform})`,
+  });
+
+  recordProcessedClip({
+    clipId: candidate.clipId,
+    projectId,
+    youtubeUrl,
+    streamerName: candidate.streamerName,
+  });
+
+  return { videoId, youtubeUrl, privacyStatus };
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain && process.argv.includes("--check-auth")) {
+  const status = checkYouTubeAuthFiles();
+  console.log("");
+  console.log(`[UPLOAD CHECK] client_secret : ${status.secretSource}`);
+  console.log(`[UPLOAD CHECK] youtube-token : ${status.tokenSource}`);
+  console.log(`[UPLOAD CHECK] Privacy mode  : ${process.env.YOUTUBE_PRIVACY_STATUS || "private"}`);
+  if (!status.ready) {
+    console.log("");
+    console.log("See automation/CLOUD_GITHUB_SETUP.md (GitHub Actions) or automation/SETUP_GUIDE.md (local).");
+  }
+}

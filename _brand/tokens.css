@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;900&display=swap');
+
+:root {
+  /* Channel & Brand Identity */
+  --brand-name: "QAB";
+  --brand-handle: "@qabid1";
+  --channel-id: "UCWVxI-LIeNeIWPazXoRJYdA";
+
+  /* Base & Surface Colors */
+  --color-obsidian: #0A0A0E;
+  --color-charcoal: #14141C;
+  --color-elevated: #1D1D29;
+  --color-border: #2B2B3D;
+
+  /* Brand & Accent Colors (Platform-Agnostic High-Voltage) */
+  --color-volt: #FFE600;
+  --color-crimson: #FF2A54;
+  --color-white: #FFFFFF;
+  --color-muted: #A1A1B5;
+
+  /* Platform Attribution Dots Only */
+  --color-twitch: #9146FF;
+  --color-kick: #53FC18;
+  --color-youtube: #FF0033;
+
+  /* Typography */
+  --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --font-caption: 'Montserrat', 'Arial Black', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Layout & Safe Zones (Reference 1080x1920) */
+  --shorts-width: 1080px;
+  --shorts-height: 1920px;
+  --safe-top: 180px;
+  --safe-bottom: 480px;
+  --safe-left: 60px;
+  --safe-right: 170px;
+  --split-divider-height: 8px;
+
+  /* Corner Bug */
+  --watermark-opacity: 0.35;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --shadow-hard: 0 6px 0 rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.55);
+}

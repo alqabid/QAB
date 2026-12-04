@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QAB (@qabid1) — Brand Design System Preview</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    :root {
+      --color-obsidian: #0A0A0E;
+      --color-charcoal: #14141C;
+      --color-elevated: #1D1D29;
+      --color-border: #2B2B3D;
+      --color-volt: #FFE600;
+      --color-crimson: #FF2A54;
+      --color-white: #FFFFFF;
+      --color-muted: #A1A1B5;
+      --color-twitch: #9146FF;
+      --color-kick: #53FC18;
+      --color-youtube: #FF0033;
+      --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+      --font-caption: 'Montserrat', 'Arial Black', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top right, #191926 0%, var(--color-obsidian) 48%);
+      color: var(--color-white);
+      font-family: var(--font-caption);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-slash {
+      width: 10px;
+      height: 30px;
+      background: var(--color-volt);
+      transform: skewX(-16deg);
+      border-radius: 2px;
+      box-shadow: 0 0 18px rgba(255, 230, 0, 0.45);
+    }
+
+    .brand-lockup-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-lockup-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    .tester-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .tester-controls label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-volt);
+      text-transform: uppercase;
+    }
+
+    .tester-controls input {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-border);
+      color: var(--color-white);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      width: 135px;
+      outline: none;
+    }
+
+    .tester-controls input:focus {
+      border-color: var(--color-volt);
+    }
+
+    .btn {
+      background: var(--color-volt);
+      color: var(--color-obsidian);
+      border: none;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn.secondary {
+      background: var(--color-elevated);
+      color: var(--color-white);
+      border: 1px solid var(--color-border);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .swatch-card {
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-volt);
+    }
+
+    .swatch-color {
+      height: 76px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .swatch-info {
+      padding: 12px;
+    }
+
+    .swatch-name {
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      color: var(--color-muted);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--color-volt);
+      color: var(--color-obsidian);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Typography & Caption Lab */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .type-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .type-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .type-row:last-child { border-bottom: none; }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-volt);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sample-display {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .sample-caption {
+      font-family: var(--font-caption);
+      font-weight: 900;
+      font-size: 28px;
+      text-transform: uppercase;
+      -webkit-text-stroke: 2px #000;
+      text-shadow: 0 4px 0 #000;
+    }
+
+    .sample-mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-white);
+    }
+
+    .caption-stage {
+      background: linear-gradient(135deg, #1b2238 0%, #2a1828 55%, #12131c 100%);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 28px 18px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .caption-beat {
+      font-family: var(--font-caption);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--color-white);
+      text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         0px  7px 0 rgba(0,0,0,0.95);
+    }
+
+    .caption-beat .volt { color: var(--color-volt); }
+    .caption-beat .crimson { color: var(--color-crimson); }
+
+    .beat-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* 9:16 Shorts Mockups */
+    .shorts-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phone-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 324px;
+      height: 576px; /* 1080x1920 * 0.3 */
+      border-radius: 26px;
+      border: 3px solid #2d2d42;
+      background: #0d0d14;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Split Screen Template A */
+    .split-top {
+      height: 42%;
+      background: radial-gradient(circle at 50% 35%, #372a4f 0%, #161423 75%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-divider {
+      height: 3px;
+      background: var(--color-volt);
+      box-shadow: 0 0 12px rgba(255, 230, 0, 0.7);
+      position: relative;
+      z-index: 4;
+    }
+
+    .split-bottom {
+      height: calc(58% - 3px);
+      background: linear-gradient(160deg, #102536 0%, #0d1624 55%, #170f21 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cam-silhouette {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #554175, #251d38);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+    }
+
+    .gameplay-grid {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      padding: 26px 32px;
+      border-radius: 10px;
+    }
+
+    /* IRL Template B */
+    .irl-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #3a2334 0%, #15121d 60%, #09090d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* On-video overlays inside 324x576 (0.3x scale of 1080x1920) */
+    .corner-bug {
+      position: absolute;
+      top: 58px;
+      left: 16px;
+      z-index: 10;
+      opacity: 0.35;
+      background: rgba(10, 10, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .corner-bug .mini-slash {
+      width: 4px;
+      height: 12px;
+      background: var(--color-volt);
+      transform: skewX(-16deg);
+    }
+
+    .hook-banner {
+      position: absolute;
+      top: 72px;
+      left: 18px;
+      right: 52px;
+      z-index: 10;
+      background: rgba(20, 20, 28, 0.94);
+      border-left: 4px solid var(--color-volt);
+      border-radius: 8px;
+      padding: 8px 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .hook-banner .sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--color-volt);
+      margin-bottom: 2px;
+    }
+
+    .credit-pill {
+      position: absolute;
+      bottom: 212px;
+      left: 18px;
+      z-index: 10;
+      background: rgba(10, 10, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+    }
+
+    .platform-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .phone-caption {
+      position: absolute;
+      bottom: 158px;
+      left: 18px;
+      right: 50px;
+      text-align: center;
+      z-index: 10;
+      font-family: var(--font-caption);
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0px  4px 0 #000;
+    }
+
+    /* Safe zone overlay (toggleable) */
+    .safezone-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+    }
+    .safezone-overlay.visible { display: block; }
+
+    .sz-top {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 54px; /* 180px * 0.3 */
+      background: rgba(255, 42, 84, 0.28);
+      border-bottom: 1.5px dashed var(--color-crimson);
+      font-family: var(--font-mono); font-size: 9px; color: #ffd4dd;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sz-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 144px; /* 480px * 0.3 */
+      background: rgba(255, 42, 84, 0.28);
+      border-top: 1.5px dashed var(--color-crimson);
+      font-family: var(--font-mono); font-size: 9px; color: #ffd4dd;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px;
+    }
+    .sz-right {
+      position: absolute;
+      top: 54px; bottom: 144px; right: 0; width: 51px; /* 170px * 0.3 */
+      background: rgba(255, 42, 84, 0.24);
+      border-left: 1.5px dashed var(--color-crimson);
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono); font-size: 9px; color: #ffd4dd;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* 16:9 Thumbnail Mockup */
+    .thumb-frame {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--color-border);
+      background:
+        radial-gradient(circle at 72% 45%, rgba(255, 42, 84, 0.28), transparent 46%),
+        radial-gradient(circle at 28% 55%, rgba(255, 230, 0, 0.22), transparent 50%),
+        linear-gradient(135deg, #0d101b 0%, #191326 60%, #09090d 100%);
+      box-shadow: var(--shadow-card);
+    }
+
+    .thumb-cutout {
+      position: absolute;
+      bottom: 0;
+      right: 48px;
+      width: 44%;
+      height: 86%;
+      border-radius: 42% 42% 0 0;
+      background: radial-gradient(circle at 45% 32%, #4e3b6e, #1a1628 70%);
+      border: 4px solid var(--color-volt);
+      border-bottom: none;
+      box-shadow: 0 0 36px rgba(255, 230, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+    }
+
+    .thumb-text {
+      position: absolute;
+      left: 34px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 48%;
+      z-index: 4;
+    }
+
+    .thumb-headline {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 56px);
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--color-white);
+      text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         0px  8px 0 rgba(0, 0, 0, 0.92);
+    }
+
+    .thumb-headline .accent { color: var(--color-volt); }
+
+    .thumb-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: rgba(10, 10, 14, 0.88);
+      border: 1px solid rgba(255, 230, 0, 0.5);
+      border-radius: 8px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.05em;
+    }
+
+    .thumb-duration-zone {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1.5px dashed var(--color-crimson);
+      color: var(--color-white);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      z-index: 6;
+    }
+
+    /* Reference Cards */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .ref-card {
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .ref-card h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--color-volt);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ref-card ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: #d7d7e6;
+      font-weight: 700;
+    }
+
+    .ref-card code {
+      font-family: var(--font-mono);
+      color: var(--color-white);
+      background: var(--color-elevated);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-slash"></div>
+      <div>
+        <div class="brand-lockup-title"><span data-brand-name>QAB</span> BRAND SYSTEM</div>
+        <div class="brand-lockup-meta">
+          <span data-brand-handle>@qabid1</span> · Channel ID: UCWVxI-LIeNeIWPazXoRJYdA
+        </div>
+      </div>
+    </div>
+
+    <div class="tester-controls">
+      <label for="brandInput">Brand</label>
+      <input id="brandInput" type="text" value="QAB" maxlength="16" />
+      <label for="handleInput">Handle</label>
+      <input id="handleInput" type="text" value="@qabid1" maxlength="24" />
+      <button id="toggleSafeZones" class="btn secondary" type="button">Show Safe Zones</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Palette -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">1. High-Voltage Street / Broadcast Palette</h2>
+        <span class="section-sub">Click any swatch to copy hex · Platform-neutral identity</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </section>
+
+    <!-- 2. Typography & Caption Simulator -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">2. Typography &amp; Dynamic 1–3 Word Caption Spec</h2>
+        <span class="section-sub">Archivo Black + Montserrat 900 + JetBrains Mono</span>
+      </div>
+      <div class="type-grid">
+        <div class="card">
+          <div class="type-row">
+            <div class="type-meta">Display / Hooks / Thumbnails · Archivo Black · ALL CAPS</div>
+            <div class="sample-display">HE LOST IT IN 3 SECONDS</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Shorts Captions · Montserrat Black 900 · Thick Stroke + Shadow</div>
+            <div class="sample-caption">NO WAY <span style="color: var(--color-volt)">HE JUST</span> <span style="color: var(--color-crimson)">SAID THAT</span></div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Credit Pills &amp; Tags · JetBrains Mono 700 · ALL CAPS</div>
+            <div class="sample-mono">@KAICENAT · TWITCH · CLIP #042</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="type-meta" style="margin-bottom: 10px;">Live 1–3 Word Caption Beat Simulator</div>
+          <div class="caption-stage">
+            <div class="caption-beat" id="captionBeatDisplay">
+              BRO <span class="volt">REALLY</span> <span class="crimson">CRASHED OUT</span>
+            </div>
+            <div class="beat-switcher">
+              <button class="btn secondary" type="button" onclick="setBeat('BRO <span class=&quot;volt&quot;>REALLY</span> <span class=&quot;crimson&quot;>CRASHED OUT</span>')">Beat 1</button>
+              <button class="btn secondary" type="button" onclick="setBeat('WAIT <span class=&quot;volt&quot;>FOR</span> IT')">Beat 2</button>
+              <button class="btn secondary" type="button" onclick="setBeat('<span class=&quot;crimson&quot;>NO SHOT</span>')">Beat 3</button>
+              <button class="btn secondary" type="button" onclick="setBeat('CHAT <span class=&quot;volt&quot;>WENT</span> WILD')">Beat 4</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 9:16 Shorts Adaptive Templates -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">3. YouTube Shorts (9:16) — Adaptive 2-Template System</h2>
+        <span class="section-sub">1080×1920 · Use "Show Safe Zones" above to verify YouTube UI clearance</span>
+      </div>
+      <div class="shorts-layout">
+        <!-- Template A -->
+        <div class="phone-wrap">
+          <div class="phone-label">Template A · Gaming / Desktop Split (42% / 58%)</div>
+          <div class="phone-frame">
+            <div class="split-top">
+              <div class="cam-silhouette">STREAMER<br />FACECAM (42%)</div>
+            </div>
+            <div class="split-divider"></div>
+            <div class="split-bottom">
+              <div class="gameplay-grid">GAMEPLAY / SCREEN (58%)</div>
+            </div>
+
+            <div class="corner-bug"><span class="mini-slash"></span><span data-brand-name>QAB</span></div>
+            <div class="credit-pill"><span class="platform-dot" style="background: var(--color-twitch)"></span>@KAICENAT · TWITCH</div>
+            <div class="phone-caption">CHAT <span style="color: var(--color-volt)">TOLD HIM</span> <span style="color: var(--color-crimson)">NO</span></div>
+
+            <div class="safezone-overlay">
+              <div class="sz-top">TOP UI DANGER (0–180px)</div>
+              <div class="sz-right">YT BUTTON RAIL (170px)</div>
+              <div class="sz-bottom">BOTTOM UI DANGER (480px) — TITLE, CHANNEL &amp; AUDIO</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template B -->
+        <div class="phone-wrap">
+          <div class="phone-label">Template B · IRL / Full-Cam Dynamic + Hook Banner</div>
+          <div class="phone-frame">
+            <div class="irl-bg">
+              <div class="cam-silhouette" style="width: 156px; height: 156px;">FULL-BLEED<br />IRL SUBJECT<br />(115–130% PUNCH-IN)</div>
+            </div>
+
+            <div class="corner-bug" style="top: 56px;"><span class="mini-slash"></span><span data-brand-name>QAB</span></div>
+            <div class="hook-banner" style="top: 86px;">
+              <span class="sub"><span data-brand-name>QAB</span> · 1.5S HOOK</span>
+              HE THOUGHT THE MIC WAS MUTED
+            </div>
+            <div class="credit-pill"><span class="platform-dot" style="background: var(--color-kick)"></span>@N3ON · KICK</div>
+            <div class="phone-caption">WAIT <span style="color: var(--color-volt)">UNTIL</span> <span style="color: var(--color-crimson)">THE END</span></div>
+
+            <div class="safezone-overlay">
+              <div class="sz-top">TOP UI DANGER (0–180px)</div>
+              <div class="sz-right">YT BUTTON RAIL (170px)</div>
+              <div class="sz-bottom">BOTTOM UI DANGER (480px) — TITLE, CHANNEL &amp; AUDIO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 16:9 Compilation Thumbnail -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">4. Long-Form Compilation Thumbnail (1280×720)</h2>
+        <span class="section-sub">1–2 Cutouts · Volt/Crimson Rim Glow · Max 3 Words · Duration-Safe</span>
+      </div>
+      <div class="thumb-frame">
+        <div class="thumb-badge"><span class="mini-slash" style="width:5px;height:14px;background:var(--color-volt);transform:skewX(-16deg);display:inline-block;"></span><span data-brand-name>QAB</span></div>
+        <div class="thumb-text">
+          <div class="thumb-headline">HE <span class="accent">BROKE</span> EVERYTHING</div>
+        </div>
+        <div class="thumb-cutout">EXPRESSIVE<br />CUTOUT (45–60% H)<br />+ #FFE600 RIM GLOW</div>
+        <div class="thumb-duration-zone">14:22 (YT DURATION ZONE — KEEP CLEAR)</div>
+      </div>
+    </section>
+
+    <!-- 5. Production Guardrails -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">5. Pacing, Audio &amp; Compliance Guardrails</h2>
+        <span class="section-sub">Standardized across CapCut Shorts &amp; Compilations</span>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>Pacing &amp; Motion</h3>
+          <ul>
+            <li>Hook window: <code>1.0–2.0s</code> cold open or banner</li>
+            <li>Visual beat change every <code>1.5–3.0s</code></li>
+            <li>Reaction zooms: <code>115%–130%</code> snap-in</li>
+            <li>Impact shake: <code>4–8px</code> on yells/fails only</li>
+            <li>Core SFX pack: <code>~20 curated sounds</code></li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h3>Audio Standards</h3>
+          <ul>
+            <li>Export target: <code>-14 LUFS</code> / <code>-1.0 dBTP</code></li>
+            <li>Dialogue / VO: <code>-6 to -12 dB</code></li>
+            <li>SFX hits: <code>-8 to -14 dB</code></li>
+            <li>Music bed: <code>-24 to -30 dB</code> (ducked)</li>
+            <li>Censor heavy slurs / early profanity</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h3>Monetization &amp; Rights</h3>
+          <ul>
+            <li>Check <code>_ops/streamer-permissions.csv</code> first</li>
+            <li>Shorts: mandatory cuts, captions, zooms, framing</li>
+            <li>Shorts VO: recommended on context/drama clips</li>
+            <li>Compilations: <code>MANDATORY</code> full original VO</li>
+            <li>Always display <code>@streamer · PLATFORM</code> badge</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const swatches = [
+      { name: "Obsidian", hex: "#0A0A0E", role: "Canvas & Backdrop", darkText: false },
+      { name: "Charcoal", hex: "#14141C", role: "Cards & Hook Pill", darkText: false },
+      { name: "Elevated", hex: "#1D1D29", role: "Containers & Panels", darkText: false },
+      { name: "Volt Yellow", hex: "#FFE600", role: "Primary Pop / Active Word", darkText: true },
+      { name: "Hot Crimson", hex: "#FF2A54", role: "Reaction / Punchline", darkText: false },
+      { name: "Pure White", hex: "#FFFFFF", role: "Core Typography", darkText: true },
+      { name: "Muted Gray", hex: "#A1A1B5", role: "Metadata / Timestamps", darkText: true },
+      { name: "Twitch Dot", hex: "#9146FF", role: "Credit Pill Dot Only", darkText: false },
+      { name: "Kick Dot", hex: "#53FC18", role: "Credit Pill Dot Only", darkText: true },
+      { name: "YouTube Dot", hex: "#FF0033", role: "Credit Pill Dot Only", darkText: false }
+    ];
+
+    const grid = document.getElementById("swatchGrid");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    swatches.forEach((s) => {
+      const card = document.createElement("div");
+      card.className = "swatch-card";
+      card.innerHTML = `
+        <div class="swatch-color" style="background:${s.hex}; color:${s.darkText ? '#0A0A0E' : '#FFFFFF'}">
+          ${s.hex}
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">${s.name}</div>
+          <div class="swatch-role">${s.role}</div>
+        </div>
+      `;
+      card.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(s.hex); } catch (_) {}
+        showToast(`Copied ${s.hex} (${s.name})`);
+      });
+      grid.appendChild(card);
+    });
+
+    const brandInput = document.getElementById("brandInput");
+    const handleInput = document.getElementById("handleInput");
+
+    brandInput.addEventListener("input", () => {
+      const val = brandInput.value.trim() || "QAB";
+      document.querySelectorAll("[data-brand-name]").forEach((el) => {
+        el.textContent = val.toUpperCase();
+      });
+    });
+
+    handleInput.addEventListener("input", () => {
+      const val = handleInput.value.trim() || "@qabid1";
+      document.querySelectorAll("[data-brand-handle]").forEach((el) => {
+        el.textContent = val;
+      });
+    });
+
+    const toggleBtn = document.getElementById("toggleSafeZones");
+    let safeVisible = false;
+    toggleBtn.addEventListener("click", () => {
+      safeVisible = !safeVisible;
+      document.querySelectorAll(".safezone-overlay").forEach((el) => {
+        el.classList.toggle("visible", safeVisible);
+      });
+      toggleBtn.textContent = safeVisible ? "Hide Safe Zones" : "Show Safe Zones";
+      toggleBtn.classList.toggle("secondary", !safeVisible);
+    });
+
+    function setBeat(html) {
+      document.getElementById("captionBeatDisplay").innerHTML = html;
+    }
+  </script>
+</body>
+</html>

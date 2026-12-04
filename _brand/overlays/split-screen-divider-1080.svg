@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="32" viewBox="0 0 1080 32">
+  <title>Template A Split-Screen Divider Bar (1080px)</title>
+  <rect x="0" y="12" width="1080" height="8" fill="#FFE600"/>
+  <rect x="470" y="4" width="140" height="24" rx="12" fill="#0A0A0E" stroke="#FFE600" stroke-width="2"/>
+  <text x="540" y="21" fill="#FFE600" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="2">QAB</text>
+</svg>
