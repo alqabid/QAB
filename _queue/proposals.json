@@ -1,5 +1,52 @@
 [
   {
+    "id": "prop_mx9ldgbk_e0f4",
+    "createdAt": "2026-12-04T23:05:22.401Z",
+    "status": "PENDING",
+    "format": "clip",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ddcadab-0635-4e2f-ae36-1d1f8e6da3f2/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/RefinedOilyLadiesAllenHuhu-rLDC4bUPcTWR_gWm",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:RefinedOilyLadiesAllenHuhu-rLDC4bUPcTWR_gWm",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/RefinedOilyLadiesAllenHuhu-rLDC4bUPcTWR_gWm",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "guy comes in kai house 😭",
+      "viewCount": 3143,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ddcadab-0635-4e2f-ae36-1d1f8e6da3f2/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Random guy walks into Kai Cenat's house! #shorts",
+      "hookHeadline": "INTRUDER AT KAI CENAT'S HOUSE",
+      "thumbKicker": "LIVE NOW",
+      "thumbHeadline": "RANDOM GUY ENTERS",
+      "thumbPill": "WATCH FULL CLIP",
+      "introVoText": "Wait, did someone just walk inside his house?",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Kai Cenat gets interrupted when a random guy walks right into his house on stream.\n\nCredit: @KAICENAT on Twitch\n\n#kaicenat #twitch #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_mx9k1yjf_277e",
     "createdAt": "2026-12-04T22:28:26.523Z",
     "status": "PUBLISHED",
