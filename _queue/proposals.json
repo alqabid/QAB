@@ -2,7 +2,7 @@
   {
     "id": "prop_mx9d3dfu_b56c",
     "createdAt": "2026-12-04T19:13:35.178Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "clip",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -44,6 +44,7 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "IShowSpeed reacts wildly during an intense gaming moment! Full credit to @ISHOWSPEED on TWITCH.\n\n#ishowspeed #gta #streamer #shorts"
-    }
+    },
+    "rejectedAt": "2026-12-04T19:21:47.031Z"
   }
 ]
