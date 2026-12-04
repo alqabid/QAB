@@ -22,7 +22,6 @@ const state = {
   toastTimer: null,
 };
 
-// UTF-8 safe base64 helpers for GitHub Contents API (supports emojis)
 function decodeBase64Utf8(b64) {
   const clean = b64.replace(/\s+/g, "");
   const bin = atob(clean);
@@ -88,7 +87,7 @@ function showToast(msg, type = "info") {
   clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => {
     el.className = "toast hidden";
-  }, 4500);
+  }, 4000);
 }
 
 function navigateTo(pageName) {
@@ -250,14 +249,14 @@ function computeStepTimingMetrics(steps, run) {
   const defs = [
     {
       key: "queued",
-      title: "1. Runner Queue",
-      desc: "Waiting for Ubuntu cloud runner slot",
+      title: "1. Queue",
+      desc: "Waiting for runner",
       match: () => false,
     },
     {
       key: "setup",
-      title: "2. Environment & AI Models",
-      desc: "Node, Python, Chromium & Whisper cache",
+      title: "2. Setup",
+      desc: "FFmpeg, Node & Whisper",
       match: (name) =>
         name.includes("checkout") ||
         name.includes("setup") ||
@@ -266,14 +265,14 @@ function computeStepTimingMetrics(steps, run) {
     },
     {
       key: "engine",
-      title: "3. Generate Video & Upload",
-      desc: "Clip download, Whisper subtitles, 1080×1920 render & upload",
+      title: "3. Build",
+      desc: "Transcribe, render & upload",
       match: (name) => name.includes("run qab"),
     },
     {
       key: "sync",
-      title: "4. Sync Queue & Calendar",
-      desc: "Save YouTube Shorts link & update dashboard",
+      title: "4. Publish",
+      desc: "Save link to history",
       match: (name) => name.includes("commit") || name.includes("upload rendered"),
     },
   ];
@@ -317,7 +316,6 @@ function computeStepTimingMetrics(steps, run) {
 }
 
 function updateLiveClocks() {
-  // 1. 6h UTC countdown
   const now = new Date();
   const next = new Date(
     Date.UTC(
@@ -338,9 +336,8 @@ function updateLiveClocks() {
 
   document.getElementById("homeCountdown").textContent = clockStr;
   const localStr = next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  document.getElementById("homeNextLocal").textContent = `Next scout ${localStr} local · Tap to scout`;
+  document.getElementById("homeNextLocal").textContent = `At ${localStr} local`;
 
-  // 2. Active tracker clock ticks
   const run = getMatchedTrackRun() || state.activeRun;
   const isTracking = Boolean(state.activeTrack || state.activeRun);
   const banner = document.getElementById("liveBanner");
@@ -404,21 +401,19 @@ function renderHomeStats() {
   document.getElementById("navBadgeCount").className =
     pendingCount > 0 ? "nav-badge-yellow" : "nav-badge-yellow empty";
 
-  document.getElementById("homePendingVal").textContent = `${pendingCount} video${
-    pendingCount === 1 ? "" : "s"
-  }`;
+  document.getElementById("homePendingVal").textContent = `${pendingCount} ready`;
 
   const engineVal = document.getElementById("homeEngineVal");
   const engineSub = document.getElementById("homeEngineSub");
   if (state.activeRun) {
-    engineVal.textContent = state.activeRun.status === "queued" ? "Queued…" : "Generating…";
-    engineSub.textContent = "Tap to watch live timing";
+    engineVal.textContent = state.activeRun.status === "queued" ? "Queued…" : "Building…";
+    engineSub.textContent = "Tap to view timing";
   } else if (state.runs[0]) {
     engineVal.textContent = state.runs[0].conclusion === "success" ? "Ready" : "Check Logs";
     engineSub.textContent = `Last run ${formatRelativeTime(state.runs[0].updated_at)}`;
   } else {
     engineVal.textContent = "Ready";
-    engineSub.textContent = "Tap to view live tracker";
+    engineSub.textContent = "View live status";
   }
 }
 
@@ -429,9 +424,9 @@ function renderProposals() {
   if (pending.length === 0) {
     container.innerHTML = `
       <div class="empty-box">
-        <div><strong>No pending AI video proposals right now.</strong></div>
-        <div>Scout Twitch clips &amp; streamer news so you can preview and approve one.</div>
-        <button type="button" class="pill-btn pill-dark" id="emptyScoutBtn">✨ Pick Category &amp; Scout</button>
+        <div><strong>Queue is empty.</strong></div>
+        <div>Scout new clips or news to review them here before publishing.</div>
+        <button type="button" class="pill-btn pill-dark" id="emptyScoutBtn">Find Clips</button>
       </div>
     `;
     document.getElementById("emptyScoutBtn")?.addEventListener("click", () => navigateTo("create"));
@@ -442,10 +437,10 @@ function renderProposals() {
     .map((p) => {
       const fmt = p.format || "clip";
       const fmtLabel =
-        fmt === "comparison" ? "VS Comparison" : fmt === "news" ? "Streamer News" : "Viral Clip";
+        fmt === "comparison" ? "Comparison" : fmt === "news" ? "News" : "Clip";
       const isSplit = fmt === "comparison" && p.previewImageUrl && p.secondaryPreviewImageUrl;
 
-      let mediaHtml = `<div class="prop-fallback">${escapeHtml(p.streamerName || "QAB")}</div>`;
+      let mediaHtml = `<div class="prop-fallback">${escapeHtml(p.streamerName || "qab")}</div>`;
       if (isSplit) {
         mediaHtml = `
           <img src="${escapeHtml(p.previewImageUrl)}" alt="${escapeHtml(p.streamerName)}" loading="lazy" />
@@ -460,20 +455,20 @@ function renderProposals() {
           ? `${p.streamerName} vs ${p.secondaryStreamerName}`
           : p.streamerName || "Streamer";
       const voVal = fmt === "news" ? p.plan?.newsScript || "" : p.plan?.introVoText || "";
-      const voLabel = fmt === "news" ? "News Anchor Voiceover Script" : "Intro Voiceover Hook";
+      const voLabel = fmt === "news" ? "Script" : "Voiceover";
 
       const links = [];
       if (p.sourceUrl) {
         links.push(
           `<a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${
-            fmt === "news" ? "Read Source Article ↗" : "Watch Source Clip ↗"
+            fmt === "news" ? "Source ↗" : "Watch Clip ↗"
           }</a>`
         );
       }
       if (p.secondarySourceUrl) {
         links.push(
           `<a href="${escapeHtml(p.secondarySourceUrl)}" target="_blank" rel="noopener noreferrer">${
-            fmt === "news" ? "Watch B-Roll ↗" : "Watch Clip 2 ↗"
+            fmt === "news" ? "Background Clip ↗" : "Clip 2 ↗"
           }</a>`
         );
       }
@@ -491,13 +486,13 @@ function renderProposals() {
             </div>
             <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap">${links.join("")}</div>
             <div class="field-wrap">
-              <label>YouTube Title</label>
+              <label>Title</label>
               <input class="prop-title" type="text" maxlength="98" value="${escapeHtml(
                 p.plan?.youtubeTitle || ""
               )}" />
             </div>
             <div class="field-wrap">
-              <label>Thumbnail Poster Headline</label>
+              <label>Cover Text</label>
               <input class="prop-thumb" type="text" maxlength="48" value="${escapeHtml(
                 p.plan?.thumbHeadline || p.plan?.hookHeadline || ""
               )}" />
@@ -508,7 +503,7 @@ function renderProposals() {
             </div>
             <div class="prop-actions">
               <button type="button" class="pill-btn pill-dark approve-btn" data-id="${escapeHtml(p.id)}">
-                Approve &amp; Publish →
+                Publish →
               </button>
               <button type="button" class="pill-btn pill-soft reject-btn" data-id="${escapeHtml(p.id)}">
                 Skip
@@ -538,9 +533,9 @@ function renderTracker() {
   if (!track && !displayRun) {
     body.innerHTML = `
       <div class="empty-box">
-        <div><strong>No video is being tracked right now.</strong></div>
-        <div>Approve a proposal or start scouting a category to track timing live step-by-step.</div>
-        <button type="button" class="pill-btn pill-dark" id="trackerGoCreateBtn">Create or Scout Now</button>
+        <div><strong>No active build right now.</strong></div>
+        <div>Publish a queued Short or start a new one to watch timing live.</div>
+        <button type="button" class="pill-btn pill-dark" id="trackerGoCreateBtn">Create Short</button>
       </div>
     `;
     document.getElementById("trackerGoCreateBtn")?.addEventListener("click", () => navigateTo("create"));
@@ -560,52 +555,51 @@ function renderTracker() {
 
   let pct = 8;
   let statusBadgeHtml = `<span class="tag-pill" style="background:var(--blue-soft);color:var(--blue)">Starting…</span>`;
-  let phaseHint = "Dispatching cloud runner…";
+  let phaseHint = "Starting runner…";
 
   if (isSuccess) {
     pct = 100;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:#166534">Published / Complete ✓</span>`;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:#166534">Done</span>`;
     phaseHint = `Finished in ${formatDuration(elapsedMs)}`;
   } else if (isFailed) {
     pct = 100;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--crimson-soft);color:#b91c1c">Failed (${escapeHtml(
       displayRun.conclusion
     )})</span>`;
-    phaseHint = "Check GitHub Actions log for error details.";
+    phaseHint = "Check GitHub logs for details.";
   } else if (displayRun?.status === "queued") {
     pct = 12;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--yellow-soft);color:#854d0e">Queued…</span>`;
-    phaseHint = "Waiting for GitHub Actions runner to boot…";
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--yellow-soft);color:#854d0e">Queued</span>`;
+    phaseHint = "Waiting for runner…";
   } else if (displayRun?.status === "in_progress") {
     const metrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
     if (metrics[1].status === "active") {
       pct = 28;
-      phaseHint = "Preparing FFmpeg, Python & Whisper dependencies…";
+      phaseHint = "Setting up runner…";
     } else if (metrics[2].status === "active") {
       const ratio = Math.min(0.92, 0.35 + (metrics[2].ms / 1000 / Math.max(45, expectedSec - 25)) * 0.55);
       pct = Math.round(ratio * 100);
       if (track?.action === "propose") {
-        phaseHint = "Scouting Twitch/News & running Whisper transcription…";
+        phaseHint = "Scouting clips and transcribing…";
       } else if (pct < 60) {
-        phaseHint = "Downloading clip, running Whisper & generating Edge-TTS VO…";
+        phaseHint = "Downloading clip and captions…";
       } else if (pct < 86) {
-        phaseHint = "Rendering 1080×1920 Remotion video & custom thumbnail…";
+        phaseHint = "Rendering 1080×1920 video…";
       } else {
-        phaseHint = "Normalizing loudness (-14 LUFS) & uploading to YouTube Shorts…";
+        phaseHint = "Uploading to YouTube Shorts…";
       }
     } else if (metrics[3].status === "active") {
       pct = 94;
-      phaseHint = "Committing updated YouTube link & calendar…";
+      phaseHint = "Saving YouTube link…";
     } else {
       pct = 22;
-      phaseHint = "Running workflow step…";
+      phaseHint = "Running…";
     }
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--blue-soft);color:var(--blue)">Generating Live ●</span>`;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--blue-soft);color:var(--blue)">Running</span>`;
   }
 
   const stepMetrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
-  const titleText =
-    track?.title || displayRun?.display_title || "QAB Automated Short";
+  const titleText = track?.title || displayRun?.display_title || "QAB Short";
   const subTitleText = track
     ? `${(track.format || "auto").toUpperCase()} · ${track.streamerName || "@qabid1"}`
     : `Run #${displayRun?.run_number || ""}`;
@@ -616,7 +610,6 @@ function renderTracker() {
     second: "2-digit",
   });
 
-  // Check if we resolved a published YouTube link
   let publishedUrl = track?.youtubeUrl || "";
   if (isSuccess && !publishedUrl && track?.action !== "propose") {
     const matchedProp = track?.proposalId
@@ -636,7 +629,7 @@ function renderTracker() {
 
   const etaStr = isDone
     ? isSuccess
-      ? "Done ✓"
+      ? "Done"
       : "Stopped"
     : expectedSec - elapsedSec > 10
       ? `~${formatDuration((expectedSec - elapsedSec) * 1000)}`
@@ -651,11 +644,11 @@ function renderTracker() {
         <div>
           ${statusBadgeHtml}
           <h3 class="tracker-video-title">${escapeHtml(titleText)}</h3>
-          <div style="font-size:13px; color:var(--muted)">
-            ${escapeHtml(subTitleText)} · Started at ${escapeHtml(startedClock)}
+          <div style="font-size:12.5px; color:var(--muted)">
+            ${escapeHtml(subTitleText)} · Started ${escapeHtml(startedClock)}
             ${
               displayRun?.html_url
-                ? ` · <a href="${escapeHtml(displayRun.html_url)}" target="_blank" rel="noopener noreferrer">View Live Logs ↗</a>`
+                ? ` · <a href="${escapeHtml(displayRun.html_url)}" target="_blank" rel="noopener noreferrer">Logs ↗</a>`
                 : ""
             }
           </div>
@@ -663,11 +656,11 @@ function renderTracker() {
 
         <div class="tracker-clocks">
           <div class="clock-box">
-            <div class="clock-label">Elapsed Time</div>
+            <div class="clock-label">Elapsed</div>
             <div id="trackerElapsed" class="clock-value mono">${formatDuration(elapsedMs)}</div>
           </div>
           <div class="clock-box">
-            <div class="clock-label">Est. Remaining</div>
+            <div class="clock-label">Est. Left</div>
             <div id="trackerEta" class="clock-value mono" style="color:var(--blue)">${etaStr}</div>
           </div>
         </div>
@@ -690,7 +683,7 @@ function renderTracker() {
                 : st.status === "failed"
                   ? "!"
                   : st.status === "active"
-                    ? "●"
+                    ? "•"
                     : "·";
             const timeLabel = st.ms > 0 ? formatDuration(st.ms) : "--:--";
             return `
@@ -709,22 +702,22 @@ function renderTracker() {
 
       <div class="published-celebration ${showCongrats ? "" : "hidden"}">
         <div>
-          <div style="font-size:16px; font-weight:800">
-            ${isProposeTrack ? "🎉 Proposal Ready for Your Review!" : "🎉 Video Published to @qabid1!"}
+          <div style="font-size:15px; font-weight:800">
+            ${isProposeTrack ? "Queued for review" : "Published to @qabid1"}
           </div>
-          <div style="font-size:13px; color:var(--muted); margin-top:4px">
-            Total cloud time: <span class="mono">${formatDuration(elapsedMs)}</span>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px">
+            Total time: <span class="mono">${formatDuration(elapsedMs)}</span>
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap">
           ${
             isProposeTrack
-              ? `<button type="button" class="pill-btn pill-dark" id="goApprovalsBtn">Review &amp; Approve →</button>`
+              ? `<button type="button" class="pill-btn pill-dark" id="goApprovalsBtn">Open Queue →</button>`
               : publishedUrl
                 ? `<a class="pill-btn pill-dark" href="${escapeHtml(
                     publishedUrl
-                  )}" target="_blank" rel="noopener noreferrer">Watch on YouTube Shorts ↗</a>`
-                : `<a class="pill-btn pill-dark" href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">Open @qabid1 Shorts ↗</a>`
+                  )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
+                : `<a class="pill-btn pill-dark" href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">Open @qabid1 ↗</a>`
           }
         </div>
       </div>
@@ -739,10 +732,10 @@ function renderPublishedHistory() {
   const realRows = state.calendarRows
     .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
     .reverse()
-    .slice(0, 8);
+    .slice(0, 6);
 
   if (realRows.length === 0) {
-    pubEl.innerHTML = `<div class="empty-box">No published Shorts yet.</div>`;
+    pubEl.innerHTML = `<div class="empty-box">No uploaded Shorts yet.</div>`;
   } else {
     pubEl.innerHTML = realRows
       .map(
@@ -752,7 +745,7 @@ function renderPublishedHistory() {
             <div class="row-title">${escapeHtml(r.Streamer)} — ${escapeHtml(r.Title_Hook)}</div>
             <div class="row-sub mono">${escapeHtml(r.Format)} · ${escapeHtml(r.Publish_Date || "")}</div>
           </div>
-          <a class="pill-btn pill-soft" style="padding:7px 12px;font-size:12px" href="${escapeHtml(
+          <a class="pill-btn pill-soft" style="padding:6px 12px;font-size:12px" href="${escapeHtml(
             r.YouTube_URL
           )}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
         </div>
@@ -763,10 +756,10 @@ function renderPublishedHistory() {
 
   const runsEl = document.getElementById("runsList");
   if (state.runs.length === 0) {
-    runsEl.innerHTML = `<div class="empty-box">No cloud runs yet.</div>`;
+    runsEl.innerHTML = `<div class="empty-box">No recent runs yet.</div>`;
   } else {
     runsEl.innerHTML = state.runs
-      .slice(0, 8)
+      .slice(0, 6)
       .map((r) => {
         const startTs = Date.parse(r.run_started_at || r.created_at);
         const endTs = Date.parse(r.updated_at || r.created_at);
@@ -782,13 +775,13 @@ function renderPublishedHistory() {
           <div class="row-item">
             <div class="row-main">
               <div class="row-title">
-                <span style="color:${color}">●</span> ${escapeHtml(r.display_title || r.name)}
+                <span style="color:${color}">•</span> ${escapeHtml(r.display_title || r.name)}
               </div>
               <div class="row-sub mono">#${r.run_number} · ${dur} · ${escapeHtml(
           formatRelativeTime(r.created_at)
         )}</div>
             </div>
-            <a class="pill-btn pill-soft" style="padding:7px 12px;font-size:12px" href="${escapeHtml(
+            <a class="pill-btn pill-soft" style="padding:6px 12px;font-size:12px" href="${escapeHtml(
               r.html_url
             )}" target="_blank" rel="noopener noreferrer">Logs ↗</a>
           </div>
@@ -831,7 +824,6 @@ async function refreshAll() {
       state.activeJobSteps = [];
     }
 
-    // Update persistent tracker status if its matched run just finished
     if (state.activeTrack && matchedRun && matchedRun.status === "completed") {
       if (state.activeTrack.status !== "completed" && state.activeTrack.status !== "failed") {
         state.activeTrack.status =
@@ -841,9 +833,9 @@ async function refreshAll() {
         showToast(
           matchedRun.conclusion === "success"
             ? state.activeTrack.action === "propose"
-              ? "Proposal is ready for your approval!"
-              : "Video published live to @qabid1!"
-            : "Cloud run ended with an error. Check logs.",
+              ? "Ready in Queue."
+              : "Published to @qabid1."
+            : "Run stopped with an error.",
           matchedRun.conclusion === "success" ? "success" : "error"
         );
       }
@@ -874,7 +866,7 @@ function scheduleNextPoll() {
 function requireToken() {
   if (!getToken()) {
     openTokenModal();
-    showToast("Connect your GitHub token first.", "error");
+    showToast("Connect GitHub first.", "error");
     return false;
   }
   return true;
@@ -931,13 +923,13 @@ async function handleApproveProposal(proposalId) {
 
     navigateTo("tracker");
     renderTracker();
-    showToast("Approved! Tracking live until published on YouTube.", "success");
+    showToast("Publishing started — tracking live.", "success");
     setTimeout(refreshAll, 2500);
   } catch (err) {
-    showToast(`Failed to approve: ${err.message}`, "error");
+    showToast(`Failed: ${err.message}`, "error");
     if (btn) {
       btn.disabled = false;
-      btn.textContent = "Approve & Publish →";
+      btn.textContent = "Publish →";
     }
   }
 }
@@ -967,7 +959,7 @@ async function handleRejectProposal(proposalId) {
         branch: CONFIG.branch,
       }),
     });
-    showToast("Skipped proposal.", "success");
+    showToast("Skipped.", "success");
     await refreshAll();
   } catch (err) {
     showToast(`Skip failed: ${err.message}`, "error");
@@ -996,7 +988,7 @@ function bindEvents() {
   document.getElementById("closeModalBtn").addEventListener("click", closeTokenModal);
   document.getElementById("refreshBtn").addEventListener("click", () => {
     refreshAll();
-    showToast("Synced with GitHub.", "info");
+    showToast("Refreshed.", "info");
   });
 
   document.getElementById("saveTokenBtn").addEventListener("click", async () => {
@@ -1004,14 +996,14 @@ function bindEvents() {
     renderConnectionState();
     closeTokenModal();
     await refreshAll();
-    showToast("Connected!", "success");
+    showToast("Connected.", "success");
   });
 
   document.getElementById("disconnectTokenBtn").addEventListener("click", () => {
     setToken("");
     renderConnectionState();
     closeTokenModal();
-    showToast("Token removed from this browser.", "info");
+    showToast("Disconnected.", "info");
   });
 
   document.querySelectorAll(".cat-card").forEach((card) => {
@@ -1036,8 +1028,8 @@ function bindEvents() {
           id: `trk_${Date.now()}`,
           action: "propose",
           format: state.selectedFormat,
-          title: `Scouting ${state.selectedFormat.toUpperCase()} Proposals`,
-          streamerName: "Twitch Clips & News",
+          title: `Finding ${state.selectedFormat.toUpperCase()} Clips`,
+          streamerName: "Twitch & News",
           proposalId: "",
           dispatchedAtMs: Date.now(),
           matchedRunId: null,
@@ -1047,11 +1039,11 @@ function bindEvents() {
         });
         navigateTo("tracker");
         renderTracker();
-        showToast("Scouting started — tracking live!", "success");
+        showToast("Scouting started.", "success");
         setTimeout(refreshAll, 2500);
       }
     } catch (err) {
-      showToast(`Scout failed: ${err.message}`, "error");
+      showToast(`Failed: ${err.message}`, "error");
     } finally {
       btn.disabled = false;
     }
@@ -1071,7 +1063,7 @@ function bindEvents() {
           id: `trk_${Date.now()}`,
           action: "live",
           format: state.selectedFormat,
-          title: `Quick Auto-Publish (${state.selectedFormat.toUpperCase()})`,
+          title: `Direct Publish (${state.selectedFormat.toUpperCase()})`,
           streamerName: "@qabid1",
           proposalId: "",
           dispatchedAtMs: Date.now(),
@@ -1082,11 +1074,11 @@ function bindEvents() {
         });
         navigateTo("tracker");
         renderTracker();
-        showToast("Quick Publish started — tracking live!", "success");
+        showToast("Publish started.", "success");
         setTimeout(refreshAll, 2500);
       }
     } catch (err) {
-      showToast(`Quick Publish failed: ${err.message}`, "error");
+      showToast(`Failed: ${err.message}`, "error");
     } finally {
       btn.disabled = false;
     }
@@ -1096,7 +1088,7 @@ function bindEvents() {
     saveActiveTrack(null);
     renderTracker();
     updateLiveClocks();
-    showToast("Tracker cleared.", "info");
+    showToast("Reset.", "info");
   });
 }
 

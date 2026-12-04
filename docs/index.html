@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>qab — Viral Shorts Studio</title>
+    <title>qab — Shorts Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,7 +15,7 @@
   <body>
     <div class="outer-wrap">
       <div class="app-sheet">
-        <!-- Clean Minimal Top Navbar -->
+        <!-- Navbar -->
         <header class="topbar">
           <button type="button" class="brand-link" data-nav="home">
             <span class="brand-bubble"></span>
@@ -26,19 +26,22 @@
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
             <button type="button" class="nav-btn" data-nav="create">Create</button>
             <button type="button" class="nav-btn" data-nav="approvals">
-              Approvals
+              Queue
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
             </button>
             <button type="button" class="nav-btn" data-nav="tracker">
               <span id="navLiveDot" class="nav-live-dot"></span>
-              Tracker
+              Status
             </button>
-            <button type="button" class="nav-btn" data-nav="published">Published</button>
+            <button type="button" class="nav-btn" data-nav="published">History</button>
           </nav>
 
           <div class="topbar-right">
-            <button id="refreshBtn" type="button" class="pill-btn pill-soft" title="Refresh">
-              ↻
+            <button id="refreshBtn" type="button" class="pill-btn pill-soft" title="Refresh" aria-label="Refresh">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
             </button>
             <button id="connectBtn" type="button" class="pill-btn pill-outline">
               Connect
@@ -46,38 +49,53 @@
           </div>
         </header>
 
-        <!-- Persistent Active Generation Banner (when on other pages) -->
+        <!-- Active Job Mini-Banner -->
         <div id="liveBanner" class="live-banner hidden">
           <div class="live-banner-left">
             <span class="nav-live-dot active"></span>
-            <span id="liveBannerText">Video generating in cloud runner...</span>
+            <span id="liveBannerText">Video generating…</span>
             <span id="liveBannerClock" class="mono" style="color: var(--blue)">00:00</span>
           </div>
-          <button type="button" class="pill-btn pill-dark" style="padding: 7px 14px; font-size: 12px" data-nav="tracker">
-            Track Progress →
+          <button type="button" class="pill-btn pill-dark" style="padding: 6px 13px; font-size: 12px" data-nav="tracker">
+            View Timing →
           </button>
         </div>
 
         <!-- PAGE 1: HOME -->
         <main id="page-home" class="page active">
           <div class="hero-wrap">
-            <span class="sparkle" style="top: 12%; left: 6%; color: #54c976">✦</span>
-            <span class="sparkle" style="top: 16%; right: 8%; color: #ffd43b">✦</span>
-            <span class="sparkle" style="bottom: 18%; left: 10%; color: #3b6bff">✦</span>
-            <span class="sparkle" style="bottom: 22%; right: 12%; color: #60a5fa">✦</span>
+            <svg class="diamond" style="top: 14%; left: 6%" width="18" height="18" viewBox="0 0 24 24" fill="#54C976">
+              <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" />
+            </svg>
+            <svg class="diamond" style="bottom: 22%; right: 8%" width="16" height="16" viewBox="0 0 24 24" fill="#FFD43B">
+              <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" />
+            </svg>
 
             <h1 class="hero-headline">
               <span class="hero-line">
                 <span>bring</span>
-                <span class="toy-circle-green">→</span>
+                <span class="toy-circle-green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
                 <span class="toy-pill-gradient">
-                  <span class="toy-knob">🎬</span>
-                  <span class="toy-emoji-circle">😄</span>
+                  <span class="toy-knob">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                    </svg>
+                  </span>
+                  <span class="toy-accent-circle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M6 12v-1M10 15V9M14 17V7M18 13v-2"></path>
+                    </svg>
+                  </span>
                 </span>
               </span>
               <span class="hero-line">
                 <span class="toy-circle-yellow">
-                  <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--blue)"></span>
+                  <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--blue)"></span>
                 </span>
                 <span>viral clips</span>
                 <span class="toy-slider-track">
@@ -93,7 +111,7 @@
             </h1>
 
             <p class="hero-sub">
-              QAB scouts Twitch clips &amp; breaking streamer news automatically, sends previews for your tap to confirm, and tracks publishing straight to YouTube Shorts.
+              Pick a format, confirm the cut, and publish to @qabid1.
             </p>
 
             <div class="hero-cta-stack">
@@ -101,134 +119,142 @@
                 Create a Short
               </button>
               <button type="button" class="text-link-cta" data-nav="approvals">
-                Review pending approvals
+                Review queue
               </button>
             </div>
           </div>
 
           <div class="home-metrics">
             <div class="mini-stat" data-nav="create">
-              <div class="mini-stat-label">Next Auto-Scout</div>
+              <div class="mini-stat-label">Next Scout</div>
               <div id="homeCountdown" class="mini-stat-val mono">--:--:--</div>
-              <div id="homeNextLocal" class="mini-stat-sub">Every 6h UTC · Tap to scout now</div>
+              <div id="homeNextLocal" class="mini-stat-sub">Every 6h UTC</div>
             </div>
             <div class="mini-stat" data-nav="approvals">
-              <div class="mini-stat-label">Waiting For Approval</div>
-              <div id="homePendingVal" class="mini-stat-val">0 videos</div>
-              <div class="mini-stat-sub">Nothing posts until you approve</div>
+              <div class="mini-stat-label">Queue</div>
+              <div id="homePendingVal" class="mini-stat-val">0 ready</div>
+              <div class="mini-stat-sub">Confirms before publish</div>
             </div>
             <div class="mini-stat" data-nav="tracker">
-              <div class="mini-stat-label">Live Engine</div>
+              <div class="mini-stat-label">Live Status</div>
               <div id="homeEngineVal" class="mini-stat-val">Ready</div>
-              <div id="homeEngineSub" class="mini-stat-sub">Tap to view live tracker</div>
+              <div id="homeEngineSub" class="mini-stat-sub">View build timing</div>
             </div>
           </div>
         </main>
 
-        <!-- PAGE 2: CREATE / PICK CATEGORY -->
+        <!-- PAGE 2: CREATE -->
         <section id="page-create" class="page">
           <div class="page-head">
             <div>
-              <h2 class="page-title">Pick Video Category</h2>
-              <p class="page-desc">
-                Choose what type of Short to generate — you'll track every step live right away.
-              </p>
+              <h2 class="page-title">New Short</h2>
+              <p class="page-desc">Pick a format to start.</p>
             </div>
           </div>
 
           <div id="categoryGrid" class="cat-grid">
             <button type="button" class="cat-card selected" data-format="auto">
-              <span class="cat-icon-circle" style="background: var(--yellow-soft)">⚡</span>
+              <span class="cat-icon-circle" style="background: var(--yellow-soft)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </span>
               <div>
                 <div class="cat-title">Auto Mix</div>
-                <div class="cat-sub">
-                  Scouts 1 Viral Clip, 1 VS Comparison &amp; 1 Streamer News story for you to pick.
-                </div>
+                <div class="cat-sub">Clip, comparison, and news together.</div>
               </div>
             </button>
 
             <button type="button" class="cat-card" data-format="clip">
-              <span class="cat-icon-circle" style="background: var(--blue-soft)">🎬</span>
+              <span class="cat-icon-circle" style="background: var(--blue-soft)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+              </span>
               <div>
-                <div class="cat-title">Viral Clip</div>
-                <div class="cat-sub">
-                  Clean 2-panel split-screen with Intro VO → Whoosh → full-volume streamer clip.
-                </div>
+                <div class="cat-title">Clip</div>
+                <div class="cat-sub">2-panel split with voiceover intro.</div>
               </div>
             </button>
 
             <button type="button" class="cat-card" data-format="comparison">
-              <span class="cat-icon-circle" style="background: var(--purple-soft)">⚔️</span>
+              <span class="cat-icon-circle" style="background: var(--purple-soft)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                </svg>
+              </span>
               <div>
-                <div class="cat-title">VS Comparison</div>
-                <div class="cat-sub">
-                  Pits two separate streamers head-to-head with 50/50 split commentary &amp; vote outro.
-                </div>
+                <div class="cat-title">Comparison</div>
+                <div class="cat-sub">Two streamers side-by-side.</div>
               </div>
             </button>
 
             <button type="button" class="cat-card" data-format="news">
-              <span class="cat-icon-circle" style="background: var(--crimson-soft)">📰</span>
+              <span class="cat-icon-circle" style="background: var(--crimson-soft)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                  <line x1="10" y1="6" x2="18" y2="6"></line>
+                  <line x1="10" y1="10" x2="18" y2="10"></line>
+                  <line x1="10" y1="14" x2="14" y2="14"></line>
+                </svg>
+              </span>
               <div>
-                <div class="cat-title">Streamer News</div>
-                <div class="cat-sub">
-                  Breaking Google News headlines voiced cleanly over matching Twitch B-roll &amp; beat.
-                </div>
+                <div class="cat-title">News</div>
+                <div class="cat-sub">Breaking headlines over stream footage.</div>
               </div>
             </button>
           </div>
 
           <div class="action-bar">
             <button id="scoutProposeBtn" type="button" class="pill-btn pill-dark">
-              ✨ Scout &amp; Send Proposal (~45s)
+              Find &amp; Queue (~45s)
             </button>
             <button id="quickPublishBtn" type="button" class="pill-btn pill-outline">
-              🚀 Quick Publish Now (Skip Confirm)
+              Publish Directly
             </button>
           </div>
         </section>
 
-        <!-- PAGE 3: APPROVALS -->
+        <!-- PAGE 3: QUEUE (APPROVALS) -->
         <section id="page-approvals" class="page">
           <div class="page-head">
             <div>
-              <h2 class="page-title">Confirm Before Publish</h2>
-              <p class="page-desc">
-                Edit Title, Poster Headline, or Script inline — tapping Approve opens the Live Tracker until it publishes.
-              </p>
+              <h2 class="page-title">Queue</h2>
+              <p class="page-desc">Review and publish.</p>
             </div>
             <button type="button" class="pill-btn pill-soft" data-nav="create">
-              + Scout More
+              + Find More
             </button>
           </div>
 
           <div id="proposalsContainer"></div>
         </section>
 
-        <!-- PAGE 4: LIVE GENERATION & PUBLISH TRACKER -->
+        <!-- PAGE 4: LIVE STATUS TRACKER -->
         <section id="page-tracker" class="page">
           <div class="page-head">
             <div>
-              <h2 class="page-title">Live Generation Tracker</h2>
-              <p class="page-desc">
-                Real-time timing &amp; build stages from your approval all the way to YouTube Shorts live.
-              </p>
+              <h2 class="page-title">Live Status</h2>
+              <p class="page-desc">Timing from approval to YouTube Shorts live.</p>
             </div>
             <button id="clearTrackerBtn" type="button" class="pill-btn pill-soft">
-              Reset Tracker
+              Reset
             </button>
           </div>
 
           <div id="trackerBody"></div>
         </section>
 
-        <!-- PAGE 5: PUBLISHED HISTORY -->
+        <!-- PAGE 5: HISTORY -->
         <section id="page-published" class="page">
           <div class="page-head">
             <div>
-              <h2 class="page-title">Published Shorts &amp; Timings</h2>
+              <h2 class="page-title">History</h2>
               <p class="page-desc">
-                Every live upload on <a href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">@qabid1</a> plus cloud run durations.
+                Recent uploads on <a href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">@qabid1</a> and run timings.
               </p>
             </div>
           </div>
@@ -236,7 +262,7 @@
           <div class="history-cols">
             <div class="panel-box">
               <div class="panel-head">
-                <h3>YouTube Shorts Uploaded</h3>
+                <h3>Uploaded Shorts</h3>
                 <a href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 12px">@qabid1 ↗</a>
               </div>
               <div id="publishedList" class="row-stack"></div>
@@ -244,7 +270,7 @@
 
             <div class="panel-box">
               <div class="panel-head">
-                <h3>Recent Cloud Run Timings</h3>
+                <h3>Run Timings</h3>
                 <a href="https://github.com/alqabid/QAB/actions" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 12px">Actions ↗</a>
               </div>
               <div id="runsList" class="row-stack"></div>
@@ -256,28 +282,41 @@
 
     <!-- Mobile Sticky Bottom Tab Bar -->
     <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <button type="button" class="nav-btn active" data-nav="home">🏠<span>Home</span></button>
-      <button type="button" class="nav-btn" data-nav="create">✨<span>Create</span></button>
-      <button type="button" class="nav-btn" data-nav="approvals">
-        ✅<span>Approve</span>
+      <button type="button" class="nav-btn active" data-nav="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span>Home</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="tracker">⏱️<span>Track</span></button>
-      <button type="button" class="nav-btn" data-nav="published">📺<span>Shorts</span></button>
+      <button type="button" class="nav-btn" data-nav="create">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>Create</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="approvals">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Queue</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="tracker">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Status</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="published">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        <span>History</span>
+      </button>
     </nav>
 
     <!-- GitHub Token Modal -->
     <div id="tokenModal" class="modal-backdrop hidden">
       <div class="modal-card">
-        <h2>Connect to GitHub</h2>
+        <h2>Connect GitHub</h2>
         <p style="font-size: 13px; color: var(--muted); margin: 0">
-          Saved only in this browser (<span class="mono">localStorage</span>) so your phone &amp; PC can start runs and publish approved Shorts.
+          Stored in this browser (<span class="mono">localStorage</span>) to start builds and publish approved Shorts.
         </p>
         <ol class="modal-steps">
           <li>
-            Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Tokens ↗</a>
+            Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained Tokens ↗</a>
           </li>
           <li>Select <strong>Only select repositories → alqabid/QAB</strong>.</li>
-          <li>Set <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>, then paste below.</li>
+          <li>Allow <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>, then paste below.</li>
         </ol>
         <div class="field-wrap">
           <label for="tokenInput">Personal Access Token</label>
@@ -286,7 +325,7 @@
         <div class="modal-actions">
           <button id="disconnectTokenBtn" type="button" class="pill-btn pill-danger">Disconnect</button>
           <button id="closeModalBtn" type="button" class="pill-btn pill-soft">Cancel</button>
-          <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save &amp; Connect</button>
+          <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save</button>
         </div>
       </div>
     </div>
