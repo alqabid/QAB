@@ -76,7 +76,14 @@ Style rules:
     }
     return peakFramePath;
   } catch (err) {
-    console.warn("[THUMB] Gemini image stylization skipped, using cinematic graded frame:", err.message);
+    const msg = String(err?.message || err);
+    if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("quota")) {
+      console.warn(
+        "[THUMB] Gemini image stylization skipped (free-tier quota/billing required); using cinematic graded peak frame."
+      );
+    } else {
+      console.warn("[THUMB] Gemini image stylization skipped, using cinematic graded frame:", msg);
+    }
     return peakFramePath;
   }
 }

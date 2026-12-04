@@ -28,8 +28,11 @@ export async function renderShortProject({
   const clippedSec = Math.min(58, Math.max(4, mediaInfo.durationSec || 8));
   const durationInFrames = Math.round(clippedSec * fps);
 
-  // Stage files under automation/public/work/<projectId> so Remotion staticFile() serves them
-  const publicStageDir = path.join(PATHS.publicWorkDir, projectId);
+  const serveUrl = await getBundleUrl();
+
+  // Stage directly inside the active Remotion bundle's public/work/<projectId>
+  // so multi-post runs (Video #2, #3, ...) resolve staticFile() without 404s
+  const publicStageDir = path.join(serveUrl, "public", "work", projectId);
   fs.mkdirSync(publicStageDir, { recursive: true });
 
   const stagedClipName = "source.mp4";
@@ -78,7 +81,6 @@ export async function renderShortProject({
     introVoDurationFrames,
   };
 
-  const serveUrl = await getBundleUrl();
   const composition = await selectComposition({
     serveUrl,
     id: "QabShort",

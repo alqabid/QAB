@@ -128,8 +128,9 @@ Platform: ${candidate.platform}
 Original title: ${candidate.title}
 Transcript: ${fullTranscript || "(no dialogue detected)"}`;
 
+    const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: textModel,
       contents: prompt,
     });
 

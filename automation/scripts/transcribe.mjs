@@ -173,14 +173,32 @@ export async function transcribeClip(videoPath, workDir) {
 
   const words = [];
   for (const item of captions) {
-    const cleaned = String(item.text || "")
-      .replace(/\[.*?\]/g, "")
-      .trim();
-    if (!cleaned) continue;
-    const parts = cleaned.split(/\s+/).filter(Boolean);
+    const raw = String(item.text || "").replace(/\[.*?\]/g, "");
+    const startsNewWord = /^\s/.test(raw);
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed === "-") continue;
+
+    // Merge Whisper subword fragments (e.g. "B" + "itch", "let" + "'s", "Che" + "t")
+    if (!startsNewWord && words.length > 0) {
+      const prev = words[words.length - 1];
+      prev.endMs = Math.max(prev.endMs, item.endMs);
+      if (/^[.,;:]+$/.test(trimmed)) {
+        continue;
+      }
+      if (/^[!?]+$/.test(trimmed)) {
+        prev.text = `${prev.text}${trimmed}`;
+        continue;
+      }
+      prev.text = `${prev.text}${trimmed}`;
+      continue;
+    }
+
+    const parts = trimmed.split(/\s+/).filter(Boolean);
     if (parts.length === 1) {
+      const cleanToken = parts[0].replace(/[.,]+$/g, "");
+      if (!cleanToken || cleanToken === "-") continue;
       words.push({
-        text: parts[0],
+        text: cleanToken,
         startMs: item.startMs,
         endMs: Math.max(item.startMs + 120, item.endMs),
       });
@@ -188,8 +206,10 @@ export async function transcribeClip(videoPath, workDir) {
       const span = Math.max(180, item.endMs - item.startMs);
       const step = Math.floor(span / parts.length);
       parts.forEach((p, idx) => {
+        const cleanToken = p.replace(/[.,]+$/g, "");
+        if (!cleanToken || cleanToken === "-") return;
         words.push({
-          text: p,
+          text: cleanToken,
           startMs: item.startMs + idx * step,
           endMs:
             idx === parts.length - 1
@@ -200,8 +220,13 @@ export async function transcribeClip(videoPath, workDir) {
     }
   }
 
+  for (const w of words) {
+    w.text = w.text.replace(/[.,]+$/g, "");
+  }
+  const cleanWords = words.filter((w) => w.text.length > 0);
+
   return {
-    words,
-    fullTranscript: words.map((w) => w.text).join(" "),
+    words: cleanWords,
+    fullTranscript: cleanWords.map((w) => w.text).join(" "),
   };
 }
