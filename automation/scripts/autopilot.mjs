@@ -745,7 +745,7 @@ async function buildNewsJob(newsItem, brollList, tempRoot, planOverrides = null)
     mediaFiles,
     segments,
     whooshFrames,
-    musicSrc: direction.musicTrack || "audio/beat-tension.mp3",
+    musicSrc: direction.musicTrack || undefined,
     musicBaseVolume: 0.11,
     continuousVoRel,
     globalCaptions: direction.newsVo?.captions || [],

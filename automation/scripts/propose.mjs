@@ -359,7 +359,7 @@ async function main() {
               bridgeVoText: "",
               outroVoText: "",
               template: "split",
-              needsMusic: true,
+              needsMusic: false,
               youtubeDescription: dir.youtubeDescription,
             },
           });
@@ -408,7 +408,7 @@ async function main() {
                 outroVoText: dir.outroVoText,
                 newsScript: "",
                 template: "split",
-                needsMusic: true,
+                needsMusic: false,
                 youtubeDescription: dir.youtubeDescription,
               },
             });
@@ -455,7 +455,7 @@ async function main() {
               outroVoText: "",
               newsScript: "",
               template: dir.template || "split",
-              needsMusic: Boolean(dir.needsMusic),
+              needsMusic: false,
               youtubeDescription: dir.youtubeDescription,
             },
           });

@@ -1,9 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
-import { commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
+import { PATHS, commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
 import { validateDirectionAuthenticity } from "./authenticity.mjs";
 import { transcribeClip } from "./transcribe.mjs";
+
+/**
+ * Picks an optional real user-supplied MP3/WAV/M4A track from
+ * automation/public/audio/music/ when available, or returns undefined
+ * so generated Shorts never fall back to synthetic beeping audio.
+ */
+function pickCustomMusicTrack() {
+  const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+  if (!fs.existsSync(musicDir)) return undefined;
+  const tracks = fs
+    .readdirSync(musicDir)
+    .filter((f) => /\.(mp3|wav|m4a)$/i.test(f) && !f.startsWith("."))
+    .sort();
+  if (tracks.length === 0) return undefined;
+  const chosen = tracks[Math.floor(Math.random() * tracks.length)];
+  return `audio/music/${chosen}`;
+}
 
 const POWER_WORDS = new Set([
   "NO",
@@ -365,7 +382,7 @@ export async function directShort(
     ...direction,
     captions,
     voResult,
-    musicTrack: useMusic ? "audio/beat-hype.mp3" : undefined,
+    musicTrack: useMusic ? pickCustomMusicTrack() : undefined,
   };
 }
 
@@ -516,7 +533,7 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
     outroVo,
     captionsA: buildCaptionPages(transcriptA.words, dir.crimsonWords),
     captionsB: buildCaptionPages(transcriptB.words, dir.crimsonWords),
-    musicTrack: "audio/beat-hype.mp3",
+    musicTrack: pickCustomMusicTrack(),
   };
 }
 
@@ -651,6 +668,6 @@ Snippet: ${newsItem.summary || "(none)"}`;
   return {
     ...dir,
     newsVo,
-    musicTrack: "audio/beat-tension.mp3",
+    musicTrack: pickCustomMusicTrack(),
   };
 }
