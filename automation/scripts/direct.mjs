@@ -33,7 +33,7 @@ const POWER_WORDS = new Set([
   "SHOCKING",
 ]);
 
-function buildThumbHeadlineWords(text) {
+export function buildThumbHeadlineWords(text) {
   const words = String(text || "BRO REALLY LOST IT")
     .replace(/[^\w\s'!?-]/g, "")
     .trim()
@@ -222,6 +222,7 @@ function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
     template,
     needsMusic,
     thumbKicker: `${candidate.streamerName.toUpperCase()} LIVE`,
+    thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 5).join(" "),
     thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
     thumbPill: "WATCH MOMENT",
     thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
@@ -286,6 +287,9 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
       needsMusic:
         typeof parsed.needsMusic === "boolean" ? parsed.needsMusic : fallback.needsMusic,
       thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+      thumbHeadlineText: parsed.thumbHeadline
+        ? String(parsed.thumbHeadline).toUpperCase().slice(0, 48)
+        : fallback.thumbHeadlineText,
       thumbHeadlineWords: parsed.thumbHeadline
         ? buildThumbHeadlineWords(parsed.thumbHeadline)
         : fallback.thumbHeadlineWords,
@@ -301,16 +305,32 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
   }
 }
 
-export async function directShort(candidate, transcriptResult, workDir, audioStats = null) {
-  const direction = await generateGeminiClipDirection(
-    candidate,
-    transcriptResult.fullTranscript,
-    audioStats
-  );
+export async function directShort(
+  candidate,
+  transcriptResult,
+  workDir,
+  audioStats = null,
+  options = {}
+) {
+  const { skipVoSynthesis = false, planOverrides = null } = options;
+  let direction = planOverrides
+    ? {
+        ...buildFallbackClipDirection(candidate, transcriptResult.fullTranscript, audioStats),
+        ...planOverrides,
+      }
+    : await generateGeminiClipDirection(
+        candidate,
+        transcriptResult.fullTranscript,
+        audioStats
+      );
+  if (planOverrides?.thumbHeadline) {
+    direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
+    direction.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+  }
   const captions = buildCaptionPages(transcriptResult.words, direction.crimsonWords);
 
   let voResult = null;
-  if (isVoEnabled()) {
+  if (!skipVoSynthesis && isVoEnabled()) {
     voResult = await synthesizeVoWithCaptions(
       direction.introVoText,
       path.join(workDir, "intro-vo.mp3"),
@@ -345,6 +365,7 @@ function buildFallbackComparisonDirection(candA, candB) {
     outroVoText: `Who won this one? Drop ${nameA} or ${nameB} in the comments.`,
     crimsonWords: Array.from(POWER_WORDS),
     thumbKicker: "STREAMER SHOWDOWN",
+    thumbHeadlineText: `${nameA} VS ${nameB}`.toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
     thumbPill: "VOTE IN COMMENTS",
     thumbScenePrompt: `Split dramatic portrait showdown comparing ${nameA} on top and ${nameB} on bottom, intense lighting`,
@@ -362,12 +383,20 @@ function buildFallbackComparisonDirection(candA, candB) {
   };
 }
 
-export async function directComparisonShort(candA, transcriptA, candB, transcriptB, workDir) {
+export async function directComparisonShort(
+  candA,
+  transcriptA,
+  candB,
+  transcriptB,
+  workDir,
+  options = {}
+) {
+  const { skipVoSynthesis = false, planOverrides = null } = options;
   const fallback = buildFallbackComparisonDirection(candA, candB);
-  let dir = fallback;
+  let dir = planOverrides ? { ...fallback, ...planOverrides } : fallback;
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (apiKey) {
+  if (!planOverrides && apiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are the creative director for QAB (@qabid1). We are making a 2-streamer comparison/VS YouTube Short pitting ${candA.streamerName} vs ${candB.streamerName}.
@@ -399,6 +428,9 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
           ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
           : fallback.crimsonWords,
         thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+        thumbHeadlineText: parsed.thumbHeadline
+          ? String(parsed.thumbHeadline).toUpperCase().slice(0, 48)
+          : fallback.thumbHeadlineText,
         thumbHeadlineWords: parsed.thumbHeadline
           ? buildThumbHeadlineWords(parsed.thumbHeadline)
           : fallback.thumbHeadlineWords,
@@ -413,30 +445,41 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
     }
   }
 
-  const introVo = await synthesizeVoWithCaptions(
-    dir.introVoText,
-    path.join(workDir, "intro-vo.mp3"),
-    workDir,
-    "comp-intro",
-    dir.crimsonWords,
-    "+10%"
-  );
-  const bridgeVo = await synthesizeVoWithCaptions(
-    dir.bridgeVoText,
-    path.join(workDir, "bridge-vo.mp3"),
-    workDir,
-    "comp-bridge",
-    dir.crimsonWords,
-    "+12%"
-  );
-  const outroVo = await synthesizeVoWithCaptions(
-    dir.outroVoText,
-    path.join(workDir, "outro-vo.mp3"),
-    workDir,
-    "comp-outro",
-    dir.crimsonWords,
-    "+10%"
-  );
+  if (planOverrides?.thumbHeadline) {
+    dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
+    dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+  }
+
+  const introVo = skipVoSynthesis
+    ? null
+    : await synthesizeVoWithCaptions(
+        dir.introVoText,
+        path.join(workDir, "intro-vo.mp3"),
+        workDir,
+        "comp-intro",
+        dir.crimsonWords,
+        "+10%"
+      );
+  const bridgeVo = skipVoSynthesis
+    ? null
+    : await synthesizeVoWithCaptions(
+        dir.bridgeVoText,
+        path.join(workDir, "bridge-vo.mp3"),
+        workDir,
+        "comp-bridge",
+        dir.crimsonWords,
+        "+12%"
+      );
+  const outroVo = skipVoSynthesis
+    ? null
+    : await synthesizeVoWithCaptions(
+        dir.outroVoText,
+        path.join(workDir, "outro-vo.mp3"),
+        workDir,
+        "comp-outro",
+        dir.crimsonWords,
+        "+10%"
+      );
 
   return {
     ...dir,
@@ -469,6 +512,7 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
     newsScript,
     crimsonWords: [...Array.from(POWER_WORDS), newsItem.streamerName.toUpperCase()],
     thumbKicker: "BREAKING NEWS",
+    thumbHeadlineText: (shortWords || `${newsItem.streamerName} NEWS`).toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(shortWords || `${newsItem.streamerName} NEWS`),
     thumbPill: "FULL STORY",
     thumbScenePrompt: `Dramatic breaking-news portrait of streamer ${newsItem.streamerName} with intense rim lighting`,
@@ -488,12 +532,18 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
   };
 }
 
-export async function directNewsShort(newsItem, workDir, brollStreamers = []) {
+export async function directNewsShort(
+  newsItem,
+  workDir,
+  brollStreamers = [],
+  options = {}
+) {
+  const { skipVoSynthesis = false, planOverrides = null } = options;
   const fallback = buildFallbackNewsDirection(newsItem, brollStreamers);
-  let dir = fallback;
+  let dir = planOverrides ? { ...fallback, ...planOverrides } : fallback;
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (apiKey) {
+  if (!planOverrides && apiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are a fast-paced streamer news anchor & scriptwriter for QAB (@qabid1).
@@ -526,6 +576,9 @@ Snippet: ${newsItem.summary || "(none)"}`;
           ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
           : fallback.crimsonWords,
         thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+        thumbHeadlineText: parsed.thumbHeadline
+          ? String(parsed.thumbHeadline).toUpperCase().slice(0, 48)
+          : fallback.thumbHeadlineText,
         thumbHeadlineWords: parsed.thumbHeadline
           ? buildThumbHeadlineWords(parsed.thumbHeadline)
           : fallback.thumbHeadlineWords,
@@ -540,14 +593,21 @@ Snippet: ${newsItem.summary || "(none)"}`;
     }
   }
 
-  const newsVo = await synthesizeVoWithCaptions(
-    dir.newsScript,
-    path.join(workDir, "news-vo.mp3"),
-    workDir,
-    "news",
-    dir.crimsonWords,
-    "+8%"
-  );
+  if (planOverrides?.thumbHeadline) {
+    dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
+    dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+  }
+
+  const newsVo = skipVoSynthesis
+    ? null
+    : await synthesizeVoWithCaptions(
+        dir.newsScript,
+        path.join(workDir, "news-vo.mp3"),
+        workDir,
+        "news",
+        dir.crimsonWords,
+        "+8%"
+      );
 
   return {
     ...dir,

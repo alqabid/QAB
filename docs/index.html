@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QAB Command Center — Shorts Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:ital,wght@0,500;0,700;0,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="brand-mark">
+            <span>QAB</span>
+            <span class="brand-underline"></span>
+          </div>
+          <div class="brand-subtitle">
+            <h1>QAB Command Center</h1>
+            <p>@qabid1 · Confirmation-First Shorts Studio</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="connPill" class="status-pill readonly">
+            <span class="dot"></span>
+            <span id="connText">Read-Only Mode</span>
+          </span>
+          <button id="refreshBtn" class="btn" type="button">↻ Refresh</button>
+          <button id="connectBtn" class="btn btn-primary" type="button">
+            🔑 Connect GitHub
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Timing, Processing & Queue Strip -->
+      <section class="status-grid">
+        <div class="card">
+          <div class="card-label">
+            <span>Next Auto-Scout Timer</span>
+            <span class="mono">6h UTC</span>
+          </div>
+          <div id="countdownClock" class="big-metric mono">--:--:--</div>
+          <div id="nextRunLocal" class="sub-metric">Calculating next 6h schedule...</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">
+            <span>Engine Processing</span>
+            <span id="elapsedTimer" class="mono">IDLE</span>
+          </div>
+          <div id="engineHeadline" class="big-metric" style="font-size: 20px">
+            Waiting for command
+          </div>
+          <div id="engineSub" class="sub-metric">No active workflow run right now.</div>
+          <div class="stages-row">
+            <div id="stage-0" class="stage-pill">1. Setup</div>
+            <div id="stage-1" class="stage-pill">2. Scout</div>
+            <div id="stage-2" class="stage-pill">3. Render</div>
+            <div id="stage-3" class="stage-pill">4. Publish</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">
+            <span>Confirmation Gate</span>
+            <span class="mono" style="color: var(--volt)">SAFE MODE</span>
+          </div>
+          <div class="big-metric">
+            <span id="pendingCount">0</span>
+            <span style="font-size: 14px; font-weight: 700; color: var(--muted)">
+              awaiting approval
+            </span>
+          </div>
+          <div id="publishedSummary" class="sub-metric">
+            Nothing publishes until you tap Approve.
+          </div>
+        </div>
+      </section>
+
+      <!-- Pick a Category & Start -->
+      <section class="section card">
+        <div class="section-header">
+          <h2 class="section-title">1. Pick Category &amp; Start AI</h2>
+          <span class="section-hint">
+            Tap a category, then let the AI scout &amp; prepare a proposal for your approval
+          </span>
+        </div>
+
+        <div id="categoryGrid" class="category-grid">
+          <button type="button" class="cat-tile selected" data-format="auto">
+            <span class="cat-icon">⚡</span>
+            <span class="cat-name">Auto Mix</span>
+            <span class="cat-desc">Scouts 1 Viral Clip, 1 VS Battle &amp; 1 News Report together.</span>
+          </button>
+          <button type="button" class="cat-tile" data-format="clip">
+            <span class="cat-icon">🎬</span>
+            <span class="cat-name">Viral Clip</span>
+            <span class="cat-desc">2-panel split-screen + Intro VO → Whoosh → full streamer clip.</span>
+          </button>
+          <button type="button" class="cat-tile" data-format="comparison">
+            <span class="cat-icon">⚔️</span>
+            <span class="cat-name">VS Comparison</span>
+            <span class="cat-desc">Pits two separate streamers head-to-head with vote outro.</span>
+          </button>
+          <button type="button" class="cat-tile" data-format="news">
+            <span class="cat-icon">📰</span>
+            <span class="cat-name">Streamer News</span>
+            <span class="cat-desc">Breaking streamer headlines voiced over matching Twitch B-roll.</span>
+          </button>
+        </div>
+
+        <div class="launcher-actions">
+          <button id="scoutProposeBtn" class="btn btn-primary" type="button">
+            ✨ Scout &amp; Send Proposal for Confirmation (~45s)
+          </button>
+          <button id="quickPublishBtn" class="btn" type="button">
+            🚀 Quick Auto-Publish Selected Category
+          </button>
+        </div>
+      </section>
+
+      <!-- Pending Confirmation Queue -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">2. Pending AI Video Proposals (Confirm Before Publish)</h2>
+          <span class="section-hint">
+            Edit Title, Thumbnail Headline, or Script inline before publishing
+          </span>
+        </div>
+        <div id="proposalsContainer"></div>
+      </section>
+
+      <!-- Recent Activity & Published Shorts -->
+      <section class="history-grid">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Recent Published Shorts</h2>
+            <a
+              href="https://www.youtube.com/@qabid1/shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono"
+              style="font-size: 12px"
+              >Open @qabid1 ↗</a
+            >
+          </div>
+          <div id="publishedList" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Engine Runs &amp; Timing History</h2>
+            <a
+              href="https://github.com/alqabid/QAB/actions"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono"
+              style="font-size: 12px"
+              >GitHub Actions ↗</a
+            >
+          </div>
+          <div id="runsList" class="list-stack"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GitHub Token Modal -->
+    <div id="tokenModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2>Connect Your Dashboard to GitHub</h2>
+        <p style="font-size: 13px; color: var(--muted); margin: 0">
+          Your token stays strictly in this browser (<span class="mono">localStorage</span>) and
+          lets your phone &amp; PC start scouting, reject clips, and approve YouTube uploads.
+        </p>
+        <ol class="modal-steps">
+          <li>
+            Open
+            <a
+              href="https://github.com/settings/personal-access-tokens/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub → Fine-grained Tokens ↗</a
+            >
+          </li>
+          <li>
+            Under <strong>Repository access</strong>, select <strong>Only select repositories → alqabid/QAB</strong>.
+          </li>
+          <li>
+            Under <strong>Permissions → Repository permissions</strong>, set:
+            <strong>Actions: Read and write</strong> &amp; <strong>Contents: Read and write</strong>, then generate &amp; paste below.
+          </li>
+        </ol>
+        <div class="field-group">
+          <label for="tokenInput">GitHub Personal Access Token</label>
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="github_pat_..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="modal-actions">
+          <button id="disconnectTokenBtn" class="btn btn-danger" type="button">
+            Disconnect
+          </button>
+          <button id="closeModalBtn" class="btn" type="button">Cancel</button>
+          <button id="saveTokenBtn" class="btn btn-primary" type="button">
+            Save &amp; Connect
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

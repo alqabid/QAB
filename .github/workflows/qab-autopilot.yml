@@ -2,24 +2,21 @@ name: QAB YouTube Shorts Autopilot
 
 on:
   schedule:
-    # Runs automatically every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+    # Auto-scouts every 6 hours and sends proposals for your confirmation
     - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Run mode (live = scout + render + upload, dry-run = render only, demo = synthetic smoke test)"
+      action:
+        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish)"
         required: true
-        default: "live"
+        default: "propose"
         type: choice
         options:
+          - propose
+          - publish-proposal
           - live
           - dry-run
           - demo
-      max_posts:
-        description: "Max Shorts to process in this run"
-        required: false
-        default: "1"
-        type: string
       format:
         description: "Content format (auto rotates clip/news/comparison)"
         required: false
@@ -30,6 +27,31 @@ on:
           - clip
           - comparison
           - news
+      max_posts:
+        description: "Max Shorts to process in this run"
+        required: false
+        default: "1"
+        type: string
+      proposal_id:
+        description: "Approved Proposal ID (used with publish-proposal)"
+        required: false
+        default: ""
+        type: string
+      override_title:
+        description: "Optional edited YouTube title from dashboard"
+        required: false
+        default: ""
+        type: string
+      override_thumb_headline:
+        description: "Optional edited thumbnail headline from dashboard"
+        required: false
+        default: ""
+        type: string
+      override_vo:
+        description: "Optional edited voiceover/news script from dashboard"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -80,7 +102,7 @@ jobs:
         working-directory: automation
         run: npm ci
 
-      - name: Run QAB Autopilot
+      - name: Run QAB Engine
         working-directory: automation
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
@@ -95,12 +117,20 @@ jobs:
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
+          PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
+          OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
+          OVERRIDE_VO: ${{ inputs.override_vo || '' }}
         run: |
-          MODE="${{ inputs.mode || 'live' }}"
-          echo "Running QAB Autopilot in mode: $MODE"
-          if [ "$MODE" = "demo" ]; then
+          ACTION="${{ inputs.action || 'propose' }}"
+          echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | proposal_id=$PROPOSAL_ID"
+          if [ "$ACTION" = "propose" ]; then
+            npm run propose
+          elif [ "$ACTION" = "publish-proposal" ]; then
+            node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID"
+          elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo
-          elif [ "$MODE" = "dry-run" ]; then
+          elif [ "$ACTION" = "dry-run" ]; then
             npm run autopilot:dry
           else
             npm run autopilot
@@ -117,15 +147,15 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Commit & push updated ops state
-        if: ${{ (inputs.mode || 'live') != 'demo' }}
+      - name: Commit & push updated ops & proposal queue state
+        if: ${{ (inputs.action || 'propose') != 'demo' }}
         run: |
           git config user.name "qab-autopilot-bot"
           git config user.email "qab-autopilot-bot@users.noreply.github.com"
-          git add _ops/processed-clips.json _ops/content-calendar.csv
+          git add _ops/processed-clips.json _ops/content-calendar.csv _queue/proposals.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(autopilot): update processed clips and content calendar [skip ci]"
+            git commit -m "chore(autopilot): sync proposals, processed clips, and calendar [skip ci]"
             git push
           else
-            echo "No ops state changes to commit."
+            echo "No ops or proposal state changes to commit."
           fi

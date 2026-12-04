@@ -44,6 +44,7 @@ export const PATHS = {
   calendarCsv: path.join(WORKSPACE_ROOT, "_ops", "content-calendar.csv"),
   processedClipsJson: path.join(WORKSPACE_ROOT, "_ops", "processed-clips.json"),
   queueJobsJson: path.join(WORKSPACE_ROOT, "_queue", "jobs.json"),
+  proposalsJson: path.join(WORKSPACE_ROOT, "_queue", "proposals.json"),
   queueInboxDir: path.join(WORKSPACE_ROOT, "_queue", "inbox"),
   shortsDir: path.join(WORKSPACE_ROOT, "shorts"),
   whisperDir: path.join(AUTOMATION_ROOT, ".whisper-cpp"),
@@ -146,6 +147,23 @@ export function recordProcessedClip(entry) {
     list.push({ ...entry, processedAt: new Date().toISOString() });
     fs.writeFileSync(PATHS.processedClipsJson, JSON.stringify(list, null, 2), "utf8");
   }
+}
+
+export function loadProposals() {
+  if (!fs.existsSync(PATHS.proposalsJson)) {
+    return [];
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(PATHS.proposalsJson, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveProposals(list) {
+  fs.mkdirSync(path.dirname(PATHS.proposalsJson), { recursive: true });
+  fs.writeFileSync(PATHS.proposalsJson, JSON.stringify(list, null, 2), "utf8");
 }
 
 function csvCell(value) {

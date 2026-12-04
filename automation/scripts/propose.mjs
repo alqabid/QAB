@@ -1,0 +1,490 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  PATHS,
+  commandExists,
+  edgeTtsCmd,
+  ffmpegPath,
+  loadProposals,
+  recordProcessedClip,
+  runCommand,
+  saveProposals,
+  toKebab,
+} from "./lib/env.mjs";
+import { downloadClipToPath, findClipCandidates } from "./scout.mjs";
+import { findNewsCandidates } from "./news.mjs";
+import {
+  ensureH264Compatible,
+  measureAudioVolume,
+  transcribeClip,
+} from "./transcribe.mjs";
+import {
+  directComparisonShort,
+  directNewsShort,
+  directShort,
+} from "./direct.mjs";
+
+const argv = process.argv.slice(2);
+const isDemo = argv.includes("--demo");
+const shouldWriteDemo = argv.includes("--write");
+const formatFlag = argv.find((a) => a.startsWith("--format="));
+const countFlag = argv.find((a) => a.startsWith("--count="));
+
+const requestedFormatRaw = (
+  formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
+)
+  .trim()
+  .toLowerCase();
+const requestedFormat = ["auto", "clip", "comparison", "news"].includes(
+  requestedFormatRaw
+)
+  ? requestedFormatRaw
+  : "auto";
+
+const explicitCount = countFlag
+  ? Number(countFlag.split("=")[1])
+  : Number(process.env.PROPOSE_COUNT || 0);
+const targetCount =
+  explicitCount > 0 ? explicitCount : requestedFormat === "auto" ? 3 : 1;
+
+async function synthesizeDemoClip(outPath, voTempPath, voice, line, pattern = "testsrc2") {
+  if (commandExists(edgeTtsCmd)) {
+    await runCommand(edgeTtsCmd, [
+      "--voice",
+      voice,
+      "--rate=+12%",
+      "--text",
+      line,
+      "--write-media",
+      voTempPath,
+    ]);
+  }
+  if (fs.existsSync(voTempPath)) {
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-f",
+      "lavfi",
+      "-i",
+      `${pattern}=size=1280x720:rate=30:duration=8`,
+      "-i",
+      voTempPath,
+      "-af",
+      "apad",
+      "-t",
+      "8",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      outPath,
+    ]);
+  } else {
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-f",
+      "lavfi",
+      "-i",
+      `${pattern}=size=1280x720:rate=30:duration=8`,
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=440:duration=8",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      outPath,
+    ]);
+  }
+}
+
+async function verifyAudibleCandidate(candidate, tempRoot, tag) {
+  const workDir = path.join(tempRoot, `verify-${toKebab(tag)}`);
+  fs.mkdirSync(workDir, { recursive: true });
+  const rawPath = path.join(workDir, "raw-clip.mp4");
+
+  console.log(`[PROPOSE] Verifying audio + speech for "${candidate.title}" (${candidate.streamerName})...`);
+  await downloadClipToPath(candidate, rawPath);
+  const volume = await measureAudioVolume(rawPath);
+
+  if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
+    console.warn(`[PROPOSE] Skipping muted clip "${candidate.title}" (${volume.maxVolumeDb} dB).`);
+    if (!isDemo) {
+      recordProcessedClip({
+        clipId: candidate.clipId,
+        projectId: `propose-skip-${toKebab(tag)}`,
+        status: "SKIPPED_MUTED",
+        streamerName: candidate.streamerName,
+      });
+    }
+    return null;
+  }
+
+  const compatPath = await ensureH264Compatible(
+    rawPath,
+    path.join(workDir, "compat-clip.mp4")
+  );
+  const transcript = await transcribeClip(compatPath, workDir);
+  if (transcript.words.length < 4) {
+    console.warn(`[PROPOSE] Skipping clip with <4 words ("${candidate.title}").`);
+    if (!isDemo) {
+      recordProcessedClip({
+        clipId: candidate.clipId,
+        projectId: `propose-skip-${toKebab(tag)}`,
+        status: "SKIPPED_NO_SPEECH",
+        streamerName: candidate.streamerName,
+      });
+    }
+    return null;
+  }
+
+  return { candidate, transcript, volume, workDir };
+}
+
+function makeProposalId() {
+  return `prop_${Date.now().toString(36)}_${crypto.randomBytes(2).toString("hex")}`;
+}
+
+async function main() {
+  const tempRoot = path.join(PATHS.automation, ".tmp-propose");
+  fs.mkdirSync(tempRoot, { recursive: true });
+
+  try {
+    let clipCandidates = [];
+    let newsCandidates = [];
+
+    if (isDemo) {
+      const clipA = path.join(tempRoot, "demo-a.mp4");
+      const clipB = path.join(tempRoot, "demo-b.mp4");
+      const clipC = path.join(tempRoot, "demo-c.mp4");
+      await synthesizeDemoClip(
+        clipA,
+        path.join(tempRoot, "demo-a.mp3"),
+        "en-US-AndrewNeural",
+        "Wait hold on chat! No way he actually just jumped off the map right now, bro crashed out!",
+        "testsrc2"
+      );
+      await synthesizeDemoClip(
+        clipB,
+        path.join(tempRoot, "demo-b.mp3"),
+        "en-US-BrianNeural",
+        "Nah chat look at my screen right now, I literally just pulled the craziest clutch ever!",
+        "smptebars"
+      );
+      await synthesizeDemoClip(
+        clipC,
+        path.join(tempRoot, "demo-c.mp3"),
+        "en-US-ChristopherNeural",
+        "Hold up everybody stop watching and look at what just happened on screen right now!",
+        "testsrc"
+      );
+      clipCandidates = [
+        {
+          clipId: `demo:clipA:${Date.now()}`,
+          sourceType: "file",
+          filePath: clipA,
+          sourceUrl: "https://twitch.tv/kaicenat",
+          streamerName: "Kai Cenat",
+          streamerHandle: "@KAICENAT",
+          platform: "TWITCH",
+          title: "KAI GOES CRAZY OVER LIVE CLUTCH",
+          thumbnailUrl: "",
+          policyStatus: "DEMO_TEST",
+          permissionProofUrl: "Demo",
+          templateHint: "split",
+        },
+        {
+          clipId: `demo:clipB:${Date.now()}`,
+          sourceType: "file",
+          filePath: clipB,
+          sourceUrl: "https://twitch.tv/2xrakai",
+          streamerName: "Rakai",
+          streamerHandle: "@RAKAI",
+          platform: "TWITCH",
+          title: "RAKAI REACTS TO INSANE STREAM MOMENT",
+          thumbnailUrl: "",
+          policyStatus: "DEMO_TEST",
+          permissionProofUrl: "Demo",
+          templateHint: "split",
+        },
+        {
+          clipId: `demo:clipC:${Date.now()}`,
+          sourceType: "file",
+          filePath: clipC,
+          sourceUrl: "https://twitch.tv/dukedennis",
+          streamerName: "Duke Dennis",
+          streamerHandle: "@DUKEDENNIS",
+          platform: "TWITCH",
+          title: "DUKE COULD NOT BELIEVE THIS HAPPENED",
+          thumbnailUrl: "",
+          policyStatus: "DEMO_TEST",
+          permissionProofUrl: "Demo",
+          templateHint: "split",
+        },
+      ];
+      newsCandidates = [
+        {
+          clipId: `demo:news:${Date.now()}`,
+          format: "news",
+          streamerName: "IShowSpeed",
+          streamerHandle: "@ISHOWSPEED",
+          matchedStreamers: ["IShowSpeed"],
+          platform: "NEWS",
+          headline: "IShowSpeed Announces 13-Country Tour And New Sneaker Brand Launch",
+          title: "IShowSpeed Announces 13-Country Tour And New Sneaker Brand Launch",
+          sourceName: "QAB Demo News",
+          sourceUrl: "https://youtube.com/@ishowspeed",
+          pubDate: new Date().toUTCString(),
+          summary: "IShowSpeed unveiled a brand-new sneaker drop ahead of his international tour.",
+          policyStatus: "DEMO_TEST",
+          permissionProofUrl: "Demo",
+        },
+      ];
+    } else {
+      const [clipScout, newsScout] = await Promise.all([
+        findClipCandidates(),
+        findNewsCandidates(),
+      ]);
+      clipCandidates = clipScout.candidates;
+      newsCandidates = newsScout.candidates;
+    }
+
+    const existingProposals = loadProposals();
+    const pendingClipIds = new Set();
+    for (const p of existingProposals) {
+      if (p.status === "PENDING") {
+        if (p.candidate?.clipId) pendingClipIds.add(p.candidate.clipId);
+        if (p.secondaryCandidate?.clipId) pendingClipIds.add(p.secondaryCandidate.clipId);
+      }
+    }
+
+    const usedInBatch = new Set(pendingClipIds);
+    const desiredFormats =
+      requestedFormat === "auto"
+        ? ["clip", "news", "comparison"]
+        : Array(targetCount).fill(requestedFormat);
+
+    const verifiedCache = new Map();
+    const getNextVerified = async (excludeStreamers = null) => {
+      for (let i = 0; i < clipCandidates.length; i++) {
+        const cand = clipCandidates[i];
+        if (usedInBatch.has(cand.clipId)) continue;
+        if (excludeStreamers && excludeStreamers.has(cand.streamerName)) continue;
+        usedInBatch.add(cand.clipId);
+        const verified = await verifyAudibleCandidate(cand, tempRoot, `c-${i}`);
+        if (verified) {
+          verifiedCache.set(cand.clipId, verified);
+          return verified;
+        }
+      }
+      return null;
+    };
+
+    const pickBrollCandidates = (preferredNames = []) => {
+      const lowerPrefs = preferredNames.map((n) => n.toLowerCase());
+      const picks = [];
+      for (const c of clipCandidates) {
+        if (picks.length >= 2) break;
+        if (lowerPrefs.some((p) => c.streamerName.toLowerCase().includes(p))) {
+          picks.push(c);
+        }
+      }
+      if (picks.length === 0 && clipCandidates.length > 0) {
+        picks.push(clipCandidates[0]);
+      }
+      return picks;
+    };
+
+    const newProposals = [];
+    let newsIdx = 0;
+
+    for (const fmt of desiredFormats) {
+      if (newProposals.length >= targetCount) break;
+
+      if (fmt === "news") {
+        let pickedNews = null;
+        while (newsIdx < newsCandidates.length) {
+          const cand = newsCandidates[newsIdx++];
+          if (!usedInBatch.has(cand.clipId)) {
+            pickedNews = cand;
+            usedInBatch.add(cand.clipId);
+            break;
+          }
+        }
+        if (pickedNews) {
+          const broll = pickBrollCandidates(
+            pickedNews.matchedStreamers || [pickedNews.streamerName]
+          );
+          if (broll.length > 0) {
+            const dir = await directNewsShort(pickedNews, tempRoot, broll, {
+              skipVoSynthesis: true,
+            });
+            newProposals.push({
+              id: makeProposalId(),
+              createdAt: new Date().toISOString(),
+              status: "PENDING",
+              format: "news",
+              streamerName: pickedNews.streamerName,
+              secondaryStreamerName: null,
+              previewImageUrl: broll[0]?.thumbnailUrl || "",
+              secondaryPreviewImageUrl: "",
+              sourceUrl: pickedNews.sourceUrl || "",
+              secondarySourceUrl: broll[0]?.sourceUrl || "",
+              candidate: pickedNews,
+              secondaryCandidate: null,
+              brollCandidates: broll,
+              plan: {
+                youtubeTitle: dir.youtubeTitle,
+                hookHeadline: dir.hookHeadline,
+                thumbKicker: dir.thumbKicker,
+                thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+                thumbPill: dir.thumbPill,
+                newsScript: dir.newsScript,
+                introVoText: "",
+                bridgeVoText: "",
+                outroVoText: "",
+                template: "split",
+                needsMusic: true,
+                youtubeDescription: dir.youtubeDescription,
+              },
+            });
+            continue;
+          }
+        }
+        console.log("[PROPOSE] No unproposed news story + B-roll ready; skipping news slot.");
+      }
+
+      if (fmt === "comparison") {
+        const vA = await getNextVerified();
+        if (vA) {
+          const vB = await getNextVerified(new Set([vA.candidate.streamerName]));
+          if (vB) {
+            const dir = await directComparisonShort(
+              vA.candidate,
+              vA.transcript,
+              vB.candidate,
+              vB.transcript,
+              tempRoot,
+              { skipVoSynthesis: true }
+            );
+            newProposals.push({
+              id: makeProposalId(),
+              createdAt: new Date().toISOString(),
+              status: "PENDING",
+              format: "comparison",
+              streamerName: vA.candidate.streamerName,
+              secondaryStreamerName: vB.candidate.streamerName,
+              previewImageUrl: vA.candidate.thumbnailUrl || "",
+              secondaryPreviewImageUrl: vB.candidate.thumbnailUrl || "",
+              sourceUrl: vA.candidate.sourceUrl || "",
+              secondarySourceUrl: vB.candidate.sourceUrl || "",
+              candidate: vA.candidate,
+              secondaryCandidate: vB.candidate,
+              brollCandidates: [],
+              plan: {
+                youtubeTitle: dir.youtubeTitle,
+                hookHeadline: dir.hookHeadline,
+                thumbKicker: dir.thumbKicker,
+                thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+                thumbPill: dir.thumbPill,
+                introVoText: dir.introVoText,
+                bridgeVoText: dir.bridgeVoText,
+                outroVoText: dir.outroVoText,
+                newsScript: "",
+                template: "split",
+                needsMusic: true,
+                youtubeDescription: dir.youtubeDescription,
+              },
+            });
+            continue;
+          }
+        }
+        console.log("[PROPOSE] Not enough distinct streamers for comparison slot.");
+      }
+
+      if (fmt === "clip") {
+        const v = await getNextVerified();
+        if (v) {
+          const dir = await directShort(
+            v.candidate,
+            v.transcript,
+            v.workDir,
+            v.volume,
+            { skipVoSynthesis: true }
+          );
+          newProposals.push({
+            id: makeProposalId(),
+            createdAt: new Date().toISOString(),
+            status: "PENDING",
+            format: "clip",
+            streamerName: v.candidate.streamerName,
+            secondaryStreamerName: null,
+            previewImageUrl: v.candidate.thumbnailUrl || "",
+            secondaryPreviewImageUrl: "",
+            sourceUrl: v.candidate.sourceUrl || "",
+            secondarySourceUrl: "",
+            candidate: v.candidate,
+            secondaryCandidate: null,
+            brollCandidates: [],
+            plan: {
+              youtubeTitle: dir.youtubeTitle,
+              hookHeadline: dir.hookHeadline,
+              thumbKicker: dir.thumbKicker,
+              thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+              thumbPill: dir.thumbPill,
+              introVoText: dir.introVoText,
+              bridgeVoText: "",
+              outroVoText: "",
+              newsScript: "",
+              template: dir.template || "split",
+              needsMusic: Boolean(dir.needsMusic),
+              youtubeDescription: dir.youtubeDescription,
+            },
+          });
+        }
+      }
+    }
+
+    if (newProposals.length === 0) {
+      console.log("[PROPOSE] No new verified proposals could be created right now.");
+      return;
+    }
+
+    console.log(`[PROPOSE] Prepared ${newProposals.length} AI proposal(s):`);
+    for (const p of newProposals) {
+      console.log(
+        `  - [${p.format.toUpperCase()}] ${p.id} | ${p.streamerName}${
+          p.secondaryStreamerName ? ` vs ${p.secondaryStreamerName}` : ""
+        } | "${p.plan.youtubeTitle}"`
+      );
+    }
+
+    if (isDemo && !shouldWriteDemo) {
+      console.log("[PROPOSE] --demo active (no --write): skipped writing _queue/proposals.json.");
+      return;
+    }
+
+    // Prune non-pending entries older than 14 days & cap history at 30
+    const cutoff = Date.now() - 14 * 24 * 3600 * 1000;
+    const retained = existingProposals.filter((p) => {
+      if (p.status === "PENDING") return true;
+      const t = Date.parse(p.createdAt || "");
+      return Number.isNaN(t) || t >= cutoff;
+    });
+    const combined = [...newProposals, ...retained].slice(0, 30);
+    saveProposals(combined);
+    console.log(`[PROPOSE] Saved ${newProposals.length} new proposal(s) to _queue/proposals.json.`);
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+}
+
+main().catch((err) => {
+  console.error("[PROPOSE] Fatal error:", err);
+  process.exit(1);
+});

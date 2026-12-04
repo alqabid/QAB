@@ -15,6 +15,8 @@
     "autopilot:demo:news": "node scripts/autopilot.mjs --demo --format=news",
     "scout": "node scripts/scout.mjs",
     "news:scout": "node scripts/news.mjs",
+    "propose": "node scripts/propose.mjs",
+    "propose:demo": "node scripts/propose.mjs --demo",
     "auth:youtube": "node scripts/auth-youtube.mjs",
     "upload:check": "node scripts/upload-youtube.mjs --check-auth"
   },

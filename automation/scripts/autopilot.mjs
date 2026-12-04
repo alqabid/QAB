@@ -7,9 +7,11 @@ import {
   edgeTtsCmd,
   ffmpegPath,
   loadCalendarRows,
+  loadProposals,
   probeMedia,
   recordProcessedClip,
   runCommand,
+  saveProposals,
   toKebab,
 } from "./lib/env.mjs";
 import { downloadClipToPath, findClipCandidates } from "./scout.mjs";
@@ -37,6 +39,13 @@ const argv = process.argv.slice(2);
 const isDemo = argv.includes("--demo");
 const isDryRun = argv.includes("--dry-run") || isDemo;
 const formatFlag = argv.find((a) => a.startsWith("--format="));
+const proposalFlag = argv.find((a) => a.startsWith("--proposal-id="));
+const proposalIdArg = (
+  proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
+).trim();
+const overrideTitle = (process.env.OVERRIDE_TITLE || "").trim();
+const overrideThumbHeadline = (process.env.OVERRIDE_THUMB_HEADLINE || "").trim();
+const overrideVo = (process.env.OVERRIDE_VO || "").trim();
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
 )
@@ -347,7 +356,7 @@ async function prepareBrollClip(candidate, workDir, tag = "broll") {
   };
 }
 
-async function buildClipJob(prepared, tempRoot) {
+async function buildClipJob(prepared, tempRoot, planOverrides = null) {
   const { candidate, compatPath, transcript, volume, durationSec, zoomPulses } =
     prepared;
   const dateStr = new Date().toISOString().slice(0, 10);
@@ -360,7 +369,9 @@ async function buildClipJob(prepared, tempRoot) {
   fs.mkdirSync(workDir, { recursive: true });
 
   console.log("[AUTOPILOT] Directing CLIP Short (split-screen + sequential VO transition)...");
-  const direction = await directShort(candidate, transcript, workDir, volume);
+  const direction = await directShort(candidate, transcript, workDir, volume, {
+    planOverrides,
+  });
 
   const mediaFiles = {
     "source.mp4": compatPath,
@@ -441,7 +452,12 @@ async function buildClipJob(prepared, tempRoot) {
   };
 }
 
-async function buildComparisonJob(preparedA, preparedB, tempRoot) {
+async function buildComparisonJob(
+  preparedA,
+  preparedB,
+  tempRoot,
+  planOverrides = null
+) {
   const dateStr = new Date().toISOString().slice(0, 10);
   const slugA = toKebab(preparedA.candidate.streamerName);
   const slugB = toKebab(preparedB.candidate.streamerName);
@@ -457,7 +473,8 @@ async function buildComparisonJob(preparedA, preparedB, tempRoot) {
     preparedA.transcript,
     preparedB.candidate,
     preparedB.transcript,
-    workDir
+    workDir,
+    { planOverrides }
   );
 
   const mediaFiles = {
@@ -629,7 +646,7 @@ async function buildComparisonJob(preparedA, preparedB, tempRoot) {
   };
 }
 
-async function buildNewsJob(newsItem, brollList, tempRoot) {
+async function buildNewsJob(newsItem, brollList, tempRoot, planOverrides = null) {
   const dateStr = new Date().toISOString().slice(0, 10);
   const slug = toKebab(newsItem.streamerName);
   const newsSlug = isDemo
@@ -643,7 +660,8 @@ async function buildNewsJob(newsItem, brollList, tempRoot) {
   const direction = await directNewsShort(
     newsItem,
     workDir,
-    brollList.map((b) => b.candidate)
+    brollList.map((b) => b.candidate),
+    { planOverrides }
   );
 
   const primaryBg = brollList[0];
@@ -724,16 +742,85 @@ async function buildNewsJob(newsItem, brollList, tempRoot) {
   };
 }
 
+async function buildJobFromProposal(proposal, tempRoot) {
+  const mergedPlan = { ...(proposal.plan || {}) };
+  if (overrideTitle) mergedPlan.youtubeTitle = overrideTitle;
+  if (overrideThumbHeadline) {
+    mergedPlan.thumbHeadline = overrideThumbHeadline.toUpperCase();
+    mergedPlan.hookHeadline = overrideThumbHeadline.toUpperCase();
+  }
+  if (overrideVo) {
+    if (proposal.format === "news") {
+      mergedPlan.newsScript = overrideVo;
+    } else {
+      mergedPlan.introVoText = overrideVo;
+    }
+  }
+
+  if (proposal.format === "news") {
+    let brollSources = Array.isArray(proposal.brollCandidates) ? proposal.brollCandidates : [];
+    if (brollSources.length === 0) {
+      const scouted = await findClipCandidates();
+      brollSources = scouted.candidates.slice(0, 2);
+    }
+    if (brollSources.length === 0) {
+      throw new Error(`No background clip found for approved news proposal ${proposal.id}`);
+    }
+    const preparedBroll = [];
+    for (let i = 0; i < Math.min(2, brollSources.length); i++) {
+      preparedBroll.push(await prepareBrollClip(brollSources[i], tempRoot, `prop-broll-${i}`));
+    }
+    return buildNewsJob(proposal.candidate, preparedBroll, tempRoot, mergedPlan);
+  }
+
+  if (proposal.format === "comparison") {
+    const prepA = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-a");
+    const prepB = proposal.secondaryCandidate
+      ? await prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b")
+      : null;
+    if (!prepA || !prepB) {
+      throw new Error(`Proposal ${proposal.id} clips no longer passed audio/speech check.`);
+    }
+    return buildComparisonJob(prepA, prepB, tempRoot, mergedPlan);
+  }
+
+  const prep = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-clip");
+  if (!prep) {
+    throw new Error(`Proposal ${proposal.id} clip did not pass audio/speech check.`);
+  }
+  return buildClipJob(prep, tempRoot, mergedPlan);
+}
+
 async function main() {
   const tempRoot = path.join(PATHS.automation, ".tmp-autopilot");
   fs.mkdirSync(tempRoot, { recursive: true });
 
   try {
-    let maxPosts = 1;
+    let approvedProposal = null;
+    if (proposalIdArg) {
+      const proposals = loadProposals();
+      approvedProposal = proposals.find((p) => p.id === proposalIdArg);
+      if (!approvedProposal) {
+        throw new Error(`Proposal "${proposalIdArg}" not found in _queue/proposals.json.`);
+      }
+      if (approvedProposal.status === "PUBLISHED") {
+        console.log(
+          `[AUTOPILOT] Proposal ${proposalIdArg} is already PUBLISHED (${approvedProposal.youtubeUrl || "ok"}). Skipping.`
+        );
+        return;
+      }
+      console.log(
+        `[AUTOPILOT] Publishing approved proposal ${approvedProposal.id} (${approvedProposal.format.toUpperCase()} · ${approvedProposal.streamerName})...`
+      );
+    }
+
+    let maxPosts = approvedProposal ? 1 : 1;
     let clipCandidates = [];
     let newsCandidates = [];
 
-    if (isDemo) {
+    if (approvedProposal) {
+      maxPosts = 1;
+    } else if (isDemo) {
       const demo = await createDemoPool(tempRoot);
       clipCandidates = demo.clipCandidates;
       newsCandidates = demo.newsCandidates;
@@ -801,43 +888,47 @@ async function main() {
     };
 
     while (publishedCount < maxPosts) {
-      const targetFormat = chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
       let job = null;
+      if (approvedProposal) {
+        job = await buildJobFromProposal(approvedProposal, tempRoot);
+      } else {
+        const targetFormat = chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
 
-      if (targetFormat === "news") {
-        while (newsIndex < newsCandidates.length) {
-          const item = newsCandidates[newsIndex++];
-          const broll = await nextBrollForNames(item.matchedStreamers || [item.streamerName]);
-          if (broll.length > 0) {
-            job = await buildNewsJob(item, broll, tempRoot);
+        if (targetFormat === "news") {
+          while (newsIndex < newsCandidates.length) {
+            const item = newsCandidates[newsIndex++];
+            const broll = await nextBrollForNames(item.matchedStreamers || [item.streamerName]);
+            if (broll.length > 0) {
+              job = await buildNewsJob(item, broll, tempRoot);
+              break;
+            }
+          }
+          if (!job) {
+            console.log("[AUTOPILOT] No fresh news + B-roll pair available; falling back to CLIP format.");
+          }
+        }
+
+        if (!job && targetFormat === "comparison") {
+          const prepA = await nextAudibleClip();
+          if (prepA) {
+            const prepB = await nextAudibleClip(null, new Set([prepA.candidate.streamerName]));
+            if (prepB) {
+              job = await buildComparisonJob(prepA, prepB, tempRoot);
+            } else {
+              console.log("[AUTOPILOT] Fewer than 2 distinct streamers available for comparison; using CLIP A solo.");
+              job = await buildClipJob(prepA, tempRoot);
+            }
+          }
+        }
+
+        if (!job) {
+          const prep = await nextAudibleClip();
+          if (!prep) {
+            console.log("[AUTOPILOT] No more passing candidates remain in pool.");
             break;
           }
+          job = await buildClipJob(prep, tempRoot);
         }
-        if (!job) {
-          console.log("[AUTOPILOT] No fresh news + B-roll pair available; falling back to CLIP format.");
-        }
-      }
-
-      if (!job && targetFormat === "comparison") {
-        const prepA = await nextAudibleClip();
-        if (prepA) {
-          const prepB = await nextAudibleClip(null, new Set([prepA.candidate.streamerName]));
-          if (prepB) {
-            job = await buildComparisonJob(prepA, prepB, tempRoot);
-          } else {
-            console.log("[AUTOPILOT] Fewer than 2 distinct streamers available for comparison; using CLIP A solo.");
-            job = await buildClipJob(prepA, tempRoot);
-          }
-        }
-      }
-
-      if (!job) {
-        const prep = await nextAudibleClip();
-        if (!prep) {
-          console.log("[AUTOPILOT] No more passing candidates remain in pool.");
-          break;
-        }
-        job = await buildClipJob(prep, tempRoot);
       }
 
       inRunFormats.push(job.format);
@@ -900,7 +991,7 @@ async function main() {
           );
           publishedCount++;
         } else {
-          await uploadShortToYouTube({
+          const uploadRes = await uploadShortToYouTube({
             projectId: job.projectId,
             videoPath: rendered.finalExportPath,
             thumbnailPath,
@@ -909,6 +1000,19 @@ async function main() {
             formatLabel: job.formatLabel,
             extraClipIds: job.extraClipIds,
           });
+          if (approvedProposal) {
+            const list = loadProposals().map((p) =>
+              p.id === approvedProposal.id
+                ? {
+                    ...p,
+                    status: "PUBLISHED",
+                    publishedAt: new Date().toISOString(),
+                    youtubeUrl: uploadRes?.youtubeUrl || "",
+                  }
+                : p
+            );
+            saveProposals(list);
+          }
           publishedCount++;
         }
       }
