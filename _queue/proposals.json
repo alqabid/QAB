@@ -2,7 +2,7 @@
   {
     "id": "prop_mx98flyj_0800",
     "createdAt": "2026-12-04T17:03:08.011Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "streamerName": "Rakai",
     "secondaryStreamerName": null,
@@ -40,6 +40,8 @@
       "template": "split",
       "needsMusic": true,
       "youtubeDescription": "Watch as Rakai hurts an AI's feelings and gets hung up on! \n\nCredit: @2XRAKAI on Twitch\n\n#shorts #rakai #twitch #funny #ai"
-    }
+    },
+    "publishedAt": "2026-12-04T17:11:43.732Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/PFYFN196cBo"
   }
 ]
