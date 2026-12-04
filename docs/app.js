@@ -796,7 +796,9 @@ async function refreshAll() {
     const [proposalsFile, calendarFile, runsRes] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/content-calendar.csv").catch(() => ({ text: "", sha: null })),
-      ghApi(`/actions/runs?per_page=10`).catch(() => ({ workflow_runs: [] })),
+      ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=10`).catch(() => ({
+        workflow_runs: [],
+      })),
     ]);
 
     try {
