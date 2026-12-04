@@ -6,11 +6,17 @@ import {
   commandExists,
   edgeTtsCmd,
   ffmpegPath,
+  recordProcessedClip,
   runCommand,
   toKebab,
 } from "./lib/env.mjs";
 import { downloadClipToPath, findClipCandidates } from "./scout.mjs";
-import { detectAudioZoomPulses, transcribeClip } from "./transcribe.mjs";
+import {
+  detectAudioZoomPulses,
+  ensureH264Compatible,
+  measureAudioVolume,
+  transcribeClip,
+} from "./transcribe.mjs";
 import { directShort } from "./direct.mjs";
 import { renderShortProject } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
@@ -101,11 +107,12 @@ async function main() {
   fs.mkdirSync(tempRoot, { recursive: true });
 
   try {
-    let selectedCandidates = [];
+    let maxPosts = 1;
+    let candidatePool = [];
 
     if (isDemo) {
       const demoCand = await createDemoCandidate(tempRoot);
-      selectedCandidates = [demoCand];
+      candidatePool = [demoCand];
     } else {
       const scoutResult = await findClipCandidates();
       if (scoutResult.clearedCount === 0 && scoutResult.candidates.length === 0) {
@@ -121,11 +128,15 @@ async function main() {
         return;
       }
 
-      const maxPosts = Math.max(1, Number(process.env.MAX_POSTS_PER_RUN || 1));
-      selectedCandidates = scoutResult.candidates.slice(0, maxPosts);
+      maxPosts = Math.max(1, Number(process.env.MAX_POSTS_PER_RUN || 1));
+      candidatePool = scoutResult.candidates;
     }
 
-    for (const candidate of selectedCandidates) {
+    let publishedCount = 0;
+
+    for (const candidate of candidatePool) {
+      if (publishedCount >= maxPosts) break;
+
       const dateStr = new Date().toISOString().slice(0, 10);
       const streamerSlug = toKebab(candidate.streamerName);
       const titleSlug = isDemo
@@ -138,12 +149,53 @@ async function main() {
 
       const rawClipPath = path.join(workDir, "raw-clip.mp4");
       console.log("");
-      console.log(`[AUTOPILOT] Processing ${projectId} (${candidate.streamerName} · ${candidate.platform})...`);
+      console.log(`[AUTOPILOT] Checking ${projectId} (${candidate.streamerName} · ${candidate.platform})...`);
       await downloadClipToPath(candidate, rawClipPath);
 
+      const volume = await measureAudioVolume(rawClipPath);
+      console.log(
+        `[AUTOPILOT] Audio check: hasAudio=${volume.hasAudio}, mean=${volume.meanVolumeDb} dB, max=${volume.maxVolumeDb} dB`
+      );
+      if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
+        console.warn(
+          `[AUTOPILOT] Skipping muted/silent clip "${candidate.title}" (${volume.maxVolumeDb} dB). Trying next candidate...`
+        );
+        if (!isDemo) {
+          recordProcessedClip({
+            clipId: candidate.clipId,
+            projectId,
+            status: "SKIPPED_MUTED",
+            streamerName: candidate.streamerName,
+          });
+        }
+        continue;
+      }
+
+      const compatClipPath = await ensureH264Compatible(
+        rawClipPath,
+        path.join(workDir, "compat-clip.mp4")
+      );
+
       console.log("[AUTOPILOT] Running local Whisper transcription + audio peak detection...");
-      const transcript = await transcribeClip(rawClipPath, workDir);
-      const zoomPulses = await detectAudioZoomPulses(rawClipPath, 30);
+      const transcript = await transcribeClip(compatClipPath, workDir);
+      console.log(`[AUTOPILOT] Whisper detected ${transcript.words.length} spoken words.`);
+
+      if (transcript.words.length < 4) {
+        console.warn(
+          `[AUTOPILOT] Skipping clip with <4 spoken words for subtitles ("${candidate.title}"). Trying next candidate...`
+        );
+        if (!isDemo) {
+          recordProcessedClip({
+            clipId: candidate.clipId,
+            projectId,
+            status: "SKIPPED_NO_SPEECH",
+            streamerName: candidate.streamerName,
+          });
+        }
+        continue;
+      }
+
+      const zoomPulses = await detectAudioZoomPulses(compatClipPath, 30);
 
       console.log("[AUTOPILOT] Generating Hook Banner, kinetic captions & intro VO...");
       const direction = await directShort(candidate, transcript, workDir);
@@ -151,7 +203,7 @@ async function main() {
       const rendered = await renderShortProject({
         projectId,
         candidate,
-        rawVideoPath: rawClipPath,
+        rawVideoPath: compatClipPath,
         direction,
         zoomPulses,
       });
@@ -176,12 +228,14 @@ async function main() {
             Notes: "Rendered locally with --dry-run",
           });
         }
+        publishedCount++;
       } else {
         const authStatus = checkYouTubeAuthFiles();
         if (!authStatus.ready) {
           console.warn(
             "[AUTOPILOT] Rendered successfully, but YouTube OAuth is not set up yet. Run 'npm run auth:youtube' first."
           );
+          publishedCount++;
         } else {
           await uploadShortToYouTube({
             projectId,
@@ -189,8 +243,13 @@ async function main() {
             candidate,
             direction,
           });
+          publishedCount++;
         }
       }
+    }
+
+    if (!isDemo && publishedCount === 0) {
+      console.warn("[AUTOPILOT] Checked available candidates, but none passed audio + subtitle checks.");
     }
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });

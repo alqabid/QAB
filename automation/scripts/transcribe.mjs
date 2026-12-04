@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import {
   downloadWhisperModel,
   installWhisperCpp,
   transcribe,
   toCaptions,
 } from "@remotion/install-whisper-cpp";
-import { PATHS, ffmpegPath, runCommand } from "./lib/env.mjs";
+import { PATHS, ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
 
 const WHISPER_CPP_VERSION = "1.5.4";
 
@@ -31,6 +32,55 @@ export async function ensureWhisperReady() {
   });
 
   return { whisperFolder: PATHS.whisperDir, model };
+}
+
+export async function measureAudioVolume(filePath) {
+  const media = await probeMedia(filePath);
+  if (!media.hasAudio) {
+    return { hasAudio: false, meanVolumeDb: -999, maxVolumeDb: -999 };
+  }
+  const res = spawnSync(
+    ffmpegPath,
+    ["-i", filePath, "-t", "20", "-af", "volumedetect", "-f", "null", "-"],
+    { encoding: "utf8", windowsHide: true }
+  );
+  const stderr = res.stderr || "";
+  const meanMatch = stderr.match(/mean_volume:\s*([-\d.]+)\s*dB/i);
+  const maxMatch = stderr.match(/max_volume:\s*([-\d.]+)\s*dB/i);
+  const meanVolumeDb = meanMatch ? Number(meanMatch[1]) : -91.0;
+  const maxVolumeDb = maxMatch ? Number(maxMatch[1]) : -91.0;
+  return { hasAudio: true, meanVolumeDb, maxVolumeDb };
+}
+
+export async function ensureH264Compatible(inputPath, outputPath) {
+  const media = await probeMedia(inputPath);
+  if (media.videoCodec === "h264") {
+    return inputPath;
+  }
+  console.log(`[VIDEO] Transcoding ${media.videoCodec || "unknown"} -> H.264/AAC for Remotion compatibility...`);
+  await runCommand(ffmpegPath, [
+    "-y",
+    "-i",
+    inputPath,
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "20",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:a",
+    "aac",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-b:a",
+    "192k",
+    outputPath,
+  ]);
+  return outputPath;
 }
 
 export async function extractAudioForWhisper(videoPath, wavPath) {

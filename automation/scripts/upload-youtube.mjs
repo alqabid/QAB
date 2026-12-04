@@ -83,10 +83,10 @@ export async function uploadShortToYouTube({
   const auth = getAuthenticatedClient();
   const youtube = google.youtube({ version: "v3", auth });
 
-  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "private";
+  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "public";
   const categoryId = process.env.YOUTUBE_CATEGORY_ID?.trim() || "24";
 
-  console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (${privacyStatus})...`);
+  console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (requested: ${privacyStatus})...`);
   const res = await youtube.videos.insert({
     part: ["snippet", "status"],
     requestBody: {
@@ -107,15 +107,23 @@ export async function uploadShortToYouTube({
   });
 
   const videoId = res.data.id;
+  const actualPrivacy = res.data.status?.privacyStatus || privacyStatus;
   const youtubeUrl = `https://www.youtube.com/shorts/${videoId}`;
-  console.log(`[UPLOAD] Published! ${youtubeUrl}`);
+  console.log(`[UPLOAD] Published! ${youtubeUrl} (actual YouTube privacy: ${actualPrivacy})`);
+  if (privacyStatus === "public" && actualPrivacy !== "public") {
+    console.warn(
+      "[UPLOAD] NOTE: Google locked this upload to '" +
+        actualPrivacy +
+        "' because your Google Cloud OAuth app is unverified. Submit OAuth verification at https://console.cloud.google.com/auth/verification to unlock instant public uploads."
+    );
+  }
 
   appendCalendarRow({
     Project_ID: projectId,
     Format: "Short (9:16)",
     Streamer: candidate.streamerName,
     Title_Hook: direction.hookHeadline,
-    Status: `PUBLISHED_${privacyStatus.toUpperCase()}`,
+    Status: `PUBLISHED_${actualPrivacy.toUpperCase()}`,
     Permission_Cleared: "YES",
     Transformative_Check: "YES",
     Publish_Date: new Date().toISOString().slice(0, 10),
@@ -132,7 +140,7 @@ export async function uploadShortToYouTube({
     streamerName: candidate.streamerName,
   });
 
-  return { videoId, youtubeUrl, privacyStatus };
+  return { videoId, youtubeUrl, privacyStatus: actualPrivacy };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -141,7 +149,7 @@ if (isMain && process.argv.includes("--check-auth")) {
   console.log("");
   console.log(`[UPLOAD CHECK] client_secret : ${status.secretSource}`);
   console.log(`[UPLOAD CHECK] youtube-token : ${status.tokenSource}`);
-  console.log(`[UPLOAD CHECK] Privacy mode  : ${process.env.YOUTUBE_PRIVACY_STATUS || "private"}`);
+  console.log(`[UPLOAD CHECK] Privacy mode  : ${process.env.YOUTUBE_PRIVACY_STATUS || "public"}`);
   if (!status.ready) {
     console.log("");
     console.log("See automation/CLOUD_GITHUB_SETUP.md (GitHub Actions) or automation/SETUP_GUIDE.md (local).");
