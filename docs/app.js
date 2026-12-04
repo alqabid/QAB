@@ -18,9 +18,91 @@ const state = {
   activeRun: null,
   activeJobSteps: [],
   activeTrack: loadActiveTrack(),
+  latestPairUrl: "",
+  pendingPairPayload: "",
   pollTimer: null,
   toastTimer: null,
 };
+
+function toBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function fromBase64Url(str) {
+  let b64 = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
+
+async function derivePairingKey(code, salt, usage) {
+  const subtle = window.crypto?.subtle;
+  if (!subtle) {
+    throw new Error("Web Crypto is unavailable in this browser.");
+  }
+  const keyMat = await subtle.importKey(
+    "raw",
+    new TextEncoder().encode(String(code).trim()),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" },
+    keyMat,
+    { name: "AES-GCM", length: 256 },
+    false,
+    [usage]
+  );
+}
+
+async function encryptPairingPayload(token, fourDigitCode) {
+  const salt = window.crypto.getRandomValues(new Uint8Array(12));
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const key = await derivePairingKey(fourDigitCode, salt, "encrypt");
+  const ctBuf = await window.crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    key,
+    new TextEncoder().encode(token)
+  );
+  const ct = new Uint8Array(ctBuf);
+  const packed = new Uint8Array(salt.length + iv.length + ct.length);
+  packed.set(salt, 0);
+  packed.set(iv, salt.length);
+  packed.set(ct, salt.length + iv.length);
+  return toBase64Url(packed);
+}
+
+async function decryptPairingPayload(b64url, fourDigitCode) {
+  const packed = fromBase64Url(b64url);
+  if (packed.length < 28) {
+    throw new Error("Invalid pairing link.");
+  }
+  const salt = packed.slice(0, 12);
+  const iv = packed.slice(12, 24);
+  const ct = packed.slice(24);
+  const key = await derivePairingKey(fourDigitCode, salt, "decrypt");
+  const plainBuf = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv },
+    key,
+    ct
+  );
+  return new TextDecoder("utf-8").decode(plainBuf);
+}
+
+function generateFourDigitCode() {
+  const buf = new Uint32Array(1);
+  window.crypto.getRandomValues(buf);
+  return String(1000 + (buf[0] % 9000));
+}
 
 function decodeBase64Utf8(b64) {
   const clean = b64.replace(/\s+/g, "");
@@ -972,13 +1054,95 @@ async function handleRejectProposal(proposalId) {
   }
 }
 
+async function renderPairingQr() {
+  const token = getToken();
+  const qrBox = document.getElementById("qrBox");
+  const codeDisplay = document.getElementById("pairCodeDisplay");
+  if (!token || !qrBox || !codeDisplay) return;
+
+  try {
+    const code = generateFourDigitCode();
+    const payload = await encryptPairingPayload(token, code);
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const pairUrl = `${baseUrl}#pair=${payload}`;
+    state.latestPairUrl = pairUrl;
+
+    codeDisplay.textContent = code.split("").join(" ");
+
+    if (typeof window.qrcode === "function") {
+      const qr = window.qrcode(0, "L");
+      qr.addData(pairUrl);
+      qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+    } else {
+      qrBox.textContent = "QR unavailable — use Copy Link.";
+    }
+  } catch (err) {
+    qrBox.textContent = "Use Copy Link below.";
+    showToast(`QR notice: ${err.message}`, "error");
+  }
+}
+
 function openTokenModal() {
-  document.getElementById("tokenInput").value = getToken();
+  const hasToken = Boolean(getToken());
+  document.getElementById("pairConnectedView").classList.toggle("hidden", !hasToken);
+  document.getElementById("pairDisconnectedView").classList.toggle("hidden", hasToken);
+  document.getElementById("tokenInput").value = "";
+  const manualInput = document.getElementById("manualTokenInput");
+  if (manualInput) manualInput.value = "";
   document.getElementById("tokenModal").classList.remove("hidden");
+  if (hasToken) {
+    renderPairingQr();
+  }
 }
 
 function closeTokenModal() {
   document.getElementById("tokenModal").classList.add("hidden");
+}
+
+function openUnlockModal(payload) {
+  state.pendingPairPayload = payload;
+  const errEl = document.getElementById("unlockPairError");
+  errEl.textContent = "";
+  errEl.classList.add("hidden");
+  const input = document.getElementById("unlockCodeInput");
+  input.value = "";
+  document.getElementById("unlockPairModal").classList.remove("hidden");
+  setTimeout(() => input.focus(), 50);
+}
+
+function closeUnlockModal() {
+  state.pendingPairPayload = "";
+  document.getElementById("unlockPairModal").classList.add("hidden");
+}
+
+async function handleConfirmUnlock() {
+  const code = (document.getElementById("unlockCodeInput").value || "").trim();
+  const errEl = document.getElementById("unlockPairError");
+  if (!/^\d{4}$/.test(code)) {
+    errEl.textContent = "Enter the 4-digit code shown on your computer.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+
+  const btn = document.getElementById("confirmUnlockBtn");
+  btn.disabled = true;
+  btn.textContent = "Connecting…";
+  try {
+    const token = await decryptPairingPayload(state.pendingPairPayload, code);
+    if (!token) throw new Error("Empty token");
+    setToken(token);
+    renderConnectionState();
+    closeUnlockModal();
+    await refreshAll();
+    showToast("Device connected.", "success");
+  } catch {
+    errEl.textContent = "Wrong code or expired link. Check your computer and try again.";
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Connect";
+  }
 }
 
 function bindEvents() {
@@ -988,6 +1152,26 @@ function bindEvents() {
 
   document.getElementById("connectBtn").addEventListener("click", openTokenModal);
   document.getElementById("closeModalBtn").addEventListener("click", closeTokenModal);
+  document
+    .getElementById("closeModalDisconnectedBtn")
+    .addEventListener("click", closeTokenModal);
+  document.getElementById("regenPairBtn").addEventListener("click", renderPairingQr);
+  document.getElementById("copyPairLinkBtn").addEventListener("click", async () => {
+    if (!state.latestPairUrl) return;
+    try {
+      await navigator.clipboard.writeText(state.latestPairUrl);
+      showToast("Pairing link copied.", "success");
+    } catch {
+      showToast("Scan QR code or copy link manually.", "error");
+    }
+  });
+
+  document.getElementById("confirmUnlockBtn").addEventListener("click", handleConfirmUnlock);
+  document.getElementById("cancelUnlockBtn").addEventListener("click", closeUnlockModal);
+  document.getElementById("unlockCodeInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleConfirmUnlock();
+  });
+
   document.getElementById("refreshBtn").addEventListener("click", () => {
     refreshAll();
     showToast("Refreshed.", "info");
@@ -999,6 +1183,16 @@ function bindEvents() {
     closeTokenModal();
     await refreshAll();
     showToast("Connected.", "success");
+  });
+
+  document.getElementById("manualSaveBtn").addEventListener("click", async () => {
+    const val = (document.getElementById("manualTokenInput").value || "").trim();
+    if (!val) return;
+    setToken(val);
+    renderConnectionState();
+    await renderPairingQr();
+    await refreshAll();
+    showToast("Token updated.", "success");
   });
 
   document.getElementById("disconnectTokenBtn").addEventListener("click", () => {
@@ -1098,9 +1292,19 @@ function init() {
   renderConnectionState();
   bindEvents();
 
-  const initialHash = window.location.hash.replace("#", "").trim().toLowerCase();
-  if (VALID_PAGES.has(initialHash)) {
-    navigateTo(initialHash);
+  const rawHash = window.location.hash || "";
+  if (rawHash.startsWith("#pair=")) {
+    const payload = rawHash.slice("#pair=".length).trim();
+    history.replaceState(null, "", "#home");
+    navigateTo("home");
+    if (payload) {
+      openUnlockModal(payload);
+    }
+  } else {
+    const initialHash = rawHash.replace("#", "").trim().toLowerCase();
+    if (VALID_PAGES.has(initialHash)) {
+      navigateTo(initialHash);
+    }
   }
 
   updateLiveClocks();

@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -304,34 +304,99 @@
       </button>
     </nav>
 
-    <!-- GitHub Token Modal -->
+    <!-- Pair Phone / Connect Device Modal -->
     <div id="tokenModal" class="modal-backdrop hidden">
       <div class="modal-card">
-        <h2>Connect GitHub</h2>
-        <p style="font-size: 13px; color: var(--muted); margin: 0">
-          Stored in this browser (<span class="mono">localStorage</span>) to start builds and publish approved Shorts.
-        </p>
-        <ol class="modal-steps">
-          <li>
-            Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained Tokens ↗</a>
-          </li>
-          <li>Select <strong>Only select repositories → alqabid/QAB</strong>.</li>
-          <li>Allow <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>, then paste below.</li>
-        </ol>
-        <div class="field-wrap">
-          <label for="tokenInput">Personal Access Token</label>
-          <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+        <div id="pairConnectedView" class="hidden">
+          <h2>Pair Phone</h2>
+          <p style="font-size: 13px; color: var(--muted); margin: 0">
+            Scan with your phone camera, then enter the 4-digit code.
+          </p>
+          <div id="qrBox" class="qr-card" aria-label="Device pairing QR code"></div>
+          <div class="pair-code-row">
+            <span class="pair-code-label">Code</span>
+            <span id="pairCodeDisplay" class="pair-code-box mono">0 0 0 0</span>
+          </div>
+          <div class="pair-tools">
+            <button id="regenPairBtn" type="button" class="pill-btn pill-soft">New Code</button>
+            <button id="copyPairLinkBtn" type="button" class="pill-btn pill-soft">Copy Link</button>
+          </div>
+          <details class="advanced-toggle">
+            <summary>Manual token</summary>
+            <div class="advanced-body">
+              <div class="field-wrap">
+                <label for="manualTokenInput">Replace Token</label>
+                <input id="manualTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+              </div>
+              <div class="modal-actions" style="margin-top: 10px">
+                <button id="manualSaveBtn" type="button" class="pill-btn pill-soft">Update</button>
+              </div>
+            </div>
+          </details>
+          <div class="modal-actions">
+            <button id="disconnectTokenBtn" type="button" class="pill-btn pill-danger">Disconnect</button>
+            <button id="closeModalBtn" type="button" class="pill-btn pill-dark">Done</button>
+          </div>
         </div>
-        <div class="modal-actions">
-          <button id="disconnectTokenBtn" type="button" class="pill-btn pill-danger">Disconnect</button>
-          <button id="closeModalBtn" type="button" class="pill-btn pill-soft">Cancel</button>
-          <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save</button>
+
+        <div id="pairDisconnectedView">
+          <h2>Connect Device</h2>
+          <p style="font-size: 13px; color: var(--muted); margin: 0 0 12px">
+            Open qab on your connected computer, click <strong>Connected</strong>, and scan the QR code with this device.
+          </p>
+          <details class="advanced-toggle">
+            <summary>Or paste a GitHub token manually</summary>
+            <div class="advanced-body">
+              <ol class="modal-steps">
+                <li>
+                  Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained Tokens ↗</a>
+                </li>
+                <li>Select <strong>Only select repositories → alqabid/QAB</strong>.</li>
+                <li>Allow <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>.</li>
+              </ol>
+              <div class="field-wrap">
+                <label for="tokenInput">Personal Access Token</label>
+                <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+              </div>
+              <div class="modal-actions" style="margin-top: 10px">
+                <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save</button>
+              </div>
+            </div>
+          </details>
+          <div class="modal-actions">
+            <button id="closeModalDisconnectedBtn" type="button" class="pill-btn pill-soft">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unlock Scanned Pairing Modal -->
+    <div id="unlockPairModal" class="modal-backdrop hidden">
+      <div class="modal-card" style="text-align: center">
+        <h2>Connect This Device</h2>
+        <p style="font-size: 13px; color: var(--muted); margin: 0 0 14px">
+          Enter the 4-digit code shown on your computer.
+        </p>
+        <input
+          id="unlockCodeInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="0000"
+          class="pin-input mono"
+          autocomplete="one-time-code"
+        />
+        <div id="unlockPairError" class="pair-error hidden"></div>
+        <div class="modal-actions" style="justify-content: center; margin-top: 16px">
+          <button id="cancelUnlockBtn" type="button" class="pill-btn pill-soft">Cancel</button>
+          <button id="confirmUnlockBtn" type="button" class="pill-btn pill-dark">Connect</button>
         </div>
       </div>
     </div>
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=4"></script>
+    <script src="qrcode.js?v=5"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>
