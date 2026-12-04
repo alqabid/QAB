@@ -2,7 +2,7 @@
   {
     "id": "prop_mx9k1yjf_277e",
     "createdAt": "2026-12-04T22:28:26.523Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "news",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -80,7 +80,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "IShowSpeed just launched his first shoe brand after 4 years and over 40 prototypes! News source credit: Inc.com. Background clip credits: @ISHOWSPEED, @ISHOWSPEED. #IShowSpeed #Sneakers #QAB"
-    }
+    },
+    "publishedAt": "2026-12-04T22:45:12.422Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/9abBkWz3u6Q"
   },
   {
     "id": "prop_mx9iyhes_7e6d",
