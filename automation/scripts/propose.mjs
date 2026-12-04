@@ -12,8 +12,13 @@ import {
   saveProposals,
   toKebab,
 } from "./lib/env.mjs";
-import { downloadClipToPath, findClipCandidates } from "./scout.mjs";
+import {
+  downloadClipToPath,
+  findAuthenticBrollForStreamer,
+  findClipCandidates,
+} from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
+import { filterStrictlyMatchingBroll, isSameStreamer } from "./authenticity.mjs";
 import {
   ensureH264Compatible,
   measureAudioVolume,
@@ -270,11 +275,11 @@ async function main() {
         : Array(targetCount).fill(requestedFormat);
 
     const verifiedCache = new Map();
-    const getNextVerified = async (excludeStreamers = null) => {
+    const getNextVerified = async (excludeStreamer = null) => {
       for (let i = 0; i < clipCandidates.length; i++) {
         const cand = clipCandidates[i];
         if (usedInBatch.has(cand.clipId)) continue;
-        if (excludeStreamers && excludeStreamers.has(cand.streamerName)) continue;
+        if (excludeStreamer && isSameStreamer(cand.streamerName, excludeStreamer)) continue;
         usedInBatch.add(cand.clipId);
         const verified = await verifyAudibleCandidate(cand, tempRoot, `c-${i}`);
         if (verified) {
@@ -285,19 +290,19 @@ async function main() {
       return null;
     };
 
-    const pickBrollCandidates = (preferredNames = []) => {
-      const lowerPrefs = preferredNames.map((n) => n.toLowerCase());
-      const picks = [];
-      for (const c of clipCandidates) {
-        if (picks.length >= 2) break;
-        if (lowerPrefs.some((p) => c.streamerName.toLowerCase().includes(p))) {
-          picks.push(c);
+    const findVerifiedNewsBroll = async (newsItem) => {
+      const matched = filterStrictlyMatchingBroll(newsItem, clipCandidates);
+      if (matched.length > 0) {
+        return matched.slice(0, 2);
+      }
+      if (!isDemo) {
+        const fallbackAuthentic = await findAuthenticBrollForStreamer(newsItem.streamerName);
+        const strictlyVerified = filterStrictlyMatchingBroll(newsItem, fallbackAuthentic);
+        if (strictlyVerified.length > 0) {
+          return strictlyVerified.slice(0, 2);
         }
       }
-      if (picks.length === 0 && clipCandidates.length > 0) {
-        picks.push(clipCandidates[0]);
-      }
-      return picks;
+      return [];
     };
 
     const newProposals = [];
@@ -308,61 +313,65 @@ async function main() {
 
       if (fmt === "news") {
         let pickedNews = null;
+        let broll = [];
         while (newsIdx < newsCandidates.length) {
           const cand = newsCandidates[newsIdx++];
-          if (!usedInBatch.has(cand.clipId)) {
+          if (usedInBatch.has(cand.clipId)) continue;
+          const matchedBroll = await findVerifiedNewsBroll(cand);
+          if (matchedBroll.length > 0) {
             pickedNews = cand;
+            broll = matchedBroll;
             usedInBatch.add(cand.clipId);
             break;
           }
-        }
-        if (pickedNews) {
-          const broll = pickBrollCandidates(
-            pickedNews.matchedStreamers || [pickedNews.streamerName]
+          console.log(
+            `[PROPOSE] Skipped news for "${cand.streamerName}" — no authentic video footage of that exact person found.`
           );
-          if (broll.length > 0) {
-            const dir = await directNewsShort(pickedNews, tempRoot, broll, {
-              skipVoSynthesis: true,
-            });
-            newProposals.push({
-              id: makeProposalId(),
-              createdAt: new Date().toISOString(),
-              status: "PENDING",
-              format: "news",
-              streamerName: pickedNews.streamerName,
-              secondaryStreamerName: null,
-              previewImageUrl: broll[0]?.thumbnailUrl || "",
-              secondaryPreviewImageUrl: "",
-              sourceUrl: pickedNews.sourceUrl || "",
-              secondarySourceUrl: broll[0]?.sourceUrl || "",
-              candidate: pickedNews,
-              secondaryCandidate: null,
-              brollCandidates: broll,
-              plan: {
-                youtubeTitle: dir.youtubeTitle,
-                hookHeadline: dir.hookHeadline,
-                thumbKicker: dir.thumbKicker,
-                thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
-                thumbPill: dir.thumbPill,
-                newsScript: dir.newsScript,
-                introVoText: "",
-                bridgeVoText: "",
-                outroVoText: "",
-                template: "split",
-                needsMusic: true,
-                youtubeDescription: dir.youtubeDescription,
-              },
-            });
-            continue;
-          }
         }
-        console.log("[PROPOSE] No unproposed news story + B-roll ready; skipping news slot.");
+        if (pickedNews && broll.length > 0) {
+          const dir = await directNewsShort(pickedNews, tempRoot, broll, {
+            skipVoSynthesis: true,
+          });
+          newProposals.push({
+            id: makeProposalId(),
+            createdAt: new Date().toISOString(),
+            status: "PENDING",
+            format: "news",
+            streamerName: pickedNews.streamerName,
+            secondaryStreamerName: null,
+            footageStreamers: broll.map((b) => b.streamerName),
+            authenticityVerified: true,
+            previewImageUrl: broll[0]?.thumbnailUrl || "",
+            secondaryPreviewImageUrl: "",
+            sourceUrl: pickedNews.sourceUrl || "",
+            secondarySourceUrl: broll[0]?.sourceUrl || "",
+            candidate: pickedNews,
+            secondaryCandidate: null,
+            brollCandidates: broll,
+            plan: {
+              youtubeTitle: dir.youtubeTitle,
+              hookHeadline: dir.hookHeadline,
+              thumbKicker: dir.thumbKicker,
+              thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+              thumbPill: dir.thumbPill,
+              newsScript: dir.newsScript,
+              introVoText: "",
+              bridgeVoText: "",
+              outroVoText: "",
+              template: "split",
+              needsMusic: true,
+              youtubeDescription: dir.youtubeDescription,
+            },
+          });
+          continue;
+        }
+        console.log("[PROPOSE] No news story with matching streamer footage ready; skipping news slot.");
       }
 
       if (fmt === "comparison") {
         const vA = await getNextVerified();
         if (vA) {
-          const vB = await getNextVerified(new Set([vA.candidate.streamerName]));
+          const vB = await getNextVerified(vA.candidate.streamerName);
           if (vB) {
             const dir = await directComparisonShort(
               vA.candidate,
@@ -379,6 +388,8 @@ async function main() {
               format: "comparison",
               streamerName: vA.candidate.streamerName,
               secondaryStreamerName: vB.candidate.streamerName,
+              footageStreamers: [vA.candidate.streamerName, vB.candidate.streamerName],
+              authenticityVerified: true,
               previewImageUrl: vA.candidate.thumbnailUrl || "",
               secondaryPreviewImageUrl: vB.candidate.thumbnailUrl || "",
               sourceUrl: vA.candidate.sourceUrl || "",
@@ -424,6 +435,8 @@ async function main() {
             format: "clip",
             streamerName: v.candidate.streamerName,
             secondaryStreamerName: null,
+            footageStreamers: [v.candidate.streamerName],
+            authenticityVerified: true,
             previewImageUrl: v.candidate.thumbnailUrl || "",
             secondaryPreviewImageUrl: "",
             sourceUrl: v.candidate.sourceUrl || "",

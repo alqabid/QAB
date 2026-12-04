@@ -555,6 +555,14 @@ function renderProposals() {
         );
       }
 
+      const footageList =
+        Array.isArray(p.footageStreamers) && p.footageStreamers.length > 0
+          ? p.footageStreamers.join(" & ")
+          : streamerTitle;
+      const matchBadge = `<div style="font-size:11.5px;font-weight:700;color:#166534;background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;width:fit-content">Video: ${escapeHtml(
+        footageList
+      )} · Voice: ${escapeHtml(streamerTitle)}</div>`;
+
       return `
         <article class="prop-card" data-prop-id="${escapeHtml(p.id)}">
           <div class="prop-media ${isSplit ? "split" : ""}">
@@ -566,6 +574,7 @@ function renderProposals() {
               <span class="prop-streamer">${escapeHtml(streamerTitle)}</span>
               <span class="prop-age mono">${escapeHtml(formatRelativeTime(p.createdAt))}</span>
             </div>
+            ${matchBadge}
             <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap">${links.join("")}</div>
             <div class="field-wrap">
               <label>Title</label>

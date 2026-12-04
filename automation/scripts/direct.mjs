@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
+import { validateDirectionAuthenticity } from "./authenticity.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 
 const POWER_WORDS = new Set([
@@ -247,6 +248,10 @@ async function generateGeminiClipDirection(candidate, fullTranscript, audioStats
   try {
     const ai = new GoogleGenAI({ apiKey });
     const prompt = `You are the creative director for QAB (@qabid1), a viral faceless streamer entertainment YouTube Shorts channel.
+Strict accuracy rules:
+- Name ONLY the actual streamer in this clip (${candidate.streamerName}). NEVER mention, guess, or confuse them with any other creator not present in the transcript.
+- Stay 100% factual to the title and transcript below.
+
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the clip
 - "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Do NOT spoil the punchline.
@@ -277,7 +282,7 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
     const parsed = JSON.parse(text);
     const tpl = parsed.template === "irl" ? "irl" : "split";
 
-    return {
+    const candidateDir = {
       hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
       introVoText: String(parsed.introVoText || fallback.introVoText),
       crimsonWords: Array.isArray(parsed.crimsonWords)
@@ -299,6 +304,17 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
       tags: fallback.tags,
     };
+    const auth = validateDirectionAuthenticity({
+      format: "clip",
+      allowedStreamers: [candidate.streamerName],
+      sourceText: `${candidate.title || ""} ${fullTranscript || ""}`,
+      direction: candidateDir,
+    });
+    if (!auth.ok) {
+      console.warn(`[AUTH] Blocked mismatched Gemini output for clip (${auth.reasons.join("; ")}) — using grounded fallback.`);
+      return fallback;
+    }
+    return candidateDir;
   } catch (err) {
     console.warn("[DIRECT] Gemini API failed for clip, using offline director:", err.message);
     return fallback;
@@ -400,6 +416,7 @@ export async function directComparisonShort(
     try {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are the creative director for QAB (@qabid1). We are making a 2-streamer comparison/VS YouTube Short pitting ${candA.streamerName} vs ${candB.streamerName}.
+Strict rule: Name ONLY ${candA.streamerName} and ${candB.streamerName}. NEVER bring up unrelated streamers.
 Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
 - "introVoText": string, 9-14 words introducing ${candA.streamerName} vs ${candB.streamerName} before Clip 1 starts
@@ -419,7 +436,7 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
       const response = await ai.models.generateContent({ model: textModel, contents: prompt });
       const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
       const parsed = JSON.parse(text);
-      dir = {
+      const candidateDir = {
         hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
         introVoText: String(parsed.introVoText || fallback.introVoText),
         bridgeVoText: String(parsed.bridgeVoText || fallback.bridgeVoText),
@@ -440,6 +457,17 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
       };
+      const auth = validateDirectionAuthenticity({
+        format: "comparison",
+        allowedStreamers: [candA.streamerName, candB.streamerName],
+        sourceText: `${candA.title} ${transcriptA.fullTranscript} ${candB.title} ${transcriptB.fullTranscript}`,
+        direction: candidateDir,
+      });
+      if (!auth.ok) {
+        console.warn(`[AUTH] Blocked mismatched Gemini output for comparison (${auth.reasons.join("; ")}) — using grounded fallback.`);
+      } else {
+        dir = candidateDir;
+      }
     } catch (err) {
       console.warn("[DIRECT] Gemini failed for comparison, using offline director:", err.message);
     }
@@ -547,7 +575,7 @@ export async function directNewsShort(
     try {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are a fast-paced streamer news anchor & scriptwriter for QAB (@qabid1).
-Write a tight, engaging YouTube Short news report based ONLY on this verified headline and summary. NEVER invent facts not present below.
+Write a tight, engaging YouTube Short news report based ONLY on this verified headline and summary for ${newsItem.streamerName}. NEVER invent facts, quotes, or unrelated streamers not present below.
 Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
 - "newsScript": string, 50-70 words (~20-26 seconds spoken). Start with a gripping 1-sentence hook, summarize the exact news clearly across 2-3 punchy sentences, and end with a question for the comments. Mention ${newsItem.sourceName || "reports"} briefly for attribution.
@@ -569,7 +597,7 @@ Snippet: ${newsItem.summary || "(none)"}`;
       const response = await ai.models.generateContent({ model: textModel, contents: prompt });
       const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
       const parsed = JSON.parse(text);
-      dir = {
+      const candidateDir = {
         hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
         newsScript: String(parsed.newsScript || fallback.newsScript),
         crimsonWords: Array.isArray(parsed.crimsonWords)
@@ -588,6 +616,17 @@ Snippet: ${newsItem.summary || "(none)"}`;
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
       };
+      const auth = validateDirectionAuthenticity({
+        format: "news",
+        allowedStreamers: newsItem.matchedStreamers || [newsItem.streamerName],
+        sourceText: `${newsItem.headline || ""} ${newsItem.summary || ""}`,
+        direction: candidateDir,
+      });
+      if (!auth.ok) {
+        console.warn(`[AUTH] Blocked mismatched Gemini output for news (${auth.reasons.join("; ")}) — using grounded fallback.`);
+      } else {
+        dir = candidateDir;
+      }
     } catch (err) {
       console.warn("[DIRECT] Gemini failed for news, using offline anchor:", err.message);
     }

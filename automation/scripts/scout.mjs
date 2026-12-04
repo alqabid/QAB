@@ -11,6 +11,7 @@ import {
   toKebab,
   ytDlpCmd,
 } from "./lib/env.mjs";
+import { isSameStreamer } from "./authenticity.mjs";
 
 async function getTwitchAppToken(clientId, clientSecret) {
   const body = new URLSearchParams({
@@ -29,7 +30,19 @@ async function getTwitchAppToken(clientId, clientSecret) {
   return data.access_token;
 }
 
-async function scoutTwitchForStreamer(streamerRow, token, clientId, processedSet) {
+async function scoutTwitchForStreamer(
+  streamerRow,
+  token,
+  clientId,
+  processedSet,
+  options = {}
+) {
+  const {
+    lookbacksHours = [48, 168],
+    allowProcessed = false,
+    includeAllTime = false,
+  } = options;
+
   const handle = streamerRow.Channel_Handle_Or_URL.replace(/^@/, "")
     .replace(/^https?:\/\/(www\.)?twitch\.tv\//i, "")
     .split("/")[0]
@@ -52,7 +65,7 @@ async function scoutTwitchForStreamer(streamerRow, token, clientId, processedSet
   if (!userId) return [];
 
   let usableClips = [];
-  for (const hoursBack of [48, 168]) {
+  for (const hoursBack of lookbacksHours) {
     const startedAt = new Date(Date.now() - hoursBack * 3600 * 1000).toISOString();
     const clipsRes = await fetch(
       `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&started_at=${encodeURIComponent(
@@ -64,8 +77,21 @@ async function scoutTwitchForStreamer(streamerRow, token, clientId, processedSet
     const clipsData = await clipsRes.json();
     usableClips = (clipsData.data || [])
       .filter((c) => c.duration >= 12 && c.duration <= 58)
-      .filter((c) => !processedSet.has(`twitch:${c.id}`));
+      .filter((c) => allowProcessed || !processedSet.has(`twitch:${c.id}`));
     if (usableClips.length > 0) break;
+  }
+
+  if (usableClips.length === 0 && includeAllTime) {
+    const clipsRes = await fetch(
+      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&first=10`,
+      { headers }
+    );
+    if (clipsRes.ok) {
+      const clipsData = await clipsRes.json();
+      usableClips = (clipsData.data || []).filter(
+        (c) => c.duration >= 12 && c.duration <= 58
+      );
+    }
   }
 
   return usableClips.map((c) => ({
@@ -277,7 +303,9 @@ export async function findClipCandidates() {
 
   for (const row of clearedStreamers) {
     const primary = String(row.Primary_Platform || "").toUpperCase();
-    if (primary === "TWITCH" && twitchToken) {
+    const other = String(row.Other_Platforms || "").toUpperCase();
+    const hasTwitch = primary === "TWITCH" || other.includes("TWITCH");
+    if (hasTwitch && twitchToken) {
       const twitchClips = await scoutTwitchForStreamer(
         row,
         twitchToken,
@@ -285,10 +313,8 @@ export async function findClipCandidates() {
         processedSet
       );
       candidates.push(...twitchClips);
-    } else if (
-      !skipYouTubeInCloud &&
-      (primary === "YOUTUBE" || row.Other_Platforms?.toUpperCase().includes("YOUTUBE"))
-    ) {
+    }
+    if (!skipYouTubeInCloud && (primary === "YOUTUBE" || other.includes("YOUTUBE"))) {
       const ytClips = await scoutYouTubeForStreamer(row, processedSet);
       candidates.push(...ytClips);
     }
@@ -300,6 +326,46 @@ export async function findClipCandidates() {
     clearedCount: clearedStreamers.length,
     totalStreamers: permissions.length,
   };
+}
+
+export async function findAuthenticBrollForStreamer(streamerName) {
+  const permissions = loadPermissions();
+  const row = permissions.find((r) => isSameStreamer(r.Streamer_Name, streamerName));
+  if (!row || !isPermissionCleared(row.Policy_Status)) {
+    return [];
+  }
+
+  const twitchClientId = process.env.TWITCH_CLIENT_ID?.trim();
+  const twitchClientSecret = process.env.TWITCH_CLIENT_SECRET?.trim();
+  const other = String(row.Other_Platforms || "").toUpperCase();
+  const primary = String(row.Primary_Platform || "").toUpperCase();
+
+  if (twitchClientId && twitchClientSecret && (primary === "TWITCH" || other.includes("TWITCH"))) {
+    try {
+      const twitchToken = await getTwitchAppToken(twitchClientId, twitchClientSecret);
+      const processedSet = new Set(loadProcessedClips().map((x) => x.clipId));
+      const clips = await scoutTwitchForStreamer(row, twitchToken, twitchClientId, processedSet, {
+        lookbacksHours: [168, 720],
+        allowProcessed: true,
+        includeAllTime: true,
+      });
+      if (clips.length > 0) {
+        return clips.slice(0, 2);
+      }
+    } catch (err) {
+      console.warn(`[SCOUT] Authentic B-roll Twitch lookup failed for ${streamerName}:`, err.message);
+    }
+  }
+
+  if (process.env.GITHUB_ACTIONS !== "true" && (primary === "YOUTUBE" || other.includes("YOUTUBE"))) {
+    const processedSet = new Set();
+    const ytClips = await scoutYouTubeForStreamer(row, processedSet);
+    if (ytClips.length > 0) {
+      return ytClips.slice(0, 2);
+    }
+  }
+
+  return [];
 }
 
 export async function downloadClipToPath(candidate, destMp4Path) {

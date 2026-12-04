@@ -14,8 +14,17 @@ import {
   saveProposals,
   toKebab,
 } from "./lib/env.mjs";
-import { downloadClipToPath, findClipCandidates } from "./scout.mjs";
+import {
+  downloadClipToPath,
+  findAuthenticBrollForStreamer,
+  findClipCandidates,
+} from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
+import {
+  assertJobAuthentic,
+  filterStrictlyMatchingBroll,
+  isSameStreamer,
+} from "./authenticity.mjs";
 import {
   detectAudioZoomPulses,
   ensureH264Compatible,
@@ -448,6 +457,7 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
     whooshFrames,
     musicSrc: direction.musicTrack,
     musicBaseVolume: 0.09,
+    sourceTranscriptText: transcript.fullTranscript,
     totalDurationFrames,
   };
 }
@@ -725,6 +735,7 @@ async function buildNewsJob(newsItem, brollList, tempRoot, planOverrides = null)
     formatLabel: "Short · News",
     candidate: newsItem,
     secondaryCandidate: secondaryBg?.candidate || null,
+    brollStreamers: brollList.map((b) => b.candidate.streamerName),
     secondaryVideoPath: null,
     secondaryZoomPulses: [],
     videoPathForThumb: primaryBg.compatPath,
@@ -758,13 +769,18 @@ async function buildJobFromProposal(proposal, tempRoot) {
   }
 
   if (proposal.format === "news") {
-    let brollSources = Array.isArray(proposal.brollCandidates) ? proposal.brollCandidates : [];
-    if (brollSources.length === 0) {
-      const scouted = await findClipCandidates();
-      brollSources = scouted.candidates.slice(0, 2);
+    let brollSources = filterStrictlyMatchingBroll(
+      proposal.candidate,
+      Array.isArray(proposal.brollCandidates) ? proposal.brollCandidates : []
+    );
+    if (brollSources.length === 0 && !isDemo) {
+      brollSources = await findAuthenticBrollForStreamer(proposal.candidate.streamerName);
+      brollSources = filterStrictlyMatchingBroll(proposal.candidate, brollSources);
     }
     if (brollSources.length === 0) {
-      throw new Error(`No background clip found for approved news proposal ${proposal.id}`);
+      throw new Error(
+        `No authentic footage found for ${proposal.candidate.streamerName} on news proposal ${proposal.id}`
+      );
     }
     const preparedBroll = [];
     for (let i = 0; i < Math.min(2, brollSources.length); i++) {
@@ -852,11 +868,11 @@ async function main() {
     let newsIndex = 0;
     let publishedCount = 0;
 
-    const nextAudibleClip = async (filterFn = null, excludeStreamers = null) => {
+    const nextAudibleClip = async (filterFn = null, excludeStreamer = null) => {
       for (let i = 0; i < clipCandidates.length; i++) {
         const cand = clipCandidates[i];
         if (usedClipIds.has(cand.clipId)) continue;
-        if (excludeStreamers && excludeStreamers.has(cand.streamerName)) continue;
+        if (excludeStreamer && isSameStreamer(cand.streamerName, excludeStreamer)) continue;
         if (filterFn && !filterFn(cand)) continue;
         usedClipIds.add(cand.clipId);
         const prep = await prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`);
@@ -865,24 +881,28 @@ async function main() {
       return null;
     };
 
-    const nextBrollForNames = async (preferredNames = []) => {
-      const lowerPrefs = preferredNames.map((n) => n.toLowerCase());
+    const nextBrollForNewsItem = async (newsItem) => {
+      const strictPool = filterStrictlyMatchingBroll(newsItem, clipCandidates).filter(
+        (cand) => !usedClipIds.has(cand.clipId)
+      );
       const picks = [];
-      // First pass: clips matching the news streamer(s)
-      for (const cand of clipCandidates) {
-        if (picks.length >= 2) break;
-        if (usedClipIds.has(cand.clipId)) continue;
-        if (lowerPrefs.some((p) => cand.streamerName.toLowerCase().includes(p))) {
-          usedClipIds.add(cand.clipId);
+      for (const cand of strictPool.slice(0, 2)) {
+        usedClipIds.add(cand.clipId);
+        picks.push(await prepareBrollClip(cand, tempRoot, `broll-${picks.length}`));
+      }
+      if (picks.length === 0 && !isDemo) {
+        const exactBroll = filterStrictlyMatchingBroll(
+          newsItem,
+          await findAuthenticBrollForStreamer(newsItem.streamerName)
+        );
+        for (const cand of exactBroll.slice(0, 2)) {
           picks.push(await prepareBrollClip(cand, tempRoot, `broll-${picks.length}`));
         }
       }
-      // Second pass: top fresh clips from pool if needed
-      for (const cand of clipCandidates) {
-        if (picks.length >= 1) break;
-        if (usedClipIds.has(cand.clipId)) continue;
-        usedClipIds.add(cand.clipId);
-        picks.push(await prepareBrollClip(cand, tempRoot, `broll-${picks.length}`));
+      if (picks.length === 0) {
+        console.log(
+          `[AUTOPILOT] Skipped news for "${newsItem.streamerName}" — 0 authentic video clips found for that person.`
+        );
       }
       return picks;
     };
@@ -897,21 +917,21 @@ async function main() {
         if (targetFormat === "news") {
           while (newsIndex < newsCandidates.length) {
             const item = newsCandidates[newsIndex++];
-            const broll = await nextBrollForNames(item.matchedStreamers || [item.streamerName]);
+            const broll = await nextBrollForNewsItem(item);
             if (broll.length > 0) {
               job = await buildNewsJob(item, broll, tempRoot);
               break;
             }
           }
           if (!job) {
-            console.log("[AUTOPILOT] No fresh news + B-roll pair available; falling back to CLIP format.");
+            console.log("[AUTOPILOT] No fresh news + authentic matching B-roll ready; falling back to CLIP format.");
           }
         }
 
         if (!job && targetFormat === "comparison") {
           const prepA = await nextAudibleClip();
           if (prepA) {
-            const prepB = await nextAudibleClip(null, new Set([prepA.candidate.streamerName]));
+            const prepB = await nextAudibleClip(null, prepA.candidate.streamerName);
             if (prepB) {
               job = await buildComparisonJob(prepA, prepB, tempRoot);
             } else {
@@ -931,6 +951,7 @@ async function main() {
         }
       }
 
+      assertJobAuthentic(job);
       inRunFormats.push(job.format);
 
       const rendered = await renderShortProject({
