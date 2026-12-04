@@ -6,10 +6,11 @@ import type { ShortJobProps, ThumbJobProps } from "./types";
 
 const defaultProps: ShortJobProps = {
   projectId: "preview-short",
+  format: "clip",
   videoSrc: "",
   durationInFrames: 240,
   fps: 30,
-  template: "irl",
+  template: "split",
   brandName: "QAB",
   brandHandle: "@qabid1",
   streamerHandle: "@KAICENAT",

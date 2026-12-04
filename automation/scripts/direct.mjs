@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
+import { transcribeClip } from "./transcribe.mjs";
 
 const POWER_WORDS = new Set([
   "NO",
@@ -24,8 +25,12 @@ const POWER_WORDS = new Set([
   "CAUGHT",
   "COOKED",
   "CHAT",
-  "WAIT",
   "REAL",
+  "VS",
+  "BREAKING",
+  "NEWS",
+  "BANNED",
+  "SHOCKING",
 ]);
 
 function buildThumbHeadlineWords(text) {
@@ -52,112 +57,20 @@ function buildThumbHeadlineWords(text) {
   });
 }
 
-function buildFallbackDirection(candidate, fullTranscript) {
-  const cleanRaw = String(candidate.title || "He Lost It On Stream")
-    .replace(/[^\w\s'!?-]/g, "")
-    .trim();
-  const titleWords = cleanRaw.split(/\s+/).filter(Boolean).slice(0, 8);
-  const cleanTitle =
-    titleWords.length >= 2
-      ? titleWords.join(" ")
-      : `${candidate.streamerName} Was Losing It`;
-
-  const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
-  const introVoText = `Wait till you see what ${candidate.streamerName} just did on stream.`;
-
-  const crimsonWords = Array.from(POWER_WORDS);
-  const youtubeTitle = `${cleanTitle} 🤯😂 #shorts`.slice(0, 98);
-  const youtubeDescription = [
-    `${candidate.streamerName} had stream losing it in this clip.`,
-    "",
-    `Clip credit: ${candidate.streamerHandle} on ${candidate.platform}`,
-    candidate.sourceUrl ? `Source: ${candidate.sourceUrl}` : "",
-    "",
-    `Subscribe to QAB (@qabid1) for daily viral stream moments.`,
-    `#shorts #streaming #${candidate.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #kick #youtube`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return {
-    hookHeadline,
-    introVoText,
-    crimsonWords,
-    template: "irl",
-    thumbKicker: `${candidate.streamerName.toUpperCase()} LIVE`,
-    thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
-    thumbPill: "WATCH MOMENT",
-    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
-    youtubeTitle,
-    youtubeDescription,
-    tags: [
-      "shorts",
-      "streamer clips",
-      "viral moments",
-      candidate.streamerName,
-      candidate.platform.toLowerCase(),
-      "QAB",
-    ],
-  };
-}
-
-async function generateGeminiDirection(candidate, fullTranscript) {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    return buildFallbackDirection(candidate, fullTranscript);
-  }
-
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    const prompt = `You are the creative director for QAB (@qabid1), a high-energy faceless streamer entertainment YouTube Shorts channel.
-Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
-- "hookHeadline": string, ALL CAPS, max 6 punchy words creating curiosity in the first 1.5 seconds
-- "introVoText": string, 1 short spoken sentence (7-12 words) for an automated 2.5s intro voiceover hook
-- "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that represent punchlines/yells/shock
-- "template": "irl" (or "split" only if strictly needed)
-- "thumbKicker": string, 2-3 UPPERCASE words above the thumbnail headline (e.g. "${candidate.streamerName.toUpperCase()} LIVE" or "CAUGHT ON STREAM")
-- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing what the streamer is doing or the core idea of the clip
-- "thumbPill": string, 2-3 UPPERCASE words inside the bottom capsule pill (e.g. "WATCH MOMENT" or "WAIT FOR IT")
-- "thumbScenePrompt": string, 1 vivid sentence describing who is in the frame, their facial expression/action, and atmospheric cinematic lighting (no text)
-- "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
-- "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
-
-Clip metadata:
-Streamer: ${candidate.streamerName} (${candidate.streamerHandle})
-Platform: ${candidate.platform}
-Original title: ${candidate.title}
-Transcript: ${fullTranscript || "(no dialogue detected)"}`;
-
-    const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
-    const response = await ai.models.generateContent({
-      model: textModel,
-      contents: prompt,
-    });
-
-    const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
-    const parsed = JSON.parse(text);
-    const fallback = buildFallbackDirection(candidate, fullTranscript);
-    return {
-      hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
-      introVoText: String(parsed.introVoText || fallback.introVoText),
-      crimsonWords: Array.isArray(parsed.crimsonWords)
-        ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
-        : fallback.crimsonWords,
-      template: parsed.template === "split" ? "split" : "irl",
-      thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
-      thumbHeadlineWords: parsed.thumbHeadline
-        ? buildThumbHeadlineWords(parsed.thumbHeadline)
-        : fallback.thumbHeadlineWords,
-      thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
-      thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
-      youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
-      youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
-      tags: fallback.tags,
-    };
-  } catch (err) {
-    console.warn("[DIRECT] Gemini API failed, using offline director:", err.message);
-    return buildFallbackDirection(candidate, fullTranscript);
-  }
+function buildEvenWordTimings(text, durationSec) {
+  const tokens = String(text || "")
+    .replace(/[.,;:]+/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return [];
+  const totalMs = Math.max(800, Math.round((durationSec || 2.0) * 1000) - 80);
+  const stepMs = Math.max(120, Math.floor(totalMs / tokens.length));
+  return tokens.map((word, idx) => ({
+    text: word,
+    startMs: idx * stepMs,
+    endMs: idx === tokens.length - 1 ? totalMs : (idx + 1) * stepMs,
+  }));
 }
 
 export function buildCaptionPages(words, crimsonWordList = []) {
@@ -216,48 +129,429 @@ export function buildCaptionPages(words, crimsonWordList = []) {
   return pages;
 }
 
-export async function synthesizeIntroVo(text, outMp3Path) {
-  const enabled = String(process.env.ENABLE_INTRO_VO || "false").toLowerCase() === "true";
-  if (!enabled || !text || !commandExists(edgeTtsCmd)) {
+export function isVoEnabled() {
+  return String(process.env.ENABLE_INTRO_VO ?? "true").toLowerCase() !== "false";
+}
+
+export async function synthesizeVoWithCaptions(
+  text,
+  outMp3Path,
+  workDir,
+  tag = "vo",
+  crimsonWords = [],
+  rate = "+10%"
+) {
+  if (!text || !commandExists(edgeTtsCmd)) {
     return null;
   }
 
   const voice = process.env.EDGE_TTS_VOICE?.trim() || "en-US-ChristopherNeural";
+  fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
+
   try {
     await runCommand(edgeTtsCmd, [
       "--voice",
       voice,
-      "--rate=+10%",
+      `--rate=${rate}`,
       "--text",
       text,
       "--write-media",
       outMp3Path,
     ]);
     const info = await probeMedia(outMp3Path);
+    const voWorkDir = path.join(workDir, `whisper-${tag}`);
+    fs.mkdirSync(voWorkDir, { recursive: true });
+
+    let words = [];
+    try {
+      const tr = await transcribeClip(outMp3Path, voWorkDir);
+      words = tr.words || [];
+    } catch (err) {
+      console.warn(`[DIRECT] Whisper on ${tag} VO failed (${err.message}), using timed words.`);
+    }
+
+    if (words.length < 2) {
+      words = buildEvenWordTimings(text, info.durationSec);
+    }
+
+    const captions = buildCaptionPages(words, crimsonWords);
     return {
       filePath: outMp3Path,
-      durationSec: info.durationSec,
+      durationSec: info.durationSec || 2.2,
+      captions,
+      text,
     };
   } catch (err) {
-    console.warn("[DIRECT] Intro VO synthesis failed, skipping VO:", err.message);
+    console.warn(`[DIRECT] VO synthesis failed for ${tag}:`, err.message);
     return null;
   }
 }
 
-export async function directShort(candidate, transcriptResult, workDir) {
-  const direction = await generateGeminiDirection(
+function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
+  const cleanRaw = String(candidate.title || "He Lost It On Stream")
+    .replace(/[^\w\s'!?-]/g, "")
+    .trim();
+  const titleWords = cleanRaw.split(/\s+/).filter(Boolean).slice(0, 8);
+  const cleanTitle =
+    titleWords.length >= 2
+      ? titleWords.join(" ")
+      : `${candidate.streamerName} Was Losing It`;
+
+  const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
+  const introVoText = `Wait till you see what ${candidate.streamerName} just did live.`;
+  const needsMusic = Boolean(audioStats && audioStats.meanVolumeDb < -20);
+  const template = candidate.templateHint === "irl" ? "irl" : "split";
+
+  const youtubeTitle = `${cleanTitle} 🤯 #shorts`.slice(0, 98);
+  const youtubeDescription = [
+    `${candidate.streamerName} caught everyone off guard in this live stream clip.`,
+    "",
+    `Clip credit: ${candidate.streamerHandle} on ${candidate.platform}`,
+    candidate.sourceUrl ? `Source: ${candidate.sourceUrl}` : "",
+    "",
+    `Subscribe to QAB (@qabid1) for daily viral stream moments.`,
+    `#shorts #streaming #${candidate.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #kick #youtube`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return {
+    hookHeadline,
+    introVoText,
+    crimsonWords: Array.from(POWER_WORDS),
+    template,
+    needsMusic,
+    thumbKicker: `${candidate.streamerName.toUpperCase()} LIVE`,
+    thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
+    thumbPill: "WATCH MOMENT",
+    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
+    youtubeTitle,
+    youtubeDescription,
+    tags: [
+      "shorts",
+      "streamer clips",
+      "viral moments",
+      candidate.streamerName,
+      candidate.platform.toLowerCase(),
+      "QAB",
+    ],
+  };
+}
+
+async function generateGeminiClipDirection(candidate, fullTranscript, audioStats) {
+  const fallback = buildFallbackClipDirection(candidate, fullTranscript, audioStats);
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return fallback;
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const prompt = `You are the creative director for QAB (@qabid1), a viral faceless streamer entertainment YouTube Shorts channel.
+Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
+- "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the clip
+- "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Do NOT spoil the punchline.
+- "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that deserve yellow emphasis
+- "template": "split" (default for 16:9 gaming/stream/desk clips so viewers get clean top+bottom framing) or "irl" (only for close-up IRL outdoor/single-frame shots)
+- "needsMusic": boolean (true if subtle background hip-hop/tension beat will elevate energy; false if clip already has heavy music or chaotic loud screaming)
+- "thumbKicker": string, 2-3 UPPERCASE words above the thumbnail headline (e.g. "${candidate.streamerName.toUpperCase()} LIVE")
+- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing what the streamer is doing
+- "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH MOMENT")
+- "thumbScenePrompt": string, 1 vivid sentence describing expression/action/lighting (no text)
+- "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
+- "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
+
+Clip metadata:
+Streamer: ${candidate.streamerName} (${candidate.streamerHandle})
+Platform: ${candidate.platform}
+Original title: ${candidate.title}
+Mean Audio Level: ${audioStats?.meanVolumeDb ?? -18} dB
+Transcript: ${fullTranscript || "(no dialogue detected)"}`;
+
+    const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
+    const response = await ai.models.generateContent({
+      model: textModel,
+      contents: prompt,
+    });
+
+    const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+    const parsed = JSON.parse(text);
+    const tpl = parsed.template === "irl" ? "irl" : "split";
+
+    return {
+      hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
+      introVoText: String(parsed.introVoText || fallback.introVoText),
+      crimsonWords: Array.isArray(parsed.crimsonWords)
+        ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
+        : fallback.crimsonWords,
+      template: tpl,
+      needsMusic:
+        typeof parsed.needsMusic === "boolean" ? parsed.needsMusic : fallback.needsMusic,
+      thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+      thumbHeadlineWords: parsed.thumbHeadline
+        ? buildThumbHeadlineWords(parsed.thumbHeadline)
+        : fallback.thumbHeadlineWords,
+      thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
+      thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
+      youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
+      youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
+      tags: fallback.tags,
+    };
+  } catch (err) {
+    console.warn("[DIRECT] Gemini API failed for clip, using offline director:", err.message);
+    return fallback;
+  }
+}
+
+export async function directShort(candidate, transcriptResult, workDir, audioStats = null) {
+  const direction = await generateGeminiClipDirection(
     candidate,
-    transcriptResult.fullTranscript
+    transcriptResult.fullTranscript,
+    audioStats
   );
   const captions = buildCaptionPages(transcriptResult.words, direction.crimsonWords);
-  const voResult = await synthesizeIntroVo(
-    direction.introVoText,
-    path.join(workDir, "intro-vo.mp3")
-  );
+
+  let voResult = null;
+  if (isVoEnabled()) {
+    voResult = await synthesizeVoWithCaptions(
+      direction.introVoText,
+      path.join(workDir, "intro-vo.mp3"),
+      workDir,
+      "intro",
+      direction.crimsonWords,
+      "+10%"
+    );
+  }
+
+  const useMusic =
+    Boolean(direction.needsMusic) ||
+    Boolean(audioStats && audioStats.meanVolumeDb < -20);
 
   return {
     ...direction,
     captions,
     voResult,
+    musicTrack: useMusic ? "audio/beat-hype.mp3" : undefined,
+  };
+}
+
+function buildFallbackComparisonDirection(candA, candB) {
+  const nameA = candA.streamerName;
+  const nameB = candB.streamerName;
+  const headline = `${nameA} VS ${nameB}`.toUpperCase().slice(0, 48);
+
+  return {
+    hookHeadline: headline,
+    introVoText: `${nameA} versus ${nameB}. Watch both clips and decide who had the crazier moment.`,
+    bridgeVoText: `Now watch how ${nameB} reacts right after.`,
+    outroVoText: `Who won this one? Drop ${nameA} or ${nameB} in the comments.`,
+    crimsonWords: Array.from(POWER_WORDS),
+    thumbKicker: "STREAMER SHOWDOWN",
+    thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
+    thumbPill: "VOTE IN COMMENTS",
+    thumbScenePrompt: `Split dramatic portrait showdown comparing ${nameA} on top and ${nameB} on bottom, intense lighting`,
+    youtubeTitle: `${nameA} vs ${nameB} — Who Had The Crazier Clip? 🤯 #shorts`.slice(0, 98),
+    youtubeDescription: [
+      `Two massive live moments back-to-back: ${nameA} vs ${nameB}. Who won?`,
+      "",
+      `Clip 1 credit: ${candA.streamerHandle} on ${candA.platform}${candA.sourceUrl ? ` (${candA.sourceUrl})` : ""}`,
+      `Clip 2 credit: ${candB.streamerHandle} on ${candB.platform}${candB.sourceUrl ? ` (${candB.sourceUrl})` : ""}`,
+      "",
+      `Subscribe to QAB (@qabid1) for daily streamer battles, clips, and news.`,
+      `#shorts #${nameA.toLowerCase().replace(/[^a-z0-9]/g, "")} #${nameB.toLowerCase().replace(/[^a-z0-9]/g, "")} #streaming #twitch`,
+    ].join("\n"),
+    tags: ["shorts", "streamer comparison", nameA, nameB, "twitch", "QAB"],
+  };
+}
+
+export async function directComparisonShort(candA, transcriptA, candB, transcriptB, workDir) {
+  const fallback = buildFallbackComparisonDirection(candA, candB);
+  let dir = fallback;
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const prompt = `You are the creative director for QAB (@qabid1). We are making a 2-streamer comparison/VS YouTube Short pitting ${candA.streamerName} vs ${candB.streamerName}.
+Return strict JSON ONLY (no markdown fences) with these exact keys:
+- "hookHeadline": string, ALL CAPS, max 6 words
+- "introVoText": string, 9-14 words introducing ${candA.streamerName} vs ${candB.streamerName} before Clip 1 starts
+- "bridgeVoText": string, 5-9 words transitioning cleanly from ${candA.streamerName} to ${candB.streamerName}
+- "outroVoText": string, 7-12 words asking viewers to comment who won
+- "crimsonWords": array of 4-8 UPPERCASE single punch words
+- "thumbKicker": string, 2-3 UPPERCASE words (e.g. "STREAMER SHOWDOWN")
+- "thumbHeadline": string, 3-5 UPPERCASE words (e.g. "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}")
+- "thumbPill": string, 2-3 UPPERCASE words (e.g. "VOTE IN COMMENTS")
+- "youtubeTitle": string, max 90 chars, includes both names and #shorts
+- "youtubeDescription": string, visibly credits BOTH ${candA.streamerHandle} (${candA.sourceUrl || candA.platform}) and ${candB.streamerHandle} (${candB.sourceUrl || candB.platform}) with hashtags
+
+Clip A (${candA.streamerName}): Title="${candA.title}" | Transcript="${transcriptA.fullTranscript.slice(0, 260)}"
+Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcriptB.fullTranscript.slice(0, 260)}"`;
+
+      const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
+      const response = await ai.models.generateContent({ model: textModel, contents: prompt });
+      const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+      const parsed = JSON.parse(text);
+      dir = {
+        hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
+        introVoText: String(parsed.introVoText || fallback.introVoText),
+        bridgeVoText: String(parsed.bridgeVoText || fallback.bridgeVoText),
+        outroVoText: String(parsed.outroVoText || fallback.outroVoText),
+        crimsonWords: Array.isArray(parsed.crimsonWords)
+          ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
+          : fallback.crimsonWords,
+        thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+        thumbHeadlineWords: parsed.thumbHeadline
+          ? buildThumbHeadlineWords(parsed.thumbHeadline)
+          : fallback.thumbHeadlineWords,
+        thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
+        thumbScenePrompt: fallback.thumbScenePrompt,
+        youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
+        youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
+        tags: fallback.tags,
+      };
+    } catch (err) {
+      console.warn("[DIRECT] Gemini failed for comparison, using offline director:", err.message);
+    }
+  }
+
+  const introVo = await synthesizeVoWithCaptions(
+    dir.introVoText,
+    path.join(workDir, "intro-vo.mp3"),
+    workDir,
+    "comp-intro",
+    dir.crimsonWords,
+    "+10%"
+  );
+  const bridgeVo = await synthesizeVoWithCaptions(
+    dir.bridgeVoText,
+    path.join(workDir, "bridge-vo.mp3"),
+    workDir,
+    "comp-bridge",
+    dir.crimsonWords,
+    "+12%"
+  );
+  const outroVo = await synthesizeVoWithCaptions(
+    dir.outroVoText,
+    path.join(workDir, "outro-vo.mp3"),
+    workDir,
+    "comp-outro",
+    dir.crimsonWords,
+    "+10%"
+  );
+
+  return {
+    ...dir,
+    introVo,
+    bridgeVo,
+    outroVo,
+    captionsA: buildCaptionPages(transcriptA.words, dir.crimsonWords),
+    captionsB: buildCaptionPages(transcriptB.words, dir.crimsonWords),
+    musicTrack: "audio/beat-hype.mp3",
+  };
+}
+
+function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
+  const headlineClean = String(newsItem.headline || `${newsItem.streamerName} Breaking News`).trim();
+  const shortWords = headlineClean.replace(/[^\w\s'!?-]/g, "").split(/\s+/).slice(0, 5).join(" ");
+  const newsScript = [
+    `Breaking streamer news right now around ${newsItem.streamerName}.`,
+    `According to ${newsItem.sourceName || "new reports"}, ${headlineClean}.`,
+    `Fans across Twitch and YouTube are reacting fast to the update, sparking huge debate online.`,
+    `What do you think about this move? Let us know your take in the comments.`,
+  ].join(" ");
+
+  const creditLines =
+    brollStreamers.length > 0
+      ? brollStreamers.map((s) => `Background footage credit: ${s.streamerHandle} on ${s.platform}`)
+      : [];
+
+  return {
+    hookHeadline: shortWords.toUpperCase() || `${newsItem.streamerName.toUpperCase()} NEWS`,
+    newsScript,
+    crimsonWords: [...Array.from(POWER_WORDS), newsItem.streamerName.toUpperCase()],
+    thumbKicker: "BREAKING NEWS",
+    thumbHeadlineWords: buildThumbHeadlineWords(shortWords || `${newsItem.streamerName} NEWS`),
+    thumbPill: "FULL STORY",
+    thumbScenePrompt: `Dramatic breaking-news portrait of streamer ${newsItem.streamerName} with intense rim lighting`,
+    youtubeTitle: `${headlineClean.slice(0, 78)} #shorts`,
+    youtubeDescription: [
+      headlineClean,
+      "",
+      `News report source: ${newsItem.sourceName || "Google News"}`,
+      ...creditLines,
+      "",
+      `Subscribe to QAB (@qabid1) for daily streamer news, drama updates, and viral clips.`,
+      `#shorts #streamernews #${newsItem.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #youtube`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    tags: ["shorts", "streamer news", newsItem.streamerName, "twitch", "youtube", "QAB"],
+  };
+}
+
+export async function directNewsShort(newsItem, workDir, brollStreamers = []) {
+  const fallback = buildFallbackNewsDirection(newsItem, brollStreamers);
+  let dir = fallback;
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const prompt = `You are a fast-paced streamer news anchor & scriptwriter for QAB (@qabid1).
+Write a tight, engaging YouTube Short news report based ONLY on this verified headline and summary. NEVER invent facts not present below.
+Return strict JSON ONLY (no markdown fences) with these exact keys:
+- "hookHeadline": string, ALL CAPS, max 6 words
+- "newsScript": string, 50-70 words (~20-26 seconds spoken). Start with a gripping 1-sentence hook, summarize the exact news clearly across 2-3 punchy sentences, and end with a question for the comments. Mention ${newsItem.sourceName || "reports"} briefly for attribution.
+- "crimsonWords": array of 5-9 UPPERCASE single keywords from the script to highlight yellow
+- "thumbKicker": string, 2-3 UPPERCASE words (e.g. "BREAKING NEWS")
+- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing the story
+- "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
+- "youtubeTitle": string, max 90 chars, engaging news headline + #shorts
+- "youtubeDescription": string, includes news source credit (${newsItem.sourceName}) and background clip credits (${brollStreamers.map((s) => s.streamerHandle).join(", ") || newsItem.streamerHandle}) + hashtags
+
+Story:
+Streamer: ${newsItem.streamerName}
+Headline: ${newsItem.headline}
+Source: ${newsItem.sourceName}
+Published: ${newsItem.pubDate || "Recent"}
+Snippet: ${newsItem.summary || "(none)"}`;
+
+      const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
+      const response = await ai.models.generateContent({ model: textModel, contents: prompt });
+      const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+      const parsed = JSON.parse(text);
+      dir = {
+        hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
+        newsScript: String(parsed.newsScript || fallback.newsScript),
+        crimsonWords: Array.isArray(parsed.crimsonWords)
+          ? parsed.crimsonWords.map((w) => String(w).toUpperCase())
+          : fallback.crimsonWords,
+        thumbKicker: String(parsed.thumbKicker || fallback.thumbKicker).toUpperCase().slice(0, 28),
+        thumbHeadlineWords: parsed.thumbHeadline
+          ? buildThumbHeadlineWords(parsed.thumbHeadline)
+          : fallback.thumbHeadlineWords,
+        thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
+        thumbScenePrompt: fallback.thumbScenePrompt,
+        youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
+        youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
+        tags: fallback.tags,
+      };
+    } catch (err) {
+      console.warn("[DIRECT] Gemini failed for news, using offline anchor:", err.message);
+    }
+  }
+
+  const newsVo = await synthesizeVoWithCaptions(
+    dir.newsScript,
+    path.join(workDir, "news-vo.mp3"),
+    workDir,
+    "news",
+    dir.crimsonWords,
+    "+8%"
+  );
+
+  return {
+    ...dir,
+    newsVo,
+    musicTrack: "audio/beat-tension.mp3",
   };
 }

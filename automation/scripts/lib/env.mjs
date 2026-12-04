@@ -111,6 +111,24 @@ export function loadPermissions() {
   });
 }
 
+export function loadCalendarRows() {
+  if (!fs.existsSync(PATHS.calendarCsv)) {
+    return [];
+  }
+  try {
+    const raw = fs.readFileSync(PATHS.calendarCsv, "utf8");
+    return parse(raw, {
+      columns: true,
+      skip_empty_lines: true,
+      trim: true,
+      relax_column_count: true,
+    });
+  } catch (err) {
+    console.warn("[ENV] Could not parse content-calendar.csv:", err.message);
+    return [];
+  }
+}
+
 export function loadProcessedClips() {
   if (!fs.existsSync(PATHS.processedClipsJson)) {
     return [];

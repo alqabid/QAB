@@ -5,12 +5,16 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 import { ffmpegPath, probeMedia, runCommand, tokens } from "./lib/env.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 
-export async function extractPeakFrame(videoPath, zoomPulses, outJpgPath) {
+async function pickTargetTimestamp(videoPath, zoomPulses) {
   const media = await probeMedia(videoPath);
   const duration = Math.max(2, media.durationSec || 6);
   const firstPulseSec =
     zoomPulses?.length > 0 ? zoomPulses[0].startFrame / 30 : duration * 0.35;
-  const targetSec = Math.min(Math.max(0.6, firstPulseSec), duration - 0.4);
+  return Math.min(Math.max(0.6, firstPulseSec), duration - 0.4);
+}
+
+export async function extractPeakFrame(videoPath, zoomPulses, outJpgPath) {
+  const targetSec = await pickTargetTimestamp(videoPath, zoomPulses);
 
   await runCommand(ffmpegPath, [
     "-y",
@@ -22,6 +26,41 @@ export async function extractPeakFrame(videoPath, zoomPulses, outJpgPath) {
     "1",
     "-vf",
     "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=contrast=1.08:saturation=1.16:brightness=-0.02,unsharp=5:5:0.8:5:5:0.0",
+    "-q:v",
+    "2",
+    outJpgPath,
+  ]);
+  return outJpgPath;
+}
+
+export async function extractDualSplitFrame(
+  videoPathA,
+  pulsesA,
+  videoPathB,
+  pulsesB,
+  outJpgPath
+) {
+  const secA = await pickTargetTimestamp(videoPathA, pulsesA);
+  const secB = await pickTargetTimestamp(videoPathB, pulsesB);
+
+  await runCommand(ffmpegPath, [
+    "-y",
+    "-ss",
+    secA.toFixed(2),
+    "-i",
+    videoPathA,
+    "-ss",
+    secB.toFixed(2),
+    "-i",
+    videoPathB,
+    "-filter_complex",
+    "[0:v]scale=1080:960:force_original_aspect_ratio=increase,crop=1080:960[top];" +
+      "[1:v]scale=1080:960:force_original_aspect_ratio=increase,crop=1080:960[bot];" +
+      "[top][bot]vstack=inputs=2,eq=contrast=1.08:saturation=1.18:brightness=-0.02,unsharp=5:5:0.8:5:5:0.0[out]",
+    "-map",
+    "[out]",
+    "-frames:v",
+    "1",
     "-q:v",
     "2",
     outJpgPath,
@@ -93,6 +132,8 @@ export async function renderShortThumbnail({
   projectDir,
   videoPath,
   zoomPulses,
+  secondaryVideoPath = null,
+  secondaryZoomPulses = [],
   candidate,
   direction,
 }) {
@@ -103,7 +144,18 @@ export async function renderShortThumbnail({
   const stylizedPath = path.join(exportsDir, `${projectId}_BG.png`);
   const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
 
-  await extractPeakFrame(videoPath, zoomPulses, peakPath);
+  if (secondaryVideoPath && fs.existsSync(secondaryVideoPath)) {
+    await extractDualSplitFrame(
+      videoPath,
+      zoomPulses,
+      secondaryVideoPath,
+      secondaryZoomPulses,
+      peakPath
+    );
+  } else {
+    await extractPeakFrame(videoPath, zoomPulses, peakPath);
+  }
+
   const chosenBgPath = await stylizeFrameWithGemini(
     peakPath,
     candidate,

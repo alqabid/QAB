@@ -6,10 +6,15 @@
   "description": "Zero-touch Remotion + Whisper + YouTube Data API v3 Shorts automation for QAB (@qabid1)",
   "scripts": {
     "studio": "remotion studio",
+    "audio:gen": "node scripts/generate-audio-assets.mjs",
     "autopilot": "node scripts/autopilot.mjs",
     "autopilot:dry": "node scripts/autopilot.mjs --dry-run",
     "autopilot:demo": "node scripts/autopilot.mjs --demo",
+    "autopilot:demo:clip": "node scripts/autopilot.mjs --demo --format=clip",
+    "autopilot:demo:comparison": "node scripts/autopilot.mjs --demo --format=comparison",
+    "autopilot:demo:news": "node scripts/autopilot.mjs --demo --format=news",
     "scout": "node scripts/scout.mjs",
+    "news:scout": "node scripts/news.mjs",
     "auth:youtube": "node scripts/auth-youtube.mjs",
     "upload:check": "node scripts/upload-youtube.mjs --check-auth"
   },

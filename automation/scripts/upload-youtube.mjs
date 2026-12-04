@@ -92,6 +92,8 @@ export async function uploadShortToYouTube({
   thumbnailPath,
   candidate,
   direction,
+  formatLabel = "Short (9:16)",
+  extraClipIds = [],
 }) {
   const status = checkYouTubeAuthFiles();
   if (!status.ready) {
@@ -163,7 +165,7 @@ export async function uploadShortToYouTube({
 
   appendCalendarRow({
     Project_ID: projectId,
-    Format: "Short (9:16)",
+    Format: formatLabel,
     Streamer: candidate.streamerName,
     Title_Hook: direction.hookHeadline,
     Status: `PUBLISHED_${actualPrivacy.toUpperCase()}`,
@@ -182,6 +184,17 @@ export async function uploadShortToYouTube({
     youtubeUrl,
     streamerName: candidate.streamerName,
   });
+
+  for (const extraId of extraClipIds) {
+    if (extraId && extraId !== candidate.clipId) {
+      recordProcessedClip({
+        clipId: extraId,
+        projectId,
+        youtubeUrl,
+        streamerName: candidate.streamerName,
+      });
+    }
+  }
 
   return { videoId, youtubeUrl, privacyStatus: actualPrivacy };
 }

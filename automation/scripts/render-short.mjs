@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { PATHS, ffmpegPath, probeMedia, runCommand, tokens } from "./lib/env.mjs";
+import { PATHS, ffmpegPath, runCommand, tokens } from "./lib/env.mjs";
 
 let cachedServeUrl = null;
 
@@ -18,34 +18,30 @@ export async function getBundleUrl() {
 
 export async function renderShortProject({
   projectId,
+  format = "clip",
   candidate,
-  rawVideoPath,
+  secondaryCandidate = null,
   direction,
-  zoomPulses,
+  mediaFiles = {},
+  segments = [],
+  whooshFrames = [],
+  musicSrc = undefined,
+  musicBaseVolume = 0.09,
+  continuousVoRel = undefined,
+  globalCaptions = [],
+  totalDurationFrames,
+  zoomPulses = [],
 }) {
   const fps = 30;
-  const mediaInfo = await probeMedia(rawVideoPath);
-  const clippedSec = Math.min(58, Math.max(4, mediaInfo.durationSec || 8));
-  const durationInFrames = Math.round(clippedSec * fps);
+  const durationInFrames = Math.min(58 * fps, Math.max(4 * fps, Math.round(totalDurationFrames)));
+  const clippedSec = durationInFrames / fps;
 
   const serveUrl = await getBundleUrl();
 
   // Stage directly inside the active Remotion bundle's public/work/<projectId>
-  // so multi-post runs (Video #2, #3, ...) resolve staticFile() without 404s
+  // so multi-post & multi-clip runs resolve staticFile() without 404s.
   const publicStageDir = path.join(serveUrl, "public", "work", projectId);
   fs.mkdirSync(publicStageDir, { recursive: true });
-
-  const stagedClipName = "source.mp4";
-  fs.copyFileSync(rawVideoPath, path.join(publicStageDir, stagedClipName));
-
-  let introVoRel = undefined;
-  let introVoDurationFrames = 0;
-  if (direction.voResult?.filePath && fs.existsSync(direction.voResult.filePath)) {
-    const stagedVoName = "intro-vo.mp3";
-    fs.copyFileSync(direction.voResult.filePath, path.join(publicStageDir, stagedVoName));
-    introVoRel = `work/${projectId}/${stagedVoName}`;
-    introVoDurationFrames = Math.round((direction.voResult.durationSec || 2.5) * fps);
-  }
 
   // Create final project directory under shorts/<projectId>/
   const projectDir = path.join(PATHS.shortsDir, projectId);
@@ -58,27 +54,39 @@ export async function renderShortProject({
     fs.mkdirSync(d, { recursive: true });
   }
 
-  fs.copyFileSync(rawVideoPath, path.join(rawDir, "source.mp4"));
-  if (direction.voResult?.filePath && fs.existsSync(direction.voResult.filePath)) {
-    fs.copyFileSync(direction.voResult.filePath, path.join(voDir, "intro-vo.mp3"));
+  for (const [stagedFilename, sourceAbsPath] of Object.entries(mediaFiles)) {
+    if (!sourceAbsPath || !fs.existsSync(sourceAbsPath)) continue;
+    fs.copyFileSync(sourceAbsPath, path.join(publicStageDir, stagedFilename));
+    if (/\.(mp4|mov|mkv|webm)$/i.test(stagedFilename)) {
+      fs.copyFileSync(sourceAbsPath, path.join(rawDir, stagedFilename));
+    } else if (/\.(mp3|wav|m4a)$/i.test(stagedFilename)) {
+      fs.copyFileSync(sourceAbsPath, path.join(voDir, stagedFilename));
+    }
   }
+
+  const primarySeg = segments.find((s) => s.kind === "clip") || segments[0];
 
   const inputProps = {
     projectId,
-    videoSrc: `work/${projectId}/${stagedClipName}`,
+    format,
+    videoSrc: primarySeg?.videoSrc || `work/${projectId}/source.mp4`,
     durationInFrames,
     fps,
-    template: direction.template,
+    template: direction.template === "irl" ? "irl" : "split",
     brandName: tokens.brand.displayName,
     brandHandle: tokens.channel.handle,
     streamerHandle: candidate.streamerHandle,
-    platform: candidate.platform,
-    hookSublabel: `${tokens.brand.displayName} · VIRAL CLIP`,
+    platform: candidate.platform || "TWITCH",
+    hookSublabel: `${tokens.brand.displayName} · ${format.toUpperCase()}`,
     hookHeadline: direction.hookHeadline,
-    captions: direction.captions,
+    captions: primarySeg?.captions || [],
     zoomPulses,
-    introVoSrc: introVoRel,
-    introVoDurationFrames,
+    segments,
+    whooshFrames,
+    musicSrc,
+    musicBaseVolume,
+    continuousVoSrc: continuousVoRel,
+    globalCaptions,
   };
 
   const composition = await selectComposition({
@@ -90,7 +98,10 @@ export async function renderShortProject({
   const rawRenderedPath = path.join(exportsDir, `${projectId}_PREMASTER.mp4`);
   const finalExportPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
 
-  console.log(`[RENDER] Rendering ${durationInFrames} frames (${clippedSec.toFixed(1)}s) @ 1080x1920...`);
+  console.log(
+    `[RENDER] Rendering ${format.toUpperCase()} Short: ${durationInFrames} frames (${clippedSec.toFixed(1)}s) across ${segments.length} segment(s) @ 1080x1920...`
+  );
+  let lastLoggedPct = -1;
   await renderMedia({
     composition,
     serveUrl,
@@ -98,6 +109,13 @@ export async function renderShortProject({
     pixelFormat: "yuv420p",
     outputLocation: rawRenderedPath,
     inputProps,
+    onProgress: ({ progress }) => {
+      const pct = Math.floor(progress * 100);
+      if (pct >= lastLoggedPct + 20) {
+        lastLoggedPct = pct;
+        console.log(`[RENDER] Progress: ${pct}%`);
+      }
+    },
   });
 
   console.log("[RENDER] Normalizing audio to -14 LUFS / -1.0 dBTP...");
@@ -120,27 +138,37 @@ export async function renderShortProject({
     fs.unlinkSync(rawRenderedPath);
   }
 
-  // Write automated logs & checklist into project folder
+  const layoutsUsed = Array.from(new Set(segments.map((s) => s.layout))).join(", ");
+  const voSummary =
+    format === "news"
+      ? direction.newsScript
+      : format === "comparison"
+        ? `Intro: ${direction.introVoText} | Bridge: ${direction.bridgeVoText} | Outro: ${direction.outroVoText}`
+        : direction.introVoText || "None";
+
   const clipLog = `# Short Clip Log — \`${projectId}\`
 
 - **Generated:** ${new Date().toISOString()}
-- **Streamer:** ${candidate.streamerName} (${candidate.streamerHandle})
-- **Platform:** ${candidate.platform}
-- **Template:** ${direction.template}
+- **Format:** ${format}
+- **Primary Streamer:** ${candidate.streamerName} (${candidate.streamerHandle}) · ${candidate.platform}
+${secondaryCandidate ? `- **Secondary Streamer:** ${secondaryCandidate.streamerName} (${secondaryCandidate.streamerHandle}) · ${secondaryCandidate.platform}\n` : ""}- **Segment Layouts:** ${layoutsUsed || "split"}
+- **Background Music:** ${musicSrc || "None"}
+- **Transitions (Whoosh frames):** ${whooshFrames.join(", ") || "None"}
 - **Policy Status:** ${candidate.policyStatus}
 - **Permission Proof:** ${candidate.permissionProofUrl || "N/A (Demo / Unverified)"}
 - **Source URL:** ${candidate.sourceUrl || candidate.filePath || "Synthesized Demo"}
-- **Hook Headline:** ${direction.hookHeadline}
-- **Intro VO:** ${direction.introVoText}
+${secondaryCandidate ? `- **Secondary Source URL:** ${secondaryCandidate.sourceUrl || secondaryCandidate.filePath || "Synthesized Demo"}\n` : ""}- **Hook Headline:** ${direction.hookHeadline}
+- **Voiceover Script:** ${voSummary}
 - **YouTube Title:** ${direction.youtubeTitle}
 `;
   fs.writeFileSync(path.join(projectDir, "clip-log.md"), clipLog, "utf8");
 
   const checklist = `# Automated Pre-Publish Gate — \`${projectId}\`
 
-- [x] Rendered via Remotion 1080x1920 (${direction.template} layout, QAB brand tokens)
-- [x] Kinetic 1-3 word Montserrat Black captions + Hook Banner + 35% QAB corner bug
-- [x] Visible attribution pill: \`${candidate.streamerHandle} · ${candidate.platform}\`
+- [x] Rendered via Remotion 1080x1920 (\`${format}\` format, layouts: \`${layoutsUsed || "split"}\`)
+- [x] Clean zero-clutter screen (no corner bugs/banners) + center Anton White/Yellow subtitles
+- [x] Sequential VO transitions (\`${whooshFrames.length}\` whoosh cues, zero overlap over streamer audio)
+- [x] Visible attribution in description: \`${candidate.streamerHandle}\`${secondaryCandidate ? ` + \`${secondaryCandidate.streamerHandle}\`` : ""}
 - [x] Audio normalized to \`-14 LUFS / -1.0 dBTP\`
 - [${candidate.policyStatus === "DEMO_TEST" ? " " : "x"}] Streamer permission verified (\`${candidate.policyStatus}\`)
 `;

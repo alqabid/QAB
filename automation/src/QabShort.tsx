@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   OffthreadVideo,
+  Sequence,
   interpolate,
   spring,
   staticFile,
@@ -11,26 +12,94 @@ import {
 } from "remotion";
 import tokens from "../../_brand/tokens.json";
 import { loadBrandFonts } from "./fonts";
-import type { ShortJobProps } from "./types";
+import type { CaptionPage, ShortJobProps, TimelineSegment } from "./types";
 
-export const QabShort: React.FC<ShortJobProps> = ({
-  videoSrc,
-  captions,
-  zoomPulses,
-  introVoSrc,
-  introVoDurationFrames = 0,
-}) => {
-  loadBrandFonts();
+function resolveMedia(src?: string): string | undefined {
+  if (!src) return undefined;
+  return src.startsWith("http") || src.startsWith("data:") ? src : staticFile(src);
+}
+
+const CaptionOverlay: React.FC<{
+  pages: CaptionPage[];
+  currentMs: number;
+  frame: number;
+  fps: number;
+  topPx?: number;
+}> = ({ pages, currentMs, frame, fps, topPx = 860 }) => {
+  const activePage = pages.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
+  if (!activePage) return null;
+
+  const pageStartFrame = Math.floor((activePage.startMs / 1000) * fps);
+  const captionPop = spring({
+    frame: Math.max(0, frame - pageStartFrame),
+    fps,
+    config: { damping: 13, stiffness: 340, mass: 0.6 },
+  });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: topPx,
+        left: 80,
+        right: 80,
+        height: 220,
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "10px 22px",
+        zIndex: 10,
+        pointerEvents: "none",
+        transform: `scale(${interpolate(captionPop, [0, 1], [0.88, 1])})`,
+      }}
+    >
+      {activePage.words.map((w, idx) => {
+        const isSpeaking = currentMs >= w.startMs && currentMs <= w.endMs;
+        const highlightYellow =
+          w.emphasis === "volt" ||
+          w.emphasis === "crimson" ||
+          (activePage.words.length > 1 && isSpeaking);
+
+        const fillColor = highlightYellow
+          ? tokens.colors.brand.voltYellow
+          : tokens.colors.brand.pureWhite;
+
+        return (
+          <span
+            key={`${w.startMs}-${idx}`}
+            style={{
+              fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
+              fontWeight: 400,
+              fontSize: 108,
+              lineHeight: 1.0,
+              letterSpacing: "0.02em",
+              textTransform: "uppercase",
+              color: fillColor,
+              WebkitTextStroke: "24px #000000",
+              paintOrder: "stroke fill",
+              filter: "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85))",
+              transform: isSpeaking ? "scale(1.04)" : "scale(1)",
+            }}
+          >
+            {w.text}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentMs = (frame / fps) * 1000;
 
-  // Subtle dynamic punch-in zoom & light impact shake on audio peaks
   let activeScale = 1;
   let shakeX = 0;
   let shakeY = 0;
 
-  for (const pulse of zoomPulses) {
+  for (const pulse of segment.zoomPulses || []) {
     if (frame >= pulse.startFrame && frame <= pulse.startFrame + pulse.durationFrames) {
       const localFrame = frame - pulse.startFrame;
       const half = Math.max(4, Math.floor(pulse.durationFrames / 2));
@@ -53,104 +122,295 @@ export const QabShort: React.FC<ShortJobProps> = ({
     }
   }
 
-  // Keep pure streamer audio at 100% unless an intro VO was explicitly generated
-  const clipVolume =
-    introVoSrc && introVoDurationFrames > 0
-      ? interpolate(
-          frame,
-          [0, introVoDurationFrames, introVoDurationFrames + 8],
-          [0.35, 0.35, 1.0],
-          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-        )
-      : 1.0;
+  // Smooth Ken Burns drift on VO preview / news B-roll segments
+  const isNarratedVisual =
+    segment.kind === "vo-intro" ||
+    segment.kind === "vo-bridge" ||
+    segment.kind === "vo-outro" ||
+    segment.kind === "news-broll";
 
-  // Active 1-2 word subtitle beat
-  const activePage = captions.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
-  const pageStartFrame = activePage ? Math.floor((activePage.startMs / 1000) * fps) : 0;
-  const captionPop = activePage
-    ? spring({
-        frame: Math.max(0, frame - pageStartFrame),
-        fps,
-        config: { damping: 13, stiffness: 340, mass: 0.6 },
-      })
-    : 1;
+  if (isNarratedVisual && segment.durationFrames > 1) {
+    const drift = interpolate(frame, [0, segment.durationFrames], [1.0, 1.07], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    activeScale = Math.max(activeScale, drift);
+  }
 
-  const resolvedVideoSrc = videoSrc.startsWith("http") ? videoSrc : staticFile(videoSrc);
-  const resolvedVoSrc = introVoSrc
-    ? introVoSrc.startsWith("http")
-      ? introVoSrc
-      : staticFile(introVoSrc)
-    : undefined;
+  // Crisp 7-frame zoom-whip + subtle flash on segment entry
+  let entryBrightness = 1;
+  if (segment.transitionIn === "whip" && frame < 7) {
+    const whipScale = interpolate(frame, [0, 6], [1.12, 1.0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    activeScale = Math.max(activeScale, whipScale);
+    entryBrightness = interpolate(frame, [0, 6], [1.18, 1.0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  }
+
+  const videoSrc = resolveMedia(segment.videoSrc);
+  const secondaryVideoSrc = resolveMedia(segment.secondaryVideoSrc || segment.videoSrc);
+  const voSrc = resolveMedia(segment.voSrc);
+  const startFromA = Math.max(0, Math.round(segment.videoStartFromFrame || 0));
+  const startFromB = Math.max(
+    0,
+    Math.round(segment.secondaryStartFromFrame ?? segment.videoStartFromFrame ?? 0)
+  );
+  const filterStyle = entryBrightness > 1.005 ? `brightness(${entryBrightness.toFixed(3)})` : undefined;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden", filter: filterStyle }}>
+      {segment.layout === "split" && videoSrc ? (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#000000",
+          }}
+        >
+          {/* Top panel: wide stream context crop (muted to avoid doubled audio) */}
+          <div
+            style={{
+              width: "100%",
+              height: "48%",
+              overflow: "hidden",
+              borderBottom: "2px solid #000000",
+              position: "relative",
+            }}
+          >
+            <OffthreadVideo
+              src={videoSrc}
+              startFrom={startFromA}
+              muted
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "50% 35%",
+                transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+              }}
+            />
+          </div>
+          {/* Bottom panel: closer reaction/subject crop carrying the clip's audio */}
+          <div
+            style={{
+              width: "100%",
+              height: "52%",
+              overflow: "hidden",
+              position: "relative",
+            }}
+          >
+            <OffthreadVideo
+              src={videoSrc}
+              startFrom={startFromA}
+              muted={segment.videoVolume <= 0}
+              volume={segment.videoVolume}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "50% 44%",
+                transform: `translate(${shakeX}px, ${shakeY}px) scale(${(activeScale * 1.32).toFixed(3)})`,
+              }}
+            />
+          </div>
+        </div>
+      ) : segment.layout === "dual-split" && videoSrc && secondaryVideoSrc ? (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#000000",
+          }}
+        >
+          {/* Top 50%: Streamer A muted */}
+          <div
+            style={{
+              width: "100%",
+              height: "50%",
+              overflow: "hidden",
+              borderBottom: "2px solid #000000",
+            }}
+          >
+            <OffthreadVideo
+              src={videoSrc}
+              startFrom={startFromA}
+              muted
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "50% 38%",
+                transform: `scale(${activeScale})`,
+              }}
+            />
+          </div>
+          {/* Bottom 50%: Streamer B muted */}
+          <div
+            style={{
+              width: "100%",
+              height: "50%",
+              overflow: "hidden",
+            }}
+          >
+            <OffthreadVideo
+              src={secondaryVideoSrc}
+              startFrom={startFromB}
+              muted
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "50% 38%",
+                transform: `scale(${activeScale})`,
+              }}
+            />
+          </div>
+        </div>
+      ) : videoSrc ? (
+        <OffthreadVideo
+          src={videoSrc}
+          startFrom={startFromA}
+          muted={segment.videoVolume <= 0}
+          volume={segment.videoVolume}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "50% 42%",
+            transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+          }}
+        />
+      ) : null}
+
+      {voSrc ? <Audio src={voSrc} volume={1.0} /> : null}
+
+      {segment.captions?.length > 0 ? (
+        <CaptionOverlay
+          pages={segment.captions}
+          currentMs={currentMs}
+          frame={frame}
+          fps={fps}
+          topPx={860}
+        />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const QabShort: React.FC<ShortJobProps> = ({
+  videoSrc,
+  durationInFrames,
+  template,
+  captions,
+  zoomPulses,
+  introVoSrc,
+  introVoDurationFrames = 0,
+  segments,
+  whooshFrames = [],
+  musicSrc,
+  musicBaseVolume = 0.09,
+  continuousVoSrc,
+  globalCaptions = [],
+}) => {
+  loadBrandFonts();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const currentMs = (frame / fps) * 1000;
+
+  const activeSegments: TimelineSegment[] =
+    segments && segments.length > 0
+      ? segments
+      : [
+          {
+            id: "legacy-main",
+            kind: "clip",
+            startFrame: 0,
+            durationFrames: durationInFrames,
+            layout: template === "split" ? "split" : "full",
+            videoSrc,
+            videoStartFromFrame: 0,
+            videoVolume:
+              introVoSrc && introVoDurationFrames > 0 ? 0.35 : 1.0,
+            voSrc: introVoSrc,
+            captions,
+            zoomPulses,
+            transitionIn: "none",
+          },
+        ];
+
+  const resolvedMusicSrc = resolveMedia(musicSrc);
+  const resolvedContinuousVoSrc = resolveMedia(continuousVoSrc);
+  const resolvedWhooshSrc = staticFile("audio/whoosh.mp3");
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
-      {/* Full-bleed 9:16 stream video — zero overlays, zero corner bugs, zero banners */}
-      <OffthreadVideo
-        src={resolvedVideoSrc}
-        volume={clipVolume}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          objectPosition: "50% 42%",
-          transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
-        }}
-      />
-
-      {/* Optional intro voiceover only if explicitly enabled */}
-      {resolvedVoSrc ? <Audio src={resolvedVoSrc} volume={1.0} /> : null}
-
-      {/* Dead-center, ultra-bold condensed subtitles with thick black sticker outline */}
-      {activePage ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 940,
-            left: 80,
-            right: 80,
-            height: 220,
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "10px 22px",
-            zIndex: 10,
-            transform: `scale(${interpolate(captionPop, [0, 1], [0.88, 1])})`,
-          }}
+      {activeSegments.map((seg) => (
+        <Sequence
+          key={seg.id}
+          from={seg.startFrame}
+          durationInFrames={Math.max(1, seg.durationFrames)}
         >
-          {activePage.words.map((w, idx) => {
-            const isSpeaking = currentMs >= w.startMs && currentMs <= w.endMs;
-            const highlightYellow =
-              w.emphasis === "volt" ||
-              w.emphasis === "crimson" ||
-              (activePage.words.length > 1 && isSpeaking);
+          <SegmentView segment={seg} />
+        </Sequence>
+      ))}
 
-            const fillColor = highlightYellow
-              ? tokens.colors.brand.voltYellow
-              : tokens.colors.brand.pureWhite;
-
-            return (
-              <span
-                key={`${w.startMs}-${idx}`}
-                style={{
-                  fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
-                  fontWeight: 400,
-                  fontSize: 108,
-                  lineHeight: 1.0,
-                  letterSpacing: "0.02em",
-                  textTransform: "uppercase",
-                  color: fillColor,
-                  WebkitTextStroke: "24px #000000",
-                  paintOrder: "stroke fill",
-                  filter: "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85))",
-                  transform: isSpeaking ? "scale(1.04)" : "scale(1)",
-                }}
-              >
-                {w.text}
-              </span>
+      {/* Subtle looped copyright-free background beat ducked cleanly under voices */}
+      {resolvedMusicSrc ? (
+        <Audio
+          src={resolvedMusicSrc}
+          loop
+          volume={(f) => {
+            const seg = activeSegments.find(
+              (s) => f >= s.startFrame && f < s.startFrame + s.durationFrames
             );
-          })}
-        </div>
+            const targetVol =
+              seg?.kind === "clip"
+                ? Math.min(0.06, musicBaseVolume)
+                : musicBaseVolume;
+            const fadeOutStart = Math.max(0, durationInFrames - 15);
+            if (f >= fadeOutStart) {
+              return interpolate(f, [fadeOutStart, durationInFrames], [targetVol, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              });
+            }
+            return targetVol;
+          }}
+        />
+      ) : null}
+
+      {/* Whoosh SFX on VO -> clip and clip -> clip transitions */}
+      {whooshFrames.map((wf, idx) => (
+        <Sequence
+          key={`whoosh-${idx}-${wf}`}
+          from={Math.max(0, Math.round(wf) - 4)}
+          durationInFrames={18}
+        >
+          <Audio src={resolvedWhooshSrc} volume={0.55} />
+        </Sequence>
+      ))}
+
+      {/* Continuous narrator VO & global subtitles for Streamer News Shorts */}
+      {resolvedContinuousVoSrc ? (
+        <Audio src={resolvedContinuousVoSrc} volume={1.0} />
+      ) : null}
+
+      {globalCaptions.length > 0 ? (
+        <CaptionOverlay
+          pages={globalCaptions}
+          currentMs={currentMs}
+          frame={frame}
+          fps={fps}
+          topPx={860}
+        />
       ) : null}
     </AbsoluteFill>
   );

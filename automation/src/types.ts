@@ -20,11 +20,32 @@ export interface ZoomPulse {
   shakePx: number;
 }
 
-export type StreamPlatform = "TWITCH" | "KICK" | "YOUTUBE";
+export type StreamPlatform = "TWITCH" | "KICK" | "YOUTUBE" | "NEWS";
 export type ShortTemplate = "split" | "irl";
+export type ShortFormat = "clip" | "comparison" | "news";
+export type SegmentLayout = "full" | "split" | "dual-split";
+export type SegmentKind = "vo-intro" | "clip" | "vo-bridge" | "vo-outro" | "news-broll";
+
+export type TimelineSegment = {
+  id: string;
+  kind: SegmentKind;
+  startFrame: number;
+  durationFrames: number;
+  layout: SegmentLayout;
+  videoSrc: string;
+  videoStartFromFrame?: number;
+  videoVolume: number;
+  secondaryVideoSrc?: string;
+  secondaryStartFromFrame?: number;
+  voSrc?: string;
+  captions: CaptionPage[];
+  zoomPulses: ZoomPulse[];
+  transitionIn?: "none" | "whip";
+};
 
 export type ShortJobProps = {
   projectId: string;
+  format?: ShortFormat;
   videoSrc: string;
   durationInFrames: number;
   fps: number;
@@ -39,6 +60,12 @@ export type ShortJobProps = {
   zoomPulses: ZoomPulse[];
   introVoSrc?: string;
   introVoDurationFrames?: number;
+  segments?: TimelineSegment[];
+  whooshFrames?: number[];
+  musicSrc?: string;
+  musicBaseVolume?: number;
+  continuousVoSrc?: string;
+  globalCaptions?: CaptionPage[];
 };
 
 export type ThumbHeadlineWord = {
