@@ -645,7 +645,7 @@ function renderTracker() {
   const elapsedSec = Math.floor(elapsedMs / 1000);
 
   let pct = 8;
-  let statusBadgeHtml = `<span class="tag-pill" style="background:var(--blue-soft);color:var(--blue)">Starting…</span>`;
+  let statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Starting…</span>`;
   let phaseHint = "Starting runner…";
 
   if (isSuccess) {
@@ -660,7 +660,7 @@ function renderTracker() {
     phaseHint = "Check GitHub logs for details.";
   } else if (displayRun?.status === "queued") {
     pct = 12;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--yellow-soft);color:#854d0e">Queued</span>`;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--soft-2);color:var(--ink)">Queued</span>`;
     phaseHint = "Waiting for runner…";
   } else if (displayRun?.status === "in_progress") {
     const metrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
@@ -686,7 +686,7 @@ function renderTracker() {
       pct = 22;
       phaseHint = "Running…";
     }
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--blue-soft);color:var(--blue)">Running</span>`;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Running</span>`;
   }
 
   const stepMetrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
@@ -752,7 +752,7 @@ function renderTracker() {
           </div>
           <div class="clock-box">
             <div class="clock-label">Est. Left</div>
-            <div id="trackerEta" class="clock-value mono" style="color:var(--blue)">${etaStr}</div>
+            <div id="trackerEta" class="clock-value mono" style="color:var(--yt-red)">${etaStr}</div>
           </div>
         </div>
       </div>
@@ -858,7 +858,7 @@ function renderPublishedHistory() {
           r.status === "completed" ? formatDuration(Math.max(0, endTs - startTs)) : "LIVE";
         const color =
           r.status !== "completed"
-            ? "var(--blue)"
+            ? "var(--yt-red)"
             : r.conclusion === "success"
               ? "var(--mint)"
               : "var(--crimson)";
