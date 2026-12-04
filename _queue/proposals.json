@@ -1,5 +1,67 @@
 [
   {
+    "id": "prop_mx9iyhes_7e6d",
+    "createdAt": "2026-12-04T21:57:44.740Z",
+    "status": "PENDING",
+    "format": "comparison",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": "IShowSpeed",
+    "footageStreamers": [
+      "Kai Cenat",
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d69592d1-4915-408c-b7b7-62a8486567e8/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/51248a26-baac-489b-8380-2e566980dac8/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU",
+    "secondarySourceUrl": "https://www.twitch.tv/ishowspeed/clip/ProtectiveBusyCheddarDoubleRainbow-_qwnBiNeUUKAXCDc",
+    "candidate": {
+      "clipId": "twitch:PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "Kai reacts to Emily as a Tone ambassador",
+      "viewCount": 7425,
+      "durationSec": 20.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d69592d1-4915-408c-b7b7-62a8486567e8/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": {
+      "clipId": "twitch:ProtectiveBusyCheddarDoubleRainbow-_qwnBiNeUUKAXCDc",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ProtectiveBusyCheddarDoubleRainbow-_qwnBiNeUUKAXCDc",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "GTA 6 Finale Momen Seru 1",
+      "viewCount": 38,
+      "durationSec": 45,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/51248a26-baac-489b-8380-2e566980dac8/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat vs IShowSpeed Ultimate Clash! #shorts",
+      "hookHeadline": "KAI CENAT VS ISHOWSPEED",
+      "thumbKicker": "SHOWDOWN",
+      "thumbHeadline": "KAI VS SPEED",
+      "thumbPill": "VOTE COMMENTS",
+      "introVoText": "Watch the ultimate showdown between Kai Cenat and IShowSpeed right now.",
+      "bridgeVoText": "Now entering the arena is IShowSpeed.",
+      "outroVoText": "Drop a comment telling us who won this epic battle.",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Check out these wild moments! Featuring @KAICENAT (https://www.twitch.tv/kaicenat/clip/PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU) and @ISHOWSPEED (https://www.twitch.tv/ishowspeed/clip/ProtectiveBusyCheddarDoubleRainbow-_qwnBiNeUUKAXCDc). #shorts #kaicenat #ishowspeed"
+    }
+  },
+  {
     "id": "prop_mx9hhv0c_0797",
     "createdAt": "2026-12-04T21:16:49.596Z",
     "status": "PENDING",
