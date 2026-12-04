@@ -1,5 +1,52 @@
 [
   {
+    "id": "prop_mx9dor9o_5b87",
+    "createdAt": "2026-12-04T19:30:12.876Z",
+    "status": "PENDING",
+    "format": "clip",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/ThankfulPhilanthropicBaboonBrainSlug-vXitG4389r65fxUv",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "GTA 6 Finale Momen Seru 6",
+      "viewCount": 52,
+      "durationSec": 45,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7639fb69-6f9a-493f-a078-57517e7d9b4f/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Reacts to Crazy GTA 6 Moment #shorts",
+      "hookHeadline": "SPEED LOSES IT IN GTA 6",
+      "thumbKicker": "ISHOWSPEED LIVE",
+      "thumbHeadline": "INSANE GTA 6 MOMENT",
+      "thumbPill": "WATCH MOMENT",
+      "introVoText": "Watch how Speed reacts to this insane moment.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "IShowSpeed plays GTA 6 and loses his mind during an intense finale moment! \n\nCredit: @ISHOWSPEED on TWITCH\n\n#IShowSpeed #GTA6 #Gaming #Shorts"
+    }
+  },
+  {
     "id": "prop_mx9d3dfu_b56c",
     "createdAt": "2026-12-04T19:13:35.178Z",
     "status": "REJECTED",
