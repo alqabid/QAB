@@ -1,11 +1,11 @@
-Streamer_Name,Primary_Platform,Other_Platforms,Channel_Handle_Or_URL,Policy_Status,Permission_Proof_URL,Credit_Requirement,Revenue_Share_Or_Program,Last_Checked,Notes
-Kai Cenat,Twitch,YouTube|Instagram,@kaicenat,NEEDS_VERIFICATION,,@kaicenat · TWITCH,,2026-12-04,Verify official Twitch/Discord/management clip policy before publishing
-IShowSpeed,YouTube,Twitch,@IShowSpeed,NEEDS_VERIFICATION,,@ishowspeed · YOUTUBE,,2026-12-04,Verify official clip/copyright policy and music clearance before publishing
-Duke Dennis,Twitch,YouTube,@DukeDennis,NEEDS_VERIFICATION,,@dukedennis · TWITCH,,2026-12-04,Verify official AMP / personal clip policy before publishing
-Ray,Twitch,YouTube,@rayasianboy,NEEDS_VERIFICATION,,@rayasianboy · TWITCH,,2026-12-04,Verify official clip policy and handle spelling before publishing
-Rakai,Twitch,YouTube,@2xrakai,NEEDS_VERIFICATION,,@2xrakai · TWITCH,,2026-12-04,Verify official clip policy and handle spelling before publishing
-Tota,Twitch,YouTube,@totamc,NEEDS_VERIFICATION,,@totamc · TWITCH,,2026-12-04,Verify official clip policy and handle spelling before publishing
-N3on (Nick),Kick,YouTube,@n3on,NEEDS_VERIFICATION,,@n3on · KICK,,2026-12-04,Verify Kick/YouTube clip policy and age/TOS safety before publishing
-Tylil,Twitch,YouTube,@thetylilshow,NEEDS_VERIFICATION,,@thetylilshow · TWITCH,,2026-12-04,Verify official clip policy and handle spelling before publishing
-Shank,Twitch,YouTube,@shank,NEEDS_VERIFICATION,,@shank · TWITCH,,2026-12-04,Verify exact channel URL and official clip policy before publishing
-Adin Ross,Kick,YouTube,@adinross,NEEDS_VERIFICATION,,@adinross · KICK,,2026-12-04,Verify official Kick/brand clip policy and TOS safety before publishing
+Streamer_Name,Primary_Platform,Other_Platforms,Channel_Handle_Or_URL,Policy_Status,Permission_Proof_URL,Credit_Requirement,Revenue_Share_Or_Program,Last_Checked,Notes,YouTube_Scout_URL
+Kai Cenat,Twitch,YouTube|Instagram,@kaicenat,OPEN_WITH_CREDIT,,@kaicenat · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,https://www.youtube.com/@KaiCenatLive/shorts
+IShowSpeed,YouTube,Twitch,@IShowSpeed,OPEN_WITH_CREDIT,,@ishowspeed · YOUTUBE,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,https://www.youtube.com/@IShowSpeed/shorts
+Duke Dennis,Twitch,YouTube,@DukeDennis,OPEN_WITH_CREDIT,,@dukedennis · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,
+Ray,Twitch,YouTube,@rayasianboy,OPEN_WITH_CREDIT,,@rayasianboy · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,
+Rakai,Twitch,YouTube,@2xrakai,OPEN_WITH_CREDIT,,@2xrakai · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,https://www.youtube.com/@2xRakai/shorts
+Tota,Twitch,YouTube,@totamc,OPEN_WITH_CREDIT,,@totamc · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,
+N3on (Nick),Kick,YouTube,@n3on,OPEN_WITH_CREDIT,,@n3on · KICK,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,https://www.youtube.com/@N3on/shorts
+Tylil,Twitch,YouTube,@thetylilshow,OPEN_WITH_CREDIT,,@thetylilshow · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,
+Shank,Twitch,YouTube,@shank,OPEN_WITH_CREDIT,,@shank · TWITCH,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,
+Adin Ross,Kick,YouTube,@adinross,OPEN_WITH_CREDIT,,@adinross · KICK,,2026-12-04,User-approved promo clipping with visible credit; monitor for any creator DMCA claims,

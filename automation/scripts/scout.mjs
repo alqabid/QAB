@@ -80,23 +80,14 @@ async function scoutTwitchForStreamer(streamerRow, token, clientId, processedSet
     }));
 }
 
-async function scoutYouTubeForStreamer(streamerRow, processedSet) {
-  const raw = streamerRow.Channel_Handle_Or_URL.trim();
-  const targetUrl = raw.startsWith("http")
-    ? raw
-    : `https://www.youtube.com/@${raw.replace(/^@/, "")}/shorts`;
-
-  if (!commandExists(ytDlpCmd)) {
-    return [];
-  }
-
+async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
   try {
     const { stdout } = await runCommand(
       ytDlpCmd,
-      ["--flat-playlist", "--dump-json", "--playlist-end", "6", targetUrl],
+      ["--flat-playlist", "--dump-json", "--playlist-end", String(limit), targetQueryOrUrl],
       { capture: true }
     );
-    const items = stdout
+    return stdout
       .split(/\r?\n/)
       .filter(Boolean)
       .map((line) => {
@@ -107,26 +98,62 @@ async function scoutYouTubeForStreamer(streamerRow, processedSet) {
         }
       })
       .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
 
-    return items
-      .filter((item) => !item.duration || (item.duration >= 10 && item.duration <= 60))
-      .filter((item) => !processedSet.has(`youtube:${item.id}`))
-      .map((item) => ({
-        clipId: `youtube:${item.id}`,
-        sourceType: "url",
-        sourceUrl: item.url?.startsWith("http")
-          ? item.url
-          : `https://www.youtube.com/watch?v=${item.id}`,
-        streamerName: streamerRow.Streamer_Name,
-        streamerHandle: `@${streamerRow.Streamer_Name.replace(/[^a-zA-Z0-9]/g, "").toUpperCase()}`,
-        platform: "YOUTUBE",
-        title: item.title || `${streamerRow.Streamer_Name} viral moment`,
-        viewCount: item.view_count || 0,
-        durationSec: item.duration || 30,
-        policyStatus: streamerRow.Policy_Status,
-        permissionProofUrl: streamerRow.Permission_Proof_URL,
-        templateHint: "irl",
-      }));
+async function scoutYouTubeForStreamer(streamerRow, processedSet) {
+  if (!commandExists(ytDlpCmd)) {
+    return [];
+  }
+
+  const scoutOverride = streamerRow.YouTube_Scout_URL?.trim();
+  const raw = streamerRow.Channel_Handle_Or_URL.trim();
+  const directUrl = scoutOverride
+    ? scoutOverride
+    : raw.startsWith("http")
+      ? raw
+      : `https://www.youtube.com/@${raw.replace(/^@/, "")}/shorts`;
+
+  try {
+    let items = await queryYtDlpPlaylist(directUrl, 6);
+    let usable = items.filter(
+      (item) =>
+        item.id &&
+        (!item.duration || (item.duration >= 10 && item.duration <= 60)) &&
+        !processedSet.has(`youtube:${item.id}`)
+    );
+
+    if (usable.length === 0) {
+      const searchQuery = `ytsearch5:${streamerRow.Streamer_Name} stream funny clip`;
+      const searchItems = await queryYtDlpPlaylist(searchQuery, 5);
+      usable = searchItems.filter(
+        (item) =>
+          item.id &&
+          typeof item.duration === "number" &&
+          item.duration >= 12 &&
+          item.duration <= 58 &&
+          !processedSet.has(`youtube:${item.id}`)
+      );
+    }
+
+    return usable.map((item) => ({
+      clipId: `youtube:${item.id}`,
+      sourceType: "url",
+      sourceUrl: item.url?.startsWith("http")
+        ? item.url
+        : `https://www.youtube.com/watch?v=${item.id}`,
+      streamerName: streamerRow.Streamer_Name,
+      streamerHandle: `@${streamerRow.Streamer_Name.replace(/[^a-zA-Z0-9]/g, "").toUpperCase()}`,
+      platform: "YOUTUBE",
+      title: item.title || `${streamerRow.Streamer_Name} viral moment`,
+      viewCount: item.view_count || 0,
+      durationSec: item.duration || 30,
+      policyStatus: streamerRow.Policy_Status,
+      permissionProofUrl: streamerRow.Permission_Proof_URL,
+      templateHint: "irl",
+    }));
   } catch (err) {
     console.warn(`YouTube scout failed for ${streamerRow.Streamer_Name}:`, err.message);
     return [];
