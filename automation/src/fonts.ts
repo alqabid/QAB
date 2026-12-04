@@ -22,17 +22,22 @@ export const loadBrandFonts = (): void => {
     { family: "Montserrat", file: "fonts/Montserrat-Bold.ttf", weight: "700", style: "normal" },
     { family: "Montserrat", file: "fonts/Montserrat-BoldItalic.ttf", weight: "700", style: "italic" },
     { family: "Montserrat", file: "fonts/Montserrat-LightItalic.ttf", weight: "300", style: "italic" },
+    { family: "Yellowtail", file: "fonts/Yellowtail-Regular.ttf", weight: "400", style: "normal" },
     { family: "JetBrains Mono", file: "fonts/JetBrainsMono-Bold.ttf", weight: "700", style: "normal" },
   ];
 
   Promise.all(
     specs.map(async (spec) => {
-      const face = new FontFace(spec.family, `url(${staticFile(spec.file)})`, {
-        weight: spec.weight,
-        style: spec.style,
-      });
-      const loaded = await face.load();
-      document.fonts.add(loaded);
+      try {
+        const face = new FontFace(spec.family, `url(${staticFile(spec.file)})`, {
+          weight: spec.weight,
+          style: spec.style,
+        });
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+      } catch (err) {
+        console.warn(`Optional font ${spec.family} skipped:`, err);
+      }
     })
   )
     .then(() => continueRender(handle))

@@ -974,6 +974,7 @@ async function main() {
       const thumbnailPath = await renderShortThumbnail({
         projectId: job.projectId,
         projectDir: rendered.projectDir,
+        format: job.format,
         videoPath: job.videoPathForThumb,
         zoomPulses: job.zoomPulsesForThumb,
         secondaryVideoPath: job.secondaryVideoPath,

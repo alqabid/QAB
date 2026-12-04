@@ -52,13 +52,13 @@ const POWER_WORDS = new Set([
 ]);
 
 export function buildThumbHeadlineWords(text) {
-  const words = String(text || "BRO REALLY LOST IT")
+  const words = String(text || "BRO LOST IT")
     .replace(/[^\w\s'!?-]/g, "")
     .trim()
     .toUpperCase()
     .split(/\s+/)
     .filter(Boolean)
-    .slice(0, 5);
+    .slice(0, 4);
 
   const safeWords = words.length >= 2 ? words : ["BRO", "LOST", "IT"];
   let highlighted = false;
@@ -239,10 +239,10 @@ function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
     crimsonWords: Array.from(POWER_WORDS),
     template,
     needsMusic,
-    thumbKicker: `${candidate.streamerName.toUpperCase()} LIVE`,
-    thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 5).join(" "),
+    thumbKicker: candidate.streamerName.toUpperCase(),
+    thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 4).join(" "),
     thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
-    thumbPill: "WATCH MOMENT",
+    thumbPill: "WATCH FULL CLIP",
     thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
     youtubeTitle,
     youtubeDescription,
@@ -275,9 +275,9 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that deserve yellow emphasis
 - "template": "split" (default for 16:9 gaming/stream/desk clips so viewers get clean top+bottom framing) or "irl" (only for close-up IRL outdoor/single-frame shots)
 - "needsMusic": boolean (true if subtle background hip-hop/tension beat will elevate energy; false if clip already has heavy music or chaotic loud screaming)
-- "thumbKicker": string, 2-3 UPPERCASE words above the thumbnail headline (e.g. "${candidate.streamerName.toUpperCase()} LIVE")
-- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing what the streamer is doing
-- "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH MOMENT")
+- "thumbKicker": string, 1-2 UPPERCASE lead-in words above the headline (e.g. "WATCHING", "LIVE NOW", "${candidate.streamerName.toUpperCase()}")
+- "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing what happened
+- "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH FULL CLIP")
 - "thumbScenePrompt": string, 1 vivid sentence describing expression/action/lighting (no text)
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
 - "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
@@ -397,10 +397,10 @@ function buildFallbackComparisonDirection(candA, candB) {
     bridgeVoText: `Now watch how ${nameB} reacts right after.`,
     outroVoText: `Who won this one? Drop ${nameA} or ${nameB} in the comments.`,
     crimsonWords: Array.from(POWER_WORDS),
-    thumbKicker: "STREAMER SHOWDOWN",
+    thumbKicker: "SHOWDOWN",
     thumbHeadlineText: `${nameA} VS ${nameB}`.toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
-    thumbPill: "VOTE IN COMMENTS",
+    thumbPill: "VOTE COMMENTS",
     thumbScenePrompt: `Split dramatic portrait showdown comparing ${nameA} on top and ${nameB} on bottom, intense lighting`,
     youtubeTitle: `${nameA} vs ${nameB} — Who Had The Crazier Clip? 🤯 #shorts`.slice(0, 98),
     youtubeDescription: [
@@ -440,9 +440,9 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "bridgeVoText": string, 5-9 words transitioning cleanly from ${candA.streamerName} to ${candB.streamerName}
 - "outroVoText": string, 7-12 words asking viewers to comment who won
 - "crimsonWords": array of 4-8 UPPERCASE single punch words
-- "thumbKicker": string, 2-3 UPPERCASE words (e.g. "STREAMER SHOWDOWN")
-- "thumbHeadline": string, 3-5 UPPERCASE words (e.g. "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}")
-- "thumbPill": string, 2-3 UPPERCASE words (e.g. "VOTE IN COMMENTS")
+- "thumbKicker": string, 1-2 UPPERCASE words (e.g. "SHOWDOWN")
+- "thumbHeadline": string, 2-4 UPPERCASE words (e.g. "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}")
+- "thumbPill": string, 2-3 UPPERCASE words (e.g. "VOTE COMMENTS")
 - "youtubeTitle": string, max 90 chars, includes both names and #shorts
 - "youtubeDescription": string, visibly credits BOTH ${candA.streamerHandle} (${candA.sourceUrl || candA.platform}) and ${candB.streamerHandle} (${candB.sourceUrl || candB.platform}) with hashtags
 
@@ -556,7 +556,7 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
     hookHeadline: shortWords.toUpperCase() || `${newsItem.streamerName.toUpperCase()} NEWS`,
     newsScript,
     crimsonWords: [...Array.from(POWER_WORDS), newsItem.streamerName.toUpperCase()],
-    thumbKicker: "BREAKING NEWS",
+    thumbKicker: "BREAKING",
     thumbHeadlineText: (shortWords || `${newsItem.streamerName} NEWS`).toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(shortWords || `${newsItem.streamerName} NEWS`),
     thumbPill: "FULL STORY",
@@ -597,8 +597,8 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
 - "newsScript": string, 50-70 words (~20-26 seconds spoken). Start with a gripping 1-sentence hook, summarize the exact news clearly across 2-3 punchy sentences, and end with a question for the comments. Mention ${newsItem.sourceName || "reports"} briefly for attribution.
 - "crimsonWords": array of 5-9 UPPERCASE single keywords from the script to highlight yellow
-- "thumbKicker": string, 2-3 UPPERCASE words (e.g. "BREAKING NEWS")
-- "thumbHeadline": string, 3-5 UPPERCASE punchy words summarizing the story
+- "thumbKicker": string, 1-2 UPPERCASE words (e.g. "BREAKING")
+- "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing the story
 - "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
 - "youtubeTitle": string, max 90 chars, engaging news headline + #shorts
 - "youtubeDescription": string, includes news source credit (${newsItem.sourceName}) and background clip credits (${brollStreamers.map((s) => s.streamerHandle).join(", ") || newsItem.streamerHandle}) + hashtags

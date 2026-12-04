@@ -34,6 +34,9 @@ const defaultProps: ShortJobProps = {
 const defaultThumbProps: ThumbJobProps = {
   bgImageSrc: "",
   brandName: "QAB",
+  brandHandle: "@qabid1",
+  avatarSrc: "logo.png",
+  styleVariant: "editorial-gold",
   kicker: "KAI CENAT LIVE",
   headlineWords: [
     { text: "BRO", style: "boldWhite" },
@@ -41,7 +44,7 @@ const defaultThumbProps: ThumbJobProps = {
     { text: "LOST", style: "boldWhite" },
     { text: "IT", style: "boldWhite" },
   ],
-  pillText: "WATCH FULL MOMENT",
+  pillText: "WATCH FULL CLIP",
 };
 
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({

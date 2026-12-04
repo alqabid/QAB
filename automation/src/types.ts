@@ -73,9 +73,14 @@ export type ThumbHeadlineWord = {
   style: "boldWhite" | "lightYellow";
 };
 
+export type ThumbStyleVariant = "editorial-gold" | "editorial-stack" | "neon-cyber";
+
 export type ThumbJobProps = {
   bgImageSrc: string;
   brandName: string;
+  brandHandle?: string;
+  avatarSrc?: string;
+  styleVariant?: ThumbStyleVariant;
   kicker: string;
   headlineWords: ThumbHeadlineWord[];
   pillText: string;
