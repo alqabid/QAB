@@ -3,216 +3,290 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QAB Command Center — Shorts Studio</title>
+    <title>qab — Viral Shorts Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:ital,wght@0,500;0,700;0,800;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="brand-group">
-          <div class="brand-mark">
-            <span>QAB</span>
-            <span class="brand-underline"></span>
-          </div>
-          <div class="brand-subtitle">
-            <h1>QAB Command Center</h1>
-            <p>@qabid1 · Confirmation-First Shorts Studio</p>
-          </div>
-        </div>
-
-        <div class="topbar-actions">
-          <span id="connPill" class="status-pill readonly">
-            <span class="dot"></span>
-            <span id="connText">Read-Only Mode</span>
-          </span>
-          <button id="refreshBtn" class="btn" type="button">↻ Refresh</button>
-          <button id="connectBtn" class="btn btn-primary" type="button">
-            🔑 Connect GitHub
+    <div class="outer-wrap">
+      <div class="app-sheet">
+        <!-- Clean Minimal Top Navbar -->
+        <header class="topbar">
+          <button type="button" class="brand-link" data-nav="home">
+            <span class="brand-bubble"></span>
+            <span class="brand-wordmark">qab</span>
           </button>
-        </div>
-      </header>
 
-      <!-- Live Timing, Processing & Queue Strip -->
-      <section class="status-grid">
-        <div class="card">
-          <div class="card-label">
-            <span>Next Auto-Scout Timer</span>
-            <span class="mono">6h UTC</span>
-          </div>
-          <div id="countdownClock" class="big-metric mono">--:--:--</div>
-          <div id="nextRunLocal" class="sub-metric">Calculating next 6h schedule...</div>
-        </div>
+          <nav class="nav-links" aria-label="Primary">
+            <button type="button" class="nav-btn active" data-nav="home">Home</button>
+            <button type="button" class="nav-btn" data-nav="create">Create</button>
+            <button type="button" class="nav-btn" data-nav="approvals">
+              Approvals
+              <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
+            </button>
+            <button type="button" class="nav-btn" data-nav="tracker">
+              <span id="navLiveDot" class="nav-live-dot"></span>
+              Tracker
+            </button>
+            <button type="button" class="nav-btn" data-nav="published">Published</button>
+          </nav>
 
-        <div class="card">
-          <div class="card-label">
-            <span>Engine Processing</span>
-            <span id="elapsedTimer" class="mono">IDLE</span>
+          <div class="topbar-right">
+            <button id="refreshBtn" type="button" class="pill-btn pill-soft" title="Refresh">
+              ↻
+            </button>
+            <button id="connectBtn" type="button" class="pill-btn pill-outline">
+              Connect
+            </button>
           </div>
-          <div id="engineHeadline" class="big-metric" style="font-size: 20px">
-            Waiting for command
-          </div>
-          <div id="engineSub" class="sub-metric">No active workflow run right now.</div>
-          <div class="stages-row">
-            <div id="stage-0" class="stage-pill">1. Setup</div>
-            <div id="stage-1" class="stage-pill">2. Scout</div>
-            <div id="stage-2" class="stage-pill">3. Render</div>
-            <div id="stage-3" class="stage-pill">4. Publish</div>
-          </div>
-        </div>
+        </header>
 
-        <div class="card">
-          <div class="card-label">
-            <span>Confirmation Gate</span>
-            <span class="mono" style="color: var(--volt)">SAFE MODE</span>
+        <!-- Persistent Active Generation Banner (when on other pages) -->
+        <div id="liveBanner" class="live-banner hidden">
+          <div class="live-banner-left">
+            <span class="nav-live-dot active"></span>
+            <span id="liveBannerText">Video generating in cloud runner...</span>
+            <span id="liveBannerClock" class="mono" style="color: var(--blue)">00:00</span>
           </div>
-          <div class="big-metric">
-            <span id="pendingCount">0</span>
-            <span style="font-size: 14px; font-weight: 700; color: var(--muted)">
-              awaiting approval
-            </span>
-          </div>
-          <div id="publishedSummary" class="sub-metric">
-            Nothing publishes until you tap Approve.
-          </div>
-        </div>
-      </section>
-
-      <!-- Pick a Category & Start -->
-      <section class="section card">
-        <div class="section-header">
-          <h2 class="section-title">1. Pick Category &amp; Start AI</h2>
-          <span class="section-hint">
-            Tap a category, then let the AI scout &amp; prepare a proposal for your approval
-          </span>
-        </div>
-
-        <div id="categoryGrid" class="category-grid">
-          <button type="button" class="cat-tile selected" data-format="auto">
-            <span class="cat-icon">⚡</span>
-            <span class="cat-name">Auto Mix</span>
-            <span class="cat-desc">Scouts 1 Viral Clip, 1 VS Battle &amp; 1 News Report together.</span>
-          </button>
-          <button type="button" class="cat-tile" data-format="clip">
-            <span class="cat-icon">🎬</span>
-            <span class="cat-name">Viral Clip</span>
-            <span class="cat-desc">2-panel split-screen + Intro VO → Whoosh → full streamer clip.</span>
-          </button>
-          <button type="button" class="cat-tile" data-format="comparison">
-            <span class="cat-icon">⚔️</span>
-            <span class="cat-name">VS Comparison</span>
-            <span class="cat-desc">Pits two separate streamers head-to-head with vote outro.</span>
-          </button>
-          <button type="button" class="cat-tile" data-format="news">
-            <span class="cat-icon">📰</span>
-            <span class="cat-name">Streamer News</span>
-            <span class="cat-desc">Breaking streamer headlines voiced over matching Twitch B-roll.</span>
+          <button type="button" class="pill-btn pill-dark" style="padding: 7px 14px; font-size: 12px" data-nav="tracker">
+            Track Progress →
           </button>
         </div>
 
-        <div class="launcher-actions">
-          <button id="scoutProposeBtn" class="btn btn-primary" type="button">
-            ✨ Scout &amp; Send Proposal for Confirmation (~45s)
-          </button>
-          <button id="quickPublishBtn" class="btn" type="button">
-            🚀 Quick Auto-Publish Selected Category
-          </button>
-        </div>
-      </section>
+        <!-- PAGE 1: HOME -->
+        <main id="page-home" class="page active">
+          <div class="hero-wrap">
+            <span class="sparkle" style="top: 12%; left: 6%; color: #54c976">✦</span>
+            <span class="sparkle" style="top: 16%; right: 8%; color: #ffd43b">✦</span>
+            <span class="sparkle" style="bottom: 18%; left: 10%; color: #3b6bff">✦</span>
+            <span class="sparkle" style="bottom: 22%; right: 12%; color: #60a5fa">✦</span>
 
-      <!-- Pending Confirmation Queue -->
-      <section class="section">
-        <div class="section-header">
-          <h2 class="section-title">2. Pending AI Video Proposals (Confirm Before Publish)</h2>
-          <span class="section-hint">
-            Edit Title, Thumbnail Headline, or Script inline before publishing
-          </span>
-        </div>
-        <div id="proposalsContainer"></div>
-      </section>
+            <h1 class="hero-headline">
+              <span class="hero-line">
+                <span>bring</span>
+                <span class="toy-circle-green">→</span>
+                <span class="toy-pill-gradient">
+                  <span class="toy-knob">🎬</span>
+                  <span class="toy-emoji-circle">😄</span>
+                </span>
+              </span>
+              <span class="hero-line">
+                <span class="toy-circle-yellow">
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--blue)"></span>
+                </span>
+                <span>viral clips</span>
+                <span class="toy-slider-track">
+                  <span class="toy-slider-dot"></span>
+                </span>
+              </span>
+              <span class="hero-line">
+                <span class="toy-violet-pill">
+                  <span class="toy-violet-chip">@qabid1</span>
+                </span>
+                <span>together</span>
+              </span>
+            </h1>
 
-      <!-- Recent Activity & Published Shorts -->
-      <section class="history-grid">
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">Recent Published Shorts</h2>
-            <a
-              href="https://www.youtube.com/@qabid1/shorts"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mono"
-              style="font-size: 12px"
-              >Open @qabid1 ↗</a
-            >
+            <p class="hero-sub">
+              QAB scouts Twitch clips &amp; breaking streamer news automatically, sends previews for your tap to confirm, and tracks publishing straight to YouTube Shorts.
+            </p>
+
+            <div class="hero-cta-stack">
+              <button type="button" class="pill-btn pill-dark" data-nav="create">
+                Create a Short
+              </button>
+              <button type="button" class="text-link-cta" data-nav="approvals">
+                Review pending approvals
+              </button>
+            </div>
           </div>
-          <div id="publishedList" class="list-stack"></div>
-        </div>
 
-        <div class="card">
-          <div class="section-header">
-            <h2 class="section-title">Engine Runs &amp; Timing History</h2>
-            <a
-              href="https://github.com/alqabid/QAB/actions"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mono"
-              style="font-size: 12px"
-              >GitHub Actions ↗</a
-            >
+          <div class="home-metrics">
+            <div class="mini-stat" data-nav="create">
+              <div class="mini-stat-label">Next Auto-Scout</div>
+              <div id="homeCountdown" class="mini-stat-val mono">--:--:--</div>
+              <div id="homeNextLocal" class="mini-stat-sub">Every 6h UTC · Tap to scout now</div>
+            </div>
+            <div class="mini-stat" data-nav="approvals">
+              <div class="mini-stat-label">Waiting For Approval</div>
+              <div id="homePendingVal" class="mini-stat-val">0 videos</div>
+              <div class="mini-stat-sub">Nothing posts until you approve</div>
+            </div>
+            <div class="mini-stat" data-nav="tracker">
+              <div class="mini-stat-label">Live Engine</div>
+              <div id="homeEngineVal" class="mini-stat-val">Ready</div>
+              <div id="homeEngineSub" class="mini-stat-sub">Tap to view live tracker</div>
+            </div>
           </div>
-          <div id="runsList" class="list-stack"></div>
-        </div>
-      </section>
+        </main>
+
+        <!-- PAGE 2: CREATE / PICK CATEGORY -->
+        <section id="page-create" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Pick Video Category</h2>
+              <p class="page-desc">
+                Choose what type of Short to generate — you'll track every step live right away.
+              </p>
+            </div>
+          </div>
+
+          <div id="categoryGrid" class="cat-grid">
+            <button type="button" class="cat-card selected" data-format="auto">
+              <span class="cat-icon-circle" style="background: var(--yellow-soft)">⚡</span>
+              <div>
+                <div class="cat-title">Auto Mix</div>
+                <div class="cat-sub">
+                  Scouts 1 Viral Clip, 1 VS Comparison &amp; 1 Streamer News story for you to pick.
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="cat-card" data-format="clip">
+              <span class="cat-icon-circle" style="background: var(--blue-soft)">🎬</span>
+              <div>
+                <div class="cat-title">Viral Clip</div>
+                <div class="cat-sub">
+                  Clean 2-panel split-screen with Intro VO → Whoosh → full-volume streamer clip.
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="cat-card" data-format="comparison">
+              <span class="cat-icon-circle" style="background: var(--purple-soft)">⚔️</span>
+              <div>
+                <div class="cat-title">VS Comparison</div>
+                <div class="cat-sub">
+                  Pits two separate streamers head-to-head with 50/50 split commentary &amp; vote outro.
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="cat-card" data-format="news">
+              <span class="cat-icon-circle" style="background: var(--crimson-soft)">📰</span>
+              <div>
+                <div class="cat-title">Streamer News</div>
+                <div class="cat-sub">
+                  Breaking Google News headlines voiced cleanly over matching Twitch B-roll &amp; beat.
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-bar">
+            <button id="scoutProposeBtn" type="button" class="pill-btn pill-dark">
+              ✨ Scout &amp; Send Proposal (~45s)
+            </button>
+            <button id="quickPublishBtn" type="button" class="pill-btn pill-outline">
+              🚀 Quick Publish Now (Skip Confirm)
+            </button>
+          </div>
+        </section>
+
+        <!-- PAGE 3: APPROVALS -->
+        <section id="page-approvals" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Confirm Before Publish</h2>
+              <p class="page-desc">
+                Edit Title, Poster Headline, or Script inline — tapping Approve opens the Live Tracker until it publishes.
+              </p>
+            </div>
+            <button type="button" class="pill-btn pill-soft" data-nav="create">
+              + Scout More
+            </button>
+          </div>
+
+          <div id="proposalsContainer"></div>
+        </section>
+
+        <!-- PAGE 4: LIVE GENERATION & PUBLISH TRACKER -->
+        <section id="page-tracker" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Live Generation Tracker</h2>
+              <p class="page-desc">
+                Real-time timing &amp; build stages from your approval all the way to YouTube Shorts live.
+              </p>
+            </div>
+            <button id="clearTrackerBtn" type="button" class="pill-btn pill-soft">
+              Reset Tracker
+            </button>
+          </div>
+
+          <div id="trackerBody"></div>
+        </section>
+
+        <!-- PAGE 5: PUBLISHED HISTORY -->
+        <section id="page-published" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Published Shorts &amp; Timings</h2>
+              <p class="page-desc">
+                Every live upload on <a href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">@qabid1</a> plus cloud run durations.
+              </p>
+            </div>
+          </div>
+
+          <div class="history-cols">
+            <div class="panel-box">
+              <div class="panel-head">
+                <h3>YouTube Shorts Uploaded</h3>
+                <a href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 12px">@qabid1 ↗</a>
+              </div>
+              <div id="publishedList" class="row-stack"></div>
+            </div>
+
+            <div class="panel-box">
+              <div class="panel-head">
+                <h3>Recent Cloud Run Timings</h3>
+                <a href="https://github.com/alqabid/QAB/actions" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 12px">Actions ↗</a>
+              </div>
+              <div id="runsList" class="row-stack"></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
+
+    <!-- Mobile Sticky Bottom Tab Bar -->
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <button type="button" class="nav-btn active" data-nav="home">🏠<span>Home</span></button>
+      <button type="button" class="nav-btn" data-nav="create">✨<span>Create</span></button>
+      <button type="button" class="nav-btn" data-nav="approvals">
+        ✅<span>Approve</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="tracker">⏱️<span>Track</span></button>
+      <button type="button" class="nav-btn" data-nav="published">📺<span>Shorts</span></button>
+    </nav>
 
     <!-- GitHub Token Modal -->
     <div id="tokenModal" class="modal-backdrop hidden">
       <div class="modal-card">
-        <h2>Connect Your Dashboard to GitHub</h2>
+        <h2>Connect to GitHub</h2>
         <p style="font-size: 13px; color: var(--muted); margin: 0">
-          Your token stays strictly in this browser (<span class="mono">localStorage</span>) and
-          lets your phone &amp; PC start scouting, reject clips, and approve YouTube uploads.
+          Saved only in this browser (<span class="mono">localStorage</span>) so your phone &amp; PC can start runs and publish approved Shorts.
         </p>
         <ol class="modal-steps">
           <li>
-            Open
-            <a
-              href="https://github.com/settings/personal-access-tokens/new"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub → Fine-grained Tokens ↗</a
-            >
+            Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Tokens ↗</a>
           </li>
-          <li>
-            Under <strong>Repository access</strong>, select <strong>Only select repositories → alqabid/QAB</strong>.
-          </li>
-          <li>
-            Under <strong>Permissions → Repository permissions</strong>, set:
-            <strong>Actions: Read and write</strong> &amp; <strong>Contents: Read and write</strong>, then generate &amp; paste below.
-          </li>
+          <li>Select <strong>Only select repositories → alqabid/QAB</strong>.</li>
+          <li>Set <strong>Actions: Read &amp; write</strong> and <strong>Contents: Read &amp; write</strong>, then paste below.</li>
         </ol>
-        <div class="field-group">
-          <label for="tokenInput">GitHub Personal Access Token</label>
-          <input
-            id="tokenInput"
-            type="password"
-            placeholder="github_pat_..."
-            autocomplete="off"
-          />
+        <div class="field-wrap">
+          <label for="tokenInput">Personal Access Token</label>
+          <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
         </div>
         <div class="modal-actions">
-          <button id="disconnectTokenBtn" class="btn btn-danger" type="button">
-            Disconnect
-          </button>
-          <button id="closeModalBtn" class="btn" type="button">Cancel</button>
-          <button id="saveTokenBtn" class="btn btn-primary" type="button">
-            Save &amp; Connect
-          </button>
+          <button id="disconnectTokenBtn" type="button" class="pill-btn pill-danger">Disconnect</button>
+          <button id="closeModalBtn" type="button" class="pill-btn pill-soft">Cancel</button>
+          <button id="saveTokenBtn" type="button" class="pill-btn pill-dark">Save &amp; Connect</button>
         </div>
       </div>
     </div>
