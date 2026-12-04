@@ -1,5 +1,88 @@
 [
   {
+    "id": "prop_mx9k1yjf_277e",
+    "createdAt": "2026-12-04T22:28:26.523Z",
+    "status": "PENDING",
+    "format": "news",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed",
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUjdTeHpsWjVMLXhNUE5tYzJwTHAxZTlVaUFKcVVTUjE4RU5DSm1PaGxla3FUSGV4MGVwOWZON0t3Zk1IeEJILWVDSzJNRGx2MTlGVEFLRnZVMm9vbXprQlZySnVveGNpTU5IUGNmSG5oZE1fbTg2MFZKaEZMMmM5QzJ3MXNzcERwU0dSTWRERV91YVpfQk0zX0d1UTVOcHdTVDNta1B5RGprNGY0?oc=5",
+    "secondarySourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+    "candidate": {
+      "clipId": "news:a613020c7893",
+      "format": "news",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "matchedStreamers": [
+        "IShowSpeed"
+      ],
+      "platform": "NEWS",
+      "headline": "IShowSpeed Just Launched His First Shoe Brand. It Took 4 Years and More Than 40 Prototypes",
+      "title": "IShowSpeed Just Launched His First Shoe Brand. It Took 4 Years and More Than 40 Prototypes",
+      "sourceName": "Inc.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUjdTeHpsWjVMLXhNUE5tYzJwTHAxZTlVaUFKcVVTUjE4RU5DSm1PaGxla3FUSGV4MGVwOWZON0t3Zk1IeEJILWVDSzJNRGx2MTlGVEFLRnZVMm9vbXprQlZySnVveGNpTU5IUGNmSG5oZE1fbTg2MFZKaEZMMmM5QzJ3MXNzcERwU0dSTWRERV91YVpfQk0zX0d1UTVOcHdTVDNta1B5RGprNGY0?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 21:59:25 GMT",
+      "pubTimestamp": 1796335165000,
+      "summary": "IShowSpeed Just Launched His First Shoe Brand. It Took 4 Years and More Than 40 Prototypes Inc.com",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": ""
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [
+      {
+        "clipId": "twitch:CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "speed mimicks a fan 🤣🤣",
+        "viewCount": 34,
+        "durationSec": 30.3,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split"
+      },
+      {
+        "clipId": "twitch:WittyTriumphantClintShazBotstix-H2CLoOOSvirqADfE",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/WittyTriumphantClintShazBotstix-H2CLoOOSvirqADfE",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "OMG 😳 the moment Ishowspeed hit 1M subscribe on Twitch",
+        "viewCount": 28,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/52c1a898-982f-48c1-8de8-0740ae9dee34/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split"
+      }
+    ],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Launches His First Shoe Brand After 4 Years! #shorts",
+      "hookHeadline": "SPEED DROPS HIS FIRST SNEAKER!",
+      "thumbKicker": "NEW DROP",
+      "thumbHeadline": "SPEED'S FIRST SHOE",
+      "thumbPill": "INC.COM",
+      "newsScript": "IShowSpeed just shocked the internet by launching his very first shoe brand! According to Inc.com, the massive drop took four years of hard work and more than forty prototypes to get right. It is a massive milestone for the creator. Would you cop a pair of Speed's new kicks? Let us know down below in the comments!",
+      "introVoText": "",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "IShowSpeed just launched his first shoe brand after 4 years and over 40 prototypes! News source credit: Inc.com. Background clip credits: @ISHOWSPEED, @ISHOWSPEED. #IShowSpeed #Sneakers #QAB"
+    }
+  },
+  {
     "id": "prop_mx9iyhes_7e6d",
     "createdAt": "2026-12-04T21:57:44.740Z",
     "status": "PUBLISHED",
