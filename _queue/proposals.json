@@ -1,5 +1,52 @@
 [
   {
+    "id": "prop_mx9g59tz_c798",
+    "createdAt": "2026-12-04T20:39:02.664Z",
+    "status": "PENDING",
+    "format": "clip",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fd5c48f8-c38b-4224-bb39-d946474acd04/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/DistinctPeppyWatercressShazBotstix-lzW0cL0XSPm7taIE",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DistinctPeppyWatercressShazBotstix-lzW0cL0XSPm7taIE",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/DistinctPeppyWatercressShazBotstix-lzW0cL0XSPm7taIE",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "jason heli jump",
+      "viewCount": 38,
+      "durationSec": 26.7,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fd5c48f8-c38b-4224-bb39-d946474acd04/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat's Insane Helicopter Escape! #shorts",
+      "hookHeadline": "INSANE CHOPPER ESCAPE",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "CHOPPER ESCAPE",
+      "thumbPill": "WATCH FULL CLIP",
+      "introVoText": "Wait until you see how this insane chase ends.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Kai Cenat reacts to an insane helicopter escape moment live on stream.\n\nCredit: @KAICENAT on Twitch\n\n#KaiCenat #Twitch #StreamHighlights #Shorts"
+    }
+  },
+  {
     "id": "prop_mx9dor9o_5b87",
     "createdAt": "2026-12-04T19:30:12.876Z",
     "status": "PENDING",
