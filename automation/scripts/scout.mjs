@@ -245,6 +245,9 @@ async function scoutTwitchForStreamer(
 
 function getYtDlpBaseArgs(targetUrl = "") {
   const args = ["--js-runtimes", "node", "--remote-components", "ejs:github"];
+  if (ffmpegPath && ffmpegPath !== "ffmpeg") {
+    args.push("--ffmpeg-location", ffmpegPath);
+  }
   const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
     const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
