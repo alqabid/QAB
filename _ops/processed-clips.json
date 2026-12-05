@@ -145,5 +145,31 @@
     "youtubeUrl": "https://www.youtube.com/shorts/8i5bTvTbU0g",
     "streamerName": "Rakai vs IShowSpeed",
     "processedAt": "2026-12-05T09:00:01.965Z"
+  },
+  {
+    "clipId": "twitch:KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9",
+    "projectId": "2026-12-05_kai-cenat_kai-plane-escape",
+    "status": "PUBLISHED",
+    "streamerName": "Kai Cenat",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9",
+    "videoId": "2939504732",
+    "vodOffset": 3520,
+    "titleKey": "kai-cenat::kai-plane-escape",
+    "title": "Kai plane escape",
+    "youtubeUrl": "https://www.youtube.com/shorts/yAx-mlrohpM",
+    "processedAt": "2026-12-05T09:48:55.345Z"
+  },
+  {
+    "clipId": "twitch:FunBumblingTeaAMPEnergyCherry-UR-a9TPP52f6MpDT",
+    "projectId": "2026-12-05_kai-cenat_kai-plane-escape",
+    "status": "PUBLISHED",
+    "streamerName": "Kai Cenat",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/FunBumblingTeaAMPEnergyCherry-UR-a9TPP52f6MpDT",
+    "videoId": "2939504732",
+    "vodOffset": 3297,
+    "titleKey": "kai-cenat::part-3",
+    "title": "Part 3",
+    "youtubeUrl": "https://www.youtube.com/shorts/yAx-mlrohpM",
+    "processedAt": "2026-12-05T09:48:55.346Z"
   }
 ]
