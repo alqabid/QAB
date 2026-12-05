@@ -7,6 +7,7 @@ import {
   edgeTtsCmd,
   ffmpegPath,
   loadCalendarRows,
+  loadProcessedClips,
   loadProposals,
   probeMedia,
   recordProcessedClip,
@@ -14,6 +15,15 @@ import {
   saveProposals,
   toKebab,
 } from "./lib/env.mjs";
+import {
+  analyzeClipWithAI,
+  buildSeenTracker,
+  detectMusicOrFiller,
+  findBestThematicPair,
+  findSameStreamCompanion,
+  normalizeTitleKey,
+  sanitizeHighlightWindows,
+} from "./lib/curation.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -32,6 +42,7 @@ import {
   transcribeClip,
 } from "./transcribe.mjs";
 import {
+  buildCaptionPages,
   directComparisonShort,
   directNewsShort,
   directShort,
@@ -277,10 +288,27 @@ async function createDemoPool(tempRoot) {
   return { clipCandidates, newsCandidates };
 }
 
-async function prepareAudibleClip(candidate, workDir, tag = "clip") {
+async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}) {
+  const { skipInterestFilter = false } = options;
   const safeTag = toKebab(tag) || "clip";
   const clipWorkDir = path.join(workDir, `prep-${safeTag}`);
   fs.mkdirSync(clipWorkDir, { recursive: true });
+
+  const recordSkip = (status) => {
+    if (isDemo) return;
+    recordProcessedClip({
+      clipId: candidate.clipId,
+      projectId: `skipped-${safeTag}`,
+      status,
+      streamerName: candidate.streamerName,
+      sourceUrl: candidate.sourceUrl || "",
+      videoId: candidate.videoId || "",
+      vodOffset: typeof candidate.vodOffset === "number" ? candidate.vodOffset : null,
+      titleKey:
+        candidate.titleKey || normalizeTitleKey(candidate.streamerName, candidate.title || ""),
+      title: candidate.title || "",
+    });
+  };
 
   const rawClipPath = path.join(clipWorkDir, "raw-clip.mp4");
   console.log(
@@ -296,14 +324,7 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip") {
     console.warn(
       `[AUTOPILOT] Skipping muted/silent clip "${candidate.title}" (${volume.maxVolumeDb} dB).`
     );
-    if (!isDemo) {
-      recordProcessedClip({
-        clipId: candidate.clipId,
-        projectId: `skipped-${safeTag}`,
-        status: "SKIPPED_MUTED",
-        streamerName: candidate.streamerName,
-      });
-    }
+    recordSkip("SKIPPED_MUTED");
     return null;
   }
 
@@ -316,24 +337,36 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip") {
   const transcript = await transcribeClip(compatPath, clipWorkDir);
   console.log(`[AUTOPILOT] Whisper detected ${transcript.words.length} spoken words.`);
 
-  if (transcript.words.length < 4) {
+  const mediaInfo = await probeMedia(compatPath);
+  const durationSec = Math.max(4, mediaInfo.durationSec || 10);
+
+  if (!isDemo && !skipInterestFilter) {
+    const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
+    if (!fillerCheck.ok) {
+      console.warn(
+        `[AUTOPILOT] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`
+      );
+      recordSkip("SKIPPED_LOW_INTEREST");
+      return null;
+    }
+  } else if (transcript.words.length < 4) {
     console.warn(
       `[AUTOPILOT] Skipping clip with <4 spoken words for subtitles ("${candidate.title}").`
     );
-    if (!isDemo) {
-      recordProcessedClip({
-        clipId: candidate.clipId,
-        projectId: `skipped-${safeTag}`,
-        status: "SKIPPED_NO_SPEECH",
-        streamerName: candidate.streamerName,
-      });
-    }
+    recordSkip("SKIPPED_NO_SPEECH");
     return null;
   }
 
-  const mediaInfo = await probeMedia(compatPath);
-  const durationSec = Math.max(4, mediaInfo.durationSec || 10);
   const zoomPulses = await detectAudioZoomPulses(compatPath, FPS);
+  const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
+
+  if (!isDemo && !skipInterestFilter && curation.interestScore < 6) {
+    console.warn(
+      `[AUTOPILOT] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
+    );
+    recordSkip("SKIPPED_LOW_INTEREST");
+    return null;
+  }
 
   return {
     candidate,
@@ -342,6 +375,7 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip") {
     volume,
     durationSec,
     zoomPulses,
+    curation,
   };
 }
 
@@ -365,8 +399,13 @@ async function prepareBrollClip(candidate, workDir, tag = "broll") {
   };
 }
 
-async function buildClipJob(prepared, tempRoot, planOverrides = null) {
-  const { candidate, compatPath, transcript, volume, durationSec, zoomPulses } =
+async function buildClipJob(
+  prepared,
+  tempRoot,
+  planOverrides = null,
+  companionPrepared = null
+) {
+  const { candidate, compatPath, transcript, volume, durationSec, zoomPulses, curation } =
     prepared;
   const dateStr = new Date().toISOString().slice(0, 10);
   const streamerSlug = toKebab(candidate.streamerName);
@@ -377,7 +416,7 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
   const workDir = path.join(tempRoot, projectId);
   fs.mkdirSync(workDir, { recursive: true });
 
-  console.log("[AUTOPILOT] Directing CLIP Short (split-screen + sequential VO transition)...");
+  console.log("[AUTOPILOT] Directing CLIP Short (highlight-spliced + sequential VO transition)...");
   const direction = await directShort(candidate, transcript, workDir, volume, {
     planOverrides,
   });
@@ -385,6 +424,16 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
   const mediaFiles = {
     "source.mp4": compatPath,
   };
+  if (companionPrepared?.compatPath) {
+    mediaFiles["source-b.mp4"] = companionPrepared.compatPath;
+  }
+
+  const windowsA = sanitizeHighlightWindows(
+    planOverrides?.highlightWindows || curation?.highlightWindows,
+    durationSec,
+    46
+  );
+
   const mainLayout = direction.template === "irl" ? "full" : "split";
   const segments = [];
   const whooshFrames = [];
@@ -397,9 +446,10 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
       Math.ceil((direction.voResult.durationSec + 0.22) * FPS)
     );
     const previewStartSec =
-      zoomPulses.length > 0
+      windowsA[0]?.startSec ??
+      (zoomPulses.length > 0
         ? Math.max(0, Math.min(durationSec - 3.5, zoomPulses[0].startFrame / FPS))
-        : 0;
+        : 0);
     segments.push({
       id: "vo-intro",
       kind: "vo-intro",
@@ -418,27 +468,68 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
     whooshFrames.push(cursorFrame);
   }
 
-  const remainingFrames = Math.max(4 * FPS, MAX_SHORT_FRAMES - cursorFrame);
-  const clipFrames = Math.min(Math.round(durationSec * FPS), remainingFrames);
-  segments.push({
-    id: "main-clip",
-    kind: "clip",
-    startFrame: cursorFrame,
-    durationFrames: clipFrames,
-    layout: mainLayout,
-    videoSrc: `work/${projectId}/source.mp4`,
-    videoStartFromFrame: 0,
-    videoVolume: 1.0,
-    captions: shiftAndTrimCaptions(
-      direction.captions,
-      0,
-      (clipFrames / FPS) * 1000
-    ),
-    zoomPulses: shiftAndTrimPulses(zoomPulses, 0, clipFrames),
-    transitionIn: cursorFrame > 0 ? "whip" : "none",
-  });
+  const appendHighlightSegments = (windows, videoRel, captionsSource, pulsesSource, prefix) => {
+    for (let idx = 0; idx < windows.length; idx++) {
+      const remainingFrames = MAX_SHORT_FRAMES - cursorFrame;
+      if (remainingFrames < 3 * FPS) break;
+      const win = windows[idx];
+      const startFrameOffset = Math.round(win.startSec * FPS);
+      const desiredFrames = Math.max(3 * FPS, Math.round((win.endSec - win.startSec) * FPS));
+      const segFrames = Math.min(desiredFrames, remainingFrames);
+      const startMs = win.startSec * 1000;
+      const endMs = startMs + (segFrames / FPS) * 1000;
 
-  const totalDurationFrames = cursorFrame + clipFrames;
+      if (cursorFrame > 0 && segments.length > 0 && whooshFrames[whooshFrames.length - 1] !== cursorFrame) {
+        whooshFrames.push(cursorFrame);
+      }
+
+      segments.push({
+        id: `${prefix}-${idx + 1}`,
+        kind: "clip",
+        startFrame: cursorFrame,
+        durationFrames: segFrames,
+        layout: mainLayout,
+        videoSrc: videoRel,
+        videoStartFromFrame: startFrameOffset,
+        videoVolume: 1.0,
+        captions: shiftAndTrimCaptions(captionsSource, startMs, endMs),
+        zoomPulses: shiftAndTrimPulses(pulsesSource, startFrameOffset, segFrames),
+        transitionIn: cursorFrame > 0 ? "whip" : "none",
+      });
+      cursorFrame += segFrames;
+    }
+  };
+
+  appendHighlightSegments(
+    windowsA,
+    `work/${projectId}/source.mp4`,
+    direction.captions,
+    zoomPulses,
+    "main-clip"
+  );
+
+  const extraClips = [];
+  if (companionPrepared?.compatPath && isSameStreamer(candidate.streamerName, companionPrepared.candidate?.streamerName)) {
+    const windowsB = sanitizeHighlightWindows(
+      planOverrides?.companionHighlightWindows || companionPrepared.curation?.highlightWindows,
+      companionPrepared.durationSec,
+      24
+    );
+    const compCaptions = buildCaptionPages(
+      companionPrepared.transcript.words,
+      direction.crimsonWords
+    );
+    appendHighlightSegments(
+      windowsB,
+      `work/${projectId}/source-b.mp4`,
+      compCaptions,
+      companionPrepared.zoomPulses,
+      "companion-clip"
+    );
+    extraClips.push(companionPrepared.candidate);
+  }
+
+  const totalDurationFrames = cursorFrame;
 
   return {
     projectId,
@@ -450,16 +541,31 @@ async function buildClipJob(prepared, tempRoot, planOverrides = null) {
     secondaryZoomPulses: [],
     videoPathForThumb: compatPath,
     zoomPulsesForThumb: zoomPulses,
-    extraClipIds: [],
+    extraClipIds: extraClips.map((c) => c.clipId).filter(Boolean),
+    extraClips,
     direction,
     mediaFiles,
     segments,
     whooshFrames,
     musicSrc: direction.musicTrack,
     musicBaseVolume: 0.09,
-    sourceTranscriptText: transcript.fullTranscript,
+    sourceTranscriptText: `${transcript.fullTranscript || ""} ${companionPrepared?.transcript?.fullTranscript || ""}`.trim(),
     totalDurationFrames,
   };
+}
+
+function resolveComparisonWindow(durationSec, zoomPulses, highlightWindows, maxPerClipSec) {
+  const firstWin = Array.isArray(highlightWindows) && highlightWindows[0];
+  if (firstWin && Number.isFinite(firstWin.startSec) && Number.isFinite(firstWin.endSec)) {
+    const dur = Math.max(4, Math.min(maxPerClipSec, firstWin.endSec - firstWin.startSec));
+    const startSec = Math.max(0, Math.min(durationSec - dur, firstWin.startSec));
+    return {
+      startSec,
+      startFrame: Math.round(startSec * FPS),
+      durationFrames: Math.round(dur * FPS),
+    };
+  }
+  return pickBestExcerptWindow(durationSec, zoomPulses, maxPerClipSec);
 }
 
 async function buildComparisonJob(
@@ -475,8 +581,15 @@ async function buildComparisonJob(
   const workDir = path.join(tempRoot, projectId);
   fs.mkdirSync(workDir, { recursive: true });
 
+  const sharedCategory =
+    planOverrides?.sharedCategory ||
+    (preparedA.curation?.vibeCategory &&
+    preparedA.curation.vibeCategory === preparedB.curation?.vibeCategory
+      ? preparedA.curation.vibeCategory
+      : preparedA.curation?.vibeCategory || "comedy");
+
   console.log(
-    `[AUTOPILOT] Directing COMPARISON Short (${preparedA.candidate.streamerName} vs ${preparedB.candidate.streamerName})...`
+    `[AUTOPILOT] Directing 1v1 ${sharedCategory.toUpperCase()} COMPARISON (${preparedA.candidate.streamerName} vs ${preparedB.candidate.streamerName})...`
   );
   const direction = await directComparisonShort(
     preparedA.candidate,
@@ -484,7 +597,12 @@ async function buildComparisonJob(
     preparedB.candidate,
     preparedB.transcript,
     workDir,
-    { planOverrides }
+    {
+      planOverrides,
+      sharedCategory,
+      activityA: preparedA.curation?.activitySummary || "",
+      activityB: preparedB.curation?.activitySummary || "",
+    }
   );
 
   const mediaFiles = {
@@ -505,17 +623,19 @@ async function buildComparisonJob(
   const narrationBudget = introFrames + bridgeFrames + outroFrames;
   const maxPerClipSec = Math.max(
     6,
-    Math.min(13, (MAX_SHORT_FRAMES - narrationBudget) / (2 * FPS))
+    Math.min(14, (MAX_SHORT_FRAMES - narrationBudget) / (2 * FPS))
   );
 
-  const winA = pickBestExcerptWindow(
+  const winA = resolveComparisonWindow(
     preparedA.durationSec,
     preparedA.zoomPulses,
+    planOverrides?.highlightWindowsA || preparedA.curation?.highlightWindows,
     maxPerClipSec
   );
-  const winB = pickBestExcerptWindow(
+  const winB = resolveComparisonWindow(
     preparedB.durationSec,
     preparedB.zoomPulses,
+    planOverrides?.highlightWindowsB || preparedB.curation?.highlightWindows,
     maxPerClipSec
   );
 
@@ -646,6 +766,7 @@ async function buildComparisonJob(
     videoPathForThumb: preparedA.compatPath,
     zoomPulsesForThumb: preparedA.zoomPulses,
     extraClipIds: [preparedB.candidate.clipId],
+    extraClips: [preparedB.candidate],
     direction,
     mediaFiles,
     segments,
@@ -790,21 +911,43 @@ async function buildJobFromProposal(proposal, tempRoot) {
   }
 
   if (proposal.format === "comparison") {
-    const prepA = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-a");
+    const prepA = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-a", {
+      skipInterestFilter: true,
+    });
     const prepB = proposal.secondaryCandidate
-      ? await prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b")
+      ? await prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b", {
+          skipInterestFilter: true,
+        })
       : null;
     if (!prepA || !prepB) {
       throw new Error(`Proposal ${proposal.id} clips no longer passed audio/speech check.`);
     }
+    if (proposal.sharedCategory && !mergedPlan.sharedCategory) {
+      mergedPlan.sharedCategory = proposal.sharedCategory;
+    }
     return buildComparisonJob(prepA, prepB, tempRoot, mergedPlan);
   }
 
-  const prep = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-clip");
+  const prep = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-clip", {
+    skipInterestFilter: true,
+  });
   if (!prep) {
     throw new Error(`Proposal ${proposal.id} clip did not pass audio/speech check.`);
   }
-  return buildClipJob(prep, tempRoot, mergedPlan);
+  let companionPrep = null;
+  if (proposal.companionCandidates?.[0]) {
+    try {
+      companionPrep = await prepareAudibleClip(
+        proposal.companionCandidates[0],
+        tempRoot,
+        "prop-companion",
+        { skipInterestFilter: true }
+      );
+    } catch (err) {
+      console.warn(`[AUTOPILOT] Optional companion clip skipped (${err.message}); rendering main clip.`);
+    }
+  }
+  return buildClipJob(prep, tempRoot, mergedPlan, companionPrep);
 }
 
 async function main() {
@@ -862,8 +1005,13 @@ async function main() {
     }
 
     const calendarRows = loadCalendarRows();
-    const usedClipIds = new Set();
+    const seenTracker = buildSeenTracker(
+      isDemo ? [] : loadProcessedClips(),
+      isDemo ? [] : loadProposals()
+    );
     const inRunFormats = [];
+    const preparedPool = [];
+    const consumedClipIds = new Set();
     let clipIndex = 0;
     let newsIndex = 0;
     let publishedCount = 0;
@@ -871,23 +1019,26 @@ async function main() {
     const nextAudibleClip = async (filterFn = null, excludeStreamer = null) => {
       for (let i = 0; i < clipCandidates.length; i++) {
         const cand = clipCandidates[i];
-        if (usedClipIds.has(cand.clipId)) continue;
+        if (seenTracker.has(cand) || consumedClipIds.has(cand.clipId)) continue;
         if (excludeStreamer && isSameStreamer(cand.streamerName, excludeStreamer)) continue;
         if (filterFn && !filterFn(cand)) continue;
-        usedClipIds.add(cand.clipId);
+        seenTracker.add(cand);
         const prep = await prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`);
-        if (prep) return prep;
+        if (prep) {
+          preparedPool.push(prep);
+          return prep;
+        }
       }
       return null;
     };
 
     const nextBrollForNewsItem = async (newsItem) => {
       const strictPool = filterStrictlyMatchingBroll(newsItem, clipCandidates).filter(
-        (cand) => !usedClipIds.has(cand.clipId)
+        (cand) => !seenTracker.has(cand) && !consumedClipIds.has(cand.clipId)
       );
       const picks = [];
       for (const cand of strictPool.slice(0, 2)) {
-        usedClipIds.add(cand.clipId);
+        seenTracker.add(cand);
         picks.push(await prepareBrollClip(cand, tempRoot, `broll-${picks.length}`));
       }
       if (picks.length === 0 && !isDemo) {
@@ -929,25 +1080,55 @@ async function main() {
         }
 
         if (!job && targetFormat === "comparison") {
-          const prepA = await nextAudibleClip();
-          if (prepA) {
-            const prepB = await nextAudibleClip(null, prepA.candidate.streamerName);
-            if (prepB) {
-              job = await buildComparisonJob(prepA, prepB, tempRoot);
-            } else {
-              console.log("[AUTOPILOT] Fewer than 2 distinct streamers available for comparison; using CLIP A solo.");
-              job = await buildClipJob(prepA, tempRoot);
-            }
+          const unusedPrepared = () =>
+            preparedPool.filter((p) => !consumedClipIds.has(p.candidate.clipId));
+          let pair = findBestThematicPair(unusedPrepared());
+          while (
+            (!pair || pair.matchQuality !== "exact") &&
+            unusedPrepared().length < 6
+          ) {
+            const next = await nextAudibleClip();
+            if (!next) break;
+            pair = findBestThematicPair(unusedPrepared());
+          }
+          if (pair) {
+            consumedClipIds.add(pair.itemA.candidate.clipId);
+            consumedClipIds.add(pair.itemB.candidate.clipId);
+            job = await buildComparisonJob(pair.itemA, pair.itemB, tempRoot, {
+              sharedCategory: pair.sharedCategory,
+            });
+          } else if (unusedPrepared().length > 0) {
+            const fallbackSolo = unusedPrepared()[0];
+            consumedClipIds.add(fallbackSolo.candidate.clipId);
+            console.log("[AUTOPILOT] Fewer than 2 thematically matched streamers for comparison; using solo CLIP.");
+            job = await buildClipJob(fallbackSolo, tempRoot);
           }
         }
 
         if (!job) {
-          const prep = await nextAudibleClip();
+          const unused = preparedPool.filter(
+            (p) => !consumedClipIds.has(p.candidate.clipId)
+          );
+          const prep = unused[0] || (await nextAudibleClip());
           if (!prep) {
             console.log("[AUTOPILOT] No more passing candidates remain in pool.");
             break;
           }
-          job = await buildClipJob(prep, tempRoot);
+          consumedClipIds.add(prep.candidate.clipId);
+          let companionPrep = null;
+          const primarySec = (prep.curation?.highlightWindows || []).reduce(
+            (acc, w) => acc + Math.max(0, w.endSec - w.startSec),
+            0
+          );
+          if (!isDemo && primarySec < 22) {
+            const compCand = findSameStreamCompanion(prep.candidate, clipCandidates, seenTracker);
+            if (compCand) {
+              seenTracker.add(compCand);
+              companionPrep = await prepareAudibleClip(compCand, tempRoot, `comp-${clipIndex++}`);
+              if (companionPrep) consumedClipIds.add(companionPrep.candidate.clipId);
+            }
+          }
+          job = await buildClipJob(prep, tempRoot, null, companionPrep);
         }
       }
 
@@ -1022,6 +1203,7 @@ async function main() {
             direction: job.direction,
             formatLabel: job.formatLabel,
             extraClipIds: job.extraClipIds,
+            extraClips: job.extraClips || [],
           });
           if (approvedProposal) {
             const list = loadProposals().map((p) =>

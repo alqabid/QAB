@@ -94,6 +94,7 @@ export async function uploadShortToYouTube({
   direction,
   formatLabel = "Short (9:16)",
   extraClipIds = [],
+  extraClips = [],
 }) {
   const status = checkYouTubeAuthFiles();
   if (!status.ready) {
@@ -182,15 +183,42 @@ export async function uploadShortToYouTube({
     clipId: candidate.clipId,
     projectId,
     youtubeUrl,
+    status: "PUBLISHED",
     streamerName: candidate.streamerName,
+    sourceUrl: candidate.sourceUrl || "",
+    videoId: candidate.videoId || "",
+    vodOffset: typeof candidate.vodOffset === "number" ? candidate.vodOffset : null,
+    titleKey: candidate.titleKey || "",
+    title: candidate.title || "",
   });
 
+  const recordedExtras = new Set([candidate.clipId]);
+  for (const extra of extraClips || []) {
+    if (extra?.clipId && !recordedExtras.has(extra.clipId)) {
+      recordedExtras.add(extra.clipId);
+      recordProcessedClip({
+        clipId: extra.clipId,
+        projectId,
+        youtubeUrl,
+        status: "PUBLISHED",
+        streamerName: extra.streamerName || candidate.streamerName,
+        sourceUrl: extra.sourceUrl || "",
+        videoId: extra.videoId || "",
+        vodOffset: typeof extra.vodOffset === "number" ? extra.vodOffset : null,
+        titleKey: extra.titleKey || "",
+        title: extra.title || "",
+      });
+    }
+  }
+
   for (const extraId of extraClipIds) {
-    if (extraId && extraId !== candidate.clipId) {
+    if (extraId && !recordedExtras.has(extraId)) {
+      recordedExtras.add(extraId);
       recordProcessedClip({
         clipId: extraId,
         projectId,
         youtubeUrl,
+        status: "PUBLISHED",
         streamerName: candidate.streamerName,
       });
     }

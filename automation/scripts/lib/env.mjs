@@ -141,10 +141,36 @@ export function loadProcessedClips() {
   }
 }
 
+function normalizeRecordedUrl(url) {
+  return String(url || "")
+    .trim()
+    .split("?")[0]
+    .replace(/\/+$/, "")
+    .toLowerCase();
+}
+
 export function recordProcessedClip(entry) {
   const list = loadProcessedClips();
-  if (!list.some((x) => x.clipId === entry.clipId)) {
-    list.push({ ...entry, processedAt: new Date().toISOString() });
+  const normUrl = normalizeRecordedUrl(entry?.sourceUrl);
+  const exists = list.some(
+    (x) =>
+      (entry?.clipId && x.clipId === entry.clipId) ||
+      (normUrl && normalizeRecordedUrl(x.sourceUrl) === normUrl)
+  );
+  if (!exists) {
+    list.push({
+      clipId: entry.clipId,
+      projectId: entry.projectId || "",
+      status: entry.status || "RECORDED",
+      streamerName: entry.streamerName || "",
+      sourceUrl: entry.sourceUrl || "",
+      videoId: entry.videoId || "",
+      vodOffset: typeof entry.vodOffset === "number" ? entry.vodOffset : null,
+      titleKey: entry.titleKey || "",
+      title: entry.title || "",
+      youtubeUrl: entry.youtubeUrl || "",
+      processedAt: new Date().toISOString(),
+    });
     fs.writeFileSync(PATHS.processedClipsJson, JSON.stringify(list, null, 2), "utf8");
   }
 }

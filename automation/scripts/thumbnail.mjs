@@ -592,22 +592,44 @@ export async function renderShortThumbnail({
       exportsDir
     );
 
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-i",
-      tmpLeft,
-      "-i",
-      tmpRight,
-      "-filter_complex",
-      "[0:v][1:v]hstack=inputs=2[out]",
-      "-map",
-      "[out]",
-      "-frames:v",
-      "1",
-      "-q:v",
-      "2",
-      peakPath,
-    ]);
+    if (design.posterTheme === "vs-1v1-boxing") {
+      // Corner-tinted red (left) vs electric-blue (right) fight-night split
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        tmpLeft,
+        "-i",
+        tmpRight,
+        "-filter_complex",
+        "[0:v]eq=contrast=1.14:saturation=1.24:brightness=-0.02,colorbalance=rs=0.14:gs=-0.04:bs=-0.06:rh=0.12:gh=-0.02:bh=-0.05[left];" +
+          "[1:v]eq=contrast=1.14:saturation=1.24:brightness=-0.02,colorbalance=rs=-0.06:gs=-0.01:bs=0.14:rh=-0.05:gh=0.02:bh=0.13[right];" +
+          "[left][right]hstack=inputs=2[out]",
+        "-map",
+        "[out]",
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        peakPath,
+      ]);
+    } else {
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        tmpLeft,
+        "-i",
+        tmpRight,
+        "-filter_complex",
+        "[0:v][1:v]hstack=inputs=2[out]",
+        "-map",
+        "[out]",
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        peakPath,
+      ]);
+    }
   } else {
     await analyzeAndCropStreamer(
       videoPath,
@@ -621,7 +643,23 @@ export async function renderShortThumbnail({
     );
   }
 
-  await applyDynamicPosterGrade(peakPath, gradedPath, design);
+  if (design.posterTheme === "vs-1v1-boxing" && secondaryVideoPath) {
+    // Preserve crisp Red-Left / Blue-Right separation while adding subtle sharpen + vignette
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-i",
+      peakPath,
+      "-frames:v",
+      "1",
+      "-vf",
+      "unsharp=5:5:0.85:5:5:0.0,vignette=PI/5",
+      "-q:v",
+      "2",
+      gradedPath,
+    ]);
+  } else {
+    await applyDynamicPosterGrade(peakPath, gradedPath, design);
+  }
 
   const facePaths = [
     faceRefA,

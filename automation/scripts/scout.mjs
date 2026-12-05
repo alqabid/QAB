@@ -7,11 +7,13 @@ import {
   isPermissionCleared,
   loadPermissions,
   loadProcessedClips,
+  loadProposals,
   runCommand,
   toKebab,
   ytDlpCmd,
 } from "./lib/env.mjs";
-import { isSameStreamer } from "./authenticity.mjs";
+import { buildSeenTracker, normalizeTitleKey } from "./lib/curation.mjs";
+import { isSameStreamer, normalizeStreamerKey } from "./authenticity.mjs";
 
 async function getTwitchAppToken(clientId, clientSecret) {
   const body = new URLSearchParams({
@@ -34,11 +36,11 @@ async function scoutTwitchForStreamer(
   streamerRow,
   token,
   clientId,
-  processedSet,
+  seenTracker,
   options = {}
 ) {
   const {
-    lookbacksHours = [48, 168],
+    lookbacksHours = [48, 168, 720],
     allowProcessed = false,
     includeAllTime = false,
   } = options;
@@ -66,40 +68,15 @@ async function scoutTwitchForStreamer(
   const streamerAvatarUrl = userObj?.profile_image_url || "";
   if (!userId) return [];
 
-  let usableClips = [];
-  for (const hoursBack of lookbacksHours) {
-    const startedAt = new Date(Date.now() - hoursBack * 3600 * 1000).toISOString();
-    const clipsRes = await fetch(
-      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&started_at=${encodeURIComponent(
-        startedAt
-      )}&first=10`,
-      { headers }
-    );
-    if (!clipsRes.ok) continue;
-    const clipsData = await clipsRes.json();
-    usableClips = (clipsData.data || [])
-      .filter((c) => c.duration >= 12 && c.duration <= 58)
-      .filter((c) => allowProcessed || !processedSet.has(`twitch:${c.id}`));
-    if (usableClips.length > 0) break;
-  }
-
-  if (usableClips.length === 0 && includeAllTime) {
-    const clipsRes = await fetch(
-      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&first=10`,
-      { headers }
-    );
-    if (clipsRes.ok) {
-      const clipsData = await clipsRes.json();
-      usableClips = (clipsData.data || []).filter(
-        (c) => c.duration >= 12 && c.duration <= 58
-      );
-    }
-  }
-
-  return usableClips.map((c) => ({
+  const mapTwitchClip = (c) => ({
     clipId: `twitch:${c.id}`,
     sourceType: "url",
     sourceUrl: c.url,
+    videoId: c.video_id || "",
+    vodOffset: typeof c.vod_offset === "number" ? c.vod_offset : null,
+    createdAt: c.created_at || "",
+    gameId: c.game_id || "",
+    titleKey: normalizeTitleKey(streamerRow.Streamer_Name, c.title),
     streamerName: streamerRow.Streamer_Name,
     streamerHandle: `@${handle.toUpperCase()}`,
     platform: "TWITCH",
@@ -111,7 +88,52 @@ async function scoutTwitchForStreamer(
     policyStatus: streamerRow.Policy_Status,
     permissionProofUrl: streamerRow.Permission_Proof_URL,
     templateHint: "split",
-  }));
+  });
+
+  const collectedById = new Map();
+  for (const hoursBack of lookbacksHours) {
+    const startedAt = new Date(Date.now() - hoursBack * 3600 * 1000).toISOString();
+    const clipsRes = await fetch(
+      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&started_at=${encodeURIComponent(
+        startedAt
+      )}&first=20`,
+      { headers }
+    );
+    if (!clipsRes.ok) continue;
+    const clipsData = await clipsRes.json();
+    const fresh = (clipsData.data || [])
+      .filter((c) => c.duration >= 12 && c.duration <= 60)
+      .map(mapTwitchClip)
+      .filter((cand) => allowProcessed || !seenTracker.has(cand));
+
+    for (const cand of fresh) {
+      if (!collectedById.has(cand.clipId)) {
+        collectedById.set(cand.clipId, cand);
+      }
+    }
+    if (collectedById.size >= 4) break;
+  }
+
+  if (collectedById.size === 0 && includeAllTime) {
+    const clipsRes = await fetch(
+      `https://api.twitch.tv/helix/clips?broadcaster_id=${userId}&first=20`,
+      { headers }
+    );
+    if (clipsRes.ok) {
+      const clipsData = await clipsRes.json();
+      const freshAllTime = (clipsData.data || [])
+        .filter((c) => c.duration >= 12 && c.duration <= 60)
+        .map(mapTwitchClip)
+        .filter((cand) => allowProcessed || !seenTracker.has(cand));
+      for (const cand of freshAllTime) {
+        if (!collectedById.has(cand.clipId)) {
+          collectedById.set(cand.clipId, cand);
+        }
+      }
+    }
+  }
+
+  return Array.from(collectedById.values());
 }
 
 async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
@@ -137,7 +159,7 @@ async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
   }
 }
 
-async function scoutYouTubeForStreamer(streamerRow, processedSet) {
+async function scoutYouTubeForStreamer(streamerRow, seenTracker) {
   if (!commandExists(ytDlpCmd)) {
     return [];
   }
@@ -150,49 +172,94 @@ async function scoutYouTubeForStreamer(streamerRow, processedSet) {
       ? raw
       : `https://www.youtube.com/@${raw.replace(/^@/, "")}/shorts`;
 
+  const mapYtItem = (item) => ({
+    clipId: `youtube:${item.id}`,
+    sourceType: "url",
+    sourceUrl: item.url?.startsWith("http")
+      ? item.url
+      : `https://www.youtube.com/watch?v=${item.id}`,
+    videoId: item.id || "",
+    vodOffset: null,
+    titleKey: normalizeTitleKey(streamerRow.Streamer_Name, item.title || ""),
+    streamerName: streamerRow.Streamer_Name,
+    streamerHandle: `@${streamerRow.Streamer_Name.replace(/[^a-zA-Z0-9]/g, "").toUpperCase()}`,
+    platform: "YOUTUBE",
+    title: item.title || `${streamerRow.Streamer_Name} viral moment`,
+    viewCount: item.view_count || 0,
+    durationSec: item.duration || 30,
+    thumbnailUrl: item.thumbnail || (item.id ? `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg` : ""),
+    policyStatus: streamerRow.Policy_Status,
+    permissionProofUrl: streamerRow.Permission_Proof_URL,
+    templateHint: "irl",
+  });
+
   try {
     let items = await queryYtDlpPlaylist(directUrl, 6);
-    let usable = items.filter(
-      (item) =>
-        item.id &&
-        (!item.duration || (item.duration >= 10 && item.duration <= 60)) &&
-        !processedSet.has(`youtube:${item.id}`)
-    );
+    let usable = items
+      .filter(
+        (item) =>
+          item.id &&
+          (!item.duration || (item.duration >= 10 && item.duration <= 60))
+      )
+      .map(mapYtItem)
+      .filter((cand) => !seenTracker.has(cand));
 
     if (usable.length === 0) {
       const searchQuery = `ytsearch5:${streamerRow.Streamer_Name} stream funny clip`;
       const searchItems = await queryYtDlpPlaylist(searchQuery, 5);
-      usable = searchItems.filter(
-        (item) =>
-          item.id &&
-          typeof item.duration === "number" &&
-          item.duration >= 12 &&
-          item.duration <= 58 &&
-          !processedSet.has(`youtube:${item.id}`)
-      );
+      usable = searchItems
+        .filter(
+          (item) =>
+            item.id &&
+            typeof item.duration === "number" &&
+            item.duration >= 12 &&
+            item.duration <= 60
+        )
+        .map(mapYtItem)
+        .filter((cand) => !seenTracker.has(cand));
     }
 
-    return usable.map((item) => ({
-      clipId: `youtube:${item.id}`,
-      sourceType: "url",
-      sourceUrl: item.url?.startsWith("http")
-        ? item.url
-        : `https://www.youtube.com/watch?v=${item.id}`,
-      streamerName: streamerRow.Streamer_Name,
-      streamerHandle: `@${streamerRow.Streamer_Name.replace(/[^a-zA-Z0-9]/g, "").toUpperCase()}`,
-      platform: "YOUTUBE",
-      title: item.title || `${streamerRow.Streamer_Name} viral moment`,
-      viewCount: item.view_count || 0,
-      durationSec: item.duration || 30,
-      thumbnailUrl: item.thumbnail || (item.id ? `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg` : ""),
-      policyStatus: streamerRow.Policy_Status,
-      permissionProofUrl: streamerRow.Permission_Proof_URL,
-      templateHint: "irl",
-    }));
+    return usable;
   } catch (err) {
     console.warn(`YouTube scout failed for ${streamerRow.Streamer_Name}:`, err.message);
     return [];
   }
+}
+
+function deduplicateAndInterleave(rawCandidates) {
+  const sorted = [...rawCandidates].sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
+  const batchTracker = buildSeenTracker([], []);
+  const deduped = [];
+
+  for (const cand of sorted) {
+    if (batchTracker.has(cand)) continue;
+    batchTracker.add(cand);
+    deduped.push(cand);
+  }
+
+  // Interleave round-robin by streamer so comparisons & clips see diverse streamers first
+  const byStreamer = new Map();
+  for (const cand of deduped) {
+    const key = normalizeStreamerKey(cand.streamerName) || toKebab(cand.streamerName) || cand.clipId;
+    if (!byStreamer.has(key)) byStreamer.set(key, []);
+    byStreamer.get(key).push(cand);
+  }
+
+  const queues = Array.from(byStreamer.values());
+  const interleaved = [];
+  let round = 0;
+  while (true) {
+    let pushedInRound = false;
+    for (const q of queues) {
+      if (round < q.length) {
+        interleaved.push(q[round]);
+        pushedInRound = true;
+      }
+    }
+    if (!pushedInRound) break;
+    round++;
+  }
+  return interleaved;
 }
 
 export async function findClipCandidates() {
@@ -200,16 +267,14 @@ export async function findClipCandidates() {
   const permBySlug = new Map(
     permissions.map((row) => [toKebab(row.Streamer_Name), row])
   );
-  const processedSet = new Set(loadProcessedClips().map((x) => x.clipId));
-  const candidates = [];
+  const seenTracker = buildSeenTracker(loadProcessedClips(), loadProposals());
+  const rawCandidates = [];
 
   // 1. Explicit queue in _queue/jobs.json
   if (fs.existsSync(PATHS.queueJobsJson)) {
     try {
       const jobs = JSON.parse(fs.readFileSync(PATHS.queueJobsJson, "utf8"));
       for (const job of jobs) {
-        const clipId = job.clipId || `queue:${job.sourceUrl || job.filePath}`;
-        if (processedSet.has(clipId)) continue;
         const permRow = permBySlug.get(toKebab(job.streamerName || ""));
         const policyStatus = permRow?.Policy_Status || "NEEDS_VERIFICATION";
         if (!isPermissionCleared(policyStatus)) {
@@ -218,11 +283,14 @@ export async function findClipCandidates() {
           );
           continue;
         }
-        candidates.push({
-          clipId,
+        const cand = {
+          clipId: job.clipId || `queue:${job.sourceUrl || job.filePath}`,
           sourceType: job.filePath ? "file" : "url",
           sourceUrl: job.sourceUrl || "",
           filePath: job.filePath ? path.resolve(PATHS.workspace, job.filePath) : "",
+          videoId: job.videoId || "",
+          vodOffset: typeof job.vodOffset === "number" ? job.vodOffset : null,
+          titleKey: normalizeTitleKey(permRow.Streamer_Name, job.title || "VIRAL STREAM MOMENT"),
           streamerName: permRow.Streamer_Name,
           streamerHandle: `@${toKebab(permRow.Streamer_Name).replace(/-/g, "").toUpperCase()}`,
           platform: String(job.platform || permRow.Primary_Platform || "TWITCH").toUpperCase(),
@@ -231,7 +299,9 @@ export async function findClipCandidates() {
           policyStatus,
           permissionProofUrl: permRow.Permission_Proof_URL,
           templateHint: job.template || "split",
-        });
+        };
+        if (seenTracker.has(cand)) continue;
+        rawCandidates.push(cand);
       }
     } catch (err) {
       console.warn("[SCOUT] Could not parse _queue/jobs.json:", err.message);
@@ -244,8 +314,6 @@ export async function findClipCandidates() {
       .readdirSync(PATHS.queueInboxDir)
       .filter((f) => /\.(mp4|mov|mkv|webm)$/i.test(f));
     for (const file of files) {
-      const clipId = `inbox:${file}`;
-      if (processedSet.has(clipId)) continue;
       const base = file.replace(/\.[^.]+$/, "");
       const [rawStreamer, ...slugParts] = base.split("__");
       const permRow = permBySlug.get(toKebab(rawStreamer));
@@ -255,20 +323,26 @@ export async function findClipCandidates() {
         );
         continue;
       }
-      candidates.push({
-        clipId,
+      const title = slugParts.join(" ").replace(/-/g, " ") || `${permRow.Streamer_Name} clip`;
+      const cand = {
+        clipId: `inbox:${file}`,
         sourceType: "file",
         filePath: path.join(PATHS.queueInboxDir, file),
         sourceUrl: "",
+        videoId: "",
+        vodOffset: null,
+        titleKey: normalizeTitleKey(permRow.Streamer_Name, title),
         streamerName: permRow.Streamer_Name,
         streamerHandle: `@${toKebab(permRow.Streamer_Name).replace(/-/g, "").toUpperCase()}`,
         platform: String(permRow.Primary_Platform || "TWITCH").toUpperCase(),
-        title: slugParts.join(" ").replace(/-/g, " ") || `${permRow.Streamer_Name} clip`,
+        title,
         viewCount: 500000,
         policyStatus: permRow.Policy_Status,
         permissionProofUrl: permRow.Permission_Proof_URL,
         templateHint: "split",
-      });
+      };
+      if (seenTracker.has(cand)) continue;
+      rawCandidates.push(cand);
     }
   }
 
@@ -278,7 +352,11 @@ export async function findClipCandidates() {
   );
 
   if (clearedStreamers.length === 0) {
-    return { candidates, clearedCount: 0, totalStreamers: permissions.length };
+    return {
+      candidates: deduplicateAndInterleave(rawCandidates),
+      clearedCount: 0,
+      totalStreamers: permissions.length,
+    };
   }
 
   const twitchClientId = process.env.TWITCH_CLIENT_ID?.trim();
@@ -313,17 +391,17 @@ export async function findClipCandidates() {
         row,
         twitchToken,
         twitchClientId,
-        processedSet
+        seenTracker
       );
-      candidates.push(...twitchClips);
+      rawCandidates.push(...twitchClips);
     }
     if (!skipYouTubeInCloud && (primary === "YOUTUBE" || other.includes("YOUTUBE"))) {
-      const ytClips = await scoutYouTubeForStreamer(row, processedSet);
-      candidates.push(...ytClips);
+      const ytClips = await scoutYouTubeForStreamer(row, seenTracker);
+      rawCandidates.push(...ytClips);
     }
   }
 
-  candidates.sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
+  const candidates = deduplicateAndInterleave(rawCandidates);
   return {
     candidates,
     clearedCount: clearedStreamers.length,
@@ -346,8 +424,8 @@ export async function findAuthenticBrollForStreamer(streamerName) {
   if (twitchClientId && twitchClientSecret && (primary === "TWITCH" || other.includes("TWITCH"))) {
     try {
       const twitchToken = await getTwitchAppToken(twitchClientId, twitchClientSecret);
-      const processedSet = new Set(loadProcessedClips().map((x) => x.clipId));
-      const clips = await scoutTwitchForStreamer(row, twitchToken, twitchClientId, processedSet, {
+      const emptyTracker = buildSeenTracker([], []);
+      const clips = await scoutTwitchForStreamer(row, twitchToken, twitchClientId, emptyTracker, {
         lookbacksHours: [168, 720],
         allowProcessed: true,
         includeAllTime: true,
@@ -361,8 +439,8 @@ export async function findAuthenticBrollForStreamer(streamerName) {
   }
 
   if (process.env.GITHUB_ACTIONS !== "true" && (primary === "YOUTUBE" || other.includes("YOUTUBE"))) {
-    const processedSet = new Set();
-    const ytClips = await scoutYouTubeForStreamer(row, processedSet);
+    const emptyTracker = buildSeenTracker([], []);
+    const ytClips = await scoutYouTubeForStreamer(row, emptyTracker);
     if (ytClips.length > 0) {
       return ytClips.slice(0, 2);
     }

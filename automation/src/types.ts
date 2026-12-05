@@ -80,7 +80,8 @@ export type PosterTheme =
   | "cyber-tall-blue"
   | "chrome-gold-collab"
   | "blockbuster-impact"
-  | "studio-magazine-hdr";
+  | "studio-magazine-hdr"
+  | "vs-1v1-boxing";
 
 export type ThumbDesign = {
   posterTheme: PosterTheme;
@@ -90,6 +91,9 @@ export type ThumbDesign = {
   topLine: string;
   mainTitle: string;
   bottomLine: string;
+  fighterA?: string;
+  fighterB?: string;
+  categoryBadge?: string;
   sceneConcept?: string;
 };
 

@@ -455,6 +455,13 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   const topText = activeDesign.topLine || kicker || "";
   const mainText = activeDesign.mainTitle || "VIRAL";
   const bottomText = activeDesign.bottomLine || pillText || "";
+  const isVsBoxing = theme === "vs-1v1-boxing";
+  const fighterA =
+    activeDesign.fighterA ||
+    topText.replace(/\s+(VS|X)$/i, "").trim() ||
+    "FIGHTER A";
+  const fighterB = activeDesign.fighterB || mainText || "FIGHTER B";
+  const vsBadgeText = activeDesign.categoryBadge || "1V1 SHOWDOWN";
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#08090E", overflow: "hidden" }}>
@@ -475,7 +482,9 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
       ) : (
         <AbsoluteFill
           style={{
-            background: `radial-gradient(circle at 50% 28%, ${pColor}55 0%, ${sColor}66 55%, #07070b 100%)`,
+            background: isVsBoxing
+              ? "linear-gradient(90deg, #991B1B 0%, #090A10 50%, #1D4ED8 100%)"
+              : `radial-gradient(circle at 50% 28%, ${pColor}55 0%, ${sColor}66 55%, #07070b 100%)`,
           }}
         />
       )}
@@ -483,12 +492,303 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
       {/* Atmospheric theme tint + readable bottom poster vignette */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.22)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.16) 0%, transparent 22%, transparent 48%, ${hexAlpha(sColor, 0.56)} 78%, rgba(6,7,12,0.94) 100%)`,
+          background: isVsBoxing
+            ? "linear-gradient(90deg, rgba(255,45,45,0.28) 0%, rgba(255,45,45,0.06) 40%, rgba(0,180,255,0.06) 60%, rgba(0,180,255,0.28) 100%), linear-gradient(180deg, rgba(8,10,16,0.34) 0%, transparent 18%, transparent 50%, rgba(6,8,14,0.86) 79%, rgba(5,6,10,0.97) 100%)"
+            : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.22)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.16) 0%, transparent 22%, transparent 48%, ${hexAlpha(sColor, 0.56)} 78%, rgba(6,7,12,0.94) 100%)`,
           pointerEvents: "none",
         }}
       />
 
-      {theme === "cyber-tall-blue" ? (
+      {isVsBoxing ? (
+        <>
+          {/* Championship 1v1 Boxing Face-Off Split Divider + Glow */}
+          <svg
+            width="120"
+            height="1920"
+            viewBox="0 0 120 1920"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 480,
+              zIndex: 18,
+              pointerEvents: "none",
+            }}
+          >
+            <defs>
+              <filter id="vsBoltGlow" x="-60%" y="-5%" width="220%" height="110%">
+                <feGaussianBlur stdDeviation="7" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <polyline
+              points="60,120 42,390 74,640 44,920 72,1180 54,1460"
+              fill="none"
+              stroke="#FFD60A"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.72"
+              filter="url(#vsBoltGlow)"
+            />
+            <polyline
+              points="60,120 42,390 74,640 44,920 72,1180 54,1460"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          <BrushSignature brandName={brandName} position="top-left" />
+
+          {/* Top Fight-Night Category Badge */}
+          <div
+            style={{
+              position: "absolute",
+              top: 56,
+              left: 0,
+              right: 0,
+              display: "flex",
+              justifyContent: "center",
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                padding: "10px 30px",
+                borderRadius: 999,
+                background: "linear-gradient(90deg, rgba(185,28,28,0.9), rgba(15,23,42,0.92), rgba(29,78,216,0.9))",
+                border: "2.5px solid rgba(255,214,10,0.82)",
+                boxShadow: "0 10px 28px rgba(0,0,0,0.68)",
+                fontFamily: "'Montserrat', sans-serif",
+                fontWeight: 900,
+                fontSize: 23,
+                letterSpacing: "0.14em",
+                color: "#FFFFFF",
+              }}
+            >
+              {vsBadgeText}
+            </div>
+          </div>
+
+          {/* Lower Fight-Card Nameplates + Central 3D VS */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 225,
+              left: 0,
+              right: 0,
+              height: 230,
+              zIndex: 24,
+              pointerEvents: "none",
+            }}
+          >
+            {/* Left Fighter Slab (Red Corner) */}
+            <div
+              style={{
+                position: "absolute",
+                left: 34,
+                bottom: 36,
+                width: 382,
+                padding: "14px 18px",
+                transform: "skewX(-8deg)",
+                borderRadius: 14,
+                background: "linear-gradient(135deg, rgba(127,29,29,0.92) 0%, rgba(15,15,22,0.94) 100%)",
+                border: "3px solid #FF2D2D",
+                boxShadow: "0 14px 34px rgba(0,0,0,0.8), 0 0 26px rgba(255,45,45,0.4)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 15,
+                  letterSpacing: "0.18em",
+                  color: "#FCA5A5",
+                  marginBottom: 4,
+                }}
+              >
+                RED CORNER
+              </span>
+              <svg width="340" height="62" viewBox="0 0 340 62" style={{ overflow: "visible" }}>
+                <text
+                  x="170"
+                  y="49"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={Math.min(52, fitSvgFontSize(fighterA, 52, 330, 0.68))}
+                  fill="#FFFFFF"
+                  stroke="#000000"
+                  strokeWidth="5"
+                  paintOrder="stroke"
+                >
+                  {fighterA}
+                </text>
+              </svg>
+            </div>
+
+            {/* Right Fighter Slab (Blue Corner) */}
+            <div
+              style={{
+                position: "absolute",
+                right: 34,
+                bottom: 36,
+                width: 382,
+                padding: "14px 18px",
+                transform: "skewX(-8deg)",
+                borderRadius: 14,
+                background: "linear-gradient(135deg, rgba(15,23,42,0.94) 0%, rgba(30,58,138,0.92) 100%)",
+                border: "3px solid #00B4FF",
+                boxShadow: "0 14px 34px rgba(0,0,0,0.8), 0 0 26px rgba(0,180,255,0.4)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 15,
+                  letterSpacing: "0.18em",
+                  color: "#7DD3FC",
+                  marginBottom: 4,
+                }}
+              >
+                BLUE CORNER
+              </span>
+              <svg width="340" height="62" viewBox="0 0 340 62" style={{ overflow: "visible" }}>
+                <text
+                  x="170"
+                  y="49"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={Math.min(52, fitSvgFontSize(fighterB, 52, 330, 0.68))}
+                  fill="#FFFFFF"
+                  stroke="#000000"
+                  strokeWidth="5"
+                  paintOrder="stroke"
+                >
+                  {fighterB}
+                </text>
+              </svg>
+            </div>
+
+            {/* Center Giant 3D Metallic VS Emblem */}
+            <svg
+              width="240"
+              height="200"
+              viewBox="0 0 240 200"
+              style={{
+                position: "absolute",
+                left: 420,
+                bottom: 10,
+                zIndex: 28,
+                overflow: "visible",
+              }}
+            >
+              <defs>
+                <linearGradient id="vsGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFF7AE" />
+                  <stop offset="48%" stopColor="#FFD60A" />
+                  <stop offset="100%" stopColor="#FF5A1F" />
+                </linearGradient>
+                <filter id="vsShadow" x="-25%" y="-25%" width="150%" height="160%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#000000" floodOpacity="0.92" />
+                </filter>
+              </defs>
+              <g filter="url(#vsShadow)" transform="rotate(-7 120 110)">
+                {[10, 8, 6, 4, 2].map((d) => (
+                  <text
+                    key={`vs-ext-${d}`}
+                    x={120 + d * 0.65}
+                    y={144 + d}
+                    textAnchor="middle"
+                    fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                    fontWeight="900"
+                    fontStyle="italic"
+                    fontSize="138"
+                    fill="#180904"
+                    stroke="#180904"
+                    strokeWidth="14"
+                    strokeLinejoin="round"
+                  >
+                    VS
+                  </text>
+                ))}
+                <text
+                  x="120"
+                  y="144"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontStyle="italic"
+                  fontSize="138"
+                  fill="url(#vsGoldGrad)"
+                  stroke="#FFFFFF"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                >
+                  VS
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          {/* Bottom Callout + Channel Footer */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 78,
+              left: 0,
+              right: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 10,
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "'Montserrat', sans-serif",
+                fontWeight: 900,
+                fontStyle: "italic",
+                fontSize: 38,
+                letterSpacing: "0.08em",
+                color: "#FFD60A",
+                textShadow: "0 6px 20px rgba(0, 0, 0, 0.95)",
+              }}
+            >
+              {bottomText || "WHO WON? VOTE BELOW"}
+            </div>
+            <div
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 700,
+                fontSize: 22,
+                letterSpacing: "0.12em",
+                color: "#FFFFFF",
+                opacity: 0.9,
+                textShadow: "0 4px 14px rgba(0, 0, 0, 0.9)",
+              }}
+            >
+              YOUTUBE SHORTS · {brandHandle.toUpperCase()}
+            </div>
+          </div>
+        </>
+      ) : theme === "cyber-tall-blue" ? (
         <>
           {/* Sample 3: Tall condensed icy metallic cyan/dynamic title */}
           <div

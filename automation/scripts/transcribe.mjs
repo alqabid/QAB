@@ -171,9 +171,22 @@ export async function transcribeClip(videoPath, workDir) {
 
   const { captions } = toCaptions({ whisperCppOutput });
 
+  let rawCaptionCount = 0;
+  let musicTagCount = 0;
   const words = [];
   for (const item of captions) {
-    const raw = String(item.text || "").replace(/\[.*?\]/g, "");
+    const originalText = String(item.text || "");
+    if (originalText.trim()) {
+      rawCaptionCount++;
+      if (
+        /\[.*?(music|upbeat|song|singing|instrumental|applause|cheering|laughter|beat).*?\]|♪/i.test(
+          originalText
+        )
+      ) {
+        musicTagCount++;
+      }
+    }
+    const raw = originalText.replace(/\[.*?\]/g, "");
     const startsNewWord = /^\s/.test(raw);
     const trimmed = raw.trim();
     if (!trimmed || trimmed === "-") continue;
@@ -228,5 +241,7 @@ export async function transcribeClip(videoPath, workDir) {
   return {
     words: cleanWords,
     fullTranscript: cleanWords.map((w) => w.text).join(" "),
+    rawCaptionCount,
+    musicTagCount,
   };
 }

@@ -3,8 +3,32 @@ import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { PATHS, commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
 import { validateDirectionAuthenticity } from "./authenticity.mjs";
+import { CATEGORY_LABELS } from "./lib/curation.mjs";
 import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
+
+async function callGeminiText(ai, prompt) {
+  const models = Array.from(
+    new Set(
+      [
+        process.env.GEMINI_TEXT_MODEL?.trim(),
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.5-flash-lite",
+      ].filter(Boolean)
+    )
+  );
+  let lastErr = null;
+  for (const model of models) {
+    try {
+      const response = await ai.models.generateContent({ model, contents: prompt });
+      if (response?.text) return response.text;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("No Gemini text model succeeded");
+}
 
 /**
  * Picks an optional real user-supplied MP3/WAV/M4A track from
@@ -82,6 +106,7 @@ function buildFallbackThumbDesign({
   secondaryCandidate = null,
   headline = "",
   kicker = "",
+  sharedCategory = "comedy",
 }) {
   const seed = `${candidate?.clipId || ""}-${candidate?.streamerName || ""}-${format}`;
   const themeSpec = resolvePosterTheme(null, format, seed);
@@ -96,18 +121,22 @@ function buildFallbackThumbDesign({
     .filter(Boolean);
 
   if (format === "comparison" && nameB) {
-    const cleanA = nameA.toUpperCase().slice(0, 12);
-    const cleanB = nameB.toUpperCase().slice(0, 12);
+    const cleanA = nameA.toUpperCase().slice(0, 14);
+    const cleanB = nameB.toUpperCase().slice(0, 14);
+    const badge = CATEGORY_LABELS[sharedCategory] || "1V1 SHOWDOWN";
     return normalizeThumbDesign(
       {
-        posterTheme: themeSpec.key,
+        posterTheme: "vs-1v1-boxing",
         ...themeSpec.defaultColors,
         topLine: `${cleanA} VS`,
         mainTitle: cleanB,
-        bottomLine: "WHO WON THIS STREAM?",
-        sceneConcept: `Dramatic movie-poster faceoff featuring ${nameA} and ${nameB} standing shoulder-to-shoulder wearing sharp designer streetwear jackets with high-contrast rim lights matching their expressions`,
+        bottomLine: "WHO WON? VOTE BELOW",
+        fighterA: cleanA,
+        fighterB: cleanB,
+        categoryBadge: badge,
+        sceneConcept: `1v1 championship boxing ring face-off pitting ${nameA} in the red corner wearing red boxing gloves against ${nameB} in the blue corner wearing electric-blue boxing gloves during a ${sharedCategory} showdown`,
       },
-      { posterTheme: themeSpec.key }
+      { posterTheme: "vs-1v1-boxing" }
     );
   }
 
@@ -378,13 +407,8 @@ Original title: ${candidate.title}
 Mean Audio Level: ${audioStats?.meanVolumeDb ?? -18} dB
 Transcript: ${fullTranscript || "(no dialogue detected)"}`;
 
-    const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
-    const response = await ai.models.generateContent({
-      model: textModel,
-      contents: prompt,
-    });
-
-    const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+    const rawText = await callGeminiText(ai, prompt);
+    const text = rawText.trim().replace(/^```json\s*|\s*```$/g, "");
     const parsed = JSON.parse(text);
     const tpl = parsed.template === "irl" ? "irl" : "split";
 
@@ -482,40 +506,42 @@ export async function directShort(
   };
 }
 
-function buildFallbackComparisonDirection(candA, candB) {
+function buildFallbackComparisonDirection(candA, candB, sharedCategory = "comedy") {
   const nameA = candA.streamerName;
   const nameB = candB.streamerName;
+  const categoryBadge = CATEGORY_LABELS[sharedCategory] || "1V1 SHOWDOWN";
   const headline = `${nameA} VS ${nameB}`.toUpperCase().slice(0, 48);
 
   return {
     hookHeadline: headline,
-    introVoText: `${nameA} versus ${nameB}. Watch both clips and decide who had the crazier moment.`,
-    bridgeVoText: `Now watch how ${nameB} reacts right after.`,
-    outroVoText: `Who won this one? Drop ${nameA} or ${nameB} in the comments.`,
+    introVoText: `${categoryBadge.toLowerCase()}: ${nameA} versus ${nameB}. Watch both clips and pick your winner.`,
+    bridgeVoText: `Now here comes ${nameB} with the response.`,
+    outroVoText: `Who took the win? Drop ${nameA} or ${nameB} in the comments.`,
     crimsonWords: Array.from(POWER_WORDS),
-    thumbKicker: "SHOWDOWN",
+    thumbKicker: categoryBadge,
     thumbHeadlineText: `${nameA} VS ${nameB}`.toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
     thumbPill: "VOTE COMMENTS",
-    thumbScenePrompt: `Dramatic theatrical poster comparing ${nameA} and ${nameB} shoulder-to-shoulder in bespoke designer streetwear and neon/sunset lighting`,
+    thumbScenePrompt: `1v1 championship boxing face-off pitting ${nameA} (red corner, red boxing gloves) vs ${nameB} (blue corner, blue boxing gloves) for a ${sharedCategory} showdown`,
     thumbDesign: buildFallbackThumbDesign({
       format: "comparison",
       candidate: candA,
       secondaryCandidate: candB,
       headline: `${nameA} VS ${nameB}`,
-      kicker: "SHOWDOWN",
+      kicker: categoryBadge,
+      sharedCategory,
     }),
-    youtubeTitle: `${nameA} vs ${nameB} — Who Had The Crazier Clip? 🤯 #shorts`.slice(0, 98),
+    youtubeTitle: `${nameA} vs ${nameB} (${categoryBadge}) — Who Won? 🥊 #shorts`.slice(0, 98),
     youtubeDescription: [
-      `Two massive live moments back-to-back: ${nameA} vs ${nameB}. Who won?`,
+      `1v1 ${sharedCategory.toUpperCase()} Showdown: ${nameA} vs ${nameB}. Who won this round?`,
       "",
       `Clip 1 credit: ${candA.streamerHandle} on ${candA.platform}${candA.sourceUrl ? ` (${candA.sourceUrl})` : ""}`,
       `Clip 2 credit: ${candB.streamerHandle} on ${candB.platform}${candB.sourceUrl ? ` (${candB.sourceUrl})` : ""}`,
       "",
-      `Subscribe to QAB (@qabid1) for daily streamer battles, clips, and news.`,
-      `#shorts #${nameA.toLowerCase().replace(/[^a-z0-9]/g, "")} #${nameB.toLowerCase().replace(/[^a-z0-9]/g, "")} #streaming #twitch`,
+      `Subscribe to QAB (@qabid1) for daily 1v1 streamer battles, clips, and news.`,
+      `#shorts #1v1 #${nameA.toLowerCase().replace(/[^a-z0-9]/g, "")} #${nameB.toLowerCase().replace(/[^a-z0-9]/g, "")} #streaming #twitch`,
     ].join("\n"),
-    tags: ["shorts", "streamer comparison", nameA, nameB, "twitch", "QAB"],
+    tags: ["shorts", "1v1", "streamer comparison", sharedCategory, nameA, nameB, "twitch", "QAB"],
   };
 }
 
@@ -527,46 +553,66 @@ export async function directComparisonShort(
   workDir,
   options = {}
 ) {
-  const { skipVoSynthesis = false, planOverrides = null } = options;
-  const fallback = buildFallbackComparisonDirection(candA, candB);
+  const {
+    skipVoSynthesis = false,
+    planOverrides = null,
+    sharedCategory = "comedy",
+    activityA = "",
+    activityB = "",
+  } = options;
+  const fallback = buildFallbackComparisonDirection(candA, candB, sharedCategory);
   let dir = planOverrides ? { ...fallback, ...planOverrides } : fallback;
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!planOverrides && apiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const prompt = `You are the creative director for QAB (@qabid1). We are making a 2-streamer comparison/VS YouTube Short pitting ${candA.streamerName} vs ${candB.streamerName}.
+      const categoryBadge = CATEGORY_LABELS[sharedCategory] || "1V1 SHOWDOWN";
+      const prompt = `You are the creative director for QAB (@qabid1). We are making a themed 1v1 ${sharedCategory.toUpperCase()} comparison Short pitting ${candA.streamerName} vs ${candB.streamerName}.
+Both clips share the same vibe: "${sharedCategory}" (${candA.streamerName}: "${activityA || candA.title}"; ${candB.streamerName}: "${activityB || candB.title}").
 Strict rule: Name ONLY ${candA.streamerName} and ${candB.streamerName}. NEVER bring up unrelated streamers.
 Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
-- "introVoText": string, 9-14 words introducing ${candA.streamerName} vs ${candB.streamerName} before Clip 1 starts
-- "bridgeVoText": string, 5-9 words transitioning cleanly from ${candA.streamerName} to ${candB.streamerName}
-- "outroVoText": string, 7-12 words asking viewers to comment who won
+- "introVoText": string, 9-14 words framing this as a ${sharedCategory} 1v1 between ${candA.streamerName} and ${candB.streamerName} before Clip 1 starts
+- "bridgeVoText": string, 5-9 words transitioning sharply from ${candA.streamerName} to ${candB.streamerName}'s turn
+- "outroVoText": string, 7-12 words asking viewers to vote 1v1 who won
 - "crimsonWords": array of 4-8 UPPERCASE single punch words
-- "thumbKicker": string, 1-2 UPPERCASE words (e.g. "SHOWDOWN")
-- "thumbHeadline": string, 2-4 UPPERCASE words (e.g. "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}")
-- "thumbPill": string, 2-3 UPPERCASE words (e.g. "VOTE COMMENTS")
-- "thumbDesign": object matching a theatrical duo poster:
+- "thumbKicker": "${categoryBadge}"
+- "thumbHeadline": "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}"
+- "thumbPill": "WHO WON? VOTE BELOW"
+- "thumbDesign": object matching a 1v1 fight-night boxing face-off poster:
   {
-    "posterTheme": one of "sunset-3d-gold" | "chrome-gold-collab" | "cyber-tall-blue" | "blockbuster-impact",
-    "primaryColor": hex "#RRGGBB" (e.g. "#FFB347" or "#00E5FF"),
-    "secondaryColor": hex "#RRGGBB" (e.g. "#7C3AED" or "#1D4ED8"),
-    "accentColor": hex "#RRGGBB" (e.g. "#FFE600" or "#F59E0B"),
-    "topLine": "${candA.streamerName.toUpperCase()} X",
-    "mainTitle": "${candB.streamerName.toUpperCase()}",
-    "bottomLine": "2-4 short UPPERCASE subtitle words",
-    "sceneConcept": vivid visual direction describing both streamers' generated outfits, poses beside each other, and atmospheric background world
+    "posterTheme": "vs-1v1-boxing",
+    "primaryColor": "#FF2D2D",
+    "secondaryColor": "#00B4FF",
+    "accentColor": "#FFD60A",
+    "fighterA": "${candA.streamerName.toUpperCase().slice(0, 14)}",
+    "fighterB": "${candB.streamerName.toUpperCase().slice(0, 14)}",
+    "categoryBadge": "${categoryBadge}",
+    "topLine": "${candA.streamerName.toUpperCase().slice(0, 14)} VS",
+    "mainTitle": "${candB.streamerName.toUpperCase().slice(0, 14)}",
+    "bottomLine": "WHO WON? VOTE BELOW",
+    "sceneConcept": vivid visual direction describing ${candA.streamerName} in the red corner wearing boxing gloves & fight gear vs ${candB.streamerName} in the blue corner wearing boxing gloves & fight gear tied to this ${sharedCategory} 1v1
   }
-- "youtubeTitle": string, max 90 chars, includes both names and #shorts
+- "youtubeTitle": string, max 90 chars, includes both names, 1v1 vibe, and #shorts
 - "youtubeDescription": string, visibly credits BOTH ${candA.streamerHandle} (${candA.sourceUrl || candA.platform}) and ${candB.streamerHandle} (${candB.sourceUrl || candB.platform}) with hashtags
 
 Clip A (${candA.streamerName}): Title="${candA.title}" | Transcript="${transcriptA.fullTranscript.slice(0, 260)}"
 Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcriptB.fullTranscript.slice(0, 260)}"`;
 
-      const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
-      const response = await ai.models.generateContent({ model: textModel, contents: prompt });
-      const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+      const rawText = await callGeminiText(ai, prompt);
+      const text = rawText.trim().replace(/^```json\s*|\s*```$/g, "");
       const parsed = JSON.parse(text);
+      const forcedDesign = normalizeThumbDesign(
+        {
+          ...(parsed.thumbDesign || {}),
+          posterTheme: "vs-1v1-boxing",
+          fighterA: candA.streamerName.toUpperCase().slice(0, 14),
+          fighterB: candB.streamerName.toUpperCase().slice(0, 14),
+          categoryBadge,
+        },
+        fallback.thumbDesign
+      );
       const candidateDir = {
         hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),
         introVoText: String(parsed.introVoText || fallback.introVoText),
@@ -583,8 +629,8 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
           ? buildThumbHeadlineWords(parsed.thumbHeadline)
           : fallback.thumbHeadlineWords,
         thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
-        thumbScenePrompt: fallback.thumbScenePrompt,
-        thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
+        thumbScenePrompt: forcedDesign.sceneConcept || fallback.thumbScenePrompt,
+        thumbDesign: forcedDesign,
         youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
@@ -748,9 +794,8 @@ Source: ${newsItem.sourceName}
 Published: ${newsItem.pubDate || "Recent"}
 Snippet: ${newsItem.summary || "(none)"}`;
 
-      const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.5-flash-lite";
-      const response = await ai.models.generateContent({ model: textModel, contents: prompt });
-      const text = (response.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+      const rawText = await callGeminiText(ai, prompt);
+      const text = rawText.trim().replace(/^```json\s*|\s*```$/g, "");
       const parsed = JSON.parse(text);
       const candidateDir = {
         hookHeadline: String(parsed.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 48),

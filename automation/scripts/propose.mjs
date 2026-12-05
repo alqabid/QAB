@@ -6,12 +6,22 @@ import {
   commandExists,
   edgeTtsCmd,
   ffmpegPath,
+  loadProcessedClips,
   loadProposals,
+  probeMedia,
   recordProcessedClip,
   runCommand,
   saveProposals,
   toKebab,
 } from "./lib/env.mjs";
+import {
+  analyzeClipWithAI,
+  buildSeenTracker,
+  detectMusicOrFiller,
+  findBestThematicPair,
+  findSameStreamCompanion,
+  normalizeTitleKey,
+} from "./lib/curation.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -20,6 +30,7 @@ import {
 import { findNewsCandidates } from "./news.mjs";
 import { filterStrictlyMatchingBroll, isSameStreamer } from "./authenticity.mjs";
 import {
+  detectAudioZoomPulses,
   ensureH264Compatible,
   measureAudioVolume,
   transcribeClip,
@@ -113,20 +124,29 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
   fs.mkdirSync(workDir, { recursive: true });
   const rawPath = path.join(workDir, "raw-clip.mp4");
 
+  const recordSkip = (status) => {
+    if (isDemo) return;
+    recordProcessedClip({
+      clipId: candidate.clipId,
+      projectId: `propose-skip-${toKebab(tag)}`,
+      status,
+      streamerName: candidate.streamerName,
+      sourceUrl: candidate.sourceUrl || "",
+      videoId: candidate.videoId || "",
+      vodOffset: typeof candidate.vodOffset === "number" ? candidate.vodOffset : null,
+      titleKey:
+        candidate.titleKey || normalizeTitleKey(candidate.streamerName, candidate.title || ""),
+      title: candidate.title || "",
+    });
+  };
+
   console.log(`[PROPOSE] Verifying audio + speech for "${candidate.title}" (${candidate.streamerName})...`);
   await downloadClipToPath(candidate, rawPath);
   const volume = await measureAudioVolume(rawPath);
 
   if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
     console.warn(`[PROPOSE] Skipping muted clip "${candidate.title}" (${volume.maxVolumeDb} dB).`);
-    if (!isDemo) {
-      recordProcessedClip({
-        clipId: candidate.clipId,
-        projectId: `propose-skip-${toKebab(tag)}`,
-        status: "SKIPPED_MUTED",
-        streamerName: candidate.streamerName,
-      });
-    }
+    recordSkip("SKIPPED_MUTED");
     return null;
   }
 
@@ -134,21 +154,37 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
     rawPath,
     path.join(workDir, "compat-clip.mp4")
   );
+  const mediaInfo = await probeMedia(compatPath);
+  const durationSec = Math.max(4, mediaInfo.durationSec || 12);
   const transcript = await transcribeClip(compatPath, workDir);
-  if (transcript.words.length < 4) {
-    console.warn(`[PROPOSE] Skipping clip with <4 words ("${candidate.title}").`);
-    if (!isDemo) {
-      recordProcessedClip({
-        clipId: candidate.clipId,
-        projectId: `propose-skip-${toKebab(tag)}`,
-        status: "SKIPPED_NO_SPEECH",
-        streamerName: candidate.streamerName,
-      });
+
+  if (!isDemo) {
+    const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
+    if (!fillerCheck.ok) {
+      console.warn(`[PROPOSE] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`);
+      recordSkip("SKIPPED_LOW_INTEREST");
+      return null;
     }
+  } else if (transcript.words.length < 4) {
+    console.warn(`[PROPOSE] Skipping demo clip with <4 words ("${candidate.title}").`);
     return null;
   }
 
-  return { candidate, transcript, volume, workDir };
+  const zoomPulses = await detectAudioZoomPulses(compatPath, 30);
+  const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
+
+  if (!isDemo && curation.interestScore < 6) {
+    console.warn(
+      `[PROPOSE] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
+    );
+    recordSkip("SKIPPED_LOW_INTEREST");
+    return null;
+  }
+
+  console.log(
+    `[CURATE] Accepted "${candidate.title}" (${candidate.streamerName}) | vibe=${curation.vibeCategory} | score=${curation.interestScore}/10 | cuts=${curation.highlightWindows.length}`
+  );
+  return { candidate, transcript, volume, workDir, durationSec, zoomPulses, curation };
 }
 
 function makeProposalId() {
@@ -260,35 +296,37 @@ async function main() {
     }
 
     const existingProposals = loadProposals();
-    const pendingClipIds = new Set();
-    for (const p of existingProposals) {
-      if (p.status === "PENDING") {
-        if (p.candidate?.clipId) pendingClipIds.add(p.candidate.clipId);
-        if (p.secondaryCandidate?.clipId) pendingClipIds.add(p.secondaryCandidate.clipId);
-      }
-    }
+    const seenTracker = buildSeenTracker(
+      isDemo ? [] : loadProcessedClips(),
+      isDemo ? [] : existingProposals
+    );
 
-    const usedInBatch = new Set(pendingClipIds);
     const desiredFormats =
       requestedFormat === "auto"
         ? ["clip", "news", "comparison"]
         : Array(targetCount).fill(requestedFormat);
 
-    const verifiedCache = new Map();
-    const getNextVerified = async (excludeStreamer = null) => {
-      for (let i = 0; i < clipCandidates.length; i++) {
-        const cand = clipCandidates[i];
-        if (usedInBatch.has(cand.clipId)) continue;
-        if (excludeStreamer && isSameStreamer(cand.streamerName, excludeStreamer)) continue;
-        usedInBatch.add(cand.clipId);
-        const verified = await verifyAudibleCandidate(cand, tempRoot, `c-${i}`);
+    const verifiedPool = [];
+    const consumedClipIds = new Set();
+    let candCursor = 0;
+    let verifyCounter = 0;
+
+    const verifyNextFromCandidates = async () => {
+      while (candCursor < clipCandidates.length) {
+        const cand = clipCandidates[candCursor++];
+        if (seenTracker.has(cand)) continue;
+        seenTracker.add(cand);
+        const verified = await verifyAudibleCandidate(cand, tempRoot, `c-${verifyCounter++}`);
         if (verified) {
-          verifiedCache.set(cand.clipId, verified);
+          verifiedPool.push(verified);
           return verified;
         }
       }
       return null;
     };
+
+    const getUnusedPool = () =>
+      verifiedPool.filter((item) => !consumedClipIds.has(item.candidate.clipId));
 
     const findVerifiedNewsBroll = async (newsItem) => {
       const matched = filterStrictlyMatchingBroll(newsItem, clipCandidates);
@@ -316,12 +354,12 @@ async function main() {
         let broll = [];
         while (newsIdx < newsCandidates.length) {
           const cand = newsCandidates[newsIdx++];
-          if (usedInBatch.has(cand.clipId)) continue;
+          if (seenTracker.has(cand)) continue;
           const matchedBroll = await findVerifiedNewsBroll(cand);
           if (matchedBroll.length > 0) {
             pickedNews = cand;
             broll = matchedBroll;
-            usedInBatch.add(cand.clipId);
+            seenTracker.add(cand);
             break;
           }
           console.log(
@@ -371,60 +409,112 @@ async function main() {
       }
 
       if (fmt === "comparison") {
-        const vA = await getNextVerified();
-        if (vA) {
-          const vB = await getNextVerified(vA.candidate.streamerName);
-          if (vB) {
-            const dir = await directComparisonShort(
-              vA.candidate,
-              vA.transcript,
-              vB.candidate,
-              vB.transcript,
-              tempRoot,
-              { skipVoSynthesis: true }
-            );
-            newProposals.push({
-              id: makeProposalId(),
-              createdAt: new Date().toISOString(),
-              status: "PENDING",
-              format: "comparison",
-              streamerName: vA.candidate.streamerName,
-              secondaryStreamerName: vB.candidate.streamerName,
-              footageStreamers: [vA.candidate.streamerName, vB.candidate.streamerName],
-              authenticityVerified: true,
-              previewImageUrl: vA.candidate.thumbnailUrl || "",
-              secondaryPreviewImageUrl: vB.candidate.thumbnailUrl || "",
-              sourceUrl: vA.candidate.sourceUrl || "",
-              secondarySourceUrl: vB.candidate.sourceUrl || "",
-              candidate: vA.candidate,
-              secondaryCandidate: vB.candidate,
-              brollCandidates: [],
-              plan: {
-                youtubeTitle: dir.youtubeTitle,
-                hookHeadline: dir.hookHeadline,
-                thumbKicker: dir.thumbKicker,
-                thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
-                thumbPill: dir.thumbPill,
-                thumbScenePrompt: dir.thumbScenePrompt,
-                thumbDesign: dir.thumbDesign,
-                introVoText: dir.introVoText,
-                bridgeVoText: dir.bridgeVoText,
-                outroVoText: dir.outroVoText,
-                newsScript: "",
-                template: "split",
-                needsMusic: false,
-                youtubeDescription: dir.youtubeDescription,
-              },
-            });
-            continue;
-          }
+        let bestPair = findBestThematicPair(getUnusedPool());
+        while (
+          (!bestPair || bestPair.matchQuality !== "exact" || bestPair.combinedScore < 13) &&
+          getUnusedPool().length < 7
+        ) {
+          const next = await verifyNextFromCandidates();
+          if (!next) break;
+          bestPair = findBestThematicPair(getUnusedPool());
         }
-        console.log("[PROPOSE] Not enough distinct streamers for comparison slot.");
+
+        if (bestPair) {
+          const { itemA: vA, itemB: vB, sharedCategory } = bestPair;
+          consumedClipIds.add(vA.candidate.clipId);
+          consumedClipIds.add(vB.candidate.clipId);
+          const dir = await directComparisonShort(
+            vA.candidate,
+            vA.transcript,
+            vB.candidate,
+            vB.transcript,
+            tempRoot,
+            {
+              skipVoSynthesis: true,
+              sharedCategory,
+              activityA: vA.curation?.activitySummary,
+              activityB: vB.curation?.activitySummary,
+            }
+          );
+          newProposals.push({
+            id: makeProposalId(),
+            createdAt: new Date().toISOString(),
+            status: "PENDING",
+            format: "comparison",
+            sharedCategory,
+            streamerName: vA.candidate.streamerName,
+            secondaryStreamerName: vB.candidate.streamerName,
+            footageStreamers: [vA.candidate.streamerName, vB.candidate.streamerName],
+            authenticityVerified: true,
+            previewImageUrl: vA.candidate.thumbnailUrl || "",
+            secondaryPreviewImageUrl: vB.candidate.thumbnailUrl || "",
+            sourceUrl: vA.candidate.sourceUrl || "",
+            secondarySourceUrl: vB.candidate.sourceUrl || "",
+            candidate: vA.candidate,
+            secondaryCandidate: vB.candidate,
+            brollCandidates: [],
+            plan: {
+              youtubeTitle: dir.youtubeTitle,
+              hookHeadline: dir.hookHeadline,
+              thumbKicker: dir.thumbKicker,
+              thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+              thumbPill: dir.thumbPill,
+              thumbScenePrompt: dir.thumbScenePrompt,
+              thumbDesign: dir.thumbDesign,
+              highlightWindowsA: vA.curation?.highlightWindows || [],
+              highlightWindowsB: vB.curation?.highlightWindows || [],
+              introVoText: dir.introVoText,
+              bridgeVoText: dir.bridgeVoText,
+              outroVoText: dir.outroVoText,
+              newsScript: "",
+              template: "split",
+              needsMusic: false,
+              youtubeDescription: dir.youtubeDescription,
+            },
+          });
+          continue;
+        }
+        console.log("[PROPOSE] Not enough thematically matching distinct streamers for comparison slot.");
       }
 
       if (fmt === "clip") {
-        const v = await getNextVerified();
+        let unused = getUnusedPool();
+        while (unused.length === 0) {
+          const next = await verifyNextFromCandidates();
+          if (!next) break;
+          unused = getUnusedPool();
+        }
+        unused.sort(
+          (a, b) => (b.curation?.interestScore || 6) - (a.curation?.interestScore || 6)
+        );
+        const v = unused[0] || null;
         if (v) {
+          consumedClipIds.add(v.candidate.clipId);
+
+          // Splice a second exciting moment from the same streamer/stream if current windows < 22s
+          const primarySec = (v.curation?.highlightWindows || []).reduce(
+            (acc, w) => acc + Math.max(0, w.endSec - w.startSec),
+            0
+          );
+          let companionCandidates = [];
+          let companionHighlightWindows = [];
+          if (!isDemo && primarySec < 22) {
+            const compCand = findSameStreamCompanion(v.candidate, clipCandidates, seenTracker);
+            if (compCand) {
+              seenTracker.add(compCand);
+              const compVer = await verifyAudibleCandidate(
+                compCand,
+                tempRoot,
+                `comp-${verifyCounter++}`
+              );
+              if (compVer) {
+                companionCandidates = [compVer.candidate];
+                companionHighlightWindows = compVer.curation?.highlightWindows || [];
+                consumedClipIds.add(compVer.candidate.clipId);
+              }
+            }
+          }
+
           const dir = await directShort(
             v.candidate,
             v.transcript,
@@ -437,6 +527,7 @@ async function main() {
             createdAt: new Date().toISOString(),
             status: "PENDING",
             format: "clip",
+            vibeCategory: v.curation?.vibeCategory || "comedy",
             streamerName: v.candidate.streamerName,
             secondaryStreamerName: null,
             footageStreamers: [v.candidate.streamerName],
@@ -447,6 +538,7 @@ async function main() {
             secondarySourceUrl: "",
             candidate: v.candidate,
             secondaryCandidate: null,
+            companionCandidates,
             brollCandidates: [],
             plan: {
               youtubeTitle: dir.youtubeTitle,
@@ -456,6 +548,8 @@ async function main() {
               thumbPill: dir.thumbPill,
               thumbScenePrompt: dir.thumbScenePrompt,
               thumbDesign: dir.thumbDesign,
+              highlightWindows: v.curation?.highlightWindows || [],
+              companionHighlightWindows,
               introVoText: dir.introVoText,
               bridgeVoText: "",
               outroVoText: "",
