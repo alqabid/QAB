@@ -247,7 +247,7 @@ async function scoutTwitchForStreamer(
 
 function getYtDlpBaseArgs(targetUrl = "") {
   const args = ["--js-runtimes", "node", "--remote-components", "ejs:github"];
-  if (ffmpegPath && ffmpegPath !== "ffmpeg") {
+  if (!commandExists("ffmpeg") && ffmpegPath && ffmpegPath !== "ffmpeg") {
     args.push("--ffmpeg-location", ffmpegPath);
   }
   const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
@@ -1043,7 +1043,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
   const baseArgs = [
     ...getYtDlpBaseArgs(candidate.sourceUrl),
     "-f",
-    "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best",
+    "bestvideo[vcodec^=avc1][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best",
     "--merge-output-format",
     "mp4",
     "--no-playlist",
@@ -1057,7 +1057,6 @@ export async function downloadClipToPath(candidate, destMp4Path) {
         ...baseArgs,
         "--download-sections",
         `*${startSec}-${endSec}`,
-        "--force-keyframes-at-cuts",
         "-o",
         destMp4Path,
         candidate.sourceUrl,
