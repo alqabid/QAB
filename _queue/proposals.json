@@ -196,7 +196,7 @@
   {
     "id": "prop_mx9o50qp_624a",
     "createdAt": "2026-12-05T00:22:47.810Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "news",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -274,7 +274,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "IShowSpeed sparks massive fan buzz with a shocking new confession about BTS! Source: NDTV Sports. Background clips: @ISHOWSPEED, @ISHOWSPEED. #IShowSpeed #BTS #News #Shorts"
-    }
+    },
+    "publishedAt": "2026-12-05T05:51:54.855Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/Whtk6NE6RTI"
   },
   {
     "id": "prop_mx9ldgbk_e0f4",
