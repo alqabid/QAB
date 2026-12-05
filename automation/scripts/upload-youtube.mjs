@@ -36,7 +36,7 @@ export function checkYouTubeAuthFiles() {
   };
 }
 
-function getAuthenticatedClient() {
+export function getAuthenticatedClient() {
   const secretEntry = parseJsonSecret("YOUTUBE_CLIENT_SECRET_JSON", PATHS.clientSecretJson);
   const tokenEntry = parseJsonSecret("YOUTUBE_TOKEN_JSON", PATHS.youtubeTokenJson);
 

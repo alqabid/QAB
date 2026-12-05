@@ -23,6 +23,7 @@ import {
   normalizeTitleKey,
 } from "./lib/curation.mjs";
 import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
+import { syncChannelInsights } from "./analytics-sync.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -229,6 +230,17 @@ async function main() {
 
   const tempRoot = path.join(PATHS.automation, ".tmp-propose");
   fs.mkdirSync(tempRoot, { recursive: true });
+
+  if (!isDemo) {
+    try {
+      const insights = await syncChannelInsights();
+      if (insights?.guidanceSummary) {
+        console.log(`[ANALYTICS] ${insights.guidanceSummary}`);
+      }
+    } catch (err) {
+      console.warn("[ANALYTICS] Channel insights sync skipped:", err.message);
+    }
+  }
 
   try {
     let clipCandidates = [];
@@ -607,6 +619,8 @@ async function main() {
               newsScript: "",
               template: "split",
               needsMusic: true,
+              viralScore: dir.viralScore || 8.4,
+              hookReason: dir.hookReason || "",
               youtubeDescription: dir.youtubeDescription,
             },
           });
@@ -694,6 +708,8 @@ async function main() {
               newsScript: "",
               template: dir.template || "split",
               needsMusic: false,
+              viralScore: dir.viralScore || 7.8,
+              hookReason: dir.hookReason || "",
               youtubeDescription: dir.youtubeDescription,
             },
           });

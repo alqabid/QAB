@@ -432,6 +432,8 @@ export const QabShort: React.FC<ShortJobProps> = ({
   musicBaseVolume = 0.09,
   continuousVoSrc,
   globalCaptions = [],
+  hookHeadline = "",
+  hookSublabel = "",
   rankingTitle,
   rankingItems = [],
 }) => {
@@ -615,6 +617,90 @@ export const QabShort: React.FC<ShortJobProps> = ({
           })}
         </div>
       ) : null}
+      {rankingItems.length === 0 && hookHeadline && frame < 56 ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 118,
+            left: 48,
+            right: 48,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 8,
+            zIndex: 42,
+            pointerEvents: "none",
+            opacity: interpolate(frame, [0, 6, 42, 56], [0, 1, 1, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+            transform: `scale(${spring({
+              frame,
+              fps,
+              config: { damping: 14, stiffness: 200, mass: 0.7 },
+            })})`,
+          }}
+        >
+          {hookSublabel ? (
+            <div
+              style={{
+                backgroundColor: "#EF1A1A",
+                color: "#FFFFFF",
+                padding: "5px 14px",
+                borderRadius: 999,
+                fontFamily: "'Montserrat', sans-serif",
+                fontSize: 18,
+                fontWeight: 900,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                boxShadow: "0 6px 20px rgba(239, 26, 26, 0.45)",
+              }}
+            >
+              {hookSublabel}
+            </div>
+          ) : null}
+          <div
+            style={{
+              backgroundColor: "rgba(9, 10, 13, 0.86)",
+              border: "2px solid rgba(255, 255, 255, 0.2)",
+              color: "#FFFFFF",
+              padding: "12px 22px",
+              borderRadius: 16,
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontSize: 38,
+              lineHeight: 1.08,
+              textAlign: "center",
+              letterSpacing: "0.01em",
+              textShadow: "0 4px 16px rgba(0,0,0,0.9)",
+              boxShadow: "0 14px 36px rgba(0,0,0,0.65)",
+            }}
+          >
+            {hookHeadline}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Subtle retention progress bar */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 5,
+          backgroundColor: "rgba(255, 255, 255, 0.14)",
+          zIndex: 50,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            height: "100%",
+            width: `${Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))}%`,
+            background: "linear-gradient(90deg, #EF1A1A 0%, #FACC15 100%)",
+          }}
+        />
+      </div>
     </AbsoluteFill>
   );
 };

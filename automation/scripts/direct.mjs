@@ -7,6 +7,7 @@ import { CATEGORY_LABELS } from "./lib/curation.mjs";
 import { isRealGameName } from "./lib/layout.mjs";
 import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
+import { loadPerformanceInsights } from "./analytics-sync.mjs";
 
 async function callGeminiText(ai, prompt) {
   const models = Array.from(
@@ -496,6 +497,10 @@ async function generateGeminiClipDirection(
   try {
     const ai = new GoogleGenAI({ apiKey });
     const isCustomUrl = Boolean(candidate?.isCustomYouTubeUrl);
+    const channelInsights = loadPerformanceInsights();
+    const channelInsightLine = channelInsights?.guidanceSummary
+      ? `\nChannel performance insight (@qabid1 real data): ${channelInsights.guidanceSummary} Lean into hooks and pacing that match what this audience watches.`
+      : "";
     const gamingSceneRule = gameName
       ? `\n- GAMING VISUAL RULE: Since ${candidate.streamerName} is playing "${gameName}", the "sceneConcept" MUST describe ${candidate.streamerName}'s exact real face reacting with emotion, wearing streetwear/gaming attire holding a sleek gaming controller/gamepad, facing/surrounded by the recognizable world, characters, or vehicles of "${gameName}".`
       : "";
@@ -504,7 +509,7 @@ async function generateGeminiClipDirection(
     } into high-retention dark-documentary Shorts.
 Strict accuracy rules:
 - Name ONLY the actual creator/speaker in this clip (${candidate.streamerName}). NEVER invent or confuse them with any other creator not present in the transcript.
-- Stay 100% factual to the title and transcript below.${gamingSceneRule}
+- Stay 100% factual to the title and transcript below.${gamingSceneRule}${channelInsightLine}
 
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the most intriguing angle
@@ -529,6 +534,8 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
   }
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
 - "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
+- "viralScore": number from 1.0 to 10.0 rating scroll-stopping hook + payoff strength
+- "hookReason": string, 1 short sentence explaining why viewers will watch to the end
 
 Clip metadata:
 Streamer: ${candidate.streamerName} (${candidate.streamerHandle})
@@ -564,6 +571,11 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
       thumbDesign: dedupePosterCopy(parsed.thumbDesign, fallback.thumbDesign),
       youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
+      viralScore:
+        typeof parsed.viralScore === "number" && Number.isFinite(parsed.viralScore)
+          ? Math.max(1, Math.min(10, Number(parsed.viralScore.toFixed(1))))
+          : 7.8,
+      hookReason: parsed.hookReason ? String(parsed.hookReason).trim().slice(0, 140) : "",
       tags: fallback.tags,
     };
     const auth = validateDirectionAuthenticity({
@@ -1047,6 +1059,10 @@ export async function directRankingShort(rankedItems, workDir, options = {}) {
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (apiKey) {
+    const channelInsights = loadPerformanceInsights();
+    const channelInsightLine = channelInsights?.guidanceSummary
+      ? `\nChannel performance insight (@qabid1 real data): ${channelInsights.guidanceSummary}`
+      : "";
     try {
       const ai = new GoogleGenAI({ apiKey });
       const itemsSummary = rankedItems
@@ -1057,7 +1073,7 @@ export async function directRankingShort(rankedItems, workDir, options = {}) {
         .join("\n");
       const prompt = `You are the creative director for QAB (@qabid1), creating a viral Top ${count} Ranking YouTube Short.
 Category / Theme: ${topicClean}
-Featured Creators: ${streamerNames.join(", ")}
+Featured Creators: ${streamerNames.join(", ")}${channelInsightLine}
 
 Clips (ordered #${count} down to #1):
 ${itemsSummary}
@@ -1080,7 +1096,9 @@ Return strict JSON ONLY (no markdown fences):
     "sceneConcept": "vivid dark documentary studio pose for ${lead?.candidate?.streamerName || "creator"}"
   },
   "youtubeTitle": "catchy title <= 90 chars with #shorts",
-  "youtubeDescription": "1-2 sentence summary with creator credits (${credits.join(", ")}) and #shorts"
+  "youtubeDescription": "1-2 sentence summary with creator credits (${credits.join(", ")}) and #shorts",
+  "viralScore": 8.5,
+  "hookReason": "1 short sentence explaining why viewers stay for #1"
 }`;
       const rawText = await callGeminiText(ai, prompt);
       const parsed = JSON.parse(rawText.trim().replace(/^```json\s*|\s*```$/g, ""));
@@ -1102,6 +1120,10 @@ Return strict JSON ONLY (no markdown fences):
       }
       if (parsed.youtubeTitle) dir.youtubeTitle = String(parsed.youtubeTitle).slice(0, 98);
       if (parsed.youtubeDescription) dir.youtubeDescription = String(parsed.youtubeDescription);
+      if (typeof parsed.viralScore === "number" && Number.isFinite(parsed.viralScore)) {
+        dir.viralScore = Math.max(1, Math.min(10, Number(parsed.viralScore.toFixed(1))));
+      }
+      if (parsed.hookReason) dir.hookReason = String(parsed.hookReason).trim().slice(0, 140);
     } catch (err) {
       console.warn("[DIRECT] Gemini ranking direction failed, using fallback:", err.message);
     }

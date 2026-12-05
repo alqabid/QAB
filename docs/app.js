@@ -49,6 +49,7 @@ const state = {
   activeRun: null,
   activeJobSteps: [],
   engineStatus: null,
+  insights: null,
   activeTrack: loadActiveTrack(),
   pollTimer: null,
   toastTimer: null,
@@ -500,7 +501,13 @@ function renderProposals() {
     .map((p) => {
       const fmt = p.format || "clip";
       const fmtLabel =
-        fmt === "comparison" ? "Comparison" : fmt === "news" ? "News" : "Clip";
+        fmt === "ranking"
+          ? "Ranking"
+          : fmt === "comparison"
+            ? "Comparison"
+            : fmt === "news"
+              ? "News"
+              : "Clip";
       const isSplit = fmt === "comparison" && p.previewImageUrl && p.secondaryPreviewImageUrl;
 
       let mediaHtml = `<div class="prop-fallback">${escapeHtml(p.streamerName || "qab")}</div>`;
@@ -540,9 +547,21 @@ function renderProposals() {
         Array.isArray(p.footageStreamers) && p.footageStreamers.length > 0
           ? p.footageStreamers.join(" & ")
           : streamerTitle;
-      const matchBadge = `<div style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;width:fit-content">Video: ${escapeHtml(
+      const viralScore = p.plan?.viralScore ? `Score ${Number(p.plan.viralScore).toFixed(1)}/10` : "";
+      const hookReason = p.plan?.hookReason || "";
+      const matchBadge = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px">Video: ${escapeHtml(
         footageList
-      )} · Voice: ${escapeHtml(streamerTitle)}</div>`;
+      )} · Voice: ${escapeHtml(streamerTitle)}</span>${
+        viralScore
+          ? `<span style="font-size:11.5px;font-weight:800;color:#78350f;background:#fef3c7;padding:5px 10px;border-radius:10px">${escapeHtml(
+              viralScore
+            )}</span>`
+          : ""
+      }</div>${
+        hookReason
+          ? `<div style="font-size:12px;color:var(--muted);line-height:1.35">${escapeHtml(hookReason)}</div>`
+          : ""
+      }`;
 
       return `
         <article class="prop-card" data-prop-id="${escapeHtml(p.id)}">
@@ -884,11 +903,24 @@ function renderPublishedHistory() {
     .reverse()
     .slice(0, 6);
 
+  const ins = state.insights;
+  const insightStripHtml =
+    ins && ins.totalVideos > 0
+      ? `<div class="row-item" style="background:var(--soft-2);margin-bottom:8px">
+          <div class="row-main">
+            <div class="row-title">Channel Pulse · ${Number(ins.totalViews || 0).toLocaleString()} views across ${ins.totalVideos} Short(s)</div>
+            <div class="row-sub">${escapeHtml(ins.guidanceSummary || `Avg ${ins.avgViews || 0} views/Short`)}</div>
+          </div>
+        </div>`
+      : "";
+
   if (realRows.length === 0) {
-    pubEl.innerHTML = `<div class="empty-box">No uploaded Shorts yet.</div>`;
+    pubEl.innerHTML = `${insightStripHtml}<div class="empty-box">No uploaded Shorts yet.</div>`;
   } else {
-    pubEl.innerHTML = realRows
-      .map(
+    pubEl.innerHTML =
+      insightStripHtml +
+      realRows
+        .map(
         (r) => `
         <div class="row-item">
           <div class="row-main">
@@ -949,6 +981,7 @@ async function refreshAll() {
     state.activeRun = null;
     state.activeJobSteps = [];
     state.engineStatus = null;
+    state.insights = null;
     renderHomeStats();
     renderStreamerPicker();
     renderProposals();
@@ -960,11 +993,12 @@ async function refreshAll() {
   }
 
   try {
-    const [proposalsFile, calendarFile, permissionsFile, engineStatusFile, runsRes] = await Promise.all([
+    const [proposalsFile, calendarFile, permissionsFile, engineStatusFile, insightsFile, runsRes] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/content-calendar.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/streamer-permissions.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/engine-status.json").catch(() => ({ text: "null", sha: null })),
+      readRepoFile("_ops/performance-insights.json").catch(() => ({ text: "null", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=10`).catch(() => ({
         workflow_runs: [],
       })),
@@ -974,6 +1008,12 @@ async function refreshAll() {
       state.engineStatus = JSON.parse(engineStatusFile.text || "null");
     } catch {
       state.engineStatus = null;
+    }
+
+    try {
+      state.insights = JSON.parse(insightsFile.text || "null");
+    } catch {
+      state.insights = null;
     }
 
     const permRows = parseCalendarCsv(permissionsFile.text || "");

@@ -13,6 +13,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_ops/streamer-permissions.csv" ||
       pathname === "/contents/_ops/processed-clips.json" ||
       pathname === "/contents/_ops/engine-status.json" ||
+      pathname === "/contents/_ops/performance-insights.json" ||
       pathname === `/actions/workflows/${WORKFLOW_FILE}/runs` ||
       /^\/actions\/runs\/\d+\/jobs$/.test(pathname)
     );
