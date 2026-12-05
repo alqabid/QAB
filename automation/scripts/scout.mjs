@@ -199,6 +199,36 @@ async function scoutTwitchForStreamer(
   }
 
   const items = Array.from(collectedById.values());
+  if (items.length === 0 && streamerRow.Streamer_Name && userObj?.id) {
+    try {
+      const searchRes = await fetch(
+        `https://api.twitch.tv/helix/search/channels?query=${encodeURIComponent(
+          streamerRow.Streamer_Name
+        )}&first=5`,
+        { headers }
+      );
+      if (searchRes.ok) {
+        const searchData = await searchRes.json();
+        const alt = (searchData.data || []).find((ch) => ch.id && ch.id !== userObj.id);
+        if (alt?.id) {
+          const altRes = await fetch(
+            `https://api.twitch.tv/helix/clips?broadcaster_id=${alt.id}&first=20`,
+            { headers }
+          );
+          if (altRes.ok) {
+            const altData = await altRes.json();
+            const altFresh = (altData.data || [])
+              .filter((c) => c.duration >= 12 && c.duration <= 60)
+              .map(mapTwitchClip)
+              .filter((cand) => allowProcessed || !seenTracker.has(cand));
+            items.push(...altFresh);
+          }
+        }
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
   if (items.length > 0) {
     const gamesMap = await fetchTwitchGamesMap(
       items.map((c) => c.gameId),
