@@ -26,6 +26,8 @@ import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
   findClipCandidates,
+  matchesTargetStreamer,
+  parseTargetStreamers,
 } from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
 import { filterStrictlyMatchingBroll, isSameStreamer } from "./authenticity.mjs";
@@ -46,6 +48,10 @@ const isDemo = argv.includes("--demo");
 const shouldWriteDemo = argv.includes("--write");
 const formatFlag = argv.find((a) => a.startsWith("--format="));
 const countFlag = argv.find((a) => a.startsWith("--count="));
+const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
+const targetStreamers = parseTargetStreamers(
+  streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
+);
 
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
@@ -287,12 +293,27 @@ async function main() {
         },
       ];
     } else {
+      const scoutArgs =
+        requestedFormat === "comparison" && targetStreamers.length === 1
+          ? {}
+          : { targetStreamers };
       const [clipScout, newsScout] = await Promise.all([
-        findClipCandidates(),
+        findClipCandidates(scoutArgs),
         findNewsCandidates(),
       ]);
       clipCandidates = clipScout.candidates;
-      newsCandidates = newsScout.candidates;
+      if (targetStreamers.length > 0) {
+        clipCandidates.sort((a, b) => {
+          const aHit = matchesTargetStreamer(a, targetStreamers) ? 0 : 1;
+          const bHit = matchesTargetStreamer(b, targetStreamers) ? 0 : 1;
+          return aHit - bHit;
+        });
+        newsCandidates = newsScout.candidates.filter((n) =>
+          matchesTargetStreamer(n, targetStreamers)
+        );
+      } else {
+        newsCandidates = newsScout.candidates;
+      }
     }
 
     const existingProposals = loadProposals();

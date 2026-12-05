@@ -9,9 +9,25 @@ const CONFIG = {
 
 const VALID_PAGES = new Set(["home", "create", "approvals", "tracker", "published"]);
 
+const DEFAULT_STREAMERS = [
+  "Kai Cenat",
+  "IShowSpeed",
+  "Duke Dennis",
+  "Ray",
+  "Rakai",
+  "Tota",
+  "N3on (Nick)",
+  "Tylil",
+  "Shank",
+  "Adin Ross",
+];
+
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
+  selectedStreamers: [],
+  customStreamer: "",
+  streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
   serverConfigured: true,
   proposals: [],
@@ -848,6 +864,7 @@ async function refreshAll() {
     state.activeRun = null;
     state.activeJobSteps = [];
     renderHomeStats();
+    renderStreamerPicker();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -857,13 +874,23 @@ async function refreshAll() {
   }
 
   try {
-    const [proposalsFile, calendarFile, runsRes] = await Promise.all([
+    const [proposalsFile, calendarFile, permissionsFile, runsRes] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/content-calendar.csv").catch(() => ({ text: "", sha: null })),
+      readRepoFile("_ops/streamer-permissions.csv").catch(() => ({ text: "", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=10`).catch(() => ({
         workflow_runs: [],
       })),
     ]);
+
+    const permRows = parseCalendarCsv(permissionsFile.text || "");
+    const clearedNames = permRows
+      .filter((r) => String(r.Policy_Status || "").toUpperCase().startsWith("OPEN"))
+      .map((r) => String(r.Streamer_Name || "").trim())
+      .filter(Boolean);
+    if (clearedNames.length > 0) {
+      state.streamers = clearedNames;
+    }
 
     try {
       const parsed = JSON.parse(proposalsFile.text || "[]");
@@ -908,6 +935,7 @@ async function refreshAll() {
     }
 
     renderHomeStats();
+    renderStreamerPicker();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -1176,22 +1204,91 @@ function bindEvents() {
     showToast("Refreshed.", "info");
   });
 
+function getSelectedStreamerInput() {
+  const custom = state.customStreamer.trim();
+  if (custom) return custom;
+  return state.selectedStreamers.join(", ");
+}
+
+function renderStreamerPicker() {
+  const wrap = document.getElementById("streamerChips");
+  const hint = document.getElementById("streamerPickerHint");
+  if (!wrap) return;
+
+  if (hint) {
+    hint.textContent =
+      state.selectedFormat === "comparison"
+        ? "Pick 1 streamer (auto-pairs 2nd) or pick 2 streamers for 1v1"
+        : "Any cleared streamer, or pick who to clip";
+  }
+
+  const allSelected = state.selectedStreamers.length === 0 && !state.customStreamer.trim();
+  const chips = [
+    `<button type="button" class="streamer-chip${allSelected ? " selected" : ""}" data-streamer="">All Streamers</button>`,
+    ...state.streamers.map((name) => {
+      const active = state.selectedStreamers.includes(name) && !state.customStreamer.trim();
+      return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-streamer="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+    }),
+  ];
+  wrap.innerHTML = chips.join("");
+
+  wrap.querySelectorAll(".streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.streamer || "";
+      const inputEl = document.getElementById("customStreamerInput");
+      if (inputEl && val !== undefined) {
+        inputEl.value = "";
+        state.customStreamer = "";
+      }
+      if (!val) {
+        state.selectedStreamers = [];
+      } else if (state.selectedFormat === "comparison") {
+        if (state.selectedStreamers.includes(val)) {
+          state.selectedStreamers = state.selectedStreamers.filter((s) => s !== val);
+        } else {
+          state.selectedStreamers = [...state.selectedStreamers.slice(-1), val];
+        }
+      } else {
+        state.selectedStreamers = state.selectedStreamers[0] === val ? [] : [val];
+      }
+      renderStreamerPicker();
+    });
+  });
+}
+
   document.querySelectorAll(".cat-card").forEach((card) => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".cat-card").forEach((c) => c.classList.remove("selected"));
       card.classList.add("selected");
       state.selectedFormat = card.dataset.format || "auto";
+      if (state.selectedFormat !== "comparison" && state.selectedStreamers.length > 1) {
+        state.selectedStreamers = state.selectedStreamers.slice(0, 1);
+      }
+      renderStreamerPicker();
     });
   });
+
+  const customStreamerInput = document.getElementById("customStreamerInput");
+  if (customStreamerInput) {
+    customStreamerInput.addEventListener("input", () => {
+      state.customStreamer = customStreamerInput.value;
+      if (state.customStreamer.trim()) {
+        state.selectedStreamers = [];
+      }
+      renderStreamerPicker();
+    });
+  }
 
   document.getElementById("scoutProposeBtn").addEventListener("click", async () => {
     const btn = document.getElementById("scoutProposeBtn");
     btn.disabled = true;
+    const streamerInput = getSelectedStreamerInput();
     try {
       const ok = await triggerWorkflow({
         action: "propose",
         format: state.selectedFormat,
         max_posts: "1",
+        streamer: streamerInput,
       });
       if (ok) {
         saveActiveTrack({
@@ -1199,7 +1296,7 @@ function bindEvents() {
           action: "propose",
           format: state.selectedFormat,
           title: `Finding ${state.selectedFormat.toUpperCase()} Clips`,
-          streamerName: "Twitch & News",
+          streamerName: streamerInput || "Twitch & News",
           proposalId: "",
           dispatchedAtMs: Date.now(),
           matchedRunId: null,
@@ -1222,11 +1319,13 @@ function bindEvents() {
   document.getElementById("quickPublishBtn").addEventListener("click", async () => {
     const btn = document.getElementById("quickPublishBtn");
     btn.disabled = true;
+    const streamerInput = getSelectedStreamerInput();
     try {
       const ok = await triggerWorkflow({
         action: "live",
         format: state.selectedFormat,
         max_posts: "1",
+        streamer: streamerInput,
       });
       if (ok) {
         saveActiveTrack({
@@ -1234,7 +1333,7 @@ function bindEvents() {
           action: "live",
           format: state.selectedFormat,
           title: `Direct Publish (${state.selectedFormat.toUpperCase()})`,
-          streamerName: "@qabid1",
+          streamerName: streamerInput || "@qabid1",
           proposalId: "",
           dispatchedAtMs: Date.now(),
           matchedRunId: null,
@@ -1271,6 +1370,7 @@ async function init() {
 
   applyTheme(getCurrentTheme(), false);
   renderConnectionState();
+  renderStreamerPicker();
   bindEvents();
 
   const rawHash = window.location.hash || "";

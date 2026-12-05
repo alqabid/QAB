@@ -461,6 +461,10 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   const bottomText = activeDesign.bottomLine || pillText || "";
   const isMafiathon = theme === "mafiathon-vintage";
   const isVsBoxing = theme === "vs-1v1-boxing";
+  const isDarkDocTop = theme === "dark-doc-top";
+  const isDarkDocBottom = theme === "dark-doc-bottom";
+  const isDarkDoc = isDarkDocTop || isDarkDocBottom;
+  const hasFighterB = Boolean(activeDesign.fighterB && activeDesign.fighterB.trim());
   const fighterA =
     activeDesign.fighterA ||
     topText.replace(/\s+(VS|X)$/i, "").trim() ||
@@ -468,10 +472,17 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   const fighterB = activeDesign.fighterB || mainText || "FIGHTER B";
   const vsTitleText = `${fighterA.split(/\s+/)[0]} x ${fighterB.split(/\s+/)[0]}`;
 
-  const maskFeather = "linear-gradient(180deg, #000000 0%, #000000 86%, rgba(0,0,0,0) 100%)";
+  const maskFeather = isDarkDocBottom
+    ? "linear-gradient(180deg, #000000 0%, #000000 72%, rgba(0,0,0,0) 100%)"
+    : "linear-gradient(180deg, #000000 0%, #000000 84%, rgba(0,0,0,0) 100%)";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: isMafiathon ? "#F6EFE2" : "#08090E", overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: isMafiathon ? "#F6EFE2" : isDarkDoc ? "#050507" : "#08090E",
+        overflow: "hidden",
+      }}
+    >
       {resolvedBg ? (
         <img
           src={resolvedBg}
@@ -485,7 +496,9 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
             objectPosition: "50% 35%",
             filter: isMafiathon
               ? "contrast(1.06) saturate(1.12) sepia(0.08)"
-              : "contrast(1.08) saturate(1.18)",
+              : isDarkDoc
+                ? "contrast(1.14) saturate(0.94) brightness(0.92)"
+                : "contrast(1.08) saturate(1.18)",
           }}
         />
       ) : (
@@ -501,13 +514,347 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
         style={{
           background: isMafiathon
             ? "linear-gradient(180deg, rgba(255,214,130,0.12) 0%, transparent 30%, transparent 56%, rgba(28,18,8,0.45) 82%, rgba(16,12,6,0.78) 100%)"
-            : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.2)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.12) 0%, transparent 22%, transparent 50%, ${hexAlpha(sColor, 0.52)} 80%, rgba(6,7,12,0.92) 100%)`,
+            : isDarkDocTop
+              ? "radial-gradient(circle at 50% 56%, rgba(250,204,21,0.08) 0%, transparent 48%), linear-gradient(180deg, rgba(5,6,8,0.92) 0%, rgba(5,6,8,0.72) 28%, rgba(5,6,8,0.12) 50%, rgba(5,6,8,0.65) 86%, rgba(5,6,8,0.94) 100%)"
+              : isDarkDocBottom
+                ? "linear-gradient(180deg, rgba(5,5,7,0.14) 0%, transparent 28%, rgba(5,5,7,0.68) 62%, #050507 76%, #050507 100%)"
+                : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.2)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.12) 0%, transparent 22%, transparent 50%, ${hexAlpha(sColor, 0.52)} 80%, rgba(6,7,12,0.92) 100%)`,
           pointerEvents: "none",
         }}
       />
 
       {/* Mafiathon-style Cream Art-Print Border Frame (fades out softly above lower foreground) */}
-      {isMafiathon ? (
+      {isDarkDocTop ? (
+        <>
+          {/* Sample Ref 1: Dark Documentary Studio — Top Distressed White + Lime Green + Brush-Stroke Banners + Glowing '?' */}
+          <div
+            style={{
+              position: "absolute",
+              top: 520,
+              right: 70,
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontWeight: 900,
+              fontSize: 250,
+              lineHeight: 1,
+              color: "#FACC15",
+              textShadow:
+                "0 0 42px rgba(250, 204, 21, 0.85), 0 0 90px rgba(250, 204, 21, 0.45)",
+              transform: "rotate(7deg)",
+              zIndex: 19,
+              pointerEvents: "none",
+            }}
+          >
+            ?
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              top: 54,
+              left: 44,
+              right: 44,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            {topText ? (
+              <svg width="990" height="145" viewBox="0 0 990 145" style={{ overflow: "visible" }}>
+                <defs>
+                  <filter id="docTopShadow" x="-10%" y="-10%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000000" floodOpacity="0.92" />
+                  </filter>
+                </defs>
+                <text
+                  x="495"
+                  y="126"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(topText, 134, 920, 0.66)}
+                  letterSpacing="-1"
+                  fill="#FFFFFF"
+                  filter="url(#docTopShadow)"
+                >
+                  {topText}
+                </text>
+              </svg>
+            ) : null}
+
+            <svg
+              width="990"
+              height="185"
+              viewBox="0 0 990 185"
+              style={{ overflow: "visible", marginTop: -10 }}
+            >
+              <defs>
+                <linearGradient id="limeDocGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#B6FF2E" />
+                  <stop offset="55%" stopColor="#95F61A" />
+                  <stop offset="100%" stopColor="#65C40D" />
+                </linearGradient>
+                <filter id="limeDocShadow" x="-10%" y="-10%" width="120%" height="135%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000000" floodOpacity="0.95" />
+                </filter>
+              </defs>
+              <text
+                x="495"
+                y="162"
+                textAnchor="middle"
+                fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                fontWeight="900"
+                fontSize={fitSvgFontSize(mainText, 178, 930, 0.68)}
+                letterSpacing="-2"
+                fill="url(#limeDocGrad)"
+                filter="url(#limeDocShadow)"
+              >
+                {mainText}
+              </text>
+            </svg>
+
+            {/* White ragged brush-stroke bar */}
+            <div
+              style={{
+                position: "relative",
+                marginTop: 10,
+                padding: "12px 46px",
+                backgroundColor: "#FFFFFF",
+                clipPath:
+                  "polygon(2% 10%, 14% 2%, 34% 7%, 58% 1%, 82% 8%, 97% 2%, 100% 24%, 96% 52%, 99% 84%, 95% 98%, 74% 93%, 48% 99%, 22% 94%, 3% 98%, 0% 72%, 4% 40%)",
+                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.85)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 54,
+                  letterSpacing: "0.02em",
+                  color: "#090A0D",
+                  lineHeight: 1,
+                  display: "block",
+                }}
+              >
+                {bottomText || "WATCH THIS"}
+              </span>
+            </div>
+
+            {/* Yellow ragged brush-stroke bar */}
+            <div
+              style={{
+                position: "relative",
+                marginTop: 10,
+                padding: "11px 44px",
+                backgroundColor: "#FACC15",
+                clipPath:
+                  "polygon(1% 6%, 22% 1%, 48% 8%, 76% 2%, 98% 9%, 100% 34%, 96% 64%, 99% 94%, 84% 99%, 56% 93%, 28% 99%, 4% 92%, 0% 60%, 3% 28%)",
+                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.85)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 52,
+                  letterSpacing: "0.02em",
+                  color: "#090A0D",
+                  lineHeight: 1,
+                  display: "block",
+                }}
+              >
+                {activeDesign.categoryBadge ||
+                  (hasFighterB ? `VS ${fighterB}` : brandHandle.toUpperCase())}
+              </span>
+            </div>
+          </div>
+        </>
+      ) : isDarkDocBottom ? (
+        <>
+          {/* Sample Ref 2: Dark Investigative Collage — Blurred Depth Hazard Badges + White & Red Box + Textured Gold Block Title */}
+          <div
+            style={{
+              position: "absolute",
+              top: 760,
+              left: -26,
+              width: 148,
+              height: 148,
+              borderRadius: "50%",
+              background: "radial-gradient(circle, #FACC15 28%, #854D0E 78%, transparent 100%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              filter: "blur(5px)",
+              opacity: 0.88,
+              zIndex: 21,
+              pointerEvents: "none",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Archivo Black', sans-serif",
+                fontSize: 82,
+                color: "#090A0D",
+                fontWeight: 900,
+              }}
+            >
+              !
+            </span>
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              bottom: 24,
+              left: 24,
+              width: 112,
+              height: 98,
+              backgroundColor: "#EF1A1A",
+              clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)",
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              paddingBottom: 14,
+              filter: "blur(4px)",
+              opacity: 0.9,
+              transform: "rotate(-14deg)",
+              zIndex: 21,
+              pointerEvents: "none",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Archivo Black', sans-serif",
+                fontSize: 48,
+                color: "#FFFFFF",
+                fontWeight: 900,
+                lineHeight: 1,
+              }}
+            >
+              !
+            </span>
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              bottom: 72,
+              left: 44,
+              right: 44,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 16,
+                flexWrap: "wrap",
+                marginBottom: 8,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 64,
+                  color: "#FFFFFF",
+                  letterSpacing: "0.02em",
+                  lineHeight: 1,
+                }}
+              >
+                {hasFighterB ? "VS" : "THE"}
+              </span>
+              <span
+                style={{
+                  backgroundColor: "#EF1A1A",
+                  color: "#FFFFFF",
+                  padding: "10px 26px",
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 60,
+                  letterSpacing: "0.02em",
+                  lineHeight: 1,
+                  boxShadow: "0 10px 26px rgba(239, 26, 26, 0.42)",
+                }}
+              >
+                {topText || fighterA || "STORY"}
+              </span>
+            </div>
+
+            <svg width="990" height="225" viewBox="0 0 990 225" style={{ overflow: "visible" }}>
+              <defs>
+                <linearGradient id="agendaGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFE566" />
+                  <stop offset="55%" stopColor="#FACC15" />
+                  <stop offset="100%" stopColor="#CA8A04" />
+                </linearGradient>
+                <pattern
+                  id="agendaHalftone"
+                  width="8"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(24)"
+                >
+                  <circle cx="4" cy="4" r="1.4" fill="#92400E" fillOpacity="0.32" />
+                </pattern>
+                <filter id="agendaShadow" x="-10%" y="-10%" width="120%" height="135%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#000000" floodOpacity="0.95" />
+                </filter>
+              </defs>
+              <g filter="url(#agendaShadow)">
+                <text
+                  x="495"
+                  y="192"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(mainText, 206, 940, 0.66)}
+                  letterSpacing="-2"
+                  fill="url(#agendaGoldGrad)"
+                >
+                  {mainText}
+                </text>
+                <text
+                  x="495"
+                  y="192"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(mainText, 206, 940, 0.66)}
+                  letterSpacing="-2"
+                  fill="url(#agendaHalftone)"
+                >
+                  {mainText}
+                </text>
+              </g>
+            </svg>
+
+            <div
+              style={{
+                marginTop: 8,
+                maxWidth: 820,
+                fontFamily: "'Montserrat', sans-serif",
+                fontWeight: 700,
+                fontSize: 23,
+                lineHeight: 1.35,
+                letterSpacing: "0.08em",
+                color: "#D4D4D8",
+              }}
+            >
+              {(bottomText ? `${bottomText} · ` : "")}YOUTUBE SHORTS · {brandHandle.toUpperCase()}
+            </div>
+          </div>
+        </>
+      ) : isMafiathon ? (
         <div
           style={{
             position: "absolute",
@@ -567,7 +914,7 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
             style={{
               position: "absolute",
               left: -24,
-              bottom: 355,
+              bottom: isDarkDocTop ? 0 : isDarkDocBottom ? 420 : 355,
               width: 615,
               height: 1120,
               objectFit: "contain",
@@ -576,7 +923,9 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
               maskImage: maskFeather,
               filter: isMafiathon
                 ? "contrast(1.06) saturate(1.1) drop-shadow(0 18px 34px rgba(24,14,4,0.55))"
-                : "contrast(1.08) saturate(1.14) drop-shadow(0 18px 36px rgba(0,0,0,0.68))",
+                : isDarkDocBottom
+                  ? "contrast(1.18) saturate(0.86) drop-shadow(0 18px 40px rgba(0,0,0,0.85))"
+                  : "contrast(1.12) saturate(1.04) drop-shadow(0 18px 36px rgba(0,0,0,0.75))",
             }}
           />
           <img
@@ -585,7 +934,7 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
             style={{
               position: "absolute",
               right: -24,
-              bottom: 355,
+              bottom: isDarkDocTop ? 0 : isDarkDocBottom ? 420 : 355,
               width: 615,
               height: 1120,
               objectFit: "contain",
@@ -594,7 +943,9 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
               maskImage: maskFeather,
               filter: isMafiathon
                 ? "contrast(1.06) saturate(1.1) drop-shadow(0 18px 34px rgba(24,14,4,0.55))"
-                : "contrast(1.08) saturate(1.14) drop-shadow(0 18px 36px rgba(0,0,0,0.68))",
+                : isDarkDocBottom
+                  ? "contrast(1.18) saturate(0.86) drop-shadow(0 18px 40px rgba(0,0,0,0.85))"
+                  : "contrast(1.12) saturate(1.04) drop-shadow(0 18px 36px rgba(0,0,0,0.75))",
             }}
           />
         </div>
@@ -612,17 +963,19 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
             alt=""
             style={{
               position: "absolute",
-              left: 90,
-              bottom: 355,
-              width: 900,
-              height: 1190,
+              left: isDarkDoc ? 50 : 90,
+              bottom: isDarkDocTop ? -10 : isDarkDocBottom ? 415 : 355,
+              width: isDarkDoc ? 980 : 900,
+              height: isDarkDoc ? 1270 : 1190,
               objectFit: "contain",
               objectPosition: "bottom center",
               WebkitMaskImage: maskFeather,
               maskImage: maskFeather,
               filter: isMafiathon
                 ? "contrast(1.06) saturate(1.1) drop-shadow(0 20px 38px rgba(24,14,4,0.56))"
-                : "contrast(1.08) saturate(1.14) drop-shadow(0 20px 40px rgba(0,0,0,0.7))",
+                : isDarkDocBottom
+                  ? "contrast(1.18) saturate(0.86) drop-shadow(0 22px 44px rgba(0,0,0,0.88))"
+                  : "contrast(1.12) saturate(1.04) drop-shadow(0 20px 40px rgba(0,0,0,0.78))",
             }}
           />
         </div>
@@ -643,7 +996,337 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
         }}
       />
 
-      {isMafiathon ? (
+      {isDarkDocTop ? (
+        <>
+          {/* Sample Ref 1: Dark Documentary Studio — Top Distressed White + Lime Green + Brush-Stroke Banners + Glowing '?' */}
+          <div
+            style={{
+              position: "absolute",
+              top: 520,
+              right: 70,
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontWeight: 900,
+              fontSize: 250,
+              lineHeight: 1,
+              color: "#FACC15",
+              textShadow:
+                "0 0 42px rgba(250, 204, 21, 0.85), 0 0 90px rgba(250, 204, 21, 0.45)",
+              transform: "rotate(7deg)",
+              zIndex: 19,
+              pointerEvents: "none",
+            }}
+          >
+            ?
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              top: 54,
+              left: 44,
+              right: 44,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            {topText ? (
+              <svg width="990" height="145" viewBox="0 0 990 145" style={{ overflow: "visible" }}>
+                <defs>
+                  <filter id="docTopShadow" x="-10%" y="-10%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000000" floodOpacity="0.92" />
+                  </filter>
+                </defs>
+                <text
+                  x="495"
+                  y="126"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(topText, 134, 920, 0.66)}
+                  letterSpacing="-1"
+                  fill="#FFFFFF"
+                  filter="url(#docTopShadow)"
+                >
+                  {topText}
+                </text>
+              </svg>
+            ) : null}
+
+            <svg
+              width="990"
+              height="185"
+              viewBox="0 0 990 185"
+              style={{ overflow: "visible", marginTop: -10 }}
+            >
+              <defs>
+                <linearGradient id="limeDocGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#B6FF2E" />
+                  <stop offset="55%" stopColor="#95F61A" />
+                  <stop offset="100%" stopColor="#65C40D" />
+                </linearGradient>
+                <filter id="limeDocShadow" x="-10%" y="-10%" width="120%" height="135%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000000" floodOpacity="0.95" />
+                </filter>
+              </defs>
+              <text
+                x="495"
+                y="162"
+                textAnchor="middle"
+                fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                fontWeight="900"
+                fontSize={fitSvgFontSize(mainText, 178, 930, 0.68)}
+                letterSpacing="-2"
+                fill="url(#limeDocGrad)"
+                filter="url(#limeDocShadow)"
+              >
+                {mainText}
+              </text>
+            </svg>
+
+            {/* White ragged brush-stroke bar */}
+            <div
+              style={{
+                position: "relative",
+                marginTop: 10,
+                padding: "12px 46px",
+                backgroundColor: "#FFFFFF",
+                clipPath:
+                  "polygon(2% 10%, 14% 2%, 34% 7%, 58% 1%, 82% 8%, 97% 2%, 100% 24%, 96% 52%, 99% 84%, 95% 98%, 74% 93%, 48% 99%, 22% 94%, 3% 98%, 0% 72%, 4% 40%)",
+                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.85)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 54,
+                  letterSpacing: "0.02em",
+                  color: "#090A0D",
+                  lineHeight: 1,
+                  display: "block",
+                }}
+              >
+                {bottomText || "WATCH THIS"}
+              </span>
+            </div>
+
+            {/* Yellow ragged brush-stroke bar */}
+            <div
+              style={{
+                position: "relative",
+                marginTop: 10,
+                padding: "11px 44px",
+                backgroundColor: "#FACC15",
+                clipPath:
+                  "polygon(1% 6%, 22% 1%, 48% 8%, 76% 2%, 98% 9%, 100% 34%, 96% 64%, 99% 94%, 84% 99%, 56% 93%, 28% 99%, 4% 92%, 0% 60%, 3% 28%)",
+                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.85)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 52,
+                  letterSpacing: "0.02em",
+                  color: "#090A0D",
+                  lineHeight: 1,
+                  display: "block",
+                }}
+              >
+                {activeDesign.categoryBadge ||
+                  (hasFighterB ? `VS ${fighterB}` : brandHandle.toUpperCase())}
+              </span>
+            </div>
+          </div>
+        </>
+      ) : isDarkDocBottom ? (
+        <>
+          {/* Sample Ref 2: Dark Investigative Collage — Blurred Depth Hazard Badges + White & Red Box + Textured Gold Block Title */}
+          <div
+            style={{
+              position: "absolute",
+              top: 760,
+              left: -26,
+              width: 148,
+              height: 148,
+              borderRadius: "50%",
+              background: "radial-gradient(circle, #FACC15 28%, #854D0E 78%, transparent 100%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              filter: "blur(5px)",
+              opacity: 0.88,
+              zIndex: 21,
+              pointerEvents: "none",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Archivo Black', sans-serif",
+                fontSize: 82,
+                color: "#090A0D",
+                fontWeight: 900,
+              }}
+            >
+              !
+            </span>
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              bottom: 24,
+              left: 24,
+              width: 112,
+              height: 98,
+              backgroundColor: "#EF1A1A",
+              clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)",
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              paddingBottom: 14,
+              filter: "blur(4px)",
+              opacity: 0.9,
+              transform: "rotate(-14deg)",
+              zIndex: 21,
+              pointerEvents: "none",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Archivo Black', sans-serif",
+                fontSize: 48,
+                color: "#FFFFFF",
+                fontWeight: 900,
+                lineHeight: 1,
+              }}
+            >
+              !
+            </span>
+          </div>
+
+          <div
+            style={{
+              position: "absolute",
+              bottom: 72,
+              left: 44,
+              right: 44,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              zIndex: 25,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 16,
+                flexWrap: "wrap",
+                marginBottom: 8,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 64,
+                  color: "#FFFFFF",
+                  letterSpacing: "0.02em",
+                  lineHeight: 1,
+                }}
+              >
+                {hasFighterB ? "VS" : "THE"}
+              </span>
+              <span
+                style={{
+                  backgroundColor: "#EF1A1A",
+                  color: "#FFFFFF",
+                  padding: "10px 26px",
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 60,
+                  letterSpacing: "0.02em",
+                  lineHeight: 1,
+                  boxShadow: "0 10px 26px rgba(239, 26, 26, 0.42)",
+                }}
+              >
+                {topText || fighterA || "STORY"}
+              </span>
+            </div>
+
+            <svg width="990" height="225" viewBox="0 0 990 225" style={{ overflow: "visible" }}>
+              <defs>
+                <linearGradient id="agendaGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFE566" />
+                  <stop offset="55%" stopColor="#FACC15" />
+                  <stop offset="100%" stopColor="#CA8A04" />
+                </linearGradient>
+                <pattern
+                  id="agendaHalftone"
+                  width="8"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(24)"
+                >
+                  <circle cx="4" cy="4" r="1.4" fill="#92400E" fillOpacity="0.32" />
+                </pattern>
+                <filter id="agendaShadow" x="-10%" y="-10%" width="120%" height="135%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#000000" floodOpacity="0.95" />
+                </filter>
+              </defs>
+              <g filter="url(#agendaShadow)">
+                <text
+                  x="495"
+                  y="192"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(mainText, 206, 940, 0.66)}
+                  letterSpacing="-2"
+                  fill="url(#agendaGoldGrad)"
+                >
+                  {mainText}
+                </text>
+                <text
+                  x="495"
+                  y="192"
+                  textAnchor="middle"
+                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
+                  fontWeight="900"
+                  fontSize={fitSvgFontSize(mainText, 206, 940, 0.66)}
+                  letterSpacing="-2"
+                  fill="url(#agendaHalftone)"
+                >
+                  {mainText}
+                </text>
+              </g>
+            </svg>
+
+            <div
+              style={{
+                marginTop: 8,
+                maxWidth: 820,
+                fontFamily: "'Montserrat', sans-serif",
+                fontWeight: 700,
+                fontSize: 23,
+                lineHeight: 1.35,
+                letterSpacing: "0.08em",
+                color: "#D4D4D8",
+              }}
+            >
+              {(bottomText ? `${bottomText} · ` : "")}YOUTUBE SHORTS · {brandHandle.toUpperCase()}
+            </div>
+          </div>
+        </>
+      ) : isMafiathon ? (
         <>
           {/* Sample 8 (KAI x SZA): Tracked top margin header + Chunky Bubble-Gold Titan One title + white subtitle + script mark */}
           <div

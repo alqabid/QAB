@@ -305,7 +305,52 @@ function deduplicateAndInterleave(rawCandidates) {
   return interleaved;
 }
 
-export async function findClipCandidates() {
+export function parseTargetStreamers(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map((s) => String(s || "").trim()).filter(Boolean);
+  }
+  return String(raw || "")
+    .split(/[,|]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function normalizeHandleToken(v) {
+  return String(v || "")
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/^https?:\/\/(?:www\.)?(?:twitch\.tv|youtube\.com|kick\.com)\/@?/i, "")
+    .split(/[/?#]/)[0]
+    .toLowerCase();
+}
+
+export function matchesTargetStreamer(rowOrName, targets = []) {
+  if (!targets || targets.length === 0) return true;
+  const name =
+    typeof rowOrName === "string"
+      ? rowOrName
+      : rowOrName?.Streamer_Name || rowOrName?.streamerName || "";
+  const handle =
+    typeof rowOrName === "string"
+      ? ""
+      : rowOrName?.Channel_Handle_Or_URL || rowOrName?.streamerHandle || "";
+  const handleNorm = normalizeHandleToken(handle);
+  const nameSlug = toKebab(name);
+
+  return targets.some((t) => {
+    if (isSameStreamer(name, t)) return true;
+    const tNorm = normalizeHandleToken(t);
+    if (handleNorm && tNorm && handleNorm === tNorm) return true;
+    const tSlug = toKebab(t.replace(/^@+/, ""));
+    return Boolean(tSlug && nameSlug && nameSlug === tSlug);
+  });
+}
+
+export async function findClipCandidates({ targetStreamers = [] } = {}) {
+  const targets = parseTargetStreamers(targetStreamers);
+  if (targets.length > 0) {
+    console.log(`[SCOUT] Filtering clips for requested streamer(s): ${targets.join(", ")}`);
+  }
   const permissions = loadPermissions();
   const permBySlug = new Map(
     permissions.map((row) => [toKebab(row.Streamer_Name), row])
@@ -390,9 +435,37 @@ export async function findClipCandidates() {
   }
 
   // 3. Auto-scout cleared streamers across Twitch / YouTube
-  const clearedStreamers = permissions.filter((row) =>
+  let clearedStreamers = permissions.filter((row) =>
     isPermissionCleared(row.Policy_Status)
   );
+
+  if (targets.length > 0) {
+    const matchedRows = clearedStreamers.filter((row) =>
+      matchesTargetStreamer(row, targets)
+    );
+    const customRows = [];
+    for (const t of targets) {
+      if (matchedRows.some((r) => matchesTargetStreamer(r, [t]))) continue;
+      const cleanHandle = normalizeHandleToken(t);
+      if (!cleanHandle) continue;
+      const displayName = t.replace(/^@+/, "").trim();
+      customRows.push({
+        Streamer_Name: displayName,
+        Primary_Platform: "TWITCH",
+        Other_Platforms: "YOUTUBE",
+        Channel_Handle_Or_URL: `@${cleanHandle}`,
+        Policy_Status: "OPEN_WITH_CREDIT",
+        Permission_Proof_URL: "User-selected streamer",
+        YouTube_Scout_URL: `https://www.youtube.com/@${cleanHandle}/shorts`,
+      });
+    }
+    clearedStreamers = [...matchedRows, ...customRows];
+    for (let i = rawCandidates.length - 1; i >= 0; i--) {
+      if (!matchesTargetStreamer(rawCandidates[i], targets)) {
+        rawCandidates.splice(i, 1);
+      }
+    }
+  }
 
   if (clearedStreamers.length === 0) {
     return {

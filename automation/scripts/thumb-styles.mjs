@@ -1,4 +1,28 @@
 export const POSTER_THEMES = {
+  "dark-doc-top": {
+    key: "dark-doc-top",
+    refFile: "dark-doc-top.jpg",
+    worldFile: "dark-doc-top.jpg",
+    defaultColors: {
+      primaryColor: "#95F61A",
+      secondaryColor: "#050608",
+      accentColor: "#FACC15",
+    },
+    worldHint:
+      "dark moody documentary studio with pitch-black vignette, soft central radial spotlight, drifting volumetric haze, subtle gold dust, and shadowed studio props",
+  },
+  "dark-doc-bottom": {
+    key: "dark-doc-bottom",
+    refFile: "dark-doc-bottom.jpg",
+    worldFile: "dark-doc-bottom.jpg",
+    defaultColors: {
+      primaryColor: "#FACC15",
+      secondaryColor: "#050507",
+      accentColor: "#EF1A1A",
+    },
+    worldHint:
+      "dark investigative documentary collage with cold teal shadow on the upper-left, dark charcoal/crimson halftone texture on the upper-right separated by a torn-paper edge, and pure pitch-black lower third",
+  },
   "mafiathon-vintage": {
     key: "mafiathon-vintage",
     refFile: "mafiathon-vintage.jpg",
@@ -88,19 +112,13 @@ export const POSTER_THEMES = {
 };
 
 const STANDARD_CLIP_THEMES = [
-  "mafiathon-vintage",
-  "sunset-3d-gold",
-  "cyber-tall-blue",
-  "chrome-gold-collab",
-  "blockbuster-impact",
-  "studio-magazine-hdr",
+  "dark-doc-top",
+  "dark-doc-bottom",
 ];
 
 const COMPARISON_DUO_THEMES = [
-  "mafiathon-vintage",
-  "sunset-3d-gold",
-  "cyber-tall-blue",
-  "chrome-gold-collab",
+  "dark-doc-bottom",
+  "dark-doc-top",
 ];
 
 export function resolvePosterTheme(themeKey, format = "clip", projectId = "") {
@@ -112,7 +130,7 @@ export function resolvePosterTheme(themeKey, format = "clip", projectId = "") {
     hash = (hash * 31 + projectId.charCodeAt(i)) >>> 0;
   }
   if (format === "news") {
-    return POSTER_THEMES["blockbuster-impact"];
+    return POSTER_THEMES["dark-doc-bottom"];
   }
   if (format === "comparison") {
     return POSTER_THEMES[COMPARISON_DUO_THEMES[hash % COMPARISON_DUO_THEMES.length]];
@@ -129,8 +147,8 @@ export function normalizeThumbDesign(rawDesign = null, fallbackDesign = {}) {
   const themeKey =
     rawDesign?.posterTheme && POSTER_THEMES[rawDesign.posterTheme]
       ? rawDesign.posterTheme
-      : fallbackDesign.posterTheme || "sunset-3d-gold";
-  const themeSpec = POSTER_THEMES[themeKey] || POSTER_THEMES["sunset-3d-gold"];
+      : fallbackDesign.posterTheme || "dark-doc-top";
+  const themeSpec = POSTER_THEMES[themeKey] || POSTER_THEMES["dark-doc-top"];
 
   const primaryColor = sanitizeHexColor(
     rawDesign?.primaryColor,
@@ -175,6 +193,31 @@ export function buildMultiRefPosterPrompt({
 }) {
   const personA = String(candidate?.streamerName || "the streamer").split(/\s+vs\s+/i)[0].trim();
   const personB = secondaryCandidate?.streamerName || null;
+
+  if (design?.posterTheme === "dark-doc-top" || design?.posterTheme === "dark-doc-bottom") {
+    const isTop = design.posterTheme === "dark-doc-top";
+    const peopleText = personB
+      ? `Two creators posed cleanly shoulder-to-shoulder: Reference Face Image 1 is ${personA} (left) and Reference Face Image 2 is ${personB} (right).`
+      : `Main creator: Reference Face Image 1 is ${personA}, posed heroically from the chest/waist up with high-contrast dramatic studio rim lighting.`;
+    const sceneConcept =
+      design?.sceneConcept ||
+      `${personA}${personB ? ` and ${personB}` : ""} in a dark moody documentary studio`;
+    return `Create a vertical 9:16 high-CTR dark documentary YouTube Shorts thumbnail photograph (ZERO text, ZERO letters, ZERO numbers, ZERO watermarks anywhere).
+
+SUBJECT LIKENESS & STUDIO POSE:
+- ${peopleText}
+- STRICTLY PRESERVE exact facial features, eyes, hairline/hair, beard, skin tone, and expression of Reference Face Image(s).
+- DO NOT paste a rectangular webcam screenshot. Generate a crisp dark-toned studio outfit and expressive pose matching: "${sceneConcept}".
+
+DARK DOCUMENTARY WORLD & FRAMING:
+- ${themeSpec.worldHint}.
+- ${
+      isTop
+        ? "Frame the subject in the lower 62% of the canvas (head between y = 38% and y = 62%) and leave deep pitch-black space in the top 36% for bold headline + brush-stroke graphics."
+        : "Frame the subject in the upper-middle 62% of the canvas (y = 10% to y = 68%) fading smoothly into pure pitch-black across y = 66%–100% for bottom red/yellow headline graphics."
+    }
+- Strictly ZERO text, words, letters, signatures, or logos inside the generated image.`;
+  }
 
   if (design?.posterTheme === "mafiathon-vintage") {
     const peopleText = personB

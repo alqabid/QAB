@@ -81,6 +81,8 @@ export type ThumbHeadlineWord = {
 export type ThumbStyleVariant = "editorial-gold" | "editorial-stack" | "neon-cyber";
 
 export type PosterTheme =
+  | "dark-doc-top"
+  | "dark-doc-bottom"
   | "mafiathon-vintage"
   | "sunset-3d-gold"
   | "cyber-tall-blue"

@@ -233,6 +233,22 @@
             </button>
           </div>
 
+          <div id="streamerPickerWrap" class="streamer-picker">
+            <div class="streamer-picker-head">
+              <span class="streamer-picker-title">Streamer</span>
+              <span id="streamerPickerHint" class="streamer-picker-hint">Any cleared streamer, or pick who to clip</span>
+            </div>
+            <div id="streamerChips" class="streamer-chips"></div>
+            <input
+              id="customStreamerInput"
+              type="text"
+              class="field-input streamer-input"
+              placeholder="Or type any Twitch / YouTube handle (e.g. @xqc, @caseoh_)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
           <div class="action-bar">
             <button id="scoutProposeBtn" type="button" class="pill-btn pill-dark">
               Find &amp; Queue (~45s)

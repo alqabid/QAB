@@ -491,10 +491,10 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props (e.g. holding a gamepad if gaming), and world background matching "${gameName || candidate.title}" (no text)
 - "thumbDesign": object matching a theatrical streamer poster:
   {
-    "posterTheme": one of "mafiathon-vintage" | "sunset-3d-gold" | "cyber-tall-blue" | "chrome-gold-collab" | "blockbuster-impact" | "studio-magazine-hdr",
-    "primaryColor": hex "#RRGGBB" matching the story mood (e.g. "#FFD447" golden print, "#00E5FF" cyber neon, "#FF453A" action fire, "#38BDF8" travel sky),
-    "secondaryColor": hex "#RRGGBB" deep background tone (e.g. "#2C241B", "#7C3AED", "#1E3A8A", "#991B1B"),
-    "accentColor": hex "#RRGGBB" highlight accent (e.g. "#F6EFE2", "#FFE600", "#FFFFFF"),
+    "posterTheme": one of "dark-doc-top" | "dark-doc-bottom",
+    "primaryColor": hex "#RRGGBB" ("#95F61A" neon lime for dark-doc-top, "#FACC15" gold for dark-doc-bottom),
+    "secondaryColor": "#050608",
+    "accentColor": hex "#RRGGBB" ("#FACC15" yellow for dark-doc-top, "#EF1A1A" crimson red for dark-doc-bottom),
     "topLine": "${candidate.streamerName.toUpperCase()}",
     "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars (e.g. "24 HOURS", "NEW YORK", "CRASHED", "EXPOSED") — NEVER repeat words from topLine or bottomLine,
     "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "LIVE NOW", "TODAY", "FULL CLIP") — NEVER repeat words from mainTitle,
@@ -687,7 +687,7 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbPill": "WHO WON? VOTE BELOW"
 - "thumbDesign": object matching a theatrical duo editorial poster:
   {
-    "posterTheme": one of "mafiathon-vintage" | "sunset-3d-gold" | "chrome-gold-collab" | "cyber-tall-blue",
+    "posterTheme": one of "dark-doc-bottom" | "dark-doc-top",
     "primaryColor": hex "#RRGGBB",
     "secondaryColor": hex "#RRGGBB",
     "accentColor": hex "#RRGGBB",
@@ -879,10 +879,10 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
 - "thumbDesign": object matching a theatrical blockbuster news poster:
   {
-    "posterTheme": one of "blockbuster-impact" | "mafiathon-vintage" | "cyber-tall-blue" | "studio-magazine-hdr" | "sunset-3d-gold",
-    "primaryColor": hex "#RRGGBB" fitting the mood (e.g. "#FF5A1F", "#00E5FF", "#FFE600"),
-    "secondaryColor": hex "#RRGGBB" background atmosphere (e.g. "#B91C1C", "#1E3A8A", "#7C3AED"),
-    "accentColor": hex "#RRGGBB" highlight color,
+    "posterTheme": one of "dark-doc-bottom" | "dark-doc-top",
+    "primaryColor": hex "#RRGGBB" ("#FACC15" gold for dark-doc-bottom, "#95F61A" lime for dark-doc-top),
+    "secondaryColor": "#050507",
+    "accentColor": hex "#RRGGBB" ("#EF1A1A" red for dark-doc-bottom, "#FACC15" yellow for dark-doc-top),
     "topLine": "${newsItem.streamerName.toUpperCase()}",
     "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars summarizing the story — NEVER repeat topLine or bottomLine,
     "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "BREAKING", "TODAY"),

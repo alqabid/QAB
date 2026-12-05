@@ -1374,3 +1374,73 @@ button {
     max-width: none;
   }
 }
+
+/* Streamer Picker on Create Page */
+.streamer-picker {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.streamer-picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.streamer-picker-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.streamer-picker-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.streamer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.streamer-chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.streamer-chip:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.streamer-chip.selected {
+  background: var(--yt-red);
+  border-color: var(--yt-red);
+  color: #ffffff;
+}
+
+.streamer-input {
+  max-width: 440px;
+  font-size: 13px;
+  padding: 9px 13px;
+}

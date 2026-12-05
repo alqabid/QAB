@@ -29,6 +29,8 @@ import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
   findClipCandidates,
+  matchesTargetStreamer,
+  parseTargetStreamers,
 } from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
 import {
@@ -61,6 +63,10 @@ const isDemo = argv.includes("--demo");
 const isDryRun = argv.includes("--dry-run") || isDemo;
 const formatFlag = argv.find((a) => a.startsWith("--format="));
 const proposalFlag = argv.find((a) => a.startsWith("--proposal-id="));
+const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
+const targetStreamers = parseTargetStreamers(
+  streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
+);
 const proposalIdArg = (
   proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
 ).trim();
@@ -1031,8 +1037,12 @@ async function main() {
       clipCandidates = demo.clipCandidates;
       newsCandidates = demo.newsCandidates;
     } else {
+      const scoutArgs =
+        requestedFormat === "comparison" && targetStreamers.length === 1
+          ? {}
+          : { targetStreamers };
       const [clipScout, newsScout] = await Promise.all([
-        findClipCandidates(),
+        findClipCandidates(scoutArgs),
         findNewsCandidates(),
       ]);
 
@@ -1045,9 +1055,20 @@ async function main() {
 
       maxPosts = Math.max(1, Number(process.env.MAX_POSTS_PER_RUN || 1));
       clipCandidates = clipScout.candidates;
-      newsCandidates = newsScout.candidates;
+      if (targetStreamers.length > 0) {
+        clipCandidates.sort((a, b) => {
+          const aHit = matchesTargetStreamer(a, targetStreamers) ? 0 : 1;
+          const bHit = matchesTargetStreamer(b, targetStreamers) ? 0 : 1;
+          return aHit - bHit;
+        });
+        newsCandidates = newsScout.candidates.filter((n) =>
+          matchesTargetStreamer(n, targetStreamers)
+        );
+      } else {
+        newsCandidates = newsScout.candidates;
+      }
       console.log(
-        `[AUTOPILOT] Pool ready: ${clipCandidates.length} clips | ${newsCandidates.length} news stories | format=${requestedFormat}`
+        `[AUTOPILOT] Pool ready: ${clipCandidates.length} clips | ${newsCandidates.length} news stories | format=${requestedFormat}${targetStreamers.length > 0 ? ` | streamer=${targetStreamers.join(", ")}` : ""}`
       );
     }
 

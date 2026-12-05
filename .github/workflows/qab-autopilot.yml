@@ -32,6 +32,11 @@ on:
         required: false
         default: "1"
         type: string
+      streamer:
+        description: "Optional streamer name(s) or @handle to clip (blank = auto-rotate all)"
+        required: false
+        default: ""
+        type: string
       proposal_id:
         description: "Approved Proposal ID (used with publish-proposal)"
         required: false
@@ -128,13 +133,14 @@ jobs:
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
+          TARGET_STREAMER: ${{ inputs.streamer || '' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
         run: |
           ACTION="${{ inputs.action || 'propose' }}"
-          echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | proposal_id=$PROPOSAL_ID"
+          echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | streamer=$TARGET_STREAMER | proposal_id=$PROPOSAL_ID"
           if [ "$ACTION" = "propose" ]; then
             npm run propose
           elif [ "$ACTION" = "publish-proposal" ]; then
