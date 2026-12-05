@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_mxapu91u_ad1c",
+    "createdAt": "2026-12-05T17:58:10.771Z",
+    "status": "PENDING",
+    "format": "ranking",
+    "rankingTopic": "Funny Moments",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota",
+      "Rakai",
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/50a7c202-0e52-46d6-afcd-14fb704ec179/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/JazzyTiredSwallowWoofer-mOKM8_GeFcDkEF7w",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:JazzyTiredSwallowWoofer-mOKM8_GeFcDkEF7w",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/JazzyTiredSwallowWoofer-mOKM8_GeFcDkEF7w",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-04T02:49:22Z",
+      "gameId": "509658",
+      "titleKey": "duke-dennis::seafood-boil-reddit",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "Seafood boil/reddit",
+      "viewCount": 975,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/50a7c202-0e52-46d6-afcd-14fb704ec179/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "rankingExtraCandidates": [
+      {
+        "clipId": "twitch:CallousObedientSpaghettiThisIsSparta-P07symtyt76HF88z",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/CallousObedientSpaghettiThisIsSparta-P07symtyt76HF88z",
+        "videoId": "2940111158",
+        "vodOffset": 10585,
+        "createdAt": "2026-11-29T01:07:33Z",
+        "gameId": "509672",
+        "titleKey": "tota::lfllfkfofkfkffllrktktotktltktotktkttkktktltktktktltkttkotktotktotktotbtotktotktotjtitktotltktotktktl",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "lfllfkfofkfkffllrktktotktltktotktkttkktktltktktktltkttkotktotktotktotbtotktotktotjtitktotltktotktktl",
+        "viewCount": 3903,
+        "durationSec": 41,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fd60603c-e39e-490a-a12e-d69776bdc355/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+        "videoId": "2949407048",
+        "vodOffset": 5979,
+        "createdAt": "2026-12-05T06:43:45Z",
+        "gameId": "509658",
+        "titleKey": "rakai::grow-ass-man-spending-50-000-my-iron-mask-don-t-work",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "Grow the ass man spending $50,000 on my iron mask and it don't work",
+        "viewCount": 2900,
+        "durationSec": 20.5,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/719e63e0-c76d-4b36-af58-8d6bd3eec606/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Top 3 Funny Moments on Stream #shorts",
+      "hookHeadline": "TOP 3 FUNNY MOMENTS",
+      "rankingTitle": "TOP 3 FUNNY MOMENTS",
+      "rankingItems": [
+        {
+          "rank": 1,
+          "label": "SEAFOOD BOILREDDIT"
+        },
+        {
+          "rank": 2,
+          "label": "GROW THE ASS"
+        },
+        {
+          "rank": 3,
+          "label": "LFLLFKFOFKFKFFLLRKTKTOTKTLTKTOTKTKTTKKTKTLTKTKTKTLTKTTKOTKTOTKTOTKTOTBTOTKTOTKTOTJTITKTOTLTKTOTKTKTL"
+        }
+      ],
+      "rankHighlightWindows": [
+        [
+          {
+            "startSec": 0,
+            "endSec": 20,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 0,
+            "endSec": 20.53,
+            "reason": "speech highlight"
+          }
+        ],
+        [
+          {
+            "startSec": 0,
+            "endSec": 20,
+            "reason": "peak reaction"
+          }
+        ]
+      ],
+      "thumbKicker": "TOP 3",
+      "thumbHeadline": "FUNNY MOMENTS",
+      "thumbPill": "WAIT FOR #1",
+      "thumbScenePrompt": "Dark moody documentary countdown poster of Duke Dennis reacting intensely",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "FUNNY MOMENTS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "STREAMER in a bespoke editorial portrait pose with warm rim lighting matching \"Funny Moments\""
+      },
+      "introVoText": "Ranking the top 3 funny moments — wait for number one.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": true,
+      "youtubeDescription": "TOP 3 FUNNY MOMENTS featuring Tota, Rakai, Duke Dennis.\nCredits: @TOTAAMC on TWITCH | @2XRAKAI on TWITCH | @DUKE on TWITCH\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube"
+    }
+  },
+  {
     "id": "prop_mxao72nk_fca4",
     "createdAt": "2026-12-05T17:12:09.776Z",
     "status": "PUBLISHED",
