@@ -244,7 +244,7 @@ async function scoutTwitchForStreamer(
 }
 
 function getYtDlpBaseArgs(targetUrl = "") {
-  const args = ["--js-runtimes", "node"];
+  const args = ["--js-runtimes", "node", "--remote-components", "ejs:github"];
   const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
     const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
@@ -252,14 +252,8 @@ function getYtDlpBaseArgs(targetUrl = "") {
       fs.writeFileSync(cookieFile, cookiesContent, "utf8");
     }
     args.push("--cookies", cookieFile);
-  }
-  if (/youtube\.com|youtu\.be/i.test(String(targetUrl || ""))) {
-    args.push(
-      "--extractor-args",
-      cookiesContent
-        ? "youtube:player_client=web,mweb"
-        : "youtube:player_client=android_vr,tv,mweb,web"
-    );
+  } else if (/youtube\.com|youtu\.be/i.test(String(targetUrl || ""))) {
+    args.push("--extractor-args", "youtube:player_client=android_vr,tv,mweb,web");
   }
   return args;
 }
@@ -441,6 +435,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
       [
         ...getYtDlpBaseArgs(cleanUrl),
         "--dump-single-json",
+        "--ignore-no-formats-error",
         "--no-playlist",
         "--no-warnings",
         cleanUrl,
@@ -859,7 +854,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
   const baseArgs = [
     ...getYtDlpBaseArgs(candidate.sourceUrl),
     "-f",
-    "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
+    "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best",
     "--merge-output-format",
     "mp4",
     "--no-playlist",
