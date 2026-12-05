@@ -1,5 +1,110 @@
 [
   {
+    "id": "prop_mxa7so8m_1c4c",
+    "createdAt": "2026-12-05T09:33:04.055Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7feab833-1ab0-4acd-ae7c-f84ebf37364b/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9",
+      "videoId": "2939504732",
+      "vodOffset": 3520,
+      "createdAt": "2026-12-03T17:50:31Z",
+      "gameId": "1867279146",
+      "titleKey": "kai-cenat::kai-plane-escape",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "Kai plane escape",
+      "viewCount": 462,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7feab833-1ab0-4acd-ae7c-f84ebf37364b/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:FunBumblingTeaAMPEnergyCherry-UR-a9TPP52f6MpDT",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/FunBumblingTeaAMPEnergyCherry-UR-a9TPP52f6MpDT",
+        "videoId": "2939504732",
+        "vodOffset": 3297,
+        "createdAt": "2026-12-04T10:41:07Z",
+        "gameId": "1867279146",
+        "titleKey": "kai-cenat::part-3",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "Part 3",
+        "viewCount": 17,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f054deec-50a5-42d8-8008-c1c7aa9ac09c/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai plane escape 🤯 #shorts",
+      "hookHeadline": "KAI PLANE ESCAPE",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "KAI PLANE ESCAPE",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Kai Cenat reacting intensely to \"Kai plane escape\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "blockbuster-impact",
+        "primaryColor": "#FF5A1F",
+        "secondaryColor": "#B91C1C",
+        "accentColor": "#FFFFFF",
+        "topLine": "KAI CENAT",
+        "mainTitle": "KAI",
+        "bottomLine": "PLANE ESCAPE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching \"Kai plane escape\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 13,
+          "endSec": 33,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Kai Cenat just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Kai Cenat caught everyone off guard in this live stream clip.\nClip credit: @KAICENAT on TWITCH\nSource: https://www.twitch.tv/kaicenat/clip/KathishStupidSkunkBuddhaBar-LthnbV3ZeegM09t9\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #kaicenat #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxa6aau6_0380",
     "createdAt": "2026-12-05T08:50:47.262Z",
     "status": "PUBLISHED",
