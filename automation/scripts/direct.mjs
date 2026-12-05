@@ -64,10 +64,6 @@ export function buildThumbHeadlineWords(text) {
   const safeWords = words.length >= 2 ? words : ["BRO", "LOST", "IT"];
   let highlighted = false;
 
-  const isNews = /BREAKING|BANNED|TOUR|DEAL|MILLION|ARRESTED|SIGNED|DRAMA/i.test(clean);
-  if (isNews) {
-    // News uses action / explosive or magazine theme
-  }
   return safeWords.map((word, idx) => {
     const cleanW = word.replace(/[^A-Z0-9]/g, "");
     const shouldHighlight =
