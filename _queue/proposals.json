@@ -2,7 +2,7 @@
   {
     "id": "prop_mx9otgj4_a435",
     "createdAt": "2026-12-05T00:41:48.017Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "clip",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -44,7 +44,8 @@
       "template": "irl",
       "needsMusic": false,
       "youtubeDescription": "Original stream by @ISHOWSPEED on TWITCH. #IShowSpeed #shorts #twitch"
-    }
+    },
+    "rejectedAt": "2026-12-05T07:35:00.424Z"
   },
   {
     "id": "prop_mx9otjbo_77ad",
