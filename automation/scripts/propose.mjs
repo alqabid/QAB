@@ -430,14 +430,25 @@ async function main() {
       }
 
       if (fmt === "comparison") {
+        const pairMatchesTargets = (p) =>
+          p &&
+          (targetStreamers.length === 0 ||
+            matchesTargetStreamer(p.itemA.candidate, targetStreamers) ||
+            matchesTargetStreamer(p.itemB.candidate, targetStreamers));
         let bestPair = findBestThematicPair(getUnusedPool());
         while (
-          (!bestPair || bestPair.matchQuality !== "exact" || bestPair.combinedScore < 13) &&
+          (!bestPair ||
+            bestPair.matchQuality !== "exact" ||
+            bestPair.combinedScore < 13 ||
+            !pairMatchesTargets(bestPair)) &&
           getUnusedPool().length < 7
         ) {
           const next = await verifyNextFromCandidates();
           if (!next) break;
           bestPair = findBestThematicPair(getUnusedPool());
+        }
+        if (!pairMatchesTargets(bestPair)) {
+          bestPair = null;
         }
 
         if (bestPair) {
@@ -605,11 +616,22 @@ async function main() {
 
     // Prune non-pending entries older than 14 days & cap history at 30
     const cutoff = Date.now() - 14 * 24 * 3600 * 1000;
-    const retained = existingProposals.filter((p) => {
-      if (p.status === "PENDING") return true;
-      const t = Date.parse(p.createdAt || "");
-      return Number.isNaN(t) || t >= cutoff;
-    });
+    const retained = existingProposals
+      .map((p) => {
+        if (
+          p.status === "PENDING" &&
+          targetStreamers.length > 0 &&
+          !matchesTargetStreamer(p.streamerName || "", targetStreamers)
+        ) {
+          return { ...p, status: "SUPERSEDED", supersededAt: new Date().toISOString() };
+        }
+        return p;
+      })
+      .filter((p) => {
+        if (p.status === "PENDING") return true;
+        const t = Date.parse(p.createdAt || "");
+        return Number.isNaN(t) || t >= cutoff;
+      });
     const combined = [...newProposals, ...retained].slice(0, 30);
     saveProposals(combined);
     console.log(`[PROPOSE] Saved ${newProposals.length} new proposal(s) to _queue/proposals.json.`);

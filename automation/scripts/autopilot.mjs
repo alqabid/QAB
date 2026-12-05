@@ -1150,14 +1150,22 @@ async function main() {
         if (!job && targetFormat === "comparison") {
           const unusedPrepared = () =>
             preparedPool.filter((p) => !consumedClipIds.has(p.candidate.clipId));
+          const pairMatchesTargets = (p) =>
+            p &&
+            (targetStreamers.length === 0 ||
+              matchesTargetStreamer(p.itemA.candidate, targetStreamers) ||
+              matchesTargetStreamer(p.itemB.candidate, targetStreamers));
           let pair = findBestThematicPair(unusedPrepared());
           while (
-            (!pair || pair.matchQuality !== "exact") &&
+            (!pair || pair.matchQuality !== "exact" || !pairMatchesTargets(pair)) &&
             unusedPrepared().length < 6
           ) {
             const next = await nextAudibleClip();
             if (!next) break;
             pair = findBestThematicPair(unusedPrepared());
+          }
+          if (!pairMatchesTargets(pair)) {
+            pair = null;
           }
           if (pair) {
             consumedClipIds.add(pair.itemA.candidate.clipId);

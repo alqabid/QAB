@@ -502,16 +502,22 @@ export async function findClipCandidates({ targetStreamers = [] } = {}) {
     const primary = String(row.Primary_Platform || "").toUpperCase();
     const other = String(row.Other_Platforms || "").toUpperCase();
     const hasTwitch = primary === "TWITCH" || other.includes("TWITCH");
+    let streamerHits = 0;
     if (hasTwitch && twitchToken) {
       const twitchClips = await scoutTwitchForStreamer(
         row,
         twitchToken,
         twitchClientId,
-        seenTracker
+        seenTracker,
+        targets.length > 0 ? { includeAllTime: true } : {}
       );
+      streamerHits += twitchClips.length;
       rawCandidates.push(...twitchClips);
     }
-    if (!skipYouTubeInCloud && (primary === "YOUTUBE" || other.includes("YOUTUBE"))) {
+    if (
+      (!skipYouTubeInCloud || (targets.length > 0 && streamerHits === 0)) &&
+      (primary === "YOUTUBE" || other.includes("YOUTUBE"))
+    ) {
       const ytClips = await scoutYouTubeForStreamer(row, seenTracker);
       rawCandidates.push(...ytClips);
     }
