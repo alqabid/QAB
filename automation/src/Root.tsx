@@ -37,6 +37,15 @@ const defaultThumbProps: ThumbJobProps = {
   brandHandle: "@qabid1",
   avatarSrc: "logo.png",
   styleVariant: "editorial-gold",
+  design: {
+    posterTheme: "sunset-3d-gold",
+    primaryColor: "#FFB347",
+    secondaryColor: "#7C3AED",
+    accentColor: "#FFE600",
+    topLine: "KAI CENAT",
+    mainTitle: "LOST IT",
+    bottomLine: "LIVE ON STREAM",
+  },
   kicker: "KAI CENAT LIVE",
   headlineWords: [
     { text: "BRO", style: "boldWhite" },

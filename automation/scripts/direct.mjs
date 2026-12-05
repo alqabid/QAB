@@ -3,6 +3,7 @@ import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { PATHS, commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
 import { validateDirectionAuthenticity } from "./authenticity.mjs";
+import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 
 /**
@@ -63,16 +64,91 @@ export function buildThumbHeadlineWords(text) {
   const safeWords = words.length >= 2 ? words : ["BRO", "LOST", "IT"];
   let highlighted = false;
 
+  const isNews = /BREAKING|BANNED|TOUR|DEAL|MILLION|ARRESTED|SIGNED|DRAMA/i.test(clean);
+  if (isNews) {
+    // News uses action / explosive or magazine theme
+  }
   return safeWords.map((word, idx) => {
-    const clean = word.replace(/[^A-Z0-9]/g, "");
+    const cleanW = word.replace(/[^A-Z0-9]/g, "");
     const shouldHighlight =
-      !highlighted && (POWER_WORDS.has(clean) || idx === 1);
+      !highlighted && (POWER_WORDS.has(cleanW) || idx === 1);
     if (shouldHighlight) {
       highlighted = true;
       return { text: word, style: "lightYellow" };
     }
     return { text: word, style: "boldWhite" };
   });
+}
+
+function buildFallbackThumbDesign({
+  format = "clip",
+  candidate,
+  secondaryCandidate = null,
+  headline = "",
+  kicker = "",
+}) {
+  const seed = `${candidate?.clipId || ""}-${candidate?.streamerName || ""}-${format}`;
+  const themeSpec = resolvePosterTheme(null, format, seed);
+  const nameA = String(candidate?.streamerName || "STREAMER").trim();
+  const nameB = secondaryCandidate?.streamerName ? String(secondaryCandidate.streamerName).trim() : null;
+
+  const headlineWords = String(headline || "")
+    .replace(/[^\w\s'!?-]/g, "")
+    .trim()
+    .toUpperCase()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (format === "comparison" && nameB) {
+    const cleanA = nameA.toUpperCase().slice(0, 12);
+    const cleanB = nameB.toUpperCase().slice(0, 12);
+    return normalizeThumbDesign(
+      {
+        posterTheme: themeSpec.key,
+        ...themeSpec.defaultColors,
+        topLine: `${cleanA} VS`,
+        mainTitle: cleanB,
+        bottomLine: "WHO WON THIS STREAM?",
+        sceneConcept: `Dramatic movie-poster faceoff featuring ${nameA} and ${nameB} standing shoulder-to-shoulder wearing sharp designer streetwear jackets with high-contrast rim lights matching their expressions`,
+      },
+      { posterTheme: themeSpec.key }
+    );
+  }
+
+  if (format === "news") {
+    const heroWord =
+      headlineWords.find((w) => w.length >= 4 && w !== nameA.toUpperCase()) ||
+      headlineWords.slice(0, 2).join(" ") ||
+      "BREAKING";
+    return normalizeThumbDesign(
+      {
+        posterTheme: themeSpec.key,
+        ...themeSpec.defaultColors,
+        topLine: nameA.toUpperCase(),
+        mainTitle: headlineWords.slice(0, 2).join(" ") || heroWord,
+        bottomLine: headlineWords.slice(2, 5).join(" ") || "LIVE UPDATE",
+        sceneConcept: `${nameA} framed as the lead figure in an action-packed breaking news cityscape with helicopters, spotlights, and dramatic storm clouds behind a tailored jacket pose`,
+      },
+      { posterTheme: themeSpec.key }
+    );
+  }
+
+  const splitIdx = Math.min(2, Math.max(1, Math.floor(headlineWords.length / 2)));
+  const topLine = kicker || nameA.toUpperCase();
+  const mainTitle = headlineWords.slice(0, splitIdx).join(" ") || nameA.toUpperCase();
+  const bottomLine = headlineWords.slice(splitIdx, 5).join(" ") || "LIVE CLIP";
+
+  return normalizeThumbDesign(
+    {
+      posterTheme: themeSpec.key,
+      ...themeSpec.defaultColors,
+      topLine,
+      mainTitle,
+      bottomLine,
+      sceneConcept: `${nameA} captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching "${headline || candidate?.title || "stream moment"}"`,
+    },
+    { posterTheme: themeSpec.key }
+  );
 }
 
 function buildEvenWordTimings(text, durationSec) {
@@ -243,7 +319,13 @@ function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
     thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 4).join(" "),
     thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
     thumbPill: "WATCH FULL CLIP",
-    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness and clothing from the reference frame`,
+    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness`,
+    thumbDesign: buildFallbackThumbDesign({
+      format: "clip",
+      candidate,
+      headline: cleanTitle,
+      kicker: candidate.streamerName.toUpperCase(),
+    }),
     youtubeTitle,
     youtubeDescription,
     tags: [
@@ -278,7 +360,18 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "thumbKicker": string, 1-2 UPPERCASE lead-in words above the headline (e.g. "WATCHING", "LIVE NOW", "${candidate.streamerName.toUpperCase()}")
 - "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing what happened
 - "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH FULL CLIP")
-- "thumbScenePrompt": string, 1 vivid sentence describing expression/action/lighting (no text)
+- "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props, and world background (no text)
+- "thumbDesign": object matching a theatrical streamer poster:
+  {
+    "posterTheme": one of "sunset-3d-gold" | "cyber-tall-blue" | "chrome-gold-collab" | "blockbuster-impact" | "studio-magazine-hdr",
+    "primaryColor": hex "#RRGGBB" matching the story mood (e.g. "#FF9D2E" warm sunset, "#00E5FF" cyber neon, "#FF453A" action fire, "#38BDF8" travel sky),
+    "secondaryColor": hex "#RRGGBB" deep background tone (e.g. "#7C3AED", "#1E3A8A", "#991B1B"),
+    "accentColor": hex "#RRGGBB" highlight accent (e.g. "#FFE600", "#FFFFFF", "#F59E0B"),
+    "topLine": 1-3 short UPPERCASE lead-in words (e.g. "${candidate.streamerName.toUpperCase()}" or "EXPLORING"),
+    "mainTitle": 1-2 HUGE centerpiece UPPERCASE words (e.g. "24 HOURS", "NEW YORK", "CRASHED"),
+    "bottomLine": 2-4 short UPPERCASE subtitle words below mainTitle (or empty string),
+    "sceneConcept": vivid visual direction describing the generated body pose, clothing outfit, props, and background world for ${candidate.streamerName}
+  }
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
 - "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
 
@@ -317,6 +410,7 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
         : fallback.thumbHeadlineWords,
       thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
       thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
+      thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
       youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
       tags: fallback.tags,
@@ -359,6 +453,12 @@ export async function directShort(
   if (planOverrides?.thumbHeadline) {
     direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     direction.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+    if (direction.thumbDesign) {
+      direction.thumbDesign = {
+        ...direction.thumbDesign,
+        mainTitle: direction.thumbHeadlineText.slice(0, 22),
+      };
+    }
   }
   const captions = buildCaptionPages(transcriptResult.words, direction.crimsonWords);
 
@@ -401,7 +501,14 @@ function buildFallbackComparisonDirection(candA, candB) {
     thumbHeadlineText: `${nameA} VS ${nameB}`.toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
     thumbPill: "VOTE COMMENTS",
-    thumbScenePrompt: `Split dramatic portrait showdown comparing ${nameA} on top and ${nameB} on bottom, intense lighting`,
+    thumbScenePrompt: `Dramatic theatrical poster comparing ${nameA} and ${nameB} shoulder-to-shoulder in bespoke designer streetwear and neon/sunset lighting`,
+    thumbDesign: buildFallbackThumbDesign({
+      format: "comparison",
+      candidate: candA,
+      secondaryCandidate: candB,
+      headline: `${nameA} VS ${nameB}`,
+      kicker: "SHOWDOWN",
+    }),
     youtubeTitle: `${nameA} vs ${nameB} — Who Had The Crazier Clip? 🤯 #shorts`.slice(0, 98),
     youtubeDescription: [
       `Two massive live moments back-to-back: ${nameA} vs ${nameB}. Who won?`,
@@ -443,6 +550,17 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbKicker": string, 1-2 UPPERCASE words (e.g. "SHOWDOWN")
 - "thumbHeadline": string, 2-4 UPPERCASE words (e.g. "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}")
 - "thumbPill": string, 2-3 UPPERCASE words (e.g. "VOTE COMMENTS")
+- "thumbDesign": object matching a theatrical duo poster:
+  {
+    "posterTheme": one of "sunset-3d-gold" | "chrome-gold-collab" | "cyber-tall-blue" | "blockbuster-impact",
+    "primaryColor": hex "#RRGGBB" (e.g. "#FFB347" or "#00E5FF"),
+    "secondaryColor": hex "#RRGGBB" (e.g. "#7C3AED" or "#1D4ED8"),
+    "accentColor": hex "#RRGGBB" (e.g. "#FFE600" or "#F59E0B"),
+    "topLine": "${candA.streamerName.toUpperCase()} X",
+    "mainTitle": "${candB.streamerName.toUpperCase()}",
+    "bottomLine": "2-4 short UPPERCASE subtitle words",
+    "sceneConcept": vivid visual direction describing both streamers' generated outfits, poses beside each other, and atmospheric background world
+  }
 - "youtubeTitle": string, max 90 chars, includes both names and #shorts
 - "youtubeDescription": string, visibly credits BOTH ${candA.streamerHandle} (${candA.sourceUrl || candA.platform}) and ${candB.streamerHandle} (${candB.sourceUrl || candB.platform}) with hashtags
 
@@ -470,6 +588,7 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
           : fallback.thumbHeadlineWords,
         thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
         thumbScenePrompt: fallback.thumbScenePrompt,
+        thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
         youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
@@ -493,6 +612,12 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
   if (planOverrides?.thumbHeadline) {
     dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+    if (dir.thumbDesign) {
+      dir.thumbDesign = {
+        ...dir.thumbDesign,
+        mainTitle: dir.thumbHeadlineText.slice(0, 22),
+      };
+    }
   }
 
   const introVo = skipVoSynthesis
@@ -560,7 +685,13 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
     thumbHeadlineText: (shortWords || `${newsItem.streamerName} NEWS`).toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(shortWords || `${newsItem.streamerName} NEWS`),
     thumbPill: "FULL STORY",
-    thumbScenePrompt: `Dramatic breaking-news portrait of streamer ${newsItem.streamerName} with intense rim lighting`,
+    thumbScenePrompt: `Dramatic action movie poster featuring ${newsItem.streamerName} in bespoke hero attire matching the news headline`,
+    thumbDesign: buildFallbackThumbDesign({
+      format: "news",
+      candidate: newsItem,
+      headline: shortWords || `${newsItem.streamerName} NEWS`,
+      kicker: "BREAKING",
+    }),
     youtubeTitle: `${headlineClean.slice(0, 78)} #shorts`,
     youtubeDescription: [
       headlineClean,
@@ -600,6 +731,17 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbKicker": string, 1-2 UPPERCASE words (e.g. "BREAKING")
 - "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing the story
 - "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
+- "thumbDesign": object matching a theatrical blockbuster news poster:
+  {
+    "posterTheme": one of "blockbuster-impact" | "cyber-tall-blue" | "studio-magazine-hdr" | "sunset-3d-gold",
+    "primaryColor": hex "#RRGGBB" fitting the mood (e.g. "#FF5A1F", "#00E5FF", "#FFE600"),
+    "secondaryColor": hex "#RRGGBB" background atmosphere (e.g. "#B91C1C", "#1E3A8A", "#7C3AED"),
+    "accentColor": hex "#RRGGBB" highlight color,
+    "topLine": "${newsItem.streamerName.toUpperCase()}",
+    "mainTitle": 1-2 HUGE centerpiece UPPERCASE words summarizing the story,
+    "bottomLine": 2-4 short UPPERCASE subtitle words,
+    "sceneConcept": vivid action/lifestyle scene with ${newsItem.streamerName}'s generated body outfit, props, and world background matching the story
+  }
 - "youtubeTitle": string, max 90 chars, engaging news headline + #shorts
 - "youtubeDescription": string, includes news source credit (${newsItem.sourceName}) and background clip credits (${brollStreamers.map((s) => s.streamerHandle).join(", ") || newsItem.streamerHandle}) + hashtags
 
@@ -629,6 +771,7 @@ Snippet: ${newsItem.summary || "(none)"}`;
           : fallback.thumbHeadlineWords,
         thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
         thumbScenePrompt: fallback.thumbScenePrompt,
+        thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
         youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
@@ -652,6 +795,12 @@ Snippet: ${newsItem.summary || "(none)"}`;
   if (planOverrides?.thumbHeadline) {
     dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+    if (dir.thumbDesign) {
+      dir.thumbDesign = {
+        ...dir.thumbDesign,
+        mainTitle: dir.thumbHeadlineText.slice(0, 22),
+      };
+    }
   }
 
   const newsVo = skipVoSynthesis

@@ -980,6 +980,7 @@ async function main() {
         secondaryVideoPath: job.secondaryVideoPath,
         secondaryZoomPulses: job.secondaryZoomPulses,
         candidate: job.candidate,
+        secondaryCandidate: job.secondaryCandidate,
         direction: job.direction,
       });
 

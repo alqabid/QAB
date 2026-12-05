@@ -75,12 +75,31 @@ export type ThumbHeadlineWord = {
 
 export type ThumbStyleVariant = "editorial-gold" | "editorial-stack" | "neon-cyber";
 
+export type PosterTheme =
+  | "sunset-3d-gold"
+  | "cyber-tall-blue"
+  | "chrome-gold-collab"
+  | "blockbuster-impact"
+  | "studio-magazine-hdr";
+
+export type ThumbDesign = {
+  posterTheme: PosterTheme;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  topLine: string;
+  mainTitle: string;
+  bottomLine: string;
+  sceneConcept?: string;
+};
+
 export type ThumbJobProps = {
   bgImageSrc: string;
   brandName: string;
   brandHandle?: string;
   avatarSrc?: string;
   styleVariant?: ThumbStyleVariant;
+  design?: ThumbDesign;
   kicker: string;
   headlineWords: ThumbHeadlineWord[];
   pillText: string;

@@ -61,7 +61,9 @@ async function scoutTwitchForStreamer(
   );
   if (!userRes.ok) return [];
   const userData = await userRes.json();
-  const userId = userData.data?.[0]?.id;
+  const userObj = userData.data?.[0];
+  const userId = userObj?.id;
+  const streamerAvatarUrl = userObj?.profile_image_url || "";
   if (!userId) return [];
 
   let usableClips = [];
@@ -105,6 +107,7 @@ async function scoutTwitchForStreamer(
     viewCount: c.view_count,
     durationSec: c.duration,
     thumbnailUrl: c.thumbnail_url || "",
+    streamerAvatarUrl,
     policyStatus: streamerRow.Policy_Status,
     permissionProofUrl: streamerRow.Permission_Proof_URL,
     templateHint: "split",
