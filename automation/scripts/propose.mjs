@@ -22,6 +22,7 @@ import {
   findSameStreamCompanion,
   normalizeTitleKey,
 } from "./lib/curation.mjs";
+import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -213,6 +214,19 @@ function makeProposalId() {
 }
 
 async function main() {
+  const isHealRetry = process.env.SELF_HEAL_RETRY === "true";
+  writeEngineStatus({
+    state: isHealRetry ? "healed_retrying" : "running",
+    action: isDemo ? "demo" : "propose",
+    proposalId: "",
+    runNumber: process.env.GITHUB_RUN_NUMBER ? Number(process.env.GITHUB_RUN_NUMBER) : null,
+    runId: process.env.GITHUB_RUN_ID ? Number(process.env.GITHUB_RUN_ID) : null,
+    attempt: isHealRetry ? 1 : 0,
+    errorSummary: "",
+    userActionRequired: "",
+    ...(isHealRetry ? {} : { category: "", diagnosis: "", fixSummary: "", fixedFiles: [], commitSha: "" }),
+  });
+
   const tempRoot = path.join(PATHS.automation, ".tmp-propose");
   fs.mkdirSync(tempRoot, { recursive: true });
 
@@ -733,6 +747,11 @@ async function main() {
     const combined = [...newProposals, ...retained].slice(0, 30);
     saveProposals(combined);
     console.log(`[PROPOSE] Saved ${newProposals.length} new proposal(s) to _queue/proposals.json.`);
+    writeEngineStatus({
+      state: "healthy",
+      errorSummary: "",
+      userActionRequired: "",
+    });
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -740,5 +759,10 @@ async function main() {
 
 main().catch((err) => {
   console.error("[PROPOSE] Fatal error:", err);
+  writeEngineStatus({
+    state: "healing",
+    category: "fatal_error",
+    errorSummary: summarizeError(err),
+  });
   process.exit(1);
 });

@@ -127,6 +127,8 @@ jobs:
         run: npm ci
 
       - name: Run QAB Engine
+        id: engine
+        continue-on-error: true
         working-directory: automation
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
@@ -153,8 +155,67 @@ jobs:
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
         run: |
+          set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
           echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | streamer=$TARGET_STREAMER | proposal_id=$PROPOSAL_ID"
+          if [ "$ACTION" = "propose" ]; then
+            npm run propose 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "publish-proposal" ]; then
+            node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "demo" ]; then
+            npm run autopilot:demo 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "dry-run" ]; then
+            npm run autopilot:dry 2>&1 | tee /tmp/qab-engine.log
+          else
+            npm run autopilot 2>&1 | tee /tmp/qab-engine.log
+          fi
+
+      - name: Auto-Diagnose & Self-Heal Backend
+        id: heal
+        if: steps.engine.outcome == 'failure'
+        continue-on-error: true
+        working-directory: automation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ACTION: ${{ inputs.action || 'propose' }}
+          PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          QAB_ENGINE_LOG: /tmp/qab-engine.log
+          SELF_HEAL_ATTEMPT: "1"
+        run: |
+          node scripts/self-heal.mjs --log=/tmp/qab-engine.log --attempt=1
+
+      - name: Resume QAB Engine after Self-Heal
+        id: engine_resume
+        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true'
+        working-directory: automation
+        env:
+          SELF_HEAL_RETRY: "true"
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
+          ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
+          WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
+          MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
+          AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
+          RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
+          TARGET_STREAMER: ${{ inputs.streamer || '' }}
+          TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
+          PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
+          OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
+          OVERRIDE_VO: ${{ inputs.override_vo || '' }}
+        run: |
+          ACTION="${{ inputs.action || 'propose' }}"
+          echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID"
           if [ "$ACTION" = "propose" ]; then
             npm run propose
           elif [ "$ACTION" = "publish-proposal" ]; then
@@ -166,6 +227,12 @@ jobs:
           else
             npm run autopilot
           fi
+
+      - name: Fail if Self-Heal could not recover
+        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed != 'true'
+        run: |
+          echo "Engine failed and self-heal did not produce a verified code patch."
+          exit 1
 
       - name: Upload rendered Shorts & thumbnails as workflow artifact
         if: always()
@@ -179,11 +246,11 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit & push updated ops & proposal queue state
-        if: ${{ (inputs.action || 'propose') != 'demo' }}
+        if: ${{ always() && (inputs.action || 'propose') != 'demo' }}
         run: |
           git config user.name "qab-autopilot-bot"
           git config user.email "qab-autopilot-bot@users.noreply.github.com"
-          git add _ops/processed-clips.json _ops/content-calendar.csv _queue/proposals.json
+          git add _ops/processed-clips.json _ops/content-calendar.csv _ops/engine-status.json _queue/proposals.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): sync proposals, processed clips, and calendar [skip ci]"
             git pull --rebase --autostash origin main

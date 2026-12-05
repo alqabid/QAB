@@ -43,6 +43,7 @@ export const PATHS = {
   permissionsCsv: path.join(WORKSPACE_ROOT, "_ops", "streamer-permissions.csv"),
   calendarCsv: path.join(WORKSPACE_ROOT, "_ops", "content-calendar.csv"),
   processedClipsJson: path.join(WORKSPACE_ROOT, "_ops", "processed-clips.json"),
+  engineStatusJson: path.join(WORKSPACE_ROOT, "_ops", "engine-status.json"),
   queueJobsJson: path.join(WORKSPACE_ROOT, "_queue", "jobs.json"),
   proposalsJson: path.join(WORKSPACE_ROOT, "_queue", "proposals.json"),
   queueInboxDir: path.join(WORKSPACE_ROOT, "_queue", "inbox"),

@@ -1,0 +1,508 @@
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { GoogleGenAI } from "@google/genai";
+import { PATHS, WORKSPACE_ROOT, AUTOMATION_ROOT } from "./lib/env.mjs";
+import {
+  readEngineStatus,
+  writeEngineStatus,
+  redactSecrets,
+  summarizeError,
+} from "./lib/engine-status.mjs";
+
+const ALLOWED_EDIT_PREFIXES = [
+  "automation/scripts/",
+  "automation/src/",
+  ".github/workflows/",
+];
+
+const KNOWN_USER_ISSUES = [
+  {
+    pattern: /invalid_grant|YouTube OAuth|youtube-token\.json|Refresh token.*revoked/i,
+    category: "credentials",
+    userActionRequired:
+      "YouTube OAuth token is expired or revoked. Re-run `npm run auth:youtube` locally and update the `YOUTUBE_TOKEN_JSON` secret in GitHub.",
+  },
+  {
+    pattern: /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser/i,
+    category: "credentials",
+    userActionRequired:
+      "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
+  },
+  {
+    pattern: /API_KEY_INVALID|GEMINI_API_KEY.*missing|PERMISSION_DENIED.*generativelanguage|Quota exceeded.*gemini/i,
+    category: "credentials",
+    userActionRequired:
+      "Gemini API key is missing, invalid, or out of quota. Check `GEMINI_API_KEY` in GitHub Secrets.",
+  },
+  {
+    pattern: /TWITCH_CLIENT|Invalid OAuth token.*twitch|401 Unauthorized.*twitch/i,
+    category: "credentials",
+    userActionRequired:
+      "Twitch API credentials were rejected. Check `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` in GitHub Secrets.",
+  },
+  {
+    pattern: /Proposal ".*" not found in _queue\/proposals\.json/i,
+    category: "queue_state",
+    userActionRequired:
+      "The selected proposal ID was not found in `_queue/proposals.json`. Scout a fresh proposal from the Create tab.",
+  },
+];
+
+function parseArgs(argv) {
+  const out = {};
+  for (const arg of argv.slice(2)) {
+    if (!arg.startsWith("--")) continue;
+    const eq = arg.indexOf("=");
+    if (eq === -1) {
+      out[arg.slice(2)] = "true";
+    } else {
+      out[arg.slice(2, eq)] = arg.slice(eq + 1);
+    }
+  }
+  return out;
+}
+
+function runGit(args, cwd = WORKSPACE_ROOT) {
+  const res = spawnSync("git", args, {
+    cwd,
+    encoding: "utf8",
+    windowsHide: true,
+  });
+  return {
+    ok: res.status === 0,
+    stdout: (res.stdout || "").trim(),
+    stderr: (res.stderr || "").trim(),
+    status: res.status,
+  };
+}
+
+function pushEngineStatus(commitMsg) {
+  if (process.env.GITHUB_ACTIONS !== "true" && process.env.SELF_HEAL_PUSH !== "true") {
+    return { pushed: false, sha: "" };
+  }
+  runGit(["config", "user.name", "qab-autopilot-bot"]);
+  runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
+  runGit(["add", "_ops/engine-status.json"]);
+  const diff = runGit(["diff", "--cached", "--quiet"]);
+  if (diff.ok) {
+    return { pushed: false, sha: "" };
+  }
+  const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
+  if (!commit.ok) {
+    console.warn("[SELF-HEAL] Status commit skipped:", commit.stderr);
+    return { pushed: false, sha: "" };
+  }
+  runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+  const push = runGit(["push", "origin", "main"]);
+  if (!push.ok) {
+    console.warn("[SELF-HEAL] Status push failed:", push.stderr);
+    return { pushed: false, sha: "" };
+  }
+  const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
+  return { pushed: true, sha };
+}
+
+function pushCodeFix(files, commitMsg) {
+  if (process.env.GITHUB_ACTIONS !== "true" && process.env.SELF_HEAL_PUSH !== "true") {
+    return { pushed: false, sha: "" };
+  }
+  runGit(["config", "user.name", "qab-autopilot-bot"]);
+  runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
+  runGit(["add", ...files, "_ops/engine-status.json"]);
+  const diff = runGit(["diff", "--cached", "--quiet"]);
+  if (diff.ok) {
+    return { pushed: false, sha: "" };
+  }
+  const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
+  if (!commit.ok) {
+    throw new Error(`git commit failed: ${commit.stderr}`);
+  }
+  runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+  const push = runGit(["push", "origin", "main"]);
+  if (!push.ok) {
+    throw new Error(`git push failed: ${push.stderr}`);
+  }
+  const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
+  return { pushed: true, sha };
+}
+
+function writeGhOutput(key, value) {
+  const outPath = process.env.GITHUB_OUTPUT;
+  if (!outPath) return;
+  fs.appendFileSync(outPath, `${key}=${value}\n`, "utf8");
+}
+
+function extractErrorContext(logText) {
+  const lines = String(logText || "").split(/\r?\n/);
+  const tail = lines.slice(-140).join("\n");
+
+  const fatalIdx = lines.findLastIndex((l) =>
+    /Fatal error:|ReferenceError:|TypeError:|SyntaxError:|Error:/i.test(l)
+  );
+  const focalLines =
+    fatalIdx >= 0
+      ? lines.slice(Math.max(0, fatalIdx - 12), Math.min(lines.length, fatalIdx + 30)).join("\n")
+      : lines.slice(-50).join("\n");
+
+  const summaryLine =
+    (fatalIdx >= 0 ? lines[fatalIdx] : lines.slice(-5).find((l) => l.trim())) ||
+    "Workflow step failed";
+
+  // Find referenced files in automation/ with optional line numbers
+  const fileRefs = new Map();
+  const re = /(?:file:\/\/\/[^\s:)]*?\/|)(automation\/(?:scripts|src)\/[A-Za-z0-9_./-]+\.(?:mjs|js|ts|tsx))(?::(\d+))?/g;
+  let match;
+  while ((match = re.exec(logText)) !== null) {
+    const rel = match[1];
+    const lineNum = match[2] ? Number(match[2]) : null;
+    if (!fileRefs.has(rel)) {
+      fileRefs.set(rel, new Set());
+    }
+    if (lineNum && Number.isFinite(lineNum)) {
+      fileRefs.get(rel).add(lineNum);
+    }
+  }
+
+  // Always include the entry script if nothing matched
+  if (fileRefs.size === 0) {
+    const action = (process.env.ACTION || "").trim();
+    if (action === "propose") {
+      fileRefs.set("automation/scripts/propose.mjs", new Set());
+    } else {
+      fileRefs.set("automation/scripts/autopilot.mjs", new Set());
+    }
+  }
+
+  return {
+    tail: redactSecrets(tail),
+    focal: redactSecrets(focalLines),
+    errorSummary: summarizeError(summaryLine.replace(/^\[(?:AUTOPILOT|PROPOSE)\]\s*Fatal error:\s*/i, "")),
+    fileRefs,
+  };
+}
+
+function buildCodeSnippets(fileRefs) {
+  const blocks = [];
+  for (const [relPath, lineSet] of [...fileRefs.entries()].slice(0, 4)) {
+    const absPath = path.join(WORKSPACE_ROOT, relPath);
+    if (!fs.existsSync(absPath)) continue;
+    const allLines = fs.readFileSync(absPath, "utf8").split(/\r?\n/);
+
+    const ranges = [];
+    // Include top 35 lines (imports/constants)
+    ranges.push([1, Math.min(35, allLines.length)]);
+
+    if (lineSet.size === 0) {
+      ranges.push([Math.max(1, allLines.length - 120), allLines.length]);
+    } else {
+      for (const ln of [...lineSet].slice(0, 3)) {
+        ranges.push([Math.max(1, ln - 70), Math.min(allLines.length, ln + 70)]);
+      }
+    }
+
+    // Merge overlapping ranges
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    for (const r of ranges) {
+      if (merged.length === 0 || r[0] > merged[merged.length - 1][1] + 5) {
+        merged.push([...r]);
+      } else {
+        merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+      }
+    }
+
+    const snippetText = merged
+      .map(([start, end]) => {
+        const chunk = [];
+        for (let i = start; i <= end; i++) {
+          chunk.push(`${i}: ${allLines[i - 1]}`);
+        }
+        return chunk.join("\n");
+      })
+      .join("\n...\n");
+
+    blocks.push(`=== FILE: ${relPath} ===\n${snippetText}`);
+  }
+  return blocks.join("\n\n");
+}
+
+function isAllowedEditPath(relPath) {
+  const norm = String(relPath || "").replace(/\\/g, "/").replace(/^\/+/, "");
+  return ALLOWED_EDIT_PREFIXES.some((prefix) => norm.startsWith(prefix)) && !norm.includes("..");
+}
+
+function verifyModifiedFiles(relFiles) {
+  let needsTsc = false;
+  for (const rel of relFiles) {
+    const abs = path.join(WORKSPACE_ROOT, rel);
+    if (rel.endsWith(".mjs") || rel.endsWith(".js")) {
+      const check = spawnSync(process.execPath, ["--check", abs], {
+        cwd: WORKSPACE_ROOT,
+        encoding: "utf8",
+        windowsHide: true,
+      });
+      if (check.status !== 0) {
+        return {
+          ok: false,
+          reason: `Syntax check failed for ${rel}: ${(check.stderr || check.stdout).trim()}`,
+        };
+      }
+    } else if (rel.endsWith(".ts") || rel.endsWith(".tsx")) {
+      needsTsc = true;
+    }
+  }
+
+  if (needsTsc) {
+    const tscBin = path.join(
+      AUTOMATION_ROOT,
+      "node_modules",
+      ".bin",
+      process.platform === "win32" ? "tsc.cmd" : "tsc"
+    );
+    const tsc = spawnSync(tscBin, ["--noEmit"], {
+      cwd: AUTOMATION_ROOT,
+      encoding: "utf8",
+      windowsHide: true,
+      shell: process.platform === "win32",
+    });
+    if (tsc.status !== 0) {
+      return {
+        ok: false,
+        reason: `TypeScript check failed: ${(tsc.stderr || tsc.stdout).trim()}`,
+      };
+    }
+  }
+
+  return { ok: true };
+}
+
+async function diagnoseAndPatchWithGemini({ errorSummary, focal, tail, codeSnippets }) {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    return {
+      fixable: false,
+      category: "credentials",
+      diagnosis: "GEMINI_API_KEY is not set, so the AI backend doctor cannot generate a patch.",
+      fixSummary: "",
+      userActionRequired: "Add GEMINI_API_KEY to GitHub Secrets.",
+      edits: [],
+    };
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+  const prompt = `You are the QAB Backend Self-Healing Doctor.
+A Node.js / Remotion / TypeScript backend automation job just failed on GitHub Actions.
+Analyze the error, stack trace, and source code snippets, and return a JSON object with a surgical fix if it is a code bug.
+
+ERROR SUMMARY:
+${errorSummary}
+
+FOCAL LOG & STACK TRACE:
+${focal}
+
+RECENT LOG TAIL:
+${tail.slice(-4500)}
+
+RELEVANT SOURCE CODE (line numbers shown for reference ONLY — do NOT include line numbers in "target" or "replacement"):
+${codeSnippets.slice(0, 24000)}
+
+RULES:
+1. Return ONLY valid JSON matching this schema:
+{
+  "fixable": boolean,
+  "category": "code_bug" | "config_bug" | "external_api" | "credentials",
+  "diagnosis": "1-2 concise sentences explaining the root cause",
+  "fixSummary": "1 concise sentence explaining what the patch changes",
+  "userActionRequired": "If fixable is false, explain exactly what the user must fix; otherwise empty string",
+  "edits": [
+    {
+      "file": "automation/scripts/...",
+      "target": "exact multi-line substring from the file WITHOUT line numbers",
+      "replacement": "exact drop-in replacement string WITHOUT line numbers"
+    }
+  ]
+}
+2. Only edit files under automation/scripts/, automation/src/, or .github/workflows/.
+3. Keep edits minimal and surgical. Do NOT invent imports or helper functions that do not exist unless you define them.
+4. Every "target" MUST match the existing file text verbatim (without the "123: " line-number prefixes).
+5. If the failure is due to expired cookies, revoked OAuth tokens, missing API keys, or external rate limits/outages that a code change cannot fix, set "fixable": false.`;
+
+  const models = ["gemini-2.5-flash", "gemini-2.5-pro"];
+  let lastErr = null;
+  for (const model of models) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          temperature: 0.1,
+          responseMimeType: "application/json",
+        },
+      });
+      const text = response?.text?.trim();
+      if (!text) continue;
+      return JSON.parse(text);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Gemini self-heal request failed.");
+}
+
+async function main() {
+  const args = parseArgs(process.argv);
+  const logPath = args.log || process.env.QAB_ENGINE_LOG || "/tmp/qab-engine.log";
+  const attempt = Number(args.attempt || process.env.SELF_HEAL_ATTEMPT || "1");
+  const maxAttempts = 2;
+
+  const logText = fs.existsSync(logPath) ? fs.readFileSync(logPath, "utf8") : "";
+  const { tail, focal, errorSummary, fileRefs } = extractErrorContext(logText);
+  const prevStatus = readEngineStatus();
+
+  const baseMeta = {
+    action: process.env.ACTION || prevStatus.action || "",
+    proposalId: process.env.PROPOSAL_ID || prevStatus.proposalId || "",
+    runNumber: process.env.GITHUB_RUN_NUMBER ? Number(process.env.GITHUB_RUN_NUMBER) : prevStatus.runNumber,
+    runId: process.env.GITHUB_RUN_ID ? Number(process.env.GITHUB_RUN_ID) : prevStatus.runId,
+    attempt,
+    maxAttempts,
+    errorSummary,
+  };
+
+  // 1. Check deterministic user/credential issues first
+  for (const rule of KNOWN_USER_ISSUES) {
+    if (rule.pattern.test(logText) || rule.pattern.test(errorSummary)) {
+      writeEngineStatus({
+        ...baseMeta,
+        state: "needs_user_action",
+        category: rule.category,
+        diagnosis: errorSummary,
+        fixSummary: "",
+        userActionRequired: rule.userActionRequired,
+      });
+      pushEngineStatus("chore(self-heal): report user action required");
+      writeGhOutput("healed", "false");
+      console.log(`[SELF-HEAL] User action required (${rule.category}): ${rule.userActionRequired}`);
+      process.exit(2);
+    }
+  }
+
+  // 2. Broadcast live "healing" state so frontend tells the user to wait
+  writeEngineStatus({
+    ...baseMeta,
+    state: "healing",
+    category: "diagnosing",
+    diagnosis: "Issue detected. Inspecting stack trace and preparing an automatic fix…",
+    fixSummary: "",
+    userActionRequired: "",
+  });
+  pushEngineStatus("chore(self-heal): broadcasting healing status");
+
+  // 3. Diagnose and patch with Gemini
+  const codeSnippets = buildCodeSnippets(fileRefs);
+  let plan;
+  try {
+    plan = await diagnoseAndPatchWithGemini({ errorSummary, focal, tail, codeSnippets });
+  } catch (err) {
+    writeEngineStatus({
+      ...baseMeta,
+      state: "needs_user_action",
+      category: "ai_error",
+      diagnosis: summarizeError(err),
+      userActionRequired: "Auto-heal AI call failed. Check GitHub Actions logs for details.",
+    });
+    pushEngineStatus("chore(self-heal): AI diagnosis failed");
+    writeGhOutput("healed", "false");
+    console.error("[SELF-HEAL] AI diagnosis failed:", err);
+    process.exit(1);
+  }
+
+  if (!plan?.fixable || !Array.isArray(plan.edits) || plan.edits.length === 0) {
+    writeEngineStatus({
+      ...baseMeta,
+      state: "needs_user_action",
+      category: plan?.category || "unfixable",
+      diagnosis: plan?.diagnosis || errorSummary,
+      fixSummary: "",
+      userActionRequired:
+        plan?.userActionRequired || "Could not auto-patch this error safely. Check GitHub Actions logs.",
+    });
+    pushEngineStatus("chore(self-heal): report non-auto-fixable issue");
+    writeGhOutput("healed", "false");
+    console.log("[SELF-HEAL] Not auto-fixable:", plan?.diagnosis);
+    process.exit(2);
+  }
+
+  // 4. Apply edits
+  const modifiedFiles = [];
+  try {
+    for (const edit of plan.edits) {
+      const rel = String(edit.file || "").replace(/\\/g, "/");
+      if (!isAllowedEditPath(rel)) {
+        throw new Error(`Blocked edit outside allowed directories: ${rel}`);
+      }
+      const abs = path.join(WORKSPACE_ROOT, rel);
+      if (!fs.existsSync(abs)) {
+        throw new Error(`Target file does not exist: ${rel}`);
+      }
+      const original = fs.readFileSync(abs, "utf8");
+      if (!edit.target || !original.includes(edit.target)) {
+        throw new Error(`Target snippet not found verbatim in ${rel}`);
+      }
+      const updated = original.replace(edit.target, edit.replacement ?? "");
+      fs.writeFileSync(abs, updated, "utf8");
+      if (!modifiedFiles.includes(rel)) {
+        modifiedFiles.push(rel);
+      }
+    }
+
+    // 5. Verify syntax & types before committing
+    const check = verifyModifiedFiles(modifiedFiles);
+    if (!check.ok) {
+      throw new Error(check.reason);
+    }
+
+    // 6. Commit & push fix + healed_retrying status
+    writeEngineStatus({
+      ...baseMeta,
+      state: "healed_retrying",
+      category: plan.category || "code_bug",
+      diagnosis: plan.diagnosis || errorSummary,
+      fixSummary: plan.fixSummary || `Patched ${modifiedFiles.join(", ")}`,
+      userActionRequired: "",
+      fixedFiles: modifiedFiles,
+    });
+
+    const pushed = pushCodeFix(
+      modifiedFiles,
+      `fix(self-heal): ${(plan.fixSummary || errorSummary).slice(0, 72)}`
+    );
+
+    if (pushed.sha) {
+      writeEngineStatus({ commitSha: pushed.sha });
+    }
+
+    writeGhOutput("healed", "true");
+    console.log(`[SELF-HEAL] Applied & verified fix (${modifiedFiles.join(", ")}). Resuming engine...`);
+    process.exit(0);
+  } catch (applyErr) {
+    // Revert any partial edits so the repo stays clean
+    runGit(["checkout", "--", "automation/", ".github/"]);
+    writeEngineStatus({
+      ...baseMeta,
+      state: "needs_user_action",
+      category: "patch_failed",
+      diagnosis: `${plan?.diagnosis || errorSummary} (Patch verification failed: ${summarizeError(applyErr)})`,
+      fixSummary: "",
+      userActionRequired: "Auto-patch failed verification and was safely reverted. Check GitHub Actions logs.",
+      fixedFiles: [],
+    });
+    pushEngineStatus("chore(self-heal): patch verification failed");
+    writeGhOutput("healed", "false");
+    console.error("[SELF-HEAL] Patch rejected & reverted:", applyErr);
+    process.exit(1);
+  }
+}
+
+main();

@@ -1,0 +1,17 @@
+{
+  "state": "healthy",
+  "action": "",
+  "proposalId": "",
+  "runNumber": null,
+  "runId": null,
+  "attempt": 0,
+  "maxAttempts": 2,
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
+  "fixSummary": "",
+  "userActionRequired": "",
+  "fixedFiles": [],
+  "commitSha": "",
+  "updatedAt": ""
+}

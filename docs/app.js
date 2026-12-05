@@ -48,6 +48,7 @@ const state = {
   runs: [],
   activeRun: null,
   activeJobSteps: [],
+  engineStatus: null,
   activeTrack: loadActiveTrack(),
   pollTimer: null,
   toastTimer: null,
@@ -384,6 +385,17 @@ function updateLiveClocks() {
       state.activeTrack.status !== "completed" &&
       state.activeTrack.status !== "failed");
 
+  const bannerTextEl = document.getElementById("liveBannerText");
+  if (bannerTextEl) {
+    if (state.engineStatus?.state === "healing") {
+      bannerTextEl.textContent = "Issue found — auto-fixing backend, please wait…";
+    } else if (state.engineStatus?.state === "healed_retrying") {
+      bannerTextEl.textContent = "Backend fixed — resuming from where it left off…";
+    } else {
+      bannerTextEl.textContent = "Video generating…";
+    }
+  }
+
   navDot.classList.toggle("active", Boolean(isGeneratingNow));
   if (isGeneratingNow && state.currentPage !== "tracker") {
     banner.classList.remove("hidden");
@@ -629,16 +641,39 @@ function renderTracker() {
   let statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Starting…</span>`;
   let phaseHint = "Starting runner…";
 
+  const healStep = (state.activeJobSteps || []).find((s) =>
+    s.name.toLowerCase().includes("self-heal")
+  );
+  const resumeStep = (state.activeJobSteps || []).find((s) =>
+    s.name.toLowerCase().includes("resume qab engine")
+  );
+  const es = state.engineStatus;
+  const isHealingNow =
+    !isDone && (healStep?.status === "in_progress" || es?.state === "healing");
+  const isResumingAfterHeal =
+    !isDone && (resumeStep?.status === "in_progress" || es?.state === "healed_retrying");
+  const needsUserAction = isFailed && es?.state === "needs_user_action";
+
   if (isSuccess) {
     pct = 100;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:var(--mint-ink)">Done</span>`;
     phaseHint = `Finished in ${formatDuration(elapsedMs)}`;
+  } else if (isHealingNow) {
+    pct = 68;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--amber-soft, #fef3c7);color:var(--amber-ink, #92400e)">Auto-Healing…</span>`;
+    phaseHint = "Issue detected — fixing backend automatically, please wait…";
+  } else if (isResumingAfterHeal) {
+    pct = 78;
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:var(--mint-ink)">Resuming…</span>`;
+    phaseHint = "Backend fixed — continuing from where it left off…";
   } else if (isFailed) {
     pct = 100;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--crimson-soft);color:var(--crimson-ink)">Failed (${escapeHtml(
       displayRun.conclusion
     )})</span>`;
-    phaseHint = "Check GitHub logs for details.";
+    phaseHint = needsUserAction
+      ? es.userActionRequired || es.errorSummary || "Action required."
+      : es?.errorSummary || "Check GitHub logs for details.";
   } else if (displayRun?.status === "queued") {
     pct = 12;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--soft-2);color:var(--ink)">Queued</span>`;
@@ -710,6 +745,40 @@ function renderTracker() {
   const showCongrats = isSuccess;
   const isProposeTrack = track?.action === "propose";
 
+  let healAlertHtml = "";
+  if (isHealingNow) {
+    healAlertHtml = `
+      <div class="heal-alert heal-alert-warn">
+        <div class="heal-alert-title">Backend issue detected — auto-fixing, please wait…</div>
+        ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+        <div class="heal-alert-sub">The AI backend doctor is diagnosing and patching the code. Once verified, this run will automatically continue from where it left off.</div>
+      </div>
+    `;
+  } else if (isResumingAfterHeal) {
+    healAlertHtml = `
+      <div class="heal-alert heal-alert-ok">
+        <div class="heal-alert-title">Backend fixed — resuming from where it left off</div>
+        ${es?.fixSummary ? `<div class="heal-alert-sub"><strong>Fix applied:</strong> ${escapeHtml(es.fixSummary)}</div>` : ""}
+        ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+      </div>
+    `;
+  } else if (isFailed && (es?.errorSummary || es?.userActionRequired)) {
+    healAlertHtml = `
+      <div class="heal-alert heal-alert-err">
+        <div class="heal-alert-title">${needsUserAction ? "Action required" : "Backend error"}</div>
+        ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+        ${es?.userActionRequired ? `<div class="heal-alert-sub">${escapeHtml(es.userActionRequired)}</div>` : ""}
+      </div>
+    `;
+  } else if (isSuccess && es?.fixSummary) {
+    healAlertHtml = `
+      <div class="heal-alert heal-alert-ok">
+        <div class="heal-alert-title">Auto-healed &amp; completed</div>
+        <div class="heal-alert-sub">${escapeHtml(es.fixSummary)}</div>
+      </div>
+    `;
+  }
+
   body.innerHTML = `
     <div class="tracker-hero-card">
       <div class="tracker-top">
@@ -745,6 +814,8 @@ function renderTracker() {
         <span>${escapeHtml(phaseHint)}</span>
         <span class="mono">${pct}%</span>
       </div>
+
+      ${healAlertHtml}
 
       <div class="timeline-list">
         ${stepMetrics
@@ -876,6 +947,7 @@ async function refreshAll() {
     state.runs = [];
     state.activeRun = null;
     state.activeJobSteps = [];
+    state.engineStatus = null;
     renderHomeStats();
     renderStreamerPicker();
     renderProposals();
@@ -887,14 +959,21 @@ async function refreshAll() {
   }
 
   try {
-    const [proposalsFile, calendarFile, permissionsFile, runsRes] = await Promise.all([
+    const [proposalsFile, calendarFile, permissionsFile, engineStatusFile, runsRes] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/content-calendar.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/streamer-permissions.csv").catch(() => ({ text: "", sha: null })),
+      readRepoFile("_ops/engine-status.json").catch(() => ({ text: "null", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=10`).catch(() => ({
         workflow_runs: [],
       })),
     ]);
+
+    try {
+      state.engineStatus = JSON.parse(engineStatusFile.text || "null");
+    } catch {
+      state.engineStatus = null;
+    }
 
     const permRows = parseCalendarCsv(permissionsFile.text || "");
     const clearedNames = permRows
