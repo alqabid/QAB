@@ -1,5 +1,64 @@
 [
   {
+    "id": "prop_mxa50vfx_0e65",
+    "createdAt": "2026-12-05T08:15:27.789Z",
+    "status": "PENDING",
+    "format": "clip",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/45de82a7-fdc6-453b-bbd8-7ee7bc86996b/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TiredOnerousWeaselM4xHeh-qOowRznPLRS7V74p",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:TiredOnerousWeaselM4xHeh-qOowRznPLRS7V74p",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TiredOnerousWeaselM4xHeh-qOowRznPLRS7V74p",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "rave",
+      "viewCount": 325,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/45de82a7-fdc6-453b-bbd8-7ee7bc86996b/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split"
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Rakai vibing on stream! #shorts",
+      "hookHeadline": "RAKAI VIBING TO THE MUSIC",
+      "thumbKicker": "LIVE NOW",
+      "thumbHeadline": "RAKAI VIBES",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Close up of Rakai sitting at a desk dancing to music with neon lighting in the background.",
+      "thumbDesign": {
+        "posterTheme": "cyber-tall-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1E3A8A",
+        "accentColor": "#FFFFFF",
+        "topLine": "LIVE NOW",
+        "mainTitle": "RAKAI VIBES",
+        "bottomLine": "STREAM HIGHLIGHTS",
+        "sceneConcept": "Rakai streaming live at a desk with vibrant colorful lighting."
+      },
+      "introVoText": "Watch what Rakai does right here.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Catch Rakai live on Twitch! Original stream: rave. Credit: @2XRAKAI on Twitch. #shorts #rakai"
+    }
+  },
+  {
     "id": "prop_mxa3nkls_0c52",
     "createdAt": "2026-12-05T07:37:07.602Z",
     "status": "PUBLISHED",
