@@ -501,25 +501,30 @@ export async function analyzeClipWithAI(
     .map((p) => `${(p.startFrame / 30).toFixed(1)}s`)
     .join(", ");
 
-  const prompt = `You are a ruthless viral Shorts editor for QAB (@qabid1).
-Analyze this ${Math.round(durationSec)}s livestream clip and pick ONLY the genuinely exciting highlight window(s) from ANYWHERE in the clip (skip boring intros, dead air, walking around quietly, or filler).
+  const isCustomUrl = Boolean(candidate?.isCustomYouTubeUrl);
+  const prompt = `You are a creative, ruthless viral Shorts editor for QAB (@qabid1).
+Analyze this ${Math.round(durationSec)}s ${
+    isCustomUrl
+      ? "YouTube video segment (could be podcast, interview, gaming, vlog, documentary, debate, or comedy)"
+      : "livestream clip"
+  } and pick ONLY the genuinely gripping, funny, surprising, or insightful highlight window(s) from ANYWHERE in the clip (skip boring intros, dead air, or filler).
 
 Return strict JSON ONLY (no markdown fences):
 {
-  "interestScore": number 1-10 (be strict: <=5 if boring/repetitive/just music/low-stakes chatter; 7-10 if funny, chaotic, sporty, skilled, heated roast, or strong viral reaction),
+  "interestScore": number 1-10 (be strict: <=5 if boring/repetitive/low-stakes filler; 7-10 if funny, chaotic, insightful, bold claim, skilled, heated debate, or strong viral reaction),
   "vibeCategory": one of "comedy" | "sports" | "gaming" | "irl" | "roast" | "music",
-  "activitySummary": "3-7 lowercase words describing specifically what they are doing",
+  "activitySummary": "3-7 lowercase words describing specifically what is happening",
   "highlightWindows": [
     {"startSec": number, "endSec": number, "reason": "short label"}
   ]
 }
 Rules for highlightWindows:
 - Pick 1 to 3 non-overlapping windows inside [0, ${Math.round(durationSec * 10) / 10}], each >= 4.0s.
-- You do NOT have to start at 0s! Jump straight to where the action/joke/reaction builds and hits.
+- You do NOT have to start at 0s! Jump straight to where the hook, insight, action, joke, or reaction builds and lands.
 
-Streamer: ${candidate?.streamerName || "Streamer"}
+Creator / Streamer: ${candidate?.streamerName || "Creator"}
 Title: ${candidate?.title || ""}
-Audio Peak Moments: ${peaksText || "none"}
+${candidate?.sliceReason ? `Selected Peak Hint: ${candidate.sliceReason}\n` : ""}Audio Peak Moments: ${peaksText || "none"}
 Timestamped Transcript:
 ${formatTimestampedTranscript(transcript)}`;
 

@@ -471,25 +471,28 @@ async function generateGeminiClipDirection(
 
   try {
     const ai = new GoogleGenAI({ apiKey });
+    const isCustomUrl = Boolean(candidate?.isCustomYouTubeUrl);
     const gamingSceneRule = gameName
-      ? `\n- GAMING VISUAL RULE: Since ${candidate.streamerName} is playing "${gameName}", the "sceneConcept" MUST describe ${candidate.streamerName}'s exact real face reacting with emotion, wearing streetwear/gaming attire holding a sleek gaming controller/gamepad, facing/surrounded by the recognizable world, characters, or vehicles of "${gameName}". Prefer bold themes "cyber-tall-blue" or "sunset-3d-gold" or "blockbuster-impact".`
+      ? `\n- GAMING VISUAL RULE: Since ${candidate.streamerName} is playing "${gameName}", the "sceneConcept" MUST describe ${candidate.streamerName}'s exact real face reacting with emotion, wearing streetwear/gaming attire holding a sleek gaming controller/gamepad, facing/surrounded by the recognizable world, characters, or vehicles of "${gameName}".`
       : "";
-    const prompt = `You are the creative director for QAB (@qabid1), a viral faceless streamer entertainment YouTube Shorts channel.
+    const prompt = `You are the creative director for QAB (@qabid1), a viral YouTube Shorts channel turning the best moments from ${
+      isCustomUrl ? "YouTube videos, podcasts, vlogs, explainers, and creator clips" : "livestreams and creator clips"
+    } into high-retention dark-documentary Shorts.
 Strict accuracy rules:
-- Name ONLY the actual streamer in this clip (${candidate.streamerName}). NEVER mention, guess, or confuse them with any other creator not present in the transcript.
+- Name ONLY the actual creator/speaker in this clip (${candidate.streamerName}). NEVER invent or confuse them with any other creator not present in the transcript.
 - Stay 100% factual to the title and transcript below.${gamingSceneRule}
 
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
-- "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the clip
-- "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Do NOT spoil the punchline.
+- "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the most intriguing angle
+- "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Make viewers NEED to hear what happens next without spoiling the punchline.
 - "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that deserve yellow emphasis
-- "template": "split" (default for 16:9 gaming/stream/desk clips so viewers get clean top+bottom framing) or "irl" (only for close-up IRL outdoor/single-frame shots)
-- "needsMusic": boolean (true if subtle background hip-hop/tension beat will elevate energy; false if clip already has heavy music or chaotic loud screaming)
-- "thumbKicker": string, 1-2 UPPERCASE lead-in words above the headline (e.g. "WATCHING", "LIVE NOW", "${candidate.streamerName.toUpperCase()}")
+- "template": "split" (default for 16:9 horizontal video so viewers get clean top+bottom framing) or "irl" (only for close-up vertical/single-frame shots)
+- "needsMusic": boolean (true if subtle dark tension/hip-hop beat will elevate energy; false if clip already has heavy music or chaotic loud screaming)
+- "thumbKicker": string, 1-2 UPPERCASE lead-in words above the headline (e.g. "${candidate.streamerName.toUpperCase()}")
 - "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing what happened
-- "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH FULL CLIP")
-- "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props (e.g. holding a gamepad if gaming), and world background matching "${gameName || candidate.title}" (no text)
-- "thumbDesign": object matching a theatrical streamer poster:
+- "thumbPill": string, 2-3 UPPERCASE words (e.g. "WATCH FULL CLIP")
+- "thumbScenePrompt": string, 1 vivid sentence describing dark documentary studio lighting, generated outfit/pose, and thematic props matching "${gameName || candidate.title}" (no text)
+- "thumbDesign": object matching a dark documentary viral Shorts thumbnail:
   {
     "posterTheme": one of "dark-doc-top" | "dark-doc-bottom",
     "primaryColor": hex "#RRGGBB" ("#95F61A" neon lime for dark-doc-top, "#FACC15" gold for dark-doc-bottom),

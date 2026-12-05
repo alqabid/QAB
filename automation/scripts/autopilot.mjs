@@ -64,9 +64,13 @@ const isDryRun = argv.includes("--dry-run") || isDemo;
 const formatFlag = argv.find((a) => a.startsWith("--format="));
 const proposalFlag = argv.find((a) => a.startsWith("--proposal-id="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
+const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
+const targetYoutubeUrl = (
+  youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+).trim();
 const proposalIdArg = (
   proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
 ).trim();
@@ -1038,12 +1042,12 @@ async function main() {
       newsCandidates = demo.newsCandidates;
     } else {
       const scoutArgs =
-        requestedFormat === "comparison" && targetStreamers.length === 1
+        !targetYoutubeUrl && requestedFormat === "comparison" && targetStreamers.length === 1
           ? {}
-          : { targetStreamers };
+          : { targetStreamers, targetYoutubeUrl };
       const [clipScout, newsScout] = await Promise.all([
         findClipCandidates(scoutArgs),
-        findNewsCandidates(),
+        targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
       ]);
 
       if (clipScout.clearedCount === 0 && clipScout.candidates.length === 0) {
@@ -1131,7 +1135,9 @@ async function main() {
       if (approvedProposal) {
         job = await buildJobFromProposal(approvedProposal, tempRoot);
       } else {
-        const targetFormat = chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
+        const targetFormat = targetYoutubeUrl
+          ? "clip"
+          : chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
 
         if (targetFormat === "news") {
           while (newsIndex < newsCandidates.length) {

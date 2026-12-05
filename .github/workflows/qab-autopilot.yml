@@ -37,6 +37,11 @@ on:
         required: false
         default: ""
         type: string
+      youtube_url:
+        description: "Optional YouTube video or Shorts URL to find & clip highlights from"
+        required: false
+        default: ""
+        type: string
       proposal_id:
         description: "Approved Proposal ID (used with publish-proposal)"
         required: false
@@ -134,6 +139,7 @@ jobs:
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
+          TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}

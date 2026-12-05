@@ -49,9 +49,13 @@ const shouldWriteDemo = argv.includes("--write");
 const formatFlag = argv.find((a) => a.startsWith("--format="));
 const countFlag = argv.find((a) => a.startsWith("--count="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
+const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
+const targetYoutubeUrl = (
+  youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+).trim();
 
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
@@ -294,12 +298,12 @@ async function main() {
       ];
     } else {
       const scoutArgs =
-        requestedFormat === "comparison" && targetStreamers.length === 1
+        !targetYoutubeUrl && requestedFormat === "comparison" && targetStreamers.length === 1
           ? {}
-          : { targetStreamers };
+          : { targetStreamers, targetYoutubeUrl };
       const [clipScout, newsScout] = await Promise.all([
         findClipCandidates(scoutArgs),
-        findNewsCandidates(),
+        targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
       ]);
       clipCandidates = clipScout.candidates;
       if (targetStreamers.length > 0) {
@@ -322,8 +326,9 @@ async function main() {
       isDemo ? [] : existingProposals
     );
 
-    const desiredFormats =
-      requestedFormat === "auto"
+    const desiredFormats = targetYoutubeUrl
+      ? Array(Math.max(1, targetCount)).fill("clip")
+      : requestedFormat === "auto"
         ? ["clip", "news", "comparison"]
         : Array(targetCount).fill(requestedFormat);
 
@@ -620,8 +625,9 @@ async function main() {
       .map((p) => {
         if (
           p.status === "PENDING" &&
-          targetStreamers.length > 0 &&
-          !matchesTargetStreamer(p.streamerName || "", targetStreamers)
+          (targetYoutubeUrl ||
+            (targetStreamers.length > 0 &&
+              !matchesTargetStreamer(p.streamerName || "", targetStreamers)))
         ) {
           return { ...p, status: "SUPERSEDED", supersededAt: new Date().toISOString() };
         }

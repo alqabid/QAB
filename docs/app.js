@@ -27,6 +27,7 @@ const state = {
   selectedFormat: "auto",
   selectedStreamers: [],
   customStreamer: "",
+  youtubeUrl: "",
   streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
   serverConfigured: true,
@@ -1279,24 +1280,35 @@ function bindEvents() {
     });
   }
 
+  const youtubeUrlInput = document.getElementById("youtubeUrlInput");
+  if (youtubeUrlInput) {
+    youtubeUrlInput.addEventListener("input", () => {
+      state.youtubeUrl = youtubeUrlInput.value;
+    });
+  }
+
   document.getElementById("scoutProposeBtn").addEventListener("click", async () => {
     const btn = document.getElementById("scoutProposeBtn");
     btn.disabled = true;
     const streamerInput = getSelectedStreamerInput();
+    const youtubeUrl = state.youtubeUrl.trim();
     try {
       const ok = await triggerWorkflow({
         action: "propose",
-        format: state.selectedFormat,
+        format: youtubeUrl ? "clip" : state.selectedFormat,
         max_posts: "1",
-        streamer: streamerInput,
+        streamer: youtubeUrl ? "" : streamerInput,
+        youtube_url: youtubeUrl,
       });
       if (ok) {
         saveActiveTrack({
           id: `trk_${Date.now()}`,
           action: "propose",
-          format: state.selectedFormat,
-          title: `Finding ${state.selectedFormat.toUpperCase()} Clips`,
-          streamerName: streamerInput || "Twitch & News",
+          format: youtubeUrl ? "clip" : state.selectedFormat,
+          title: youtubeUrl
+            ? "Clipping YouTube Video"
+            : `Finding ${state.selectedFormat.toUpperCase()} Clips`,
+          streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "Twitch & News",
           proposalId: "",
           dispatchedAtMs: Date.now(),
           matchedRunId: null,
@@ -1320,20 +1332,24 @@ function bindEvents() {
     const btn = document.getElementById("quickPublishBtn");
     btn.disabled = true;
     const streamerInput = getSelectedStreamerInput();
+    const youtubeUrl = state.youtubeUrl.trim();
     try {
       const ok = await triggerWorkflow({
         action: "live",
-        format: state.selectedFormat,
+        format: youtubeUrl ? "clip" : state.selectedFormat,
         max_posts: "1",
-        streamer: streamerInput,
+        streamer: youtubeUrl ? "" : streamerInput,
+        youtube_url: youtubeUrl,
       });
       if (ok) {
         saveActiveTrack({
           id: `trk_${Date.now()}`,
           action: "live",
-          format: state.selectedFormat,
-          title: `Direct Publish (${state.selectedFormat.toUpperCase()})`,
-          streamerName: streamerInput || "@qabid1",
+          format: youtubeUrl ? "clip" : state.selectedFormat,
+          title: youtubeUrl
+            ? "Direct Publish (YouTube Link)"
+            : `Direct Publish (${state.selectedFormat.toUpperCase()})`,
+          streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "@qabid1",
           proposalId: "",
           dispatchedAtMs: Date.now(),
           matchedRunId: null,
@@ -1365,8 +1381,11 @@ async function handleFullReset(triggerBtn) {
     state.selectedFormat = "auto";
     state.selectedStreamers = [];
     state.customStreamer = "";
+    state.youtubeUrl = "";
     const customInput = document.getElementById("customStreamerInput");
     if (customInput) customInput.value = "";
+    const ytInput = document.getElementById("youtubeUrlInput");
+    if (ytInput) ytInput.value = "";
     document.querySelectorAll(".cat-card").forEach((c) => {
       c.classList.toggle("selected", c.dataset.format === "auto");
     });
