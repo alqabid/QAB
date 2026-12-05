@@ -40,6 +40,7 @@ import {
 import {
   directComparisonShort,
   directNewsShort,
+  directRankingShort,
   directShort,
 } from "./direct.mjs";
 
@@ -50,11 +51,15 @@ const formatFlag = argv.find((a) => a.startsWith("--format="));
 const countFlag = argv.find((a) => a.startsWith("--count="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
 const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
+const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
 const targetYoutubeUrl = (
   youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+).trim();
+const rankingTopic = (
+  rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
 ).trim();
 
 const requestedFormatRaw = (
@@ -62,7 +67,7 @@ const requestedFormatRaw = (
 )
   .trim()
   .toLowerCase();
-const requestedFormat = ["auto", "clip", "comparison", "news"].includes(
+const requestedFormat = ["auto", "clip", "comparison", "news", "ranking"].includes(
   requestedFormatRaw
 )
   ? requestedFormatRaw
@@ -332,11 +337,14 @@ async function main() {
       isDemo ? [] : existingProposals
     );
 
-    const desiredFormats = targetYoutubeUrl
-      ? Array(Math.max(1, targetCount)).fill("clip")
-      : requestedFormat === "auto"
-        ? ["clip", "news", "comparison"]
-        : Array(targetCount).fill(requestedFormat);
+    const desiredFormats =
+      requestedFormat === "ranking"
+        ? Array(Math.max(1, targetCount)).fill("ranking")
+        : targetYoutubeUrl
+          ? Array(Math.max(1, targetCount)).fill("clip")
+          : requestedFormat === "auto"
+            ? ["clip", "news", "comparison"]
+            : Array(targetCount).fill(requestedFormat);
 
     const verifiedPool = [];
     const consumedClipIds = new Set();
@@ -518,6 +526,79 @@ async function main() {
           continue;
         }
         console.log("[PROPOSE] Not enough thematically matching distinct streamers for comparison slot.");
+      }
+
+      if (fmt === "ranking") {
+        let unused = getUnusedPool();
+        while (unused.length < 3) {
+          const next = await verifyNextFromCandidates();
+          if (!next) break;
+          unused = getUnusedPool();
+        }
+        if (unused.length >= 2) {
+          const picked = unused
+            .slice(0, 3)
+            .sort((a, b) => (a.curation?.interestScore || 6) - (b.curation?.interestScore || 6));
+          for (const item of picked) consumedClipIds.add(item.candidate.clipId);
+          const rankedItems = picked.map((item, idx) => ({
+            candidate: item.candidate,
+            transcript: item.transcript,
+            activitySummary: item.curation?.activitySummary || "",
+            rank: picked.length - idx,
+          }));
+          const dir = await directRankingShort(rankedItems, tempRoot, {
+            skipVoSynthesis: true,
+            rankingTopic,
+          });
+          const lead = picked[picked.length - 1];
+          const extra = picked.slice(0, -1);
+          const rankingItems = picked
+            .map((p, idx) => ({
+              rank: picked.length - idx,
+              label: dir.rankLabels?.[idx] || p.candidate.streamerName.toUpperCase(),
+            }))
+            .sort((a, b) => a.rank - b.rank);
+          newProposals.push({
+            id: makeProposalId(),
+            createdAt: new Date().toISOString(),
+            status: "PENDING",
+            format: "ranking",
+            rankingTopic,
+            streamerName: lead.candidate.streamerName,
+            secondaryStreamerName: null,
+            footageStreamers: Array.from(new Set(picked.map((p) => p.candidate.streamerName))),
+            authenticityVerified: true,
+            previewImageUrl: lead.candidate.thumbnailUrl || "",
+            secondaryPreviewImageUrl: "",
+            sourceUrl: lead.candidate.sourceUrl || "",
+            secondarySourceUrl: "",
+            candidate: lead.candidate,
+            rankingExtraCandidates: extra.map((e) => e.candidate),
+            secondaryCandidate: null,
+            brollCandidates: [],
+            plan: {
+              youtubeTitle: dir.youtubeTitle,
+              hookHeadline: dir.hookHeadline,
+              rankingTitle: dir.rankingTitle,
+              rankingItems,
+              rankHighlightWindows: picked.map((p) => p.curation?.highlightWindows || []),
+              thumbKicker: dir.thumbKicker,
+              thumbHeadline: dir.thumbHeadlineText || dir.hookHeadline,
+              thumbPill: dir.thumbPill,
+              thumbScenePrompt: dir.thumbScenePrompt,
+              thumbDesign: dir.thumbDesign,
+              introVoText: dir.introVoText,
+              bridgeVoText: "",
+              outroVoText: "",
+              newsScript: "",
+              template: "split",
+              needsMusic: true,
+              youtubeDescription: dir.youtubeDescription,
+            },
+          });
+          continue;
+        }
+        console.log("[PROPOSE] Fewer than 2 verified clips available for ranking slot.");
       }
 
       if (fmt === "clip") {

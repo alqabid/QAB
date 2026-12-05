@@ -22,7 +22,7 @@ export interface ZoomPulse {
 
 export type StreamPlatform = "TWITCH" | "KICK" | "YOUTUBE" | "NEWS";
 export type ShortTemplate = "split" | "irl";
-export type ShortFormat = "clip" | "comparison" | "news";
+export type ShortFormat = "clip" | "comparison" | "news" | "ranking";
 export type SegmentLayout = "full" | "split" | "dual-split";
 export type SegmentKind = "vo-intro" | "clip" | "vo-bridge" | "vo-outro" | "news-broll";
 
@@ -46,6 +46,8 @@ export type TimelineSegment = {
   faceFocus?: [number, number];
   sourceWidth?: number;
   sourceHeight?: number;
+  rankNumber?: number;
+  rankLabel?: string;
 };
 
 export type ShortJobProps = {
@@ -71,6 +73,8 @@ export type ShortJobProps = {
   musicBaseVolume?: number;
   continuousVoSrc?: string;
   globalCaptions?: CaptionPage[];
+  rankingTitle?: string;
+  rankingItems?: Array<{ rank: number; label: string }>;
 };
 
 export type ThumbHeadlineWord = {

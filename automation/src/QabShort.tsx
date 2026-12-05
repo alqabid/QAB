@@ -432,11 +432,18 @@ export const QabShort: React.FC<ShortJobProps> = ({
   musicBaseVolume = 0.09,
   continuousVoSrc,
   globalCaptions = [],
+  rankingTitle,
+  rankingItems = [],
 }) => {
   loadBrandFonts();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentMs = (frame / fps) * 1000;
+
+  const activeSegNow = (segments && segments.length > 0 ? segments : []).find(
+    (s) => frame >= s.startFrame && frame < s.startFrame + s.durationFrames
+  );
+  const currentRank = activeSegNow?.rankNumber ?? null;
 
   const activeSegments: TimelineSegment[] =
     segments && segments.length > 0
@@ -524,6 +531,89 @@ export const QabShort: React.FC<ShortJobProps> = ({
           fps={fps}
           topPx={860}
         />
+      ) : null}
+
+      {rankingItems.length > 0 ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 96,
+            left: 34,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            zIndex: 40,
+            pointerEvents: "none",
+            maxWidth: 460,
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "#EF1A1A",
+              color: "#FFFFFF",
+              padding: "6px 14px",
+              borderRadius: 10,
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontSize: 22,
+              fontWeight: 900,
+              letterSpacing: "0.04em",
+              width: "fit-content",
+              boxShadow: "0 6px 18px rgba(0,0,0,0.65)",
+            }}
+          >
+            {rankingTitle || "TOP 3 RANKING"}
+          </div>
+          {rankingItems.map((item) => {
+            const isCurrent = currentRank === item.rank;
+            const isRevealed = currentRank !== null && currentRank <= item.rank;
+            return (
+              <div
+                key={`rank-${item.rank}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "6px 12px",
+                  borderRadius: 10,
+                  backgroundColor: isCurrent
+                    ? "rgba(250, 204, 21, 0.95)"
+                    : "rgba(10, 12, 16, 0.78)",
+                  border: isCurrent
+                    ? "2px solid #FFFFFF"
+                    : "1px solid rgba(255,255,255,0.16)",
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.55)",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "'Archivo Black', sans-serif",
+                    fontSize: 22,
+                    fontWeight: 900,
+                    color: isCurrent ? "#090A0D" : "#FACC15",
+                    minWidth: 32,
+                  }}
+                >
+                  #{item.rank}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: 19,
+                    fontWeight: 800,
+                    color: isCurrent ? "#090A0D" : "#FFFFFF",
+                    letterSpacing: "0.02em",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    maxWidth: 360,
+                  }}
+                >
+                  {isRevealed ? item.label : "???"}
+                </span>
+              </div>
+            );
+          })}
+        </div>
       ) : null}
     </AbsoluteFill>
   );

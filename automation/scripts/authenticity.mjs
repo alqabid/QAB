@@ -258,6 +258,20 @@ export function assertJobAuthentic(job) {
         `Authenticity check failed: comparison paired ${job.candidate.streamerName} with themselves.`
       );
     }
+  } else if (job.format === "ranking") {
+    const allowed = [
+      job.candidate.streamerName,
+      ...(job.rankingExtraCandidates || []).map((c) => c.streamerName),
+    ].filter(Boolean);
+    const dirCheck = validateDirectionAuthenticity({
+      format: "clip",
+      allowedStreamers: allowed,
+      sourceText: `${job.candidate.title || ""} ${job.sourceTranscriptText || ""}`,
+      direction: job.direction || {},
+    });
+    if (!dirCheck.ok) {
+      throw new Error(`Authenticity check blocked RANKING: ${dirCheck.reasons.join("; ")}`);
+    }
   } else {
     const allowed = [job.candidate.streamerName];
     const dirCheck = validateDirectionAuthenticity({

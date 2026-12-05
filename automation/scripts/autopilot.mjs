@@ -48,6 +48,7 @@ import {
   buildCaptionPages,
   directComparisonShort,
   directNewsShort,
+  directRankingShort,
   directShort,
 } from "./direct.mjs";
 import { renderShortProject } from "./render-short.mjs";
@@ -56,7 +57,7 @@ import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mj
 
 const FPS = 30;
 const MAX_SHORT_FRAMES = 58 * FPS;
-const ROTATION_SEQUENCE = ["clip", "news", "clip", "comparison"];
+const ROTATION_SEQUENCE = ["clip", "news", "ranking", "comparison"];
 
 const argv = process.argv.slice(2);
 const isDemo = argv.includes("--demo");
@@ -65,11 +66,15 @@ const formatFlag = argv.find((a) => a.startsWith("--format="));
 const proposalFlag = argv.find((a) => a.startsWith("--proposal-id="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
 const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
+const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
 const targetYoutubeUrl = (
   youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+).trim();
+const rankingTopic = (
+  rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
 ).trim();
 const proposalIdArg = (
   proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
@@ -82,7 +87,7 @@ const requestedFormatRaw = (
 )
   .trim()
   .toLowerCase();
-const requestedFormat = ["auto", "clip", "comparison", "news"].includes(
+const requestedFormat = ["auto", "clip", "comparison", "news", "ranking"].includes(
   requestedFormatRaw
 )
   ? requestedFormatRaw
@@ -937,6 +942,154 @@ async function buildNewsJob(newsItem, brollList, tempRoot, planOverrides = null)
   };
 }
 
+async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
+  const count = rankedPrepared.length;
+  const lead = rankedPrepared[count - 1];
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const randSuffix = Math.random().toString(36).slice(2, 6);
+  const projectId = `${dateStr}_ranking_${toKebab(lead.candidate.streamerName)}_${randSuffix}`;
+  const jobWorkDir = path.join(tempRoot, projectId);
+  fs.mkdirSync(jobWorkDir, { recursive: true });
+
+  const rankedItems = rankedPrepared.map((p, idx) => ({
+    candidate: p.candidate,
+    transcript: p.transcript,
+    activitySummary: p.curation?.activitySummary || "",
+    rank: count - idx,
+  }));
+
+  const direction = await directRankingShort(rankedItems, jobWorkDir, {
+    planOverrides,
+    rankingTopic: planOverrides?.rankingTopic || rankingTopic,
+  });
+
+  const mediaFiles = {};
+  const segments = [];
+  const whooshFrames = [];
+  let cursor = 0;
+
+  if (direction.voResult?.filePath && fs.existsSync(direction.voResult.filePath)) {
+    mediaFiles["intro-vo.mp3"] = direction.voResult.filePath;
+    const introFrames = Math.max(45, Math.ceil((direction.voResult.durationSec + 0.22) * FPS));
+    mediaFiles["source-0.mp4"] = lead.compatPath;
+    segments.push({
+      id: "rank-intro",
+      kind: "vo-intro",
+      startFrame: 0,
+      durationFrames: introFrames,
+      layout: "full",
+      videoSrc: `work/${projectId}/source-0.mp4`,
+      videoStartFromFrame: 0,
+      videoVolume: 0.06,
+      voSrc: `work/${projectId}/intro-vo.mp3`,
+      captions: direction.voResult.captions || [],
+      zoomPulses: [],
+      transitionIn: "none",
+    });
+    cursor = introFrames;
+    whooshFrames.push(cursor);
+  }
+
+  const perClipMaxSec = Math.max(10, Math.floor((54 - cursor / FPS) / count));
+  const rankingItems =
+    planOverrides?.rankingItems ||
+    rankedPrepared
+      .map((p, idx) => ({
+        rank: count - idx,
+        label: direction.rankLabels?.[idx] || p.candidate.streamerName.toUpperCase(),
+      }))
+      .sort((a, b) => a.rank - b.rank);
+
+  for (let i = 0; i < count; i++) {
+    const prep = rankedPrepared[i];
+    const rankNum = count - i;
+    const relName = `source-${i}.mp4`;
+    mediaFiles[relName] = prep.compatPath;
+    const rawWin =
+      planOverrides?.rankHighlightWindows?.[i] || prep.curation?.highlightWindows;
+    const wins = sanitizeHighlightWindows(rawWin, prep.durationSec, perClipMaxSec);
+    const win = wins[0] || { startSec: 0, endSec: Math.min(prep.durationSec, perClipMaxSec) };
+    const durFrames = Math.max(4 * FPS, Math.round((win.endSec - win.startSec) * FPS));
+    const remaining = MAX_SHORT_FRAMES - cursor;
+    if (remaining < 3 * FPS) break;
+    const segFrames = Math.min(durFrames, remaining);
+    const startMs = win.startSec * 1000;
+    const endMs = startMs + (segFrames / FPS) * 1000;
+    const rankLabel =
+      rankingItems.find((r) => r.rank === rankNum)?.label ||
+      prep.candidate.streamerName.toUpperCase();
+
+    if (cursor > 0 && whooshFrames[whooshFrames.length - 1] !== cursor) {
+      whooshFrames.push(cursor);
+    }
+
+    segments.push({
+      id: `rank-${rankNum}`,
+      kind: "clip",
+      startFrame: cursor,
+      durationFrames: segFrames,
+      layout: prep.streamLayout?.recommendedLayout || "split",
+      videoSrc: `work/${projectId}/${relName}`,
+      videoStartFromFrame: Math.round(win.startSec * FPS),
+      videoVolume: 1.0,
+      captions: shiftAndTrimCaptions(
+        buildCaptionPages(prep.transcript?.words || [], direction.crimsonWords || []),
+        startMs,
+        endMs
+      ),
+      zoomPulses: shiftAndTrimPulses(prep.zoomPulses, Math.round(win.startSec * FPS), segFrames),
+      transitionIn: "whip",
+      rankNumber: rankNum,
+      rankLabel,
+      facecamBox: prep.streamLayout?.facecamBox || undefined,
+      gameFocusBox: prep.streamLayout?.gameFocusBox || undefined,
+      faceFocus: prep.streamLayout?.faceFocus || undefined,
+      sourceWidth: prep.streamLayout?.sourceWidth,
+      sourceHeight: prep.streamLayout?.sourceHeight,
+    });
+    cursor += segFrames;
+  }
+
+  const musicFile = path.join(PATHS.automation, "public", "audio", "bg-beat.mp3");
+  const hasMusic = fs.existsSync(musicFile);
+  const totalFrames = Math.max(5 * FPS, Math.min(MAX_SHORT_FRAMES, cursor));
+
+  return {
+    projectId,
+    format: "ranking",
+    candidate: lead.candidate,
+    rankingExtraCandidates: rankedPrepared.slice(0, -1).map((p) => p.candidate),
+    sourceTranscriptText: rankedPrepared.map((p) => p.transcript?.fullTranscript || "").join(" "),
+    direction,
+    peakFrame: Math.round(totalFrames * 0.65),
+    zoomPulses: lead.zoomPulses,
+    videoPath: lead.compatPath,
+    mediaFiles,
+    props: {
+      projectId,
+      format: "ranking",
+      videoSrc: `work/${projectId}/source-${count - 1}.mp4`,
+      durationInFrames: totalFrames,
+      fps: FPS,
+      template: "split",
+      brandName: tokens.brand.displayName,
+      brandHandle: tokens.channel.handle,
+      streamerHandle: lead.candidate.streamerHandle,
+      platform: lead.candidate.platform,
+      hookSublabel: direction.rankingTitle || "TOP 3 RANKING",
+      hookHeadline: direction.hookHeadline,
+      captions: [],
+      zoomPulses: lead.zoomPulses,
+      segments,
+      whooshFrames,
+      musicSrc: hasMusic ? "audio/bg-beat.mp3" : undefined,
+      musicBaseVolume: 0.08,
+      rankingTitle: planOverrides?.rankingTitle || direction.rankingTitle || "TOP 3 RANKING",
+      rankingItems,
+    },
+  };
+}
+
 async function buildJobFromProposal(proposal, tempRoot) {
   const mergedPlan = { ...(proposal.plan || {}) };
   if (overrideTitle) mergedPlan.youtubeTitle = overrideTitle;
@@ -971,6 +1124,27 @@ async function buildJobFromProposal(proposal, tempRoot) {
       preparedBroll.push(await prepareBrollClip(brollSources[i], tempRoot, `prop-broll-${i}`));
     }
     return buildNewsJob(proposal.candidate, preparedBroll, tempRoot, mergedPlan);
+  }
+
+  if (proposal.format === "ranking") {
+    const sources = [
+      ...(Array.isArray(proposal.rankingExtraCandidates) ? proposal.rankingExtraCandidates : []),
+      proposal.candidate,
+    ].filter(Boolean);
+    const prepped = [];
+    for (let i = 0; i < sources.length; i++) {
+      const p = await prepareAudibleClip(sources[i], tempRoot, `prop-rank-${i}`, {
+        skipInterestFilter: true,
+      });
+      if (p) prepped.push(p);
+    }
+    if (prepped.length < 2) {
+      throw new Error(`Ranking proposal ${proposal.id} clips did not pass audio/speech check.`);
+    }
+    return buildRankingJob(prepped, tempRoot, {
+      ...mergedPlan,
+      rankingTopic: proposal.rankingTopic || mergedPlan.rankingTopic,
+    });
   }
 
   if (proposal.format === "comparison") {
@@ -1141,9 +1315,12 @@ async function main() {
       if (approvedProposal) {
         job = await buildJobFromProposal(approvedProposal, tempRoot);
       } else {
-        const targetFormat = targetYoutubeUrl
-          ? "clip"
-          : chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
+        const targetFormat =
+          requestedFormat === "ranking"
+            ? "ranking"
+            : targetYoutubeUrl
+              ? "clip"
+              : chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
 
         if (targetFormat === "news") {
           while (newsIndex < newsCandidates.length) {
@@ -1156,6 +1333,25 @@ async function main() {
           }
           if (!job) {
             console.log("[AUTOPILOT] No fresh news + authentic matching B-roll ready; falling back to CLIP format.");
+          }
+        }
+
+        if (!job && targetFormat === "ranking") {
+          const unusedPrepared = () =>
+            preparedPool.filter((p) => !consumedClipIds.has(p.candidate.clipId));
+          while (unusedPrepared().length < 3) {
+            const next = await nextAudibleClip();
+            if (!next) break;
+          }
+          const pool = unusedPrepared();
+          if (pool.length >= 2) {
+            const picked = pool
+              .slice(0, 3)
+              .sort((a, b) => (a.curation?.interestScore || 6) - (b.curation?.interestScore || 6));
+            for (const p of picked) consumedClipIds.add(p.candidate.clipId);
+            job = await buildRankingJob(picked, tempRoot);
+          } else {
+            console.log("[AUTOPILOT] Fewer than 2 clips ready for RANKING; falling back to CLIP.");
           }
         }
 

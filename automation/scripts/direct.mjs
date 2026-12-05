@@ -992,3 +992,146 @@ Snippet: ${newsItem.summary || "(none)"}`;
     musicTrack: pickCustomMusicTrack(),
   };
 }
+
+export async function directRankingShort(rankedItems, workDir, options = {}) {
+  const {
+    skipVoSynthesis = false,
+    planOverrides = null,
+    rankingTopic = "",
+  } = options;
+
+  const topicClean = String(rankingTopic || "").trim() || "Wildest Moments";
+  const count = Math.max(2, rankedItems.length);
+  const lead = rankedItems[rankedItems.length - 1] || rankedItems[0];
+  const streamerNames = Array.from(
+    new Set(rankedItems.map((r) => r.candidate?.streamerName).filter(Boolean))
+  );
+  const credits = rankedItems
+    .map((r) => `${r.candidate?.streamerHandle || ""} on ${r.candidate?.platform || "TWITCH"}`.trim())
+    .filter(Boolean);
+
+  const fallbackTitle = `TOP ${count} ${topicClean.toUpperCase()}`.slice(0, 26);
+  const fallbackLabels = rankedItems.map((r, idx) => {
+    const words = String(r.activitySummary || r.candidate?.title || `MOMENT ${count - idx}`)
+      .replace(/[^\w\s-]/g, "")
+      .trim()
+      .toUpperCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 3);
+    return words.join(" ") || `PICK ${count - idx}`;
+  });
+
+  let dir = {
+    rankingTitle: fallbackTitle,
+    rankLabels: fallbackLabels,
+    hookHeadline: fallbackTitle,
+    introVoText: `Ranking the top ${count} ${topicClean.toLowerCase()} — wait for number one.`,
+    crimsonWords: ["TOP", "NUMBER", "ONE", "WAIT"],
+    thumbKicker: `TOP ${count}`,
+    thumbHeadlineText: topicClean.toUpperCase().slice(0, 22),
+    thumbHeadlineWords: buildThumbHeadlineWords(`TOP ${count} ${topicClean}`),
+    thumbPill: "WAIT FOR #1",
+    thumbScenePrompt: `Dark moody documentary countdown poster of ${lead?.candidate?.streamerName || "streamer"} reacting intensely`,
+    thumbDesign: buildFallbackThumbDesign({
+      format: "clip",
+      streamerName: `TOP ${count}`,
+      headline: topicClean,
+      kicker: lead?.candidate?.streamerName || "RANKING",
+      seed: `ranking-${topicClean}-${lead?.candidate?.clipId || ""}`,
+    }),
+    youtubeTitle: `Top ${count} ${topicClean} on Stream #shorts`.slice(0, 98),
+    youtubeDescription: `${fallbackTitle} featuring ${streamerNames.join(", ")}.\nCredits: ${credits.join(" | ")}\nSubscribe to QAB (${tokens.channel.handle}) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube`,
+    tags: ["shorts", "ranking", "top3", "streaming", "twitch", "youtube", "qab"],
+  };
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const itemsSummary = rankedItems
+        .map(
+          (r, i) =>
+            `Rank #${count - i}: Creator=${r.candidate?.streamerName}, Title="${r.candidate?.title}", Transcript="${(r.transcript?.fullTranscript || "").slice(0, 180)}"`
+        )
+        .join("\n");
+      const prompt = `You are the creative director for QAB (@qabid1), creating a viral Top ${count} Ranking YouTube Short.
+Category / Theme: ${topicClean}
+Featured Creators: ${streamerNames.join(", ")}
+
+Clips (ordered #${count} down to #1):
+${itemsSummary}
+
+Return strict JSON ONLY (no markdown fences):
+{
+  "rankingTitle": "ALL CAPS max 22 chars (e.g. TOP 3 FUNNY MOMENTS, TOP 3 DRIP CHECKS)",
+  "rankLabels": ["2-4 UPPERCASE words for #${count}", "...for #1"],
+  "hookHeadline": "ALL CAPS max 6 words",
+  "introVoText": "1 crisp curiosity-gap UK-narrator sentence (6-11 words, e.g. Ranking the top three funniest moments — wait for number one.)",
+  "crimsonWords": ["3-6 UPPERCASE keywords"],
+  "thumbDesign": {
+    "posterTheme": "dark-doc-top" or "dark-doc-bottom",
+    "primaryColor": "#95F61A" or "#FACC15",
+    "secondaryColor": "#050608",
+    "accentColor": "#FACC15" or "#EF1A1A",
+    "topLine": "TOP ${count}",
+    "mainTitle": "1-2 HUGE UPPERCASE words MAX 12 chars (e.g. FUNNIEST, DRIP CHECK, AWKWARD)",
+    "bottomLine": "WAIT FOR #1",
+    "sceneConcept": "vivid dark documentary studio pose for ${lead?.candidate?.streamerName || "creator"}"
+  },
+  "youtubeTitle": "catchy title <= 90 chars with #shorts",
+  "youtubeDescription": "1-2 sentence summary with creator credits (${credits.join(", ")}) and #shorts"
+}`;
+      const rawText = await callGeminiText(ai, prompt);
+      const parsed = JSON.parse(rawText.trim().replace(/^```json\s*|\s*```$/g, ""));
+      if (parsed.rankingTitle) {
+        dir.rankingTitle = String(parsed.rankingTitle).toUpperCase().slice(0, 26);
+      }
+      if (Array.isArray(parsed.rankLabels) && parsed.rankLabels.length === count) {
+        dir.rankLabels = parsed.rankLabels.map((l, idx) =>
+          String(l || fallbackLabels[idx]).toUpperCase().slice(0, 26)
+        );
+      }
+      if (parsed.hookHeadline) dir.hookHeadline = String(parsed.hookHeadline).toUpperCase().slice(0, 48);
+      if (parsed.introVoText) dir.introVoText = String(parsed.introVoText).trim();
+      if (Array.isArray(parsed.crimsonWords)) {
+        dir.crimsonWords = parsed.crimsonWords.map((w) => String(w).toUpperCase());
+      }
+      if (parsed.thumbDesign) {
+        dir.thumbDesign = dedupePosterCopy(parsed.thumbDesign, dir.thumbDesign);
+      }
+      if (parsed.youtubeTitle) dir.youtubeTitle = String(parsed.youtubeTitle).slice(0, 98);
+      if (parsed.youtubeDescription) dir.youtubeDescription = String(parsed.youtubeDescription);
+    } catch (err) {
+      console.warn("[DIRECT] Gemini ranking direction failed, using fallback:", err.message);
+    }
+  }
+
+  if (planOverrides?.voText) dir.introVoText = String(planOverrides.voText).trim();
+  if (planOverrides?.youtubeTitle) dir.youtubeTitle = String(planOverrides.youtubeTitle).slice(0, 98);
+  if (planOverrides?.thumbHeadline) {
+    dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
+    dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
+    if (dir.thumbDesign) {
+      dir.thumbDesign = {
+        ...dir.thumbDesign,
+        mainTitle: String(planOverrides.thumbHeadline).toUpperCase().slice(0, 20),
+      };
+    }
+  }
+
+  if (!skipVoSynthesis && process.env.ENABLE_INTRO_VO !== "false" && dir.introVoText) {
+    dir.voResult = await synthesizeVoWithCaptions(
+      dir.introVoText,
+      path.join(workDir, "intro-vo.mp3"),
+      workDir,
+      "ranking-intro",
+      dir.crimsonWords,
+      "+12%"
+    );
+  } else {
+    dir.voResult = null;
+  }
+
+  return dir;
+}

@@ -22,9 +22,21 @@ const DEFAULT_STREAMERS = [
   "Adin Ross",
 ];
 
+const RANKING_TOPICS = [
+  "",
+  "Funny Moments",
+  "Awkward Moments",
+  "Fashion & Drip",
+  "Gaming Moments",
+  "Girls & Rizz",
+  "Sports & Clutches",
+];
+
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
+  selectedRankingTopic: "",
+  customRankingTopic: "",
   selectedStreamers: [],
   customStreamer: "",
   youtubeUrl: "",
@@ -1233,6 +1245,43 @@ function renderStreamerPicker() {
         state.selectedStreamers = state.selectedStreamers[0] === val ? [] : [val];
       }
       renderStreamerPicker();
+      renderRankingTopicPicker();
+    });
+  });
+
+  const customRankingInput = document.getElementById("customRankingTopicInput");
+  if (customRankingInput) {
+    customRankingInput.addEventListener("input", () => {
+      state.customRankingTopic = customRankingInput.value;
+      renderRankingTopicPicker();
+    });
+  }
+}
+
+function getSelectedRankingTopic() {
+  return (state.customRankingTopic || state.selectedRankingTopic || "").trim();
+}
+
+function renderRankingTopicPicker() {
+  const wrap = document.getElementById("rankingTopicWrap");
+  const chipsEl = document.getElementById("rankingTopicChips");
+  if (!wrap || !chipsEl) return;
+
+  wrap.classList.toggle("hidden", state.selectedFormat !== "ranking");
+  const customActive = Boolean(state.customRankingTopic.trim());
+  chipsEl.innerHTML = RANKING_TOPICS.map((topic) => {
+    const label = topic || "Auto Pick";
+    const active = !customActive && state.selectedRankingTopic === topic;
+    return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-topic="${escapeHtml(topic)}">${escapeHtml(label)}</button>`;
+  }).join("");
+
+  chipsEl.querySelectorAll(".streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedRankingTopic = btn.dataset.topic || "";
+      state.customRankingTopic = "";
+      const inputEl = document.getElementById("customRankingTopicInput");
+      if (inputEl) inputEl.value = "";
+      renderRankingTopicPicker();
     });
   });
 }
@@ -1266,8 +1315,17 @@ function bindEvents() {
         state.selectedStreamers = state.selectedStreamers.slice(0, 1);
       }
       renderStreamerPicker();
+      renderRankingTopicPicker();
     });
   });
+
+  const customRankingInput = document.getElementById("customRankingTopicInput");
+  if (customRankingInput) {
+    customRankingInput.addEventListener("input", () => {
+      state.customRankingTopic = customRankingInput.value;
+      renderRankingTopicPicker();
+    });
+  }
 
   const customStreamerInput = document.getElementById("customStreamerInput");
   if (customStreamerInput) {
@@ -1390,22 +1448,27 @@ async function loadYouTubeUrlPreview(rawUrl) {
     btn.disabled = true;
     const streamerInput = getSelectedStreamerInput();
     const youtubeUrl = state.youtubeUrl.trim();
+    const rankingTopic = getSelectedRankingTopic();
     try {
       const ok = await triggerWorkflow({
         action: "propose",
-        format: youtubeUrl ? "clip" : state.selectedFormat,
+        format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
         max_posts: "1",
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
+        ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
       });
       if (ok) {
         saveActiveTrack({
           id: `trk_${Date.now()}`,
           action: "propose",
-          format: youtubeUrl ? "clip" : state.selectedFormat,
-          title: youtubeUrl
-            ? "Clipping YouTube Video"
-            : `Finding ${state.selectedFormat.toUpperCase()} Clips`,
+          format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+          title:
+            state.selectedFormat === "ranking"
+              ? `Building Top 3 Ranking${rankingTopic ? ` (${rankingTopic})` : ""}`
+              : youtubeUrl
+                ? "Clipping YouTube Video"
+                : `Finding ${state.selectedFormat.toUpperCase()} Clips`,
           streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "Twitch & News",
           proposalId: "",
           dispatchedAtMs: Date.now(),
@@ -1431,22 +1494,27 @@ async function loadYouTubeUrlPreview(rawUrl) {
     btn.disabled = true;
     const streamerInput = getSelectedStreamerInput();
     const youtubeUrl = state.youtubeUrl.trim();
+    const rankingTopic = getSelectedRankingTopic();
     try {
       const ok = await triggerWorkflow({
         action: "live",
-        format: youtubeUrl ? "clip" : state.selectedFormat,
+        format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
         max_posts: "1",
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
+        ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
       });
       if (ok) {
         saveActiveTrack({
           id: `trk_${Date.now()}`,
           action: "live",
-          format: youtubeUrl ? "clip" : state.selectedFormat,
-          title: youtubeUrl
-            ? "Direct Publish (YouTube Link)"
-            : `Direct Publish (${state.selectedFormat.toUpperCase()})`,
+          format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+          title:
+            state.selectedFormat === "ranking"
+              ? `Direct Publish Ranking${rankingTopic ? ` (${rankingTopic})` : ""}`
+              : youtubeUrl
+                ? "Direct Publish (YouTube Link)"
+                : `Direct Publish (${state.selectedFormat.toUpperCase()})`,
           streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "@qabid1",
           proposalId: "",
           dispatchedAtMs: Date.now(),
@@ -1477,9 +1545,13 @@ async function handleFullReset(triggerBtn) {
   try {
     saveActiveTrack(null);
     state.selectedFormat = "auto";
+    state.selectedRankingTopic = "";
+    state.customRankingTopic = "";
     state.selectedStreamers = [];
     state.customStreamer = "";
     state.youtubeUrl = "";
+    const customRankInput = document.getElementById("customRankingTopicInput");
+    if (customRankInput) customRankInput.value = "";
     const customInput = document.getElementById("customStreamerInput");
     if (customInput) customInput.value = "";
     const ytInput = document.getElementById("youtubeUrlInput");
@@ -1528,6 +1600,7 @@ async function handleFullReset(triggerBtn) {
     }
 
     renderStreamerPicker();
+    renderRankingTopicPicker();
     renderHomeStats();
     renderProposals();
     renderTracker();
@@ -1567,6 +1640,7 @@ async function init() {
   applyTheme(getCurrentTheme(), false);
   renderConnectionState();
   renderStreamerPicker();
+  renderRankingTopicPicker();
   bindEvents();
 
   const rawHash = window.location.hash || "";

@@ -231,6 +231,39 @@
                 <div class="cat-sub">Breaking headlines over stream footage.</div>
               </div>
             </button>
+
+            <button type="button" class="cat-card" data-format="ranking">
+              <span class="cat-icon-circle" style="background: var(--yt-red-soft); color: var(--yt-red)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <path d="M3 6h.01"></path>
+                  <path d="M3 12h.01"></path>
+                  <path d="M3 18h.01"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="cat-title">Ranking</div>
+                <div class="cat-sub">Top 3 countdown (funny, fashion, awkward, games…).</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="rankingTopicWrap" class="streamer-picker hidden">
+            <div class="streamer-picker-head">
+              <span class="streamer-picker-title">Ranking Category</span>
+              <span class="streamer-picker-hint">Pick what to rank #3 → #1</span>
+            </div>
+            <div id="rankingTopicChips" class="streamer-chips"></div>
+            <input
+              id="customRankingTopicInput"
+              type="text"
+              class="field-input streamer-input"
+              placeholder="Or type any ranking theme (e.g. Best Outfits, Wildest Roasts)"
+              autocomplete="off"
+              spellcheck="false"
+            />
           </div>
 
           <div id="streamerPickerWrap" class="streamer-picker">

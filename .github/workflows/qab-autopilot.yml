@@ -18,7 +18,7 @@ on:
           - dry-run
           - demo
       format:
-        description: "Content format (auto rotates clip/news/comparison)"
+        description: "Content format (auto rotates clip/news/comparison/ranking)"
         required: false
         default: "auto"
         type: choice
@@ -27,6 +27,12 @@ on:
           - clip
           - comparison
           - news
+          - ranking
+      ranking_topic:
+        description: "Optional ranking theme (e.g. Funny Moments, Awkward Moments, Fashion, Games, Girls)"
+        required: false
+        default: ""
+        type: string
       max_posts:
         description: "Max Shorts to process in this run"
         required: false
@@ -139,6 +145,7 @@ jobs:
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
+          RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
           TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
