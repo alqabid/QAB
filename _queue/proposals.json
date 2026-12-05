@@ -1,8 +1,164 @@
 [
   {
+    "id": "prop_mxaqh55z_713a",
+    "createdAt": "2026-12-05T18:15:58.823Z",
+    "status": "PENDING",
+    "format": "ranking",
+    "rankingTopic": "",
+    "streamerName": "Shank",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Shank"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7c9a5d3a-c6d7-4779-a251-703c1d4439a4/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/shanks_u/clip/HonestDarkMageSmoocherZ",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:HonestDarkMageSmoocherZ",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/shanks_u/clip/HonestDarkMageSmoocherZ",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2020-07-01T16:09:24Z",
+      "gameId": "493959",
+      "titleKey": "",
+      "streamerName": "Shank",
+      "streamerHandle": "@SHANK",
+      "platform": "TWITCH",
+      "title": "سحوورتي القويه",
+      "viewCount": 1337,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7c9a5d3a-c6d7-4779-a251-703c1d4439a4/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc24ed30-888a-4862-a1b6-ff6bf78878a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Red Dead Redemption II",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/493959_IGDB-1080x1440.jpg"
+    },
+    "rankingExtraCandidates": [
+      {
+        "clipId": "twitch:AbstruseRelentlessGrassRalpherZ",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shanks_u/clip/AbstruseRelentlessGrassRalpherZ",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2020-05-26T01:22:13Z",
+        "gameId": "493959",
+        "titleKey": "",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANK",
+        "platform": "TWITCH",
+        "title": "قلتش",
+        "viewCount": 3091,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bf2c3fdc-01ce-4835-b979-91ed2ec00ae6/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc24ed30-888a-4862-a1b6-ff6bf78878a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Red Dead Redemption II",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/493959_IGDB-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:ClearEsteemedRaisinJKanStyle-AUnKFWPGgWOD3zM7",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shanks_u/clip/ClearEsteemedRaisinJKanStyle-AUnKFWPGgWOD3zM7",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2022-01-28T18:48:19Z",
+        "gameId": "32982",
+        "titleKey": "",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANK",
+        "platform": "TWITCH",
+        "title": "فيلم رعب",
+        "viewCount": 1842,
+        "durationSec": 29.8,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2d29d19e-91b6-4aed-9bf2-f0d2b1831d49/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc24ed30-888a-4862-a1b6-ff6bf78878a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Grand Theft Auto V",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-1080x1440.jpg"
+      }
+    ],
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Top 3 Wildest Moments on Stream #shorts",
+      "hookHeadline": "TOP 3 WILDEST MOMENTS",
+      "rankingTitle": "TOP 3 WILDEST MOMENTS",
+      "rankingItems": [
+        {
+          "rank": 1,
+          "label": "LIVE STREAM REACTION"
+        },
+        {
+          "rank": 2,
+          "label": "LIVE STREAM REACTION"
+        },
+        {
+          "rank": 3,
+          "label": "LIVE STREAM REACTION"
+        }
+      ],
+      "rankHighlightWindows": [
+        [
+          {
+            "startSec": 10.5,
+            "endSec": 30.5,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 9.5,
+            "endSec": 29.5,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 5.5,
+            "endSec": 25.5,
+            "reason": "peak reaction"
+          }
+        ]
+      ],
+      "thumbKicker": "TOP 3",
+      "thumbHeadline": "WILDEST MOMENTS",
+      "thumbPill": "WAIT FOR #1",
+      "thumbScenePrompt": "Dark moody documentary countdown poster of Shank reacting intensely",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "SHANK",
+        "mainTitle": "MOMENTS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "STREAMER in a bespoke editorial portrait pose with warm rim lighting matching \"Wildest Moments\""
+      },
+      "introVoText": "Ranking the top 3 wildest moments — wait for number one.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": true,
+      "youtubeDescription": "TOP 3 WILDEST MOMENTS featuring Shank.\nCredits: @SHANK on TWITCH | @SHANK on TWITCH | @SHANK on TWITCH\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube"
+    }
+  },
+  {
     "id": "prop_mxapu91u_ad1c",
     "createdAt": "2026-12-05T17:58:10.771Z",
-    "status": "PENDING",
+    "status": "SUPERSEDED",
     "format": "ranking",
     "rankingTopic": "Funny Moments",
     "streamerName": "Duke Dennis",
@@ -155,7 +311,8 @@
       "template": "split",
       "needsMusic": true,
       "youtubeDescription": "TOP 3 FUNNY MOMENTS featuring Tota, Rakai, Duke Dennis.\nCredits: @TOTAAMC on TWITCH | @2XRAKAI on TWITCH | @DUKE on TWITCH\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube"
-    }
+    },
+    "supersededAt": "2026-12-05T18:15:58.823Z"
   },
   {
     "id": "prop_mxao72nk_fca4",
