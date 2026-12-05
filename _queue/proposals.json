@@ -1,5 +1,88 @@
 [
   {
+    "id": "prop_mx9o50qp_624a",
+    "createdAt": "2026-12-05T00:22:47.810Z",
+    "status": "PENDING",
+    "format": "news",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed",
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWFM5OWJLMklWV0hnSFZIejkyU2dVdDRqd0o1Q1NqMXlzdFd6R2EwSUhsbXhhSmpnVU95RkdISEdUX0NEdWRGd0VUcWhXUElYdy00bDNvNzc1R3dMTGg0OGpKUnNHUm01eW9lX2ZaN2p6RExPQzFzR2QwN0pkY1ZPbGxydE9CbjNoMWpkTGtxZktiNi1VY0FWTWlOSkpnRzRlSndkckQydGprQk5uUE1pbQ?oc=5",
+    "secondarySourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+    "candidate": {
+      "clipId": "news:70c8eb60427c",
+      "format": "news",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "matchedStreamers": [
+        "IShowSpeed"
+      ],
+      "platform": "NEWS",
+      "headline": "BTS and IShowSpeed? Streamer's Latest Confession Sparks Fan Buzz",
+      "title": "BTS and IShowSpeed? Streamer's Latest Confession Sparks Fan Buzz",
+      "sourceName": "NDTV Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWFM5OWJLMklWV0hnSFZIejkyU2dVdDRqd0o1Q1NqMXlzdFd6R2EwSUhsbXhhSmpnVU95RkdISEdUX0NEdWRGd0VUcWhXUElYdy00bDNvNzc1R3dMTGg0OGpKUnNHUm01eW9lX2ZaN2p6RExPQzFzR2QwN0pkY1ZPbGxydE9CbjNoMWpkTGtxZktiNi1VY0FWTWlOSkpnRzRlSndkckQydGprQk5uUE1pbQ?oc=5",
+      "pubDate": "Thu, 03 Dec 2026 12:46:18 GMT",
+      "pubTimestamp": 1796301978000,
+      "summary": "BTS and IShowSpeed? Streamer's Latest Confession Sparks Fan Buzz NDTV Sports",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": ""
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [
+      {
+        "clipId": "twitch:CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "speed mimicks a fan 🤣🤣",
+        "viewCount": 35,
+        "durationSec": 30.3,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split"
+      },
+      {
+        "clipId": "twitch:WittyTriumphantClintShazBotstix-H2CLoOOSvirqADfE",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/WittyTriumphantClintShazBotstix-H2CLoOOSvirqADfE",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "OMG 😳 the moment Ishowspeed hit 1M subscribe on Twitch",
+        "viewCount": 28,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/52c1a898-982f-48c1-8de8-0740ae9dee34/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split"
+      }
+    ],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Makes Major BTS Confession! #shorts",
+      "hookHeadline": "SPEED CONFESSES ABOUT BTS?!",
+      "thumbKicker": "VIRAL",
+      "thumbHeadline": "SPEED & BTS",
+      "thumbPill": "WATCH NOW",
+      "newsScript": "What is going on with IShowSpeed? According to NDTV Sports, the internet personality just made a major confession involving K-pop legends BTS, and fans are going wild online. This unexpected crossover has everyone talking across social media. Are you surprised by this massive connection, or saw it coming? Drop your thoughts in the comments below!",
+      "introVoText": "",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "IShowSpeed sparks massive fan buzz with a shocking new confession about BTS! Source: NDTV Sports. Background clips: @ISHOWSPEED, @ISHOWSPEED. #IShowSpeed #BTS #News #Shorts"
+    }
+  },
+  {
     "id": "prop_mx9ldgbk_e0f4",
     "createdAt": "2026-12-04T23:05:22.401Z",
     "status": "PUBLISHED",
