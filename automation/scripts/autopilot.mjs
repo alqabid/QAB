@@ -1054,40 +1054,33 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
   const musicFile = path.join(PATHS.automation, "public", "audio", "bg-beat.mp3");
   const hasMusic = fs.existsSync(musicFile);
   const totalFrames = Math.max(5 * FPS, Math.min(MAX_SHORT_FRAMES, cursor));
+  const musicSrc = hasMusic ? "audio/bg-beat.mp3" : undefined;
+  const rankingTitle = planOverrides?.rankingTitle || direction.rankingTitle || "TOP 3 RANKING";
+  const extraClips = rankedPrepared.slice(0, -1).map((p) => p.candidate);
 
   return {
     projectId,
     format: "ranking",
+    formatLabel: "Short · Ranking",
     candidate: lead.candidate,
-    rankingExtraCandidates: rankedPrepared.slice(0, -1).map((p) => p.candidate),
+    secondaryCandidate: null,
+    secondaryVideoPath: null,
+    secondaryZoomPulses: [],
+    videoPathForThumb: lead.compatPath,
+    zoomPulsesForThumb: lead.zoomPulses,
+    extraClipIds: extraClips.map((c) => c.clipId).filter(Boolean),
+    extraClips,
+    rankingExtraCandidates: extraClips,
     sourceTranscriptText: rankedPrepared.map((p) => p.transcript?.fullTranscript || "").join(" "),
     direction,
-    peakFrame: Math.round(totalFrames * 0.65),
-    zoomPulses: lead.zoomPulses,
-    videoPath: lead.compatPath,
     mediaFiles,
-    props: {
-      projectId,
-      format: "ranking",
-      videoSrc: `work/${projectId}/source-${count - 1}.mp4`,
-      durationInFrames: totalFrames,
-      fps: FPS,
-      template: "split",
-      brandName: "QAB",
-      brandHandle: "@qabid1",
-      streamerHandle: lead.candidate.streamerHandle,
-      platform: lead.candidate.platform,
-      hookSublabel: direction.rankingTitle || "TOP 3 RANKING",
-      hookHeadline: direction.hookHeadline,
-      captions: [],
-      zoomPulses: lead.zoomPulses,
-      segments,
-      whooshFrames,
-      musicSrc: hasMusic ? "audio/bg-beat.mp3" : undefined,
-      musicBaseVolume: 0.08,
-      rankingTitle: planOverrides?.rankingTitle || direction.rankingTitle || "TOP 3 RANKING",
-      rankingItems,
-    },
+    segments,
+    whooshFrames,
+    musicSrc,
+    musicBaseVolume: 0.08,
+    totalDurationFrames: totalFrames,
+    rankingTitle,
+    rankingItems,
   };
 }
 
@@ -1448,6 +1441,8 @@ async function main() {
         globalCaptions: job.globalCaptions,
         totalDurationFrames: job.totalDurationFrames,
         zoomPulses: job.zoomPulsesForThumb,
+        rankingTitle: job.rankingTitle,
+        rankingItems: job.rankingItems,
       });
 
       const thumbnailPath = await renderShortThumbnail({

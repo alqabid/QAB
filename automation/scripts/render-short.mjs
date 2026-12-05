@@ -31,6 +31,8 @@ export async function renderShortProject({
   globalCaptions = [],
   totalDurationFrames,
   zoomPulses = [],
+  rankingTitle = "",
+  rankingItems = [],
 }) {
   const fps = 30;
   const durationInFrames = Math.min(58 * fps, Math.max(4 * fps, Math.round(totalDurationFrames)));
@@ -87,6 +89,8 @@ export async function renderShortProject({
     musicBaseVolume,
     continuousVoSrc: continuousVoRel,
     globalCaptions,
+    rankingTitle,
+    rankingItems,
   };
 
   const composition = await selectComposition({

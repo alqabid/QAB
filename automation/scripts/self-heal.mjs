@@ -174,6 +174,25 @@ function extractErrorContext(logText) {
     }
   }
 
+  // Include render-short.mjs when Remotion / localhost:3000 fails
+  if (/SymbolicateableError|localhost:3000|renderShortProject|selectComposition|renderMedia/i.test(logText)) {
+    if (!fileRefs.has("automation/scripts/render-short.mjs")) {
+      fileRefs.set("automation/scripts/render-short.mjs", new Set([65]));
+    }
+  }
+
+  // Include buildRankingJob when ranking fails
+  if (/ranking/i.test(logText) && fs.existsSync(path.join(WORKSPACE_ROOT, "automation/scripts/autopilot.mjs"))) {
+    const apLines = fs.readFileSync(path.join(WORKSPACE_ROOT, "automation/scripts/autopilot.mjs"), "utf8").split(/\r?\n/);
+    const idx = apLines.findIndex((l) => l.includes("async function buildRankingJob"));
+    if (idx >= 0) {
+      if (!fileRefs.has("automation/scripts/autopilot.mjs")) {
+        fileRefs.set("automation/scripts/autopilot.mjs", new Set());
+      }
+      fileRefs.get("automation/scripts/autopilot.mjs").add(idx + 50);
+    }
+  }
+
   return {
     tail: redactSecrets(tail),
     focal: redactSecrets(focalLines),
@@ -328,22 +347,27 @@ RULES:
 4. Every "target" MUST match the existing file text verbatim (without the "123: " line-number prefixes).
 5. If the failure is due to expired cookies, revoked OAuth tokens, missing API keys, or external rate limits/outages that a code change cannot fix, set "fixable": false.`;
 
-  const models = ["gemini-2.5-flash", "gemini-2.5-pro"];
+  const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"];
   let lastErr = null;
   for (const model of models) {
     try {
       const response = await ai.models.generateContent({
         model,
         contents: prompt,
-        config: {
-          temperature: 0.1,
-          responseMimeType: "application/json",
-        },
       });
-      const text = response?.text?.trim();
-      if (!text) continue;
-      return JSON.parse(text);
+      const rawText = (response?.text || "").trim();
+      if (!rawText) continue;
+      const cleaned = rawText
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) {
+        throw new Error(`Model ${model} did not return JSON`);
+      }
+      return JSON.parse(jsonMatch[0]);
     } catch (err) {
+      console.warn(`[SELF-HEAL] Model ${model} failed:`, summarizeError(err));
       lastErr = err;
     }
   }
@@ -405,12 +429,13 @@ async function main() {
   try {
     plan = await diagnoseAndPatchWithGemini({ errorSummary, focal, tail, codeSnippets });
   } catch (err) {
+    const errMsg = summarizeError(err);
     writeEngineStatus({
       ...baseMeta,
       state: "needs_user_action",
       category: "ai_error",
-      diagnosis: summarizeError(err),
-      userActionRequired: "Auto-heal AI call failed. Check GitHub Actions logs for details.",
+      diagnosis: errMsg,
+      userActionRequired: `Auto-heal AI call failed (${errMsg}). Check GitHub Actions logs for details.`,
     });
     pushEngineStatus("chore(self-heal): AI diagnosis failed");
     writeGhOutput("healed", "false");

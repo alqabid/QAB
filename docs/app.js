@@ -762,11 +762,12 @@ function renderTracker() {
         ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
       </div>
     `;
-  } else if (isFailed && (es?.errorSummary || es?.userActionRequired)) {
+  } else if (isFailed && (es?.errorSummary || es?.userActionRequired || es?.diagnosis)) {
     healAlertHtml = `
       <div class="heal-alert heal-alert-err">
         <div class="heal-alert-title">${needsUserAction ? "Action required" : "Backend error"}</div>
         ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+        ${es?.diagnosis && es.diagnosis !== es.errorSummary ? `<div class="heal-alert-sub"><strong>Diagnosis:</strong> ${escapeHtml(es.diagnosis)}</div>` : ""}
         ${es?.userActionRequired ? `<div class="heal-alert-sub">${escapeHtml(es.userActionRequired)}</div>` : ""}
       </div>
     `;
