@@ -464,6 +464,7 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   const isDarkDocTop = theme === "dark-doc-top";
   const isDarkDocBottom = theme === "dark-doc-bottom";
   const isDarkDoc = isDarkDocTop || isDarkDocBottom;
+  const isVideoFrame3DBlue = theme === "video-frame-3d-blue";
   const hasFighterB = Boolean(activeDesign.fighterB && activeDesign.fighterB.trim());
   const fighterA =
     activeDesign.fighterA ||
@@ -518,6 +519,8 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
               ? "radial-gradient(circle at 50% 56%, rgba(250,204,21,0.08) 0%, transparent 48%), linear-gradient(180deg, rgba(5,6,8,0.92) 0%, rgba(5,6,8,0.72) 28%, rgba(5,6,8,0.12) 50%, rgba(5,6,8,0.65) 86%, rgba(5,6,8,0.94) 100%)"
               : isDarkDocBottom
                 ? "linear-gradient(180deg, rgba(5,5,7,0.14) 0%, transparent 28%, rgba(5,5,7,0.68) 62%, #050507 76%, #050507 100%)"
+                : isVideoFrame3DBlue
+                  ? "linear-gradient(180deg, rgba(4,10,28,0.12) 0%, transparent 24%, transparent 54%, rgba(4,10,28,0.58) 76%, rgba(4,10,28,0.88) 100%)"
                 : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.2)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.12) 0%, transparent 22%, transparent 50%, ${hexAlpha(sColor, 0.52)} 80%, rgba(6,7,12,0.92) 100%)`,
           pointerEvents: "none",
         }}

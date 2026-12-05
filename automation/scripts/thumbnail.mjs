@@ -812,39 +812,53 @@ export async function renderShortThumbnail({
 
   await applyDynamicPosterGrade(peakPath, gradedPath, design);
 
-  const facePaths = [
-    faceRefA,
-    ...(hasDuo && fs.existsSync(faceRefB) ? [faceRefB] : []),
-  ];
-  let { bgPath: chosenBgPath, mode: bgMode } = await stylizePosterWithAI({
-    facePaths,
-    fallbackBgPath: gradedPath,
-    styleRefPath: fs.existsSync(styleRefPath) ? styleRefPath : null,
-    candidate,
-    secondaryCandidate,
-    design,
-    themeSpec,
-    outImgPath: stylizedPath,
-  });
-
+  let chosenBgPath = gradedPath;
+  let bgMode = "video-screenshot-3d-blue";
   let subjectAPath = null;
   let subjectBPath = null;
-  if (bgMode !== "ai-generated-body") {
-    const cutoutAssets = await buildCutoutCompositorAssets({
-      upperBodyAPath: upperA,
-      upperBodyBPath: hasDuo ? upperB : null,
-      candidateA: candidate,
-      candidateB: hasDuo ? secondaryCandidate || candidate : null,
-      fallbackBgPath: chosenBgPath,
+
+  if (design.posterTheme === "video-frame-3d-blue") {
+    design = {
+      ...design,
+      primaryColor: "#00E5FF",
+      secondaryColor: "#1D4ED8",
+      accentColor: "#38BDF8",
+    };
+  } else {
+    const facePaths = [
+      faceRefA,
+      ...(hasDuo && fs.existsSync(faceRefB) ? [faceRefB] : []),
+    ];
+    const stylized = await stylizePosterWithAI({
+      facePaths,
+      fallbackBgPath: gradedPath,
+      styleRefPath: fs.existsSync(styleRefPath) ? styleRefPath : null,
+      candidate,
+      secondaryCandidate,
+      design,
       themeSpec,
-      exportsDir,
-      projectId,
-      tempFiles,
+      outImgPath: stylizedPath,
     });
-    chosenBgPath = cutoutAssets.bgPath;
-    subjectAPath = cutoutAssets.subjectAPath;
-    subjectBPath = cutoutAssets.subjectBPath;
-    bgMode = cutoutAssets.mode;
+    chosenBgPath = stylized.bgPath;
+    bgMode = stylized.mode;
+
+    if (bgMode !== "ai-generated-body") {
+      const cutoutAssets = await buildCutoutCompositorAssets({
+        upperBodyAPath: upperA,
+        upperBodyBPath: hasDuo ? upperB : null,
+        candidateA: candidate,
+        candidateB: hasDuo ? secondaryCandidate || candidate : null,
+        fallbackBgPath: chosenBgPath,
+        themeSpec,
+        exportsDir,
+        projectId,
+        tempFiles,
+      });
+      chosenBgPath = cutoutAssets.bgPath;
+      subjectAPath = cutoutAssets.subjectAPath;
+      subjectBPath = cutoutAssets.subjectBPath;
+      bgMode = cutoutAssets.mode;
+    }
   }
 
   console.log(

@@ -23,6 +23,18 @@ export const POSTER_THEMES = {
     worldHint:
       "dark investigative documentary collage with cold teal shadow on the upper-left, dark charcoal/crimson halftone texture on the upper-right separated by a torn-paper edge, and pure pitch-black lower third",
   },
+  "video-frame-3d-blue": {
+    key: "video-frame-3d-blue",
+    refFile: "cyber-tall-blue.jpg",
+    worldFile: "cyber-tall-blue.jpg",
+    defaultColors: {
+      primaryColor: "#00E5FF",
+      secondaryColor: "#1D4ED8",
+      accentColor: "#38BDF8",
+    },
+    worldHint:
+      "crisp full-frame video screenshot with subtle cool sapphire contrast and 3D extruded electric-blue metallic typography",
+  },
   "mafiathon-vintage": {
     key: "mafiathon-vintage",
     refFile: "mafiathon-vintage.jpg",
@@ -114,6 +126,7 @@ export const POSTER_THEMES = {
 const STANDARD_CLIP_THEMES = [
   "dark-doc-top",
   "dark-doc-bottom",
+  "video-frame-3d-blue",
 ];
 
 const COMPARISON_DUO_THEMES = [

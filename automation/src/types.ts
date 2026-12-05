@@ -87,6 +87,7 @@ export type ThumbStyleVariant = "editorial-gold" | "editorial-stack" | "neon-cyb
 export type PosterTheme =
   | "dark-doc-top"
   | "dark-doc-bottom"
+  | "video-frame-3d-blue"
   | "mafiathon-vintage"
   | "sunset-3d-gold"
   | "cyber-tall-blue"
