@@ -1,10 +1,103 @@
 {
-  "updatedAt": "",
-  "totalVideos": 0,
-  "totalViews": 0,
-  "avgViews": 0,
-  "topFormats": [],
-  "topStreamers": [],
-  "topVideos": [],
-  "guidanceSummary": ""
+  "updatedAt": "2026-12-05T23:51:56.466Z",
+  "totalVideos": 23,
+  "totalViews": 1695,
+  "avgViews": 74,
+  "topFormats": [
+    {
+      "name": "clip",
+      "count": 13,
+      "totalViews": 1516,
+      "avgViews": 117,
+      "avgLikes": 2
+    },
+    {
+      "name": "comparison",
+      "count": 6,
+      "totalViews": 148,
+      "avgViews": 25,
+      "avgLikes": 1
+    },
+    {
+      "name": "news",
+      "count": 3,
+      "totalViews": 27,
+      "avgViews": 9,
+      "avgLikes": 1
+    },
+    {
+      "name": "ranking",
+      "count": 1,
+      "totalViews": 4,
+      "avgViews": 4,
+      "avgLikes": 0
+    }
+  ],
+  "topStreamers": [
+    {
+      "name": "@qabid1",
+      "count": 23,
+      "totalViews": 1695,
+      "avgViews": 74,
+      "avgLikes": 1
+    }
+  ],
+  "topVideos": [
+    {
+      "videoId": "O5EgHCVFEac",
+      "title": "Rakai gets deeply emotional on stream #shorts",
+      "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 1375,
+      "likes": 9,
+      "comments": 0,
+      "publishedAt": "2026-12-05T07:42:48Z"
+    },
+    {
+      "videoId": "Or2OaI5135k",
+      "title": "Rakai vs Kai Cenat: Ultimate Streamer Showdown! #shorts",
+      "url": "https://www.youtube.com/shorts/Or2OaI5135k",
+      "format": "comparison",
+      "streamer": "@qabid1",
+      "views": 92,
+      "likes": 3,
+      "comments": 0,
+      "publishedAt": "2026-12-05T00:54:34Z"
+    },
+    {
+      "videoId": "PFYFN196cBo",
+      "title": "Rakai gets cursed out by an AI on stream! #shorts",
+      "url": "https://www.youtube.com/shorts/PFYFN196cBo",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 32,
+      "likes": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-04T17:11:38Z"
+    },
+    {
+      "videoId": "XiX5Yq5PEk8",
+      "title": "another robber 🤯😂 #shorts",
+      "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 17,
+      "likes": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-04T15:29:56Z"
+    },
+    {
+      "videoId": "8i5bTvTbU0g",
+      "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
+      "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
+      "format": "comparison",
+      "streamer": "@qabid1",
+      "views": 16,
+      "likes": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-05T08:59:55Z"
+    }
+  ],
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (117 avg views across 13 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1375 views)."
 }
