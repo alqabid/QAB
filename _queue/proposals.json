@@ -2,7 +2,7 @@
   {
     "id": "prop_mxa3nkls_0c52",
     "createdAt": "2026-12-05T07:37:07.602Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "streamerName": "Rakai",
     "secondaryStreamerName": null,
@@ -44,7 +44,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "Caught live on @2XRAKAI on TWITCH.\n\n#Rakai #Twitch #Streamer #Shorts"
-    }
+    },
+    "publishedAt": "2026-12-05T07:42:56.119Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/O5EgHCVFEac"
   },
   {
     "id": "prop_mx9otgj4_a435",
