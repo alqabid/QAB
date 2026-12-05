@@ -100,9 +100,17 @@ jobs:
       - name: Install Linux build & headless Chromium dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg build-essential libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 || true
+          sudo apt-get install -y --no-install-recommends ffmpeg build-essential libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 || true
+
+      - name: Cache Python venv (yt-dlp + edge-tts)
+        id: cache-venv
+        uses: actions/cache@v4
+        with:
+          path: automation/.venv
+          key: venv-py312-ytdlp-edgetts-v2-${{ runner.os }}
 
       - name: Setup Python venv (yt-dlp + edge-tts)
+        if: steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip

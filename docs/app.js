@@ -304,7 +304,7 @@ function computeStepTimingMetrics(steps, run) {
       key: "engine",
       title: "3. Build",
       desc: "Transcribe, render & upload",
-      match: (name) => name.includes("run qab"),
+      match: (name) => name.includes("run qab") || name.includes("resume qab"),
     },
     {
       key: "sync",
@@ -380,9 +380,15 @@ function updateLiveClocks() {
   const banner = document.getElementById("liveBanner");
   const navDot = document.getElementById("navLiveDot");
 
+  const isDispatchingFresh =
+    state.activeTrack &&
+    state.activeTrack.status === "dispatching" &&
+    Date.now() - (state.activeTrack.dispatchedAtMs || 0) <= 45000;
   const isGeneratingNow =
     Boolean(state.activeRun) ||
+    isDispatchingFresh ||
     (state.activeTrack &&
+      state.activeTrack.status !== "dispatching" &&
       state.activeTrack.status !== "completed" &&
       state.activeTrack.status !== "failed");
 
@@ -882,12 +888,36 @@ function renderTracker() {
                   )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
                 : `<a class="pill-btn pill-dark" href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">Open @qabid1 ↗</a>`
           }
+          <button type="button" class="pill-btn pill-soft" id="trackerNextBtn">Create Next →</button>
+          <button type="button" class="pill-btn pill-soft" id="trackerDismissBtn">Done</button>
         </div>
       </div>
+      ${
+        isFailed
+          ? `<div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap">
+              <button type="button" class="pill-btn pill-soft" id="trackerNextBtn">Try Another →</button>
+              <button type="button" class="pill-btn pill-dark" id="trackerDismissBtn">Dismiss</button>
+            </div>`
+          : ""
+      }
     </div>
   `;
 
-  document.getElementById("goApprovalsBtn")?.addEventListener("click", () => navigateTo("approvals"));
+  document.getElementById("goApprovalsBtn")?.addEventListener("click", () => {
+    saveActiveTrack(null);
+    navigateTo("approvals");
+    renderTracker();
+  });
+  document.getElementById("trackerNextBtn")?.addEventListener("click", () => {
+    saveActiveTrack(null);
+    navigateTo("create");
+    renderTracker();
+  });
+  document.getElementById("trackerDismissBtn")?.addEventListener("click", () => {
+    saveActiveTrack(null);
+    renderTracker();
+    updateLiveClocks();
+  });
 }
 
 function renderPublishedHistory() {
@@ -1065,6 +1095,31 @@ async function refreshAll() {
           matchedRun.conclusion === "success" ? "success" : "error"
         );
       }
+    } else if (
+      state.activeTrack &&
+      !state.activeRun &&
+      state.activeTrack.status === "dispatching" &&
+      Date.now() - (state.activeTrack.dispatchedAtMs || 0) > 45000
+    ) {
+      // Prevent stale dispatching track from keeping the live banner active
+      const latestCompleted = state.runs.find((r) => r.status === "completed");
+      if (latestCompleted && Date.parse(latestCompleted.updated_at || "") >= (state.activeTrack.dispatchedAtMs || 0) - 30000) {
+        state.activeTrack.matchedRunId = latestCompleted.id;
+        state.activeTrack.status = latestCompleted.conclusion === "success" ? "completed" : "failed";
+        state.activeTrack.completedAtMs = Date.parse(latestCompleted.updated_at || "") || Date.now();
+        saveActiveTrack(state.activeTrack);
+      } else {
+        saveActiveTrack(null);
+      }
+    }
+
+    if (
+      state.activeTrack &&
+      (state.activeTrack.status === "completed" || state.activeTrack.status === "failed") &&
+      state.activeTrack.completedAtMs &&
+      Date.now() - state.activeTrack.completedAtMs > 10 * 60 * 1000
+    ) {
+      saveActiveTrack(null);
     }
 
     renderHomeStats();

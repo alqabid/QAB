@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
@@ -105,12 +106,16 @@ export async function renderShortProject({
   console.log(
     `[RENDER] Rendering ${format.toUpperCase()} Short: ${durationInFrames} frames (${clippedSec.toFixed(1)}s) across ${segments.length} segment(s) @ 1080x1920...`
   );
+  const renderConcurrency = Math.max(2, Math.min(4, os.cpus().length || 2));
   let lastLoggedPct = -1;
   await renderMedia({
     composition,
     serveUrl,
     codec: "h264",
     pixelFormat: "yuv420p",
+    crf: 18,
+    x264Preset: "veryfast",
+    concurrency: renderConcurrency,
     outputLocation: rawRenderedPath,
     inputProps,
     onProgress: ({ progress }) => {
