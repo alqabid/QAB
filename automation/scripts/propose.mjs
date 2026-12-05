@@ -607,6 +607,11 @@ async function main() {
     }
 
     if (newProposals.length === 0) {
+      if (targetYoutubeUrl) {
+        throw new Error(
+          `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube often requires YOUTUBE_COOKIES in GitHub Secrets.`
+        );
+      }
       console.log("[PROPOSE] No new verified proposals could be created right now.");
       return;
     }

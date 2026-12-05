@@ -254,7 +254,12 @@ function getYtDlpBaseArgs(targetUrl = "") {
     args.push("--cookies", cookieFile);
   }
   if (/youtube\.com|youtu\.be/i.test(String(targetUrl || ""))) {
-    args.push("--extractor-args", "youtube:player_client=tv,android,web");
+    args.push(
+      "--extractor-args",
+      cookiesContent
+        ? "youtube:player_client=web,mweb"
+        : "youtube:player_client=android_vr,tv,mweb,web"
+    );
   }
   return args;
 }
@@ -479,7 +484,45 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
       videoDescription: String(meta.description || "").slice(0, 400),
     }));
   } catch (err) {
-    console.warn(`[SCOUT] Failed to inspect YouTube URL "${cleanUrl}":`, err.message);
+    console.warn(`[SCOUT] yt-dlp metadata inspection failed for "${cleanUrl}":`, err.message);
+    try {
+      const oeRes = await fetch(
+        `https://www.youtube.com/oembed?url=${encodeURIComponent(cleanUrl)}&format=json`
+      );
+      if (oeRes.ok) {
+        const oe = await oeRes.json();
+        const channelName = String(oe.author_name || "Creator").trim();
+        const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
+        const idMatch = /(?:v=|youtu\.be\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/.exec(cleanUrl);
+        const videoId = idMatch ? idMatch[1] : "";
+        return [
+          {
+            clipId: `youtube:${videoId || Date.now()}:oembed`,
+            sourceType: "url",
+            sourceUrl: videoId ? `https://www.youtube.com/watch?v=${videoId}` : cleanUrl,
+            videoId,
+            vodOffset: null,
+            sectionStartSec: null,
+            sectionEndSec: null,
+            titleKey: normalizeTitleKey(channelName, oe.title || ""),
+            streamerName: channelName,
+            streamerHandle: cleanHandle,
+            platform: "YOUTUBE",
+            title: oe.title || "YouTube Video Highlight",
+            viewCount: 0,
+            durationSec: 45,
+            thumbnailUrl: oe.thumbnail_url || "",
+            policyStatus: "OPEN_WITH_CREDIT",
+            permissionProofUrl: "User-submitted YouTube URL",
+            templateHint: "split",
+            isCustomYouTubeUrl: true,
+            sliceReason: "oembed fallback",
+          },
+        ];
+      }
+    } catch {
+      // Non-fatal
+    }
     return [];
   }
 }

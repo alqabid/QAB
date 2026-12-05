@@ -1280,11 +1280,109 @@ function bindEvents() {
     });
   }
 
+function extractYouTubeVideoId(rawUrl) {
+  const s = String(rawUrl || "").trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s.startsWith("http") ? s : `https://${s}`);
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "youtu.be") {
+      const seg = u.pathname.split("/").filter(Boolean)[0] || "";
+      return /^[a-zA-Z0-9_-]{11}$/.test(seg) ? seg : "";
+    }
+    if (host.endsWith("youtube.com")) {
+      const v = u.searchParams.get("v");
+      if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+      const parts = u.pathname.split("/").filter(Boolean);
+      if (["shorts", "live", "embed", "v"].includes(parts[0]) && /^[a-zA-Z0-9_-]{11}$/.test(parts[1] || "")) {
+        return parts[1];
+      }
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+let ytPreviewToken = 0;
+
+async function loadYouTubeUrlPreview(rawUrl) {
+  const card = document.getElementById("youtubePreviewCard");
+  if (!card) return;
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+
+  const videoId = extractYouTubeVideoId(trimmed);
+  if (!videoId) {
+    card.classList.remove("hidden");
+    card.innerHTML = `<div class="yt-preview-meta"><div class="yt-preview-sub">Paste a valid YouTube video, Shorts, or live link (youtube.com or youtu.be)</div></div>`;
+    return;
+  }
+
+  const token = ++ytPreviewToken;
+  const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+  const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <img class="yt-preview-thumb" src="${thumbUrl}" alt="" />
+    <div class="yt-preview-meta">
+      <div class="yt-preview-title">Loading video info…</div>
+      <div class="yt-preview-sub">
+        <span class="yt-preview-badge">Checking</span>
+        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+      </div>
+    </div>
+  `;
+
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`
+    );
+    if (token !== ytPreviewToken) return;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (token !== ytPreviewToken) return;
+    card.innerHTML = `
+      <img class="yt-preview-thumb" src="${escapeHtml(data.thumbnail_url || thumbUrl)}" alt="" />
+      <div class="yt-preview-meta">
+        <div class="yt-preview-title">${escapeHtml(data.title || "YouTube Video")}</div>
+        <div class="yt-preview-sub">
+          <span class="yt-preview-badge">Ready to clip</span>
+          <span>${escapeHtml(data.author_name || "YouTube")}</span>
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+        </div>
+      </div>
+    `;
+  } catch {
+    if (token !== ytPreviewToken) return;
+    card.innerHTML = `
+      <img class="yt-preview-thumb" src="${thumbUrl}" alt="" />
+      <div class="yt-preview-meta">
+        <div class="yt-preview-title">YouTube Video (${escapeHtml(videoId)})</div>
+        <div class="yt-preview-sub">
+          <span class="yt-preview-badge">Link loaded</span>
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+        </div>
+      </div>
+    `;
+  }
+}
+
   const youtubeUrlInput = document.getElementById("youtubeUrlInput");
   if (youtubeUrlInput) {
-    youtubeUrlInput.addEventListener("input", () => {
+    let previewDebounce = null;
+    const schedulePreview = (delayMs) => {
       state.youtubeUrl = youtubeUrlInput.value;
-    });
+      clearTimeout(previewDebounce);
+      previewDebounce = setTimeout(() => loadYouTubeUrlPreview(state.youtubeUrl), delayMs);
+    };
+    youtubeUrlInput.addEventListener("input", () => schedulePreview(220));
+    youtubeUrlInput.addEventListener("paste", () => schedulePreview(20));
   }
 
   document.getElementById("scoutProposeBtn").addEventListener("click", async () => {
@@ -1386,6 +1484,11 @@ async function handleFullReset(triggerBtn) {
     if (customInput) customInput.value = "";
     const ytInput = document.getElementById("youtubeUrlInput");
     if (ytInput) ytInput.value = "";
+    const ytPreview = document.getElementById("youtubePreviewCard");
+    if (ytPreview) {
+      ytPreview.classList.add("hidden");
+      ytPreview.innerHTML = "";
+    }
     document.querySelectorAll(".cat-card").forEach((c) => {
       c.classList.toggle("selected", c.dataset.format === "auto");
     });
