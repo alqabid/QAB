@@ -1113,10 +1113,9 @@ async function buildJobFromProposal(proposal, tempRoot) {
         `No authentic footage found for ${proposal.candidate.streamerName} on news proposal ${proposal.id}`
       );
     }
-    const preparedBroll = [];
-    for (let i = 0; i < Math.min(2, brollSources.length); i++) {
-      preparedBroll.push(await prepareBrollClip(brollSources[i], tempRoot, `prop-broll-${i}`));
-    }
+    const preparedBroll = await Promise.all(
+      brollSources.slice(0, 2).map((src, i) => prepareBrollClip(src, tempRoot, `prop-broll-${i}`))
+    );
     return buildNewsJob(proposal.candidate, preparedBroll, tempRoot, mergedPlan);
   }
 
@@ -1125,13 +1124,15 @@ async function buildJobFromProposal(proposal, tempRoot) {
       ...(Array.isArray(proposal.rankingExtraCandidates) ? proposal.rankingExtraCandidates : []),
       proposal.candidate,
     ].filter(Boolean);
-    const prepped = [];
-    for (let i = 0; i < sources.length; i++) {
-      const p = await prepareAudibleClip(sources[i], tempRoot, `prop-rank-${i}`, {
-        skipInterestFilter: true,
-      });
-      if (p) prepped.push(p);
-    }
+    const prepped = (
+      await Promise.all(
+        sources.map((src, i) =>
+          prepareAudibleClip(src, tempRoot, `prop-rank-${i}`, {
+            skipInterestFilter: true,
+          })
+        )
+      )
+    ).filter(Boolean);
     if (prepped.length < 2) {
       throw new Error(`Ranking proposal ${proposal.id} clips did not pass audio/speech check.`);
     }
@@ -1142,14 +1143,16 @@ async function buildJobFromProposal(proposal, tempRoot) {
   }
 
   if (proposal.format === "comparison") {
-    const prepA = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-a", {
-      skipInterestFilter: true,
-    });
-    const prepB = proposal.secondaryCandidate
-      ? await prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b", {
-          skipInterestFilter: true,
-        })
-      : null;
+    const [prepA, prepB] = await Promise.all([
+      prepareAudibleClip(proposal.candidate, tempRoot, "prop-a", {
+        skipInterestFilter: true,
+      }),
+      proposal.secondaryCandidate
+        ? prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b", {
+            skipInterestFilter: true,
+          })
+        : Promise.resolve(null),
+    ]);
     if (!prepA || !prepB) {
       throw new Error(`Proposal ${proposal.id} clips no longer passed audio/speech check.`);
     }
@@ -1159,24 +1162,24 @@ async function buildJobFromProposal(proposal, tempRoot) {
     return buildComparisonJob(prepA, prepB, tempRoot, mergedPlan);
   }
 
-  const prep = await prepareAudibleClip(proposal.candidate, tempRoot, "prop-clip", {
-    skipInterestFilter: true,
-  });
+  const [prep, companionPrep] = await Promise.all([
+    prepareAudibleClip(proposal.candidate, tempRoot, "prop-clip", {
+      skipInterestFilter: true,
+    }),
+    proposal.companionCandidates?.[0]
+      ? prepareAudibleClip(
+          proposal.companionCandidates[0],
+          tempRoot,
+          "prop-companion",
+          { skipInterestFilter: true }
+        ).catch((err) => {
+          console.warn(`[AUTOPILOT] Optional companion clip skipped (${err.message}); rendering main clip.`);
+          return null;
+        })
+      : Promise.resolve(null),
+  ]);
   if (!prep) {
     throw new Error(`Proposal ${proposal.id} clip did not pass audio/speech check.`);
-  }
-  let companionPrep = null;
-  if (proposal.companionCandidates?.[0]) {
-    try {
-      companionPrep = await prepareAudibleClip(
-        proposal.companionCandidates[0],
-        tempRoot,
-        "prop-companion",
-        { skipInterestFilter: true }
-      );
-    } catch (err) {
-      console.warn(`[AUTOPILOT] Optional companion clip skipped (${err.message}); rendering main clip.`);
-    }
   }
   return buildClipJob(prep, tempRoot, mergedPlan, companionPrep);
 }
@@ -1426,37 +1429,39 @@ async function main() {
       assertJobAuthentic(job);
       inRunFormats.push(job.format);
 
-      const rendered = await renderShortProject({
-        projectId: job.projectId,
-        format: job.format,
-        candidate: job.candidate,
-        secondaryCandidate: job.secondaryCandidate,
-        direction: job.direction,
-        mediaFiles: job.mediaFiles,
-        segments: job.segments,
-        whooshFrames: job.whooshFrames,
-        musicSrc: job.musicSrc,
-        musicBaseVolume: job.musicBaseVolume,
-        continuousVoRel: job.continuousVoRel,
-        globalCaptions: job.globalCaptions,
-        totalDurationFrames: job.totalDurationFrames,
-        zoomPulses: job.zoomPulsesForThumb,
-        rankingTitle: job.rankingTitle,
-        rankingItems: job.rankingItems,
-      });
-
-      const thumbnailPath = await renderShortThumbnail({
-        projectId: job.projectId,
-        projectDir: rendered.projectDir,
-        format: job.format,
-        videoPath: job.videoPathForThumb,
-        zoomPulses: job.zoomPulsesForThumb,
-        secondaryVideoPath: job.secondaryVideoPath,
-        secondaryZoomPulses: job.secondaryZoomPulses,
-        candidate: job.candidate,
-        secondaryCandidate: job.secondaryCandidate,
-        direction: job.direction,
-      });
+      const projectDir = path.join(PATHS.shortsDir, job.projectId);
+      const [rendered, thumbnailPath] = await Promise.all([
+        renderShortProject({
+          projectId: job.projectId,
+          format: job.format,
+          candidate: job.candidate,
+          secondaryCandidate: job.secondaryCandidate,
+          direction: job.direction,
+          mediaFiles: job.mediaFiles,
+          segments: job.segments,
+          whooshFrames: job.whooshFrames,
+          musicSrc: job.musicSrc,
+          musicBaseVolume: job.musicBaseVolume,
+          continuousVoRel: job.continuousVoRel,
+          globalCaptions: job.globalCaptions,
+          totalDurationFrames: job.totalDurationFrames,
+          zoomPulses: job.zoomPulsesForThumb,
+          rankingTitle: job.rankingTitle,
+          rankingItems: job.rankingItems,
+        }),
+        renderShortThumbnail({
+          projectId: job.projectId,
+          projectDir,
+          format: job.format,
+          videoPath: job.videoPathForThumb,
+          zoomPulses: job.zoomPulsesForThumb,
+          secondaryVideoPath: job.secondaryVideoPath,
+          secondaryZoomPulses: job.secondaryZoomPulses,
+          candidate: job.candidate,
+          secondaryCandidate: job.secondaryCandidate,
+          direction: job.direction,
+        }),
+      ]);
 
       console.log(`[AUTOPILOT] Final mastered Short ready: ${rendered.finalExportPath}`);
       console.log(`[AUTOPILOT] 1080x1920 Shorts thumbnail ready: ${thumbnailPath}`);

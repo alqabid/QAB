@@ -5,16 +5,17 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { PATHS, ffmpegPath, runCommand, tokens } from "./lib/env.mjs";
 
-let cachedServeUrl = null;
+let cachedBundlePromise = null;
 
-export async function getBundleUrl() {
-  if (cachedServeUrl) return cachedServeUrl;
-  console.log("[RENDER] Bundling Remotion project...");
-  cachedServeUrl = await bundle({
-    entryPoint: path.join(PATHS.automation, "src", "index.ts"),
-    webpackOverride: (config) => config,
-  });
-  return cachedServeUrl;
+export function getBundleUrl() {
+  if (!cachedBundlePromise) {
+    console.log("[RENDER] Bundling Remotion project...");
+    cachedBundlePromise = bundle({
+      entryPoint: path.join(PATHS.automation, "src", "index.ts"),
+      webpackOverride: (config) => config,
+    });
+  }
+  return cachedBundlePromise;
 }
 
 export async function renderShortProject({

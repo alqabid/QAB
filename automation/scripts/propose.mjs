@@ -391,6 +391,23 @@ async function main() {
       return null;
     };
 
+    const verifyBatchFromCandidates = async (batchSize = 3) => {
+      const batch = [];
+      while (candCursor < clipCandidates.length && batch.length < batchSize) {
+        const cand = clipCandidates[candCursor++];
+        if (seenTracker.has(cand)) continue;
+        seenTracker.add(cand);
+        batch.push({ cand, tag: `c-${verifyCounter++}` });
+      }
+      if (batch.length === 0) return [];
+      const results = await Promise.all(
+        batch.map(({ cand, tag }) => verifyAudibleCandidate(cand, tempRoot, tag))
+      );
+      const passed = results.filter(Boolean);
+      verifiedPool.push(...passed);
+      return passed;
+    };
+
     const getUnusedPool = () =>
       verifiedPool.filter((item) => !consumedClipIds.has(item.candidate.clipId));
 
@@ -556,9 +573,9 @@ async function main() {
 
       if (fmt === "ranking") {
         let unused = getUnusedPool();
-        while (unused.length < 3) {
-          const next = await verifyNextFromCandidates();
-          if (!next) break;
+        while (unused.length < 3 && candCursor < clipCandidates.length) {
+          const needed = Math.max(1, 3 - unused.length);
+          await verifyBatchFromCandidates(needed);
           unused = getUnusedPool();
         }
         if (unused.length >= 2) {
