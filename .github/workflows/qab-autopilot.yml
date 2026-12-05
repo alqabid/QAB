@@ -106,6 +106,8 @@ jobs:
 
       - name: Install Node dependencies
         working-directory: automation
+        env:
+          npm_config_onnxruntime_node_install_cuda: skip
         run: npm ci
 
       - name: Run QAB Engine
