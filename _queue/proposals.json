@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "prop_mxao72nk_fca4",
+    "createdAt": "2026-12-05T17:12:09.776Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "RAY LIVE",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "RAY LIVE"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/ttKlaOlict4/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=ttKlaOlict4",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:ttKlaOlict4:slice0_1325",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=ttKlaOlict4",
+      "videoId": "ttKlaOlict4",
+      "vodOffset": 1325,
+      "sectionStartSec": 1325,
+      "sectionEndSec": 1377,
+      "totalDurationSec": 3921,
+      "titleKey": "ray-live::i-took-over-park-taiwan-again-0",
+      "streamerName": "RAY LIVE",
+      "streamerHandle": "@RAYLIVE",
+      "platform": "YOUTUBE",
+      "title": "I TOOK OVER A PARK IN TAIWAN AGAIN! 🏀🇹🇼",
+      "viewCount": 154078,
+      "durationSec": 52,
+      "thumbnailUrl": "https://i.ytimg.com/vi/ttKlaOlict4/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "most-replayed peak",
+      "videoDescription": "All new users that sign up with code RAY (https://prizepicks.onelink.me/LME0/RAY) and deposit $5 will receive $150 in bonus lineups if you win your first lineup\n\nFOLLOW ME ON TWITCH: https://www.twitch.tv/rayasianboy\n\nFollow My Socials:\nMain channel -  https://youtube.com/@rayasianboy  \nInstagram - https://www.instagram.com/rayasianboy_/\nTikTok - https://www.tiktok.com/@rayasianboy\n#RayAsianBoy #R"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "I TOOK OVER A PARK IN TAIWAN AGAIN! 🤯 #shorts",
+      "hookHeadline": "I TOOK OVER A PARK IN TAIWAN AGAIN!",
+      "thumbKicker": "RAY LIVE",
+      "thumbHeadline": "I TOOK OVER A",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer RAY LIVE reacting intensely to \"I TOOK OVER A PARK IN TAIWAN AGAIN!\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAY LIVE",
+        "mainTitle": "I TOOK",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "RAY LIVE in a bespoke editorial portrait pose with warm rim lighting matching \"I TOOK OVER A PARK IN TAIWAN AGAIN!\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 7,
+          "endSec": 27,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what RAY LIVE just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "RAY LIVE caught everyone off guard in this live stream clip.\nClip credit: @RAYLIVE on YOUTUBE\nSource: https://www.youtube.com/watch?v=ttKlaOlict4\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #raylive #twitch #kick #youtube"
+    }
+  }
+]
