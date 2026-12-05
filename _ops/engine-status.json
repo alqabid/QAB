@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "propose",
-  "proposalId": "",
-  "runNumber": 65,
-  "runId": 47552476002,
-  "attempt": 0,
+  "state": "healing",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxaqh55z_713a",
+  "runNumber": 66,
+  "runId": 47552775991,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
+  "category": "diagnosing",
+  "errorSummary": "SymbolicateableError: Received a status code of 404 while downloading file http://localhost:3000/public/work/2026-12-05_ranking_shank_5iw6/source.mp4.",
+  "diagnosis": "Issue detected. Inspecting stack trace and preparing an automatic fix…",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-05T18:15:58.824Z"
+  "updatedAt": "2026-12-05T18:19:36.410Z"
 }
