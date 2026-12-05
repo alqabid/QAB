@@ -236,7 +236,7 @@ async function main() {
       await synthesizeDemoClip(
         clipC,
         path.join(tempRoot, "demo-c.mp3"),
-        "en-US-ChristopherNeural",
+        "en-GB-RyanNeural",
         "Hold up everybody stop watching and look at what just happened on screen right now!",
         "testsrc"
       );

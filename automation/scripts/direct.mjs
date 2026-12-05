@@ -327,6 +327,29 @@ export function isVoEnabled() {
   return String(process.env.ENABLE_INTRO_VO ?? "true").toLowerCase() !== "false";
 }
 
+export function prepareTextForTts(rawText) {
+  let s = String(rawText || "").trim();
+  if (!s) return "";
+  s = s
+    .replace(/\bN3on\b/gi, "Neon")
+    .replace(/\b2xRakai\b/gi, "Rakai")
+    .replace(/\b1v1\b/gi, "one v one")
+    .replace(/\bvs\.?\b/gi, "versus")
+    .replace(/\bIRL\b/g, "I R L")
+    .replace(/\bxQc\b/gi, "X Q C")
+    .replace(/\bGTA\b/g, "G T A")
+    .replace(/\bNBA\b/g, "N B A")
+    // Disambiguate "live" (/laɪv/ vs /lɪv/) so UK TTS never says "lɪv"
+    .replace(/\blive\s+on\s+(stream|twitch|youtube|kick)\b/gi, "live-streaming on $1")
+    .replace(/\blive\s+(stream|broadcast|reaction|clip|moment|show|footage)\b/gi, "live-stream $1")
+    .replace(
+      /\b(went|go|going|goes|caught|happened|reacts|reacting)\s+live\b/gi,
+      "$1 on a live-stream"
+    )
+    .replace(/\blive([.!?]*)$/i, "on stream$1");
+  return s.replace(/\s+/g, " ").trim();
+}
+
 export async function synthesizeVoWithCaptions(
   text,
   outMp3Path,
@@ -335,11 +358,12 @@ export async function synthesizeVoWithCaptions(
   crimsonWords = [],
   rate = "+10%"
 ) {
-  if (!text || !commandExists(edgeTtsCmd)) {
+  const spokenText = prepareTextForTts(text);
+  if (!spokenText || !commandExists(edgeTtsCmd)) {
     return null;
   }
 
-  const voice = process.env.EDGE_TTS_VOICE?.trim() || "en-US-ChristopherNeural";
+  const voice = process.env.EDGE_TTS_VOICE?.trim() || "en-GB-RyanNeural";
   fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
 
   try {
@@ -348,7 +372,7 @@ export async function synthesizeVoWithCaptions(
       voice,
       `--rate=${rate}`,
       "--text",
-      text,
+      spokenText,
       "--write-media",
       outMp3Path,
     ]);
@@ -484,7 +508,7 @@ Strict accuracy rules:
 
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the most intriguing angle
-- "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Make viewers NEED to hear what happens next without spoiling the punchline.
+- "introVoText": string, 1 crisp curiosity-gap spoken sentence (6-11 words, 2-3 seconds) played RIGHT BEFORE the clip cuts in. Make viewers NEED to hear what happens next without spoiling the punchline. SPOKEN CLARITY RULE (for UK TTS narrator): avoid ambiguous homographs like bare "live" at the end of a sentence (write "on stream" or "on a live-stream" instead), write "one v one" instead of "1v1", "Neon" instead of "N3on".
 - "crimsonWords": array of 3-8 UPPERCASE single words from the transcript that deserve yellow emphasis
 - "template": "split" (default for 16:9 horizontal video so viewers get clean top+bottom framing) or "irl" (only for close-up vertical/single-frame shots)
 - "needsMusic": boolean (true if subtle dark tension/hip-hop beat will elevate energy; false if clip already has heavy music or chaotic loud screaming)

@@ -135,7 +135,7 @@ jobs:
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
-          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-US-ChristopherNeural' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
