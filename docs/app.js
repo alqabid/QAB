@@ -1184,26 +1184,6 @@ function applyTheme(theme, persist = false) {
   }
 }
 
-function bindEvents() {
-  document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
-    applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
-  });
-
-  document.querySelectorAll("[data-nav]").forEach((el) => {
-    el.addEventListener("click", () => navigateTo(el.dataset.nav));
-  });
-
-  document.getElementById("connectBtn").addEventListener("click", openAuthModal);
-  document.getElementById("closeAuthLockedBtn").addEventListener("click", closeAuthModal);
-  document.getElementById("closeAuthUnlockedBtn").addEventListener("click", closeAuthModal);
-  document.getElementById("unlockForm").addEventListener("submit", handleUnlockSubmit);
-  document.getElementById("signOutBtn").addEventListener("click", handleSignOut);
-
-  document.getElementById("refreshBtn").addEventListener("click", () => {
-    refreshAll();
-    showToast("Refreshed.", "info");
-  });
-
 function getSelectedStreamerInput() {
   const custom = state.customStreamer.trim();
   if (custom) return custom;
@@ -1255,6 +1235,26 @@ function renderStreamerPicker() {
     });
   });
 }
+
+function bindEvents() {
+  document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+    applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+  });
+
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    el.addEventListener("click", () => navigateTo(el.dataset.nav));
+  });
+
+  document.getElementById("connectBtn").addEventListener("click", openAuthModal);
+  document.getElementById("closeAuthLockedBtn").addEventListener("click", closeAuthModal);
+  document.getElementById("closeAuthUnlockedBtn").addEventListener("click", closeAuthModal);
+  document.getElementById("unlockForm").addEventListener("submit", handleUnlockSubmit);
+  document.getElementById("signOutBtn").addEventListener("click", handleSignOut);
+
+  document.getElementById("refreshBtn").addEventListener("click", () => {
+    refreshAll();
+    showToast("Refreshed.", "info");
+  });
 
   document.querySelectorAll(".cat-card").forEach((card) => {
     card.addEventListener("click", () => {
