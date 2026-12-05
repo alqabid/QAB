@@ -98,6 +98,12 @@ jobs:
           path: automation/.whisper-cpp
           key: whisper-cpp-1.5.4-${{ vars.WHISPER_MODEL || 'base.en' }}-${{ runner.os }}
 
+      - name: Cache cutout segmentation assets
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/imgly
+          key: imgly-cutout-v1-${{ runner.os }}
+
       - name: Install Node dependencies
         working-directory: automation
         run: npm ci

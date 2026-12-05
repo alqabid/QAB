@@ -23,6 +23,7 @@ export const loadBrandFonts = (): void => {
     { family: "Montserrat", file: "fonts/Montserrat-BoldItalic.ttf", weight: "700", style: "italic" },
     { family: "Montserrat", file: "fonts/Montserrat-LightItalic.ttf", weight: "300", style: "italic" },
     { family: "Yellowtail", file: "fonts/Yellowtail-Regular.ttf", weight: "400", style: "normal" },
+    { family: "Titan One", file: "fonts/TitanOne-Regular.ttf", weight: "400", style: "normal" },
     { family: "JetBrains Mono", file: "fonts/JetBrainsMono-Bold.ttf", weight: "700", style: "normal" },
   ];
 

@@ -12,6 +12,7 @@ import {
   tokens,
 } from "./lib/env.mjs";
 import { isSameStreamer } from "./authenticity.mjs";
+import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getTwitchAppToken } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import {
@@ -236,43 +237,12 @@ async function resolveStreamerPortrait(candidate, outPath) {
   return null;
 }
 
-async function compositeAvatarOverBackdrop(sceneBgPath, avatarPath, targetW, targetH, outPath, blurBg = true) {
-  const avatarSize = Math.round(Math.min(targetW * 0.68, 560));
-  const topY = Math.round(targetH * 0.16);
-  const bgChain = blurBg
-    ? `[0:v]scale=${targetW}:${targetH}:force_original_aspect_ratio=increase,crop=${targetW}:${targetH},boxblur=16:2,eq=brightness=-0.08:saturation=1.25[bg];`
-    : `[0:v]scale=${targetW}:${targetH}:force_original_aspect_ratio=increase,crop=${targetW}:${targetH},eq=contrast=1.12:saturation=1.28:brightness=-0.08,vignette=PI/4[bg];`;
-
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-i",
-    sceneBgPath,
-    "-i",
-    avatarPath,
-    "-filter_complex",
-    `${bgChain}` +
-      `[1:v]scale=${avatarSize}:${avatarSize}:force_original_aspect_ratio=increase,crop=${avatarSize}:${avatarSize},format=rgba,` +
-      `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),min(W,H)/2-4),255,0)'[av];` +
-      `[bg][av]overlay=(W-w)/2:${topY}:format=auto[out]`,
-    "-map",
-    "[out]",
-    "-frames:v",
-    "1",
-    "-q:v",
-    "2",
-    outPath,
-  ]);
-  return outPath;
-}
-
-async function analyzeAndCropStreamer(
+async function extractCleanSubjectPortrait(
   videoPath,
   zoomPulses,
-  targetW,
-  targetH,
-  fullOutPath,
-  faceOutPath,
   candidate,
+  outUpperBodyPath,
+  outFacePath,
   scratchDir
 ) {
   const { timestamps, width, height } = await pickCandidateTimestamps(videoPath, zoomPulses);
@@ -303,14 +273,55 @@ async function analyzeAndCropStreamer(
   }
 
   const chosenSec = timestamps[pick?.frameIndex ?? 0];
-  const rawPanel = path.join(scratchDir, `_panel_${Date.now()}.jpg`);
-  const panelFilter = buildSafeSubjectCropFilter(
+  const needsPortraitFallback =
+    !pick || pick.hasClearFace === false || (pick.faceConfidence ?? 10) < 6;
+  const portraitPath = needsPortraitFallback
+    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`))
+    : null;
+
+  if (needsPortraitFallback && portraitPath) {
+    console.log(
+      `[THUMB] Clip frame lacks crisp face for ${candidate?.streamerName || "streamer"} (confidence=${pick?.faceConfidence ?? "n/a"}); using verified streamer portrait.`
+    );
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-i",
+      portraitPath,
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=900:1100:force_original_aspect_ratio=increase,crop=900:1100:x=(iw-900)/2:y=0",
+      "-q:v",
+      "2",
+      outUpperBodyPath,
+    ]);
+    if (outFacePath) {
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        portraitPath,
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=768:768:force_original_aspect_ratio=increase,crop=768:768:x=(iw-768)/2:y=0",
+        "-q:v",
+        "2",
+        outFacePath,
+      ]);
+    }
+    if (fs.existsSync(portraitPath)) fs.unlinkSync(portraitPath);
+    return { usedPortraitFallback: true };
+  }
+
+  if (portraitPath && fs.existsSync(portraitPath)) fs.unlinkSync(portraitPath);
+
+  const upperFilter = buildSafeSubjectCropFilter(
     width,
     height,
-    targetW,
-    targetH,
+    900,
+    1100,
     pick?.box || null,
-    targetW < targetH * 0.4 ? 1.75 : 1.5
+    2.1
   );
   await runCommand(ffmpegPath, [
     "-y",
@@ -321,62 +332,98 @@ async function analyzeAndCropStreamer(
     "-frames:v",
     "1",
     "-vf",
-    panelFilter,
+    upperFilter,
     "-q:v",
     "2",
-    rawPanel,
+    outUpperBodyPath,
   ]);
 
-  const needsPortraitFallback =
-    !pick || pick.hasClearFace === false || (pick.faceConfidence ?? 10) < 6;
-  const portraitPath = needsPortraitFallback
-    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`))
+  if (outFacePath) {
+    const faceFilter = buildSafeSubjectCropFilter(
+      width,
+      height,
+      768,
+      768,
+      pick?.box || null,
+      1.08
+    );
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-ss",
+      chosenSec.toFixed(2),
+      "-i",
+      videoPath,
+      "-frames:v",
+      "1",
+      "-vf",
+      faceFilter,
+      "-q:v",
+      "2",
+      outFacePath,
+    ]);
+  }
+  return { usedPortraitFallback: false };
+}
+
+export async function buildCutoutCompositorAssets({
+  upperBodyAPath,
+  upperBodyBPath = null,
+  candidateA = null,
+  candidateB = null,
+  fallbackBgPath,
+  themeSpec,
+  exportsDir,
+  projectId,
+  tempFiles = [],
+}) {
+  const resolveSingleCutout = async (srcPath, cand, suffix) => {
+    if (!srcPath || !fs.existsSync(srcPath)) return null;
+    const outPng = path.join(exportsDir, `${projectId}_CUTOUT_${suffix}.png`);
+    tempFiles.push(outPng);
+    const firstTry = await removeBackgroundToPng(srcPath, outPng);
+    if (firstTry.ok) return firstTry.pngPath;
+
+    // Retry using verified crisp streamer portrait if raw clip crop segmentation missed
+    if (cand) {
+      const retryPortrait = path.join(exportsDir, `${projectId}_RETRY_PORTRAIT_${suffix}.jpg`);
+      tempFiles.push(retryPortrait);
+      const hit = await resolveStreamerPortrait(cand, retryPortrait);
+      if (hit) {
+        const secondTry = await removeBackgroundToPng(hit, outPng);
+        if (secondTry.ok) return secondTry.pngPath;
+      }
+    }
+    return null;
+  };
+
+  const cutoutA = await resolveSingleCutout(upperBodyAPath, candidateA, "A");
+  const cutoutB = upperBodyBPath
+    ? await resolveSingleCutout(upperBodyBPath, candidateB, "B")
     : null;
 
-  // Guard against car doors, empty rooms, dark blurs, or missing streamer faces (like O5EgHCVFEac / 8i5bTvTbU0g)
-  if (needsPortraitFallback && portraitPath) {
-    console.log(
-      `[THUMB] Clear face not confident in clip for ${candidate?.streamerName || "streamer"} (confidence=${pick?.faceConfidence ?? "n/a"}); compositing verified portrait onto graded scene.`
-    );
-    await compositeAvatarOverBackdrop(rawPanel, portraitPath, targetW, targetH, fullOutPath, true);
-    if (faceOutPath) {
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-i",
-        portraitPath,
-        "-frames:v",
-        "1",
-        "-vf",
-        "scale=768:768:force_original_aspect_ratio=increase,crop=768:768",
-        "-q:v",
-        "2",
-        faceOutPath,
-      ]);
-    }
-  } else {
-    fs.copyFileSync(rawPanel, fullOutPath);
-    if (faceOutPath) {
-      const faceFilter = buildSafeSubjectCropFilter(width, height, 768, 768, pick?.box || null, 1.08);
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-ss",
-        chosenSec.toFixed(2),
-        "-i",
-        videoPath,
-        "-frames:v",
-        "1",
-        "-vf",
-        faceFilter,
-        "-q:v",
-        "2",
-        faceOutPath,
-      ]);
-    }
+  const worldFile = path.join(
+    PATHS.automation,
+    "public",
+    "poster-worlds",
+    themeSpec.worldFile || "mafiathon-vintage.jpg"
+  );
+  const hasWorld = fs.existsSync(worldFile);
+
+  if (cutoutA && hasWorld && (!upperBodyBPath || cutoutB)) {
+    return {
+      bgPath: worldFile,
+      subjectAPath: cutoutA,
+      subjectBPath: cutoutB,
+      mode: "cutout-editorial-poster",
+    };
   }
 
-  for (const f of [rawPanel, portraitPath]) {
-    if (f && fs.existsSync(f)) fs.unlinkSync(f);
-  }
+  return {
+    bgPath: fallbackBgPath,
+    subjectAPath: null,
+    subjectBPath: null,
+    mode: "face-cropped-cinema-grade",
+  };
 }
 
 function hexColorBias(hex) {
@@ -615,8 +662,10 @@ export function resolveThumbnailDesign({
   explicitVariant = null,
 }) {
   const isComparison = format === "comparison" && !explicitVariant;
-  const rawTheme = isComparison ? "vs-1v1-boxing" : direction?.thumbDesign?.posterTheme;
-  const baseTheme = resolvePosterTheme(rawTheme, format, projectId);
+  const incomingTheme = direction?.thumbDesign?.posterTheme;
+  const requestedTheme =
+    isComparison && incomingTheme === "vs-1v1-boxing" ? null : incomingTheme;
+  const baseTheme = resolvePosterTheme(requestedTheme, format, projectId);
   const nameA = String(candidate?.streamerName || "STREAMER")
     .split(/\s+vs\s+/i)[0]
     .trim()
@@ -626,19 +675,26 @@ export function resolveThumbnailDesign({
     .trim()
     .toUpperCase()
     .slice(0, 14);
+  const duoTitle = `${nameA.split(/\s+/)[0]} x ${nameB.split(/\s+/)[0]}`.slice(0, 22);
 
   return normalizeThumbDesign(
     {
       ...(direction?.thumbDesign || {}),
       ...(isComparison
         ? {
-            posterTheme: "vs-1v1-boxing",
+            posterTheme: baseTheme.key,
             primaryColor: baseTheme.defaultColors.primaryColor,
             secondaryColor: baseTheme.defaultColors.secondaryColor,
             accentColor: baseTheme.defaultColors.accentColor,
+            topLine: direction?.thumbDesign?.categoryBadge || "QAB SHOWDOWN",
+            mainTitle:
+              incomingTheme === "vs-1v1-boxing" || !direction?.thumbDesign?.mainTitle
+                ? duoTitle
+                : direction.thumbDesign.mainTitle,
+            bottomLine: "WHO WON?",
             fighterA: direction?.thumbDesign?.fighterA || nameA,
             fighterB: direction?.thumbDesign?.fighterB || nameB,
-            categoryBadge: direction?.thumbDesign?.categoryBadge || "1V1 SHOWDOWN",
+            categoryBadge: direction?.thumbDesign?.categoryBadge || "QAB SHOWDOWN",
           }
         : {}),
       ...(explicitVariant ? { posterTheme: explicitVariant } : {}),
@@ -647,14 +703,21 @@ export function resolveThumbnailDesign({
       posterTheme: baseTheme.key,
       ...baseTheme.defaultColors,
       topLine: direction?.thumbKicker || nameA || "LIVE",
-      mainTitle: direction?.thumbHeadlineText || nameA || "VIRAL",
-      bottomLine: direction?.thumbPill || "",
+      mainTitle: (direction?.thumbHeadlineText || nameA || "VIRAL").slice(0, 16),
+      bottomLine: direction?.thumbPill || "LIVE NOW",
       fighterA: isComparison ? nameA : "",
       fighterB: isComparison ? nameB : "",
-      categoryBadge: isComparison ? "1V1 SHOWDOWN" : "",
+      categoryBadge: isComparison ? "QAB SHOWDOWN" : "",
       sceneConcept: direction?.thumbScenePrompt || "",
     }
   );
+}
+
+function toDataUri(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return undefined;
+  const ext = path.extname(filePath).toLowerCase();
+  const mime = ext === ".png" ? "image/png" : "image/jpeg";
+  return `data:${mime};base64,${fs.readFileSync(filePath).toString("base64")}`;
 }
 
 export async function renderShortThumbnail({
@@ -684,123 +747,74 @@ export async function renderShortThumbnail({
   const themeSpec = resolvePosterTheme(design.posterTheme, format, projectId);
   const styleRefPath = path.join(PATHS.automation, "public", "thumb-refs", themeSpec.refFile);
 
+  const upperA = path.join(exportsDir, `${projectId}_UPPER_A.jpg`);
+  const upperB = path.join(exportsDir, `${projectId}_UPPER_B.jpg`);
   const peakPath = path.join(exportsDir, `${projectId}_PEAK.jpg`);
   const gradedPath = path.join(exportsDir, `${projectId}_GRADED.jpg`);
-  const gameCompPath = path.join(exportsDir, `${projectId}_GAME_COMP.jpg`);
-  const gameArtPath = path.join(exportsDir, `${projectId}_GAME_ART.jpg`);
   const stylizedPath = path.join(exportsDir, `${projectId}_BG.png`);
   const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
   const faceRefA = path.join(exportsDir, `${projectId}_FACE_A.jpg`);
   const faceRefB = path.join(exportsDir, `${projectId}_FACE_B.jpg`);
   const tempFiles = [
+    upperA,
+    upperB,
     peakPath,
     gradedPath,
-    gameCompPath,
-    gameArtPath,
     stylizedPath,
     faceRefA,
     faceRefB,
   ];
 
-  if (secondaryVideoPath && fs.existsSync(secondaryVideoPath)) {
-    const tmpLeft = path.join(exportsDir, `_duoA_${Date.now()}.jpg`);
-    const tmpRight = path.join(exportsDir, `_duoB_${Date.now()}.jpg`);
-    tempFiles.push(tmpLeft, tmpRight);
+  const hasDuo = Boolean(secondaryVideoPath && fs.existsSync(secondaryVideoPath));
+  await extractCleanSubjectPortrait(videoPath, zoomPulses, candidate, upperA, faceRefA, exportsDir);
 
-    // Direct 540x1920 crops centered on each face so duo posters keep BOTH faces visible
-    await analyzeAndCropStreamer(
-      videoPath,
-      zoomPulses,
-      540,
-      1920,
-      tmpLeft,
-      faceRefA,
-      candidate,
-      exportsDir
-    );
-    await analyzeAndCropStreamer(
+  if (hasDuo) {
+    await extractCleanSubjectPortrait(
       secondaryVideoPath,
       secondaryZoomPulses,
-      540,
-      1920,
-      tmpRight,
-      faceRefB,
       secondaryCandidate || candidate,
+      upperB,
+      faceRefB,
       exportsDir
     );
-
-    if (design.posterTheme === "vs-1v1-boxing") {
-      // Corner-tinted red (left) vs electric-blue (right) fight-night split
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-i",
-        tmpLeft,
-        "-i",
-        tmpRight,
-        "-filter_complex",
-        "[0:v]eq=contrast=1.14:saturation=1.24:brightness=-0.02,colorbalance=rs=0.14:gs=-0.04:bs=-0.06:rh=0.12:gh=-0.02:bh=-0.05[left];" +
-          "[1:v]eq=contrast=1.14:saturation=1.24:brightness=-0.02,colorbalance=rs=-0.06:gs=-0.01:bs=0.14:rh=-0.05:gh=0.02:bh=0.13[right];" +
-          "[left][right]hstack=inputs=2[out]",
-        "-map",
-        "[out]",
-        "-frames:v",
-        "1",
-        "-q:v",
-        "2",
-        peakPath,
-      ]);
-    } else {
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-i",
-        tmpLeft,
-        "-i",
-        tmpRight,
-        "-filter_complex",
-        "[0:v][1:v]hstack=inputs=2[out]",
-        "-map",
-        "[out]",
-        "-frames:v",
-        "1",
-        "-q:v",
-        "2",
-        peakPath,
-      ]);
-    }
-  } else {
-    await analyzeAndCropStreamer(
-      videoPath,
-      zoomPulses,
-      1080,
-      1920,
-      peakPath,
-      faceRefA,
-      candidate,
-      exportsDir
-    );
-  }
-
-  if (design.posterTheme === "vs-1v1-boxing" && secondaryVideoPath) {
-    // Preserve crisp Red-Left / Blue-Right separation while adding subtle sharpen + vignette
     await runCommand(ffmpegPath, [
       "-y",
       "-i",
+      upperA,
+      "-i",
+      upperB,
+      "-filter_complex",
+      "[0:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[l];" +
+        "[1:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[r];" +
+        "[l][r]hstack=inputs=2[out]",
+      "-map",
+      "[out]",
+      "-frames:v",
+      "1",
+      "-q:v",
+      "2",
       peakPath,
+    ]);
+  } else {
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-i",
+      upperA,
       "-frames:v",
       "1",
       "-vf",
-      "unsharp=5:5:0.85:5:5:0.0,vignette=PI/5",
+      "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
       "-q:v",
       "2",
-      gradedPath,
+      peakPath,
     ]);
-  } else {
-    await applyDynamicPosterGrade(peakPath, gradedPath, design);
   }
+
+  await applyDynamicPosterGrade(peakPath, gradedPath, design);
 
   const facePaths = [
     faceRefA,
-    ...(secondaryVideoPath && fs.existsSync(faceRefB) ? [faceRefB] : []),
+    ...(hasDuo && fs.existsSync(faceRefB) ? [faceRefB] : []),
   ];
   let { bgPath: chosenBgPath, mode: bgMode } = await stylizePosterWithAI({
     facePaths,
@@ -813,34 +827,34 @@ export async function renderShortThumbnail({
     outImgPath: stylizedPath,
   });
 
-  // When on free-tier fallback for a gaming clip, composite the real face over the actual Twitch game art
-  if (
-    bgMode === "face-cropped-cinema-grade" &&
-    !secondaryVideoPath &&
-    candidate?.gameBoxArtUrl &&
-    fs.existsSync(faceRefA)
-  ) {
-    try {
-      const artHit = await downloadImageToFile(candidate.gameBoxArtUrl, gameArtPath);
-      if (artHit) {
-        await compositeAvatarOverBackdrop(artHit, faceRefA, 1080, 1920, gameCompPath, false);
-        chosenBgPath = gameCompPath;
-        bgMode = "real-face-plus-game-world";
-      }
-    } catch {
-      // Keep gradedPath fallback cleanly
-    }
+  let subjectAPath = null;
+  let subjectBPath = null;
+  if (bgMode !== "ai-generated-body") {
+    const cutoutAssets = await buildCutoutCompositorAssets({
+      upperBodyAPath: upperA,
+      upperBodyBPath: hasDuo ? upperB : null,
+      candidateA: candidate,
+      candidateB: hasDuo ? secondaryCandidate || candidate : null,
+      fallbackBgPath: chosenBgPath,
+      themeSpec,
+      exportsDir,
+      projectId,
+      tempFiles,
+    });
+    chosenBgPath = cutoutAssets.bgPath;
+    subjectAPath = cutoutAssets.subjectAPath;
+    subjectBPath = cutoutAssets.subjectBPath;
+    bgMode = cutoutAssets.mode;
   }
+
   console.log(
-    `[THUMB] AI Poster Status: ${bgMode} (theme=${design.posterTheme}, palette=${design.primaryColor}/${design.secondaryColor})`
+    `[THUMB] Poster Status: ${bgMode} (theme=${design.posterTheme}, title="${design.mainTitle}")`
   );
 
-  const ext = path.extname(chosenBgPath).toLowerCase();
-  const mime = ext === ".png" ? "image/png" : "image/jpeg";
-  const bgDataUri = `data:${mime};base64,${fs.readFileSync(chosenBgPath).toString("base64")}`;
-
   const inputProps = {
-    bgImageSrc: bgDataUri,
+    bgImageSrc: toDataUri(chosenBgPath) || "",
+    subjectImageSrc: toDataUri(subjectAPath),
+    secondarySubjectImageSrc: toDataUri(subjectBPath),
     brandName: tokens.brand.displayName,
     brandHandle: tokens.channel.handle,
     avatarSrc: "logo.png",
@@ -849,7 +863,7 @@ export async function renderShortThumbnail({
     headlineWords: direction?.thumbHeadlineWords || [
       { text: design.mainTitle, style: "boldWhite" },
     ],
-    pillText: direction?.thumbPill || "WATCH FULL CLIP",
+    pillText: design.bottomLine || direction?.thumbPill || "LIVE NOW",
   };
 
   const serveUrl = await getBundleUrl();

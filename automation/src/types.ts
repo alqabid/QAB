@@ -81,6 +81,7 @@ export type ThumbHeadlineWord = {
 export type ThumbStyleVariant = "editorial-gold" | "editorial-stack" | "neon-cyber";
 
 export type PosterTheme =
+  | "mafiathon-vintage"
   | "sunset-3d-gold"
   | "cyber-tall-blue"
   | "chrome-gold-collab"
@@ -104,6 +105,8 @@ export type ThumbDesign = {
 
 export type ThumbJobProps = {
   bgImageSrc: string;
+  subjectImageSrc?: string;
+  secondarySubjectImageSrc?: string;
   brandName: string;
   brandHandle?: string;
   avatarSrc?: string;

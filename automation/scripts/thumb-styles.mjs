@@ -1,7 +1,20 @@
 export const POSTER_THEMES = {
+  "mafiathon-vintage": {
+    key: "mafiathon-vintage",
+    refFile: "mafiathon-vintage.jpg",
+    worldFile: "mafiathon-vintage.jpg",
+    defaultColors: {
+      primaryColor: "#FFD447",
+      secondaryColor: "#2C241B",
+      accentColor: "#F6EFE2",
+    },
+    worldHint:
+      "vintage warm golden-hour Los Angeles editorial art-print poster with cream outer margin, palm silhouettes, downtown skyscrapers, retro beige CRT monitors in sunlit grass, and subtle analog film grain",
+  },
   "sunset-3d-gold": {
     key: "sunset-3d-gold",
     refFile: "sunset-3d-gold.jpg",
+    worldFile: "sunset-3d-gold.jpg",
     defaultColors: {
       primaryColor: "#FFB347",
       secondaryColor: "#7C3AED",
@@ -13,6 +26,7 @@ export const POSTER_THEMES = {
   "cyber-tall-blue": {
     key: "cyber-tall-blue",
     refFile: "cyber-tall-blue.jpg",
+    worldFile: "cyber-tall-blue.jpg",
     defaultColors: {
       primaryColor: "#00E5FF",
       secondaryColor: "#1D4ED8",
@@ -24,6 +38,7 @@ export const POSTER_THEMES = {
   "chrome-gold-collab": {
     key: "chrome-gold-collab",
     refFile: "chrome-gold-collab.jpg",
+    worldFile: "chrome-gold-collab.jpg",
     defaultColors: {
       primaryColor: "#FFFFFF",
       secondaryColor: "#0284C7",
@@ -35,6 +50,7 @@ export const POSTER_THEMES = {
   "blockbuster-impact": {
     key: "blockbuster-impact",
     refFile: "blockbuster-action.jpg",
+    worldFile: "blockbuster-impact.jpg",
     altRefFile: "street-action.jpg",
     defaultColors: {
       primaryColor: "#FF5A1F",
@@ -47,6 +63,7 @@ export const POSTER_THEMES = {
   "studio-magazine-hdr": {
     key: "studio-magazine-hdr",
     refFile: "travel-hdr.jpg",
+    worldFile: "studio-magazine-hdr.jpg",
     altRefFile: "studio-collage.jpg",
     defaultColors: {
       primaryColor: "#FF7597",
@@ -58,18 +75,20 @@ export const POSTER_THEMES = {
   },
   "vs-1v1-boxing": {
     key: "vs-1v1-boxing",
-    refFile: "blockbuster-action.jpg",
+    refFile: "mafiathon-vintage.jpg",
+    worldFile: "cyber-tall-blue.jpg",
     defaultColors: {
-      primaryColor: "#FF2D2D",
-      secondaryColor: "#00B4FF",
-      accentColor: "#FFD60A",
+      primaryColor: "#FFD447",
+      secondaryColor: "#1E3A8A",
+      accentColor: "#FFFFFF",
     },
     worldHint:
-      "championship 1v1 boxing ring and packed arena face-off with crimson red corner lighting on the left and electric blue corner lighting on the right",
+      "high-budget theatrical duo face-off in a dramatic sunlit/moonlit cityscape matching the editorial poster craft",
   },
 };
 
 const STANDARD_CLIP_THEMES = [
+  "mafiathon-vintage",
   "sunset-3d-gold",
   "cyber-tall-blue",
   "chrome-gold-collab",
@@ -77,19 +96,26 @@ const STANDARD_CLIP_THEMES = [
   "studio-magazine-hdr",
 ];
 
+const COMPARISON_DUO_THEMES = [
+  "mafiathon-vintage",
+  "sunset-3d-gold",
+  "cyber-tall-blue",
+  "chrome-gold-collab",
+];
+
 export function resolvePosterTheme(themeKey, format = "clip", projectId = "") {
   if (themeKey && POSTER_THEMES[themeKey]) {
     return POSTER_THEMES[themeKey];
+  }
+  let hash = 0;
+  for (let i = 0; i < projectId.length; i++) {
+    hash = (hash * 31 + projectId.charCodeAt(i)) >>> 0;
   }
   if (format === "news") {
     return POSTER_THEMES["blockbuster-impact"];
   }
   if (format === "comparison") {
-    return POSTER_THEMES["vs-1v1-boxing"];
-  }
-  let hash = 0;
-  for (let i = 0; i < projectId.length; i++) {
-    hash = (hash * 31 + projectId.charCodeAt(i)) >>> 0;
+    return POSTER_THEMES[COMPARISON_DUO_THEMES[hash % COMPARISON_DUO_THEMES.length]];
   }
   return POSTER_THEMES[STANDARD_CLIP_THEMES[hash % STANDARD_CLIP_THEMES.length]];
 }
@@ -150,26 +176,40 @@ export function buildMultiRefPosterPrompt({
   const personA = String(candidate?.streamerName || "the streamer").split(/\s+vs\s+/i)[0].trim();
   const personB = secondaryCandidate?.streamerName || null;
 
-  if (design?.posterTheme === "vs-1v1-boxing" && personB) {
+  if (design?.posterTheme === "mafiathon-vintage") {
+    const peopleText = personB
+      ? `Two creators posed shoulder-to-shoulder cleanly: Reference Face Image 1 is ${personA} (left) and Reference Face Image 2 is ${personB} (right), both cleanly blended without any dividing seam.`
+      : `Main creator: Reference Face Image 1 is ${personA}, posed heroically from the chest/waist up in the center-upper two-thirds.`;
     const sceneConcept =
       design?.sceneConcept ||
-      `${personA} and ${personB} facing off inside a packed championship boxing arena`;
-    return `Create a vertical 9:16 high-budget PPV boxing / 1v1 showdown poster photograph (ZERO text, ZERO letters, ZERO numbers, ZERO watermarks anywhere inside the image).
+      `${personA}${personB ? ` and ${personB}` : ""} in stylish vintage streetwear bathed in warm Los Angeles golden-hour sunlight`;
+    return `Create a vertical 9:16 vintage 35mm editorial music/entertainment poster photograph (ZERO text, ZERO letters, ZERO numbers, ZERO watermarks anywhere).
 
-1V1 BOXING FACE-OFF & GENERATED FIGHTER BODIES:
-- LEFT FIGHTER (Red Corner): Reference Face Image 1 is ${personA}. STRICTLY PRESERVE their exact face, eyes, hairline/hair, beard, skin tone, and expression. Generate a brand-new muscular boxer/athlete upper body standing on the left half facing slightly toward center, wearing glossy RED boxing gloves raised in a fight guard and a sleek red/gold fight robe or athletic gear matching: "${sceneConcept}". Lit by dramatic crimson RED rim light from the left.
-- RIGHT FIGHTER (Blue Corner): Reference Face Image 2 is ${personB}. STRICTLY PRESERVE their exact face, eyes, hairline/hair, beard, skin tone, and expression. Generate a brand-new muscular boxer/athlete upper body standing on the right half facing slightly toward center, wearing glossy ELECTRIC BLUE boxing gloves raised in a fight guard and a sleek blue/silver fight robe or athletic gear. Lit by dramatic ELECTRIC BLUE rim light from the right.
-- DO NOT paste rectangular webcam boxes, stream overlays, or desk monitors. Blend both full upper-body fighters seamlessly into the same dramatic arena.
+SUBJECT LIKENESS & EDITORIAL POSE:
+- ${peopleText}
+- STRICTLY PRESERVE exact facial features, eyes, hairline/hair, beard, skin tone, and expression of Reference Face Image(s).
+- DO NOT paste a rectangular webcam screenshot. Generate natural upper-body wardrobe and expressive poses matching: "${sceneConcept}".
 
-ARENA ATMOSPHERE & FRAMING:
-- Packed championship boxing ring with stadium spotlights, subtle flying arena sparks down the center clash seam, smoky dramatic contrast matching the craftsmanship of the style reference image (${themeSpec.worldHint}).
-- Keep both fighters' heads cleanly framed between y = 16% and y = 60% of the canvas, and keep the lower third (y = 66%–92%) dark and dramatic for 3D VS poster typography.
-- Strictly ZERO text, letters, VS logos, watermarks, or icons generated inside the image.`;
+WORLD & COLOR MOOD:
+- Warm golden-hour Los Angeles sunset atmosphere (${themeSpec.worldHint}) with subtle 35mm analog film grain, warm golden rim highlights on hair and shoulders, and open lower-middle foreground so chunky yellow 3D lettering overlays cleanly.
+- Strictly ZERO text, words, letters, signatures, or logos inside the generated image.`;
   }
 
-  const peopleLine = personB
-    ? `Two creators together: Reference Face Image 1 is ${personA}, and Reference Face Image 2 is ${personB}. Both people MUST appear prominently in the poster.`
-    : `Main creator: Reference Face Image 1 is ${personA}. This exact person MUST be the star centered in the upper-middle two-thirds of the poster.`;
+  if (personB) {
+    const sceneConcept =
+      design?.sceneConcept ||
+      `${personA} and ${personB} side-by-side shoulder-to-shoulder inside a dramatic cityscape`;
+    return `Create a vertical 9:16 high-budget theatrical entertainment duo poster photograph (ZERO text, ZERO letters, ZERO numbers, ZERO watermarks anywhere).
+
+DUO LIKENESS & SEAMLESS EDITORIAL POSES:
+- Reference Face Image 1 is ${personA} (left) and Reference Face Image 2 is ${personB} (right). STRICTLY PRESERVE both exact faces, eyes, hair, beards, skin tones, and expressions.
+- Pose BOTH creators seamlessly shoulder-to-shoulder in the SAME unified photographic world (NO harsh vertical split line, NO rectangular webcam boxes). Generate bespoke designer streetwear or themed outfits matching: "${sceneConcept}".
+
+STYLE & FRAMING:
+- Match the craft and atmospheric rim lighting of ${themeSpec.worldHint}.
+- Keep both faces framed cleanly between y = 16% and y = 60% and leave darker/moody depth across y = 62%–86% for 3D title graphics.
+- Strictly ZERO text, letters, watermarks, or icons generated inside the image.`;
+  }
 
   const sceneConcept =
     design?.sceneConcept ||
@@ -182,7 +222,7 @@ ARENA ATMOSPHERE & FRAMING:
   return `Create a vertical 9:16 high-budget Hollywood/streamer entertainment poster photograph (NO text, NO letters, NO numbers, NO watermarks anywhere in the image).
 
 SUBJECT LIKENESS & GENERATED BODY:
-- ${peopleLine}
+- Main creator: Reference Face Image 1 is ${personA}. This exact person MUST be the star centered in the upper-middle two-thirds of the poster.
 - STRICTLY PRESERVE the exact facial structure, eyes, hair, beard/hairline, skin tone, and expression of the person(s) in the attached Face Reference Image(s).
 - DO NOT paste a rectangular screenshot, webcam box, desk monitor, or browser UI. Instead, GENERATE A BRAND-NEW FULL UPPER-BODY / 3/4 BODY POSE with bespoke clothing, accessories, and action props fitting this video concept:
   "${sceneConcept}"${gameInstruction}

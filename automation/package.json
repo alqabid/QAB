@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
+    "@imgly/background-removal-node": "^1.4.5",
     "@remotion/bundler": "4.0.548",
     "@remotion/captions": "4.0.548",
     "@remotion/cli": "4.0.548",

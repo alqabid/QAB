@@ -101,6 +101,102 @@ export function buildThumbHeadlineWords(text) {
   });
 }
 
+function buildPosterCopy({
+  format = "clip",
+  streamerName = "STREAMER",
+  secondaryName = null,
+  headline = "",
+  kicker = "",
+  gameName = "",
+}) {
+  const shortFirst = (name) => {
+    const clean = String(name || "STAR")
+      .replace(/[^\w\s-]/g, "")
+      .trim()
+      .toUpperCase();
+    return (clean.split(/\s+/)[0] || "STAR").slice(0, 10);
+  };
+
+  if (format === "comparison" && secondaryName) {
+    const sA = shortFirst(streamerName);
+    const sB = shortFirst(secondaryName);
+    return {
+      topLine: kicker ? String(kicker).toUpperCase().slice(0, 26) : "QAB SHOWDOWN",
+      mainTitle: `${sA} x ${sB}`.slice(0, 22),
+      bottomLine: "WHO WON?",
+    };
+  }
+
+  const nameClean = String(streamerName || "STREAMER").trim().toUpperCase();
+  const fillerSet = new Set(["THE", "A", "AN", "AND", "OR", "IN", "ON", "OF", "TO", "FOR", "AT", "BY", "IS", "THIS", "THAT"]);
+  const headlineTokens = String(headline || "")
+    .replace(/[^\w\s'!?-]/g, "")
+    .trim()
+    .toUpperCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  const withoutStreamer = headlineTokens.filter(
+    (w) => !nameClean.split(/\s+/).includes(w)
+  );
+  const punchyPool = (withoutStreamer.length > 0 ? withoutStreamer : headlineTokens).filter(
+    (w) => !fillerSet.has(w)
+  );
+  const picked = (punchyPool.length > 0 ? punchyPool : headlineTokens).slice(0, 2);
+  let mainTitle = picked.join(" ").slice(0, 16);
+  if (mainTitle.length > 13 && picked.length > 1 && picked[1].length >= 4) {
+    mainTitle = picked[1].slice(0, 13);
+  }
+  if (!mainTitle) {
+    mainTitle = isRealGameName(gameName) ? String(gameName).toUpperCase().slice(0, 13) : "WILD CLIP";
+  }
+
+  const topLine =
+    kicker && kicker.toUpperCase() !== mainTitle
+      ? String(kicker).toUpperCase().slice(0, 22)
+      : nameClean.slice(0, 22);
+
+  let bottomLine = isRealGameName(gameName)
+    ? String(gameName).toUpperCase().slice(0, 18)
+    : "LIVE NOW";
+  if (bottomLine === mainTitle || mainTitle.includes(bottomLine)) {
+    bottomLine = "TODAY";
+  }
+
+  return { topLine, mainTitle, bottomLine };
+}
+
+function dedupePosterCopy(rawDesign, fallbackDesign) {
+  const norm = normalizeThumbDesign(rawDesign, fallbackDesign);
+  const mainUpper = String(norm.mainTitle || "VIRAL").trim().toUpperCase();
+  let top = String(norm.topLine || fallbackDesign.topLine || "").trim().toUpperCase();
+  let bottom = String(norm.bottomLine || "").trim().toUpperCase();
+
+  // Keep mainTitle concise (<= 2 words / <= 15 chars) so SVG typography stays gigantic & clean
+  const mainWords = mainUpper.split(/\s+/).filter(Boolean);
+  let conciseMain = mainWords.slice(0, 2).join(" ");
+  if (mainWords.length === 3 && (mainWords[1] === "X" || mainWords[1] === "VS")) {
+    conciseMain = mainWords.join(" ");
+  }
+  if (conciseMain.length > 16) {
+    conciseMain = conciseMain.slice(0, 16).trim();
+  }
+
+  // Prevent repeated subtitles matching mainTitle (e.g. "WHAT DOES THAT MEAN? / THAT MEAN? 48")
+  if (!bottom || bottom === conciseMain || conciseMain.includes(bottom) || /\d{2}$/.test(bottom)) {
+    bottom = "LIVE NOW";
+  }
+  if (top === conciseMain) {
+    top = fallbackDesign.topLine || "QAB STUDIO";
+  }
+
+  return {
+    ...norm,
+    topLine: top.slice(0, 24),
+    mainTitle: conciseMain || fallbackDesign.mainTitle || "VIRAL",
+    bottomLine: bottom.slice(0, 22),
+  };
+}
+
 function buildFallbackThumbDesign({
   format = "clip",
   candidate,
@@ -113,14 +209,16 @@ function buildFallbackThumbDesign({
   const themeSpec = resolvePosterTheme(null, format, seed);
   const nameA = String(candidate?.streamerName || "STREAMER").trim();
   const nameB = secondaryCandidate?.streamerName ? String(secondaryCandidate.streamerName).trim() : null;
-
-  const headlineWords = String(headline || "")
-    .replace(/[^\w\s'!?-]/g, "")
-    .trim()
-    .toUpperCase()
-    .split(/\s+/)
-    .filter(Boolean);
   const gameName = isRealGameName(candidate?.gameName) ? String(candidate.gameName).trim() : "";
+
+  const copy = buildPosterCopy({
+    format,
+    streamerName: nameA,
+    secondaryName: nameB,
+    headline,
+    kicker: format === "comparison" ? CATEGORY_LABELS[sharedCategory] || "QAB SHOWDOWN" : kicker,
+    gameName,
+  });
 
   if (format === "comparison" && nameB) {
     const cleanA = nameA.toUpperCase().slice(0, 14);
@@ -128,53 +226,26 @@ function buildFallbackThumbDesign({
     const badge = CATEGORY_LABELS[sharedCategory] || "1V1 SHOWDOWN";
     return normalizeThumbDesign(
       {
-        posterTheme: "vs-1v1-boxing",
+        posterTheme: themeSpec.key,
         ...themeSpec.defaultColors,
-        topLine: `${cleanA} VS`,
-        mainTitle: cleanB,
-        bottomLine: "WHO WON? VOTE BELOW",
+        ...copy,
         fighterA: cleanA,
         fighterB: cleanB,
         categoryBadge: badge,
-        sceneConcept: `1v1 championship boxing ring face-off pitting ${nameA} in the red corner wearing red boxing gloves against ${nameB} in the blue corner wearing electric-blue boxing gloves during a ${sharedCategory} showdown`,
-      },
-      { posterTheme: "vs-1v1-boxing" }
-    );
-  }
-
-  if (format === "news") {
-    const heroWord =
-      headlineWords.find((w) => w.length >= 4 && w !== nameA.toUpperCase()) ||
-      headlineWords.slice(0, 2).join(" ") ||
-      "BREAKING";
-    return normalizeThumbDesign(
-      {
-        posterTheme: themeSpec.key,
-        ...themeSpec.defaultColors,
-        topLine: nameA.toUpperCase(),
-        mainTitle: headlineWords.slice(0, 2).join(" ") || heroWord,
-        bottomLine: headlineWords.slice(2, 5).join(" ") || "LIVE UPDATE",
-        sceneConcept: `${nameA} framed as the lead figure in an action-packed breaking news cityscape with helicopters, spotlights, and dramatic storm clouds behind a tailored jacket pose`,
+        sceneConcept: `Seamless editorial duo poster featuring ${nameA} and ${nameB} shoulder-to-shoulder matching a ${sharedCategory} showdown inside ${themeSpec.worldHint}`,
       },
       { posterTheme: themeSpec.key }
     );
   }
 
-  const splitIdx = Math.min(2, Math.max(1, Math.floor(headlineWords.length / 2)));
-  const topLine = kicker || nameA.toUpperCase();
-  const mainTitle = headlineWords.slice(0, splitIdx).join(" ") || nameA.toUpperCase();
-  const bottomLine = headlineWords.slice(splitIdx, 5).join(" ") || "LIVE CLIP";
-
   return normalizeThumbDesign(
     {
       posterTheme: themeSpec.key,
       ...themeSpec.defaultColors,
-      topLine,
-      mainTitle,
-      bottomLine,
+      ...copy,
       sceneConcept: gameName
         ? `${nameA} with his exact real face and hyped intense expression, generated upper body holding a sleek gaming controller/gamepad, facing the dramatic action world of ${gameName} matching "${headline || candidate?.title || "stream moment"}"`
-        : `${nameA} captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching "${headline || candidate?.title || "stream moment"}"`,
+        : `${nameA} in a bespoke editorial portrait pose with warm rim lighting matching "${headline || candidate?.title || "stream moment"}"`,
     },
     { posterTheme: themeSpec.key }
   );
@@ -420,13 +491,13 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props (e.g. holding a gamepad if gaming), and world background matching "${gameName || candidate.title}" (no text)
 - "thumbDesign": object matching a theatrical streamer poster:
   {
-    "posterTheme": one of "sunset-3d-gold" | "cyber-tall-blue" | "chrome-gold-collab" | "blockbuster-impact" | "studio-magazine-hdr",
-    "primaryColor": hex "#RRGGBB" matching the story mood (e.g. "#FF9D2E" warm sunset, "#00E5FF" cyber neon, "#FF453A" action fire, "#38BDF8" travel sky),
-    "secondaryColor": hex "#RRGGBB" deep background tone (e.g. "#7C3AED", "#1E3A8A", "#991B1B"),
-    "accentColor": hex "#RRGGBB" highlight accent (e.g. "#FFE600", "#FFFFFF", "#F59E0B"),
-    "topLine": 1-3 short UPPERCASE lead-in words (e.g. "${candidate.streamerName.toUpperCase()}" or "EXPLORING"),
-    "mainTitle": 1-2 HUGE centerpiece UPPERCASE words (e.g. "24 HOURS", "NEW YORK", "CRASHED"),
-    "bottomLine": 2-4 short UPPERCASE subtitle words below mainTitle (or empty string),
+    "posterTheme": one of "mafiathon-vintage" | "sunset-3d-gold" | "cyber-tall-blue" | "chrome-gold-collab" | "blockbuster-impact" | "studio-magazine-hdr",
+    "primaryColor": hex "#RRGGBB" matching the story mood (e.g. "#FFD447" golden print, "#00E5FF" cyber neon, "#FF453A" action fire, "#38BDF8" travel sky),
+    "secondaryColor": hex "#RRGGBB" deep background tone (e.g. "#2C241B", "#7C3AED", "#1E3A8A", "#991B1B"),
+    "accentColor": hex "#RRGGBB" highlight accent (e.g. "#F6EFE2", "#FFE600", "#FFFFFF"),
+    "topLine": "${candidate.streamerName.toUpperCase()}",
+    "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars (e.g. "24 HOURS", "NEW YORK", "CRASHED", "EXPOSED") — NEVER repeat words from topLine or bottomLine,
+    "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "LIVE NOW", "TODAY", "FULL CLIP") — NEVER repeat words from mainTitle,
     "sceneConcept": vivid visual direction describing the generated body pose, clothing outfit, props (such as holding a gamepad if playing ${gameName || "a game"}), and exact background world for ${candidate.streamerName}
   }
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
@@ -463,7 +534,7 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
         : fallback.thumbHeadlineWords,
       thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
       thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
-      thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
+      thumbDesign: dedupePosterCopy(parsed.thumbDesign, fallback.thumbDesign),
       youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
       youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
       tags: fallback.tags,
@@ -614,19 +685,19 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbKicker": "${categoryBadge}"
 - "thumbHeadline": "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}"
 - "thumbPill": "WHO WON? VOTE BELOW"
-- "thumbDesign": object matching a 1v1 fight-night boxing face-off poster:
+- "thumbDesign": object matching a theatrical duo editorial poster:
   {
-    "posterTheme": "vs-1v1-boxing",
-    "primaryColor": "#FF2D2D",
-    "secondaryColor": "#00B4FF",
-    "accentColor": "#FFD60A",
+    "posterTheme": one of "mafiathon-vintage" | "sunset-3d-gold" | "chrome-gold-collab" | "cyber-tall-blue",
+    "primaryColor": hex "#RRGGBB",
+    "secondaryColor": hex "#RRGGBB",
+    "accentColor": hex "#RRGGBB",
     "fighterA": "${candA.streamerName.toUpperCase().slice(0, 14)}",
     "fighterB": "${candB.streamerName.toUpperCase().slice(0, 14)}",
     "categoryBadge": "${categoryBadge}",
-    "topLine": "${candA.streamerName.toUpperCase().slice(0, 14)} VS",
-    "mainTitle": "${candB.streamerName.toUpperCase().slice(0, 14)}",
-    "bottomLine": "WHO WON? VOTE BELOW",
-    "sceneConcept": vivid visual direction describing ${candA.streamerName} in the red corner wearing boxing gloves & fight gear vs ${candB.streamerName} in the blue corner wearing boxing gloves & fight gear tied to this ${sharedCategory} 1v1
+    "topLine": "${categoryBadge}",
+    "mainTitle": "${candA.streamerName.toUpperCase().split(/\s+/)[0]} x ${candB.streamerName.toUpperCase().split(/\s+/)[0]}",
+    "bottomLine": "WHO WON?",
+    "sceneConcept": vivid visual direction describing ${candA.streamerName} and ${candB.streamerName} standing shoulder-to-shoulder seamlessly inside a sunset/cityscape poster world tied to this ${sharedCategory} showdown
   }
 - "youtubeTitle": string, max 90 chars, includes both names, 1v1 vibe, and #shorts
 - "youtubeDescription": string, visibly credits BOTH ${candA.streamerHandle} (${candA.sourceUrl || candA.platform}) and ${candB.streamerHandle} (${candB.sourceUrl || candB.platform}) with hashtags
@@ -637,10 +708,9 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
       const rawText = await callGeminiText(ai, prompt);
       const text = rawText.trim().replace(/^```json\s*|\s*```$/g, "");
       const parsed = JSON.parse(text);
-      const forcedDesign = normalizeThumbDesign(
+      const pickedDesign = dedupePosterCopy(
         {
           ...(parsed.thumbDesign || {}),
-          posterTheme: "vs-1v1-boxing",
           fighterA: candA.streamerName.toUpperCase().slice(0, 14),
           fighterB: candB.streamerName.toUpperCase().slice(0, 14),
           categoryBadge,
@@ -663,8 +733,8 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
           ? buildThumbHeadlineWords(parsed.thumbHeadline)
           : fallback.thumbHeadlineWords,
         thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
-        thumbScenePrompt: forcedDesign.sceneConcept || fallback.thumbScenePrompt,
-        thumbDesign: forcedDesign,
+        thumbScenePrompt: pickedDesign.sceneConcept || fallback.thumbScenePrompt,
+        thumbDesign: pickedDesign,
         youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,
@@ -809,13 +879,13 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
 - "thumbDesign": object matching a theatrical blockbuster news poster:
   {
-    "posterTheme": one of "blockbuster-impact" | "cyber-tall-blue" | "studio-magazine-hdr" | "sunset-3d-gold",
+    "posterTheme": one of "blockbuster-impact" | "mafiathon-vintage" | "cyber-tall-blue" | "studio-magazine-hdr" | "sunset-3d-gold",
     "primaryColor": hex "#RRGGBB" fitting the mood (e.g. "#FF5A1F", "#00E5FF", "#FFE600"),
     "secondaryColor": hex "#RRGGBB" background atmosphere (e.g. "#B91C1C", "#1E3A8A", "#7C3AED"),
     "accentColor": hex "#RRGGBB" highlight color,
     "topLine": "${newsItem.streamerName.toUpperCase()}",
-    "mainTitle": 1-2 HUGE centerpiece UPPERCASE words summarizing the story,
-    "bottomLine": 2-4 short UPPERCASE subtitle words,
+    "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars summarizing the story — NEVER repeat topLine or bottomLine,
+    "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "BREAKING", "TODAY"),
     "sceneConcept": vivid action/lifestyle scene with ${newsItem.streamerName}'s generated body outfit, props, and world background matching the story
   }
 - "youtubeTitle": string, max 90 chars, engaging news headline + #shorts
@@ -846,7 +916,7 @@ Snippet: ${newsItem.summary || "(none)"}`;
           : fallback.thumbHeadlineWords,
         thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
         thumbScenePrompt: fallback.thumbScenePrompt,
-        thumbDesign: normalizeThumbDesign(parsed.thumbDesign, fallback.thumbDesign),
+        thumbDesign: dedupePosterCopy(parsed.thumbDesign, fallback.thumbDesign),
         youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
         youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
         tags: fallback.tags,

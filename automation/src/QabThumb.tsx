@@ -417,6 +417,8 @@ const Extruded3DTitleLockup: React.FC<{
 
 export const QabThumb: React.FC<ThumbJobProps> = ({
   bgImageSrc,
+  subjectImageSrc,
+  secondarySubjectImageSrc,
   brandName,
   brandHandle = "@qabid1",
   avatarSrc = "logo.png",
@@ -429,6 +431,8 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   loadBrandFonts();
 
   const resolvedBg = resolveAsset(bgImageSrc);
+  const resolvedSubjectA = resolveAsset(subjectImageSrc);
+  const resolvedSubjectB = resolveAsset(secondarySubjectImageSrc);
   const resolvedAvatar = resolveAsset(avatarSrc);
 
   const fallbackTheme: PosterTheme =
@@ -436,13 +440,13 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
       ? "cyber-tall-blue"
       : styleVariant === "editorial-stack"
         ? "blockbuster-impact"
-        : "sunset-3d-gold";
+        : "mafiathon-vintage";
 
   const activeDesign: ThumbDesign = design || {
     posterTheme: fallbackTheme,
-    primaryColor: "#FFB347",
-    secondaryColor: "#7C3AED",
-    accentColor: "#FFE600",
+    primaryColor: "#FFD447",
+    secondaryColor: "#2C241B",
+    accentColor: "#F6EFE2",
     topLine: kicker || (headlineWords?.[0]?.text ?? "LIVE"),
     mainTitle: (headlineWords || []).slice(0, 2).map((w) => w.text).join(" ") || "VIRAL",
     bottomLine: pillText || "",
@@ -455,16 +459,19 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
   const topText = activeDesign.topLine || kicker || "";
   const mainText = activeDesign.mainTitle || "VIRAL";
   const bottomText = activeDesign.bottomLine || pillText || "";
+  const isMafiathon = theme === "mafiathon-vintage";
   const isVsBoxing = theme === "vs-1v1-boxing";
   const fighterA =
     activeDesign.fighterA ||
     topText.replace(/\s+(VS|X)$/i, "").trim() ||
     "FIGHTER A";
   const fighterB = activeDesign.fighterB || mainText || "FIGHTER B";
-  const vsBadgeText = activeDesign.categoryBadge || "1V1 SHOWDOWN";
+  const vsTitleText = `${fighterA.split(/\s+/)[0]} x ${fighterB.split(/\s+/)[0]}`;
+
+  const maskFeather = "linear-gradient(180deg, #000000 0%, #000000 86%, rgba(0,0,0,0) 100%)";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#08090E", overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: isMafiathon ? "#F6EFE2" : "#08090E", overflow: "hidden" }}>
       {resolvedBg ? (
         <img
           src={resolvedBg}
@@ -475,16 +482,16 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "50% 24%",
-            filter: "contrast(1.08) saturate(1.18)",
+            objectPosition: "50% 35%",
+            filter: isMafiathon
+              ? "contrast(1.06) saturate(1.12) sepia(0.08)"
+              : "contrast(1.08) saturate(1.18)",
           }}
         />
       ) : (
         <AbsoluteFill
           style={{
-            background: isVsBoxing
-              ? "linear-gradient(90deg, #991B1B 0%, #090A10 50%, #1D4ED8 100%)"
-              : `radial-gradient(circle at 50% 28%, ${pColor}55 0%, ${sColor}66 55%, #07070b 100%)`,
+            background: `radial-gradient(circle at 50% 28%, ${pColor}55 0%, ${sColor}66 55%, #07070b 100%)`,
           }}
         />
       )}
@@ -492,301 +499,270 @@ export const QabThumb: React.FC<ThumbJobProps> = ({
       {/* Atmospheric theme tint + readable bottom poster vignette */}
       <AbsoluteFill
         style={{
-          background: isVsBoxing
-            ? "linear-gradient(90deg, rgba(255,45,45,0.28) 0%, rgba(255,45,45,0.06) 40%, rgba(0,180,255,0.06) 60%, rgba(0,180,255,0.28) 100%), linear-gradient(180deg, rgba(8,10,16,0.34) 0%, transparent 18%, transparent 50%, rgba(6,8,14,0.86) 79%, rgba(5,6,10,0.97) 100%)"
-            : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.22)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.16) 0%, transparent 22%, transparent 48%, ${hexAlpha(sColor, 0.56)} 78%, rgba(6,7,12,0.94) 100%)`,
+          background: isMafiathon
+            ? "linear-gradient(180deg, rgba(255,214,130,0.12) 0%, transparent 30%, transparent 56%, rgba(28,18,8,0.45) 82%, rgba(16,12,6,0.78) 100%)"
+            : `radial-gradient(circle at 50% 20%, ${hexAlpha(pColor, 0.2)} 0%, transparent 56%), linear-gradient(180deg, rgba(6,8,14,0.12) 0%, transparent 22%, transparent 50%, ${hexAlpha(sColor, 0.52)} 80%, rgba(6,7,12,0.92) 100%)`,
           pointerEvents: "none",
         }}
       />
 
-      {isVsBoxing ? (
-        <>
-          {/* Championship 1v1 Boxing Face-Off Split Divider + Glow */}
-          <svg
-            width="120"
-            height="1920"
-            viewBox="0 0 120 1920"
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 480,
-              zIndex: 18,
-              pointerEvents: "none",
-            }}
-          >
-            <defs>
-              <filter id="vsBoltGlow" x="-60%" y="-5%" width="220%" height="110%">
-                <feGaussianBlur stdDeviation="7" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <polyline
-              points="60,120 42,390 74,640 44,920 72,1180 54,1460"
-              fill="none"
-              stroke="#FFD60A"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.72"
-              filter="url(#vsBoltGlow)"
-            />
-            <polyline
-              points="60,120 42,390 74,640 44,920 72,1180 54,1460"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          <BrushSignature brandName={brandName} position="top-left" />
-
-          {/* Top Fight-Night Category Badge */}
+      {/* Mafiathon-style Cream Art-Print Border Frame (fades out softly above lower foreground) */}
+      {isMafiathon ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 14,
+            pointerEvents: "none",
+          }}
+        >
           <div
             style={{
               position: "absolute",
-              top: 56,
+              top: 0,
               left: 0,
               right: 0,
-              display: "flex",
-              justifyContent: "center",
+              height: 86,
+              backgroundColor: "#F6EFE2",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 86,
+              left: 0,
+              width: 44,
+              height: 1320,
+              background:
+                "linear-gradient(180deg, #F6EFE2 0%, #F6EFE2 78%, rgba(246,239,226,0) 100%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 86,
+              right: 0,
+              width: 44,
+              height: 1320,
+              background:
+                "linear-gradient(180deg, #F6EFE2 0%, #F6EFE2 78%, rgba(246,239,226,0) 100%)",
+            }}
+          />
+        </div>
+      ) : null}
+
+      {/* Real Seamless Foreground Cutout Layer (zIndex 18: sits cleanly in front of world & behind 3D typography) */}
+      {resolvedSubjectA && resolvedSubjectB ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 18,
+            pointerEvents: "none",
+          }}
+        >
+          <img
+            src={resolvedSubjectA}
+            alt=""
+            style={{
+              position: "absolute",
+              left: -24,
+              bottom: 355,
+              width: 615,
+              height: 1120,
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              WebkitMaskImage: maskFeather,
+              maskImage: maskFeather,
+              filter: isMafiathon
+                ? "contrast(1.06) saturate(1.1) drop-shadow(0 18px 34px rgba(24,14,4,0.55))"
+                : "contrast(1.08) saturate(1.14) drop-shadow(0 18px 36px rgba(0,0,0,0.68))",
+            }}
+          />
+          <img
+            src={resolvedSubjectB}
+            alt=""
+            style={{
+              position: "absolute",
+              right: -24,
+              bottom: 355,
+              width: 615,
+              height: 1120,
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              WebkitMaskImage: maskFeather,
+              maskImage: maskFeather,
+              filter: isMafiathon
+                ? "contrast(1.06) saturate(1.1) drop-shadow(0 18px 34px rgba(24,14,4,0.55))"
+                : "contrast(1.08) saturate(1.14) drop-shadow(0 18px 36px rgba(0,0,0,0.68))",
+            }}
+          />
+        </div>
+      ) : resolvedSubjectA ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 18,
+            pointerEvents: "none",
+          }}
+        >
+          <img
+            src={resolvedSubjectA}
+            alt=""
+            style={{
+              position: "absolute",
+              left: 90,
+              bottom: 355,
+              width: 900,
+              height: 1190,
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              WebkitMaskImage: maskFeather,
+              maskImage: maskFeather,
+              filter: isMafiathon
+                ? "contrast(1.06) saturate(1.1) drop-shadow(0 20px 38px rgba(24,14,4,0.56))"
+                : "contrast(1.08) saturate(1.14) drop-shadow(0 20px 40px rgba(0,0,0,0.7))",
+            }}
+          />
+        </div>
+      ) : null}
+
+      {/* Subtle analog 35mm paper grain texture over composition */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          opacity: isMafiathon ? 0.08 : 0.04,
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.45) 1px, transparent 0), radial-gradient(rgba(0,0,0,0.4) 1px, transparent 0)",
+          backgroundSize: "4px 4px",
+          backgroundPosition: "0 0, 2px 2px",
+          zIndex: 20,
+          pointerEvents: "none",
+        }}
+      />
+
+      {isMafiathon ? (
+        <>
+          {/* Sample 8 (KAI x SZA): Tracked top margin header + Chunky Bubble-Gold Titan One title + white subtitle + script mark */}
+          <div
+            style={{
+              position: "absolute",
+              top: 28,
+              left: 60,
+              right: 60,
+              textAlign: "center",
+              fontFamily: "'Montserrat', sans-serif",
+              fontWeight: 900,
+              fontSize: 23,
+              letterSpacing: "0.24em",
+              color: "#6B5D4D",
               zIndex: 25,
               pointerEvents: "none",
             }}
           >
-            <div
-              style={{
-                padding: "10px 30px",
-                borderRadius: 999,
-                background: "linear-gradient(90deg, rgba(185,28,28,0.9), rgba(15,23,42,0.92), rgba(29,78,216,0.9))",
-                border: "2.5px solid rgba(255,214,10,0.82)",
-                boxShadow: "0 10px 28px rgba(0,0,0,0.68)",
-                fontFamily: "'Montserrat', sans-serif",
-                fontWeight: 900,
-                fontSize: 23,
-                letterSpacing: "0.14em",
-                color: "#FFFFFF",
-              }}
-            >
-              {vsBadgeText}
-            </div>
+            {(topText || brandName || "QAB STUDIO").toUpperCase()}
           </div>
 
-          {/* Lower Fight-Card Nameplates + Central 3D VS */}
           <div
             style={{
               position: "absolute",
               bottom: 225,
               left: 0,
               right: 0,
-              height: 230,
-              zIndex: 24,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              transform: "rotate(-2deg)",
+              zIndex: 25,
               pointerEvents: "none",
             }}
           >
-            {/* Left Fighter Slab (Red Corner) */}
-            <div
-              style={{
-                position: "absolute",
-                left: 34,
-                bottom: 36,
-                width: 382,
-                padding: "14px 18px",
-                transform: "skewX(-8deg)",
-                borderRadius: 14,
-                background: "linear-gradient(135deg, rgba(127,29,29,0.92) 0%, rgba(15,15,22,0.94) 100%)",
-                border: "3px solid #FF2D2D",
-                boxShadow: "0 14px 34px rgba(0,0,0,0.8), 0 0 26px rgba(255,45,45,0.4)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "'Montserrat', sans-serif",
-                  fontWeight: 900,
-                  fontSize: 15,
-                  letterSpacing: "0.18em",
-                  color: "#FCA5A5",
-                  marginBottom: 4,
-                }}
-              >
-                RED CORNER
-              </span>
-              <svg width="340" height="62" viewBox="0 0 340 62" style={{ overflow: "visible" }}>
-                <text
-                  x="170"
-                  y="49"
-                  textAnchor="middle"
-                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
-                  fontWeight="900"
-                  fontSize={Math.min(52, fitSvgFontSize(fighterA, 52, 330, 0.68))}
-                  fill="#FFFFFF"
-                  stroke="#000000"
-                  strokeWidth="5"
-                  paintOrder="stroke"
-                >
-                  {fighterA}
-                </text>
-              </svg>
-            </div>
-
-            {/* Right Fighter Slab (Blue Corner) */}
-            <div
-              style={{
-                position: "absolute",
-                right: 34,
-                bottom: 36,
-                width: 382,
-                padding: "14px 18px",
-                transform: "skewX(-8deg)",
-                borderRadius: 14,
-                background: "linear-gradient(135deg, rgba(15,23,42,0.94) 0%, rgba(30,58,138,0.92) 100%)",
-                border: "3px solid #00B4FF",
-                boxShadow: "0 14px 34px rgba(0,0,0,0.8), 0 0 26px rgba(0,180,255,0.4)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "'Montserrat', sans-serif",
-                  fontWeight: 900,
-                  fontSize: 15,
-                  letterSpacing: "0.18em",
-                  color: "#7DD3FC",
-                  marginBottom: 4,
-                }}
-              >
-                BLUE CORNER
-              </span>
-              <svg width="340" height="62" viewBox="0 0 340 62" style={{ overflow: "visible" }}>
-                <text
-                  x="170"
-                  y="49"
-                  textAnchor="middle"
-                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
-                  fontWeight="900"
-                  fontSize={Math.min(52, fitSvgFontSize(fighterB, 52, 330, 0.68))}
-                  fill="#FFFFFF"
-                  stroke="#000000"
-                  strokeWidth="5"
-                  paintOrder="stroke"
-                >
-                  {fighterB}
-                </text>
-              </svg>
-            </div>
-
-            {/* Center Giant 3D Metallic VS Emblem */}
-            <svg
-              width="240"
-              height="200"
-              viewBox="0 0 240 200"
-              style={{
-                position: "absolute",
-                left: 420,
-                bottom: 10,
-                zIndex: 28,
-                overflow: "visible",
-              }}
-            >
+            <svg width="1000" height="240" viewBox="0 0 1000 240" style={{ overflow: "visible" }}>
               <defs>
-                <linearGradient id="vsGoldGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FFF7AE" />
-                  <stop offset="48%" stopColor="#FFD60A" />
-                  <stop offset="100%" stopColor="#FF5A1F" />
+                <linearGradient id="mafiathonGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFE875" />
+                  <stop offset="55%" stopColor="#FBBF24" />
+                  <stop offset="100%" stopColor="#D98212" />
                 </linearGradient>
-                <filter id="vsShadow" x="-25%" y="-25%" width="150%" height="160%">
-                  <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#000000" floodOpacity="0.92" />
+                <filter id="mafiathonDrop" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#180E04" floodOpacity="0.82" />
                 </filter>
               </defs>
-              <g filter="url(#vsShadow)" transform="rotate(-7 120 110)">
-                {[10, 8, 6, 4, 2].map((d) => (
+              <g filter="url(#mafiathonDrop)">
+                {[10, 7, 4].map((d) => (
                   <text
-                    key={`vs-ext-${d}`}
-                    x={120 + d * 0.65}
-                    y={144 + d}
+                    key={`maf-ext-${d}`}
+                    x={500 + d * 0.4}
+                    y={192 + d}
                     textAnchor="middle"
-                    fontFamily="'Archivo Black', 'Montserrat', sans-serif"
-                    fontWeight="900"
-                    fontStyle="italic"
-                    fontSize="138"
-                    fill="#180904"
-                    stroke="#180904"
-                    strokeWidth="14"
+                    fontFamily="'Titan One', 'Archivo Black', sans-serif"
+                    fontSize={fitSvgFontSize(mainText, 200, 920, 0.62)}
+                    fill="#1B1208"
+                    stroke="#1B1208"
+                    strokeWidth="20"
                     strokeLinejoin="round"
                   >
-                    VS
+                    {mainText}
                   </text>
                 ))}
                 <text
-                  x="120"
-                  y="144"
+                  x="500"
+                  y="192"
                   textAnchor="middle"
-                  fontFamily="'Archivo Black', 'Montserrat', sans-serif"
-                  fontWeight="900"
-                  fontStyle="italic"
-                  fontSize="138"
-                  fill="url(#vsGoldGrad)"
-                  stroke="#FFFFFF"
-                  strokeWidth="4"
+                  fontFamily="'Titan One', 'Archivo Black', sans-serif"
+                  fontSize={fitSvgFontSize(mainText, 200, 920, 0.62)}
+                  fill="url(#mafiathonGold)"
+                  stroke="#1B1208"
+                  strokeWidth="8"
+                  paintOrder="stroke"
                   strokeLinejoin="round"
                 >
-                  VS
+                  {mainText}
                 </text>
               </g>
             </svg>
           </div>
 
-          {/* Bottom Callout + Channel Footer */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: 78,
-              left: 0,
-              right: 0,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 10,
-              zIndex: 25,
-              pointerEvents: "none",
-            }}
-          >
+          {bottomText ? (
             <div
               style={{
+                position: "absolute",
+                bottom: 146,
+                left: 60,
+                right: 60,
+                textAlign: "center",
                 fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 900,
-                fontStyle: "italic",
-                fontSize: 38,
-                letterSpacing: "0.08em",
-                color: "#FFD60A",
-                textShadow: "0 6px 20px rgba(0, 0, 0, 0.95)",
-              }}
-            >
-              {bottomText || "WHO WON? VOTE BELOW"}
-            </div>
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontWeight: 700,
-                fontSize: 22,
-                letterSpacing: "0.12em",
+                fontSize: 54,
+                letterSpacing: "0.06em",
                 color: "#FFFFFF",
-                opacity: 0.9,
-                textShadow: "0 4px 14px rgba(0, 0, 0, 0.9)",
+                textShadow: "0 4px 12px rgba(0,0,0,0.9), 0 8px 24px rgba(0,0,0,0.85)",
+                zIndex: 25,
+                pointerEvents: "none",
               }}
             >
-              YOUTUBE SHORTS · {brandHandle.toUpperCase()}
+              {bottomText}
             </div>
-          </div>
+          ) : null}
+
+          <BrushSignature brandName={brandName} position="bottom-center" />
+        </>
+      ) : isVsBoxing ? (
+        <>
+          {/* Theatrical seamless duo editorial lockup (fallback for existing comparison designs) */}
+          <BrushSignature brandName={brandName} position="top-right" />
+          <Extruded3DTitleLockup
+            topLine={activeDesign.categoryBadge || topText || "1V1 SHOWDOWN"}
+            mainTitle={vsTitleText}
+            bottomLine={bottomText || "WHO WON?"}
+            primaryColor={pColor}
+            accentColor={aColor}
+            skewDeg={-2}
+            maxMainFont={160}
+          />
+          <YouTubeFooterTag brandHandle={brandHandle} />
         </>
       ) : theme === "cyber-tall-blue" ? (
         <>
