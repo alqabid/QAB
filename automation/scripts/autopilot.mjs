@@ -325,7 +325,13 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
   console.log(
     `[AUTOPILOT] Inspecting clip "${candidate.title}" (${candidate.streamerName} · ${candidate.platform})...`
   );
-  await downloadClipToPath(candidate, rawClipPath);
+  try {
+    await downloadClipToPath(candidate, rawClipPath);
+  } catch (err) {
+    console.warn(`[AUTOPILOT] Skipping undownloadable clip "${candidate.title}": ${err.message}`);
+    recordSkip("SKIPPED_DOWNLOAD_ERROR");
+    return null;
+  }
 
   const volume = await measureAudioVolume(rawClipPath);
   console.log(

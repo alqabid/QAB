@@ -213,11 +213,34 @@ async function scoutTwitchForStreamer(
   return items;
 }
 
+function getYtDlpBaseArgs(targetUrl = "") {
+  const args = ["--js-runtimes", "node"];
+  const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
+  if (cookiesContent) {
+    const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
+    if (!fs.existsSync(cookieFile)) {
+      fs.writeFileSync(cookieFile, cookiesContent, "utf8");
+    }
+    args.push("--cookies", cookieFile);
+  }
+  if (/youtube\.com|youtu\.be/i.test(String(targetUrl || ""))) {
+    args.push("--extractor-args", "youtube:player_client=tv,android,web");
+  }
+  return args;
+}
+
 async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
   try {
     const { stdout } = await runCommand(
       ytDlpCmd,
-      ["--flat-playlist", "--dump-json", "--playlist-end", String(limit), targetQueryOrUrl],
+      [
+        ...getYtDlpBaseArgs(targetQueryOrUrl),
+        "--flat-playlist",
+        "--dump-json",
+        "--playlist-end",
+        String(limit),
+        targetQueryOrUrl,
+      ],
       { capture: true }
     );
     return stdout
@@ -380,7 +403,13 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
   try {
     const { stdout } = await runCommand(
       ytDlpCmd,
-      ["--dump-single-json", "--no-playlist", "--no-warnings", cleanUrl],
+      [
+        ...getYtDlpBaseArgs(cleanUrl),
+        "--dump-single-json",
+        "--no-playlist",
+        "--no-warnings",
+        cleanUrl,
+      ],
       { capture: true }
     );
     const meta = JSON.parse(stdout);
@@ -755,6 +784,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
     candidate.sectionEndSec > candidate.sectionStartSec;
 
   const baseArgs = [
+    ...getYtDlpBaseArgs(candidate.sourceUrl),
     "-f",
     "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
     "--merge-output-format",

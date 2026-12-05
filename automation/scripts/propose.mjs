@@ -151,7 +151,13 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
   };
 
   console.log(`[PROPOSE] Verifying audio + speech for "${candidate.title}" (${candidate.streamerName})...`);
-  await downloadClipToPath(candidate, rawPath);
+  try {
+    await downloadClipToPath(candidate, rawPath);
+  } catch (err) {
+    console.warn(`[PROPOSE] Skipping undownloadable clip "${candidate.title}": ${err.message}`);
+    recordSkip("SKIPPED_DOWNLOAD_ERROR");
+    return null;
+  }
   const volume = await measureAudioVolume(rawPath);
 
   if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
