@@ -1,5 +1,114 @@
 [
   {
+    "id": "prop_mxa99g4k_5da0",
+    "createdAt": "2026-12-05T10:14:06.308Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cd540654-a5d4-4b36-be44-fd1318059f89/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv",
+      "videoId": "2949407048",
+      "vodOffset": 14217,
+      "createdAt": "2026-12-05T06:43:50Z",
+      "gameId": "509658",
+      "titleKey": "rakai::what-does-mean-48",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "What does that mean? 48",
+      "viewCount": 392,
+      "durationSec": 13.9,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cd540654-a5d4-4b36-be44-fd1318059f89/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:AgileSneakySalsifyAMPTropPunch-SPiJMh9HnkB7MMnd",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/AgileSneakySalsifyAMPTropPunch-SPiJMh9HnkB7MMnd",
+        "videoId": "2949407048",
+        "vodOffset": 6535,
+        "createdAt": "2026-12-05T02:13:56Z",
+        "gameId": "509658",
+        "titleKey": "rakai::o-hell-nah",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "o hell nah",
+        "viewCount": 256,
+        "durationSec": 23.3,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/967e27de-3154-445b-9c0d-70a5cd97ab8f/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "What does that mean? 48 🤯 #shorts",
+      "hookHeadline": "WHAT DOES THAT MEAN? 48",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "WHAT DOES THAT MEAN?",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Rakai reacting intensely to \"What does that mean? 48\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "chrome-gold-collab",
+        "primaryColor": "#FFFFFF",
+        "secondaryColor": "#0284C7",
+        "accentColor": "#F59E0B",
+        "topLine": "RAKAI",
+        "mainTitle": "WHAT DOES",
+        "bottomLine": "THAT MEAN? 48",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching \"What does that mean? 48\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 13.93,
+          "reason": "speech highlight"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 23.32,
+          "reason": "speech highlight"
+        }
+      ],
+      "introVoText": "Wait till you see what Rakai just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Rakai caught everyone off guard in this live stream clip.\nClip credit: @2XRAKAI on TWITCH\nSource: https://www.twitch.tv/2xrakai/clip/OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #rakai #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxa7so8m_1c4c",
     "createdAt": "2026-12-05T09:33:04.055Z",
     "status": "PUBLISHED",
