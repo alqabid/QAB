@@ -50,7 +50,7 @@
   {
     "id": "prop_mx9otjbo_77ad",
     "createdAt": "2026-12-05T00:41:51.636Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "news",
     "streamerName": "IShowSpeed",
     "secondaryStreamerName": null,
@@ -128,7 +128,8 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "IShowSpeed hits the airport for a massive freeze tag game to promote his brand-new shoe line! News source: LBB - Little Black Book. Background clips: @ISHOWSPEED, @ISHOWSPEED. #IShowSpeed #Sneakers #Shorts"
-    }
+    },
+    "rejectedAt": "2026-12-05T07:35:02.765Z"
   },
   {
     "id": "prop_mx9owhuk_0582",
