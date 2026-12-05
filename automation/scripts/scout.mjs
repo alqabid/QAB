@@ -1,6 +1,8 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GoogleGenAI } from "@google/genai";
 import {
   PATHS,
   commandExists,
@@ -427,6 +429,185 @@ function pickSmartYouTubeSlices(meta) {
   return slices;
 }
 
+function parseVttTimeToSec(ts) {
+  const parts = String(ts || "").trim().split(":").map(Number);
+  if (parts.some((n) => Number.isNaN(n))) return null;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return null;
+}
+
+function formatSecClock(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+async function fetchYouTubeTranscriptTimeline(cleanUrl) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "qab-subs-"));
+  try {
+    await runCommand(
+      ytDlpCmd,
+      [
+        ...getYtDlpBaseArgs(cleanUrl),
+        "--skip-download",
+        "--write-auto-subs",
+        "--write-subs",
+        "--sub-langs",
+        "en.*,en",
+        "--sub-format",
+        "vtt",
+        "--no-playlist",
+        "--no-warnings",
+        "-o",
+        path.join(tmpDir, "sub"),
+        cleanUrl,
+      ],
+      { capture: true }
+    );
+    const files = fs.readdirSync(tmpDir).filter((f) => f.endsWith(".vtt"));
+    if (files.length === 0) return [];
+    const raw = fs.readFileSync(path.join(tmpDir, files[0]), "utf8");
+    const lines = raw.split(/\r?\n/);
+
+    const buckets = new Map();
+    let curStart = null;
+    let lastText = "";
+    for (const line of lines) {
+      const timeMatch = /^(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})\s+-->\s+(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})/.exec(
+        line.trim()
+      );
+      if (timeMatch) {
+        curStart = parseVttTimeToSec(timeMatch[1]);
+        continue;
+      }
+      if (curStart == null) continue;
+      const trimmed = line.trim();
+      if (!trimmed) {
+        curStart = null;
+        continue;
+      }
+      const clean = trimmed
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&gt;/g, ">")
+        .replace(/&lt;/g, "<")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!clean || clean === lastText) continue;
+      lastText = clean;
+
+      const bucketKey = Math.floor(curStart / 12) * 12;
+      const prev = buckets.get(bucketKey) || "";
+      if (!prev.includes(clean)) {
+        buckets.set(bucketKey, prev ? `${prev} ${clean}` : clean);
+      }
+    }
+
+    const entries = Array.from(buckets.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([sec, text]) => ({ sec, text: text.slice(0, 220) }));
+
+    if (entries.length <= 110) return entries;
+    const step = Math.ceil(entries.length / 110);
+    return entries.filter((_, i) => i % step === 0);
+  } catch {
+    return [];
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries) {
+  const duration = Number(meta?.duration || 0);
+  const heuristic = pickSmartYouTubeSlices(meta);
+  if (!duration || duration <= 72) return heuristic;
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || timelineEntries.length === 0) return heuristic;
+
+  const peaksText = Array.isArray(meta.heatmap)
+    ? [...meta.heatmap]
+        .filter((h) => typeof h?.start_time === "number" && typeof h?.value === "number")
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 6)
+        .map((h) => `[${formatSecClock(h.start_time)}] (${Math.round(h.start_time)}s, replay=${h.value.toFixed(2)})`)
+        .join(", ")
+    : "none";
+
+  const chaptersText = Array.isArray(meta.chapters)
+    ? meta.chapters
+        .slice(0, 15)
+        .map((c) => `[${formatSecClock(c.start_time)}] ${c.title}`)
+        .join(" | ")
+    : "none";
+
+  const transcriptText = timelineEntries
+    .map((e) => `[${formatSecClock(e.sec)} | ${e.sec}s] ${e.text}`)
+    .join("\n");
+
+  const prompt = `You are an innovative viral YouTube Shorts producer.
+Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 2 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.
+
+Video Title: ${meta.title || ""}
+Creator: ${meta.channel || meta.uploader || ""}
+Total Duration: ${Math.round(duration)}s (${formatSecClock(duration)})
+Viewer Most-Replayed Peaks: ${peaksText}
+Chapters: ${chaptersText}
+
+Timestamped Transcript:
+${transcriptText}
+
+Return strict JSON ONLY (no markdown fences):
+{
+  "slices": [
+    {"startSec": number, "endSec": number, "reason": "short punchy reason why this moment is funny/interesting"}
+  ]
+}
+Rules:
+- Pick 1 or 2 non-overlapping moments anywhere in [0, ${Math.round(duration)}].
+- Each slice MUST have endSec - startSec between 38 and 52 seconds.
+- Avoid boring intros, sponsor reads, or dead air. Prioritize comedy, chaos, wild reactions, punchlines, or gripping storytelling.`;
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+      try {
+        const res = await ai.models.generateContent({ model, contents: prompt });
+        const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+        const parsed = JSON.parse(raw);
+        const picked = [];
+        for (const item of parsed?.slices || []) {
+          const s = Math.max(0, Math.min(duration - 38, Math.round(Number(item.startSec))));
+          const e = Math.min(duration, Math.max(s + 38, Math.min(s + 52, Math.round(Number(item.endSec) || s + 48))));
+          if (Number.isNaN(s) || Number.isNaN(e)) continue;
+          if (picked.some((p) => Math.abs(p.startSec - s) < 55)) continue;
+          picked.push({
+            startSec: s,
+            endSec: e,
+            reason: String(item.reason || "AI funny/interesting peak").slice(0, 80),
+          });
+          if (picked.length >= 2) break;
+        }
+        if (picked.length > 0) {
+          console.log(
+            `[SCOUT] AI examined transcript (${timelineEntries.length} segments) & picked ${picked.length} funny/interesting slice(s): ${picked
+              .map((p) => `${formatSecClock(p.startSec)}-${formatSecClock(p.endSec)} (${p.reason})`)
+              .join(" | ")}`
+          );
+          return picked;
+        }
+      } catch {
+        // try next model
+      }
+    }
+  } catch {
+    // fallback to heuristic
+  }
+  return heuristic;
+}
+
 export async function inspectYouTubeUrlCandidates(rawUrl) {
   const cleanUrl = String(rawUrl || "").trim();
   if (!cleanUrl || !commandExists(ytDlpCmd)) return [];
@@ -449,7 +630,11 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
     const videoId = meta.id || "";
     const channelName = String(meta.channel || meta.uploader || "Creator").trim();
     const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
-    const slices = pickSmartYouTubeSlices(meta);
+    const timeline =
+      Number(meta.duration || 0) > 72
+        ? await fetchYouTubeTranscriptTimeline(cleanUrl)
+        : [];
+    const slices = await pickInnovativeYouTubeSlicesWithAI(meta, timeline);
     const canonicalUrl = videoId
       ? `https://www.youtube.com/watch?v=${videoId}`
       : cleanUrl;
@@ -462,6 +647,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
       vodOffset: sl.startSec,
       sectionStartSec: sl.startSec,
       sectionEndSec: sl.endSec,
+      totalDurationSec: Number(meta.duration || 0),
       titleKey: normalizeTitleKey(channelName, `${meta.title || ""} ${idx}`),
       streamerName: channelName,
       streamerHandle: cleanHandle,
@@ -880,6 +1066,11 @@ export async function downloadClipToPath(candidate, destMp4Path) {
         return destMp4Path;
       }
     } catch (err) {
+      if ((candidate.totalDurationSec || 0) > 240) {
+        throw new Error(
+          `Partial section download failed for long video (${candidate.totalDurationSec}s); refusing multi-GB full download: ${err.message}`
+        );
+      }
       console.warn(`[SCOUT] --download-sections fallback (${err.message}); downloading & trimming locally.`);
     }
 
