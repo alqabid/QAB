@@ -2,7 +2,7 @@
   {
     "id": "prop_mxa50vfx_0e65",
     "createdAt": "2026-12-05T08:15:27.789Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "streamerName": "Rakai",
     "secondaryStreamerName": null,
@@ -56,7 +56,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "Catch Rakai live on Twitch! Original stream: rave. Credit: @2XRAKAI on Twitch. #shorts #rakai"
-    }
+    },
+    "publishedAt": "2026-12-05T08:32:35.741Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/jrO-kUBwcP8"
   },
   {
     "id": "prop_mxa3nkls_0c52",
