@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
+  "state": "healthy",
   "action": "publish-proposal",
   "proposalId": "prop_mxaqh55z_713a",
-  "runNumber": 66,
-  "runId": 47552775991,
-  "attempt": 1,
+  "runNumber": 67,
+  "runId": 47554199141,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "ai_error",
-  "errorSummary": "SymbolicateableError: Received a status code of 404 while downloading file http://localhost:3000/public/work/2026-12-05_ranking_shank_5iw6/source.mp4.",
-  "diagnosis": "ApiError: {\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Int",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "Auto-heal AI call failed. Check GitHub Actions logs for details.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-05T18:19:38.079Z"
+  "updatedAt": "2026-12-05T18:41:37.297Z"
 }
