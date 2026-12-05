@@ -1041,7 +1041,7 @@ export async function directRankingShort(rankedItems, workDir, options = {}) {
       seed: `ranking-${topicClean}-${lead?.candidate?.clipId || ""}`,
     }),
     youtubeTitle: `Top ${count} ${topicClean} on Stream #shorts`.slice(0, 98),
-    youtubeDescription: `${fallbackTitle} featuring ${streamerNames.join(", ")}.\nCredits: ${credits.join(" | ")}\nSubscribe to QAB (${tokens.channel.handle}) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube`,
+    youtubeDescription: `${fallbackTitle} featuring ${streamerNames.join(", ")}.\nCredits: ${credits.join(" | ")}\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube`,
     tags: ["shorts", "ranking", "top3", "streaming", "twitch", "youtube", "qab"],
   };
 
