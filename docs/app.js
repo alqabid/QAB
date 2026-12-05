@@ -1353,11 +1353,85 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("clearTrackerBtn").addEventListener("click", () => {
+async function handleFullReset(triggerBtn) {
+  const originalLabel = triggerBtn ? triggerBtn.textContent : "";
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = "Resetting…";
+  }
+
+  try {
     saveActiveTrack(null);
+    state.selectedFormat = "auto";
+    state.selectedStreamers = [];
+    state.customStreamer = "";
+    const customInput = document.getElementById("customStreamerInput");
+    if (customInput) customInput.value = "";
+    document.querySelectorAll(".cat-card").forEach((c) => {
+      c.classList.toggle("selected", c.dataset.format === "auto");
+    });
+
+    if (state.authenticated) {
+      const [latestProposals, latestProcessed] = await Promise.all([
+        readRepoFile("_queue/proposals.json").catch(() => null),
+        readRepoFile("_ops/processed-clips.json").catch(() => null),
+      ]);
+
+      if (latestProposals?.sha) {
+        await ghApi(`/contents/_queue/proposals.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: "chore(dashboard): reset queue [skip ci]",
+            content: encodeBase64Utf8("[]\n"),
+            sha: latestProposals.sha,
+            branch: CONFIG.branch,
+          }),
+        });
+      }
+
+      if (latestProcessed?.sha) {
+        await ghApi(`/contents/_ops/processed-clips.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: "chore(dashboard): reset clip memory [skip ci]",
+            content: encodeBase64Utf8("[]\n"),
+            sha: latestProcessed.sha,
+            branch: CONFIG.branch,
+          }),
+        });
+      }
+      state.proposals = [];
+    }
+
+    renderStreamerPicker();
+    renderHomeStats();
+    renderProposals();
     renderTracker();
     updateLiveClocks();
-    showToast("Reset.", "info");
+    showToast(
+      state.authenticated
+        ? "Everything reset — queue and memory cleared."
+        : "Local tracker and selection reset.",
+      "success"
+    );
+  } catch (err) {
+    showToast(`Reset failed: ${err.message}`, "error");
+  } finally {
+    if (triggerBtn) {
+      triggerBtn.disabled = false;
+      triggerBtn.textContent = originalLabel || "Reset";
+    }
+  }
+}
+
+  document.getElementById("clearTrackerBtn").addEventListener("click", (e) => {
+    handleFullReset(e.currentTarget);
+  });
+
+  document.getElementById("clearQueueBtn")?.addEventListener("click", (e) => {
+    handleFullReset(e.currentTarget);
   });
 }
 
