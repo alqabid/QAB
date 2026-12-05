@@ -2,7 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { renderStill, selectComposition } from "@remotion/renderer";
-import { PATHS, ffmpegPath, probeMedia, runCommand, tokens } from "./lib/env.mjs";
+import {
+  PATHS,
+  ffmpegPath,
+  loadPermissions,
+  probeMedia,
+  runCommand,
+  toKebab,
+  tokens,
+} from "./lib/env.mjs";
+import { isSameStreamer } from "./authenticity.mjs";
+import { getTwitchAppToken } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import {
   buildMultiRefPosterPrompt,
@@ -18,12 +28,13 @@ async function pickCandidateTimestamps(videoPath, zoomPulses) {
 
   const raw = [
     Math.min(Math.max(0.4, firstPulseSec), duration - 0.3),
-    duration * 0.12,
-    duration * 0.26,
-    duration * 0.42,
+    duration * 0.08,
+    duration * 0.18,
+    duration * 0.3,
+    duration * 0.44,
     duration * 0.58,
-    duration * 0.74,
-    duration * 0.86,
+    duration * 0.72,
+    duration * 0.84,
   ];
   const unique = [];
   for (const s of raw) {
@@ -31,7 +42,7 @@ async function pickCandidateTimestamps(videoPath, zoomPulses) {
     if (!unique.some((u) => Math.abs(u - clamped) < 0.35)) {
       unique.push(clamped);
     }
-    if (unique.length >= 6) break;
+    if (unique.length >= 8) break;
   }
   return { timestamps: unique, width: media.width || 1920, height: media.height || 1080 };
 }
@@ -43,11 +54,12 @@ async function detectBestSubjectBox(candidateImages) {
   const parts = [
     {
       text: `You are choosing the cleanest thumbnail keyframe from a livestream clip for a YouTube Short movie poster.
-Analyze these ${candidateImages.length} frames (indexed 0 to ${candidateImages.length - 1}) and pick the ONE frame with the clearest, sharpest human face / expressive reaction.
+Analyze these ${candidateImages.length} frames (indexed 0 to ${candidateImages.length - 1}) and pick the ONE frame with the clearest, sharpest front/three-quarter human face / expressive reaction.
 Return strict JSON ONLY (no markdown fences):
-{"frameIndex": 0, "hasClearFace": true, "box": [ymin, xmin, ymax, xmax]}
+{"frameIndex": 0, "hasClearFace": true, "faceConfidence": 8, "box": [ymin, xmin, ymax, xmax]}
 Rules:
-- Set "hasClearFace": false if NO human face is clearly visible in any frame (empty room, back turned, dark wall, blurry gameplay-only).
+- "faceConfidence": integer 0..10 (10 = crystal clear sharp well-lit human face; <= 4 = dark blurry silhouette, car door/window, back of head, blank room, keyboard/desk only, gameplay-only without visible face).
+- Set "hasClearFace": false if NO human face is clearly recognizable in any frame (faceConfidence <= 5).
 - "box" (normalized integers 0..1000 relative to the chosen frame) must frame tightly around the main person's face and upper shoulders.
 - STRICTLY EXCLUDE any web browser tabs, URL address bar, bookmarks bar, Windows/Mac taskbar, or vertical Twitch/Kick chat sidebar.
 - Leave slight headroom above hair/hat.`,
@@ -84,17 +96,22 @@ Rules:
         0,
         Math.min(candidateImages.length - 1, Number(parsed.frameIndex) || 0)
       );
-      const hasClearFace = parsed.hasClearFace !== false;
+      const faceConfidence = Number.isFinite(Number(parsed.faceConfidence))
+        ? Math.max(0, Math.min(10, Number(parsed.faceConfidence)))
+        : parsed.hasClearFace === false
+          ? 2
+          : 7;
+      const hasClearFace = parsed.hasClearFace !== false && faceConfidence >= 6;
       const box = Array.isArray(parsed.box) && parsed.box.length === 4 ? parsed.box : null;
-      if (!box) return { frameIndex, hasClearFace, box: null };
+      if (!box) return { frameIndex, hasClearFace, faceConfidence, box: null };
 
       const [ymin, xmin, ymax, xmax] = box.map((n) =>
         Math.max(0, Math.min(1000, Number(n) || 0))
       );
       if (ymax - ymin < 100 || xmax - xmin < 80) {
-        return { frameIndex, hasClearFace: false, box: null };
+        return { frameIndex, hasClearFace: false, faceConfidence: 3, box: null };
       }
-      return { frameIndex, hasClearFace, box: [ymin, xmin, ymax, xmax] };
+      return { frameIndex, hasClearFace, faceConfidence, box: [ymin, xmin, ymax, xmax] };
     } catch (err) {
       console.warn(`[THUMB] Vision ${visionModel} skipped:`, String(err?.message || err).slice(0, 120));
     }
@@ -140,26 +157,91 @@ function buildSafeSubjectCropFilter(srcW, srcH, targetW, targetH, box = null, zo
   return `crop=${w}:${h}:${x}:${y},scale=${targetW}:${targetH}:flags=lanczos`;
 }
 
-async function downloadAvatarFallback(candidate, outPath) {
-  const urls = [candidate?.streamerAvatarUrl, candidate?.thumbnailUrl].filter(Boolean);
-  for (const url of urls) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length < 1500) continue;
-      fs.writeFileSync(outPath, buf);
-      return outPath;
-    } catch {
-      // try next URL
+async function downloadImageToFile(url, outPath) {
+  if (!url) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 1500) return null;
+    fs.writeFileSync(outPath, buf);
+    return outPath;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveStreamerPortrait(candidate, outPath) {
+  const rawName = String(candidate?.streamerName || "").split(/\s+vs\s+/i)[0].trim();
+  const slug = toKebab(rawName);
+  if (slug) {
+    const facesDir = path.join(PATHS.automation, "public", "streamer-faces");
+    for (const ext of [".jpg", ".jpeg", ".png"]) {
+      const localPath = path.join(facesDir, `${slug}${ext}`);
+      if (fs.existsSync(localPath)) {
+        fs.copyFileSync(localPath, outPath);
+        return outPath;
+      }
     }
+  }
+
+  if (candidate?.streamerAvatarUrl) {
+    const directHit = await downloadImageToFile(candidate.streamerAvatarUrl, outPath);
+    if (directHit) return directHit;
+  }
+
+  // Live Twitch Helix avatar lookup when proposal came from an older run without streamerAvatarUrl
+  const clientId = process.env.TWITCH_CLIENT_ID?.trim();
+  const clientSecret = process.env.TWITCH_CLIENT_SECRET?.trim();
+  if (clientId && clientSecret) {
+    try {
+      const perms = loadPermissions();
+      const row = perms.find((r) => isSameStreamer(r.Streamer_Name, rawName));
+      const handleRaw =
+        row?.Channel_Handle_Or_URL || candidate?.streamerHandle || rawName || "";
+      const login = String(handleRaw)
+        .replace(/^@/, "")
+        .replace(/^https?:\/\/(www\.)?(twitch\.tv|youtube\.com|kick\.com)\//i, "")
+        .split("/")[0]
+        .trim()
+        .toLowerCase();
+      if (login) {
+        const token = await getTwitchAppToken(clientId, clientSecret);
+        const res = await fetch(
+          `https://api.twitch.tv/helix/users?login=${encodeURIComponent(login)}`,
+          {
+            headers: {
+              "Client-Id": clientId,
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const avatarUrl = data?.data?.[0]?.profile_image_url;
+          if (avatarUrl) {
+            const hit = await downloadImageToFile(avatarUrl, outPath);
+            if (hit) return hit;
+          }
+        }
+      }
+    } catch {
+      // Fall through cleanly
+    }
+  }
+
+  if (candidate?.thumbnailUrl) {
+    return downloadImageToFile(candidate.thumbnailUrl, outPath);
   }
   return null;
 }
 
-async function compositeAvatarOverBackdrop(sceneBgPath, avatarPath, targetW, targetH, outPath) {
+async function compositeAvatarOverBackdrop(sceneBgPath, avatarPath, targetW, targetH, outPath, blurBg = true) {
   const avatarSize = Math.round(Math.min(targetW * 0.68, 560));
   const topY = Math.round(targetH * 0.16);
+  const bgChain = blurBg
+    ? `[0:v]scale=${targetW}:${targetH}:force_original_aspect_ratio=increase,crop=${targetW}:${targetH},boxblur=16:2,eq=brightness=-0.08:saturation=1.25[bg];`
+    : `[0:v]scale=${targetW}:${targetH}:force_original_aspect_ratio=increase,crop=${targetW}:${targetH},eq=contrast=1.12:saturation=1.28:brightness=-0.08,vignette=PI/4[bg];`;
 
   await runCommand(ffmpegPath, [
     "-y",
@@ -168,7 +250,7 @@ async function compositeAvatarOverBackdrop(sceneBgPath, avatarPath, targetW, tar
     "-i",
     avatarPath,
     "-filter_complex",
-    `[0:v]scale=${targetW}:${targetH}:force_original_aspect_ratio=increase,crop=${targetW}:${targetH},boxblur=16:2,eq=brightness=-0.08:saturation=1.25[bg];` +
+    `${bgChain}` +
       `[1:v]scale=${avatarSize}:${avatarSize}:force_original_aspect_ratio=increase,crop=${avatarSize}:${avatarSize},format=rgba,` +
       `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),min(W,H)/2-4),255,0)'[av];` +
       `[bg][av]overlay=(W-w)/2:${topY}:format=auto[out]`,
@@ -245,25 +327,23 @@ async function analyzeAndCropStreamer(
     rawPanel,
   ]);
 
-  const downloadedAvatar =
-    candidate?.streamerAvatarUrl
-      ? await downloadAvatarFallback(
-          { streamerAvatarUrl: candidate.streamerAvatarUrl },
-          path.join(scratchDir, `_av_${Date.now()}.jpg`)
-        )
-      : null;
+  const needsPortraitFallback =
+    !pick || pick.hasClearFace === false || (pick.faceConfidence ?? 10) < 6;
+  const portraitPath = needsPortraitFallback
+    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`))
+    : null;
 
-  // Guard against blank walls / missing streamer faces (like O5EgHCVFEac)
-  if (pick && pick.hasClearFace === false && downloadedAvatar) {
+  // Guard against car doors, empty rooms, dark blurs, or missing streamer faces (like O5EgHCVFEac / 8i5bTvTbU0g)
+  if (needsPortraitFallback && portraitPath) {
     console.log(
-      `[THUMB] No clear face detected in clip for ${candidate?.streamerName || "streamer"}; compositing verified portrait avatar onto graded scene.`
+      `[THUMB] Clear face not confident in clip for ${candidate?.streamerName || "streamer"} (confidence=${pick?.faceConfidence ?? "n/a"}); compositing verified portrait onto graded scene.`
     );
-    await compositeAvatarOverBackdrop(rawPanel, downloadedAvatar, targetW, targetH, fullOutPath);
+    await compositeAvatarOverBackdrop(rawPanel, portraitPath, targetW, targetH, fullOutPath, true);
     if (faceOutPath) {
       await runCommand(ffmpegPath, [
         "-y",
         "-i",
-        downloadedAvatar,
+        portraitPath,
         "-frames:v",
         "1",
         "-vf",
@@ -294,7 +374,7 @@ async function analyzeAndCropStreamer(
     }
   }
 
-  for (const f of [rawPanel, downloadedAvatar]) {
+  for (const f of [rawPanel, portraitPath]) {
     if (f && fs.existsSync(f)) fs.unlinkSync(f);
   }
 }
@@ -520,7 +600,61 @@ export async function stylizePosterWithAI({
   const geminiHit = await tryGeminiMultiRefPoster(facePaths, styleRefPath, prompt, outImgPath);
   if (geminiHit) return { bgPath: geminiHit, mode: "ai-generated-body" };
 
+  console.warn(
+    "[THUMB] Tip: Enable billing on GEMINI_API_KEY or add FAL_KEY / OPENAI_API_KEY in GitHub Secrets for AI-generated bodies holding gamepads & boxing gloves."
+  );
   return { bgPath: fallbackBgPath, mode: "face-cropped-cinema-grade" };
+}
+
+export function resolveThumbnailDesign({
+  direction,
+  format = "clip",
+  projectId = "",
+  candidate,
+  secondaryCandidate = null,
+  explicitVariant = null,
+}) {
+  const isComparison = format === "comparison" && !explicitVariant;
+  const rawTheme = isComparison ? "vs-1v1-boxing" : direction?.thumbDesign?.posterTheme;
+  const baseTheme = resolvePosterTheme(rawTheme, format, projectId);
+  const nameA = String(candidate?.streamerName || "STREAMER")
+    .split(/\s+vs\s+/i)[0]
+    .trim()
+    .toUpperCase()
+    .slice(0, 14);
+  const nameB = String(secondaryCandidate?.streamerName || "CHALLENGER")
+    .trim()
+    .toUpperCase()
+    .slice(0, 14);
+
+  return normalizeThumbDesign(
+    {
+      ...(direction?.thumbDesign || {}),
+      ...(isComparison
+        ? {
+            posterTheme: "vs-1v1-boxing",
+            primaryColor: baseTheme.defaultColors.primaryColor,
+            secondaryColor: baseTheme.defaultColors.secondaryColor,
+            accentColor: baseTheme.defaultColors.accentColor,
+            fighterA: direction?.thumbDesign?.fighterA || nameA,
+            fighterB: direction?.thumbDesign?.fighterB || nameB,
+            categoryBadge: direction?.thumbDesign?.categoryBadge || "1V1 SHOWDOWN",
+          }
+        : {}),
+      ...(explicitVariant ? { posterTheme: explicitVariant } : {}),
+    },
+    {
+      posterTheme: baseTheme.key,
+      ...baseTheme.defaultColors,
+      topLine: direction?.thumbKicker || nameA || "LIVE",
+      mainTitle: direction?.thumbHeadlineText || nameA || "VIRAL",
+      bottomLine: direction?.thumbPill || "",
+      fighterA: isComparison ? nameA : "",
+      fighterB: isComparison ? nameB : "",
+      categoryBadge: isComparison ? "1V1 SHOWDOWN" : "",
+      sceneConcept: direction?.thumbScenePrompt || "",
+    }
+  );
 }
 
 export async function renderShortThumbnail({
@@ -539,31 +673,34 @@ export async function renderShortThumbnail({
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
 
-  const baseTheme = resolvePosterTheme(direction?.thumbDesign?.posterTheme, format, projectId);
-  const design = normalizeThumbDesign(
-    {
-      ...(direction?.thumbDesign || {}),
-      ...(explicitVariant ? { posterTheme: explicitVariant } : {}),
-    },
-    {
-      posterTheme: baseTheme.key,
-      ...baseTheme.defaultColors,
-      topLine: direction?.thumbKicker || candidate?.streamerName?.toUpperCase() || "LIVE",
-      mainTitle: direction?.thumbHeadlineText || candidate?.streamerName?.toUpperCase() || "VIRAL",
-      bottomLine: direction?.thumbPill || "",
-      sceneConcept: direction?.thumbScenePrompt || "",
-    }
-  );
+  const design = resolveThumbnailDesign({
+    direction,
+    format,
+    projectId,
+    candidate,
+    secondaryCandidate,
+    explicitVariant,
+  });
   const themeSpec = resolvePosterTheme(design.posterTheme, format, projectId);
   const styleRefPath = path.join(PATHS.automation, "public", "thumb-refs", themeSpec.refFile);
 
   const peakPath = path.join(exportsDir, `${projectId}_PEAK.jpg`);
   const gradedPath = path.join(exportsDir, `${projectId}_GRADED.jpg`);
+  const gameCompPath = path.join(exportsDir, `${projectId}_GAME_COMP.jpg`);
+  const gameArtPath = path.join(exportsDir, `${projectId}_GAME_ART.jpg`);
   const stylizedPath = path.join(exportsDir, `${projectId}_BG.png`);
   const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
   const faceRefA = path.join(exportsDir, `${projectId}_FACE_A.jpg`);
   const faceRefB = path.join(exportsDir, `${projectId}_FACE_B.jpg`);
-  const tempFiles = [peakPath, gradedPath, stylizedPath, faceRefA, faceRefB];
+  const tempFiles = [
+    peakPath,
+    gradedPath,
+    gameCompPath,
+    gameArtPath,
+    stylizedPath,
+    faceRefA,
+    faceRefB,
+  ];
 
   if (secondaryVideoPath && fs.existsSync(secondaryVideoPath)) {
     const tmpLeft = path.join(exportsDir, `_duoA_${Date.now()}.jpg`);
@@ -665,7 +802,7 @@ export async function renderShortThumbnail({
     faceRefA,
     ...(secondaryVideoPath && fs.existsSync(faceRefB) ? [faceRefB] : []),
   ];
-  const { bgPath: chosenBgPath, mode: bgMode } = await stylizePosterWithAI({
+  let { bgPath: chosenBgPath, mode: bgMode } = await stylizePosterWithAI({
     facePaths,
     fallbackBgPath: gradedPath,
     styleRefPath: fs.existsSync(styleRefPath) ? styleRefPath : null,
@@ -675,6 +812,25 @@ export async function renderShortThumbnail({
     themeSpec,
     outImgPath: stylizedPath,
   });
+
+  // When on free-tier fallback for a gaming clip, composite the real face over the actual Twitch game art
+  if (
+    bgMode === "face-cropped-cinema-grade" &&
+    !secondaryVideoPath &&
+    candidate?.gameBoxArtUrl &&
+    fs.existsSync(faceRefA)
+  ) {
+    try {
+      const artHit = await downloadImageToFile(candidate.gameBoxArtUrl, gameArtPath);
+      if (artHit) {
+        await compositeAvatarOverBackdrop(artHit, faceRefA, 1080, 1920, gameCompPath, false);
+        chosenBgPath = gameCompPath;
+        bgMode = "real-face-plus-game-world";
+      }
+    } catch {
+      // Keep gradedPath fallback cleanly
+    }
+  }
   console.log(
     `[THUMB] AI Poster Status: ${bgMode} (theme=${design.posterTheme}, palette=${design.primaryColor}/${design.secondaryColor})`
   );

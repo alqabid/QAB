@@ -41,6 +41,11 @@ export type TimelineSegment = {
   captions: CaptionPage[];
   zoomPulses: ZoomPulse[];
   transitionIn?: "none" | "whip";
+  facecamBox?: [number, number, number, number];
+  gameFocusBox?: [number, number, number, number];
+  faceFocus?: [number, number];
+  sourceWidth?: number;
+  sourceHeight?: number;
 };
 
 export type ShortJobProps = {

@@ -24,6 +24,7 @@ import {
   normalizeTitleKey,
   sanitizeHighlightWindows,
 } from "./lib/curation.mjs";
+import { detectStreamLayout } from "./lib/layout.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -368,14 +369,24 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
     return null;
   }
 
+  const streamLayout = await detectStreamLayout(compatPath, candidate, clipWorkDir);
+  const enrichedCandidate =
+    streamLayout.gameName && !candidate.gameName
+      ? { ...candidate, gameName: streamLayout.gameName }
+      : candidate;
+  console.log(
+    `[LAYOUT] Detected streamType=${streamLayout.streamType} -> layout=${streamLayout.recommendedLayout}${streamLayout.facecamBox ? ` | facecam=${JSON.stringify(streamLayout.facecamBox)}` : ""}${enrichedCandidate.gameName ? ` | game="${enrichedCandidate.gameName}"` : ""}`
+  );
+
   return {
-    candidate,
+    candidate: enrichedCandidate,
     compatPath,
     transcript,
     volume,
     durationSec,
     zoomPulses,
     curation,
+    streamLayout,
   };
 }
 
@@ -405,8 +416,16 @@ async function buildClipJob(
   planOverrides = null,
   companionPrepared = null
 ) {
-  const { candidate, compatPath, transcript, volume, durationSec, zoomPulses, curation } =
-    prepared;
+  const {
+    candidate,
+    compatPath,
+    transcript,
+    volume,
+    durationSec,
+    zoomPulses,
+    curation,
+    streamLayout,
+  } = prepared;
   const dateStr = new Date().toISOString().slice(0, 10);
   const streamerSlug = toKebab(candidate.streamerName);
   const titleSlug = isDemo
@@ -419,6 +438,7 @@ async function buildClipJob(
   console.log("[AUTOPILOT] Directing CLIP Short (highlight-spliced + sequential VO transition)...");
   const direction = await directShort(candidate, transcript, workDir, volume, {
     planOverrides,
+    gameName: streamLayout?.gameName || candidate.gameName || "",
   });
 
   const mediaFiles = {
@@ -434,7 +454,8 @@ async function buildClipJob(
     46
   );
 
-  const mainLayout = direction.template === "irl" ? "full" : "split";
+  const mainLayout =
+    streamLayout?.recommendedLayout || (direction.template === "irl" ? "full" : "split");
   const segments = [];
   const whooshFrames = [];
   let cursorFrame = 0;
@@ -463,12 +484,21 @@ async function buildClipJob(
       captions: direction.voResult.captions || [],
       zoomPulses: [],
       transitionIn: "none",
+      faceFocus: streamLayout?.faceFocus || undefined,
     });
     cursorFrame = introFrames;
     whooshFrames.push(cursorFrame);
   }
 
-  const appendHighlightSegments = (windows, videoRel, captionsSource, pulsesSource, prefix) => {
+  const appendHighlightSegments = (
+    windows,
+    videoRel,
+    captionsSource,
+    pulsesSource,
+    prefix,
+    layoutInfo
+  ) => {
+    const segLayout = layoutInfo?.recommendedLayout || mainLayout;
     for (let idx = 0; idx < windows.length; idx++) {
       const remainingFrames = MAX_SHORT_FRAMES - cursorFrame;
       if (remainingFrames < 3 * FPS) break;
@@ -488,13 +518,18 @@ async function buildClipJob(
         kind: "clip",
         startFrame: cursorFrame,
         durationFrames: segFrames,
-        layout: mainLayout,
+        layout: segLayout,
         videoSrc: videoRel,
         videoStartFromFrame: startFrameOffset,
         videoVolume: 1.0,
         captions: shiftAndTrimCaptions(captionsSource, startMs, endMs),
         zoomPulses: shiftAndTrimPulses(pulsesSource, startFrameOffset, segFrames),
         transitionIn: cursorFrame > 0 ? "whip" : "none",
+        facecamBox: layoutInfo?.facecamBox || undefined,
+        gameFocusBox: layoutInfo?.gameFocusBox || undefined,
+        faceFocus: layoutInfo?.faceFocus || undefined,
+        sourceWidth: layoutInfo?.sourceWidth,
+        sourceHeight: layoutInfo?.sourceHeight,
       });
       cursorFrame += segFrames;
     }
@@ -505,7 +540,8 @@ async function buildClipJob(
     `work/${projectId}/source.mp4`,
     direction.captions,
     zoomPulses,
-    "main-clip"
+    "main-clip",
+    streamLayout
   );
 
   const extraClips = [];
@@ -524,7 +560,8 @@ async function buildClipJob(
       `work/${projectId}/source-b.mp4`,
       compCaptions,
       companionPrepared.zoomPulses,
-      "companion-clip"
+      "companion-clip",
+      companionPrepared.streamLayout || streamLayout
     );
     extraClips.push(companionPrepared.candidate);
   }
@@ -667,7 +704,7 @@ async function buildComparisonJob(
   cursor += introFrames;
   whooshFrames.push(cursor);
 
-  // 2. Clip A full audio + split layout
+  // 2. Clip A full audio + smart layout (facecam split if gaming, else full-cam)
   const startMsA = winA.startSec * 1000;
   const endMsA = startMsA + (winA.durationFrames / FPS) * 1000;
   segments.push({
@@ -675,7 +712,7 @@ async function buildComparisonJob(
     kind: "clip",
     startFrame: cursor,
     durationFrames: winA.durationFrames,
-    layout: "split",
+    layout: preparedA.streamLayout?.recommendedLayout || "split",
     videoSrc: `work/${projectId}/source.mp4`,
     videoStartFromFrame: winA.startFrame,
     videoVolume: 1.0,
@@ -686,6 +723,11 @@ async function buildComparisonJob(
       winA.durationFrames
     ),
     transitionIn: "whip",
+    facecamBox: preparedA.streamLayout?.facecamBox || undefined,
+    gameFocusBox: preparedA.streamLayout?.gameFocusBox || undefined,
+    faceFocus: preparedA.streamLayout?.faceFocus || undefined,
+    sourceWidth: preparedA.streamLayout?.sourceWidth,
+    sourceHeight: preparedA.streamLayout?.sourceHeight,
   });
   cursor += winA.durationFrames;
   whooshFrames.push(cursor);
@@ -710,7 +752,7 @@ async function buildComparisonJob(
   cursor += bridgeFrames;
   whooshFrames.push(cursor);
 
-  // 4. Clip B full audio + split layout
+  // 4. Clip B full audio + smart layout (facecam split if gaming, else full-cam)
   const startMsB = winB.startSec * 1000;
   const endMsB = startMsB + (winB.durationFrames / FPS) * 1000;
   segments.push({
@@ -718,7 +760,7 @@ async function buildComparisonJob(
     kind: "clip",
     startFrame: cursor,
     durationFrames: winB.durationFrames,
-    layout: "split",
+    layout: preparedB.streamLayout?.recommendedLayout || "split",
     videoSrc: `work/${projectId}/source-b.mp4`,
     videoStartFromFrame: winB.startFrame,
     videoVolume: 1.0,
@@ -729,6 +771,11 @@ async function buildComparisonJob(
       winB.durationFrames
     ),
     transitionIn: "whip",
+    facecamBox: preparedB.streamLayout?.facecamBox || undefined,
+    gameFocusBox: preparedB.streamLayout?.gameFocusBox || undefined,
+    faceFocus: preparedB.streamLayout?.faceFocus || undefined,
+    sourceWidth: preparedB.streamLayout?.sourceWidth,
+    sourceHeight: preparedB.streamLayout?.sourceHeight,
   });
   cursor += winB.durationFrames;
   whooshFrames.push(cursor);

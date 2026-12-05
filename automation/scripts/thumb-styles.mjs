@@ -174,6 +174,10 @@ ARENA ATMOSPHERE & FRAMING:
   const sceneConcept =
     design?.sceneConcept ||
     `${personA} in a high-budget thematic action/lifestyle pose matching the story`;
+  const gameName = String(candidate?.gameName || "").trim();
+  const gameInstruction = gameName
+    ? `\n- GAMING SCENE REQUIREMENT: ${personA} is playing "${gameName}". Show ${personA}'s exact real face reacting intensely while his newly generated upper body holds a sleek gaming controller / gamepad, facing and immersed in the unmistakable world, characters, vehicles, and lighting of "${gameName}".`
+    : "";
 
   return `Create a vertical 9:16 high-budget Hollywood/streamer entertainment poster photograph (NO text, NO letters, NO numbers, NO watermarks anywhere in the image).
 
@@ -181,7 +185,7 @@ SUBJECT LIKENESS & GENERATED BODY:
 - ${peopleLine}
 - STRICTLY PRESERVE the exact facial structure, eyes, hair, beard/hairline, skin tone, and expression of the person(s) in the attached Face Reference Image(s).
 - DO NOT paste a rectangular screenshot, webcam box, desk monitor, or browser UI. Instead, GENERATE A BRAND-NEW FULL UPPER-BODY / 3/4 BODY POSE with bespoke clothing, accessories, and action props fitting this video concept:
-  "${sceneConcept}"
+  "${sceneConcept}"${gameInstruction}
 
 STYLE, COMPOSITION & DYNAMIC COLOR MOOD:
 - Follow the photoreal compositing quality, layered foreground/midground depth, rim lighting, and visual energy of the final attached Style Reference Poster Image (${themeSpec.worldHint}), WITHOUT copying the reference poster's people or any typography from it.

@@ -15,7 +15,7 @@ import {
 import { buildSeenTracker, normalizeTitleKey } from "./lib/curation.mjs";
 import { isSameStreamer, normalizeStreamerKey } from "./authenticity.mjs";
 
-async function getTwitchAppToken(clientId, clientSecret) {
+export async function getTwitchAppToken(clientId, clientSecret) {
   const body = new URLSearchParams({
     client_id: clientId,
     client_secret: clientSecret,
@@ -30,6 +30,37 @@ async function getTwitchAppToken(clientId, clientSecret) {
   }
   const data = await res.json();
   return data.access_token;
+}
+
+async function fetchTwitchGamesMap(gameIds, headers) {
+  const uniqueIds = Array.from(
+    new Set(
+      (gameIds || [])
+        .map((id) => String(id || "").trim())
+        .filter((id) => id && id !== "0")
+    )
+  );
+  const gamesMap = new Map();
+  for (let i = 0; i < uniqueIds.length; i += 100) {
+    const chunk = uniqueIds.slice(i, i + 100);
+    const qs = chunk.map((id) => `id=${encodeURIComponent(id)}`).join("&");
+    try {
+      const res = await fetch(`https://api.twitch.tv/helix/games?${qs}`, { headers });
+      if (!res.ok) continue;
+      const data = await res.json();
+      for (const g of data.data || []) {
+        gamesMap.set(String(g.id), {
+          gameName: g.name || "",
+          gameBoxArtUrl: String(g.box_art_url || "")
+            .replace("{width}", "1080")
+            .replace("{height}", "1440"),
+        });
+      }
+    } catch {
+      // Non-fatal if Twitch games lookup fails
+    }
+  }
+  return gamesMap;
 }
 
 async function scoutTwitchForStreamer(
@@ -133,7 +164,19 @@ async function scoutTwitchForStreamer(
     }
   }
 
-  return Array.from(collectedById.values());
+  const items = Array.from(collectedById.values());
+  if (items.length > 0) {
+    const gamesMap = await fetchTwitchGamesMap(
+      items.map((c) => c.gameId),
+      headers
+    );
+    for (const c of items) {
+      const g = c.gameId ? gamesMap.get(String(c.gameId)) : null;
+      c.gameName = g?.gameName || "";
+      c.gameBoxArtUrl = g?.gameBoxArtUrl || "";
+    }
+  }
+  return items;
 }
 
 async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {

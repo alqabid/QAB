@@ -4,6 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 import { PATHS, commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
 import { validateDirectionAuthenticity } from "./authenticity.mjs";
 import { CATEGORY_LABELS } from "./lib/curation.mjs";
+import { isRealGameName } from "./lib/layout.mjs";
 import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 
@@ -119,6 +120,7 @@ function buildFallbackThumbDesign({
     .toUpperCase()
     .split(/\s+/)
     .filter(Boolean);
+  const gameName = isRealGameName(candidate?.gameName) ? String(candidate.gameName).trim() : "";
 
   if (format === "comparison" && nameB) {
     const cleanA = nameA.toUpperCase().slice(0, 14);
@@ -170,7 +172,9 @@ function buildFallbackThumbDesign({
       topLine,
       mainTitle,
       bottomLine,
-      sceneConcept: `${nameA} captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching "${headline || candidate?.title || "stream moment"}"`,
+      sceneConcept: gameName
+        ? `${nameA} with his exact real face and hyped intense expression, generated upper body holding a sleek gaming controller/gamepad, facing the dramatic action world of ${gameName} matching "${headline || candidate?.title || "stream moment"}"`
+        : `${nameA} captured in a bespoke full-body heroic movie-poster pose wearing stylish streetwear and expressive gesture inside a cinematic world matching "${headline || candidate?.title || "stream moment"}"`,
     },
     { posterTheme: themeSpec.key }
   );
@@ -306,33 +310,49 @@ export async function synthesizeVoWithCaptions(
   }
 }
 
-function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
-  const cleanRaw = String(candidate.title || "He Lost It On Stream")
+function buildFallbackClipDirection(
+  candidate,
+  fullTranscript,
+  audioStats,
+  explicitGameName = ""
+) {
+  const gameName = isRealGameName(explicitGameName || candidate?.gameName)
+    ? String(explicitGameName || candidate?.gameName).trim()
+    : "";
+  const effectiveCandidate =
+    gameName && candidate.gameName !== gameName ? { ...candidate, gameName } : candidate;
+  const cleanRaw = String(effectiveCandidate.title || "He Lost It On Stream")
     .replace(/[^\w\s'!?-]/g, "")
     .trim();
   const titleWords = cleanRaw.split(/\s+/).filter(Boolean).slice(0, 8);
   const cleanTitle =
     titleWords.length >= 2
       ? titleWords.join(" ")
-      : `${candidate.streamerName} Was Losing It`;
+      : `${effectiveCandidate.streamerName} Was Losing It`;
 
   const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
-  const introVoText = `Wait till you see what ${candidate.streamerName} just did live.`;
+  const introVoText = gameName
+    ? `Wait till you see what ${effectiveCandidate.streamerName} pulled off in ${gameName}.`
+    : `Wait till you see what ${effectiveCandidate.streamerName} just did live.`;
   const needsMusic = Boolean(audioStats && audioStats.meanVolumeDb < -20);
-  const template = candidate.templateHint === "irl" ? "irl" : "split";
+  const template = effectiveCandidate.templateHint === "irl" ? "irl" : "split";
 
   const youtubeTitle = `${cleanTitle} 🤯 #shorts`.slice(0, 98);
   const youtubeDescription = [
-    `${candidate.streamerName} caught everyone off guard in this live stream clip.`,
+    `${effectiveCandidate.streamerName} caught everyone off guard in this live stream clip.`,
     "",
-    `Clip credit: ${candidate.streamerHandle} on ${candidate.platform}`,
-    candidate.sourceUrl ? `Source: ${candidate.sourceUrl}` : "",
+    `Clip credit: ${effectiveCandidate.streamerHandle} on ${effectiveCandidate.platform}`,
+    effectiveCandidate.sourceUrl ? `Source: ${effectiveCandidate.sourceUrl}` : "",
     "",
     `Subscribe to QAB (@qabid1) for daily viral stream moments.`,
-    `#shorts #streaming #${candidate.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #kick #youtube`,
+    `#shorts #streaming #${effectiveCandidate.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #kick #youtube`,
   ]
     .filter(Boolean)
     .join("\n");
+
+  const sceneConcept = gameName
+    ? `${effectiveCandidate.streamerName} with his exact real face and hyped expression, generated upper body holding a sleek gaming controller/gamepad facing the unmistakable action world of ${gameName}`
+    : `Cinematic dramatic poster of streamer ${effectiveCandidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness`;
 
   return {
     hookHeadline,
@@ -340,16 +360,16 @@ function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
     crimsonWords: Array.from(POWER_WORDS),
     template,
     needsMusic,
-    thumbKicker: candidate.streamerName.toUpperCase(),
+    thumbKicker: effectiveCandidate.streamerName.toUpperCase(),
     thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 4).join(" "),
     thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
     thumbPill: "WATCH FULL CLIP",
-    thumbScenePrompt: `Cinematic dramatic poster of streamer ${candidate.streamerName} reacting intensely to "${cleanTitle}" on stream, keeping exact likeness`,
+    thumbScenePrompt: sceneConcept,
     thumbDesign: buildFallbackThumbDesign({
       format: "clip",
-      candidate,
+      candidate: effectiveCandidate,
       headline: cleanTitle,
-      kicker: candidate.streamerName.toUpperCase(),
+      kicker: effectiveCandidate.streamerName.toUpperCase(),
     }),
     youtubeTitle,
     youtubeDescription,
@@ -357,24 +377,36 @@ function buildFallbackClipDirection(candidate, fullTranscript, audioStats) {
       "shorts",
       "streamer clips",
       "viral moments",
-      candidate.streamerName,
-      candidate.platform.toLowerCase(),
+      effectiveCandidate.streamerName,
+      effectiveCandidate.platform.toLowerCase(),
+      ...(gameName ? [gameName] : []),
       "QAB",
     ],
   };
 }
 
-async function generateGeminiClipDirection(candidate, fullTranscript, audioStats) {
-  const fallback = buildFallbackClipDirection(candidate, fullTranscript, audioStats);
+async function generateGeminiClipDirection(
+  candidate,
+  fullTranscript,
+  audioStats,
+  explicitGameName = ""
+) {
+  const gameName = isRealGameName(explicitGameName || candidate?.gameName)
+    ? String(explicitGameName || candidate?.gameName).trim()
+    : "";
+  const fallback = buildFallbackClipDirection(candidate, fullTranscript, audioStats, gameName);
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return fallback;
 
   try {
     const ai = new GoogleGenAI({ apiKey });
+    const gamingSceneRule = gameName
+      ? `\n- GAMING VISUAL RULE: Since ${candidate.streamerName} is playing "${gameName}", the "sceneConcept" MUST describe ${candidate.streamerName}'s exact real face reacting with emotion, wearing streetwear/gaming attire holding a sleek gaming controller/gamepad, facing/surrounded by the recognizable world, characters, or vehicles of "${gameName}". Prefer bold themes "cyber-tall-blue" or "sunset-3d-gold" or "blockbuster-impact".`
+      : "";
     const prompt = `You are the creative director for QAB (@qabid1), a viral faceless streamer entertainment YouTube Shorts channel.
 Strict accuracy rules:
 - Name ONLY the actual streamer in this clip (${candidate.streamerName}). NEVER mention, guess, or confuse them with any other creator not present in the transcript.
-- Stay 100% factual to the title and transcript below.
+- Stay 100% factual to the title and transcript below.${gamingSceneRule}
 
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the clip
@@ -385,7 +417,7 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "thumbKicker": string, 1-2 UPPERCASE lead-in words above the headline (e.g. "WATCHING", "LIVE NOW", "${candidate.streamerName.toUpperCase()}")
 - "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing what happened
 - "thumbPill": string, 2-3 UPPERCASE words inside bottom capsule pill (e.g. "WATCH FULL CLIP")
-- "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props, and world background (no text)
+- "thumbScenePrompt": string, 1 vivid sentence describing generated outfit, body pose, props (e.g. holding a gamepad if gaming), and world background matching "${gameName || candidate.title}" (no text)
 - "thumbDesign": object matching a theatrical streamer poster:
   {
     "posterTheme": one of "sunset-3d-gold" | "cyber-tall-blue" | "chrome-gold-collab" | "blockbuster-impact" | "studio-magazine-hdr",
@@ -395,7 +427,7 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
     "topLine": 1-3 short UPPERCASE lead-in words (e.g. "${candidate.streamerName.toUpperCase()}" or "EXPLORING"),
     "mainTitle": 1-2 HUGE centerpiece UPPERCASE words (e.g. "24 HOURS", "NEW YORK", "CRASHED"),
     "bottomLine": 2-4 short UPPERCASE subtitle words below mainTitle (or empty string),
-    "sceneConcept": vivid visual direction describing the generated body pose, clothing outfit, props, and background world for ${candidate.streamerName}
+    "sceneConcept": vivid visual direction describing the generated body pose, clothing outfit, props (such as holding a gamepad if playing ${gameName || "a game"}), and exact background world for ${candidate.streamerName}
   }
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
 - "youtubeDescription": string, includes visible credit to ${candidate.streamerHandle} on ${candidate.platform} and hashtags
@@ -403,6 +435,7 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 Clip metadata:
 Streamer: ${candidate.streamerName} (${candidate.streamerHandle})
 Platform: ${candidate.platform}
+Game / Category: ${gameName || "Just Chatting / IRL"}
 Original title: ${candidate.title}
 Mean Audio Level: ${audioStats?.meanVolumeDb ?? -18} dB
 Transcript: ${fullTranscript || "(no dialogue detected)"}`;
@@ -459,16 +492,17 @@ export async function directShort(
   audioStats = null,
   options = {}
 ) {
-  const { skipVoSynthesis = false, planOverrides = null } = options;
+  const { skipVoSynthesis = false, planOverrides = null, gameName = "" } = options;
   let direction = planOverrides
     ? {
-        ...buildFallbackClipDirection(candidate, transcriptResult.fullTranscript, audioStats),
+        ...buildFallbackClipDirection(candidate, transcriptResult.fullTranscript, audioStats, gameName),
         ...planOverrides,
       }
     : await generateGeminiClipDirection(
         candidate,
         transcriptResult.fullTranscript,
-        audioStats
+        audioStats,
+        gameName
       );
   if (planOverrides?.thumbHeadline) {
     direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();

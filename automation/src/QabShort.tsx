@@ -19,6 +19,45 @@ function resolveMedia(src?: string): string | undefined {
   return src.startsWith("http") || src.startsWith("data:") ? src : staticFile(src);
 }
 
+export function computeBoxVideoStyle(
+  panelW: number,
+  panelH: number,
+  srcW: number,
+  srcH: number,
+  box: [number, number, number, number],
+  maxZoom = 4.6
+): React.CSSProperties {
+  const [ymin, xmin, ymax, xmax] = box;
+  const boxW = Math.max(0.1, (xmax - xmin) / 1000);
+  const boxH = Math.max(0.12, (ymax - ymin) / 1000);
+  const cx = (xmin + xmax) / 2000;
+  const cy = (ymin + ymax) / 2000;
+  const srcAspect = Math.max(0.5, (srcW || 1920) / Math.max(1, srcH || 1080));
+
+  let vidW = Math.min(
+    panelW * maxZoom,
+    Math.max(panelW, panelW / boxW, (panelH / boxH) * srcAspect)
+  );
+  let vidH = vidW / srcAspect;
+  if (vidH < panelH) {
+    vidH = panelH;
+    vidW = vidH * srcAspect;
+  }
+
+  const left = Math.max(panelW - vidW, Math.min(0, panelW / 2 - cx * vidW));
+  const top = Math.max(panelH - vidH, Math.min(0, panelH / 2 - cy * vidH));
+
+  return {
+    position: "absolute",
+    width: Math.round(vidW),
+    height: Math.round(vidH),
+    left: Math.round(left),
+    top: Math.round(top),
+    maxWidth: "none",
+    maxHeight: "none",
+  };
+}
+
 const CaptionOverlay: React.FC<{
   pages: CaptionPage[];
   currentMs: number;
@@ -160,66 +199,140 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
     Math.round(segment.secondaryStartFromFrame ?? segment.videoStartFromFrame ?? 0)
   );
   const filterStyle = entryBrightness > 1.005 ? `brightness(${entryBrightness.toFixed(3)})` : undefined;
+  const srcW = segment.sourceWidth || 1920;
+  const srcH = segment.sourceHeight || 1080;
+  const hasFacecamSplit = segment.layout === "split" && Boolean(segment.facecamBox);
+  const faceCx = segment.facecamBox
+    ? (segment.facecamBox[1] + segment.facecamBox[3]) / 2000
+    : 0.5;
+  const gamePosX = faceCx < 0.35 ? 62 : faceCx > 0.65 ? 38 : 50;
+  const fullFocusPos = segment.faceFocus
+    ? `${segment.faceFocus[0]}% ${segment.faceFocus[1]}%`
+    : "50% 42%";
+  const captionTopPx = hasFacecamSplit ? 705 : 860;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden", filter: filterStyle }}>
       {segment.layout === "split" && videoSrc ? (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            backgroundColor: "#000000",
-          }}
-        >
-          {/* Top panel: wide stream context crop (muted to avoid doubled audio) */}
+        hasFacecamSplit && segment.facecamBox ? (
           <div
             style={{
               width: "100%",
-              height: "48%",
-              overflow: "hidden",
-              borderBottom: "2px solid #000000",
-              position: "relative",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              backgroundColor: "#000000",
             }}
           >
-            <OffthreadVideo
-              src={videoSrc}
-              startFrom={startFromA}
-              muted
+            {/* Top 40% (768px): locked tightly onto the streamer's facecam corner/side */}
+            <div
               style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "50% 35%",
-                transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+                width: 1080,
+                height: 768,
+                overflow: "hidden",
+                borderBottom: "3px solid #000000",
+                position: "relative",
               }}
-            />
+            >
+              <OffthreadVideo
+                src={videoSrc}
+                startFrom={startFromA}
+                muted
+                style={{
+                  ...computeBoxVideoStyle(1080, 768, srcW, srcH, segment.facecamBox, 4.8),
+                  transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+                }}
+              />
+            </div>
+            {/* Bottom 60% (1152px): gameplay focus excluding the facecam overlay */}
+            <div
+              style={{
+                width: 1080,
+                height: 1152,
+                overflow: "hidden",
+                position: "relative",
+              }}
+            >
+              <OffthreadVideo
+                src={videoSrc}
+                startFrom={startFromA}
+                muted={segment.videoVolume <= 0}
+                volume={segment.videoVolume}
+                style={
+                  segment.gameFocusBox
+                    ? {
+                        ...computeBoxVideoStyle(1080, 1152, srcW, srcH, segment.gameFocusBox, 2.1),
+                        transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+                      }
+                    : {
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        objectPosition: `${gamePosX}% 50%`,
+                        transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+                      }
+                }
+              />
+            </div>
           </div>
-          {/* Bottom panel: closer reaction/subject crop carrying the clip's audio */}
+        ) : (
           <div
             style={{
               width: "100%",
-              height: "52%",
-              overflow: "hidden",
-              position: "relative",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              backgroundColor: "#000000",
             }}
           >
-            <OffthreadVideo
-              src={videoSrc}
-              startFrom={startFromA}
-              muted={segment.videoVolume <= 0}
-              volume={segment.videoVolume}
+            {/* Top panel: wide stream context crop (muted to avoid doubled audio) */}
+            <div
               style={{
                 width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "50% 44%",
-                transform: `translate(${shakeX}px, ${shakeY}px) scale(${(activeScale * 1.32).toFixed(3)})`,
+                height: "48%",
+                overflow: "hidden",
+                borderBottom: "2px solid #000000",
+                position: "relative",
               }}
-            />
+            >
+              <OffthreadVideo
+                src={videoSrc}
+                startFrom={startFromA}
+                muted
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "50% 35%",
+                  transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+                }}
+              />
+            </div>
+            {/* Bottom panel: closer reaction/subject crop carrying the clip's audio */}
+            <div
+              style={{
+                width: "100%",
+                height: "52%",
+                overflow: "hidden",
+                position: "relative",
+              }}
+            >
+              <OffthreadVideo
+                src={videoSrc}
+                startFrom={startFromA}
+                muted={segment.videoVolume <= 0}
+                volume={segment.videoVolume}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "50% 44%",
+                  transform: `translate(${shakeX}px, ${shakeY}px) scale(${(activeScale * 1.32).toFixed(3)})`,
+                }}
+              />
+            </div>
           </div>
-        </div>
+        )
       ) : segment.layout === "dual-split" && videoSrc && secondaryVideoSrc ? (
         <div
           style={{
@@ -284,7 +397,7 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "50% 42%",
+            objectPosition: fullFocusPos,
             transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
           }}
         />
@@ -298,7 +411,7 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
           currentMs={currentMs}
           frame={frame}
           fps={fps}
-          topPx={860}
+          topPx={captionTopPx}
         />
       ) : null}
     </AbsoluteFill>
