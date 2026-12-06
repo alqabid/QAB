@@ -362,5 +362,18 @@
     "title": "Lacy",
     "youtubeUrl": "https://www.youtube.com/shorts/y-GzYrdzvpA",
     "processedAt": "2026-12-06T17:49:05.663Z"
+  },
+  {
+    "clipId": "youtube:tOmX30phgNI:slice0_0",
+    "projectId": "propose-skip-c-0",
+    "status": "SKIPPED_DOWNLOAD_ERROR",
+    "streamerName": "Kai Cenat Live",
+    "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+    "videoId": "tOmX30phgNI",
+    "vodOffset": null,
+    "titleKey": "kai-cenat-live::i-brought-tota-states-0",
+    "title": "I Brought Tota To The States...",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-06T17:55:52.369Z"
   }
 ]
