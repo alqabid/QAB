@@ -1,5 +1,134 @@
 [
   {
+    "id": "prop_mxceijxz_42cc",
+    "createdAt": "2026-12-06T22:16:41.592Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "saturday-2d",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat Live",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat Live"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/zo3IpfDTdfM/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=zo3IpfDTdfM",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:zo3IpfDTdfM:slice0_385",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=zo3IpfDTdfM",
+      "videoId": "zo3IpfDTdfM",
+      "vodOffset": 385,
+      "sectionStartSec": 385,
+      "sectionEndSec": 433,
+      "totalDurationSec": 512,
+      "titleKey": "kai-cenat-live::kai-cenat-reacts-ice-spice-deli-official-music-video-0",
+      "streamerName": "Kai Cenat Live",
+      "streamerHandle": "@KAICENATLIVE",
+      "platform": "YOUTUBE",
+      "title": "Kai Cenat Reacts To Ice Spice - Deli (Official Music Video)",
+      "viewCount": 3199195,
+      "durationSec": 48,
+      "thumbnailUrl": "https://i.ytimg.com/vi/zo3IpfDTdfM/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "Kai impulsively calls Ice Spice mid-stream to demand why he wasn't invited to be",
+      "heatmapScore": 0.5046380255498958,
+      "heatmapPeakSec": 409,
+      "videoDescription": "Kai Cenat Reacts To Ice Spice - Deli (Official Music Video)\nFOLLOW ME ON TWITCH: https://www.twitch.tv/kaicenat\n\n 🔴Follow My Socials:\nMain Channel: https://youtube.com/c/KaiCenat\nTwitter : https://twitter.com/KaiCenat\nInstagram: https://www.instagram.com/kaicenat\n#KaiCenat #KaiCenatLive #KaiCenatStream"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat confronts Ice Spice live on stream #shorts",
+      "hookHeadline": "CAN I BE IN THE VIDEO?",
+      "thumbKicker": "KAI CENAT LIVE",
+      "thumbHeadline": "ICE SPICE CALLED",
+      "thumbPill": "WATCH THIS",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting focusing on Kai Cenat looking shocked and pointing at a monitor during a live stream.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "KAI CENAT LIVE",
+        "mainTitle": "LEFT OUT",
+        "bottomLine": "NO INVITE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Cinematic dark documentary studio lighting focusing on Kai Cenat looking shocked and pointing at a monitor during a live stream."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 14,
+          "endSec": 48,
+          "reason": "Kai asks Ice Spice why he wasn't in her music video"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Kai Cenat confronts Ice Spice live on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 97,
+      "heatmapPeakSec": 409,
+      "sliceReason": "Kai impulsively calls Ice Spice mid-stream to demand why he wasn't invited to be",
+      "thumbVariants": [
+        {
+          "id": "saturday-2d",
+          "label": "TV Caricature Cover",
+          "posterTheme": "saturday-2d",
+          "headline": "ICE SPICE CALLED"
+        },
+        {
+          "id": "comic-book",
+          "label": "Comic Halftone Cover",
+          "posterTheme": "comic-book",
+          "headline": "ICE SPICE CALLED"
+        }
+      ],
+      "hookReason": "Viewers will stay to watch Kai Cenat awkwardly realize he wasn't actually invited to the music video.",
+      "youtubeDescription": "Kai Cenat reacts to the music video and asks why he wasn't invited. Credit to @KAICENATLIVE on YOUTUBE #shorts #kaicenat #icespice"
+    }
+  },
+  {
     "id": "prop_mxcc7vyc_06ea",
     "createdAt": "2026-12-06T21:12:24.709Z",
     "status": "PUBLISHED",

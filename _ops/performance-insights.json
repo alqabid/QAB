@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-06T21:06:04.098Z",
+  "updatedAt": "2026-12-06T22:11:26.540Z",
   "totalVideos": 35,
-  "totalViews": 1797,
-  "avgViews": 51,
+  "totalViews": 1812,
+  "avgViews": 52,
   "topFormats": [
     {
       "name": "clip",
       "count": 19,
-      "totalViews": 1564,
-      "avgViews": 82,
+      "totalViews": 1568,
+      "avgViews": 83,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 169,
-      "avgViews": 28,
+      "totalViews": 172,
+      "avgViews": 29,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 46,
-      "avgViews": 9,
+      "totalViews": 50,
+      "avgViews": 10,
       "avgLikes": 1
     },
     {
       "name": "cartoon",
       "count": 2,
-      "totalViews": 9,
-      "avgViews": 5,
+      "totalViews": 13,
+      "avgViews": 7,
       "avgLikes": 0
     },
     {
@@ -44,8 +44,8 @@
     {
       "name": "Rakai",
       "count": 6,
-      "totalViews": 1467,
-      "avgViews": 245,
+      "totalViews": 1466,
+      "avgViews": 244,
       "avgLikes": 2
     },
     {
@@ -58,29 +58,29 @@
     {
       "name": "Rakai vs IShowSpeed",
       "count": 1,
-      "totalViews": 16,
-      "avgViews": 16,
+      "totalViews": 18,
+      "avgViews": 18,
       "avgLikes": 1
     },
     {
       "name": "IShowSpeed",
       "count": 3,
-      "totalViews": 29,
+      "totalViews": 30,
       "avgViews": 10,
       "avgLikes": 1
     },
     {
       "name": "Duke Dennis",
       "count": 2,
-      "totalViews": 19,
+      "totalViews": 20,
       "avgViews": 10,
       "avgLikes": 1
     },
     {
       "name": "Ray",
       "count": 2,
-      "totalViews": 17,
-      "avgViews": 9,
+      "totalViews": 20,
+      "avgViews": 10,
       "avgLikes": 0
     }
   ],
@@ -91,7 +91,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1428,
+      "views": 1427,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -119,27 +119,27 @@
       "publishedAt": "2026-12-04T17:11:38Z"
     },
     {
-      "videoId": "XiX5Yq5PEk8",
-      "title": "another robber 🤯😂 #shorts",
-      "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
-      "format": "clip",
-      "streamer": "Kai Cenat",
-      "views": 16,
-      "likes": 2,
-      "comments": 0,
-      "publishedAt": "2026-12-04T15:29:56Z"
-    },
-    {
       "videoId": "8i5bTvTbU0g",
       "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
       "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
       "format": "comparison",
       "streamer": "Rakai vs IShowSpeed",
-      "views": 16,
+      "views": 18,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-05T08:59:55Z"
+    },
+    {
+      "videoId": "-RC8LgSSQfw",
+      "title": "When Will The Hunger Games: Sunrise on The Reaping Come to Streaming, VOD and  #shorts",
+      "url": "https://www.youtube.com/shorts/-RC8LgSSQfw",
+      "format": "news",
+      "streamer": "Ray",
+      "views": 18,
+      "likes": 0,
+      "comments": 0,
+      "publishedAt": "2026-12-06T08:25:55Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (82 avg views across 19 Short(s)). Top-performing creator is Rakai (245 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (83 avg views across 19 Short(s)). Top-performing creator is Rakai (244 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1427 views)."
 }
