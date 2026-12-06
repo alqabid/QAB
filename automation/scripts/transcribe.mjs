@@ -21,6 +21,18 @@ export async function ensureWhisperReady() {
     fs.rmSync(PATHS.whisperDir, { recursive: true, force: true });
   }
 
+  const modelFile = path.join(PATHS.whisperDir, `ggml-${model}.bin`);
+  if (fs.existsSync(modelFile)) {
+    try {
+      if (fs.statSync(modelFile).size < 1_000_000) {
+        fs.unlinkSync(modelFile);
+        console.warn(`[TRANSCRIBE] Removed corrupted/partial Whisper model (${modelFile}).`);
+      }
+    } catch {
+      // Ignore stat errors and let downloadWhisperModel re-verify
+    }
+  }
+
   await installWhisperCpp({
     to: PATHS.whisperDir,
     version: WHISPER_CPP_VERSION,

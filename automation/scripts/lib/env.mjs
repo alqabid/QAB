@@ -144,8 +144,16 @@ export function loadProcessedClips() {
 }
 
 function normalizeRecordedUrl(url) {
-  return String(url || "")
-    .trim()
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  const ytMatch =
+    raw.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/i) ||
+    raw.match(/youtu\.be\/([A-Za-z0-9_-]{11})/i) ||
+    raw.match(/[?&]v=([A-Za-z0-9_-]{11})/i);
+  if (ytMatch) {
+    return `youtube:${ytMatch[1]}`;
+  }
+  return raw
     .split("?")[0]
     .replace(/\/+$/, "")
     .toLowerCase();

@@ -86,6 +86,43 @@ async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {
   return false;
 }
 
+export function sanitizeYouTubeUploadMeta(direction = {}) {
+  const title =
+    String(direction.youtubeTitle || "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 100)
+      .trim() || "QAB Short #shorts";
+
+  const description = String(direction.youtubeDescription || "")
+    .replace(/[<>]/g, "")
+    .trim()
+    .slice(0, 4900);
+
+  const rawTags = Array.isArray(direction.tags) ? direction.tags : [];
+  const tags = [];
+  const seen = new Set();
+  let totalChars = 0;
+  for (const t of rawTags) {
+    const clean = String(t || "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 60);
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    const addedLen = clean.length + (tags.length > 0 ? 1 : 0);
+    if (totalChars + addedLen > 460) break;
+    seen.add(key);
+    tags.push(clean);
+    totalChars += addedLen;
+  }
+
+  return { title, description, tags };
+}
+
 export async function uploadShortToYouTube({
   projectId,
   videoPath,
@@ -108,15 +145,16 @@ export async function uploadShortToYouTube({
 
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "public";
   const categoryId = process.env.YOUTUBE_CATEGORY_ID?.trim() || "24";
+  const safeMeta = sanitizeYouTubeUploadMeta(direction);
 
   console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (requested: ${privacyStatus})...`);
   const res = await youtube.videos.insert({
     part: ["snippet", "status"],
     requestBody: {
       snippet: {
-        title: direction.youtubeTitle,
-        description: direction.youtubeDescription,
-        tags: direction.tags,
+        title: safeMeta.title,
+        description: safeMeta.description,
+        tags: safeMeta.tags,
         categoryId,
       },
       status: {
@@ -143,19 +181,26 @@ export async function uploadShortToYouTube({
 
   if (thumbnailPath && fs.existsSync(thumbnailPath)) {
     try {
-      console.log("[UPLOAD] Waiting for YouTube processing before setting 1080x1920 Shorts thumbnail...");
-      const ready = await waitForYouTubeProcessing(youtube, videoId);
-      if (ready) {
-        await youtube.thumbnails.set({
-          videoId,
-          media: {
-            mimeType: "image/jpeg",
-            body: fs.createReadStream(thumbnailPath),
-          },
-        });
-        console.log("[UPLOAD] Custom 1080x1920 Shorts thumbnail applied!");
+      const thumbSizeBytes = fs.statSync(thumbnailPath).size;
+      if (thumbSizeBytes > 2 * 1024 * 1024) {
+        console.warn(
+          `[UPLOAD] Custom thumbnail skipped (${(thumbSizeBytes / (1024 * 1024)).toFixed(2)} MB exceeds YouTube's 2 MB limit).`
+        );
       } else {
-        console.warn("[UPLOAD] YouTube processing timed out before thumbnail upload; video is uploaded.");
+        console.log("[UPLOAD] Waiting for YouTube processing before setting 1080x1920 Shorts thumbnail...");
+        const ready = await waitForYouTubeProcessing(youtube, videoId);
+        if (ready) {
+          await youtube.thumbnails.set({
+            videoId,
+            media: {
+              mimeType: "image/jpeg",
+              body: fs.createReadStream(thumbnailPath),
+            },
+          });
+          console.log("[UPLOAD] Custom 1080x1920 Shorts thumbnail applied!");
+        } else {
+          console.warn("[UPLOAD] YouTube processing timed out before thumbnail upload; video is uploaded.");
+        }
       }
     } catch (err) {
       console.warn(

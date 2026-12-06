@@ -82,19 +82,21 @@ export async function syncChannelInsights() {
       const likes = Number(item.statistics?.likeCount || 0);
       const comments = Number(item.statistics?.commentCount || 0);
       const rawFormat = String(row.Format || "clip").toLowerCase();
-      const format = rawFormat.includes("ranking")
-        ? "ranking"
-        : rawFormat.includes("comparison")
-          ? "comparison"
-          : rawFormat.includes("news")
-            ? "news"
-            : "clip";
+      const format = rawFormat.includes("cartoon")
+        ? "cartoon"
+        : rawFormat.includes("ranking")
+          ? "ranking"
+          : rawFormat.includes("comparison")
+            ? "comparison"
+            : rawFormat.includes("news")
+              ? "news"
+              : "clip";
       enriched.push({
         videoId: item.id,
-        title: item.snippet?.title || row.Title || "QAB Short",
+        title: item.snippet?.title || row.Title_Hook || row.Title || "QAB Short",
         url: row.YouTube_URL || `https://youtube.com/shorts/${item.id}`,
         format,
-        streamer: String(row.Streamer_or_Source || "").trim() || "@qabid1",
+        streamer: String(row.Streamer || row.Streamer_or_Source || "").trim() || "@qabid1",
         views,
         likes,
         comments,

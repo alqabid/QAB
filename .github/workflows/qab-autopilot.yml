@@ -214,6 +214,69 @@ jobs:
       - name: Resume QAB Engine after Self-Heal
         id: engine_resume
         if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true'
+        continue-on-error: true
+        working-directory: automation
+        env:
+          SELF_HEAL_RETRY: "true"
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
+          ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
+          WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
+          MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
+          AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
+          RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
+          TARGET_STREAMER: ${{ inputs.streamer || '' }}
+          TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
+          CARTOON_CONFIG: ${{ inputs.cartoon_config || '' }}
+          PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
+          OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
+          OVERRIDE_VO: ${{ inputs.override_vo || '' }}
+          OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
+        run: |
+          set -o pipefail
+          ACTION="${{ inputs.action || 'propose' }}"
+          echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID"
+          if [ "$ACTION" = "propose" ]; then
+            npm run propose 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "publish-proposal" ]; then
+            node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "demo" ]; then
+            npm run autopilot:demo 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "dry-run" ]; then
+            npm run autopilot:dry 2>&1 | tee /tmp/qab-engine-retry1.log
+          else
+            npm run autopilot 2>&1 | tee /tmp/qab-engine-retry1.log
+          fi
+
+      - name: Auto-Diagnose & Self-Heal Backend (Attempt 2)
+        id: heal_2
+        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true' && steps.engine_resume.outcome == 'failure'
+        continue-on-error: true
+        working-directory: automation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ACTION: ${{ inputs.action || 'propose' }}
+          PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          QAB_ENGINE_LOG: /tmp/qab-engine-retry1.log
+          SELF_HEAL_ATTEMPT: "2"
+        run: |
+          node scripts/self-heal.mjs --log=/tmp/qab-engine-retry1.log --attempt=2
+
+      - name: Resume QAB Engine after Self-Heal (Attempt 2)
+        id: engine_resume_2
+        if: steps.engine_resume.outcome == 'failure' && steps.heal_2.outputs.healed == 'true'
         working-directory: automation
         env:
           SELF_HEAL_RETRY: "true"
@@ -244,7 +307,7 @@ jobs:
           OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
         run: |
           ACTION="${{ inputs.action || 'propose' }}"
-          echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID"
+          echo "Resuming QAB Engine after Self-Heal (Attempt 2) | action=$ACTION | proposal_id=$PROPOSAL_ID"
           if [ "$ACTION" = "propose" ]; then
             npm run propose
           elif [ "$ACTION" = "publish-proposal" ]; then
@@ -258,7 +321,7 @@ jobs:
           fi
 
       - name: Fail if Self-Heal could not recover
-        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed != 'true'
+        if: (steps.engine.outcome == 'failure' && steps.heal.outputs.healed != 'true') || (steps.engine_resume.outcome == 'failure' && steps.heal_2.outputs.healed != 'true')
         run: |
           echo "Engine failed and self-heal did not produce a verified code patch."
           exit 1

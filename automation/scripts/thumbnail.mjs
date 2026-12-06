@@ -511,7 +511,10 @@ async function tryOpenAiMultiRefPoster(facePaths, styleRefPath, prompt, outImgPa
   }
 }
 
+let geminiThumbQuotaExhausted = false;
+
 async function tryGeminiMultiRefPoster(facePaths, styleRefPath, prompt, outImgPath) {
+  if (geminiThumbQuotaExhausted) return null;
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
 
@@ -564,7 +567,9 @@ async function tryGeminiMultiRefPoster(facePaths, styleRefPath, prompt, outImgPa
     } catch (err) {
       const msg = String(err?.message || err);
       if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("quota")) {
+        geminiThumbQuotaExhausted = true;
         console.warn(`[THUMB] ${modelName} skipped (free-tier image quota exceeded).`);
+        break;
       } else {
         console.warn(`[THUMB] ${modelName} skipped:`, msg.slice(0, 140));
       }

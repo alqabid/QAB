@@ -1085,8 +1085,8 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
   let statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Starting…</span>`;
   let phaseHint = "Starting runner…";
 
-  const healStep = steps.find((s) => s.name.toLowerCase().includes("self-heal"));
-  const resumeStep = steps.find((s) => s.name.toLowerCase().includes("resume qab engine"));
+  const isHealStepRunning = steps.some((s) => s.name.toLowerCase().includes("self-heal") && s.status === "in_progress");
+  const isResumeStepRunning = steps.some((s) => s.name.toLowerCase().includes("resume qab engine") && s.status === "in_progress");
   const es = state.engineStatus;
   const esMatchesJob =
     Boolean(es) &&
@@ -1094,9 +1094,11 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
       (track?.proposalId && es.proposalId === track.proposalId));
 
   const isHealingNow =
-    !isDone && (healStep?.status === "in_progress" || (esMatchesJob && es?.state === "healing"));
+    !isDone && (isHealStepRunning || (esMatchesJob && es?.state === "healing"));
   const isResumingAfterHeal =
-    !isDone && (resumeStep?.status === "in_progress" || (esMatchesJob && es?.state === "healed_retrying"));
+    !isDone && (isResumeStepRunning || (esMatchesJob && es?.state === "healed_retrying"));
+  const healAttemptNum = esMatchesJob && Number(es?.attempt) > 1 ? Number(es.attempt) : 1;
+  const healMaxAttempts = esMatchesJob && Number(es?.maxAttempts) > 1 ? Number(es.maxAttempts) : 2;
   const needsUserAction = isFailed && esMatchesJob && es?.state === "needs_user_action";
 
   if (isSuccess) {
@@ -1105,8 +1107,12 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
     phaseHint = `Finished in ${formatDuration(elapsedMs)}`;
   } else if (isHealingNow) {
     pct = 68;
-    statusBadgeHtml = `<span class="tag-pill" style="background:var(--amber-soft, #fef3c7);color:var(--amber-ink, #92400e)">Auto-Healing…</span>`;
-    phaseHint = "Issue detected — fixing backend automatically, please wait…";
+    const attemptBadge = healAttemptNum > 1 ? ` (${healAttemptNum}/${healMaxAttempts})` : "";
+    statusBadgeHtml = `<span class="tag-pill" style="background:var(--amber-soft, #fef3c7);color:var(--amber-ink, #92400e)">Auto-Healing${attemptBadge}…</span>`;
+    phaseHint =
+      healAttemptNum > 1
+        ? `Fixing remaining issue (Attempt ${healAttemptNum}/${healMaxAttempts}) — please wait…`
+        : "Issue detected — fixing backend automatically, please wait…";
   } else if (isResumingAfterHeal) {
     pct = 78;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--mint-soft);color:var(--mint-ink)">Resuming…</span>`;
@@ -1200,9 +1206,11 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
 
   let healAlertHtml = "";
   if (isHealingNow) {
+    const attemptLabel =
+      healAttemptNum > 1 ? ` (Attempt ${healAttemptNum}/${healMaxAttempts})` : "";
     healAlertHtml = `
       <div class="heal-alert heal-alert-warn">
-        <div class="heal-alert-title">Backend issue detected — auto-fixing, please wait…</div>
+        <div class="heal-alert-title">Backend issue detected${attemptLabel} — auto-fixing, please wait…</div>
         ${esMatchesJob && es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
         <div class="heal-alert-sub">The AI backend doctor is diagnosing and patching the code. Once verified, this run will automatically continue from where it left off.</div>
       </div>

@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { GoogleGenAI } from "@google/genai";
-import { WORKSPACE_ROOT, AUTOMATION_ROOT } from "./lib/env.mjs";
+import { WORKSPACE_ROOT, AUTOMATION_ROOT, PATHS } from "./lib/env.mjs";
 import { getGeminiTextModels } from "./lib/gemini.mjs";
 import {
   readEngineStatus,
@@ -25,7 +26,8 @@ const KNOWN_USER_ISSUES = [
       "YouTube OAuth token is expired or revoked. Re-run `npm run auth:youtube` locally and update the `YOUTUBE_TOKEN_JSON` secret in GitHub.",
   },
   {
-    pattern: /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Could not extract\/download clips from.*youtu/i,
+    pattern:
+      /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Sign in to confirm your age/i,
     category: "credentials",
     userActionRequired:
       "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
@@ -51,16 +53,42 @@ const KNOWN_USER_ISSUES = [
 ];
 
 const LOG_TAG_FILE_MAP = [
+  { tag: /\[AUTH\]|Authenticity gate|assertJobAuthentic|normalizeStreamerKey|isSameStreamer/i, file: "automation/scripts/authenticity.mjs" },
+  { tag: /\[CURATE\]|buildSeenTracker|isAlreadyProcessed|normalizeSourceUrl/i, file: "automation/scripts/lib/curation.mjs" },
+  { tag: /\[LAYOUT\]|detectClipLayout/i, file: "automation/scripts/lib/layout.mjs" },
+  { tag: /\[UPLOAD\]|videos\.insert|thumbnails\.set|uploadShortToYouTube/i, file: "automation/scripts/upload-youtube.mjs" },
+  { tag: /\[CUTOUT\]|removeBackground/i, file: "automation/scripts/lib/cutout.mjs" },
+  { tag: /\[TRANSCRIBE\]|\[VIDEO\]|whisper|ensureWhisperReady/i, file: "automation/scripts/transcribe.mjs" },
+  { tag: /\[GEMINI\]|getGeminiTextModels|getGeminiImageModels/i, file: "automation/scripts/lib/gemini.mjs" },
+  { tag: /\[SYNC\]|sync-state/i, file: "automation/scripts/sync-state.mjs" },
   { tag: /\[CARTOON\]/i, file: "automation/scripts/cartoon.mjs" },
   { tag: /\[THUMB\]/i, file: "automation/scripts/thumbnail.mjs" },
-  { tag: /\[RENDER\]|SymbolicateableError|localhost:3000|renderShortProject|selectComposition|renderMedia/i, file: "automation/scripts/render-short.mjs" },
+  {
+    tag: /\[RENDER\]|SymbolicateableError|localhost:3000|renderShortProject|selectComposition|renderMedia/i,
+    file: "automation/scripts/render-short.mjs",
+  },
   { tag: /\[SCOUT\]/i, file: "automation/scripts/scout.mjs" },
   { tag: /\[DIRECT\]/i, file: "automation/scripts/direct.mjs" },
   { tag: /\[NEWS\]/i, file: "automation/scripts/news.mjs" },
   { tag: /\[ANALYTICS\]/i, file: "automation/scripts/analytics-sync.mjs" },
   { tag: /\[AUTOPILOT\]/i, file: "automation/scripts/autopilot.mjs" },
   { tag: /\[PROPOSE\]/i, file: "automation/scripts/propose.mjs" },
+  { tag: /QabCartoonShort/i, file: "automation/src/QabCartoonShort.tsx" },
+  { tag: /QabShort/i, file: "automation/src/QabShort.tsx" },
+  { tag: /QabThumb/i, file: "automation/src/QabThumb.tsx" },
 ];
+
+const SAFE_SMOKE_IMPORT_FILES = new Set([
+  "automation/scripts/lib/env.mjs",
+  "automation/scripts/lib/gemini.mjs",
+  "automation/scripts/lib/curation.mjs",
+  "automation/scripts/lib/layout.mjs",
+  "automation/scripts/lib/cutout.mjs",
+  "automation/scripts/lib/engine-status.mjs",
+  "automation/scripts/authenticity.mjs",
+  "automation/scripts/thumb-styles.mjs",
+  "automation/scripts/sync-state.mjs",
+]);
 
 function parseArgs(argv) {
   const out = {};
@@ -146,38 +174,53 @@ function writeGhOutput(key, value) {
   fs.appendFileSync(outPath, `${key}=${value}\n`, "utf8");
 }
 
-function extractErrorContext(logText) {
+function getPreviousSelfHealDiff(attempt) {
+  if (Number(attempt) <= 1) return "";
+  const msg = runGit(["log", "-1", "--pretty=%s"]).stdout;
+  if (!/^fix\(self-heal\):/i.test(msg)) return "";
+  const diff = runGit(["show", "--no-color", "--stat", "--patch", "HEAD", "--", "automation/", ".github/"]).stdout;
+  if (!diff) return "";
+  return redactSecrets(diff).slice(0, 5000);
+}
+
+export function extractErrorContext(logText) {
   const lines = String(logText || "").split(/\r?\n/);
-  const tail = lines.slice(-160).join("\n");
+  const tail = lines.slice(-180).join("\n");
 
   const fatalIdx = lines.findLastIndex((l) =>
-    /Fatal error:|ReferenceError:|TypeError:|SyntaxError:|Error:/i.test(l)
+    /Fatal error:|ReferenceError:|TypeError:|SyntaxError:|RangeError:|Error:/i.test(l)
   );
   const focalLines =
     fatalIdx >= 0
-      ? lines.slice(Math.max(0, fatalIdx - 15), Math.min(lines.length, fatalIdx + 35)).join("\n")
-      : lines.slice(-60).join("\n");
+      ? lines.slice(Math.max(0, fatalIdx - 20), Math.min(lines.length, fatalIdx + 45)).join("\n")
+      : lines.slice(-80).join("\n");
 
   const summaryLine =
-    (fatalIdx >= 0 ? lines[fatalIdx] : lines.slice(-5).find((l) => l.trim())) ||
+    (fatalIdx >= 0 ? lines[fatalIdx] : lines.slice(-8).find((l) => l.trim())) ||
     "Workflow step failed";
 
   const fileRefs = new Map();
   const addRef = (rel, lineNum = null) => {
-    const norm = rel.replace(/\\/g, "/");
+    const norm = String(rel || "").replace(/\\/g, "/");
     if (!fs.existsSync(path.join(WORKSPACE_ROOT, norm))) return;
     if (!fileRefs.has(norm)) fileRefs.set(norm, new Set());
     if (lineNum && Number.isFinite(lineNum)) fileRefs.get(norm).add(lineNum);
   };
 
-  const re = /(?:file:\/\/\/[^\s:)]*?\/|)(automation\/(?:scripts|src)\/[A-Za-z0-9_./-]+\.(?:mjs|js|ts|tsx))(?::(\d+))?/g;
+  const scriptRe =
+    /(?:file:\/\/\/[^\s:)]*?\/|)(automation\/(?:scripts|src)\/[A-Za-z0-9_./-]+\.(?:mjs|js|ts|tsx))(?::(\d+))?/g;
   let match;
-  while ((match = re.exec(logText)) !== null) {
+  while ((match = scriptRe.exec(logText)) !== null) {
+    addRef(match[1], match[2] ? Number(match[2]) : null);
+  }
+
+  const wfRe = /(\.github\/workflows\/[A-Za-z0-9_./-]+\.ya?ml)(?::(\d+))?/g;
+  while ((match = wfRe.exec(logText)) !== null) {
     addRef(match[1], match[2] ? Number(match[2]) : null);
   }
 
   for (const rule of LOG_TAG_FILE_MAP) {
-    if (rule.tag.test(focalLines) || rule.tag.test(tail.slice(-1800))) {
+    if (rule.tag.test(focalLines) || rule.tag.test(tail.slice(-3000))) {
       addRef(rule.file, null);
     }
   }
@@ -201,29 +244,70 @@ function extractErrorContext(logText) {
   };
 }
 
-function buildCodeSnippets(fileRefs) {
+function expandLocalImportRefs(fileRefs, focalText = "") {
+  const expanded = new Map();
+  for (const [k, v] of fileRefs.entries()) {
+    expanded.set(k, new Set(v));
+  }
+
+  const seeds = [...fileRefs.keys()].slice(0, 2);
+  for (const relPath of seeds) {
+    if (!relPath.endsWith(".mjs") && !relPath.endsWith(".js")) continue;
+    const absPath = path.join(WORKSPACE_ROOT, relPath);
+    if (!fs.existsSync(absPath)) continue;
+    const content = fs.readFileSync(absPath, "utf8");
+    const importRe = /import\s+(?:(?:\{([^};]+)\})|[^\r\n;]+?)\s+from\s+["'](\.[^"']+)["']/g;
+    let m;
+    while ((m = importRe.exec(content)) !== null) {
+      if (expanded.size >= 7) break;
+      const importedNames = m[1]
+        ? m[1].split(",").map((s) => s.trim().split(/\s+as\s+/)[0].trim()).filter(Boolean)
+        : [];
+      const targetAbs = path.resolve(path.dirname(absPath), m[2]);
+      if (!fs.existsSync(targetAbs)) continue;
+      const targetRel = path.relative(WORKSPACE_ROOT, targetAbs).replace(/\\/g, "/");
+      if (!isAllowedEditPath(targetRel) || expanded.has(targetRel)) continue;
+
+      const lineCount = fs.readFileSync(targetAbs, "utf8").split(/\r?\n/).length;
+      const symbolMentioned =
+        focalText && importedNames.some((sym) => sym.length >= 3 && focalText.includes(sym));
+      if (symbolMentioned || lineCount <= 320) {
+        expanded.set(targetRel, new Set());
+      }
+    }
+  }
+  return expanded;
+}
+
+export function buildCodeSnippets(fileRefs, focalText = "") {
+  const expandedRefs = expandLocalImportRefs(fileRefs, focalText);
   const blocks = [];
-  for (const [relPath, lineSet] of [...fileRefs.entries()].slice(0, 5)) {
+  for (const [relPath, lineSet] of [...expandedRefs.entries()].slice(0, 7)) {
     const absPath = path.join(WORKSPACE_ROOT, relPath);
     if (!fs.existsSync(absPath)) continue;
     const allLines = fs.readFileSync(absPath, "utf8").split(/\r?\n/);
 
-    const ranges = [[1, Math.min(40, allLines.length)]];
-    if (lineSet.size === 0) {
-      ranges.push([Math.max(1, allLines.length - 140), allLines.length]);
+    let merged;
+    if (allLines.length <= 420) {
+      merged = [[1, allLines.length]];
     } else {
-      for (const ln of [...lineSet].slice(0, 3)) {
-        ranges.push([Math.max(1, ln - 120), Math.min(allLines.length, ln + 90)]);
-      }
-    }
-
-    ranges.sort((a, b) => a[0] - b[0]);
-    const merged = [];
-    for (const r of ranges) {
-      if (merged.length === 0 || r[0] > merged[merged.length - 1][1] + 5) {
-        merged.push([...r]);
+      const ranges = [[1, Math.min(50, allLines.length)]];
+      if (lineSet.size === 0) {
+        ranges.push([Math.max(1, allLines.length - 180), allLines.length]);
       } else {
-        merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+        for (const ln of [...lineSet].slice(0, 4)) {
+          ranges.push([Math.max(1, ln - 130), Math.min(allLines.length, ln + 100)]);
+        }
+      }
+
+      ranges.sort((a, b) => a[0] - b[0]);
+      merged = [];
+      for (const r of ranges) {
+        if (merged.length === 0 || r[0] > merged[merged.length - 1][1] + 5) {
+          merged.push([...r]);
+        } else {
+          merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+        }
       }
     }
 
@@ -247,20 +331,102 @@ function isAllowedEditPath(relPath) {
   return ALLOWED_EDIT_PREFIXES.some((prefix) => norm.startsWith(prefix)) && !norm.includes("..");
 }
 
-function verifyModifiedFiles(relFiles) {
+function countOccurrences(haystack, needle) {
+  if (!needle) return 0;
+  let count = 0;
+  let pos = 0;
+  while (true) {
+    const idx = haystack.indexOf(needle, pos);
+    if (idx === -1) break;
+    count++;
+    pos = idx + needle.length;
+  }
+  return count;
+}
+
+export function applyEditToText(originalText, target, replacement, relPath = "file") {
+  if (!target || typeof target !== "string") {
+    throw new Error(`Empty target snippet for ${relPath}`);
+  }
+  const hasCrlf = /\r\n/.test(originalText);
+  const normOrig = originalText.replace(/\r\n/g, "\n");
+  const normTarget = target.replace(/\r\n/g, "\n");
+  const normRepl = String(replacement ?? "").replace(/\r\n/g, "\n");
+
+  const exactCount = countOccurrences(normOrig, normTarget);
+  if (exactCount === 1) {
+    const updatedNorm = normOrig.replace(normTarget, () => normRepl);
+    return {
+      updated: hasCrlf ? updatedNorm.replace(/\n/g, "\r\n") : updatedNorm,
+      matchMode: "exact",
+    };
+  }
+  if (exactCount > 1) {
+    throw new Error(
+      `Target snippet matched ${exactCount} places in ${relPath} — include more surrounding lines to make it unique.`
+    );
+  }
+
+  // Fallback: match trimmed lines when indentation/trailing whitespace shifted slightly
+  const origLines = normOrig.split("\n");
+  let targetLines = normTarget.split("\n");
+  while (targetLines.length > 0 && targetLines[0].trim() === "") targetLines.shift();
+  while (targetLines.length > 0 && targetLines[targetLines.length - 1].trim() === "") targetLines.pop();
+
+  const canFuzzy =
+    targetLines.length >= 2 || (targetLines.length === 1 && targetLines[0].trim().length >= 24);
+  if (canFuzzy) {
+    const matches = [];
+    for (let i = 0; i <= origLines.length - targetLines.length; i++) {
+      let ok = true;
+      for (let k = 0; k < targetLines.length; k++) {
+        if (origLines[i + k].trim() !== targetLines[k].trim()) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) matches.push(i);
+    }
+
+    if (matches.length === 1) {
+      const idx = matches[0];
+      const replLines = normRepl.split("\n");
+      const spliced = [
+        ...origLines.slice(0, idx),
+        ...replLines,
+        ...origLines.slice(idx + targetLines.length),
+      ].join("\n");
+      return {
+        updated: hasCrlf ? spliced.replace(/\n/g, "\r\n") : spliced,
+        matchMode: "trimmed-lines",
+      };
+    }
+    if (matches.length > 1) {
+      throw new Error(
+        `Target snippet ambiguously matched ${matches.length} blocks in ${relPath} — include more surrounding lines.`
+      );
+    }
+  }
+
+  throw new Error(`Target snippet not found verbatim in ${relPath}`);
+}
+
+export function verifyModifiedFiles(relFiles = []) {
   let needsTsc = false;
+  let needsYaml = false;
   const scriptsDir = path.join(AUTOMATION_ROOT, "scripts");
-  const allMjs = [];
+  const allScripts = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".tmp")) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.name.endsWith(".mjs") || entry.name.endsWith(".js")) allMjs.push(full);
+      else if (entry.name.endsWith(".mjs") || entry.name.endsWith(".js")) allScripts.push(full);
     }
   };
   if (fs.existsSync(scriptsDir)) walk(scriptsDir);
 
-  for (const abs of allMjs) {
+  for (const abs of allScripts) {
     const check = spawnSync(process.execPath, ["--check", abs], {
       cwd: WORKSPACE_ROOT,
       encoding: "utf8",
@@ -272,10 +438,61 @@ function verifyModifiedFiles(relFiles) {
         reason: `Syntax check failed for ${path.relative(WORKSPACE_ROOT, abs)}: ${(check.stderr || check.stdout).trim()}`,
       };
     }
+
+    if (abs.endsWith(".mjs")) {
+      const text = fs.readFileSync(abs, "utf8");
+      const re = /import\s+(?:(?:\{([^};]+)\})|[^\r\n;]+?)\s+from\s+["'](\.[^"']+)["']/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const targetAbs = path.resolve(path.dirname(abs), m[2]);
+        if (!fs.existsSync(targetAbs)) {
+          return {
+            ok: false,
+            reason: `Missing relative import in ${path.relative(WORKSPACE_ROOT, abs)}: "${m[2]}" does not exist.`,
+          };
+        }
+        const names = m[1]
+          ? m[1].split(",").map((s) => s.trim().split(/\s+as\s+/)[0].trim()).filter(Boolean)
+          : [];
+        if (names.length > 0) {
+          const targetText = fs.readFileSync(targetAbs, "utf8");
+          for (const sym of names) {
+            const expRe = new RegExp(
+              `export\\s+(?:async\\s+)?(?:function|const|let|var|class)\\s+${sym}\\b|export\\s*\\{[\\s\\S]*?\\b${sym}\\b`
+            );
+            if (!expRe.test(targetText)) {
+              return {
+                ok: false,
+                reason: `Broken named import in ${path.relative(WORKSPACE_ROOT, abs)}: "${sym}" is not exported by ${m[2]}.`,
+              };
+            }
+          }
+        }
+      }
+    }
   }
 
   for (const rel of relFiles) {
-    if (rel.endsWith(".ts") || rel.endsWith(".tsx")) needsTsc = true;
+    const norm = String(rel || "").replace(/\\/g, "/");
+    if (norm.endsWith(".ts") || norm.endsWith(".tsx")) needsTsc = true;
+    if (/^\.github\/workflows\/.*\.ya?ml$/i.test(norm)) needsYaml = true;
+
+    if (SAFE_SMOKE_IMPORT_FILES.has(norm)) {
+      const abs = path.join(WORKSPACE_ROOT, norm);
+      if (fs.existsSync(abs)) {
+        const smoke = spawnSync(
+          process.execPath,
+          ["--input-type=module", "-e", `await import(${JSON.stringify(pathToFileURL(abs).href)})`],
+          { cwd: AUTOMATION_ROOT, encoding: "utf8", windowsHide: true }
+        );
+        if (smoke.status !== 0) {
+          return {
+            ok: false,
+            reason: `Module load check failed for ${norm}: ${(smoke.stderr || smoke.stdout).trim()}`,
+          };
+        }
+      }
+    }
   }
 
   if (needsTsc) {
@@ -299,36 +516,153 @@ function verifyModifiedFiles(relFiles) {
     }
   }
 
+  if (needsYaml) {
+    for (const rel of relFiles) {
+      const norm = String(rel || "").replace(/\\/g, "/");
+      if (!/^\.github\/workflows\/.*\.ya?ml$/i.test(norm)) continue;
+      const abs = path.join(WORKSPACE_ROOT, norm);
+      const raw = fs.readFileSync(abs, "utf8");
+      if (/\t/.test(raw)) {
+        return { ok: false, reason: `YAML syntax error in ${norm}: tabs are not allowed in YAML.` };
+      }
+      const pyBin = fs.existsSync(PATHS.venvPython) ? PATHS.venvPython : "python3";
+      const pyCheck = spawnSync(
+        pyBin,
+        ["-c", "import sys, yaml; yaml.safe_load(open(sys.argv[1], encoding='utf-8'))", abs],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8", windowsHide: true }
+      );
+      if (pyCheck.status !== 0 && !/No module named 'yaml'/i.test(pyCheck.stderr || "")) {
+        return {
+          ok: false,
+          reason: `YAML parse failed for ${norm}: ${(pyCheck.stderr || pyCheck.stdout).trim()}`,
+        };
+      }
+    }
+  }
+
   return { ok: true };
 }
 
-async function discoverGeminiModels(apiKey) {
-  const defaults = [
-    process.env.GEMINI_TEXT_MODEL?.trim(),
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
-  ].filter(Boolean);
+export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = "", dryRun = false }) {
+  const combined = `${errorSummary}\n${focal}`;
+  const isJsRuntimeError =
+    /\b(?:ReferenceError|TypeError|RangeError|URIError|EvalError)\b/.test(combined) &&
+    !/JSON/i.test(combined);
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
-    );
-    if (!res.ok) return defaults;
-    const data = await res.json();
-    const live = (data?.models || [])
-      .filter(
-        (m) =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes("generateContent") &&
-          /gemini-(2\.5|3\.|2\.0)-(flash|pro)/i.test(m.name || "") &&
-          !/tts|image|vision|audio|embedding/i.test(m.name || "")
-      )
-      .map((m) => String(m.name).replace(/^models\//, ""));
-    return Array.from(new Set([...defaults, ...live]));
-  } catch {
-    return defaults;
+  // 1. Auto-repair corrupted JSON state files
+  if (/SyntaxError.*JSON|Unexpected end of JSON|Unexpected token.*JSON/i.test(combined)) {
+    const stateSpecs = [
+      { rel: "_queue/proposals.json", fallback: "[]\n" },
+      { rel: "_ops/processed-clips.json", fallback: "[]\n" },
+      { rel: "_ops/engine-status.json", fallback: "{}\n" },
+      { rel: "_ops/performance-insights.json", fallback: "{}\n" },
+    ];
+    const repaired = [];
+    for (const spec of stateSpecs) {
+      const abs = path.join(WORKSPACE_ROOT, spec.rel);
+      if (!fs.existsSync(abs)) continue;
+      try {
+        JSON.parse(fs.readFileSync(abs, "utf8"));
+      } catch {
+        repaired.push(spec.rel);
+        if (!dryRun) {
+          fs.writeFileSync(abs, spec.fallback, "utf8");
+        }
+      }
+    }
+    if (repaired.length > 0) {
+      return {
+        healed: true,
+        category: "state_repair",
+        diagnosis: `Corrupted JSON state file detected (${repaired.join(", ")}).`,
+        fixSummary: `Reset malformed JSON state file(s) ${repaired.join(", ")} to valid baseline.`,
+        fixedFiles: repaired,
+      };
+    }
   }
+
+  // 2. Clean corrupted Whisper.cpp binary or model cache so retry rebuilds cleanly
+  if (
+    !isJsRuntimeError &&
+    /whisper\.cpp|failed to initialize whisper|ggml-.*\.bin|ENOENT.*whisper/i.test(combined)
+  ) {
+    if (!dryRun && fs.existsSync(PATHS.whisperDir)) {
+      fs.rmSync(PATHS.whisperDir, { recursive: true, force: true });
+    }
+    return {
+      healed: true,
+      category: "env_repair",
+      diagnosis: "Whisper.cpp binary or model cache appeared corrupted or incomplete.",
+      fixSummary: "Cleared automation/.whisper-cpp cache so the retry installs a clean Whisper model.",
+      fixedFiles: [],
+    };
+  }
+
+  // 3. Upgrade stale yt-dlp on extractor/signature errors (skip explicit bot-cookie blocks)
+  const hasExplicitBotCookieWall =
+    /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES/i.test(
+      combined
+    );
+  if (
+    !isJsRuntimeError &&
+    !hasExplicitBotCookieWall &&
+    /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden/i.test(
+      combined
+    )
+  ) {
+    if (!dryRun) {
+      const pipBin =
+        process.platform === "win32"
+          ? path.join(AUTOMATION_ROOT, ".venv", "Scripts", "pip.exe")
+          : path.join(AUTOMATION_ROOT, ".venv", "bin", "pip");
+      let upgraded = false;
+      if (fs.existsSync(pipBin)) {
+        const up = spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp"], {
+          cwd: AUTOMATION_ROOT,
+          encoding: "utf8",
+          windowsHide: true,
+        });
+        upgraded = up.status === 0;
+      } else {
+        const up = spawnSync(PATHS.ytDlpExe, ["-U"], {
+          cwd: AUTOMATION_ROOT,
+          encoding: "utf8",
+          windowsHide: true,
+        });
+        upgraded = up.status === 0;
+      }
+      if (!upgraded) {
+        return { healed: false };
+      }
+    }
+    return {
+      healed: true,
+      category: "env_repair",
+      diagnosis: "yt-dlp extractor failed due to an outdated YouTube player/signature parser.",
+      fixSummary: "Upgraded yt-dlp to the latest release before retrying the clip download.",
+      fixedFiles: [],
+    };
+  }
+
+  // 4. Clean stale .tmp-autopilot scratch directories on temp I/O / space errors
+  if (/\.tmp-autopilot.*(?:ENOENT|EBUSY|EPERM)|ENOSPC/i.test(combined)) {
+    if (!dryRun) {
+      for (const entry of fs.readdirSync(AUTOMATION_ROOT, { withFileTypes: true })) {
+        if (entry.isDirectory() && entry.name.startsWith(".tmp-autopilot")) {
+          fs.rmSync(path.join(AUTOMATION_ROOT, entry.name), { recursive: true, force: true });
+        }
+      }
+    }
+    return {
+      healed: true,
+      category: "env_repair",
+      diagnosis: "Temporary autopilot workspace state was locked or exhausted disk space.",
+      fixSummary: "Purged stale automation/.tmp-autopilot* temporary directories prior to retry.",
+      fixedFiles: [],
+    };
+  }
+
+  return { healed: false };
 }
 
 function parseAiJsonResponse(rawText) {
@@ -350,7 +684,7 @@ async function callDoctorModel(prompt) {
 
   if (geminiKey) {
     const ai = new GoogleGenAI({ apiKey: geminiKey });
-    const models = await getGeminiTextModels(geminiKey);
+    const models = await getGeminiTextModels(geminiKey, { preferPro: true });
     for (const model of models) {
       try {
         const response = await ai.models.generateContent({ model, contents: prompt });
@@ -370,7 +704,7 @@ async function callDoctorModel(prompt) {
 
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
   if (openaiKey) {
-    for (const model of ["gpt-4o-mini", "gpt-4o"]) {
+    for (const model of ["gpt-4o", "gpt-4o-mini"]) {
       try {
         const res = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
@@ -400,22 +734,37 @@ async function callDoctorModel(prompt) {
   throw new Error(errors[errors.length - 1] || errors[0] || "No AI API key configured for self-heal.");
 }
 
-function buildDoctorPrompt({ errorSummary, focal, tail, codeSnippets, previousFeedback = "" }) {
-  return `You are the QAB Backend Self-Healing Doctor.
+function buildDoctorPrompt({
+  errorSummary,
+  focal,
+  tail,
+  codeSnippets,
+  previousFeedback = "",
+  previousAttemptDiff = "",
+  attempt = 1,
+}) {
+  return `You are the QAB Backend Self-Healing Doctor (Attempt ${attempt}/2).
 A Node.js / Remotion / TypeScript backend automation job just failed on GitHub Actions.
 Analyze the error, stack trace, and source code snippets, and return a JSON object with a surgical fix if it is a code bug.
-${previousFeedback ? `\nPREVIOUS PATCH ATTEMPT FAILED VERIFICATION:\n${previousFeedback}\nFix your patch so every target matches verbatim and syntax/types pass.\n` : ""}
-ERROR SUMMARY:
+${
+  previousAttemptDiff
+    ? `\nPREVIOUS SELF-HEAL ATTEMPT ALREADY APPLIED THIS PATCH (do NOT undo or repeat it — fix the remaining root cause):\n${previousAttemptDiff}\n`
+    : ""
+}${
+  previousFeedback
+    ? `\nPREVIOUS PATCH PASS FAILED VERIFICATION:\n${previousFeedback}\nFix your patch so every target matches uniquely and syntax/imports/types pass.\n`
+    : ""
+}ERROR SUMMARY:
 ${errorSummary}
 
 FOCAL LOG & STACK TRACE:
 ${focal}
 
 RECENT LOG TAIL:
-${tail.slice(-5000)}
+${tail.slice(-6000)}
 
 RELEVANT SOURCE CODE (line numbers shown for reference ONLY — do NOT include line numbers in "target" or "replacement"):
-${codeSnippets.slice(0, 32000)}
+${codeSnippets.slice(0, 56000)}
 
 RULES:
 1. Return ONLY valid JSON matching this schema:
@@ -428,21 +777,22 @@ RULES:
   "edits": [
     {
       "file": "automation/scripts/...",
-      "target": "exact multi-line substring from the file WITHOUT line numbers",
+      "target": "exact unique multi-line substring from the file WITHOUT line numbers",
       "replacement": "exact drop-in replacement string WITHOUT line numbers"
     }
   ]
 }
 2. Only edit files under automation/scripts/, automation/src/, or .github/workflows/.
-3. Keep edits minimal and surgical.
-4. Every "target" MUST match the existing file text verbatim (without the "123: " line-number prefixes).
-5. If the failure is due to expired cookies, revoked OAuth tokens, missing API keys, or external outages that a code change cannot fix, set "fixable": false.`;
+3. Keep edits minimal, surgical, and fix the true root cause (not just masking a symptom).
+4. Every "target" MUST match ONE unique location in the existing file text (without the "123: " line-number prefixes). Include enough surrounding context lines so it is unique.
+5. Do not invent non-existent imports, exports, or deprecated Gemini model names.
+6. If the failure is due to expired cookies, revoked OAuth tokens, missing API keys, or external outages that a code change cannot fix, set "fixable": false.`;
 }
 
 async function main() {
   const args = parseArgs(process.argv);
   const logPath = args.log || process.env.QAB_ENGINE_LOG || "/tmp/qab-engine.log";
-  const attempt = Number(args.attempt || process.env.SELF_HEAL_ATTEMPT || "1");
+  const attempt = Math.max(1, Number(args.attempt || process.env.SELF_HEAL_ATTEMPT || "1") || 1);
   const maxAttempts = 2;
 
   const logText = fs.existsSync(logPath) ? fs.readFileSync(logPath, "utf8") : "";
@@ -459,15 +809,44 @@ async function main() {
     errorSummary,
   };
 
-  // Never let an earlier non-fatal log warning (e.g. a skipped clip's bot/cookie warning)
-  // override a genuine JavaScript runtime/syntax crash. Only match KNOWN_USER_ISSUES against
-  // the fatal error summary & focal crash window, and skip when the crash is clearly a JS error.
-  const isFatalCodeError =
-    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError)\b/.test(errorSummary) ||
-    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError):/.test(focal);
+  // Fast-path deterministic recovery before classifying credentials or spending AI quota
+  const fastHeal = tryDeterministicHeal({ logText, errorSummary, focal, dryRun: false });
+  if (fastHeal.healed) {
+    writeEngineStatus({
+      ...baseMeta,
+      state: "healed_retrying",
+      category: fastHeal.category,
+      diagnosis: fastHeal.diagnosis,
+      fixSummary: fastHeal.fixSummary,
+      userActionRequired: "",
+      fixedFiles: fastHeal.fixedFiles || [],
+    });
+    if (fastHeal.fixedFiles?.length > 0) {
+      const pushed = pushCodeFix(
+        fastHeal.fixedFiles,
+        `fix(self-heal): ${fastHeal.fixSummary.slice(0, 72)}`
+      );
+      if (pushed.sha) writeEngineStatus({ commitSha: pushed.sha });
+    } else {
+      pushEngineStatus("chore(self-heal): applied deterministic recovery");
+    }
+    writeGhOutput("healed", "true");
+    console.log(`[SELF-HEAL] Deterministic fix applied (${fastHeal.category}): ${fastHeal.fixSummary}`);
+    process.exit(0);
+  }
 
-  if (!isFatalCodeError) {
-    const fatalText = `${errorSummary}\n${focal}`;
+  // Never let an earlier non-fatal warning mask a genuine JS, Remotion, FFmpeg, or build crash.
+  const fatalText = `${errorSummary}\n${focal}`;
+  const isFatalCodeError =
+    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError|Cannot find module|ERR_MODULE_NOT_FOUND)\b/.test(
+      fatalText
+    );
+  const isBuildOrToolError =
+    /\b(?:ffmpeg|remotion|Authenticity gate|invalidTags|ENOENT|404 Not Found.*models\/gemini)\b/i.test(
+      fatalText
+    );
+
+  if (!isFatalCodeError && !isBuildOrToolError) {
     for (const rule of KNOWN_USER_ISSUES) {
       if (rule.pattern.test(fatalText)) {
         writeEngineStatus({
@@ -490,16 +869,17 @@ async function main() {
     ...baseMeta,
     state: "healing",
     category: "diagnosing",
-    diagnosis: "Issue detected. Inspecting stack trace and preparing an automatic fix…",
+    diagnosis: `Attempt ${attempt}/${maxAttempts}: Inspecting stack trace and preparing an automatic fix…`,
     fixSummary: "",
     userActionRequired: "",
   });
   pushEngineStatus("chore(self-heal): broadcasting healing status");
 
-  const codeSnippets = buildCodeSnippets(fileRefs);
+  const codeSnippets = buildCodeSnippets(fileRefs, focal);
+  const previousAttemptDiff = getPreviousSelfHealDiff(attempt);
   let previousFeedback = "";
 
-  for (let pass = 1; pass <= 2; pass++) {
+  for (let pass = 1; pass <= 3; pass++) {
     let plan;
     try {
       const prompt = buildDoctorPrompt({
@@ -508,6 +888,8 @@ async function main() {
         tail,
         codeSnippets,
         previousFeedback,
+        previousAttemptDiff,
+        attempt,
       });
       plan = await callDoctorModel(prompt);
     } catch (err) {
@@ -553,10 +935,15 @@ async function main() {
           throw new Error(`Target file does not exist: ${rel}`);
         }
         const original = fs.readFileSync(abs, "utf8");
-        if (!edit.target || !original.includes(edit.target)) {
-          throw new Error(`Target snippet not found verbatim in ${rel}`);
+        const { updated, matchMode } = applyEditToText(
+          original,
+          edit.target,
+          edit.replacement ?? "",
+          rel
+        );
+        if (matchMode !== "exact") {
+          console.log(`[SELF-HEAL] Matched edit in ${rel} via ${matchMode}.`);
         }
-        const updated = original.replace(edit.target, edit.replacement ?? "");
         fs.writeFileSync(abs, updated, "utf8");
         if (!modifiedFiles.includes(rel)) modifiedFiles.push(rel);
       }
@@ -583,13 +970,15 @@ async function main() {
       if (pushed.sha) writeEngineStatus({ commitSha: pushed.sha });
 
       writeGhOutput("healed", "true");
-      console.log(`[SELF-HEAL] Applied & verified fix on pass ${pass} (${modifiedFiles.join(", ")}). Resuming engine...`);
+      console.log(
+        `[SELF-HEAL] Applied & verified fix on attempt ${attempt} pass ${pass} (${modifiedFiles.join(", ")}). Resuming engine...`
+      );
       process.exit(0);
     } catch (applyErr) {
       runGit(["checkout", "--", "automation/", ".github/"]);
       previousFeedback = summarizeError(applyErr);
       console.warn(`[SELF-HEAL] Pass ${pass} patch rejected (${previousFeedback}).`);
-      if (pass === 2) {
+      if (pass === 3) {
         writeEngineStatus({
           ...baseMeta,
           state: "needs_user_action",
@@ -607,4 +996,7 @@ async function main() {
   }
 }
 
-main();
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main();
+}
