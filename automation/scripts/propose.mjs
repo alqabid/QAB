@@ -513,6 +513,24 @@ async function main() {
           bestPair = null;
         }
 
+        if (!bestPair && targetStreamers.length >= 2) {
+          const unusedNow = getUnusedPool();
+          const clipA = unusedNow.find((x) => matchesTargetStreamer(x.candidate.streamerName, [targetStreamers[0]]));
+          const clipB = unusedNow.find(
+            (x) =>
+              matchesTargetStreamer(x.candidate.streamerName, [targetStreamers[1]]) &&
+              x.candidate.streamerName.toLowerCase() !== clipA?.candidate?.streamerName?.toLowerCase()
+          );
+          if (clipA && clipB) {
+            bestPair = {
+              itemA: clipA,
+              itemB: clipB,
+              sharedCategory: clipA.curation?.vibeCategory || "comedy",
+              matchQuality: "targeted",
+            };
+          }
+        }
+
         if (bestPair) {
           const { itemA: vA, itemB: vB, sharedCategory } = bestPair;
           consumedClipIds.add(vA.candidate.clipId);
@@ -573,13 +591,32 @@ async function main() {
 
       if (fmt === "ranking") {
         let unused = getUnusedPool();
-        while (unused.length < 3 && candCursor < clipCandidates.length) {
-          const needed = Math.max(1, 3 - unused.length);
+        while (unused.length < 6 && candCursor < clipCandidates.length) {
+          const needed = Math.min(3, Math.max(1, 6 - unused.length));
           await verifyBatchFromCandidates(needed);
           unused = getUnusedPool();
+          // Stop early once we have 3 distinct-streamer clips (or 3 clips if single-streamer)
+          const distinctCount = new Set(unused.map((u) => u.candidate.streamerName.toLowerCase())).size;
+          if (targetStreamers.length === 1 ? unused.length >= 3 : distinctCount >= 3) break;
         }
-        if (unused.length >= 2) {
-          const picked = unused
+        if (unused.length >= 3) {
+          let picked = [];
+          if (targetStreamers.length !== 1) {
+            const seenNames = new Set();
+            for (const item of unused) {
+              const nm = item.candidate.streamerName.toLowerCase();
+              if (!seenNames.has(nm)) {
+                seenNames.add(nm);
+                picked.push(item);
+                if (picked.length === 3) break;
+              }
+            }
+          }
+          for (const item of unused) {
+            if (picked.length >= 3) break;
+            if (!picked.includes(item)) picked.push(item);
+          }
+          picked = picked
             .slice(0, 3)
             .sort((a, b) => (a.curation?.interestScore || 6) - (b.curation?.interestScore || 6));
           for (const item of picked) consumedClipIds.add(item.candidate.clipId);

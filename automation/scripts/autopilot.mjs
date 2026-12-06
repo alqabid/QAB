@@ -972,14 +972,14 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
   if (direction.voResult?.filePath && fs.existsSync(direction.voResult.filePath)) {
     mediaFiles["intro-vo.mp3"] = direction.voResult.filePath;
     const introFrames = Math.max(45, Math.ceil((direction.voResult.durationSec + 0.22) * FPS));
-    mediaFiles["source-0.mp4"] = lead.compatPath;
+    mediaFiles["intro-bg.mp4"] = lead.compatPath;
     segments.push({
       id: "rank-intro",
       kind: "vo-intro",
       startFrame: 0,
       durationFrames: introFrames,
       layout: "full",
-      videoSrc: `work/${projectId}/source-0.mp4`,
+      videoSrc: `work/${projectId}/intro-bg.mp4`,
       videoStartFromFrame: 0,
       videoVolume: 0.06,
       voSrc: `work/${projectId}/intro-vo.mp3`,
@@ -1049,6 +1049,13 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
       sourceHeight: prep.streamLayout?.sourceHeight,
     });
     cursor += segFrames;
+  }
+
+  const clipSegmentsCount = segments.filter((s) => s.kind === "clip").length;
+  if (clipSegmentsCount < Math.min(3, count)) {
+    throw new Error(
+      `Ranking Short failed completeness check: expected ${count} clips, built ${clipSegmentsCount}.`
+    );
   }
 
   const musicFile = path.join(PATHS.automation, "public", "audio", "bg-beat.mp3");
@@ -1349,19 +1356,50 @@ async function main() {
         if (!job && targetFormat === "ranking") {
           const unusedPrepared = () =>
             preparedPool.filter((p) => !consumedClipIds.has(p.candidate.clipId));
-          while (unusedPrepared().length < 3) {
-            const next = await nextAudibleClip();
-            if (!next) break;
+          while (unusedPrepared().length < 5) {
+            const batch = [];
+            for (let i = 0; i < clipCandidates.length && batch.length < 3; i++) {
+              const cand = clipCandidates[i];
+              if (seenTracker.has(cand) || consumedClipIds.has(cand.clipId)) continue;
+              seenTracker.add(cand);
+              batch.push(cand);
+            }
+            if (batch.length === 0) break;
+            const res = await Promise.all(
+              batch.map((cand) => prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`))
+            );
+            for (const p of res) {
+              if (p) preparedPool.push(p);
+            }
+            const poolNow = unusedPrepared();
+            const distinctNow = new Set(poolNow.map((p) => p.candidate.streamerName.toLowerCase())).size;
+            if (targetStreamers.length === 1 ? poolNow.length >= 3 : distinctNow >= 3) break;
           }
           const pool = unusedPrepared();
-          if (pool.length >= 2) {
-            const picked = pool
+          if (pool.length >= 3) {
+            let picked = [];
+            if (targetStreamers.length !== 1) {
+              const seenNames = new Set();
+              for (const p of pool) {
+                const nm = p.candidate.streamerName.toLowerCase();
+                if (!seenNames.has(nm)) {
+                  seenNames.add(nm);
+                  picked.push(p);
+                  if (picked.length === 3) break;
+                }
+              }
+            }
+            for (const p of pool) {
+              if (picked.length >= 3) break;
+              if (!picked.includes(p)) picked.push(p);
+            }
+            picked = picked
               .slice(0, 3)
               .sort((a, b) => (a.curation?.interestScore || 6) - (b.curation?.interestScore || 6));
             for (const p of picked) consumedClipIds.add(p.candidate.clipId);
             job = await buildRankingJob(picked, tempRoot);
           } else {
-            console.log("[AUTOPILOT] Fewer than 2 clips ready for RANKING; falling back to CLIP.");
+            console.log("[AUTOPILOT] Fewer than 3 clips ready for RANKING; falling back to CLIP.");
           }
         }
 

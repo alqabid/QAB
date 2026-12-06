@@ -18,7 +18,7 @@ const DEFAULT_STREAMERS = [
   "Tota",
   "N3on (Nick)",
   "Tylil",
-  "Shank",
+  "Shank Comics",
   "Adin Ross",
 ];
 
@@ -1387,13 +1387,19 @@ function renderStreamerPicker() {
   if (hint) {
     hint.textContent =
       state.selectedFormat === "comparison"
-        ? "Pick 1 streamer (auto-pairs 2nd) or pick 2 streamers for 1v1"
-        : "Any cleared streamer, or pick who to clip";
+        ? "Random Mix, or tap 2 people for 1v1 (e.g. Ray & Tota)"
+        : state.selectedFormat === "ranking"
+          ? "Random Mix (auto-picks 3), or tap 2–3 people to rank"
+          : "Any cleared streamer, or pick who to clip";
   }
 
   const allSelected = state.selectedStreamers.length === 0 && !state.customStreamer.trim();
+  const allLabel =
+    state.selectedFormat === "ranking" || state.selectedFormat === "comparison"
+      ? "Random Mix (All)"
+      : "All Streamers";
   const chips = [
-    `<button type="button" class="streamer-chip${allSelected ? " selected" : ""}" data-streamer="">All Streamers</button>`,
+    `<button type="button" class="streamer-chip${allSelected ? " selected" : ""}" data-streamer="">${allLabel}</button>`,
     ...state.streamers.map((name) => {
       const active = state.selectedStreamers.includes(name) && !state.customStreamer.trim();
       return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-streamer="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
@@ -1416,6 +1422,12 @@ function renderStreamerPicker() {
           state.selectedStreamers = state.selectedStreamers.filter((s) => s !== val);
         } else {
           state.selectedStreamers = [...state.selectedStreamers.slice(-1), val];
+        }
+      } else if (state.selectedFormat === "ranking") {
+        if (state.selectedStreamers.includes(val)) {
+          state.selectedStreamers = state.selectedStreamers.filter((s) => s !== val);
+        } else {
+          state.selectedStreamers = [...state.selectedStreamers.slice(-2), val];
         }
       } else {
         state.selectedStreamers = state.selectedStreamers[0] === val ? [] : [val];
