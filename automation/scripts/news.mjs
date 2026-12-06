@@ -189,6 +189,30 @@ export async function findNewsCandidates() {
   }
 
   candidates.sort((a, b) => b.pubTimestamp - a.pubTimestamp);
+  const topCandidates = candidates.slice(0, 6);
+  await Promise.all(
+    topCandidates.map(async (cand) => {
+      try {
+        const q = `${cand.streamerName} ${cand.headline.split(/\s+/).slice(0, 6).join(" ")}`;
+        const bingUrl = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss`;
+        const res = await fetch(bingUrl, {
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; QAB-NewsScout/1.0)" },
+        });
+        if (!res.ok) return;
+        const xml = await res.text();
+        const related = parseRssItems(xml).slice(0, 4);
+        if (related.length > 0) {
+          cand.researchContext = related
+            .map((r) => `- [${r.sourceName}] ${r.headline}: ${r.summary}`)
+            .join("\n")
+            .slice(0, 1200);
+        }
+      } catch {
+        // Non-fatal research enrichment
+      }
+    })
+  );
+
   return {
     candidates,
     clearedCount: clearedStreamers.length,

@@ -523,13 +523,13 @@ Given this clip metadata and transcript, return strict JSON ONLY (no markdown fe
 - "thumbScenePrompt": string, 1 vivid sentence describing dark documentary studio lighting, generated outfit/pose, and thematic props matching "${gameName || candidate.title}" (no text)
 - "thumbDesign": object matching a dark documentary viral Shorts thumbnail:
   {
-    "posterTheme": one of "dark-doc-top" | "dark-doc-bottom",
-    "primaryColor": hex "#RRGGBB" ("#95F61A" neon lime for dark-doc-top, "#FACC15" gold for dark-doc-bottom),
+    "posterTheme": one of "dark-doc-top" | "dark-doc-bottom" | "video-frame-3d-blue",
+    "primaryColor": hex "#RRGGBB" ("#95F61A" neon lime for dark-doc-top, "#FACC15" gold for dark-doc-bottom, "#00E5FF" electric blue for video-frame-3d-blue),
     "secondaryColor": "#050608",
-    "accentColor": hex "#RRGGBB" ("#FACC15" yellow for dark-doc-top, "#EF1A1A" crimson red for dark-doc-bottom),
+    "accentColor": hex "#RRGGBB" ("#FACC15" yellow for dark-doc-top, "#EF1A1A" crimson red for dark-doc-bottom, "#38BDF8" sky blue for video-frame-3d-blue),
     "topLine": "${candidate.streamerName.toUpperCase()}",
-    "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars (e.g. "24 HOURS", "NEW YORK", "CRASHED", "EXPOSED") — NEVER repeat words from topLine or bottomLine,
-    "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "LIVE NOW", "TODAY", "FULL CLIP") — NEVER repeat words from mainTitle,
+    "mainTitle": 1-2 HUGE punchy UPPERCASE curiosity-hook words MAX 12 chars tied to the exact twist (e.g. "WALKED OUT", "$100K BET", "CAUGHT 4K", "HE FROZE") — NEVER generic filler or words from topLine/bottomLine,
+    "bottomLine": 1-3 short high-tension UPPERCASE words (e.g. "ZERO WARNING", "PURE CHAOS", "WATCH THIS") — NEVER "LIVE NOW" or "FULL CLIP" or words from mainTitle,
     "sceneConcept": vivid visual direction describing the generated body pose, clothing outfit, props (such as holding a gamepad if playing ${gameName || "a game"}), and exact background world for ${candidate.streamerName}
   }
 - "youtubeTitle": string, max 90 chars, catchy, includes streamer name and #shorts
@@ -660,12 +660,12 @@ function buildFallbackComparisonDirection(candA, candB, sharedCategory = "comedy
     hookHeadline: headline,
     introVoText: `${categoryBadge.toLowerCase()}: ${nameA} versus ${nameB}. Watch both clips and pick your winner.`,
     bridgeVoText: `Now here comes ${nameB} with the response.`,
-    outroVoText: `Who took the win? Drop ${nameA} or ${nameB} in the comments.`,
+    outroVoText: `Two completely different energy levels — back to back.`,
     crimsonWords: Array.from(POWER_WORDS),
     thumbKicker: categoryBadge,
     thumbHeadlineText: `${nameA} VS ${nameB}`.toUpperCase(),
     thumbHeadlineWords: buildThumbHeadlineWords(`${nameA} VS ${nameB}`),
-    thumbPill: "VOTE COMMENTS",
+    thumbPill: "1V1 CLASH",
     thumbScenePrompt: `1v1 championship boxing face-off pitting ${nameA} (red corner, red boxing gloves) vs ${nameB} (blue corner, blue boxing gloves) for a ${sharedCategory} showdown`,
     thumbDesign: buildFallbackThumbDesign({
       format: "comparison",
@@ -719,11 +719,11 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
 - "introVoText": string, 9-14 words framing this as a ${sharedCategory} 1v1 between ${candA.streamerName} and ${candB.streamerName} before Clip 1 starts
 - "bridgeVoText": string, 5-9 words transitioning sharply from ${candA.streamerName} to ${candB.streamerName}'s turn
-- "outroVoText": string, 7-12 words asking viewers to vote 1v1 who won
+- "outroVoText": string, 6-11 words delivering a sharp, punchy closing line comparing their vibes (NEVER ask viewers to comment or vote below)
 - "crimsonWords": array of 4-8 UPPERCASE single punch words
 - "thumbKicker": "${categoryBadge}"
 - "thumbHeadline": "${candA.streamerName.toUpperCase()} VS ${candB.streamerName.toUpperCase()}"
-- "thumbPill": "WHO WON? VOTE BELOW"
+- "thumbPill": "1V1 CLASH"
 - "thumbDesign": object matching a theatrical duo editorial poster:
   {
     "posterTheme": one of "dark-doc-bottom" | "dark-doc-top",
@@ -851,10 +851,9 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
   const headlineClean = String(newsItem.headline || `${newsItem.streamerName} Breaking News`).trim();
   const shortWords = headlineClean.replace(/[^\w\s'!?-]/g, "").split(/\s+/).slice(0, 5).join(" ");
   const newsScript = [
-    `Breaking streamer news right now around ${newsItem.streamerName}.`,
-    `According to ${newsItem.sourceName || "new reports"}, ${headlineClean}.`,
-    `Fans across Twitch and YouTube are reacting fast to the update, sparking huge debate online.`,
-    `What do you think about this move? Let us know your take in the comments.`,
+    `${headlineClean}.`,
+    `According to ${newsItem.sourceName || "verified reports"}, the whole situation blew up within hours and caught ${newsItem.streamerName}'s community completely off guard.`,
+    `Now everyone is watching what ${newsItem.streamerName} does next.`,
   ].join(" ");
 
   const creditLines =
@@ -907,15 +906,22 @@ export async function directNewsShort(
   if (!planOverrides && apiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const prompt = `You are a fast-paced streamer news anchor & scriptwriter for QAB (@qabid1).
-Write a tight, engaging YouTube Short news report based ONLY on this verified headline and summary for ${newsItem.streamerName}. NEVER invent facts, quotes, or unrelated streamers not present below.
+      const researchBlock = newsItem.researchContext
+        ? `\nVerified multi-source research (use ONLY facts, names, and details confirmed here):\n${newsItem.researchContext}`
+        : "";
+      const prompt = `You are a cinematic documentary storyteller & news narrator for QAB (@qabid1).
+Write a tight, creative YouTube Short narration based ONLY on the verified facts, names, and sources below for ${newsItem.streamerName}. NEVER invent facts, quotes, or unrelated people not present below.
+Strict storytelling rules:
+- NEVER start with meta filler like "I'm coming to talk about...", "Today we're talking about...", "Let's talk about...", or "Breaking news guys". Jump straight into the story with a vivid opening line!
+- NEVER end with "comment below", "let us know in the comments", "what do you think", or any comment-begging CTA. End cleanly with a sharp final twist, takeaway, or closing line!
+- Mention exact verified names, numbers, and events accurately.
 Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
-- "newsScript": string, 50-70 words (~20-26 seconds spoken). Start with a gripping 1-sentence hook, summarize the exact news clearly across 2-3 punchy sentences, and end with a question for the comments. Mention ${newsItem.sourceName || "reports"} briefly for attribution.
+- "newsScript": string, 48-68 words (~18-25 seconds spoken). Open directly inside the story with a gripping hook, deliver the verified facts and exact names across 2-3 tight cinematic sentences (mentioning ${newsItem.sourceName || "reports"} naturally), and close on a clean punchy line with NO comment CTA.
 - "crimsonWords": array of 5-9 UPPERCASE single keywords from the script to highlight yellow
-- "thumbKicker": string, 1-2 UPPERCASE words (e.g. "BREAKING")
-- "thumbHeadline": string, 2-4 UPPERCASE punchy words summarizing the story
-- "thumbPill": string, 2-3 UPPERCASE words (e.g. "FULL STORY")
+- "thumbKicker": string, 1-2 UPPERCASE words (e.g. "EXPOSED", "SHOCKING", "THE TRUTH")
+- "thumbHeadline": string, 2-4 UPPERCASE punchy curiosity words summarizing the twist
+- "thumbPill": string, 2-3 UPPERCASE words (e.g. "WHAT HAPPENED", "NO WARNING")
 - "thumbDesign": object matching a theatrical blockbuster news poster:
   {
     "posterTheme": one of "dark-doc-bottom" | "dark-doc-top",
@@ -923,8 +929,8 @@ Return strict JSON ONLY (no markdown fences) with these exact keys:
     "secondaryColor": "#050507",
     "accentColor": hex "#RRGGBB" ("#EF1A1A" red for dark-doc-bottom, "#FACC15" yellow for dark-doc-top),
     "topLine": "${newsItem.streamerName.toUpperCase()}",
-    "mainTitle": 1-2 HUGE punchy UPPERCASE words MAX 12 chars summarizing the story — NEVER repeat topLine or bottomLine,
-    "bottomLine": 1-2 short distinct UPPERCASE subtitle words (e.g. "BREAKING", "TODAY"),
+    "mainTitle": 1-2 HUGE punchy UPPERCASE curiosity words MAX 12 chars summarizing the specific twist (e.g. "BANNED?!", "WALKED OUT", "$50K GONE") — NEVER repeat topLine or bottomLine,
+    "bottomLine": 1-3 short high-tension UPPERCASE words (e.g. "NO WARNING", "THE REAL REASON") — NEVER "TODAY" or "BREAKING" or words from mainTitle,
     "sceneConcept": vivid action/lifestyle scene with ${newsItem.streamerName}'s generated body outfit, props, and world background matching the story
   }
 - "youtubeTitle": string, max 90 chars, engaging news headline + #shorts
@@ -935,7 +941,7 @@ Streamer: ${newsItem.streamerName}
 Headline: ${newsItem.headline}
 Source: ${newsItem.sourceName}
 Published: ${newsItem.pubDate || "Recent"}
-Snippet: ${newsItem.summary || "(none)"}`;
+Snippet: ${newsItem.summary || "(none)"}${researchBlock}`;
 
       const rawText = await callGeminiText(ai, prompt);
       const text = rawText.trim().replace(/^```json\s*|\s*```$/g, "");

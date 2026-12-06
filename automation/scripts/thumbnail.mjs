@@ -158,13 +158,20 @@ function buildSafeSubjectCropFilter(srcW, srcH, targetW, targetH, box = null, zo
   return `crop=${w}:${h}:${x}:${y},scale=${targetW}:${targetH}:flags=lanczos`;
 }
 
-async function downloadImageToFile(url, outPath) {
+async function downloadImageToFile(url, outPath, minBytes = 1500) {
   if (!url) return null;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      },
+    });
     if (!res.ok) return null;
+    const ctype = (res.headers.get("content-type") || "").toLowerCase();
+    if (ctype && !ctype.includes("image")) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 1500) return null;
+    if (buf.length < minBytes) return null;
     fs.writeFileSync(outPath, buf);
     return outPath;
   } catch {
@@ -172,8 +179,76 @@ async function downloadImageToFile(url, outPath) {
   }
 }
 
-async function resolveStreamerPortrait(candidate, outPath) {
+async function searchOnlinePortraits(rawName, projectId = "") {
+  const name = String(rawName || "").trim();
+  if (!name) return [];
+  const blockedDomains = /shutterstock|gettyimages|alamy|istockphoto|dreamstime|123rf|depositphotos|vectorstock/i;
+  const urls = [];
+
+  try {
+    const q = `${name} streamer portrait photo`;
+    const bingUrl = `https://www.bing.com/images/search?q=${encodeURIComponent(q)}&qft=+filterui:imagesize-large+filterui:face-portrait&form=HDRSC2`;
+    const res = await fetch(bingUrl, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+    });
+    if (res.ok) {
+      const html = await res.text();
+      const matches = html.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g);
+      for (const m of matches) {
+        const u = m[1].replace(/\\u002f/gi, "/");
+        if (!blockedDomains.test(u) && !urls.includes(u)) {
+          urls.push(u);
+          if (urls.length >= 10) break;
+        }
+      }
+    }
+  } catch {
+    // Fall through to Wikipedia fallback
+  }
+
+  try {
+    const wikiRes = await fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/\s+/g, "_"))}`
+    );
+    if (wikiRes.ok) {
+      const data = await wikiRes.json();
+      const wikiImg = data?.originalimage?.source || data?.thumbnail?.source;
+      if (wikiImg && !urls.includes(wikiImg)) {
+        urls.push(wikiImg);
+      }
+    }
+  } catch {
+    // Non-fatal
+  }
+
+  if (urls.length <= 1) return urls;
+  // Rotate starting offset per projectId + timestamp so the same person never repeats the same photo
+  let seed = Date.now() & 0xffff;
+  for (let i = 0; i < projectId.length; i++) {
+    seed = (seed * 31 + projectId.charCodeAt(i)) >>> 0;
+  }
+  const offset = seed % urls.length;
+  return [...urls.slice(offset), ...urls.slice(0, offset)];
+}
+
+async function resolveStreamerPortrait(candidate, outPath, projectId = "") {
   const rawName = String(candidate?.streamerName || "").split(/\s+vs\s+/i)[0].trim();
+
+  // 1. Try fresh online portrait search first so we never repeat the same photo for a person
+  const onlineUrls = await searchOnlinePortraits(rawName, projectId);
+  for (const imgUrl of onlineUrls.slice(0, 5)) {
+    const hit = await downloadImageToFile(imgUrl, outPath, 10000);
+    if (hit) {
+      console.log(`[THUMB] Using fresh online portrait for ${rawName}.`);
+      return hit;
+    }
+  }
+
+  // 2. Local curated face fallback
   const slug = toKebab(rawName);
   if (slug) {
     const facesDir = path.join(PATHS.automation, "public", "streamer-faces");
@@ -243,7 +318,8 @@ async function extractCleanSubjectPortrait(
   candidate,
   outUpperBodyPath,
   outFacePath,
-  scratchDir
+  scratchDir,
+  projectId = ""
 ) {
   const { timestamps, width, height } = await pickCandidateTimestamps(videoPath, zoomPulses);
   const probes = [];
@@ -276,7 +352,7 @@ async function extractCleanSubjectPortrait(
   const needsPortraitFallback =
     !pick || pick.hasClearFace === false || (pick.faceConfidence ?? 10) < 6;
   const portraitPath = needsPortraitFallback
-    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`))
+    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`), projectId)
     : null;
 
   if (needsPortraitFallback && portraitPath) {
@@ -387,7 +463,7 @@ export async function buildCutoutCompositorAssets({
     if (cand) {
       const retryPortrait = path.join(exportsDir, `${projectId}_RETRY_PORTRAIT_${suffix}.jpg`);
       tempFiles.push(retryPortrait);
-      const hit = await resolveStreamerPortrait(cand, retryPortrait);
+      const hit = await resolveStreamerPortrait(cand, retryPortrait, projectId);
       if (hit) {
         const secondTry = await removeBackgroundToPng(hit, outPng);
         if (secondTry.ok) return secondTry.pngPath;
@@ -766,7 +842,7 @@ export async function renderShortThumbnail({
   ];
 
   const hasDuo = Boolean(secondaryVideoPath && fs.existsSync(secondaryVideoPath));
-  await extractCleanSubjectPortrait(videoPath, zoomPulses, candidate, upperA, faceRefA, exportsDir);
+  await extractCleanSubjectPortrait(videoPath, zoomPulses, candidate, upperA, faceRefA, exportsDir, projectId);
 
   if (hasDuo) {
     await extractCleanSubjectPortrait(
@@ -775,7 +851,8 @@ export async function renderShortThumbnail({
       secondaryCandidate || candidate,
       upperB,
       faceRefB,
-      exportsDir
+      exportsDir,
+      projectId
     );
     await runCommand(ffmpegPath, [
       "-y",
