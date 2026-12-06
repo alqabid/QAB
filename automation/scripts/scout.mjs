@@ -293,6 +293,63 @@ async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
   }
 }
 
+async function scoutKickForStreamer(streamerRow, seenTracker) {
+  const raw = String(streamerRow.Channel_Handle_Or_URL || "").trim();
+  const slug = raw
+    .replace(/^@/, "")
+    .replace(/^https?:\/\/(www\.)?kick\.com\//i, "")
+    .split("/")[0]
+    .trim()
+    .toLowerCase();
+  if (!slug) return [];
+
+  try {
+    const res = await fetch(`https://kick.com/api/v2/channels/${encodeURIComponent(slug)}/clips`, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        Accept: "application/json",
+      },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const clips = Array.isArray(data?.clips) ? data.clips : [];
+    const out = [];
+    for (const clip of clips) {
+      const dur = Number(clip.duration || 0);
+      if (dur > 0 && (dur < 5 || dur > 90)) continue;
+      const sourceUrl =
+        clip.clip_url ||
+        clip.video_url ||
+        (clip.id ? `https://kick.com/${slug}/clips/${clip.id}` : "");
+      if (!sourceUrl) continue;
+      const cand = {
+        clipId: `kick:${clip.id || sourceUrl}`,
+        sourceType: "url",
+        sourceUrl,
+        videoId: String(clip.id || ""),
+        titleKey: normalizeTitleKey(streamerRow.Streamer_Name, clip.title || ""),
+        streamerName: streamerRow.Streamer_Name,
+        streamerHandle: `@${slug.toUpperCase()}`,
+        platform: "KICK",
+        title: clip.title || `${streamerRow.Streamer_Name} Kick moment`,
+        viewCount: Number(clip.views || clip.view_count || 0),
+        durationSec: dur || 30,
+        thumbnailUrl: clip.thumbnail_url || "",
+        policyStatus: streamerRow.Policy_Status,
+        permissionProofUrl: streamerRow.Permission_Proof_URL,
+        templateHint: "split",
+      };
+      if (!seenTracker.has(cand)) {
+        out.push(cand);
+      }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 async function scoutYouTubeForStreamer(streamerRow, seenTracker) {
   if (!commandExists(ytDlpCmd)) {
     return [];
@@ -956,6 +1013,7 @@ export async function findClipCandidates({
     const primary = String(row.Primary_Platform || "").toUpperCase();
     const other = String(row.Other_Platforms || "").toUpperCase();
     const hasTwitch = primary === "TWITCH" || other.includes("TWITCH");
+    const hasKick = primary === "KICK" || other.includes("KICK");
     let streamerHits = 0;
     if (hasTwitch && twitchToken) {
       const twitchClips = await scoutTwitchForStreamer(
@@ -968,8 +1026,13 @@ export async function findClipCandidates({
       streamerHits += twitchClips.length;
       rawCandidates.push(...twitchClips);
     }
+    if (hasKick) {
+      const kickClips = await scoutKickForStreamer(row, seenTracker);
+      streamerHits += kickClips.length;
+      rawCandidates.push(...kickClips);
+    }
     if (
-      (!skipYouTubeInCloud || (targets.length > 0 && streamerHits === 0)) &&
+      (!skipYouTubeInCloud || primary === "YOUTUBE" || (targets.length > 0 && streamerHits < 3)) &&
       (primary === "YOUTUBE" || other.includes("YOUTUBE"))
     ) {
       const ytClips = await scoutYouTubeForStreamer(row, seenTracker);
