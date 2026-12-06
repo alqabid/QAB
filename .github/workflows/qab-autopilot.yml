@@ -191,6 +191,7 @@ jobs:
         working-directory: automation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ACTION: ${{ inputs.action || 'propose' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           QAB_ENGINE_LOG: /tmp/qab-engine.log

@@ -812,7 +812,7 @@ export async function renderShortThumbnail({
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
 
-  const design = resolveThumbnailDesign({
+  let design = resolveThumbnailDesign({
     direction,
     format,
     projectId,
