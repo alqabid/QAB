@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-06T17:55:49.071Z",
+  "updatedAt": "2026-12-06T18:04:32.287Z",
   "totalVideos": 34,
-  "totalViews": 1855,
+  "totalViews": 1868,
   "avgViews": 55,
   "topFormats": [
     {
       "name": "clip",
       "count": 20,
-      "totalViews": 1604,
-      "avgViews": 80,
+      "totalViews": 1613,
+      "avgViews": 81,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 190,
-      "avgViews": 32,
+      "totalViews": 197,
+      "avgViews": 33,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 48,
-      "avgViews": 10,
+      "totalViews": 47,
+      "avgViews": 9,
       "avgLikes": 1
     },
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 13,
+      "totalViews": 11,
       "avgViews": 4,
       "avgLikes": 0
     }
@@ -37,7 +37,7 @@
     {
       "name": "@qabid1",
       "count": 34,
-      "totalViews": 1855,
+      "totalViews": 1868,
       "avgViews": 55,
       "avgLikes": 1
     }
@@ -71,7 +71,7 @@
       "url": "https://www.youtube.com/shorts/PFYFN196cBo",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 36,
+      "views": 38,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-04T17:11:38Z"
@@ -99,5 +99,5 @@
       "publishedAt": "2026-12-05T16:19:12Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (80 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1430 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (81 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1430 views)."
 }
