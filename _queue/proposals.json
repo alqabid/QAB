@@ -1,5 +1,137 @@
 [
   {
+    "id": "prop_mxbyfi8s_42fd",
+    "createdAt": "2026-12-06T14:46:25.564Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "music",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ff895e5-ec96-4504-b1ad-2516ecc9d718/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/YawningFriendlyTermiteBCWarrior-hEIYHzTEIk-w6me2",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:YawningFriendlyTermiteBCWarrior-hEIYHzTEIk-w6me2",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/YawningFriendlyTermiteBCWarrior-hEIYHzTEIk-w6me2",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-04T02:56:58Z",
+      "gameId": "509658",
+      "titleKey": "",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "jjjk",
+      "viewCount": 645,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6ff895e5-ec96-4504-b1ad-2516ecc9d718/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:RockyFragileCrabsDxCat-53PPpVwD-O6XPzzg",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/RockyFragileCrabsDxCat-53PPpVwD-O6XPzzg",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-04T02:52:52Z",
+        "gameId": "509658",
+        "titleKey": "",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "the boss",
+        "viewCount": 363,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ef8f1cbf-70e3-4187-9fdc-e8b1d94774a8/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Was Losing It 🤯 #shorts",
+      "hookHeadline": "DUKE DENNIS WAS LOSING IT",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "DUKE DENNIS WAS LOSING",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Duke Dennis reacting intensely to \"Duke Dennis Was Losing It\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "WAS LOSING",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a bespoke editorial portrait pose with warm rim lighting matching \"Duke Dennis Was Losing It\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Duke Dennis just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Duke Dennis caught everyone off guard in this live stream clip.\nClip credit: @DUKE on TWITCH\nSource: https://www.twitch.tv/duke/clip/YawningFriendlyTermiteBCWarrior-hEIYHzTEIk-w6me2\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #dukedennis #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxbyexfz_8416",
     "createdAt": "2026-12-06T14:45:58.608Z",
     "status": "PENDING",
