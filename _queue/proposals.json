@@ -2,7 +2,7 @@
   {
     "id": "prop_mxceijxz_42cc",
     "createdAt": "2026-12-06T22:16:41.592Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "cartoon",
     "cartoonConfig": {
       "enabled": true,
@@ -126,7 +126,9 @@
       ],
       "hookReason": "Viewers will stay to watch Kai Cenat awkwardly realize he wasn't actually invited to the music video.",
       "youtubeDescription": "Kai Cenat reacts to the music video and asks why he wasn't invited. Credit to @KAICENATLIVE on YOUTUBE #shorts #kaicenat #icespice"
-    }
+    },
+    "publishedAt": "2026-12-06T22:29:31.710Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/PagfQnGWprY"
   },
   {
     "id": "prop_mxcc7vyc_06ea",
