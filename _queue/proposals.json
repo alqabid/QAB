@@ -1,5 +1,164 @@
 [
   {
+    "id": "prop_mxbs9s23_eaad",
+    "createdAt": "2026-12-06T11:54:00.652Z",
+    "status": "PENDING",
+    "format": "ranking",
+    "rankingTopic": "Funny Moments",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat",
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/121f5746-ca51-4f41-b9fb-0bc4e116bc11/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/RefinedObliquePresidentAMPEnergy-eZFGFdooIrPPviDS",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:RefinedObliquePresidentAMPEnergy-eZFGFdooIrPPviDS",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/RefinedObliquePresidentAMPEnergy-eZFGFdooIrPPviDS",
+      "videoId": "2950148853",
+      "vodOffset": 4052,
+      "createdAt": "2026-12-05T19:08:56Z",
+      "gameId": "33214",
+      "titleKey": "kai-cenat::random",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "random",
+      "viewCount": 1041,
+      "durationSec": 49,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/121f5746-ca51-4f41-b9fb-0bc4e116bc11/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Fortnite",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/33214-1080x1440.jpg"
+    },
+    "rankingExtraCandidates": [
+      {
+        "clipId": "twitch:DeterminedDullHerringHotPokket-gCi5YpFG15rz0Za5",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/DeterminedDullHerringHotPokket-gCi5YpFG15rz0Za5",
+        "videoId": "2950148853",
+        "vodOffset": 5227,
+        "createdAt": "2026-12-05T19:30:28Z",
+        "gameId": "33214",
+        "titleKey": "kai-cenat::hes-so-confused-lmaooooo",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "HES SO CONFUSED LMAOOOOO",
+        "viewCount": 3285,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fbf81a74-b0b1-457f-a1a6-f96f1b093c48/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Fortnite",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/33214-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:JazzyTiredSwallowWoofer-mOKM8_GeFcDkEF7w",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/JazzyTiredSwallowWoofer-mOKM8_GeFcDkEF7w",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-04T02:49:22Z",
+        "gameId": "509658",
+        "titleKey": "duke-dennis::seafood-boil-reddit",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "Seafood boil/reddit",
+        "viewCount": 1380,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/50a7c202-0e52-46d6-afcd-14fb704ec179/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Top 3 Funny Moments on Stream #shorts",
+      "hookHeadline": "TOP 3 FUNNY MOMENTS",
+      "rankingTitle": "TOP 3 FUNNY MOMENTS",
+      "rankingItems": [
+        {
+          "rank": 1,
+          "label": "RANDOM"
+        },
+        {
+          "rank": 2,
+          "label": "SEAFOOD BOILREDDIT"
+        },
+        {
+          "rank": 3,
+          "label": "HES SO CONFUSED"
+        }
+      ],
+      "rankHighlightWindows": [
+        [
+          {
+            "startSec": 0,
+            "endSec": 20,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 0,
+            "endSec": 20,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 23,
+            "endSec": 43,
+            "reason": "peak reaction"
+          }
+        ]
+      ],
+      "thumbKicker": "TOP 3",
+      "thumbHeadline": "FUNNY MOMENTS",
+      "thumbPill": "WAIT FOR #1",
+      "thumbScenePrompt": "Dark moody documentary countdown poster of Kai Cenat reacting intensely",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT",
+        "mainTitle": "FUNNY MOMENTS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "STREAMER in a bespoke editorial portrait pose with warm rim lighting matching \"Funny Moments\""
+      },
+      "introVoText": "Ranking the top 3 funny moments — wait for number one.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": true,
+      "viralScore": 8.4,
+      "hookReason": "",
+      "youtubeDescription": "TOP 3 FUNNY MOMENTS featuring Kai Cenat, Duke Dennis.\nCredits: @KAICENAT on TWITCH | @DUKE on TWITCH | @KAICENAT on TWITCH\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube"
+    }
+  },
+  {
     "id": "prop_mxbn2f4z_a536",
     "createdAt": "2026-12-06T09:28:19.236Z",
     "status": "PUBLISHED",
