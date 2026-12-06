@@ -469,7 +469,7 @@
   {
     "id": "prop_mxc39rce_0252",
     "createdAt": "2026-12-06T17:01:55.502Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "news",
     "streamerName": "Kai Cenat",
     "secondaryStreamerName": null,
@@ -577,7 +577,8 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "Mizkif questions Kai Cenat's gaming passion after streamer launches separate YouTube channel\nNews report source: The Times of India\nBackground footage credit: @KAICENAT on TWITCH\nBackground footage credit: @KAICENAT on TWITCH\nSubscribe to QAB (@qabid1) for daily streamer news, drama updates, and viral clips.\n#shorts #streamernews #kaicenat #twitch #youtube"
-    }
+    },
+    "rejectedAt": "2026-12-06T19:29:50.968Z"
   },
   {
     "id": "prop_mxbyfi8s_42fd",
