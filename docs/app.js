@@ -3,7 +3,7 @@ const CONFIG = {
   repo: "QAB",
   branch: "main",
   workflowFile: "qab-autopilot.yml",
-  trackStorageKey: "qab_active_track_v1",
+  trackStorageKey: "qab_active_tracks_v2",
   themeStorageKey: "qab_theme_v1",
 };
 
@@ -46,11 +46,11 @@ const state = {
   proposals: [],
   calendarRows: [],
   runs: [],
-  activeRun: null,
-  activeJobSteps: [],
+  activeRuns: [],
+  runStepsById: {},
   engineStatus: null,
   insights: null,
-  activeTrack: loadActiveTrack(),
+  activeTracks: loadActiveTracks(),
   pollTimer: null,
   toastTimer: null,
 };
@@ -74,22 +74,74 @@ function encodeBase64Utf8(str) {
   return btoa(bin);
 }
 
-function loadActiveTrack() {
+function loadActiveTracks() {
   try {
     const raw = localStorage.getItem(CONFIG.trackStorageKey);
-    return raw ? JSON.parse(raw) : null;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice(0, 12) : [];
+    }
+    const legacyRaw = localStorage.getItem("qab_active_track_v1");
+    if (legacyRaw) {
+      localStorage.removeItem("qab_active_track_v1");
+      const legacy = JSON.parse(legacyRaw);
+      if (legacy && typeof legacy === "object") {
+        const list = [legacy];
+        localStorage.setItem(CONFIG.trackStorageKey, JSON.stringify(list));
+        return list;
+      }
+    }
+    return [];
   } catch {
-    return null;
+    return [];
   }
 }
 
-function saveActiveTrack(track) {
-  state.activeTrack = track;
-  if (track) {
-    localStorage.setItem(CONFIG.trackStorageKey, JSON.stringify(track));
+function saveActiveTracks(tracks) {
+  const cleaned = Array.isArray(tracks) ? tracks.slice(0, 12) : [];
+  state.activeTracks = cleaned;
+  if (cleaned.length > 0) {
+    localStorage.setItem(CONFIG.trackStorageKey, JSON.stringify(cleaned));
   } else {
     localStorage.removeItem(CONFIG.trackStorageKey);
   }
+}
+
+function addActiveTrack(track) {
+  if (!track) return;
+  const existing = (state.activeTracks || []).filter((t) => {
+    if (track.proposalId && t.proposalId === track.proposalId) {
+      return false;
+    }
+    return t.id !== track.id;
+  });
+  saveActiveTracks([track, ...existing]);
+}
+
+function removeActiveTrack(trackId) {
+  saveActiveTracks((state.activeTracks || []).filter((t) => t.id !== trackId));
+}
+
+function clearFinishedTracks() {
+  saveActiveTracks(
+    (state.activeTracks || []).filter(
+      (t) => t.status !== "completed" && t.status !== "failed"
+    )
+  );
+}
+
+function isProposalProcessing(proposalId) {
+  if (!proposalId) return false;
+  const liveTrackHit = (state.activeTracks || []).some(
+    (t) =>
+      t.proposalId === proposalId &&
+      t.status !== "completed" &&
+      t.status !== "failed"
+  );
+  if (liveTrackHit) return true;
+  return (state.activeRuns || []).some((r) =>
+    String(r.display_title || "").includes(proposalId)
+  );
 }
 
 function escapeHtml(value) {
@@ -246,43 +298,120 @@ function formatDuration(ms) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-function getExpectedTotalSec(action) {
-  if (action === "propose") return 75;
-  const completedDurations = state.runs
-    .filter((r) => r.status === "completed" && r.conclusion === "success")
+function getExpectedStepDurations(action = "live", format = "clip") {
+  const isPropose = action === "propose";
+  const isMulti = format === "ranking" || format === "comparison";
+  const defaultBuildSec = isPropose ? (isMulti ? 75 : 45) : isMulti ? 145 : 105;
+
+  const minBound = isPropose ? 45 : 95;
+  const maxBound = isPropose ? 240 : 600;
+  const completedBuildEstimates = state.runs
+    .filter((r) => {
+      if (r.status !== "completed" || r.conclusion !== "success") return false;
+      const title = String(r.display_title || "").toLowerCase();
+      if (title.includes("qab ·")) {
+        return isPropose ? title.includes("propose") : !title.includes("propose");
+      }
+      const s = Date.parse(r.run_started_at || r.created_at);
+      const e = Date.parse(r.updated_at || r.created_at);
+      const total = (e - s) / 1000;
+      return total >= minBound && total <= maxBound;
+    })
+    .slice(0, 6)
     .map((r) => {
       const s = Date.parse(r.run_started_at || r.created_at);
       const e = Date.parse(r.updated_at || r.created_at);
-      return (e - s) / 1000;
+      return Math.max(20, (e - s) / 1000 - 47);
     })
-    .filter((sec) => sec >= 120 && sec <= 900);
-  if (completedDurations.length > 0) {
-    const sum = completedDurations.reduce((a, b) => a + b, 0);
-    return Math.round(sum / completedDurations.length);
-  }
-  return 260;
+    .filter((sec) => sec >= 20 && sec <= 540);
+
+  const avgBuildSec =
+    completedBuildEstimates.length > 0
+      ? Math.round(
+          completedBuildEstimates.reduce((a, b) => a + b, 0) /
+            completedBuildEstimates.length
+        )
+      : defaultBuildSec;
+
+  return {
+    queued: 8,
+    setup: 35,
+    engine: Math.round((avgBuildSec + defaultBuildSec) / 2),
+    sync: 12,
+  };
 }
 
-function getMatchedTrackRun() {
-  if (!state.activeTrack) return null;
-  if (state.activeTrack.matchedRunId) {
-    const byId = state.runs.find((r) => r.id === state.activeTrack.matchedRunId);
-    if (byId) return byId;
+function matchTracksToRuns() {
+  const byTrackId = {};
+  const claimedRunIds = new Set();
+  const tracks = state.activeTracks || [];
+  let tracksMutated = false;
+
+  for (const track of tracks) {
+    if (!track.matchedRunId) continue;
+    const found = state.runs.find((r) => r.id === track.matchedRunId);
+    if (found && !claimedRunIds.has(found.id)) {
+      claimedRunIds.add(found.id);
+      byTrackId[track.id] = found;
+    }
   }
-  const threshold = (state.activeTrack.dispatchedAtMs || 0) - 25000;
-  const match = state.runs.find((r) => {
-    const createdMs = Date.parse(r.created_at || "");
-    return !Number.isNaN(createdMs) && createdMs >= threshold;
-  });
-  if (match && state.activeTrack) {
-    state.activeTrack.matchedRunId = match.id;
-    saveActiveTrack(state.activeTrack);
-    return match;
+
+  for (const track of tracks) {
+    if (byTrackId[track.id] || !track.proposalId) continue;
+    const found = state.runs.find(
+      (r) =>
+        !claimedRunIds.has(r.id) &&
+        String(r.display_title || "").includes(track.proposalId)
+    );
+    if (found) {
+      claimedRunIds.add(found.id);
+      track.matchedRunId = found.id;
+      byTrackId[track.id] = found;
+      tracksMutated = true;
+    }
   }
-  return null;
+
+  for (const track of tracks) {
+    if (byTrackId[track.id]) continue;
+    const threshold = (track.dispatchedAtMs || 0) - 20000;
+    const candidates = state.runs
+      .filter((r) => {
+        if (claimedRunIds.has(r.id)) return false;
+        const createdMs = Date.parse(r.created_at || "");
+        return !Number.isNaN(createdMs) && createdMs >= threshold;
+      })
+      .sort((a, b) => {
+        const aTitle = String(a.display_title || "").toLowerCase();
+        const bTitle = String(b.display_title || "").toLowerCase();
+        const act = String(track.action || "").toLowerCase();
+        const aScore = act && aTitle.includes(act) ? 0 : 1;
+        const bScore = act && bTitle.includes(act) ? 0 : 1;
+        if (aScore !== bScore) return aScore - bScore;
+        return (
+          Math.abs(Date.parse(a.created_at) - (track.dispatchedAtMs || 0)) -
+          Math.abs(Date.parse(b.created_at) - (track.dispatchedAtMs || 0))
+        );
+      });
+
+    if (candidates[0]) {
+      claimedRunIds.add(candidates[0].id);
+      track.matchedRunId = candidates[0].id;
+      byTrackId[track.id] = candidates[0];
+      tracksMutated = true;
+    }
+  }
+
+  if (tracksMutated) {
+    saveActiveTracks(tracks);
+  }
+
+  const untrackedActiveRuns = (state.activeRuns || []).filter(
+    (r) => !claimedRunIds.has(r.id)
+  );
+  return { byTrackId, untrackedActiveRuns };
 }
 
-function computeStepTimingMetrics(steps, run) {
+function computeStepTimingMetrics(steps, run, dispatchedAtMs = Date.now()) {
   const defs = [
     {
       key: "queued",
@@ -320,8 +449,12 @@ function computeStepTimingMetrics(steps, run) {
 
   return defs.map((d) => {
     if (d.key === "queued") {
-      if (!run) return { ...d, status: "active", ms: Date.now() - (state.activeTrack?.dispatchedAtMs || Date.now()) };
-      if (isQueued) return { ...d, status: "active", ms: Math.max(0, Date.now() - runCreated) };
+      if (!run) {
+        return { ...d, status: "active", ms: Math.max(0, Date.now() - dispatchedAtMs) };
+      }
+      if (isQueued) {
+        return { ...d, status: "active", ms: Math.max(0, Date.now() - runCreated) };
+      }
       return { ...d, status: "done", ms: Math.max(1000, runStarted - runCreated) };
     }
 
@@ -352,6 +485,49 @@ function computeStepTimingMetrics(steps, run) {
   });
 }
 
+function computeAccurateJobTiming(track, run, steps) {
+  const action =
+    track?.action ||
+    (String(run?.display_title || "").toLowerCase().includes("propose") ? "propose" : "live");
+  const format = track?.format || "clip";
+  const budgets = getExpectedStepDurations(action, format);
+  const stepMetrics = computeStepTimingMetrics(steps, run, track?.dispatchedAtMs || Date.now());
+
+  const startMs = run
+    ? Date.parse(run.created_at || "")
+    : track?.dispatchedAtMs || Date.now();
+  const isDone = run?.status === "completed";
+  const endMs = isDone
+    ? Date.parse(run.updated_at || "")
+    : track?.completedAtMs || Date.now();
+  const elapsedMs = Math.max(0, endMs - startMs);
+
+  let expectedRemSec = 0;
+  if (!isDone) {
+    for (const st of stepMetrics) {
+      const budget = budgets[st.key] || 15;
+      if (st.status === "pending") {
+        expectedRemSec += budget;
+      } else if (st.status === "active") {
+        const activeSec = Math.floor(st.ms / 1000);
+        expectedRemSec += Math.max(8, budget - activeSec);
+      }
+    }
+    if (expectedRemSec === 0) {
+      expectedRemSec = 10;
+    }
+  }
+
+  return {
+    stepMetrics,
+    startMs,
+    endMs,
+    elapsedMs,
+    expectedRemMs: expectedRemSec * 1000,
+    budgets,
+  };
+}
+
 function updateLiveClocks() {
   const now = new Date();
   const next = new Date(
@@ -375,29 +551,31 @@ function updateLiveClocks() {
   const localStr = next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   document.getElementById("homeNextLocal").textContent = `At ${localStr} local`;
 
-  const run = getMatchedTrackRun() || state.activeRun;
-  const isTracking = Boolean(state.activeTrack || state.activeRun);
+  const liveTracks = (state.activeTracks || []).filter((t) => {
+    if (t.status === "completed" || t.status === "failed") return false;
+    if (t.status === "dispatching" && !t.matchedRunId && Date.now() - (t.dispatchedAtMs || 0) > 60000) {
+      return false;
+    }
+    return true;
+  });
+
+  const activeCount = Math.max(liveTracks.length, (state.activeRuns || []).length);
+  const isGeneratingNow = activeCount > 0;
+
   const banner = document.getElementById("liveBanner");
   const navDot = document.getElementById("navLiveDot");
-
-  const isDispatchingFresh =
-    state.activeTrack &&
-    state.activeTrack.status === "dispatching" &&
-    Date.now() - (state.activeTrack.dispatchedAtMs || 0) <= 45000;
-  const isGeneratingNow =
-    Boolean(state.activeRun) ||
-    isDispatchingFresh ||
-    (state.activeTrack &&
-      state.activeTrack.status !== "dispatching" &&
-      state.activeTrack.status !== "completed" &&
-      state.activeTrack.status !== "failed");
-
   const bannerTextEl = document.getElementById("liveBannerText");
+  const bannerClock = document.getElementById("liveBannerClock");
+
   if (bannerTextEl) {
     if (state.engineStatus?.state === "healing") {
       bannerTextEl.textContent = "Issue found — auto-fixing backend, please wait…";
     } else if (state.engineStatus?.state === "healed_retrying") {
       bannerTextEl.textContent = "Backend fixed — resuming from where it left off…";
+    } else if (activeCount > 1) {
+      bannerTextEl.textContent = `${activeCount} videos processing…`;
+    } else if (liveTracks[0]?.title) {
+      bannerTextEl.textContent = `${liveTracks[0].title}…`;
     } else {
       bannerTextEl.textContent = "Video generating…";
     }
@@ -410,31 +588,35 @@ function updateLiveClocks() {
     banner.classList.add("hidden");
   }
 
-  if (!isTracking) return;
-
-  const startMs = run
-    ? Date.parse(run.created_at || "")
-    : state.activeTrack?.dispatchedAtMs || Date.now();
-  const endMs =
-    run && run.status === "completed"
-      ? Date.parse(run.updated_at || "")
-      : state.activeTrack?.completedAtMs || Date.now();
-  const elapsedMs = Math.max(0, endMs - startMs);
-  const formattedElapsed = formatDuration(elapsedMs);
-
-  const bannerClock = document.getElementById("liveBannerClock");
-  if (bannerClock) bannerClock.textContent = formattedElapsed;
-
-  const liveElapsedEl = document.getElementById("trackerElapsed");
-  if (liveElapsedEl) liveElapsedEl.textContent = formattedElapsed;
-
-  const liveEtaEl = document.getElementById("trackerEta");
-  if (liveEtaEl && isGeneratingNow) {
-    const expectedSec = getExpectedTotalSec(state.activeTrack?.action || "live");
-    const elapsedSec = Math.floor(elapsedMs / 1000);
-    const remSec = expectedSec - elapsedSec;
-    liveEtaEl.textContent = remSec > 10 ? `~${formatDuration(remSec * 1000)}` : "Almost done";
+  if (isGeneratingNow && bannerClock) {
+    const primaryRun = state.activeRuns?.[0] || null;
+    const earliestMs = primaryRun
+      ? Date.parse(primaryRun.created_at || "")
+      : liveTracks[0]?.dispatchedAtMs || Date.now();
+    bannerClock.textContent = formatDuration(Math.max(0, Date.now() - earliestMs));
   }
+
+  const nowMs = Date.now();
+  document.querySelectorAll("[data-clock-elapsed]").forEach((el) => {
+    const isLive = el.dataset.isLive === "true";
+    const startMs = Number(el.dataset.startMs || nowMs);
+    if (isLive) {
+      el.textContent = formatDuration(Math.max(0, nowMs - startMs));
+    }
+  });
+  document.querySelectorAll("[data-clock-eta]").forEach((el) => {
+    const isLive = el.dataset.isLive === "true";
+    if (!isLive) return;
+    const isQueued = el.dataset.isQueued === "true";
+    const baseRemMs = Number(el.dataset.expectedRemMs || 0);
+    const renderedAtMs = Number(el.dataset.renderedAtMs || nowMs);
+    const remMs = Math.max(0, baseRemMs - (nowMs - renderedAtMs));
+    if (isQueued) {
+      el.textContent = remMs > 10000 ? `Queued · ~${formatDuration(remMs)}` : "Queued…";
+    } else {
+      el.textContent = remMs > 10000 ? `~${formatDuration(remMs)}` : "Almost done";
+    }
+  });
 }
 
 function renderConnectionState() {
@@ -460,11 +642,15 @@ function renderHomeStats() {
 
   const engineVal = document.getElementById("homeEngineVal");
   const engineSub = document.getElementById("homeEngineSub");
+  const activeCount = state.activeRuns?.length || 0;
   if (!state.authenticated) {
     engineVal.textContent = "Locked";
     engineSub.textContent = "Unlock to view status";
-  } else if (state.activeRun) {
-    engineVal.textContent = state.activeRun.status === "queued" ? "Queued…" : "Building…";
+  } else if (activeCount > 1) {
+    engineVal.textContent = `${activeCount} Running`;
+    engineSub.textContent = "Tap to view live queue";
+  } else if (activeCount === 1) {
+    engineVal.textContent = state.activeRuns[0].status === "queued" ? "Queued…" : "Building…";
     engineSub.textContent = "Tap to view timing";
   } else if (state.runs[0]) {
     engineVal.textContent = state.runs[0].conclusion === "success" ? "Ready" : "Check Logs";
@@ -642,12 +828,19 @@ function renderProposals() {
               <textarea class="prop-vo">${escapeHtml(voVal)}</textarea>
             </div>
             <div class="prop-actions">
-              <button type="button" class="pill-btn pill-dark approve-btn" data-id="${escapeHtml(p.id)}">
-                Publish →
+              <button
+                type="button"
+                class="pill-btn pill-dark approve-btn"
+                data-id="${escapeHtml(p.id)}"
+                ${isProposalProcessing(p.id) ? "disabled" : ""}
+              >
+                ${isProposalProcessing(p.id) ? "Publishing…" : "Publish →"}
               </button>
-              <button type="button" class="pill-btn pill-soft reject-btn" data-id="${escapeHtml(p.id)}">
-                Skip
-              </button>
+              ${
+                isProposalProcessing(p.id)
+                  ? `<button type="button" class="pill-btn pill-soft view-status-btn">View Status</button>`
+                  : `<button type="button" class="pill-btn pill-soft reject-btn" data-id="${escapeHtml(p.id)}">Skip</button>`
+              }
             </div>
           </div>
         </article>
@@ -655,7 +848,27 @@ function renderProposals() {
     })
     .join("");
 
-  container.innerHTML = `<div class="proposals-grid">${cards}</div>`;
+  const readyToPublish = pending.filter((p) => !isProposalProcessing(p.id));
+  const batchBarHtml =
+    readyToPublish.length >= 2
+      ? `<div class="queue-batch-bar">
+          <div>
+            <strong>${readyToPublish.length} queued Shorts ready</strong>
+            <span style="font-size:12.5px; color:var(--muted); margin-left:8px">Run all concurrently or publish individually</span>
+          </div>
+          <button type="button" class="pill-btn pill-dark" id="publishAllQueuedBtn">
+            Publish All Queued (${readyToPublish.length}) →
+          </button>
+        </div>`
+      : "";
+
+  container.innerHTML = `${batchBarHtml}<div class="proposals-grid">${cards}</div>`;
+  document
+    .getElementById("publishAllQueuedBtn")
+    ?.addEventListener("click", handlePublishAllQueued);
+  container.querySelectorAll(".view-status-btn").forEach((btn) =>
+    btn.addEventListener("click", () => navigateTo("tracker"))
+  );
   container.querySelectorAll(".prop-dur-chip").forEach((btn) =>
     btn.addEventListener("click", () => {
       const group = btn.closest(".prop-dur-chips");
@@ -673,63 +886,35 @@ function renderProposals() {
   );
 }
 
-function renderTracker() {
-  const body = document.getElementById("trackerBody");
-  if (!state.authenticated) {
-    body.innerHTML = `
-      <div class="empty-box">
-        <div><strong>Locked.</strong></div>
-        <div>Unlock with your access key to track live generation timing.</div>
-        <button type="button" class="pill-btn pill-dark" id="trackerUnlockBtn">Unlock</button>
-      </div>
-    `;
-    document.getElementById("trackerUnlockBtn")?.addEventListener("click", openAuthModal);
-    return;
-  }
+function buildTrackerCardHtml({ track, run, isUntracked = false }) {
+  const cardId = track?.id || `run_${run?.id || "unknown"}`;
+  const steps = run?.id ? state.runStepsById[run.id] || [] : [];
+  const timing = computeAccurateJobTiming(track, run, steps);
+  const { stepMetrics, startMs, elapsedMs, expectedRemMs } = timing;
 
-  const track = state.activeTrack;
-  const matchedRun = getMatchedTrackRun();
-  const displayRun = matchedRun || state.activeRun;
-
-  if (!track && !displayRun) {
-    body.innerHTML = `
-      <div class="empty-box">
-        <div><strong>No active build right now.</strong></div>
-        <div>Publish a queued Short or start a new one to watch timing live.</div>
-        <button type="button" class="pill-btn pill-dark" id="trackerGoCreateBtn">Create Short</button>
-      </div>
-    `;
-    document.getElementById("trackerGoCreateBtn")?.addEventListener("click", () => navigateTo("create"));
-    return;
-  }
-
-  const startMs = displayRun
-    ? Date.parse(displayRun.created_at || "")
-    : track?.dispatchedAtMs || Date.now();
-  const isDone = displayRun?.status === "completed";
-  const isSuccess = isDone && displayRun?.conclusion === "success";
+  const isDone = run?.status === "completed";
+  const isSuccess = isDone && run?.conclusion === "success";
   const isFailed = isDone && !isSuccess;
-  const endMs = isDone ? Date.parse(displayRun.updated_at || "") : Date.now();
-  const elapsedMs = Math.max(0, endMs - startMs);
-  const expectedSec = getExpectedTotalSec(track?.action || "live");
-  const elapsedSec = Math.floor(elapsedMs / 1000);
+  const isQueued = run?.status === "queued" || (!run && track?.status === "dispatching");
+  const isLive = !isDone;
 
   let pct = 8;
   let statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Starting…</span>`;
   let phaseHint = "Starting runner…";
 
-  const healStep = (state.activeJobSteps || []).find((s) =>
-    s.name.toLowerCase().includes("self-heal")
-  );
-  const resumeStep = (state.activeJobSteps || []).find((s) =>
-    s.name.toLowerCase().includes("resume qab engine")
-  );
+  const healStep = steps.find((s) => s.name.toLowerCase().includes("self-heal"));
+  const resumeStep = steps.find((s) => s.name.toLowerCase().includes("resume qab engine"));
   const es = state.engineStatus;
+  const esMatchesJob =
+    Boolean(es) &&
+    ((run?.id && es.runId === run.id) ||
+      (track?.proposalId && es.proposalId === track.proposalId));
+
   const isHealingNow =
-    !isDone && (healStep?.status === "in_progress" || es?.state === "healing");
+    !isDone && (healStep?.status === "in_progress" || (esMatchesJob && es?.state === "healing"));
   const isResumingAfterHeal =
-    !isDone && (resumeStep?.status === "in_progress" || es?.state === "healed_retrying");
-  const needsUserAction = isFailed && es?.state === "needs_user_action";
+    !isDone && (resumeStep?.status === "in_progress" || (esMatchesJob && es?.state === "healed_retrying"));
+  const needsUserAction = isFailed && esMatchesJob && es?.state === "needs_user_action";
 
   if (isSuccess) {
     pct = 100;
@@ -746,47 +931,49 @@ function renderTracker() {
   } else if (isFailed) {
     pct = 100;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--crimson-soft);color:var(--crimson-ink)">Failed (${escapeHtml(
-      displayRun.conclusion
+      run.conclusion
     )})</span>`;
     phaseHint = needsUserAction
       ? es.userActionRequired || es.errorSummary || "Action required."
-      : es?.errorSummary || "Check GitHub logs for details.";
-  } else if (displayRun?.status === "queued") {
+      : (esMatchesJob && es?.errorSummary) || "Check GitHub logs for details.";
+  } else if (run?.status === "queued") {
     pct = 12;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--soft-2);color:var(--ink)">Queued</span>`;
     phaseHint = "Waiting for runner…";
-  } else if (displayRun?.status === "in_progress") {
-    const metrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
-    if (metrics[1].status === "active") {
-      pct = 28;
+  } else if (run?.status === "in_progress") {
+    const setupBudget = timing.budgets.setup || 35;
+    const buildBudget = timing.budgets.engine || 105;
+    if (stepMetrics[1].status === "active") {
+      const setupRatio = Math.min(0.28, 0.14 + (stepMetrics[1].ms / 1000 / Math.max(10, setupBudget)) * 0.14);
+      pct = Math.round(setupRatio * 100);
       phaseHint = "Setting up runner…";
-    } else if (metrics[2].status === "active") {
-      const ratio = Math.min(0.92, 0.35 + (metrics[2].ms / 1000 / Math.max(45, expectedSec - 25)) * 0.55);
+    } else if (stepMetrics[2].status === "active") {
+      const ratio = Math.min(0.92, 0.30 + (stepMetrics[2].ms / 1000 / Math.max(25, buildBudget)) * 0.62);
       pct = Math.round(ratio * 100);
-      if (track?.action === "propose") {
+      const act = track?.action || (String(run?.display_title || "").toLowerCase().includes("propose") ? "propose" : "live");
+      if (act === "propose") {
         phaseHint = "Scouting clips and transcribing…";
-      } else if (pct < 60) {
+      } else if (pct < 55) {
         phaseHint = "Downloading clip and captions…";
-      } else if (pct < 86) {
+      } else if (pct < 85) {
         phaseHint = "Rendering 1080×1920 video…";
       } else {
         phaseHint = "Uploading to YouTube Shorts…";
       }
-    } else if (metrics[3].status === "active") {
-      pct = 94;
+    } else if (stepMetrics[3].status === "active") {
+      pct = 95;
       phaseHint = "Saving YouTube link…";
     } else {
-      pct = 22;
+      pct = 20;
       phaseHint = "Running…";
     }
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--yt-red-soft);color:var(--yt-red)">Running</span>`;
   }
 
-  const stepMetrics = computeStepTimingMetrics(state.activeJobSteps, displayRun);
-  const titleText = track?.title || displayRun?.display_title || "QAB Short";
+  const titleText = track?.title || run?.display_title || "QAB Short";
   const subTitleText = track
     ? `${(track.format || "auto").toUpperCase()} · ${track.streamerName || "@qabid1"}`
-    : `Run #${displayRun?.run_number || ""}`;
+    : `Run #${run?.run_number || ""}`;
 
   const startedClock = new Date(startMs).toLocaleTimeString([], {
     hour: "2-digit",
@@ -794,8 +981,13 @@ function renderTracker() {
     second: "2-digit",
   });
 
+  const actionType =
+    track?.action ||
+    (String(run?.display_title || "").toLowerCase().includes("propose") ? "propose" : "live");
+  const isProposeTrack = actionType === "propose";
+
   let publishedUrl = track?.youtubeUrl || "";
-  if (isSuccess && !publishedUrl && track?.action !== "propose") {
+  if (isSuccess && !publishedUrl && !isProposeTrack) {
     const matchedProp = track?.proposalId
       ? state.proposals.find((p) => p.id === track.proposalId)
       : null;
@@ -805,7 +997,7 @@ function renderTracker() {
       const latestReal = state.calendarRows
         .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
         .slice(-1)[0];
-      if (latestReal && Date.parse(displayRun.updated_at) >= startMs) {
+      if (latestReal && run?.updated_at && Date.parse(run.updated_at) >= startMs) {
         publishedUrl = latestReal.YouTube_URL;
       }
     }
@@ -815,19 +1007,20 @@ function renderTracker() {
     ? isSuccess
       ? "Done"
       : "Stopped"
-    : expectedSec - elapsedSec > 10
-      ? `~${formatDuration((expectedSec - elapsedSec) * 1000)}`
-      : "Almost done";
-
-  const showCongrats = isSuccess;
-  const isProposeTrack = track?.action === "propose";
+    : isQueued
+      ? expectedRemMs > 10000
+        ? `Queued · ~${formatDuration(expectedRemMs)}`
+        : "Queued…"
+      : expectedRemMs > 10000
+        ? `~${formatDuration(expectedRemMs)}`
+        : "Almost done";
 
   let healAlertHtml = "";
   if (isHealingNow) {
     healAlertHtml = `
       <div class="heal-alert heal-alert-warn">
         <div class="heal-alert-title">Backend issue detected — auto-fixing, please wait…</div>
-        ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+        ${esMatchesJob && es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
         <div class="heal-alert-sub">The AI backend doctor is diagnosing and patching the code. Once verified, this run will automatically continue from where it left off.</div>
       </div>
     `;
@@ -835,11 +1028,11 @@ function renderTracker() {
     healAlertHtml = `
       <div class="heal-alert heal-alert-ok">
         <div class="heal-alert-title">Backend fixed — resuming from where it left off</div>
-        ${es?.fixSummary ? `<div class="heal-alert-sub"><strong>Fix applied:</strong> ${escapeHtml(es.fixSummary)}</div>` : ""}
-        ${es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
+        ${esMatchesJob && es?.fixSummary ? `<div class="heal-alert-sub"><strong>Fix applied:</strong> ${escapeHtml(es.fixSummary)}</div>` : ""}
+        ${esMatchesJob && es?.errorSummary ? `<div class="heal-alert-code">${escapeHtml(es.errorSummary)}</div>` : ""}
       </div>
     `;
-  } else if (isFailed && (es?.errorSummary || es?.userActionRequired || es?.diagnosis)) {
+  } else if (isFailed && esMatchesJob && (es?.errorSummary || es?.userActionRequired || es?.diagnosis)) {
     healAlertHtml = `
       <div class="heal-alert heal-alert-err">
         <div class="heal-alert-title">${needsUserAction ? "Action required" : "Backend error"}</div>
@@ -848,7 +1041,7 @@ function renderTracker() {
         ${es?.userActionRequired ? `<div class="heal-alert-sub">${escapeHtml(es.userActionRequired)}</div>` : ""}
       </div>
     `;
-  } else if (isSuccess && es?.fixSummary) {
+  } else if (isSuccess && esMatchesJob && es?.fixSummary) {
     healAlertHtml = `
       <div class="heal-alert heal-alert-ok">
         <div class="heal-alert-title">Auto-healed &amp; completed</div>
@@ -857,8 +1050,9 @@ function renderTracker() {
     `;
   }
 
-  body.innerHTML = `
-    <div class="tracker-hero-card">
+  const nowRenderMs = Date.now();
+  return `
+    <div class="tracker-hero-card" data-track-card="${escapeHtml(cardId)}">
       <div class="tracker-top">
         <div>
           ${statusBadgeHtml}
@@ -866,8 +1060,8 @@ function renderTracker() {
           <div style="font-size:12.5px; color:var(--muted)">
             ${escapeHtml(subTitleText)} · Started ${escapeHtml(startedClock)}
             ${
-              displayRun?.html_url
-                ? ` · <a href="${escapeHtml(displayRun.html_url)}" target="_blank" rel="noopener noreferrer">Logs ↗</a>`
+              run?.html_url
+                ? ` · <a href="${escapeHtml(run.html_url)}" target="_blank" rel="noopener noreferrer">Logs ↗</a>`
                 : ""
             }
           </div>
@@ -876,11 +1070,24 @@ function renderTracker() {
         <div class="tracker-clocks">
           <div class="clock-box">
             <div class="clock-label">Elapsed</div>
-            <div id="trackerElapsed" class="clock-value mono">${formatDuration(elapsedMs)}</div>
+            <div
+              class="clock-value mono"
+              data-clock-elapsed="${escapeHtml(cardId)}"
+              data-start-ms="${startMs}"
+              data-is-live="${isLive ? "true" : "false"}"
+            >${formatDuration(elapsedMs)}</div>
           </div>
           <div class="clock-box">
             <div class="clock-label">Est. Left</div>
-            <div id="trackerEta" class="clock-value mono" style="color:var(--yt-red)">${etaStr}</div>
+            <div
+              class="clock-value mono"
+              style="color:var(--yt-red)"
+              data-clock-eta="${escapeHtml(cardId)}"
+              data-expected-rem-ms="${expectedRemMs}"
+              data-rendered-at-ms="${nowRenderMs}"
+              data-is-queued="${isQueued ? "true" : "false"}"
+              data-is-live="${isLive ? "true" : "false"}"
+            >${etaStr}</div>
           </div>
         </div>
       </div>
@@ -921,7 +1128,7 @@ function renderTracker() {
           .join("")}
       </div>
 
-      <div class="published-celebration ${showCongrats ? "" : "hidden"}">
+      <div class="published-celebration ${isSuccess ? "" : "hidden"}">
         <div>
           <div style="font-size:15px; font-weight:800">
             ${isProposeTrack ? "Queued for review" : "Published to @qabid1"}
@@ -933,44 +1140,143 @@ function renderTracker() {
         <div style="display:flex; gap:10px; flex-wrap:wrap">
           ${
             isProposeTrack
-              ? `<button type="button" class="pill-btn pill-dark" id="goApprovalsBtn">Open Queue →</button>`
+              ? `<button type="button" class="pill-btn pill-dark tracker-go-queue-btn" data-dismiss-track="${escapeHtml(
+                  track?.id || ""
+                )}">Open Queue →</button>`
               : publishedUrl
                 ? `<a class="pill-btn pill-dark" href="${escapeHtml(
                     publishedUrl
                   )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
                 : `<a class="pill-btn pill-dark" href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">Open @qabid1 ↗</a>`
           }
-          <button type="button" class="pill-btn pill-soft" id="trackerNextBtn">Create Next →</button>
-          <button type="button" class="pill-btn pill-soft" id="trackerDismissBtn">Done</button>
+          <button type="button" class="pill-btn pill-soft tracker-next-btn" data-dismiss-track="${escapeHtml(
+            track?.id || ""
+          )}">Create Next →</button>
+          ${
+            !isUntracked && track?.id
+              ? `<button type="button" class="pill-btn pill-soft tracker-dismiss-btn" data-dismiss-track="${escapeHtml(
+                  track.id
+                )}">Done</button>`
+              : ""
+          }
         </div>
       </div>
       ${
-        isFailed
+        isFailed && !isUntracked && track?.id
           ? `<div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap">
-              <button type="button" class="pill-btn pill-soft" id="trackerNextBtn">Try Another →</button>
-              <button type="button" class="pill-btn pill-dark" id="trackerDismissBtn">Dismiss</button>
+              <button type="button" class="pill-btn pill-soft tracker-next-btn" data-dismiss-track="${escapeHtml(
+                track.id
+              )}">Try Another →</button>
+              <button type="button" class="pill-btn pill-dark tracker-dismiss-btn" data-dismiss-track="${escapeHtml(
+                track.id
+              )}">Dismiss</button>
             </div>`
           : ""
       }
     </div>
   `;
+}
 
-  document.getElementById("goApprovalsBtn")?.addEventListener("click", () => {
-    saveActiveTrack(null);
-    navigateTo("approvals");
-    renderTracker();
-  });
-  document.getElementById("trackerNextBtn")?.addEventListener("click", () => {
-    saveActiveTrack(null);
-    navigateTo("create");
-    renderTracker();
-  });
-  document.getElementById("trackerDismissBtn")?.addEventListener("click", () => {
-    saveActiveTrack(null);
+function renderTracker() {
+  const body = document.getElementById("trackerBody");
+  if (!state.authenticated) {
+    body.innerHTML = `
+      <div class="empty-box">
+        <div><strong>Locked.</strong></div>
+        <div>Unlock with your access key to track live generation timing.</div>
+        <button type="button" class="pill-btn pill-dark" id="trackerUnlockBtn">Unlock</button>
+      </div>
+    `;
+    document.getElementById("trackerUnlockBtn")?.addEventListener("click", openAuthModal);
+    return;
+  }
+
+  const { byTrackId, untrackedActiveRuns } = matchTracksToRuns();
+  const tracks = state.activeTracks || [];
+  const cards = [
+    ...tracks.map((track) => ({ track, run: byTrackId[track.id] || null, isUntracked: false })),
+    ...untrackedActiveRuns.map((run) => ({ track: null, run, isUntracked: true })),
+  ];
+
+  if (cards.length === 0) {
+    body.innerHTML = `
+      <div class="empty-box">
+        <div><strong>No active build right now.</strong></div>
+        <div>Publish a queued Short or start a new one to watch timing live.</div>
+        <button type="button" class="pill-btn pill-dark" id="trackerGoCreateBtn">Create Short</button>
+      </div>
+    `;
+    document.getElementById("trackerGoCreateBtn")?.addEventListener("click", () => navigateTo("create"));
+    return;
+  }
+
+  const processingCount = cards.filter(
+    ({ track, run }) => (run ? run.status !== "completed" : track?.status !== "completed" && track?.status !== "failed")
+  ).length;
+  const finishedTracksCount = tracks.filter(
+    (t) => t.status === "completed" || t.status === "failed"
+  ).length;
+  const pendingQueueCount = state.proposals.filter((p) => p.status === "PENDING").length;
+
+  const toolbarHtml = `
+    <div class="tracker-toolbar">
+      <div class="tracker-toolbar-summary">
+        <strong>${processingCount > 0 ? `${processingCount} video${processingCount === 1 ? "" : "s"} processing` : `${cards.length} finished`}</strong>
+        ${finishedTracksCount > 0 && processingCount > 0 ? ` · ${finishedTracksCount} done` : ""}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button type="button" class="pill-btn pill-dark" id="trackerAddAnotherBtn">+ Add Another Video</button>
+        ${
+          pendingQueueCount > 0
+            ? `<button type="button" class="pill-btn pill-soft" id="trackerToolbarQueueBtn">Queue (${pendingQueueCount})</button>`
+            : ""
+        }
+        ${
+          finishedTracksCount > 0
+            ? `<button type="button" class="pill-btn pill-soft" id="trackerClearFinishedBtn">Clear Finished</button>`
+            : ""
+        }
+      </div>
+    </div>
+  `;
+
+  body.innerHTML = `${toolbarHtml}<div class="tracker-stack">${cards.map(buildTrackerCardHtml).join("")}</div>`;
+
+  document.getElementById("trackerAddAnotherBtn")?.addEventListener("click", () => navigateTo("create"));
+  document.getElementById("trackerToolbarQueueBtn")?.addEventListener("click", () => navigateTo("approvals"));
+  document.getElementById("trackerClearFinishedBtn")?.addEventListener("click", () => {
+    clearFinishedTracks();
     updateLiveClocks();
     renderTracker();
-    navigateTo("home");
   });
+
+  body.querySelectorAll(".tracker-go-queue-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.dataset.dismissTrack) removeActiveTrack(btn.dataset.dismissTrack);
+      updateLiveClocks();
+      renderTracker();
+      navigateTo("approvals");
+    })
+  );
+  body.querySelectorAll(".tracker-next-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.dataset.dismissTrack) removeActiveTrack(btn.dataset.dismissTrack);
+      updateLiveClocks();
+      renderTracker();
+      navigateTo("create");
+    })
+  );
+  body.querySelectorAll(".tracker-dismiss-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.dismissTrack;
+      if (id) removeActiveTrack(id);
+      updateLiveClocks();
+      renderTracker();
+      if ((state.activeTracks || []).length === 0 && (state.activeRuns || []).length === 0) {
+        navigateTo("home");
+      }
+    })
+  );
 }
 
 function renderPublishedHistory() {
@@ -1061,8 +1367,8 @@ async function refreshAll() {
     state.proposals = [];
     state.calendarRows = [];
     state.runs = [];
-    state.activeRun = null;
-    state.activeJobSteps = [];
+    state.activeRuns = [];
+    state.runStepsById = {};
     state.engineStatus = null;
     state.insights = null;
     renderHomeStats();
@@ -1082,7 +1388,7 @@ async function refreshAll() {
       readRepoFile("_ops/streamer-permissions.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/engine-status.json").catch(() => ({ text: "null", sha: null })),
       readRepoFile("_ops/performance-insights.json").catch(() => ({ text: "null", sha: null })),
-      ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=10`).catch(() => ({
+      ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
       })),
     ]);
@@ -1117,62 +1423,81 @@ async function refreshAll() {
 
     state.calendarRows = parseCalendarCsv(calendarFile.text);
     state.runs = runsRes.workflow_runs || [];
-    state.activeRun =
-      state.runs.find((r) => r.status === "in_progress" || r.status === "queued") || null;
+    state.activeRuns = state.runs.filter(
+      (r) => r.status === "in_progress" || r.status === "queued"
+    );
 
-    const matchedRun = getMatchedTrackRun();
-    const targetRunForSteps = matchedRun || state.activeRun || state.runs[0];
-    if (targetRunForSteps) {
-      try {
-        const jobsData = await ghApi(`/actions/runs/${targetRunForSteps.id}/jobs`);
-        state.activeJobSteps = jobsData.jobs?.[0]?.steps || [];
-      } catch {
-        state.activeJobSteps = [];
-      }
-    } else {
-      state.activeJobSteps = [];
-    }
+    const { byTrackId, untrackedActiveRuns } = matchTracksToRuns();
+    const runIdsToFetch = Array.from(
+      new Set([
+        ...state.activeRuns.map((r) => r.id),
+        ...Object.values(byTrackId).map((r) => r.id),
+        ...untrackedActiveRuns.map((r) => r.id),
+      ].filter(Boolean))
+    ).slice(0, 6);
 
-    if (state.activeTrack && matchedRun && matchedRun.status === "completed") {
-      if (state.activeTrack.status !== "completed" && state.activeTrack.status !== "failed") {
-        state.activeTrack.status =
-          matchedRun.conclusion === "success" ? "completed" : "failed";
-        state.activeTrack.completedAtMs = Date.parse(matchedRun.updated_at || "") || Date.now();
-        saveActiveTrack(state.activeTrack);
-        showToast(
-          matchedRun.conclusion === "success"
-            ? state.activeTrack.action === "propose"
-              ? "Ready in Queue."
-              : "Published to @qabid1."
-            : "Run stopped with an error.",
-          matchedRun.conclusion === "success" ? "success" : "error"
-        );
-      }
-    } else if (
-      state.activeTrack &&
-      !state.activeRun &&
-      state.activeTrack.status === "dispatching" &&
-      Date.now() - (state.activeTrack.dispatchedAtMs || 0) > 45000
-    ) {
-      // Prevent stale dispatching track from keeping the live banner active
-      const latestCompleted = state.runs.find((r) => r.status === "completed");
-      if (latestCompleted && Date.parse(latestCompleted.updated_at || "") >= (state.activeTrack.dispatchedAtMs || 0) - 30000) {
-        state.activeTrack.matchedRunId = latestCompleted.id;
-        state.activeTrack.status = latestCompleted.conclusion === "success" ? "completed" : "failed";
-        state.activeTrack.completedAtMs = Date.parse(latestCompleted.updated_at || "") || Date.now();
-        saveActiveTrack(state.activeTrack);
-      } else {
-        saveActiveTrack(null);
+    if (runIdsToFetch.length > 0) {
+      const jobsEntries = await Promise.all(
+        runIdsToFetch.map(async (runId) => {
+          try {
+            const jobsData = await ghApi(`/actions/runs/${runId}/jobs`);
+            return [runId, jobsData.jobs?.[0]?.steps || []];
+          } catch {
+            return [runId, state.runStepsById[runId] || []];
+          }
+        })
+      );
+      for (const [rid, steps] of jobsEntries) {
+        state.runStepsById[rid] = steps;
       }
     }
 
-    if (
-      state.activeTrack &&
-      (state.activeTrack.status === "completed" || state.activeTrack.status === "failed") &&
-      state.activeTrack.completedAtMs &&
-      Date.now() - state.activeTrack.completedAtMs > 10 * 60 * 1000
-    ) {
-      saveActiveTrack(null);
+    const nowMs = Date.now();
+    let tracksChanged = false;
+    const nextTracks = [];
+    for (const track of state.activeTracks || []) {
+      const matchedRun = byTrackId[track.id] || null;
+      if (matchedRun) {
+        if (matchedRun.status === "completed") {
+          if (track.status !== "completed" && track.status !== "failed") {
+            track.status = matchedRun.conclusion === "success" ? "completed" : "failed";
+            track.completedAtMs = Date.parse(matchedRun.updated_at || "") || nowMs;
+            tracksChanged = true;
+            showToast(
+              matchedRun.conclusion === "success"
+                ? track.action === "propose"
+                  ? `Ready in Queue: ${track.title}`
+                  : `Published to @qabid1: ${track.title}`
+                : `Run stopped with an error: ${track.title}`,
+              matchedRun.conclusion === "success" ? "success" : "error"
+            );
+          }
+        } else if (track.status === "dispatching") {
+          track.status = matchedRun.status === "queued" ? "queued" : "running";
+          tracksChanged = true;
+        }
+      } else if (
+        track.status === "dispatching" &&
+        nowMs - (track.dispatchedAtMs || 0) > 60000 &&
+        state.activeRuns.length === 0
+      ) {
+        tracksChanged = true;
+        continue;
+      }
+
+      if (
+        (track.status === "completed" || track.status === "failed") &&
+        track.completedAtMs &&
+        nowMs - track.completedAtMs > 15 * 60 * 1000
+      ) {
+        tracksChanged = true;
+        continue;
+      }
+
+      nextTracks.push(track);
+    }
+    if (tracksChanged) {
+      saveActiveTracks(nextTracks);
     }
 
     renderHomeStats();
@@ -1189,11 +1514,10 @@ async function refreshAll() {
 
 function scheduleNextPoll() {
   clearTimeout(state.pollTimer);
-  const trackingActive =
-    Boolean(state.activeRun) ||
-    (state.activeTrack &&
-      state.activeTrack.status !== "completed" &&
-      state.activeTrack.status !== "failed");
+  const hasLiveTrack = (state.activeTracks || []).some(
+    (t) => t.status !== "completed" && t.status !== "failed"
+  );
+  const trackingActive = state.activeRuns.length > 0 || hasLiveTrack;
   const delayMs = trackingActive ? 5000 : 35000;
   state.pollTimer = setTimeout(refreshAll, delayMs);
 }
@@ -1217,51 +1541,73 @@ async function triggerWorkflow(inputs) {
   return true;
 }
 
-async function handleApproveProposal(proposalId) {
-  if (!requireAuth()) return;
+async function dispatchProposalJob(proposalId) {
   const prop = state.proposals.find((p) => p.id === proposalId);
   const card = document.querySelector(`.prop-card[data-prop-id="${CSS.escape(proposalId)}"]`);
   const titleVal = card?.querySelector(".prop-title")?.value?.trim() || prop?.plan?.youtubeTitle || "";
   const thumbVal = card?.querySelector(".prop-thumb")?.value?.trim() || prop?.plan?.thumbHeadline || "";
   const voVal = card?.querySelector(".prop-vo")?.value?.trim() || "";
+  const durVal = card?.querySelector(".prop-dur-chips")?.dataset?.selectedDur || "";
 
+  await triggerWorkflow({
+    action: "publish-proposal",
+    format: prop?.format || "auto",
+    max_posts: "1",
+    proposal_id: proposalId,
+    override_title: titleVal.slice(0, 98),
+    override_thumb_headline: thumbVal.slice(0, 48),
+    override_vo: voVal.slice(0, 400),
+    ...(durVal ? { override_duration: String(durVal) } : {}),
+  });
+
+  addActiveTrack({
+    id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    action: "publish-proposal",
+    format: prop?.format || "clip",
+    title: titleVal || prop?.plan?.youtubeTitle || "Approved Short",
+    streamerName: prop?.streamerName || "@qabid1",
+    proposalId,
+    dispatchedAtMs: Date.now(),
+    matchedRunId: null,
+    status: "dispatching",
+    youtubeUrl: "",
+    completedAtMs: null,
+  });
+}
+
+async function handleApproveProposal(proposalId) {
+  if (!requireAuth()) return;
+  if (isProposalProcessing(proposalId)) return;
+
+  const card = document.querySelector(`.prop-card[data-prop-id="${CSS.escape(proposalId)}"]`);
   const btn = card?.querySelector(".approve-btn");
   if (btn) {
     btn.disabled = true;
     btn.textContent = "Starting…";
   }
 
-  const durVal = card?.querySelector(".prop-dur-chips")?.dataset?.selectedDur || "";
-
   try {
-    await triggerWorkflow({
-      action: "publish-proposal",
-      format: prop?.format || "auto",
-      max_posts: "1",
-      proposal_id: proposalId,
-      override_title: titleVal.slice(0, 98),
-      override_thumb_headline: thumbVal.slice(0, 48),
-      override_vo: voVal.slice(0, 400),
-      ...(durVal ? { override_duration: String(durVal) } : {}),
-    });
+    await dispatchProposalJob(proposalId);
+    const remainingPending = state.proposals.filter(
+      (p) => p.status === "PENDING" && !isProposalProcessing(p.id)
+    ).length;
 
-    saveActiveTrack({
-      id: `trk_${Date.now()}`,
-      action: "publish-proposal",
-      format: prop?.format || "clip",
-      title: titleVal || prop?.plan?.youtubeTitle || "Approved Short",
-      streamerName: prop?.streamerName || "@qabid1",
-      proposalId,
-      dispatchedAtMs: Date.now(),
-      matchedRunId: null,
-      status: "dispatching",
-      youtubeUrl: "",
-      completedAtMs: null,
-    });
-
-    navigateTo("tracker");
+    renderProposals();
     renderTracker();
-    showToast("Publishing started — tracking live.", "success");
+    updateLiveClocks();
+
+    if (remainingPending === 0) {
+      navigateTo("tracker");
+      showToast("Publishing started — tracking live.", "success");
+    } else {
+      const processingCount = (state.activeTracks || []).filter(
+        (t) => t.status !== "completed" && t.status !== "failed"
+      ).length;
+      showToast(
+        `Publishing started (${processingCount} active) — you can publish more below!`,
+        "success"
+      );
+    }
     setTimeout(refreshAll, 2500);
   } catch (err) {
     showToast(`Failed: ${err.message}`, "error");
@@ -1269,6 +1615,42 @@ async function handleApproveProposal(proposalId) {
       btn.disabled = false;
       btn.textContent = "Publish →";
     }
+  }
+}
+
+async function handlePublishAllQueued() {
+  if (!requireAuth()) return;
+  const targets = state.proposals.filter(
+    (p) => p.status === "PENDING" && !isProposalProcessing(p.id)
+  );
+  if (targets.length === 0) return;
+
+  const batchBtn = document.getElementById("publishAllQueuedBtn");
+  if (batchBtn) {
+    batchBtn.disabled = true;
+    batchBtn.textContent = `Starting ${targets.length}…`;
+  }
+
+  let launched = 0;
+  try {
+    for (const p of targets) {
+      if (isProposalProcessing(p.id)) continue;
+      await dispatchProposalJob(p.id);
+      launched++;
+      if (launched < targets.length) {
+        await new Promise((r) => setTimeout(r, 350));
+      }
+    }
+    renderProposals();
+    renderTracker();
+    updateLiveClocks();
+    navigateTo("tracker");
+    showToast(`Started ${launched} video${launched === 1 ? "" : "s"} in parallel!`, "success");
+    setTimeout(refreshAll, 2500);
+  } catch (err) {
+    showToast(`Batch publish notice (${launched} started): ${err.message}`, "error");
+    renderProposals();
+    renderTracker();
   }
 }
 
@@ -1702,8 +2084,8 @@ async function loadYouTubeUrlPreview(rawUrl) {
         ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
       });
       if (ok) {
-        saveActiveTrack({
-          id: `trk_${Date.now()}`,
+        addActiveTrack({
+          id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           action: "propose",
           format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
           title:
@@ -1722,7 +2104,8 @@ async function loadYouTubeUrlPreview(rawUrl) {
         });
         navigateTo("tracker");
         renderTracker();
-        showToast("Scouting started.", "success");
+        updateLiveClocks();
+        showToast("Scouting started — you can queue more videos anytime.", "success");
         setTimeout(refreshAll, 2500);
       }
     } catch (err) {
@@ -1748,8 +2131,8 @@ async function loadYouTubeUrlPreview(rawUrl) {
         ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
       });
       if (ok) {
-        saveActiveTrack({
-          id: `trk_${Date.now()}`,
+        addActiveTrack({
+          id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           action: "live",
           format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
           title:
@@ -1768,7 +2151,8 @@ async function loadYouTubeUrlPreview(rawUrl) {
         });
         navigateTo("tracker");
         renderTracker();
-        showToast("Publish started.", "success");
+        updateLiveClocks();
+        showToast("Publish started — you can start another video anytime.", "success");
         setTimeout(refreshAll, 2500);
       }
     } catch (err) {
@@ -1786,7 +2170,7 @@ async function handleFullReset(triggerBtn) {
   }
 
   try {
-    saveActiveTrack(null);
+    saveActiveTracks([]);
     state.selectedFormat = "auto";
     state.selectedRankingTopic = "";
     state.customRankingTopic = "";

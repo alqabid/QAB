@@ -834,25 +834,13 @@ async function main() {
       return;
     }
 
-    // Prune non-pending entries older than 14 days & cap history at 30
+    // Keep all pending proposals so multiple videos can queue concurrently; prune older completed history
     const cutoff = Date.now() - 14 * 24 * 3600 * 1000;
-    const retained = existingProposals
-      .map((p) => {
-        if (
-          p.status === "PENDING" &&
-          (targetYoutubeUrl ||
-            (targetStreamers.length > 0 &&
-              !matchesTargetStreamer(p.streamerName || "", targetStreamers)))
-        ) {
-          return { ...p, status: "SUPERSEDED", supersededAt: new Date().toISOString() };
-        }
-        return p;
-      })
-      .filter((p) => {
-        if (p.status === "PENDING") return true;
-        const t = Date.parse(p.createdAt || "");
-        return Number.isNaN(t) || t >= cutoff;
-      });
+    const retained = existingProposals.filter((p) => {
+      if (p.status === "PENDING") return true;
+      const t = Date.parse(p.createdAt || "");
+      return Number.isNaN(t) || t >= cutoff;
+    });
     const combined = [...newProposals, ...retained].slice(0, 30);
     saveProposals(combined);
     console.log(`[PROPOSE] Saved ${newProposals.length} new proposal(s) to _queue/proposals.json.`);
