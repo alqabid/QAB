@@ -1,5 +1,121 @@
 [
   {
+    "id": "prop_mxc6ktc2_9582",
+    "createdAt": "2026-12-06T18:34:30.147Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "pixar-3d",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat Live",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat Live"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:tOmX30phgNI:slice0_530",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+      "videoId": "tOmX30phgNI",
+      "vodOffset": 530,
+      "sectionStartSec": 530,
+      "sectionEndSec": 576,
+      "totalDurationSec": 1453,
+      "titleKey": "kai-cenat-live::i-brought-tota-states-0",
+      "streamerName": "Kai Cenat Live",
+      "streamerHandle": "@KAICENATLIVE",
+      "platform": "YOUTUBE",
+      "title": "I Brought Tota To The States...",
+      "viewCount": 4707009,
+      "durationSec": 46,
+      "thumbnailUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "Hilarious language barrier misunderstanding about Kai's girlfriend leading to To",
+      "videoDescription": "I Brought Tota To The States...\nFOLLOW ME ON TWITCH: https://www.twitch.tv/kaicenat\n\n 🔴Follow My Socials:\nMain Channel: https://youtube.com/c/KaiCenat\nTwitter : https://twitter.com/KaiCenat\nInstagram: https://www.instagram.com/kaicenat\n#KaiCenat #KaiCenatLive #KaiCenatStream"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "I Brought Tota To The States 🤯 #shorts",
+      "hookHeadline": "I BROUGHT TOTA TO THE STATES",
+      "thumbKicker": "KAI CENAT LIVE",
+      "thumbHeadline": "YOOCHOOCHOO ZEEJEE ZEEJEE",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Kai Cenat Live reacting intensely to \"I Brought Tota To The States\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT LIVE",
+        "mainTitle": "ZEEJEE",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat Live in a bespoke editorial portrait pose with warm rim lighting matching \"Yoochoochoo Zeejee Zeejee Zeejee\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 3.5,
+          "endSec": 15.5,
+          "reason": "girlfriend language barrier confusion"
+        },
+        {
+          "startSec": 18,
+          "endSec": 45.5,
+          "reason": "hilarious misunderstanding over who likes who"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Kai Cenat Live just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Kai Cenat Live caught everyone off guard in this live stream clip.\nClip credit: @KAICENATLIVE on YOUTUBE\nSource: https://www.youtube.com/watch?v=tOmX30phgNI\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #kaicenatlive #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxc4pf9d_09ae",
     "createdAt": "2026-12-06T17:42:05.953Z",
     "status": "PUBLISHED",

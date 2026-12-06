@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-06T18:14:49.710Z",
+  "updatedAt": "2026-12-06T18:24:30.400Z",
   "totalVideos": 34,
-  "totalViews": 1840,
+  "totalViews": 1832,
   "avgViews": 54,
   "topFormats": [
     {
       "name": "clip",
       "count": 20,
-      "totalViews": 1604,
+      "totalViews": 1593,
       "avgViews": 80,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 181,
-      "avgViews": 30,
+      "totalViews": 185,
+      "avgViews": 31,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 43,
+      "totalViews": 45,
       "avgViews": 9,
       "avgLikes": 1
     },
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 12,
-      "avgViews": 4,
+      "totalViews": 9,
+      "avgViews": 3,
       "avgLikes": 0
     }
   ],
@@ -37,7 +37,7 @@
     {
       "name": "@qabid1",
       "count": 34,
-      "totalViews": 1840,
+      "totalViews": 1832,
       "avgViews": 54,
       "avgLikes": 1
     }
@@ -49,7 +49,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 1428,
+      "views": 1429,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -60,7 +60,7 @@
       "url": "https://www.youtube.com/shorts/Or2OaI5135k",
       "format": "comparison",
       "streamer": "@qabid1",
-      "views": 130,
+      "views": 131,
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-05T00:54:34Z"
@@ -93,11 +93,11 @@
       "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 18,
+      "views": 16,
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-04T15:29:56Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (80 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (80 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1429 views)."
 }
