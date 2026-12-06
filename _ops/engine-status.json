@@ -1,17 +1,17 @@
 {
-  "state": "healing",
+  "state": "needs_user_action",
   "action": "publish-proposal",
   "proposalId": "prop_mxbugkrn_d743",
   "runNumber": 81,
   "runId": 47652007083,
   "attempt": 1,
   "maxAttempts": 2,
-  "category": "diagnosing",
+  "category": "ai_error",
   "errorSummary": "TypeError: Assignment to constant variable.",
-  "diagnosis": "Issue detected. Inspecting stack trace and preparing an automatic fix…",
+  "diagnosis": "ApiError: {\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Int",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "Auto-heal AI call failed (ApiError: {\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Int). Check GitHub Actions logs for details.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T12:59:01.132Z"
+  "updatedAt": "2026-12-06T12:59:03.151Z"
 }
