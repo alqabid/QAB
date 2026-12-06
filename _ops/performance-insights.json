@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-06T12:25:07.838Z",
+  "updatedAt": "2026-12-06T12:52:31.235Z",
   "totalVideos": 28,
-  "totalViews": 1838,
+  "totalViews": 1837,
   "avgViews": 66,
   "topFormats": [
     {
       "name": "clip",
       "count": 14,
-      "totalViews": 1586,
+      "totalViews": 1587,
       "avgViews": 113,
       "avgLikes": 2
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 197,
+      "totalViews": 196,
       "avgViews": 33,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 44,
+      "totalViews": 45,
       "avgViews": 9,
       "avgLikes": 1
     },
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 11,
-      "avgViews": 4,
+      "totalViews": 9,
+      "avgViews": 3,
       "avgLikes": 0
     }
   ],
@@ -37,7 +37,7 @@
     {
       "name": "@qabid1",
       "count": 28,
-      "totalViews": 1838,
+      "totalViews": 1837,
       "avgViews": 66,
       "avgLikes": 1
     }
@@ -71,7 +71,7 @@
       "url": "https://www.youtube.com/shorts/PFYFN196cBo",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 37,
+      "views": 38,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-04T17:11:38Z"
@@ -82,7 +82,7 @@
       "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
       "format": "comparison",
       "streamer": "@qabid1",
-      "views": 25,
+      "views": 24,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-05T08:59:55Z"

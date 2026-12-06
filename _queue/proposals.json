@@ -1,5 +1,137 @@
 [
   {
+    "id": "prop_mxbugkrn_d743",
+    "createdAt": "2026-12-06T12:55:17.027Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/380470fb-7df0-4d12-9c3a-70bc3fa36edb/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+      "videoId": "2940111158",
+      "vodOffset": 7680,
+      "createdAt": "2026-12-01T03:11:21Z",
+      "gameId": "509672",
+      "titleKey": "tota::outside",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "outside",
+      "viewCount": 428,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/380470fb-7df0-4d12-9c3a-70bc3fa36edb/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+        "videoId": "2940111158",
+        "vodOffset": 12801,
+        "createdAt": "2026-12-02T02:27:03Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "tota",
+        "viewCount": 333,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a64ca31a-4ed2-49d1-bc0e-be957f2096f7/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Was Losing It 🤯 #shorts",
+      "hookHeadline": "TOTA WAS LOSING IT",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "TOTA WAS LOSING IT",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Tota reacting intensely to \"Tota Was Losing It\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "TOTA",
+        "mainTitle": "WAS LOSING",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota in a bespoke editorial portrait pose with warm rim lighting matching \"Tota Was Losing It\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Tota just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Tota caught everyone off guard in this live stream clip.\nClip credit: @TOTAAMC on TWITCH\nSource: https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #tota #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxbs9s23_eaad",
     "createdAt": "2026-12-06T11:54:00.652Z",
     "status": "PUBLISHED",
