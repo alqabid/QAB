@@ -1,5 +1,109 @@
 [
   {
+    "id": "prop_mxc4pf9d_09ae",
+    "createdAt": "2026-12-06T17:42:05.953Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "pixar-3d",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b7403fb4-95fa-4ae7-a80b-551ebcc6d762/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/SuaveZanyAlfalfaDancingBanana-G4v_Q01ZdMgrF1dt",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SuaveZanyAlfalfaDancingBanana-G4v_Q01ZdMgrF1dt",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/SuaveZanyAlfalfaDancingBanana-G4v_Q01ZdMgrF1dt",
+      "videoId": "2950148853",
+      "vodOffset": 2869,
+      "createdAt": "2026-12-05T18:49:48Z",
+      "gameId": "509658",
+      "titleKey": "",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "Lacy",
+      "viewCount": 137,
+      "durationSec": 25.2,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b7403fb4-95fa-4ae7-a80b-551ebcc6d762/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat: Oh he got a 🤯 #shorts",
+      "hookHeadline": "KAI CENAT: OH HE GOT A",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "OH HE GOT",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Kai Cenat reacting intensely to \"Kai Cenat: Oh he got a\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "KAI CENAT",
+        "mainTitle": "OH HE",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat in a bespoke editorial portrait pose with warm rim lighting matching \"Oh he got a\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Kai Cenat just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "25s · Balanced",
+          "totalSec": 25,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 25,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Kai Cenat caught everyone off guard in this live stream clip.\nClip credit: @KAICENAT on TWITCH\nSource: https://www.twitch.tv/kaicenat/clip/SuaveZanyAlfalfaDancingBanana-G4v_Q01ZdMgrF1dt\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #kaicenat #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxc39r80_cfb2",
     "createdAt": "2026-12-06T17:01:55.344Z",
     "status": "PUBLISHED",

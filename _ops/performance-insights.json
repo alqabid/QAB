@@ -1,44 +1,44 @@
 {
-  "updatedAt": "2026-12-06T16:59:27.168Z",
-  "totalVideos": 32,
-  "totalViews": 1854,
-  "avgViews": 58,
+  "updatedAt": "2026-12-06T17:41:12.123Z",
+  "totalVideos": 33,
+  "totalViews": 1825,
+  "avgViews": 55,
   "topFormats": [
     {
       "name": "clip",
-      "count": 18,
-      "totalViews": 1603,
-      "avgViews": 89,
+      "count": 19,
+      "totalViews": 1595,
+      "avgViews": 84,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 190,
-      "avgViews": 32,
+      "totalViews": 181,
+      "avgViews": 30,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 48,
-      "avgViews": 10,
+      "totalViews": 40,
+      "avgViews": 8,
       "avgLikes": 1
     },
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 13,
-      "avgViews": 4,
+      "totalViews": 9,
+      "avgViews": 3,
       "avgLikes": 0
     }
   ],
   "topStreamers": [
     {
       "name": "@qabid1",
-      "count": 32,
-      "totalViews": 1854,
-      "avgViews": 58,
+      "count": 33,
+      "totalViews": 1825,
+      "avgViews": 55,
       "avgLikes": 1
     }
   ],
@@ -77,17 +77,6 @@
       "publishedAt": "2026-12-04T17:11:38Z"
     },
     {
-      "videoId": "8i5bTvTbU0g",
-      "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
-      "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
-      "format": "comparison",
-      "streamer": "@qabid1",
-      "views": 25,
-      "likes": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-05T08:59:55Z"
-    },
-    {
       "videoId": "GD9YyI0NMws",
       "title": "Seafood boilreddit 🤯 #shorts",
       "url": "https://www.youtube.com/shorts/GD9YyI0NMws",
@@ -97,7 +86,18 @@
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-05T16:19:12Z"
+    },
+    {
+      "videoId": "XiX5Yq5PEk8",
+      "title": "another robber 🤯😂 #shorts",
+      "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 16,
+      "likes": 2,
+      "comments": 0,
+      "publishedAt": "2026-12-04T15:29:56Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (89 avg views across 18 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1430 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (84 avg views across 19 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1430 views)."
 }
