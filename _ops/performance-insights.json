@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-06T18:04:32.287Z",
+  "updatedAt": "2026-12-06T18:14:49.710Z",
   "totalVideos": 34,
-  "totalViews": 1868,
-  "avgViews": 55,
+  "totalViews": 1840,
+  "avgViews": 54,
   "topFormats": [
     {
       "name": "clip",
       "count": 20,
-      "totalViews": 1613,
-      "avgViews": 81,
+      "totalViews": 1604,
+      "avgViews": 80,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 197,
-      "avgViews": 33,
+      "totalViews": 181,
+      "avgViews": 30,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 47,
+      "totalViews": 43,
       "avgViews": 9,
       "avgLikes": 1
     },
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 11,
+      "totalViews": 12,
       "avgViews": 4,
       "avgLikes": 0
     }
@@ -37,8 +37,8 @@
     {
       "name": "@qabid1",
       "count": 34,
-      "totalViews": 1868,
-      "avgViews": 55,
+      "totalViews": 1840,
+      "avgViews": 54,
       "avgLikes": 1
     }
   ],
@@ -49,7 +49,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 1430,
+      "views": 1428,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -71,21 +71,10 @@
       "url": "https://www.youtube.com/shorts/PFYFN196cBo",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 38,
+      "views": 36,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-04T17:11:38Z"
-    },
-    {
-      "videoId": "8i5bTvTbU0g",
-      "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
-      "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
-      "format": "comparison",
-      "streamer": "@qabid1",
-      "views": 25,
-      "likes": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-05T08:59:55Z"
     },
     {
       "videoId": "GD9YyI0NMws",
@@ -97,7 +86,18 @@
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-05T16:19:12Z"
+    },
+    {
+      "videoId": "XiX5Yq5PEk8",
+      "title": "another robber 🤯😂 #shorts",
+      "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 18,
+      "likes": 2,
+      "comments": 0,
+      "publishedAt": "2026-12-04T15:29:56Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (81 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1430 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (80 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
 }
