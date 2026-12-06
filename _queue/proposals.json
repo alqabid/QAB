@@ -1,1 +1,113 @@
-[]
+[
+  {
+    "id": "prop_mxblvj7c_68af",
+    "createdAt": "2026-12-06T08:54:58.297Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Shank",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Shank"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fda2cf2c-e2ad-4855-bcb5-df1658906659/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/shankcomics/clip/PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/shankcomics/clip/PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS",
+      "videoId": "2912976558",
+      "vodOffset": 2151,
+      "createdAt": "2026-11-08T18:00:18Z",
+      "gameId": "509672",
+      "titleKey": "shank::shank-1",
+      "streamerName": "Shank",
+      "streamerHandle": "@SHANKCOMICS",
+      "platform": "TWITCH",
+      "title": "shank 1",
+      "viewCount": 18,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fda2cf2c-e2ad-4855-bcb5-df1658906659/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/8089785d-f68b-4a11-973e-238c60ad5a77-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:CheerfulFamousPoxPoooound-2Vt8JKI9xYnIVtww",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shankcomics/clip/CheerfulFamousPoxPoooound-2Vt8JKI9xYnIVtww",
+        "videoId": "2912976558",
+        "vodOffset": 920,
+        "createdAt": "2026-11-07T08:55:41Z",
+        "gameId": "509672",
+        "titleKey": "shank::shanks-ib",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANKCOMICS",
+        "platform": "TWITCH",
+        "title": "shanks ib",
+        "viewCount": 14,
+        "durationSec": 54.3,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/96ecadf2-ce4a-41a8-bbfd-444767cdda8c/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/8089785d-f68b-4a11-973e-238c60ad5a77-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "shank 1 🤯 #shorts",
+      "hookHeadline": "SHANK 1",
+      "thumbKicker": "SHANK",
+      "thumbHeadline": "SHANK 1",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Shank reacting intensely to \"shank 1\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "SHANK",
+        "mainTitle": "1",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Shank in a bespoke editorial portrait pose with warm rim lighting matching \"shank 1\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what Shank just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Shank caught everyone off guard in this live stream clip.\nClip credit: @SHANKCOMICS on TWITCH\nSource: https://www.twitch.tv/shankcomics/clip/PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #shank #twitch #kick #youtube"
+    }
+  }
+]
