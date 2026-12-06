@@ -54,6 +54,7 @@ export const PATHS = {
   secretsDir: path.join(AUTOMATION_ROOT, "secrets"),
   clientSecretJson: path.join(AUTOMATION_ROOT, "secrets", "client_secret.json"),
   youtubeTokenJson: path.join(AUTOMATION_ROOT, "secrets", "youtube-token.json"),
+  canvaTokenJson: path.join(AUTOMATION_ROOT, "secrets", "canva-token.json"),
   venvPython: resolveBinary("python"),
   ytDlpExe: resolveBinary("yt-dlp"),
   edgeTtsExe: resolveBinary("edge-tts"),

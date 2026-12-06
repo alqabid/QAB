@@ -18,6 +18,8 @@
     "propose": "node scripts/propose.mjs",
     "propose:demo": "node scripts/propose.mjs --demo",
     "auth:youtube": "node scripts/auth-youtube.mjs",
+    "auth:canva": "node scripts/auth-canva.mjs",
+    "canva:check": "node scripts/lib/canva-connect.mjs --check",
     "upload:check": "node scripts/upload-youtube.mjs --check-auth"
   },
   "dependencies": {

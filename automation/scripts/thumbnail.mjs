@@ -20,6 +20,7 @@ import {
   normalizeThumbDesign,
   resolvePosterTheme,
 } from "./thumb-styles.mjs";
+import { isCanvaConfigured, renderThumbnailWithCanva } from "./lib/canva-connect.mjs";
 
 async function pickCandidateTimestamps(videoPath, zoomPulses) {
   const media = await probeMedia(videoPath);
@@ -848,6 +849,51 @@ export async function renderShortThumbnail({
   }
 
   await applyDynamicPosterGrade(peakPath, gradedPath, design);
+
+  if (isCanvaConfigured(format)) {
+    try {
+      const canvaRes = await renderThumbnailWithCanva({
+        format,
+        projectId,
+        primaryImagePath: gradedPath,
+        secondaryImagePath: hasDuo ? upperB : null,
+        design,
+        direction,
+        candidate,
+        secondaryCandidate,
+        outputPath: finalThumbPath,
+      });
+      if (
+        canvaRes?.used &&
+        fs.existsSync(finalThumbPath) &&
+        fs.statSync(finalThumbPath).size > 5000
+      ) {
+        const stat = fs.statSync(finalThumbPath);
+        if (stat.size > 1_900_000) {
+          const compressedPath = path.join(exportsDir, `${projectId}_THUMB_COMP.jpg`);
+          await runCommand(ffmpegPath, [
+            "-y",
+            "-i",
+            finalThumbPath,
+            "-q:v",
+            "6",
+            compressedPath,
+          ]);
+          fs.renameSync(compressedPath, finalThumbPath);
+        }
+        for (const tmp of tempFiles) {
+          if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+        }
+        console.log(`[THUMB][CANVA] Rendered live Canva thumbnail (${canvaRes.designId})`);
+        return finalThumbPath;
+      }
+    } catch (err) {
+      console.warn(
+        "[THUMB][CANVA] Live Canva render failed; falling back to local QabThumb renderer:",
+        err?.message || err
+      );
+    }
+  }
 
   let chosenBgPath = gradedPath;
   let bgMode = "video-screenshot-3d-blue";
