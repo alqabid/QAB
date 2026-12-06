@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "dry-run",
+  "state": "needs_user_action",
+  "action": "propose",
   "proposalId": "",
-  "runNumber": null,
-  "runId": null,
-  "attempt": 0,
+  "runNumber": 102,
+  "runId": 47697840118,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
+  "category": "credentials",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/tOmX30phgNI?si=obQ67y76QW6z59sC\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: /home/runner/work/QAB/QAB/automati",
+  "diagnosis": "Error: Could not extract/download clips from \"https://youtu.be/tOmX30phgNI?si=obQ67y76QW6z59sC\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: /home/runner/work/QAB/QAB/automati",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T20:02:38.011Z"
+  "updatedAt": "2026-12-06T20:30:19.461Z"
 }
