@@ -323,5 +323,31 @@
     "title": "lets go do some party",
     "youtubeUrl": "",
     "processedAt": "2026-12-06T17:07:41.027Z"
+  },
+  {
+    "clipId": "twitch:DeadColdRadicchioAsianGlow-jn7uY0aoEnocryX3",
+    "projectId": "2026-12-06_kai-cenat_give-it-up-gang",
+    "status": "PUBLISHED",
+    "streamerName": "Kai Cenat",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/DeadColdRadicchioAsianGlow-jn7uY0aoEnocryX3",
+    "videoId": "2950148853",
+    "vodOffset": 3282,
+    "titleKey": "kai-cenat::give-up-gang",
+    "title": "Give it up gang",
+    "youtubeUrl": "https://www.youtube.com/shorts/17jVm1kVEgw",
+    "processedAt": "2026-12-06T17:26:27.036Z"
+  },
+  {
+    "clipId": "twitch:SmoothDeafAardvarkMau5-jN12aWSwkRusHlIR",
+    "projectId": "2026-12-06_kai-cenat_give-it-up-gang",
+    "status": "PUBLISHED",
+    "streamerName": "Kai Cenat",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/SmoothDeafAardvarkMau5-jN12aWSwkRusHlIR",
+    "videoId": "2950148853",
+    "vodOffset": 2726,
+    "titleKey": "kai-cenat::kai-cenat-reacts-fortnite-infinte-royale-trailer",
+    "title": "Kai Cenat reacts to the FORTNITE INFINTE ROYALE TRAILER!!!",
+    "youtubeUrl": "https://www.youtube.com/shorts/17jVm1kVEgw",
+    "processedAt": "2026-12-06T17:26:27.037Z"
   }
 ]
