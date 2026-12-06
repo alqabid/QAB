@@ -2,7 +2,7 @@
   {
     "id": "prop_mxcc7vyc_06ea",
     "createdAt": "2026-12-06T21:12:24.709Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "cartoon",
     "cartoonConfig": {
       "enabled": true,
@@ -126,7 +126,9 @@
       ],
       "hookReason": "The sudden escalation from confusing gibberish to naming Duke Dennis creates an instant curiosity loop.",
       "youtubeDescription": "Kai Cenat Live shares an unexpected and hilarious moment on stream. Credit: @KAICENATLIVE on YOUTUBE #shorts #kaicenat #funny #streamermoments"
-    }
+    },
+    "publishedAt": "2026-12-06T21:28:07.631Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/UELyg5ZPTA0"
   },
   {
     "id": "prop_mxcb5j6c_1317",
