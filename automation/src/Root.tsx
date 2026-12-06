@@ -3,7 +3,8 @@ import { Composition, Still, type CalculateMetadataFunction } from "remotion";
 import { QabShort } from "./QabShort";
 import { QabThumb } from "./QabThumb";
 import { QabCartoonThumb } from "./QabCartoonThumb";
-import type { CartoonThumbProps, ShortJobProps, ThumbJobProps } from "./types";
+import { QabStoryboardShort, computeStoryboardTotalFrames } from "./QabStoryboardShort";
+import type { CartoonThumbProps, ShortJobProps, StoryboardJobProps, ThumbJobProps } from "./types";
 
 const defaultProps: ShortJobProps = {
   projectId: "preview-short",
@@ -82,11 +83,66 @@ const defaultCartoonThumbProps: CartoonThumbProps = {
   brandHandle: "@qabid1",
 };
 
+const defaultStoryboardProps: StoryboardJobProps = {
+  projectId: "preview-storyboard",
+  title: "Storyboard Preview",
+  style: "saturday-2d",
+  brandName: "QAB",
+  brandHandle: "@qabid1",
+  fps: 30,
+  durationInFrames: 180,
+  characters: [
+    {
+      id: "char-1",
+      name: "Alex",
+      visualPrompt: "expressive young creator wearing black hoodie",
+      voice: "am_michael",
+      accentColor: "#FACC15",
+    },
+  ],
+  scenes: [
+    {
+      id: "scene-1",
+      speakerName: "Alex",
+      dialogue: "Watch what happens next in this story.",
+      visualPrompt: "bright animated loft studio background",
+      emotion: "talking",
+      gesture: "point",
+      motion: "zoom-in",
+      transition: "slide",
+      durationInFrames: 96,
+    },
+    {
+      id: "scene-2",
+      speakerName: "Alex",
+      dialogue: "Every scene gets custom art, voices, and transitions.",
+      visualPrompt: "neon cyberpunk alley at sunset",
+      emotion: "shocked",
+      gesture: "hands-up",
+      motion: "dramatic-push",
+      transition: "none",
+      durationInFrames: 96,
+    },
+  ],
+};
+
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
   props,
 }) => {
   return {
     durationInFrames: Math.max(30, Number(props.durationInFrames) || 240),
+    fps: Number(props.fps) || 30,
+    width: 1080,
+    height: 1920,
+  };
+};
+
+const calculateStoryboardMetadata: CalculateMetadataFunction<StoryboardJobProps> = ({
+  props,
+}) => {
+  const computed = computeStoryboardTotalFrames(props.scenes || []);
+  return {
+    durationInFrames: Math.max(36, Number(props.durationInFrames) || computed),
     fps: Number(props.fps) || 30,
     width: 1080,
     height: 1920,
@@ -105,6 +161,16 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultProps}
         calculateMetadata={calculateMetadata}
+      />
+      <Composition
+        id="QabStoryboardShort"
+        component={QabStoryboardShort}
+        durationInFrames={defaultStoryboardProps.durationInFrames}
+        fps={defaultStoryboardProps.fps}
+        width={1080}
+        height={1920}
+        defaultProps={defaultStoryboardProps}
+        calculateMetadata={calculateStoryboardMetadata}
       />
       <Still
         id="QabThumb"

@@ -2,11 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
-import { ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
+import { ffmpegPath, PATHS, probeMedia, runCommand } from "./lib/env.mjs";
 import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { generatePhonemeCues } from "./lib/lipsync.mjs";
-import { generateFreeAiImage, stylizeImageWithAnimeGan } from "./lib/free-image.mjs";
+import {
+  generateCartoonCharacterSprite,
+  generateFreeAiImage,
+  stylizeImageWithAnimeGan,
+} from "./lib/free-image.mjs";
 
 let geminiImageQuotaExhausted = false;
 
@@ -1130,9 +1134,28 @@ export async function buildCartoonProduction({
   let vectorHasCustomBg = false;
   const aiSpriteCharAssets = [];
 
-  // Neural Anime (AnimeGANv3 ONNX) or Free Cloudflare FLUX / Pollinations world background behind rigged characters
+  // Load user-supplied Custom Character roster (_queue/characters.json) if present
+  let savedCustomChars = [];
+  try {
+    const charsFile = path.join(PATHS.root, "_queue", "characters.json");
+    if (fs.existsSync(charsFile)) {
+      const rawChars = JSON.parse(fs.readFileSync(charsFile, "utf8"));
+      savedCustomChars = Array.isArray(rawChars?.characters) ? rawChars.characters : [];
+    }
+  } catch {}
+
   const bgRefFrame = keyframesA[Math.floor(keyframesA.length / 2)]?.path || allFrames[0]?.path || null;
+
+  // Free $0 Open-Source AI Cartoon Art Pipeline (HF Router FLUX / Cloudflare FLUX / HF Space / AnimeGANv3 / Pollinations + rembg)
   if (!tryAiSprites && !isDemo) {
+    const providersUsed = new Set();
+    const freeWorldDesc =
+      cfg.bg === "custom" && cfg.customBg
+        ? cfg.customBg
+        : cfg.bg === "match-video"
+          ? storyboard.sceneDescription || bgSpec.prompt
+          : bgSpec.prompt;
+
     if (cfg.style === "neural-anime" && bgRefFrame) {
       const styled = stylizeImageWithAnimeGan({
         inputPath: bgRefFrame,
@@ -1142,27 +1165,110 @@ export async function buildCartoonProduction({
       if (styled?.path) {
         mediaFiles["cartoon-bg.png"] = bgOutPath;
         vectorHasCustomBg = true;
-        providerSummary = `vector-rig+${styled.provider}`;
+        providersUsed.add(styled.provider);
       }
-    } else if (
-      (process.env.CF_ACCOUNT_ID?.trim() && process.env.CF_API_TOKEN?.trim()) ||
-      (cfg.bg === "custom" && cfg.customBg)
-    ) {
-      const freeWorldDesc =
-        cfg.bg === "custom" && cfg.customBg
-          ? cfg.customBg
-          : storyboard.sceneDescription || bgSpec.prompt;
+    }
+
+    if (!fs.existsSync(bgOutPath)) {
       const freeHit = await generateFreeAiImage({
-        prompt: `Vertical 9:16 colorful animated cartoon background scene (${styleSpec.prompt}): ${freeWorldDesc}. Clean empty room/world for animated foreground characters, ZERO people, ZERO text, ZERO faces.`,
+        prompt: `Vertical 9:16 rich illustrated 2D cartoon background scene (${styleSpec.prompt}): ${freeWorldDesc}. Clean architectural perspective world for foreground characters, crisp cel-shading, ZERO people, ZERO text, ZERO faces.`,
         outPath: bgOutPath,
         width: 768,
         height: 1344,
+        seed: 42,
       });
       if (freeHit?.path) {
         mediaFiles["cartoon-bg.png"] = bgOutPath;
         vectorHasCustomBg = true;
-        providerSummary = `vector-rig+${freeHit.provider}`;
+        providersUsed.add(freeHit.provider);
       }
+    }
+
+    // Generate free 2D cartoon character transparent PNG cutouts (or load matching custom character image)
+    const freeSpriteResults = [];
+    for (let ci = 0; ci < storyboard.characters.length; ci++) {
+      const ch = storyboard.characters[ci];
+      const poseFiles = {
+        talking: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-talking.png`),
+        laughing: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-laughing.png`),
+        shocked: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-shocked.png`),
+      };
+      const rosterMatch = savedCustomChars.find(
+        (sc) => sc?.name && ch?.name && sc.name.toLowerCase() === ch.name.toLowerCase()
+      );
+      const characterDesc =
+        cfg.cast === "custom" && cfg.customCharacter
+          ? `${cfg.customCharacter} inspired by ${ch.visualLikeness}`
+          : rosterMatch?.visualPrompt
+            ? `${rosterMatch.visualPrompt}, ${castSpec.prompt}`
+            : `${castSpec.prompt}. Visual details: ${ch.visualLikeness}`;
+
+      let talkingOk = false;
+      // Optional user-supplied custom character reference image URL / file
+      if (rosterMatch?.imageUrl) {
+        try {
+          const refRaw = path.join(cartoonDir, `custom-${ch.id.toLowerCase()}-src.png`);
+          if (rosterMatch.imageUrl.startsWith("http")) {
+            const imgRes = await fetch(rosterMatch.imageUrl);
+            if (imgRes.ok) fs.writeFileSync(refRaw, Buffer.from(await imgRes.arrayBuffer()));
+          } else {
+            const localImg = path.isAbsolute(rosterMatch.imageUrl)
+              ? rosterMatch.imageUrl
+              : path.join(PATHS.root, rosterMatch.imageUrl);
+            if (fs.existsSync(localImg)) fs.copyFileSync(localImg, refRaw);
+          }
+          if (fs.existsSync(refRaw)) {
+            const cut = await removeBackgroundToPng(refRaw, poseFiles.talking);
+            if (cut.ok) {
+              talkingOk = true;
+              providersUsed.add("custom-character");
+            }
+          }
+        } catch {}
+      }
+
+      if (!talkingOk) {
+        const posePrompts = [
+          ["talking", "animated expressive talking portrait, confident 3/4 pose"],
+          ["laughing", "laughing hard with big joyful comedic smile"],
+          ["shocked", "jaw-dropped mind-blown shocked expression, eyes wide"],
+        ];
+        for (let pi = 0; pi < posePrompts.length; pi++) {
+          const [poseKey, poseHint] = posePrompts[pi];
+          const sp = await generateCartoonCharacterSprite({
+            prompt: `${styleSpec.prompt}. Subject: ${characterDesc}. Expression & pose: ${poseHint}`,
+            outPath: poseFiles[poseKey],
+            seed: 100 + ci * 17 + pi,
+          });
+          if (sp?.path) {
+            if (poseKey === "talking") talkingOk = true;
+            providersUsed.add(sp.provider);
+          }
+        }
+      }
+
+      if (talkingOk) {
+        if (!fs.existsSync(poseFiles.laughing)) fs.copyFileSync(poseFiles.talking, poseFiles.laughing);
+        if (!fs.existsSync(poseFiles.shocked)) fs.copyFileSync(poseFiles.talking, poseFiles.shocked);
+        freeSpriteResults.push({ ch, poseFiles });
+      }
+    }
+
+    if (fs.existsSync(bgOutPath) && freeSpriteResults.length === storyboard.characters.length) {
+      renderMode = "ai-sprites";
+      aiSpriteCharAssets.push(...freeSpriteResults);
+      for (const item of freeSpriteResults) {
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-talking.png`] = item.poseFiles.talking;
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-laughing.png`] = item.poseFiles.laughing;
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-shocked.png`] = item.poseFiles.shocked;
+      }
+    }
+
+    if (providersUsed.size > 0) {
+      providerSummary =
+        renderMode === "ai-sprites"
+          ? Array.from(providersUsed).join(", ")
+          : `vector-rig+${Array.from(providersUsed).join(",")}`;
     }
   }
 

@@ -490,8 +490,17 @@ export const QabCartoonShort: React.FC<
   const beatSpring = spring({
     frame: beatLocalFrame,
     fps,
-    config: { damping: 18, stiffness: 220, mass: 0.7 },
+    config: { damping: 16, stiffness: 230, mass: 0.68 },
   });
+  // Subtle whip-slide entrance at each beat cut so scene shifts feel snappy and alive
+  const cutIndex = beats.findIndex((b) => b === activeBeat);
+  const whipOffsetPx =
+    cutIndex > 0 && beatLocalFrame < 9
+      ? interpolate(beatSpring, [0, 1], [cutIndex % 2 === 0 ? 34 : -34, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
 
   const envRaw = cartoonScene.audioEnvelope?.[frame] ?? 0.3;
   const env = Math.max(0, Math.min(1, Number.isFinite(envRaw) ? envRaw : 0.3));
@@ -672,7 +681,7 @@ export const QabCartoonShort: React.FC<
       {/* Clean 2D Perspective Background Set */}
       <AbsoluteFill
         style={{
-          transform: `translate(${(bgPanX + shakeX).toFixed(1)}px, ${shakeY.toFixed(
+          transform: `translate(${(bgPanX + shakeX + whipOffsetPx).toFixed(1)}px, ${shakeY.toFixed(
             1
           )}px) scale(${bgScale.toFixed(4)}) rotate(${bgTilt.toFixed(2)}deg)`,
         }}
@@ -727,9 +736,9 @@ export const QabCartoonShort: React.FC<
       {/* Character Layers */}
       <AbsoluteFill
         style={{
-          transform: `translate(${shakeX.toFixed(1)}px, ${shakeY.toFixed(1)}px) rotate(${bgTilt.toFixed(
-            2
-          )}deg)`,
+          transform: `translate(${(shakeX + whipOffsetPx * 0.65).toFixed(1)}px, ${shakeY.toFixed(
+            1
+          )}px) rotate(${bgTilt.toFixed(2)}deg)`,
           zIndex: 14,
           pointerEvents: "none",
         }}

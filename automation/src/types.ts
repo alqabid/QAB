@@ -322,3 +322,57 @@ export type ThumbJobProps = {
   headlineWords: ThumbHeadlineWord[];
   pillText: string;
 };
+
+export type StoryboardTransition = "slide" | "wipe" | "fade" | "flip" | "clock-wipe" | "none";
+
+export type StoryboardMotion =
+  | "zoom-in"
+  | "zoom-out"
+  | "pan-left"
+  | "pan-right"
+  | "dramatic-push"
+  | "bounce-talk";
+
+export type StoryboardCharacter = {
+  id: string;
+  name: string;
+  visualPrompt: string;
+  voice?: string;
+  imageUrl?: string;
+  accentColor?: string;
+  traits?: CartoonCharacterTraits;
+};
+
+export type StoryboardScene = {
+  id: string;
+  speakerName: string;
+  dialogue: string;
+  visualPrompt: string;
+  emotion?: CartoonEmotion;
+  gesture?: CartoonGesture;
+  motion?: StoryboardMotion;
+  transition?: StoryboardTransition;
+  transitionFrames?: number;
+  sfx?: "whoosh" | "boom" | "pop" | "scratch" | "none";
+  durationInFrames: number;
+  bgImageSrc?: string;
+  characterSpriteSrc?: string;
+  animatedVideoSrc?: string;
+  audioSrc?: string;
+  captions?: CaptionPage[];
+};
+
+export type StoryboardJobProps = {
+  projectId: string;
+  title: string;
+  style: CartoonArtStyle;
+  brandName: string;
+  brandHandle: string;
+  fps: number;
+  durationInFrames: number;
+  characters: StoryboardCharacter[];
+  scenes: StoryboardScene[];
+  musicSrc?: string;
+  musicBaseVolume?: number;
+  seamlessLoop?: boolean;
+};

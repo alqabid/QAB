@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish)"
+        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish, render-storyboard = render interactive storyboard)"
         required: true
         default: "propose"
         type: choice
@@ -17,8 +17,14 @@ on:
           - propose
           - publish-proposal
           - live
+          - render-storyboard
           - dry-run
           - demo
+      storyboard_id:
+        description: "Storyboard ID in _queue/storyboards.json (used with render-storyboard)"
+        required: false
+        default: ""
+        type: string
       format:
         description: "Content format (auto rotates clip/comparison/news/ranking; pick cartoon for 2D Cartoon Studio)"
         required: false
@@ -130,7 +136,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: automation/.venv
-          key: venv-py312-ytdlp-edgetts-ai-v3-${{ runner.os }}
+          key: venv-py312-ytdlp-edgetts-ai-v4-${{ runner.os }}
 
       - name: Setup Python venv (yt-dlp + edge-tts + open-source AI)
         if: steps.cache-venv.outputs.cache-hit != 'true'
@@ -138,7 +144,7 @@ jobs:
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip
           automation/.venv/bin/pip install yt-dlp edge-tts
-          automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow || true
+          automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow huggingface_hub gradio_client || true
 
       - name: Refresh yt-dlp to latest version
         run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp || true
@@ -179,6 +185,12 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -209,6 +221,8 @@ jobs:
             npm run propose 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "publish-proposal" ]; then
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "render-storyboard" ]; then
+            node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -247,6 +261,12 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -277,6 +297,8 @@ jobs:
             npm run propose 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "publish-proposal" ]; then
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "render-storyboard" ]; then
+            node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -314,6 +336,12 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -343,6 +371,8 @@ jobs:
             npm run propose
           elif [ "$ACTION" = "publish-proposal" ]; then
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID"
+          elif [ "$ACTION" = "render-storyboard" ]; then
+            node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID"
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo
           elif [ "$ACTION" = "dry-run" ]; then

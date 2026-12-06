@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "cartoon", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -110,8 +110,48 @@ const state = {
   streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
   serverConfigured: true,
+  isLoadingData: false,
   proposals: [],
   calendarRows: [],
+  customCharacters: [],
+  storyboards: [],
+  storyboard: {
+    id: "",
+    title: "My Animated Story",
+    style: "saturday-2d",
+    useHfMotion: false,
+    scenes: [
+      {
+        id: "scene-1",
+        speakerName: "Alex",
+        dialogue: "Wait did you just see what appeared on our screen?!",
+        visualPrompt: "bright modern creator apartment studio at sunset, animated perspective",
+        emotion: "shocked",
+        gesture: "point",
+        motion: "zoom-in",
+        transition: "slide",
+        sfx: "whoosh",
+      },
+      {
+        id: "scene-2",
+        speakerName: "Sam",
+        dialogue: "Relax, I let the AI storyboard build the whole Short.",
+        visualPrompt: "sleek desk glowing cyan with floating holograms in animated 2D room",
+        emotion: "smug",
+        gesture: "peace",
+        motion: "dramatic-push",
+        transition: "none",
+        sfx: "pop",
+      },
+    ],
+  },
+  chatMessages: [
+    {
+      role: "assistant",
+      text: "Drop any story idea or script lines (e.g. 'Alex: ... / Sam: ...') and I'll generate full scenes, voices, motions & transitions.",
+    },
+  ],
+  isGeneratingStoryboard: false,
   runs: [],
   activeRuns: [],
   runStepsById: {},
@@ -761,6 +801,17 @@ function renderProposals() {
       </div>
     `;
     document.getElementById("lockedQueueBtn")?.addEventListener("click", openAuthModal);
+    return;
+  }
+
+  if (state.isLoadingData && state.proposals.length === 0) {
+    container.innerHTML = `
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    `;
     return;
   }
 
@@ -1558,6 +1609,12 @@ function renderPublishedHistory() {
     return;
   }
 
+  if (state.isLoadingData && state.calendarRows.length === 0) {
+    pubEl.innerHTML = `<div class="skeleton-card" style="height:140px"></div>`;
+    document.getElementById("runsList").innerHTML = `<div class="skeleton-card" style="height:140px"></div>`;
+    return;
+  }
+
   const realRows = state.calendarRows
     .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
     .reverse()
@@ -1635,6 +1692,7 @@ function renderPublishedHistory() {
 
 async function refreshAll() {
   if (!state.authenticated) {
+    state.isLoadingData = false;
     state.proposals = [];
     state.calendarRows = [];
     state.runs = [];
@@ -1645,6 +1703,7 @@ async function refreshAll() {
     renderHomeStats();
     renderStreamerPicker();
     renderCartoonStudio();
+    renderStoryboardPage();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -1653,17 +1712,48 @@ async function refreshAll() {
     return;
   }
 
+  if (state.proposals.length === 0 && state.calendarRows.length === 0) {
+    state.isLoadingData = true;
+    renderProposals();
+    renderPublishedHistory();
+  }
+
   try {
-    const [proposalsFile, calendarFile, permissionsFile, engineStatusFile, insightsFile, runsRes] = await Promise.all([
+    const [
+      proposalsFile,
+      calendarFile,
+      permissionsFile,
+      engineStatusFile,
+      insightsFile,
+      charsFile,
+      storyboardsFile,
+      runsRes,
+    ] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/content-calendar.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/streamer-permissions.csv").catch(() => ({ text: "", sha: null })),
       readRepoFile("_ops/engine-status.json").catch(() => ({ text: "null", sha: null })),
       readRepoFile("_ops/performance-insights.json").catch(() => ({ text: "null", sha: null })),
+      readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null })),
+      readRepoFile("_queue/storyboards.json").catch(() => ({ text: "{\"storyboards\":[]}", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
       })),
     ]);
+    state.isLoadingData = false;
+
+    try {
+      const cParsed = JSON.parse(charsFile.text || "{}");
+      state.customCharacters = Array.isArray(cParsed?.characters) ? cParsed.characters : [];
+    } catch {
+      state.customCharacters = [];
+    }
+    try {
+      const sbParsed = JSON.parse(storyboardsFile.text || "{}");
+      state.storyboards = Array.isArray(sbParsed?.storyboards) ? sbParsed.storyboards : [];
+    } catch {
+      state.storyboards = [];
+    }
 
     try {
       state.engineStatus = JSON.parse(engineStatusFile.text || "null");
@@ -2434,9 +2524,11 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   card.innerHTML = `
     <img class="yt-preview-thumb" src="${thumbUrl}" alt="" />
     <div class="yt-preview-meta">
-      <div class="yt-preview-title">Loading video info…</div>
+      <div class="yt-preview-title">
+        Loading video info… <span class="typing-dots" style="margin-left:6px"><span></span><span></span><span></span></span>
+      </div>
       <div class="yt-preview-sub">
-        <span class="yt-preview-badge">Checking</span>
+        <span class="yt-preview-badge">Fetching metadata</span>
         <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Open ↗</a>
       </div>
     </div>
@@ -2867,8 +2959,447 @@ async function handleFullReset(triggerBtn) {
   }
 }
 
-  document.getElementById("clearTrackerBtn").addEventListener("click", (e) => {
-    handleFullReset(e.currentTarget);
+function renderSbCharacters() {
+  const el = document.getElementById("sbCharList");
+  if (!el) return;
+  const chars = state.customCharacters || [];
+  if (chars.length === 0) {
+    el.innerHTML = `<div style="font-size:12px; color:var(--muted)">No custom characters yet — click <strong>+ Add Character</strong> to save your own recurring cast!</div>`;
+    return;
+  }
+  el.innerHTML = chars
+    .map(
+      (c, idx) => `
+      <div class="sb-char-card">
+        ${
+          c.imageUrl
+            ? `<img class="sb-char-avatar" src="${escapeHtml(c.imageUrl)}" alt="" />`
+            : `<span class="sb-char-avatar">${escapeHtml((c.name || "?").slice(0, 1).toUpperCase())}</span>`
+        }
+        <span>${escapeHtml(c.name || "Character")}</span>
+        <button type="button" class="sb-char-del" data-delchar="${idx}" title="Remove">×</button>
+      </div>`
+    )
+    .join("");
+
+  el.querySelectorAll("[data-delchar]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.dataset.delchar);
+      const next = chars.filter((_, i) => i !== idx);
+      await saveCustomCharactersToRepo(next);
+    });
+  });
+}
+
+function renderSbChat() {
+  const log = document.getElementById("sbChatLog");
+  if (log) {
+    log.innerHTML = (state.chatMessages || [])
+      .map(
+        (m) =>
+          `<div class="sb-msg ${m.role === "user" ? "user" : "assistant"}">${escapeHtml(
+            m.text || ""
+          )}</div>`
+      )
+      .join("");
+    log.scrollTop = log.scrollHeight;
+  }
+  const loader = document.getElementById("sbChatLoader");
+  if (loader) {
+    loader.classList.toggle("hidden", !state.isGeneratingStoryboard);
+  }
+}
+
+function syncStoryboardHeaderControls() {
+  const titleIn = document.getElementById("sbTitleInput");
+  const styleSel = document.getElementById("sbStyleSelect");
+  const motionChk = document.getElementById("sbHfMotionChk");
+  const badge = document.getElementById("sbRuntimeBadge");
+  const sb = state.storyboard || { scenes: [] };
+  if (titleIn && document.activeElement !== titleIn) titleIn.value = sb.title || "";
+  if (styleSel && sb.style) styleSel.value = sb.style;
+  if (motionChk) motionChk.checked = Boolean(sb.useHfMotion);
+  if (badge) {
+    const scenes = sb.scenes || [];
+    const estSec = Math.round(
+      scenes.reduce(
+        (acc, s) => acc + Math.max(2.2, (String(s.dialogue || "").split(/\s+/).length || 5) / 2.5 + 0.5),
+        0
+      )
+    );
+    badge.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"} · ~${estSec}s`;
+  }
+}
+
+function renderSbScenes() {
+  const list = document.getElementById("sbSceneList");
+  if (!list) return;
+  const scenes = state.storyboard?.scenes || [];
+  syncStoryboardHeaderControls();
+
+  if (scenes.length === 0) {
+    list.innerHTML = `<div class="empty-box">Use the AI chat or click <strong>+ Add Scene</strong> to start building your animated Short.</div>`;
+    return;
+  }
+
+  list.innerHTML = scenes
+    .map(
+      (sc, idx) => `
+      <div class="sb-scene-card" data-sb-idx="${idx}">
+        <div class="sb-scene-head">
+          <span class="sb-scene-badge">Scene ${idx + 1}</span>
+          <div class="sb-toolbar">
+            <button type="button" class="sb-icon-btn sb-up-btn" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="sb-icon-btn sb-down-btn" data-idx="${idx}" ${idx === scenes.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="sb-icon-btn sb-del-btn" data-idx="${idx}">Delete</button>
+          </div>
+        </div>
+        <div class="sb-scene-grid">
+          <input type="text" class="sb-mini-input sb-speaker" value="${escapeHtml(sc.speakerName || "")}" placeholder="Speaker name" />
+          <select class="sb-mini-input sb-emotion">
+            ${["talking", "shocked", "laughing", "smug", "angry", "screaming", "deadpan"]
+              .map(
+                (em) =>
+                  `<option value="${em}"${(sc.emotion || "talking") === em ? " selected" : ""}>Emotion: ${em}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+        <textarea class="sb-mini-input sb-dialogue" rows="2" placeholder="Spoken line...">${escapeHtml(
+          sc.dialogue || ""
+        )}</textarea>
+        <input type="text" class="sb-mini-input sb-visual" value="${escapeHtml(
+          sc.visualPrompt || ""
+        )}" placeholder="Visual scenery prompt for Hugging Face FLUX art..." />
+        <div class="sb-scene-grid">
+          <select class="sb-mini-input sb-motion">
+            ${[
+              ["zoom-in", "Camera: Zoom In"],
+              ["zoom-out", "Camera: Zoom Out"],
+              ["pan-left", "Camera: Pan Left"],
+              ["pan-right", "Camera: Pan Right"],
+              ["dramatic-push", "Camera: Dramatic Push"],
+              ["bounce-talk", "Camera: Bounce Talk"],
+            ]
+              .map(
+                ([val, lbl]) =>
+                  `<option value="${val}"${(sc.motion || "zoom-in") === val ? " selected" : ""}>${lbl}</option>`
+              )
+              .join("")}
+          </select>
+          <select class="sb-mini-input sb-transition">
+            ${[
+              ["slide", "Next Cut: Slide"],
+              ["wipe", "Next Cut: Wipe"],
+              ["clock-wipe", "Next Cut: Clock Wipe"],
+              ["fade", "Next Cut: Crossfade"],
+              ["flip", "Next Cut: 3D Flip"],
+              ["none", "Next Cut: Hard Cut"],
+            ]
+              .map(
+                ([val, lbl]) =>
+                  `<option value="${val}"${(sc.transition || "slide") === val ? " selected" : ""}>${lbl}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  list.querySelectorAll(".sb-scene-card").forEach((card) => {
+    const idx = Number(card.dataset.sbIdx);
+    const syncField = (sel, key) => {
+      const el = card.querySelector(sel);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        if (state.storyboard.scenes[idx]) {
+          state.storyboard.scenes[idx][key] = el.value;
+          syncStoryboardHeaderControls();
+        }
+      });
+      el.addEventListener("change", () => {
+        if (state.storyboard.scenes[idx]) {
+          state.storyboard.scenes[idx][key] = el.value;
+          syncStoryboardHeaderControls();
+        }
+      });
+    };
+    syncField(".sb-speaker", "speakerName");
+    syncField(".sb-emotion", "emotion");
+    syncField(".sb-dialogue", "dialogue");
+    syncField(".sb-visual", "visualPrompt");
+    syncField(".sb-motion", "motion");
+    syncField(".sb-transition", "transition");
+  });
+
+  list.querySelectorAll(".sb-up-btn").forEach((b) =>
+    b.addEventListener("click", () => {
+      const i = Number(b.dataset.idx);
+      if (i <= 0) return;
+      const arr = state.storyboard.scenes;
+      [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+      renderSbScenes();
+    })
+  );
+  list.querySelectorAll(".sb-down-btn").forEach((b) =>
+    b.addEventListener("click", () => {
+      const i = Number(b.dataset.idx);
+      const arr = state.storyboard.scenes;
+      if (i >= arr.length - 1) return;
+      [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+      renderSbScenes();
+    })
+  );
+  list.querySelectorAll(".sb-del-btn").forEach((b) =>
+    b.addEventListener("click", () => {
+      const i = Number(b.dataset.idx);
+      state.storyboard.scenes = state.storyboard.scenes.filter((_, idx) => idx !== i);
+      renderSbScenes();
+    })
+  );
+}
+
+function renderStoryboardPage() {
+  renderSbCharacters();
+  renderSbChat();
+  renderSbScenes();
+}
+
+async function saveCustomCharactersToRepo(nextChars) {
+  if (!requireAuth()) return;
+  try {
+    const latest = await readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null }));
+    const payload = { characters: nextChars };
+    await ghApi(`/contents/_queue/characters.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "chore(studio): update custom characters [skip ci]",
+        content: encodeBase64Utf8(JSON.stringify(payload, null, 2)),
+        ...(latest.sha ? { sha: latest.sha } : {}),
+        branch: CONFIG.branch,
+      }),
+    });
+    state.customCharacters = nextChars;
+    renderSbCharacters();
+    showToast("Characters saved.", "success");
+  } catch (err) {
+    showToast(`Failed to save character: ${err.message}`, "error");
+  }
+}
+
+async function saveStoryboardToRepo(statusVal = "draft") {
+  if (!requireAuth()) return null;
+  const sb = state.storyboard || {};
+  const id = sb.id || `sb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const entry = {
+    ...sb,
+    id,
+    title: document.getElementById("sbTitleInput")?.value?.trim() || sb.title || "My Animated Story",
+    style: document.getElementById("sbStyleSelect")?.value || sb.style || "saturday-2d",
+    useHfMotion: Boolean(document.getElementById("sbHfMotionChk")?.checked),
+    characters:
+      state.customCharacters?.length > 0
+        ? state.customCharacters
+        : sb.characters || [],
+    status: statusVal,
+    updatedAt: new Date().toISOString(),
+  };
+  state.storyboard = entry;
+
+  const latest = await readRepoFile("_queue/storyboards.json").catch(() => ({
+    text: "{\"storyboards\":[]}",
+    sha: null,
+  }));
+  let db = { storyboards: [] };
+  try {
+    db = JSON.parse(latest.text || "{}");
+  } catch {}
+  const list = Array.isArray(db.storyboards) ? db.storyboards.filter((x) => x.id !== id) : [];
+  list.unshift(entry);
+
+  await ghApi(`/contents/_queue/storyboards.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `chore(studio): save storyboard ${id} [skip ci]`,
+      content: encodeBase64Utf8(JSON.stringify({ storyboards: list.slice(0, 30) }, null, 2)),
+      ...(latest.sha ? { sha: latest.sha } : {}),
+      branch: CONFIG.branch,
+    }),
+  });
+  return entry;
+}
+
+async function sendStoryboardChat(promptText) {
+  if (!requireAuth()) return;
+  const clean = String(promptText || "").trim();
+  if (!clean) return;
+  state.chatMessages.push({ role: "user", text: clean });
+  state.isGeneratingStoryboard = true;
+  renderSbChat();
+
+  try {
+    const res = await fetch("/api/storyboard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        prompt: clean,
+        existingStoryboard: state.storyboard,
+        characters: state.customCharacters,
+        style: document.getElementById("sbStyleSelect")?.value || "saturday-2d",
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    if (data.storyboard?.scenes?.length) {
+      state.storyboard = {
+        ...state.storyboard,
+        ...data.storyboard,
+        id: state.storyboard.id || "",
+      };
+      renderSbScenes();
+    }
+    state.chatMessages.push({
+      role: "assistant",
+      text: `${data.assistantMessage || "Updated storyboard."}${data.provider ? ` (${data.provider})` : ""}`,
+    });
+  } catch (err) {
+    state.chatMessages.push({ role: "assistant", text: `Error: ${err.message}` });
+  } finally {
+    state.isGeneratingStoryboard = false;
+    renderSbChat();
+  }
+}
+
+  const clearTrackerBtn = document.getElementById("clearTrackerBtn");
+  if (clearTrackerBtn) {
+    clearTrackerBtn.addEventListener("click", (e) => {
+      handleFullReset(e.currentTarget);
+    });
+  }
+
+  document.getElementById("sbToggleCharFormBtn")?.addEventListener("click", () => {
+    document.getElementById("sbCharForm")?.classList.toggle("hidden");
+  });
+  document.getElementById("sbCancelCharBtn")?.addEventListener("click", () => {
+    document.getElementById("sbCharForm")?.classList.add("hidden");
+  });
+  document.getElementById("sbSaveCharBtn")?.addEventListener("click", async () => {
+    const name = document.getElementById("sbCharNameInput")?.value?.trim() || "";
+    const visualPrompt = document.getElementById("sbCharDescInput")?.value?.trim() || "";
+    const voice = document.getElementById("sbCharVoiceSelect")?.value || "am_michael";
+    const imageUrl = document.getElementById("sbCharImgInput")?.value?.trim() || "";
+    if (!name || !visualPrompt) {
+      showToast("Enter a character name and visual description.", "error");
+      return;
+    }
+    const next = [
+      ...(state.customCharacters || []),
+      {
+        id: `char_${Date.now()}`,
+        name,
+        visualPrompt,
+        voice,
+        imageUrl,
+        accentColor: "#FACC15",
+      },
+    ];
+    await saveCustomCharactersToRepo(next);
+    document.getElementById("sbCharNameInput").value = "";
+    document.getElementById("sbCharDescInput").value = "";
+    document.getElementById("sbCharImgInput").value = "";
+    document.getElementById("sbCharForm")?.classList.add("hidden");
+  });
+
+  document.querySelectorAll("#sbChatPromptChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById("sbChatInput");
+      if (inp) inp.value = btn.dataset.sbprompt || "";
+      sendStoryboardChat(btn.dataset.sbprompt || "");
+    });
+  });
+
+  document.getElementById("sbSendChatBtn")?.addEventListener("click", () => {
+    const inp = document.getElementById("sbChatInput");
+    const val = inp?.value?.trim() || "";
+    if (!val) return;
+    if (inp) inp.value = "";
+    sendStoryboardChat(val);
+  });
+
+  document.getElementById("sbAddSceneBtn")?.addEventListener("click", () => {
+    const scenes = state.storyboard.scenes || [];
+    scenes.push({
+      id: `scene-${scenes.length + 1}`,
+      speakerName: state.customCharacters?.[0]?.name || "Alex",
+      dialogue: "New animated line goes here!",
+      visualPrompt: "bright illustrated 2D studio background",
+      emotion: "talking",
+      gesture: "point",
+      motion: "zoom-in",
+      transition: "slide",
+      sfx: "whoosh",
+    });
+    state.storyboard.scenes = scenes;
+    renderSbScenes();
+  });
+
+  document.getElementById("sbSaveDraftBtn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      await saveStoryboardToRepo("draft");
+      showToast("Storyboard draft saved!", "success");
+    } catch (err) {
+      showToast(`Save failed: ${err.message}`, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("sbRenderVideoBtn")?.addEventListener("click", async (e) => {
+    if (!requireAuth()) return;
+    if (!state.storyboard?.scenes?.length) {
+      showToast("Add at least one scene before rendering.", "error");
+      return;
+    }
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const saved = await saveStoryboardToRepo("queued");
+      if (!saved) return;
+      const ok = await triggerWorkflow({
+        action: "render-storyboard",
+        storyboard_id: saved.id,
+      });
+      if (ok) {
+        addActiveTrack({
+          id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          action: "render-storyboard",
+          format: "cartoon",
+          title: `Storyboard · ${saved.title}`,
+          streamerName: `${saved.scenes.length} Scenes`,
+          proposalId: "",
+          dispatchedAtMs: Date.now(),
+          matchedRunId: null,
+          status: "dispatching",
+          youtubeUrl: "",
+          completedAtMs: null,
+        });
+        navigateTo("tracker");
+        renderTracker();
+        updateLiveClocks();
+        showToast("Storyboard sent to cloud renderer!", "success");
+        setTimeout(refreshAll, 2500);
+      }
+    } catch (err) {
+      showToast(`Render launch failed: ${err.message}`, "error");
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   document.getElementById("clearQueueBtn")?.addEventListener("click", (e) => {
@@ -2888,6 +3419,7 @@ async function init() {
   renderStreamerPicker();
   renderRankingTopicPicker();
   renderCartoonStudio();
+  renderStoryboardPage();
   bindEvents();
 
   const rawHash = window.location.hash || "";

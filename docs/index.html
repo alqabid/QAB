@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -42,6 +42,7 @@
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
             <button type="button" class="nav-btn" data-nav="create">Shorts</button>
             <button type="button" class="nav-btn nav-btn-cartoon" data-nav="cartoon">Cartoon</button>
+            <button type="button" class="nav-btn" data-nav="storyboard">Storyboard</button>
             <button type="button" class="nav-btn" data-nav="approvals">
               Queue
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
@@ -148,6 +149,9 @@
                 <button type="button" class="pill-btn pill-cartoon" data-nav="cartoon">
                   2D Cartoon Studio
                 </button>
+                <button type="button" class="pill-btn pill-outline" data-nav="storyboard">
+                  Script &amp; Storyboard ★
+                </button>
               </div>
               <button type="button" class="text-link-cta" data-nav="approvals">
                 Review queue
@@ -174,10 +178,10 @@
           </div>
 
           <div class="home-caps">
-            <span class="home-cap-pill">Auto Face-Track + Kokoro VO</span>
-            <span class="home-cap-pill">Adult 2D Caricature + Rhubarb Lip-Sync</span>
-            <span class="home-cap-pill">1 Link → Top 3 Heatmap Clips</span>
-            <span class="home-cap-pill">Auto Self-Heal Cloud CI</span>
+            <span class="home-cap-pill">Hugging Face FLUX + EchoMimic</span>
+            <span class="home-cap-pill">AI Script &amp; Storyboard Chat</span>
+            <span class="home-cap-pill">Custom Character Roster</span>
+            <span class="home-cap-pill">@remotion/transitions Engine</span>
           </div>
         </main>
 
@@ -464,6 +468,124 @@
           </div>
         </section>
 
+        <!-- PAGE 2C: AI SCRIPT & STORYBOARD STUDIO -->
+        <section id="page-storyboard" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Script &amp; Storyboard Studio</h2>
+              <p class="page-desc">
+                Write or chat your story idea — generate animated scenes, assign your custom characters &amp; neural voices, pick camera motions and transitions, then render in 1080×1920.
+              </p>
+            </div>
+            <button type="button" class="pill-btn pill-soft page-head-link" data-nav="cartoon">
+              2D Clip Cartoon →
+            </button>
+          </div>
+
+          <div class="sb-layout">
+            <!-- Left Column: Custom Characters + AI Script Chat -->
+            <div style="display:flex; flex-direction:column; gap:14px">
+              <div class="sb-panel">
+                <div class="streamer-picker-head" style="margin-bottom:0">
+                  <div>
+                    <span class="streamer-picker-title">My Characters</span>
+                    <span class="streamer-picker-hint">Saved characters are reused across scenes &amp; AI art</span>
+                  </div>
+                  <button id="sbToggleCharFormBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">
+                    + Add Character
+                  </button>
+                </div>
+                <div id="sbCharList" class="sb-char-grid"></div>
+                <div id="sbCharForm" class="sb-char-form hidden">
+                  <input id="sbCharNameInput" type="text" class="sb-mini-input" placeholder="Character name (e.g. Kai, Nova)" />
+                  <input id="sbCharDescInput" type="text" class="sb-mini-input" placeholder="Visual look for AI art (e.g. young man in red puffer jacket, curly hair)" />
+                  <div class="sb-scene-grid">
+                    <select id="sbCharVoiceSelect" class="sb-mini-input">
+                      <option value="am_michael">Voice: Michael (Energetic Male)</option>
+                      <option value="am_adam">Voice: Adam (Deep Male)</option>
+                      <option value="bm_george">Voice: George (British Host)</option>
+                      <option value="af_heart">Voice: Heart (Expressive Female)</option>
+                      <option value="af_bella">Voice: Bella (Warm Female)</option>
+                    </select>
+                    <input id="sbCharImgInput" type="url" class="sb-mini-input" placeholder="Optional character image URL" />
+                  </div>
+                  <div style="display:flex; gap:8px; justify-content:flex-end">
+                    <button id="sbCancelCharBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">Cancel</button>
+                    <button id="sbSaveCharBtn" type="button" class="pill-btn pill-dark" style="padding:6px 14px; font-size:12px">Save Character</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sb-panel">
+                <div class="streamer-picker-head" style="margin-bottom:0">
+                  <span class="streamer-picker-title">AI Script &amp; Storyboard Chat</span>
+                  <span class="streamer-picker-hint">Powered by free Hugging Face / Groq / OpenRouter / Gemini models</span>
+                </div>
+                <div class="streamer-chips" id="sbChatPromptChips">
+                  <button type="button" class="streamer-chip" data-sbprompt="Two friends argue because an AI robot started making pancakes at 3AM">3AM AI Robot Comedy</button>
+                  <button type="button" class="streamer-chip" data-sbprompt="A basketball rookie claims he has all the answers while his veteran teammate stares in disbelief">Arena Locker Room Skit</button>
+                  <button type="button" class="streamer-chip" data-sbprompt="Mystery late-night podcast where the guest accidentally reveals a wild secret live on air">Podcast Secret Twist</button>
+                </div>
+                <div id="sbChatLog" class="sb-chat-log"></div>
+                <div id="sbChatLoader" class="sb-chat-loader hidden">
+                  <span class="typing-dots"><span></span><span></span><span></span></span>
+                  <span id="sbChatLoaderText">Writing script → Designing scenes → Assigning voices &amp; transitions…</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:flex-end">
+                  <textarea
+                    id="sbChatInput"
+                    class="sb-mini-input"
+                    rows="2"
+                    placeholder="Write an idea or paste dialogue lines (e.g. 'Alex: Wait what? / Sam: Watch this!')…"
+                  ></textarea>
+                  <button id="sbSendChatBtn" type="button" class="pill-btn pill-cartoon" style="padding:10px 16px; white-space:nowrap">
+                    Generate
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Visual Storyboard Editor -->
+            <div class="sb-panel">
+              <div class="streamer-picker-head" style="margin-bottom:0">
+                <div>
+                  <span class="streamer-picker-title">Visual Storyboard Timeline</span>
+                  <span id="sbRuntimeBadge" class="streamer-picker-hint">0 scenes · ~0s</span>
+                </div>
+                <button id="sbAddSceneBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">
+                  + Add Scene
+                </button>
+              </div>
+
+              <div class="sb-scene-grid">
+                <input id="sbTitleInput" type="text" class="sb-mini-input" placeholder="Short title…" value="My Animated Story" />
+                <select id="sbStyleSelect" class="sb-mini-input">
+                  <option value="saturday-2d">Style: 2D Illustrated Show (FLUX Art)</option>
+                  <option value="comic-book">Style: Comic Book Halftone</option>
+                  <option value="anime-2d">Style: Anime 2D</option>
+                  <option value="neural-anime">Style: Painted Anime Set</option>
+                </select>
+              </div>
+
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); cursor:pointer">
+                <input id="sbHfMotionChk" type="checkbox" />
+                Enable Hugging Face EchoMimic portrait motion when public Space is available
+              </label>
+
+              <div id="sbSceneList" class="sb-scene-list"></div>
+
+              <div class="action-bar" style="margin-top:4px; justify-content:space-between">
+                <button id="sbSaveDraftBtn" type="button" class="pill-btn pill-outline">
+                  Save Draft
+                </button>
+                <button id="sbRenderVideoBtn" type="button" class="pill-btn pill-cartoon">
+                  Render &amp; Generate Video →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- PAGE 3: QUEUE (APPROVALS) -->
         <section id="page-approvals" class="page">
           <div class="page-head">
@@ -545,6 +667,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5L18.2 21 12 16.5 5.8 21l2.4-7.1L2 9.4h7.6z"></path></svg>
         <span>Cartoon</span>
       </button>
+      <button type="button" class="nav-btn" data-nav="storyboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="8" y1="4" x2="8" y2="20"></line></svg>
+        <span>Story</span>
+      </button>
       <button type="button" class="nav-btn" data-nav="approvals">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         <span>Queue</span>
@@ -607,6 +733,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=13"></script>
+    <script src="app.js?v=14"></script>
   </body>
 </html>
