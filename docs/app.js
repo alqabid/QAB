@@ -637,7 +637,7 @@ function renderTracker() {
 
   const track = state.activeTrack;
   const matchedRun = getMatchedTrackRun();
-  const displayRun = matchedRun || state.activeRun || (!track ? state.runs[0] : null);
+  const displayRun = matchedRun || state.activeRun;
 
   if (!track && !displayRun) {
     body.innerHTML = `
@@ -915,8 +915,9 @@ function renderTracker() {
   });
   document.getElementById("trackerDismissBtn")?.addEventListener("click", () => {
     saveActiveTrack(null);
-    renderTracker();
     updateLiveClocks();
+    renderTracker();
+    navigateTo("home");
   });
 }
 
