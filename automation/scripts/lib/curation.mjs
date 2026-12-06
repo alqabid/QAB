@@ -43,8 +43,14 @@ const TITLE_STOPWORDS = new Set([
 ]);
 
 export function normalizeSourceUrl(url) {
-  return String(url || "")
-    .trim()
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  // Preserve exact YouTube video ID (case-sensitive!) instead of stripping ?v=... into "youtube.com/watch"
+  const ytMatch = /(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/.exec(raw);
+  if (ytMatch) {
+    return `youtube:${ytMatch[1]}`;
+  }
+  return raw
     .split("?")[0]
     .replace(/\/+$/, "")
     .toLowerCase();
@@ -95,6 +101,8 @@ export function buildSeenTracker(processedClips = [], existingProposals = []) {
   };
 
   for (const entry of processedClips || []) {
+    const st = String(entry?.status || "").toUpperCase();
+    if (st === "SKIPPED_DOWNLOAD_ERROR" || st === "SKIPPED_PROCESS_ERROR") continue;
     indexRecord(entry);
   }
 

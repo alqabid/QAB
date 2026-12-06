@@ -409,8 +409,8 @@ async function main() {
 
     const existingProposals = loadProposals();
     const seenTracker = buildSeenTracker(
-      isDemo ? [] : loadProcessedClips(),
-      isDemo ? [] : existingProposals
+      isDemo || targetYoutubeUrl ? [] : loadProcessedClips(),
+      isDemo || targetYoutubeUrl ? [] : existingProposals
     );
 
     const desiredFormats =

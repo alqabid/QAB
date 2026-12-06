@@ -1468,8 +1468,8 @@ async function main() {
 
     const calendarRows = loadCalendarRows();
     const seenTracker = buildSeenTracker(
-      isDemo ? [] : loadProcessedClips(),
-      isDemo ? [] : loadProposals()
+      isDemo || targetYoutubeUrl ? [] : loadProcessedClips(),
+      isDemo || targetYoutubeUrl ? [] : loadProposals()
     );
     const inRunFormats = [];
     const preparedPool = [];
