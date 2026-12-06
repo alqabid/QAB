@@ -55,6 +55,7 @@ import {
 import { renderShortProject } from "./render-short.mjs";
 import { renderShortThumbnail } from "./thumbnail.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
+import { buildCartoonProduction, parseCartoonConfig } from "./cartoon.mjs";
 
 const FPS = 30;
 const MAX_SHORT_FRAMES = 58 * FPS;
@@ -68,6 +69,7 @@ const proposalFlag = argv.find((a) => a.startsWith("--proposal-id="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
 const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
+const cartoonConfigFlag = argv.find((a) => a.startsWith("--cartoon-config="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
@@ -77,6 +79,9 @@ const targetYoutubeUrl = (
 const rankingTopic = (
   rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
 ).trim();
+const incomingCartoonConfig = parseCartoonConfig(
+  cartoonConfigFlag ? cartoonConfigFlag.split("=").slice(1).join("=") : process.env.CARTOON_CONFIG || ""
+);
 const proposalIdArg = (
   proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
 ).trim();
@@ -89,7 +94,7 @@ const requestedFormatRaw = (
 )
   .trim()
   .toLowerCase();
-const requestedFormat = ["auto", "clip", "comparison", "news", "ranking"].includes(
+const requestedFormat = ["auto", "clip", "comparison", "news", "ranking", "cartoon"].includes(
   requestedFormatRaw
 )
   ? requestedFormatRaw
@@ -627,6 +632,108 @@ async function buildClipJob(
   };
 }
 
+async function buildCartoonJob(
+  prepared,
+  tempRoot,
+  planOverrides = null,
+  cartoonConfig = null,
+  secondaryPrepared = null
+) {
+  const {
+    candidate,
+    compatPath,
+    transcript,
+    volume,
+    durationSec,
+    zoomPulses,
+    curation,
+    streamLayout,
+  } = prepared;
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const streamerSlug = toKebab(candidate.streamerName);
+  const titleSlug = isDemo
+    ? "demo-cartoon-test"
+    : toKebab(candidate.title).split("-").slice(0, 4).join("-") || "3d-cartoon";
+  const projectId = `${dateStr}_${streamerSlug}_${titleSlug}-cartoon`;
+  const workDir = path.join(tempRoot, projectId);
+  fs.mkdirSync(workDir, { recursive: true });
+
+  console.log("[AUTOPILOT] Directing 3D CARTOON Short...");
+  const direction = await directShort(candidate, transcript, workDir, volume, {
+    planOverrides,
+    skipVoSynthesis: true,
+    gameName: streamLayout?.gameName || candidate.gameName || "",
+  });
+
+  const effectiveTargetSec = Math.max(
+    0,
+    Math.min(45, Number(planOverrides?.targetDurationSec || overrideDurationSec || 0) || 0)
+  );
+  const maxWinSec = effectiveTargetSec >= 12 ? effectiveTargetSec : 34;
+  const windowsA = sanitizeHighlightWindows(
+    planOverrides?.highlightWindows || curation?.highlightWindows,
+    durationSec,
+    maxWinSec
+  );
+  const startSec = windowsA[0]?.startSec ?? 0;
+  const rawDur = (windowsA[0]?.endSec ?? Math.min(durationSec, maxWinSec)) - startSec;
+  const clipDurSec = Math.min(45, Math.max(isDemo ? 6 : 10, rawDur));
+  const totalDurationFrames = Math.round(clipDurSec * FPS);
+
+  const cartoonProd = await buildCartoonProduction({
+    projectId,
+    videoPath: compatPath,
+    secondaryVideoPath: secondaryPrepared?.compatPath || null,
+    startSec,
+    durationSec: clipDurSec,
+    transcript,
+    zoomPulses,
+    candidate,
+    secondaryCandidate: secondaryPrepared?.candidate || null,
+    cartoonConfig: cartoonConfig || incomingCartoonConfig,
+    workDir,
+    isDemo,
+  });
+
+  const startMs = startSec * 1000;
+  const endMs = startMs + clipDurSec * 1000;
+  const startFrameOffset = Math.round(startSec * FPS);
+  const shiftedCaptions = shiftAndTrimCaptions(direction.captions, startMs, endMs);
+  const shiftedPulses = shiftAndTrimPulses(zoomPulses, startFrameOffset, totalDurationFrames);
+  const whooshFrames = (cartoonProd.cartoonScene?.beats || [])
+    .slice(1)
+    .map((b) => b.startFrame);
+
+  return {
+    projectId,
+    format: "cartoon",
+    formatLabel: "Short · 3D Cartoon",
+    candidate,
+    secondaryCandidate: secondaryPrepared?.candidate || null,
+    secondaryVideoPath: null,
+    secondaryZoomPulses: [],
+    videoPathForThumb: compatPath,
+    zoomPulsesForThumb: shiftedPulses,
+    extraClipIds: secondaryPrepared?.candidate?.clipId ? [secondaryPrepared.candidate.clipId] : [],
+    extraClips: secondaryPrepared?.candidate ? [secondaryPrepared.candidate] : [],
+    direction,
+    mediaFiles: {
+      "source.mp4": compatPath,
+      ...cartoonProd.mediaFiles,
+    },
+    segments: [],
+    captions: shiftedCaptions,
+    whooshFrames,
+    musicSrc: direction.musicTrack,
+    musicBaseVolume: 0.05,
+    sourceTranscriptText: `${transcript.fullTranscript || ""} ${secondaryPrepared?.transcript?.fullTranscript || ""}`.trim(),
+    totalDurationFrames,
+    cartoonScene: cartoonProd.cartoonScene,
+    cartoonThumbAssets: cartoonProd.thumbAssets,
+    cartoonConfig: cartoonProd.cartoonConfig,
+  };
+}
+
 function resolveComparisonWindow(durationSec, zoomPulses, highlightWindows, maxPerClipSec) {
   const firstWin = Array.isArray(highlightWindows) && highlightWindows[0];
   if (firstWin && Number.isFinite(firstWin.startSec) && Number.isFinite(firstWin.endSec)) {
@@ -1128,6 +1235,41 @@ async function buildJobFromProposal(proposal, tempRoot) {
     mergedPlan.targetDurationSec = Number(proposal.plan.selectedDurationSec);
   }
 
+  const effectiveCartoon = incomingCartoonConfig.enabled
+    ? incomingCartoonConfig
+    : proposal.format === "cartoon"
+      ? parseCartoonConfig({ enabled: true, ...(proposal.cartoonConfig || {}) })
+      : null;
+
+  if (effectiveCartoon?.enabled) {
+    const primarySourceCand =
+      proposal.format === "news" &&
+      Array.isArray(proposal.brollCandidates) &&
+      proposal.brollCandidates[0]
+        ? proposal.brollCandidates[0]
+        : proposal.candidate;
+    const secondarySourceCand =
+      proposal.secondaryCandidate || proposal.rankingExtraCandidates?.[0] || null;
+
+    const [prep, secondaryPrep] = await Promise.all([
+      prepareAudibleClip(primarySourceCand, tempRoot, "prop-cartoon", {
+        skipInterestFilter: true,
+      }),
+      secondarySourceCand
+        ? prepareAudibleClip(secondarySourceCand, tempRoot, "prop-cartoon-b", {
+            skipInterestFilter: true,
+          }).catch((err) => {
+            console.warn(`[AUTOPILOT] Optional secondary cartoon character skipped (${err.message})`);
+            return null;
+          })
+        : Promise.resolve(null),
+    ]);
+    if (!prep) {
+      throw new Error(`Cartoon proposal ${proposal.id} clip did not pass audio/speech check.`);
+    }
+    return buildCartoonJob(prep, tempRoot, mergedPlan, effectiveCartoon, secondaryPrep);
+  }
+
   if (proposal.format === "news") {
     let brollSources = filterStrictlyMatchingBroll(
       proposal.candidate,
@@ -1376,11 +1518,13 @@ async function main() {
         job = await buildJobFromProposal(approvedProposal, tempRoot);
       } else {
         const targetFormat =
-          requestedFormat === "ranking"
-            ? "ranking"
-            : targetYoutubeUrl
-              ? "clip"
-              : chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
+          requestedFormat === "cartoon" || incomingCartoonConfig.enabled
+            ? "cartoon"
+            : requestedFormat === "ranking"
+              ? "ranking"
+              : targetYoutubeUrl
+                ? "clip"
+                : chooseNextFormat(requestedFormat, calendarRows, inRunFormats);
 
         if (targetFormat === "news") {
           while (newsIndex < newsCandidates.length) {
@@ -1391,7 +1535,23 @@ async function main() {
               break;
             }
           }
-          if (!job) {
+          if (!job && targetFormat === "cartoon") {
+          const unused = preparedPool.filter(
+            (p) => !consumedClipIds.has(p.candidate.clipId)
+          );
+          const prep = unused[0] || (await nextAudibleClip());
+          if (!prep) {
+            console.log("[AUTOPILOT] No passing clip ready for 3D CARTOON.");
+            break;
+          }
+          consumedClipIds.add(prep.candidate.clipId);
+          const effectiveCartoon = incomingCartoonConfig.enabled
+            ? incomingCartoonConfig
+            : parseCartoonConfig({ enabled: true });
+          job = await buildCartoonJob(prep, tempRoot, null, effectiveCartoon);
+        }
+
+        if (!job) {
             console.log("[AUTOPILOT] No fresh news + authentic matching B-roll ready; falling back to CLIP format.");
           }
         }
@@ -1485,6 +1645,22 @@ async function main() {
           }
         }
 
+        if (!job && targetFormat === "cartoon") {
+          const unused = preparedPool.filter(
+            (p) => !consumedClipIds.has(p.candidate.clipId)
+          );
+          const prep = unused[0] || (await nextAudibleClip());
+          if (!prep) {
+            console.log("[AUTOPILOT] No passing clip ready for 3D CARTOON.");
+            break;
+          }
+          consumedClipIds.add(prep.candidate.clipId);
+          const effectiveCartoon = incomingCartoonConfig.enabled
+            ? incomingCartoonConfig
+            : parseCartoonConfig({ enabled: true });
+          job = await buildCartoonJob(prep, tempRoot, null, effectiveCartoon);
+        }
+
         if (!job) {
           const unused = preparedPool.filter(
             (p) => !consumedClipIds.has(p.candidate.clipId)
@@ -1534,6 +1710,7 @@ async function main() {
           zoomPulses: job.zoomPulsesForThumb,
           rankingTitle: job.rankingTitle,
           rankingItems: job.rankingItems,
+          cartoonScene: job.cartoonScene,
         }),
         renderShortThumbnail({
           projectId: job.projectId,
@@ -1546,6 +1723,7 @@ async function main() {
           candidate: job.candidate,
           secondaryCandidate: job.secondaryCandidate,
           direction: job.direction,
+          cartoonThumbAssets: job.cartoonThumbAssets || null,
         }),
       ]);
 

@@ -22,9 +22,76 @@ export interface ZoomPulse {
 
 export type StreamPlatform = "TWITCH" | "KICK" | "YOUTUBE" | "NEWS";
 export type ShortTemplate = "split" | "irl";
-export type ShortFormat = "clip" | "comparison" | "news" | "ranking";
+export type ShortFormat = "clip" | "comparison" | "news" | "ranking" | "cartoon";
 export type SegmentLayout = "full" | "split" | "dual-split";
 export type SegmentKind = "vo-intro" | "clip" | "vo-bridge" | "vo-outro" | "news-broll";
+
+export type CartoonArtStyle =
+  | "pixar-3d"
+  | "spiderverse-3d"
+  | "clay-3d"
+  | "anime-3d"
+  | "vinyl-toy-3d";
+
+export type CartoonBgPreset =
+  | "match-video"
+  | "gaming-studio"
+  | "podcast-desk"
+  | "city-street"
+  | "boxing-ring"
+  | "space-station"
+  | "custom";
+
+export type CartoonCastMode =
+  | "likeness"
+  | "street-animals"
+  | "cyber-heroes"
+  | "chibi-toys"
+  | "custom";
+
+export type CartoonPoseKey = "talking" | "laughing" | "shocked";
+
+export type CartoonCameraShot =
+  | "wide-two-shot"
+  | "closeup-a"
+  | "closeup-b"
+  | "dutch-punchline"
+  | "reaction-split";
+
+export interface CartoonCharacterAsset {
+  id: "A" | "B";
+  name: string;
+  role?: string;
+  accentColor: string;
+  poses: {
+    talking: string;
+    laughing: string;
+    shocked: string;
+  };
+}
+
+export interface CartoonBeat {
+  startFrame: number;
+  endFrame: number;
+  activeSpeaker: "A" | "B" | "BOTH";
+  poseA: CartoonPoseKey;
+  poseB?: CartoonPoseKey;
+  cameraShot: CartoonCameraShot;
+  reactionTag?: string;
+}
+
+export interface CartoonSceneData {
+  style: CartoonArtStyle;
+  bgPreset: CartoonBgPreset;
+  castMode: CartoonCastMode;
+  bgImageSrc: string;
+  audioSrc: string;
+  audioStartFromFrame: number;
+  characters: CartoonCharacterAsset[];
+  beats: CartoonBeat[];
+  audioEnvelope: number[];
+  styleBadge?: string;
+}
 
 export type TimelineSegment = {
   id: string;
@@ -75,6 +142,7 @@ export type ShortJobProps = {
   globalCaptions?: CaptionPage[];
   rankingTitle?: string;
   rankingItems?: Array<{ rank: number; label: string }>;
+  cartoonScene?: CartoonSceneData;
 };
 
 export type ThumbHeadlineWord = {

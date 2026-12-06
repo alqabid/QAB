@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="logo.png?v=10" />
+    <link rel="icon" type="image/png" href="logo.png?v=11" />
     <script>
       (function () {
         try {
@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -41,6 +41,7 @@
           <nav class="nav-links" aria-label="Primary">
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
             <button type="button" class="nav-btn" data-nav="create">Create</button>
+            <button type="button" class="nav-btn nav-btn-cartoon" data-nav="cartoon">3D Cartoon</button>
             <button type="button" class="nav-btn" data-nav="approvals">
               Queue
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
@@ -140,9 +141,14 @@
             </p>
 
             <div class="hero-cta-stack">
-              <button type="button" class="pill-btn pill-dark" data-nav="create">
-                Create a Short
-              </button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center">
+                <button type="button" class="pill-btn pill-dark" data-nav="create">
+                  Create a Short
+                </button>
+                <button type="button" class="pill-btn pill-cartoon" data-nav="cartoon">
+                  3D Cartoon Studio
+                </button>
+              </div>
               <button type="button" class="text-link-cta" data-nav="approvals">
                 Review queue
               </button>
@@ -305,6 +311,93 @@
           </div>
         </section>
 
+        <!-- PAGE 2B: 3D CARTOON STUDIO -->
+        <section id="page-cartoon" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">3D Cartoon Studio</h2>
+              <p class="page-desc">
+                Paste any YouTube link or pick a streamer — we clip the funniest part, swap the people into expressive 3D cartoon characters matching their look, and drop them into a 3D cartoon world.
+              </p>
+            </div>
+          </div>
+
+          <div class="streamer-picker">
+            <div class="streamer-picker-head">
+              <span class="streamer-picker-title">1. Paste Any YouTube Link (Recommended)</span>
+              <span class="streamer-picker-hint">Finds the funniest moment automatically &amp; turns the people into 3D cartoons</span>
+            </div>
+            <input
+              id="cartoonYoutubeUrlInput"
+              type="url"
+              class="field-input streamer-input"
+              placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div id="cartoonYoutubePreviewCard" class="yt-preview-card hidden"></div>
+
+            <div class="streamer-picker-head" style="margin-top:6px">
+              <span class="streamer-picker-title">Or Pick a Streamer Instead</span>
+              <span class="streamer-picker-hint">Optional — leaves YouTube link blank and scouts clips</span>
+            </div>
+            <div id="cartoonStreamerChips" class="streamer-chips"></div>
+            <input
+              id="cartoonCustomStreamerInput"
+              type="text"
+              class="field-input streamer-input"
+              placeholder="Or type any Twitch / YouTube handle (e.g. @kaicenat)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="streamer-picker">
+            <div class="streamer-picker-head">
+              <span class="streamer-picker-title">2. Choose 3D Cartoon Art Style</span>
+              <span class="streamer-picker-hint">Unique cinema-grade look</span>
+            </div>
+            <div id="cartoonStyleGrid" class="cartoon-style-grid"></div>
+          </div>
+
+          <div class="streamer-picker">
+            <div class="streamer-picker-head">
+              <span class="streamer-picker-title">3. Characters</span>
+              <span class="streamer-picker-hint">Defaults to 3D cartoon characters looking just like the real people in the video</span>
+            </div>
+            <div id="cartoonCastChips" class="streamer-chips"></div>
+            <input
+              id="cartoonCustomCharInput"
+              type="text"
+              class="field-input streamer-input hidden"
+              placeholder="Describe custom cartoon characters (e.g. cool 3D sneakerhead pandas with chains)"
+              autocomplete="off"
+            />
+
+            <div class="streamer-picker-head" style="margin-top:6px">
+              <span class="streamer-picker-title">4. 3D Cartoon Background</span>
+              <span class="streamer-picker-hint">Turns the clip's real room into 3D, or teleports them into a brand new 3D world</span>
+            </div>
+            <div id="cartoonBgChips" class="streamer-chips"></div>
+            <input
+              id="cartoonCustomBgInput"
+              type="text"
+              class="field-input streamer-input hidden"
+              placeholder="Describe custom 3D cartoon world (e.g. neon futuristic rooftop diner at night)"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="action-bar" style="margin-top:16px">
+            <button id="cartoonQueueBtn" type="button" class="pill-btn pill-cartoon">
+              Find Funny Clip &amp; Queue Cartoon (~55s)
+            </button>
+            <button id="cartoonPublishBtn" type="button" class="pill-btn pill-dark">
+              Create &amp; Publish Cartoon Now
+            </button>
+          </div>
+        </section>
+
         <!-- PAGE 3: QUEUE (APPROVALS) -->
         <section id="page-approvals" class="page">
           <div class="page-head">
@@ -382,6 +475,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         <span>Create</span>
       </button>
+      <button type="button" class="nav-btn nav-btn-cartoon" data-nav="cartoon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5L18.2 21 12 16.5 5.8 21l2.4-7.1L2 9.4h7.6z"></path></svg>
+        <span>Cartoon</span>
+      </button>
       <button type="button" class="nav-btn" data-nav="approvals">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         <span>Queue</span>
@@ -444,6 +541,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
   </body>
 </html>

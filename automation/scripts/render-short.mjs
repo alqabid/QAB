@@ -35,6 +35,7 @@ export async function renderShortProject({
   zoomPulses = [],
   rankingTitle = "",
   rankingItems = [],
+  cartoonScene = undefined,
 }) {
   const fps = 30;
   const durationInFrames = Math.min(58 * fps, Math.max(4 * fps, Math.round(totalDurationFrames)));
@@ -93,6 +94,7 @@ export async function renderShortProject({
     globalCaptions,
     rankingTitle,
     rankingItems,
+    cartoonScene,
   };
 
   const composition = await selectComposition({

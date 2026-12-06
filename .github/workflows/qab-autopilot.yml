@@ -30,6 +30,12 @@ on:
           - comparison
           - news
           - ranking
+          - cartoon
+      cartoon_config:
+        description: "Optional JSON 3D cartoon studio settings"
+        required: false
+        default: ""
+        type: string
       ranking_topic:
         description: "Optional ranking theme (e.g. Funny Moments, Awkward Moments, Fashion, Games, Girls)"
         required: false
@@ -155,15 +161,6 @@ jobs:
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
-          CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
-          CANVA_TOKEN_JSON: ${{ secrets.CANVA_TOKEN_JSON }}
-          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
-          CANVA_BRAND_TEMPLATE_ID: ${{ vars.CANVA_BRAND_TEMPLATE_ID || '' }}
-          CANVA_TEMPLATE_ID_CLIP: ${{ vars.CANVA_TEMPLATE_ID_CLIP || '' }}
-          CANVA_TEMPLATE_ID_RANKING: ${{ vars.CANVA_TEMPLATE_ID_RANKING || '' }}
-          CANVA_TEMPLATE_ID_COMPARISON: ${{ vars.CANVA_TEMPLATE_ID_COMPARISON || '' }}
-          CANVA_TEMPLATE_ID_NEWS: ${{ vars.CANVA_TEMPLATE_ID_NEWS || '' }}
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
@@ -174,6 +171,7 @@ jobs:
           RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
           TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
+          CARTOON_CONFIG: ${{ inputs.cartoon_config || '' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
@@ -225,15 +223,6 @@ jobs:
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
-          CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
-          CANVA_TOKEN_JSON: ${{ secrets.CANVA_TOKEN_JSON }}
-          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
-          CANVA_BRAND_TEMPLATE_ID: ${{ vars.CANVA_BRAND_TEMPLATE_ID || '' }}
-          CANVA_TEMPLATE_ID_CLIP: ${{ vars.CANVA_TEMPLATE_ID_CLIP || '' }}
-          CANVA_TEMPLATE_ID_RANKING: ${{ vars.CANVA_TEMPLATE_ID_RANKING || '' }}
-          CANVA_TEMPLATE_ID_COMPARISON: ${{ vars.CANVA_TEMPLATE_ID_COMPARISON || '' }}
-          CANVA_TEMPLATE_ID_NEWS: ${{ vars.CANVA_TEMPLATE_ID_NEWS || '' }}
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
@@ -244,6 +233,7 @@ jobs:
           RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
           TARGET_YOUTUBE_URL: ${{ inputs.youtube_url || '' }}
+          CARTOON_CONFIG: ${{ inputs.cartoon_config || '' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}

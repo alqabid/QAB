@@ -24,6 +24,7 @@ import {
 } from "./lib/curation.mjs";
 import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
 import { syncChannelInsights } from "./analytics-sync.mjs";
+import { parseCartoonConfig } from "./cartoon.mjs";
 
 function buildDurationOptions(format, clipDurationsSec = []) {
   const validDurs = clipDurationsSec.filter((d) => Number.isFinite(d) && d > 0);
@@ -85,6 +86,7 @@ const countFlag = argv.find((a) => a.startsWith("--count="));
 const streamerFlag = argv.find((a) => a.startsWith("--streamer="));
 const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
+const cartoonConfigFlag = argv.find((a) => a.startsWith("--cartoon-config="));
 const targetStreamers = parseTargetStreamers(
   streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
 );
@@ -94,13 +96,16 @@ const targetYoutubeUrl = (
 const rankingTopic = (
   rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
 ).trim();
+const incomingCartoonConfig = parseCartoonConfig(
+  cartoonConfigFlag ? cartoonConfigFlag.split("=").slice(1).join("=") : process.env.CARTOON_CONFIG || ""
+);
 
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
 )
   .trim()
   .toLowerCase();
-const requestedFormat = ["auto", "clip", "comparison", "news", "ranking"].includes(
+const requestedFormat = ["auto", "clip", "comparison", "news", "ranking", "cartoon"].includes(
   requestedFormatRaw
 )
   ? requestedFormatRaw
@@ -401,13 +406,15 @@ async function main() {
     );
 
     const desiredFormats =
-      requestedFormat === "ranking"
-        ? Array(Math.max(1, targetCount)).fill("ranking")
-        : targetYoutubeUrl
-          ? Array(Math.max(1, targetCount)).fill("clip")
-          : requestedFormat === "auto"
-            ? ["clip", "news", "comparison"]
-            : Array(targetCount).fill(requestedFormat);
+      requestedFormat === "cartoon" || incomingCartoonConfig.enabled
+        ? Array(Math.max(1, targetCount)).fill("cartoon")
+        : requestedFormat === "ranking"
+          ? Array(Math.max(1, targetCount)).fill("ranking")
+          : targetYoutubeUrl
+            ? Array(Math.max(1, targetCount)).fill("clip")
+            : requestedFormat === "auto"
+              ? ["clip", "news", "comparison"]
+              : Array(targetCount).fill(requestedFormat);
 
     const verifiedPool = [];
     const consumedClipIds = new Set();
@@ -729,7 +736,7 @@ async function main() {
         console.log("[PROPOSE] Fewer than 2 verified clips available for ranking slot.");
       }
 
-      if (fmt === "clip") {
+      if (fmt === "clip" || fmt === "cartoon") {
         let unused = getUnusedPool();
         while (unused.length === 0) {
           const next = await verifyNextFromCandidates();
@@ -743,14 +750,14 @@ async function main() {
         if (v) {
           consumedClipIds.add(v.candidate.clipId);
 
-          // Splice a second exciting moment from the same streamer/stream if current windows < 22s
+          // Splice a second exciting moment from the same streamer/stream if current windows < 22s (skip for cartoon remake)
           const primarySec = (v.curation?.highlightWindows || []).reduce(
             (acc, w) => acc + Math.max(0, w.endSec - w.startSec),
             0
           );
           let companionCandidates = [];
           let companionHighlightWindows = [];
-          if (!isDemo && primarySec < 22) {
+          if (fmt === "clip" && !isDemo && primarySec < 22) {
             const compCand = findSameStreamCompanion(v.candidate, clipCandidates, seenTracker);
             if (compCand) {
               seenTracker.add(compCand);
@@ -774,11 +781,18 @@ async function main() {
             v.volume,
             { skipVoSynthesis: true }
           );
+          const effectiveCartoonConfig =
+            fmt === "cartoon"
+              ? incomingCartoonConfig.enabled
+                ? incomingCartoonConfig
+                : parseCartoonConfig({ enabled: true })
+              : null;
           newProposals.push({
             id: makeProposalId(),
             createdAt: new Date().toISOString(),
             status: "PENDING",
-            format: "clip",
+            format: fmt,
+            ...(effectiveCartoonConfig ? { cartoonConfig: effectiveCartoonConfig } : {}),
             vibeCategory: v.curation?.vibeCategory || "comedy",
             streamerName: v.candidate.streamerName,
             secondaryStreamerName: null,

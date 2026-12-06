@@ -50,6 +50,7 @@ const KNOWN_USER_ISSUES = [
 ];
 
 const LOG_TAG_FILE_MAP = [
+  { tag: /\[CARTOON\]/i, file: "automation/scripts/cartoon.mjs" },
   { tag: /\[THUMB\]/i, file: "automation/scripts/thumbnail.mjs" },
   { tag: /\[RENDER\]|SymbolicateableError|localhost:3000|renderShortProject|selectComposition|renderMedia/i, file: "automation/scripts/render-short.mjs" },
   { tag: /\[SCOUT\]/i, file: "automation/scripts/scout.mjs" },

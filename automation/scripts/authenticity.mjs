@@ -272,6 +272,17 @@ export function assertJobAuthentic(job) {
     if (!dirCheck.ok) {
       throw new Error(`Authenticity check blocked RANKING: ${dirCheck.reasons.join("; ")}`);
     }
+  } else if (job.format === "cartoon") {
+    const allowed = [job.candidate.streamerName, job.secondaryCandidate?.streamerName].filter(Boolean);
+    const dirCheck = validateDirectionAuthenticity({
+      format: "clip",
+      allowedStreamers: allowed,
+      sourceText: `${job.candidate.title || ""} ${job.sourceTranscriptText || ""}`,
+      direction: job.direction || {},
+    });
+    if (!dirCheck.ok) {
+      throw new Error(`Authenticity check blocked CARTOON: ${dirCheck.reasons.join("; ")}`);
+    }
   } else {
     const allowed = [job.candidate.streamerName];
     const dirCheck = validateDirectionAuthenticity({

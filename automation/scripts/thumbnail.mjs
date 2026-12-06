@@ -20,7 +20,6 @@ import {
   normalizeThumbDesign,
   resolvePosterTheme,
 } from "./thumb-styles.mjs";
-import { isCanvaConfigured, renderThumbnailWithCanva } from "./lib/canva-connect.mjs";
 
 async function pickCandidateTimestamps(videoPath, zoomPulses) {
   const media = await probeMedia(videoPath);
@@ -744,6 +743,7 @@ export async function renderShortThumbnail({
   secondaryCandidate = null,
   direction,
   styleVariant: explicitVariant = null,
+  cartoonThumbAssets = null,
 }) {
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
@@ -777,122 +777,17 @@ export async function renderShortThumbnail({
     faceRefB,
   ];
 
-  const isVideoFrame3DBlue = design.posterTheme === "video-frame-3d-blue";
-  const hasDuo = Boolean(secondaryVideoPath && fs.existsSync(secondaryVideoPath));
-  const primaryExtract = await extractCleanSubjectPortrait(
-    videoPath,
-    zoomPulses,
-    candidate,
-    upperA,
-    faceRefA,
-    exportsDir,
-    !isVideoFrame3DBlue
+  const hasCartoonAssets = Boolean(
+    cartoonThumbAssets?.bgPath && fs.existsSync(cartoonThumbAssets.bgPath)
   );
-
-  if (hasDuo) {
-    await extractCleanSubjectPortrait(
-      secondaryVideoPath,
-      secondaryZoomPulses,
-      secondaryCandidate || candidate,
-      upperB,
-      faceRefB,
-      exportsDir,
-      !isVideoFrame3DBlue
-    );
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-i",
-      upperA,
-      "-i",
-      upperB,
-      "-filter_complex",
-      "[0:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[l];" +
-        "[1:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[r];" +
-        "[l][r]hstack=inputs=2[out]",
-      "-map",
-      "[out]",
-      "-frames:v",
-      "1",
-      "-q:v",
-      "2",
-      peakPath,
-    ]);
-  } else if (isVideoFrame3DBlue) {
-    const ssSec = Number.isFinite(primaryExtract?.chosenSec) ? primaryExtract.chosenSec : 1.5;
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-ss",
-      ssSec.toFixed(2),
-      "-i",
-      videoPath,
-      "-frames:v",
-      "1",
-      "-vf",
-      "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
-      "-q:v",
-      "2",
-      peakPath,
-    ]);
-  } else {
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-i",
-      upperA,
-      "-frames:v",
-      "1",
-      "-vf",
-      "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
-      "-q:v",
-      "2",
-      peakPath,
-    ]);
-  }
-
-  await applyDynamicPosterGrade(peakPath, gradedPath, design);
-
-  if (isCanvaConfigured(format)) {
-    try {
-      const canvaRes = await renderThumbnailWithCanva({
-        format,
-        projectId,
-        primaryImagePath: gradedPath,
-        secondaryImagePath: hasDuo ? upperB : null,
-        design,
-        direction,
-        candidate,
-        secondaryCandidate,
-        outputPath: finalThumbPath,
-      });
-      if (
-        canvaRes?.used &&
-        fs.existsSync(finalThumbPath) &&
-        fs.statSync(finalThumbPath).size > 5000
-      ) {
-        const stat = fs.statSync(finalThumbPath);
-        if (stat.size > 1_900_000) {
-          const compressedPath = path.join(exportsDir, `${projectId}_THUMB_COMP.jpg`);
-          await runCommand(ffmpegPath, [
-            "-y",
-            "-i",
-            finalThumbPath,
-            "-q:v",
-            "6",
-            compressedPath,
-          ]);
-          fs.renameSync(compressedPath, finalThumbPath);
-        }
-        for (const tmp of tempFiles) {
-          if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
-        }
-        console.log(`[THUMB][CANVA] Rendered live Canva thumbnail (${canvaRes.designId})`);
-        return finalThumbPath;
-      }
-    } catch (err) {
-      console.warn(
-        "[THUMB][CANVA] Live Canva render failed; falling back to local QabThumb renderer:",
-        err?.message || err
-      );
-    }
+  if (hasCartoonAssets && design.posterTheme === "video-frame-3d-blue") {
+    design = {
+      ...design,
+      posterTheme: "sunset-3d-gold",
+      primaryColor: "#FFB347",
+      secondaryColor: "#7C3AED",
+      accentColor: "#FFE600",
+    };
   }
 
   let chosenBgPath = gradedPath;
@@ -900,29 +795,115 @@ export async function renderShortThumbnail({
   let subjectAPath = null;
   let subjectBPath = null;
 
-  if (isVideoFrame3DBlue) {
-    design = {
-      ...design,
-      primaryColor: "#00E5FF",
-      secondaryColor: "#1D4ED8",
-      accentColor: "#38BDF8",
-    };
+  if (hasCartoonAssets) {
+    chosenBgPath = cartoonThumbAssets.bgPath;
+    subjectAPath =
+      cartoonThumbAssets.subjectAPath && fs.existsSync(cartoonThumbAssets.subjectAPath)
+        ? cartoonThumbAssets.subjectAPath
+        : null;
+    subjectBPath =
+      cartoonThumbAssets.subjectBPath && fs.existsSync(cartoonThumbAssets.subjectBPath)
+        ? cartoonThumbAssets.subjectBPath
+        : null;
+    bgMode = "3d-cartoon-poster";
   } else {
-    const cutoutAssets = await buildCutoutCompositorAssets({
-      upperBodyAPath: upperA,
-      upperBodyBPath: hasDuo ? upperB : null,
-      candidateA: candidate,
-      candidateB: hasDuo ? secondaryCandidate || candidate : null,
-      fallbackBgPath: gradedPath,
-      themeSpec,
+    const isVideoFrame3DBlue = design.posterTheme === "video-frame-3d-blue";
+    const hasDuo = Boolean(secondaryVideoPath && fs.existsSync(secondaryVideoPath));
+    const primaryExtract = await extractCleanSubjectPortrait(
+      videoPath,
+      zoomPulses,
+      candidate,
+      upperA,
+      faceRefA,
       exportsDir,
-      projectId,
-      tempFiles,
-    });
-    chosenBgPath = cutoutAssets.bgPath;
-    subjectAPath = cutoutAssets.subjectAPath;
-    subjectBPath = cutoutAssets.subjectBPath;
-    bgMode = cutoutAssets.mode;
+      !isVideoFrame3DBlue
+    );
+
+    if (hasDuo) {
+      await extractCleanSubjectPortrait(
+        secondaryVideoPath,
+        secondaryZoomPulses,
+        secondaryCandidate || candidate,
+        upperB,
+        faceRefB,
+        exportsDir,
+        !isVideoFrame3DBlue
+      );
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        upperA,
+        "-i",
+        upperB,
+        "-filter_complex",
+        "[0:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[l];" +
+          "[1:v]scale=540:1920:force_original_aspect_ratio=increase,crop=540:1920[r];" +
+          "[l][r]hstack=inputs=2[out]",
+        "-map",
+        "[out]",
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        peakPath,
+      ]);
+    } else if (isVideoFrame3DBlue) {
+      const ssSec = Number.isFinite(primaryExtract?.chosenSec) ? primaryExtract.chosenSec : 1.5;
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-ss",
+        ssSec.toFixed(2),
+        "-i",
+        videoPath,
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+        "-q:v",
+        "2",
+        peakPath,
+      ]);
+    } else {
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        upperA,
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+        "-q:v",
+        "2",
+        peakPath,
+      ]);
+    }
+
+    await applyDynamicPosterGrade(peakPath, gradedPath, design);
+
+    if (isVideoFrame3DBlue) {
+      design = {
+        ...design,
+        primaryColor: "#00E5FF",
+        secondaryColor: "#1D4ED8",
+        accentColor: "#38BDF8",
+      };
+    } else {
+      const cutoutAssets = await buildCutoutCompositorAssets({
+        upperBodyAPath: upperA,
+        upperBodyBPath: hasDuo ? upperB : null,
+        candidateA: candidate,
+        candidateB: hasDuo ? secondaryCandidate || candidate : null,
+        fallbackBgPath: gradedPath,
+        themeSpec,
+        exportsDir,
+        projectId,
+        tempFiles,
+      });
+      chosenBgPath = cutoutAssets.bgPath;
+      subjectAPath = cutoutAssets.subjectAPath;
+      subjectBPath = cutoutAssets.subjectBPath;
+      bgMode = cutoutAssets.mode;
+    }
   }
 
   console.log(

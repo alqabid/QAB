@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -32,6 +32,32 @@ const RANKING_TOPICS = [
   "Sports & Clutches",
 ];
 
+const CARTOON_STYLES = [
+  { id: "pixar-3d", label: "Pixar 3D", sub: "Expressive studio CGI, soft rim light" },
+  { id: "spiderverse-3d", label: "Spider-Verse 3D", sub: "Comic halftone 3D, bold punchy color" },
+  { id: "clay-3d", label: "Claymation 3D", sub: "Handcrafted Laika stop-motion feel" },
+  { id: "anime-3d", label: "Anime 3D", sub: "Cel-shaded 3D anime energy" },
+  { id: "vinyl-toy-3d", label: "Vinyl Toy 3D", sub: "Chunky collectible 3D figures" },
+];
+
+const CARTOON_CAST_MODES = [
+  { id: "likeness", label: "Match People in Video ★", shortLabel: "Match People ★" },
+  { id: "street-animals", label: "3D Street Animals", shortLabel: "Street Animals" },
+  { id: "cyber-heroes", label: "3D Cyber Heroes", shortLabel: "Cyber Heroes" },
+  { id: "chibi-toys", label: "3D Chibi Toys", shortLabel: "Chibi Toys" },
+  { id: "custom", label: "Custom Characters", shortLabel: "Custom" },
+];
+
+const CARTOON_BG_PRESETS = [
+  { id: "match-video", label: "Match Video Scene (3D) ★", shortLabel: "Match Scene ★" },
+  { id: "gaming-studio", label: "Neon Gaming Studio 3D", shortLabel: "Gaming Studio" },
+  { id: "podcast-desk", label: "Podcast Desk 3D", shortLabel: "Podcast Desk" },
+  { id: "city-street", label: "City Street 3D", shortLabel: "City Street" },
+  { id: "boxing-ring", label: "Boxing Ring 3D", shortLabel: "Boxing Ring" },
+  { id: "space-station", label: "Space Station 3D", shortLabel: "Space" },
+  { id: "custom", label: "Custom 3D World", shortLabel: "Custom" },
+];
+
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
@@ -40,6 +66,15 @@ const state = {
   selectedStreamers: [],
   customStreamer: "",
   youtubeUrl: "",
+  cartoonStyle: "pixar-3d",
+  cartoonCast: "likeness",
+  cartoonBg: "match-video",
+  cartoonCustomChar: "",
+  cartoonCustomBg: "",
+  cartoonYoutubeUrl: "",
+  cartoonSelectedStreamer: "",
+  cartoonCustomStreamer: "",
+  proposalCartoonOverrides: {},
   streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
   serverConfigured: true,
@@ -300,8 +335,16 @@ function formatDuration(ms) {
 
 function getExpectedStepDurations(action = "live", format = "clip") {
   const isPropose = action === "propose";
-  const isMulti = format === "ranking" || format === "comparison";
-  const defaultBuildSec = isPropose ? (isMulti ? 75 : 45) : isMulti ? 145 : 105;
+  const isMulti = format === "ranking" || format === "comparison" || format === "cartoon";
+  const defaultBuildSec = isPropose
+    ? isMulti
+      ? 70
+      : 45
+    : format === "cartoon"
+      ? 155
+      : isMulti
+        ? 145
+        : 105;
 
   const minBound = isPropose ? 45 : 95;
   const maxBound = isPropose ? 240 : 600;
@@ -661,6 +704,20 @@ function renderHomeStats() {
   }
 }
 
+function getProposalCartoonConfig(p) {
+  const override = p?.id ? state.proposalCartoonOverrides[p.id] : null;
+  if (override) return override;
+  const saved = p?.cartoonConfig || {};
+  return {
+    enabled: p?.format === "cartoon" || Boolean(saved.enabled),
+    style: saved.style || "pixar-3d",
+    cast: saved.cast || "likeness",
+    bg: saved.bg || "match-video",
+    customCharacter: saved.customCharacter || "",
+    customBg: saved.customBg || "",
+  };
+}
+
 function renderProposals() {
   const container = document.getElementById("proposalsContainer");
   if (!state.authenticated) {
@@ -692,14 +749,18 @@ function renderProposals() {
   const cards = pending
     .map((p) => {
       const fmt = p.format || "clip";
+      const cCfg = getProposalCartoonConfig(p);
+      const effectiveFmt = cCfg.enabled ? "cartoon" : fmt;
       const fmtLabel =
-        fmt === "ranking"
-          ? "Ranking"
-          : fmt === "comparison"
-            ? "Comparison"
-            : fmt === "news"
-              ? "News"
-              : "Clip";
+        effectiveFmt === "cartoon"
+          ? "3D Cartoon"
+          : fmt === "ranking"
+            ? "Ranking"
+            : fmt === "comparison"
+              ? "Comparison"
+              : fmt === "news"
+                ? "News"
+                : "Clip";
       const isSplit = fmt === "comparison" && p.previewImageUrl && p.secondaryPreviewImageUrl;
 
       let mediaHtml = `<div class="prop-fallback">${escapeHtml(p.streamerName || "qab")}</div>`;
@@ -797,11 +858,91 @@ function renderProposals() {
             </div>`
           : "";
 
+      const cartoonSwitchHtml = `
+        <div class="cartoon-switch-box">
+          <div class="cartoon-switch-head">
+            <div>
+              <strong style="font-size:12.5px">3D Cartoon Mode</strong>
+              <div style="font-size:11.5px; color:var(--muted)">
+                ${
+                  cCfg.enabled
+                    ? "Creates 3D cartoon characters matching the real people in this clip + 3D world"
+                    : "Switch this clipped video into 3D cartoon characters & 3D background"
+                }
+              </div>
+            </div>
+            <button
+              type="button"
+              class="pill-btn ${cCfg.enabled ? "pill-cartoon" : "pill-outline"} cartoon-switch-btn"
+              data-id="${escapeHtml(p.id)}"
+              ${isProposalProcessing(p.id) || fmt === "cartoon" ? "" : ""}
+            >
+              ${
+                fmt === "cartoon"
+                  ? "3D Cartoon ★"
+                  : cCfg.enabled
+                    ? "Cartoon On ✓"
+                    : "Switch to 3D Cartoon"
+              }
+            </button>
+          </div>
+          ${
+            cCfg.enabled
+              ? `<div class="cartoon-switch-controls">
+                  <div>
+                    <div class="cartoon-mini-label">Style</div>
+                    <div class="streamer-chips">
+                      ${CARTOON_STYLES.map(
+                        (s) =>
+                          `<button type="button" class="streamer-chip cartoon-mini-chip cartoon-prop-chip${
+                            cCfg.style === s.id ? " selected" : ""
+                          }" data-id="${escapeHtml(p.id)}" data-field="style" data-val="${escapeHtml(
+                            s.id
+                          )}">${escapeHtml(s.label)}</button>`
+                      ).join("")}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cartoon-mini-label">Characters</div>
+                    <div class="streamer-chips">
+                      ${CARTOON_CAST_MODES.filter((m) => m.id !== "custom")
+                        .map(
+                          (m) =>
+                            `<button type="button" class="streamer-chip cartoon-mini-chip cartoon-prop-chip${
+                              cCfg.cast === m.id ? " selected" : ""
+                            }" data-id="${escapeHtml(p.id)}" data-field="cast" data-val="${escapeHtml(
+                              m.id
+                            )}">${escapeHtml(m.shortLabel)}</button>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="cartoon-mini-label">3D Background</div>
+                    <div class="streamer-chips">
+                      ${CARTOON_BG_PRESETS.filter((b) => b.id !== "custom")
+                        .map(
+                          (b) =>
+                            `<button type="button" class="streamer-chip cartoon-mini-chip cartoon-prop-chip${
+                              cCfg.bg === b.id ? " selected" : ""
+                            }" data-id="${escapeHtml(p.id)}" data-field="bg" data-val="${escapeHtml(
+                              b.id
+                            )}">${escapeHtml(b.shortLabel)}</button>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+
       return `
-        <article class="prop-card" data-prop-id="${escapeHtml(p.id)}">
+        <article class="prop-card${cCfg.enabled ? " cartoon-active" : ""}" data-prop-id="${escapeHtml(p.id)}">
           <div class="prop-media ${isSplit ? "split" : ""}">
             ${mediaHtml}
-            <span class="tag-pill tag-${escapeHtml(fmt)}">${fmtLabel}</span>
+            <span class="tag-pill tag-${escapeHtml(effectiveFmt)}">${fmtLabel}</span>
           </div>
           <div class="prop-body">
             <div class="prop-head-row">
@@ -827,14 +968,21 @@ function renderProposals() {
               <label>${voLabel}</label>
               <textarea class="prop-vo">${escapeHtml(voVal)}</textarea>
             </div>
+            ${cartoonSwitchHtml}
             <div class="prop-actions">
               <button
                 type="button"
-                class="pill-btn pill-dark approve-btn"
+                class="pill-btn ${cCfg.enabled ? "pill-cartoon" : "pill-dark"} approve-btn"
                 data-id="${escapeHtml(p.id)}"
                 ${isProposalProcessing(p.id) ? "disabled" : ""}
               >
-                ${isProposalProcessing(p.id) ? "Publishing…" : "Publish →"}
+                ${
+                  isProposalProcessing(p.id)
+                    ? "Publishing…"
+                    : cCfg.enabled
+                      ? "Publish as 3D Cartoon →"
+                      : "Publish →"
+                }
               </button>
               ${
                 isProposalProcessing(p.id)
@@ -876,6 +1024,35 @@ function renderProposals() {
       group.dataset.selectedDur = btn.dataset.dur || "";
       group.querySelectorAll(".prop-dur-chip").forEach((b) => b.classList.remove("selected"));
       btn.classList.add("selected");
+    })
+  );
+  container.querySelectorAll(".cartoon-switch-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const propId = btn.dataset.id;
+      const p = state.proposals.find((x) => x.id === propId);
+      if (!p || p.format === "cartoon") return;
+      const cur = getProposalCartoonConfig(p);
+      state.proposalCartoonOverrides[propId] = {
+        ...cur,
+        enabled: !cur.enabled,
+      };
+      renderProposals();
+    })
+  );
+  container.querySelectorAll(".cartoon-prop-chip").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const propId = btn.dataset.id;
+      const field = btn.dataset.field;
+      const val = btn.dataset.val;
+      const p = state.proposals.find((x) => x.id === propId);
+      if (!p || !field || !val) return;
+      const cur = getProposalCartoonConfig(p);
+      state.proposalCartoonOverrides[propId] = {
+        ...cur,
+        enabled: true,
+        [field]: val,
+      };
+      renderProposals();
     })
   );
   container.querySelectorAll(".approve-btn").forEach((btn) =>
@@ -1373,6 +1550,7 @@ async function refreshAll() {
     state.insights = null;
     renderHomeStats();
     renderStreamerPicker();
+    renderCartoonStudio();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -1502,6 +1680,7 @@ async function refreshAll() {
 
     renderHomeStats();
     renderStreamerPicker();
+    renderCartoonStudio();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -1548,22 +1727,36 @@ async function dispatchProposalJob(proposalId) {
   const thumbVal = card?.querySelector(".prop-thumb")?.value?.trim() || prop?.plan?.thumbHeadline || "";
   const voVal = card?.querySelector(".prop-vo")?.value?.trim() || "";
   const durVal = card?.querySelector(".prop-dur-chips")?.dataset?.selectedDur || "";
+  const cCfg = prop ? getProposalCartoonConfig(prop) : null;
+  const isCartoon = Boolean(cCfg?.enabled);
 
   await triggerWorkflow({
     action: "publish-proposal",
-    format: prop?.format || "auto",
+    format: isCartoon ? "cartoon" : prop?.format || "auto",
     max_posts: "1",
     proposal_id: proposalId,
     override_title: titleVal.slice(0, 98),
     override_thumb_headline: thumbVal.slice(0, 48),
     override_vo: voVal.slice(0, 400),
     ...(durVal ? { override_duration: String(durVal) } : {}),
+    ...(isCartoon
+      ? {
+          cartoon_config: JSON.stringify({
+            enabled: true,
+            style: cCfg.style,
+            bg: cCfg.bg,
+            cast: cCfg.cast,
+            customCharacter: cCfg.customCharacter || "",
+            customBg: cCfg.customBg || "",
+          }),
+        }
+      : {}),
   });
 
   addActiveTrack({
     id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     action: "publish-proposal",
-    format: prop?.format || "clip",
+    format: isCartoon ? "cartoon" : prop?.format || "clip",
     title: titleVal || prop?.plan?.youtubeTitle || "Approved Short",
     streamerName: prop?.streamerName || "@qabid1",
     proposalId,
@@ -1911,6 +2104,106 @@ function renderRankingTopicPicker() {
   });
 }
 
+function getCartoonConfigPayload() {
+  return {
+    enabled: true,
+    style: state.cartoonStyle || "pixar-3d",
+    cast: state.cartoonCast || "likeness",
+    bg: state.cartoonBg || "match-video",
+    customCharacter:
+      state.cartoonCast === "custom" ? state.cartoonCustomChar.trim() : "",
+    customBg:
+      state.cartoonBg === "custom" ? state.cartoonCustomBg.trim() : "",
+  };
+}
+
+function getCartoonStreamerInput() {
+  const custom = state.cartoonCustomStreamer.trim();
+  if (custom) return custom;
+  return state.cartoonSelectedStreamer || "";
+}
+
+function renderCartoonStudio() {
+  const streamerWrap = document.getElementById("cartoonStreamerChips");
+  if (streamerWrap) {
+    const allSel = !state.cartoonSelectedStreamer && !state.cartoonCustomStreamer.trim();
+    const chips = [
+      `<button type="button" class="streamer-chip${allSel ? " selected" : ""}" data-cstreamer="">Auto Pick Funny Clip</button>`,
+      ...state.streamers.map((name) => {
+        const active =
+          state.cartoonSelectedStreamer === name && !state.cartoonCustomStreamer.trim();
+        return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-cstreamer="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+      }),
+    ];
+    streamerWrap.innerHTML = chips.join("");
+    streamerWrap.querySelectorAll(".streamer-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.cstreamer || "";
+        state.cartoonSelectedStreamer = state.cartoonSelectedStreamer === val ? "" : val;
+        state.cartoonCustomStreamer = "";
+        const inp = document.getElementById("cartoonCustomStreamerInput");
+        if (inp) inp.value = "";
+        renderCartoonStudio();
+      });
+    });
+  }
+
+  const styleGrid = document.getElementById("cartoonStyleGrid");
+  if (styleGrid) {
+    styleGrid.innerHTML = CARTOON_STYLES.map((s) => {
+      const active = state.cartoonStyle === s.id;
+      return `
+        <button type="button" class="cartoon-style-card${active ? " selected" : ""}" data-cstyle="${escapeHtml(s.id)}">
+          <div class="cartoon-style-title">${escapeHtml(s.label)}</div>
+          <div class="cartoon-style-sub">${escapeHtml(s.sub)}</div>
+        </button>
+      `;
+    }).join("");
+    styleGrid.querySelectorAll(".cartoon-style-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        state.cartoonStyle = card.dataset.cstyle || "pixar-3d";
+        renderCartoonStudio();
+      });
+    });
+  }
+
+  const castChips = document.getElementById("cartoonCastChips");
+  const customCharInput = document.getElementById("cartoonCustomCharInput");
+  if (castChips) {
+    castChips.innerHTML = CARTOON_CAST_MODES.map((m) => {
+      const active = state.cartoonCast === m.id;
+      return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-ccast="${escapeHtml(m.id)}">${escapeHtml(m.label)}</button>`;
+    }).join("");
+    castChips.querySelectorAll(".streamer-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cartoonCast = btn.dataset.ccast || "likeness";
+        renderCartoonStudio();
+      });
+    });
+  }
+  if (customCharInput) {
+    customCharInput.classList.toggle("hidden", state.cartoonCast !== "custom");
+  }
+
+  const bgChips = document.getElementById("cartoonBgChips");
+  const customBgInput = document.getElementById("cartoonCustomBgInput");
+  if (bgChips) {
+    bgChips.innerHTML = CARTOON_BG_PRESETS.map((b) => {
+      const active = state.cartoonBg === b.id;
+      return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-cbg="${escapeHtml(b.id)}">${escapeHtml(b.label)}</button>`;
+    }).join("");
+    bgChips.querySelectorAll(".streamer-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cartoonBg = btn.dataset.cbg || "match-video";
+        renderCartoonStudio();
+      });
+    });
+  }
+  if (customBgInput) {
+    customBgInput.classList.toggle("hidden", state.cartoonBg !== "custom");
+  }
+}
+
 function bindEvents() {
   document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
     applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
@@ -1987,10 +2280,10 @@ function extractYouTubeVideoId(rawUrl) {
   return "";
 }
 
-let ytPreviewToken = 0;
+const ytPreviewTokens = {};
 
-async function loadYouTubeUrlPreview(rawUrl) {
-  const card = document.getElementById("youtubePreviewCard");
+async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
+  const card = document.getElementById(cardId);
   if (!card) return;
   const trimmed = String(rawUrl || "").trim();
   if (!trimmed) {
@@ -2006,7 +2299,7 @@ async function loadYouTubeUrlPreview(rawUrl) {
     return;
   }
 
-  const token = ++ytPreviewToken;
+  const token = (ytPreviewTokens[cardId] = (ytPreviewTokens[cardId] || 0) + 1);
   const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
   const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
@@ -2026,23 +2319,23 @@ async function loadYouTubeUrlPreview(rawUrl) {
     const res = await fetch(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`
     );
-    if (token !== ytPreviewToken) return;
+    if (token !== ytPreviewTokens[cardId]) return;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    if (token !== ytPreviewToken) return;
+    if (token !== ytPreviewTokens[cardId]) return;
     card.innerHTML = `
       <img class="yt-preview-thumb" src="${escapeHtml(data.thumbnail_url || thumbUrl)}" alt="" />
       <div class="yt-preview-meta">
         <div class="yt-preview-title">${escapeHtml(data.title || "YouTube Video")}</div>
         <div class="yt-preview-sub">
-          <span class="yt-preview-badge">Ready to clip</span>
+          <span class="yt-preview-badge">${cardId === "cartoonYoutubePreviewCard" ? "Ready for 3D Cartoon" : "Ready to clip"}</span>
           <span>${escapeHtml(data.author_name || "YouTube")}</span>
           <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
         </div>
       </div>
     `;
   } catch {
-    if (token !== ytPreviewToken) return;
+    if (token !== ytPreviewTokens[cardId]) return;
     card.innerHTML = `
       <img class="yt-preview-thumb" src="${thumbUrl}" alt="" />
       <div class="yt-preview-meta">
@@ -2062,11 +2355,101 @@ async function loadYouTubeUrlPreview(rawUrl) {
     const schedulePreview = (delayMs) => {
       state.youtubeUrl = youtubeUrlInput.value;
       clearTimeout(previewDebounce);
-      previewDebounce = setTimeout(() => loadYouTubeUrlPreview(state.youtubeUrl), delayMs);
+      previewDebounce = setTimeout(
+        () => loadYouTubeUrlPreview(state.youtubeUrl, "youtubePreviewCard"),
+        delayMs
+      );
     };
     youtubeUrlInput.addEventListener("input", () => schedulePreview(220));
     youtubeUrlInput.addEventListener("paste", () => schedulePreview(20));
   }
+
+  const cartoonYtInput = document.getElementById("cartoonYoutubeUrlInput");
+  if (cartoonYtInput) {
+    let cartoonPreviewDebounce = null;
+    const scheduleCartoonPreview = (delayMs) => {
+      state.cartoonYoutubeUrl = cartoonYtInput.value;
+      clearTimeout(cartoonPreviewDebounce);
+      cartoonPreviewDebounce = setTimeout(
+        () => loadYouTubeUrlPreview(state.cartoonYoutubeUrl, "cartoonYoutubePreviewCard"),
+        delayMs
+      );
+    };
+    cartoonYtInput.addEventListener("input", () => scheduleCartoonPreview(220));
+    cartoonYtInput.addEventListener("paste", () => scheduleCartoonPreview(20));
+  }
+
+  document.getElementById("cartoonCustomStreamerInput")?.addEventListener("input", (e) => {
+    state.cartoonCustomStreamer = e.target.value;
+    if (state.cartoonCustomStreamer.trim()) state.cartoonSelectedStreamer = "";
+    renderCartoonStudio();
+  });
+
+  document.getElementById("cartoonCustomCharInput")?.addEventListener("input", (e) => {
+    state.cartoonCustomChar = e.target.value;
+  });
+
+  document.getElementById("cartoonCustomBgInput")?.addEventListener("input", (e) => {
+    state.cartoonCustomBg = e.target.value;
+  });
+
+  async function launchCartoonWorkflow(actionType, triggerBtn) {
+    if (triggerBtn) triggerBtn.disabled = true;
+    const streamerInput = getCartoonStreamerInput();
+    const youtubeUrl = state.cartoonYoutubeUrl.trim();
+    const cartoonCfg = getCartoonConfigPayload();
+    const styleMeta = CARTOON_STYLES.find((s) => s.id === cartoonCfg.style);
+
+    try {
+      const ok = await triggerWorkflow({
+        action: actionType,
+        format: "cartoon",
+        max_posts: "1",
+        streamer: youtubeUrl ? "" : streamerInput,
+        youtube_url: youtubeUrl,
+        cartoon_config: JSON.stringify(cartoonCfg),
+      });
+      if (ok) {
+        addActiveTrack({
+          id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          action: actionType,
+          format: "cartoon",
+          title: youtubeUrl
+            ? `3D Cartoon (${styleMeta?.label || "Pixar 3D"}) · YouTube Link`
+            : `3D Cartoon (${styleMeta?.label || "Pixar 3D"})`,
+          streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "Streamer Clip",
+          proposalId: "",
+          dispatchedAtMs: Date.now(),
+          matchedRunId: null,
+          status: "dispatching",
+          youtubeUrl: "",
+          completedAtMs: null,
+        });
+        navigateTo("tracker");
+        renderTracker();
+        updateLiveClocks();
+        showToast(
+          actionType === "propose"
+            ? "Finding funniest moment & queuing 3D Cartoon…"
+            : "Creating & publishing 3D Cartoon Short…",
+          "success"
+        );
+        setTimeout(refreshAll, 2500);
+      }
+    } catch (err) {
+      showToast(`Failed: ${err.message}`, "error");
+    } finally {
+      if (triggerBtn) triggerBtn.disabled = false;
+    }
+  }
+
+  document.getElementById("cartoonQueueBtn")?.addEventListener("click", (e) => {
+    launchCartoonWorkflow("propose", e.currentTarget);
+  });
+
+  document.getElementById("cartoonPublishBtn")?.addEventListener("click", (e) => {
+    launchCartoonWorkflow("live", e.currentTarget);
+  });
 
   document.getElementById("scoutProposeBtn").addEventListener("click", async () => {
     const btn = document.getElementById("scoutProposeBtn");
@@ -2177,6 +2560,10 @@ async function handleFullReset(triggerBtn) {
     state.selectedStreamers = [];
     state.customStreamer = "";
     state.youtubeUrl = "";
+    state.cartoonYoutubeUrl = "";
+    state.cartoonSelectedStreamer = "";
+    state.cartoonCustomStreamer = "";
+    state.proposalCartoonOverrides = {};
     const customRankInput = document.getElementById("customRankingTopicInput");
     if (customRankInput) customRankInput.value = "";
     const customInput = document.getElementById("customStreamerInput");
@@ -2188,6 +2575,15 @@ async function handleFullReset(triggerBtn) {
       ytPreview.classList.add("hidden");
       ytPreview.innerHTML = "";
     }
+    const cYtInput = document.getElementById("cartoonYoutubeUrlInput");
+    if (cYtInput) cYtInput.value = "";
+    const cYtPreview = document.getElementById("cartoonYoutubePreviewCard");
+    if (cYtPreview) {
+      cYtPreview.classList.add("hidden");
+      cYtPreview.innerHTML = "";
+    }
+    const cCustomStr = document.getElementById("cartoonCustomStreamerInput");
+    if (cCustomStr) cCustomStr.value = "";
     document.querySelectorAll(".cat-card").forEach((c) => {
       c.classList.toggle("selected", c.dataset.format === "auto");
     });
@@ -2228,6 +2624,7 @@ async function handleFullReset(triggerBtn) {
 
     renderStreamerPicker();
     renderRankingTopicPicker();
+    renderCartoonStudio();
     renderHomeStats();
     renderProposals();
     renderTracker();
@@ -2268,6 +2665,7 @@ async function init() {
   renderConnectionState();
   renderStreamerPicker();
   renderRankingTopicPicker();
+  renderCartoonStudio();
   bindEvents();
 
   const rawHash = window.location.hash || "";

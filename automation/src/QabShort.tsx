@@ -12,6 +12,7 @@ import {
 } from "remotion";
 import tokens from "../../_brand/tokens.json";
 import { loadBrandFonts } from "./fonts";
+import { QabCartoonShort } from "./QabCartoonShort";
 import type { CaptionPage, ShortJobProps, TimelineSegment } from "./types";
 
 function resolveMedia(src?: string): string | undefined {
@@ -422,7 +423,7 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
   );
 };
 
-export const QabShort: React.FC<ShortJobProps> = ({
+const QabLiveShort: React.FC<ShortJobProps> = ({
   videoSrc,
   durationInFrames,
   template,
@@ -706,4 +707,11 @@ export const QabShort: React.FC<ShortJobProps> = ({
       ) : null}
     </AbsoluteFill>
   );
+};
+
+export const QabShort: React.FC<ShortJobProps> = (props) => {
+  if (props.cartoonScene) {
+    return <QabCartoonShort {...props} cartoonScene={props.cartoonScene} />;
+  }
+  return <QabLiveShort {...props} />;
 };
