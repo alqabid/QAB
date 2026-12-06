@@ -1,5 +1,134 @@
 [
   {
+    "id": "prop_mxcc7vyc_06ea",
+    "createdAt": "2026-12-06T21:12:24.709Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "comic-book",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat Live",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat Live"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:tOmX30phgNI:slice0_530",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+      "videoId": "tOmX30phgNI",
+      "vodOffset": 530,
+      "sectionStartSec": 530,
+      "sectionEndSec": 578,
+      "totalDurationSec": 1453,
+      "titleKey": "kai-cenat-live::i-brought-tota-states-0",
+      "streamerName": "Kai Cenat Live",
+      "streamerHandle": "@KAICENATLIVE",
+      "platform": "YOUTUBE",
+      "title": "I Brought Tota To The States...",
+      "viewCount": 4707654,
+      "durationSec": 48,
+      "thumbnailUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "Language barrier comedy peaks when Tota accidentally tells Kai 'You like boys' a",
+      "heatmapScore": 0.30340390188814287,
+      "heatmapPeakSec": 554,
+      "videoDescription": "I Brought Tota To The States...\nFOLLOW ME ON TWITCH: https://www.twitch.tv/kaicenat\n\n 🔴Follow My Socials:\nMain Channel: https://youtube.com/c/KaiCenat\nTwitter : https://twitter.com/KaiCenat\nInstagram: https://www.instagram.com/kaicenat\n#KaiCenat #KaiCenatLive #KaiCenatStream"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat's hilarious interaction gets out of hand #shorts",
+      "hookHeadline": "HE LIKES DUKE DENNIS",
+      "thumbKicker": "KAI CENAT LIVE",
+      "thumbHeadline": "DUKE DENNIS",
+      "thumbPill": "PURE CHAOS",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting, close-up portrait of Kai Cenat laughing and pointing at the camera, wearing a casual streetwear hoodie, dramatic low-key shadows with warm rim light.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "KAI CENAT LIVE",
+        "mainTitle": "DUKE DENNIS",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Cinematic dark documentary close-up of Kai Cenat reacting with pure shock and laughter, wearing a casual streetwear hoodie against a moody dark studio background."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 17.2,
+          "endSec": 31.8,
+          "reason": "language barrier accidentally calls him gay"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait until you hear who he likes on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "irl",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 94,
+      "heatmapPeakSec": 554,
+      "sliceReason": "Language barrier comedy peaks when Tota accidentally tells Kai 'You like boys' a",
+      "thumbVariants": [
+        {
+          "id": "saturday-2d",
+          "label": "Cover A (Vibrant Cartoon)",
+          "posterTheme": "saturday-2d",
+          "headline": "DUKE DENNIS"
+        },
+        {
+          "id": "comic-book",
+          "label": "Cover B (Comic Halftone)",
+          "posterTheme": "comic-book",
+          "headline": "DUKE DENNIS"
+        }
+      ],
+      "hookReason": "The sudden escalation from confusing gibberish to naming Duke Dennis creates an instant curiosity loop.",
+      "youtubeDescription": "Kai Cenat Live shares an unexpected and hilarious moment on stream. Credit: @KAICENATLIVE on YOUTUBE #shorts #kaicenat #funny #streamermoments"
+    }
+  },
+  {
     "id": "prop_mxcb5j6c_1317",
     "createdAt": "2026-12-06T20:42:35.221Z",
     "status": "PUBLISHED",

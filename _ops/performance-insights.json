@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-06T20:36:58.439Z",
+  "updatedAt": "2026-12-06T21:06:04.098Z",
   "totalVideos": 35,
-  "totalViews": 1817,
-  "avgViews": 52,
+  "totalViews": 1797,
+  "avgViews": 51,
   "topFormats": [
     {
       "name": "clip",
       "count": 19,
-      "totalViews": 1580,
-      "avgViews": 83,
+      "totalViews": 1564,
+      "avgViews": 82,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 173,
-      "avgViews": 29,
+      "totalViews": 169,
+      "avgViews": 28,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 45,
+      "totalViews": 46,
       "avgViews": 9,
       "avgLikes": 1
     },
     {
       "name": "cartoon",
       "count": 2,
-      "totalViews": 10,
+      "totalViews": 9,
       "avgViews": 5,
       "avgLikes": 0
     },
@@ -44,7 +44,7 @@
     {
       "name": "Rakai",
       "count": 6,
-      "totalViews": 1472,
+      "totalViews": 1467,
       "avgViews": 245,
       "avgLikes": 2
     },
@@ -63,25 +63,25 @@
       "avgLikes": 1
     },
     {
-      "name": "Duke Dennis",
-      "count": 2,
-      "totalViews": 20,
+      "name": "IShowSpeed",
+      "count": 3,
+      "totalViews": 29,
       "avgViews": 10,
       "avgLikes": 1
     },
     {
-      "name": "Kai Cenat vs IShowSpeed",
+      "name": "Duke Dennis",
       "count": 2,
-      "totalViews": 18,
-      "avgViews": 9,
+      "totalViews": 19,
+      "avgViews": 10,
       "avgLikes": 1
     },
     {
-      "name": "IShowSpeed",
-      "count": 3,
-      "totalViews": 28,
+      "name": "Ray",
+      "count": 2,
+      "totalViews": 17,
       "avgViews": 9,
-      "avgLikes": 1
+      "avgLikes": 0
     }
   ],
   "topVideos": [
@@ -91,7 +91,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1427,
+      "views": 1428,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -141,5 +141,5 @@
       "publishedAt": "2026-12-05T08:59:55Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (83 avg views across 19 Short(s)). Top-performing creator is Rakai (245 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1427 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (82 avg views across 19 Short(s)). Top-performing creator is Rakai (245 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
 }
