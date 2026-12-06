@@ -525,8 +525,6 @@ async function main() {
               outroVoText: "",
               template: "split",
               needsMusic: false,
-              durationOptions: buildDurationOptions("comparison", [vA.durationSec, vB.durationSec]),
-              selectedDurationSec: 32,
               youtubeDescription: dir.youtubeDescription,
             },
           });

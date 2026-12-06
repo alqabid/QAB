@@ -457,20 +457,30 @@ async function main() {
     errorSummary,
   };
 
-  for (const rule of KNOWN_USER_ISSUES) {
-    if (rule.pattern.test(logText) || rule.pattern.test(errorSummary)) {
-      writeEngineStatus({
-        ...baseMeta,
-        state: "needs_user_action",
-        category: rule.category,
-        diagnosis: errorSummary,
-        fixSummary: "",
-        userActionRequired: rule.userActionRequired,
-      });
-      pushEngineStatus("chore(self-heal): report user action required");
-      writeGhOutput("healed", "false");
-      console.log(`[SELF-HEAL] User action required (${rule.category}): ${rule.userActionRequired}`);
-      process.exit(2);
+  // Never let an earlier non-fatal log warning (e.g. a skipped clip's bot/cookie warning)
+  // override a genuine JavaScript runtime/syntax crash. Only match KNOWN_USER_ISSUES against
+  // the fatal error summary & focal crash window, and skip when the crash is clearly a JS error.
+  const isFatalCodeError =
+    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError)\b/.test(errorSummary) ||
+    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError):/.test(focal);
+
+  if (!isFatalCodeError) {
+    const fatalText = `${errorSummary}\n${focal}`;
+    for (const rule of KNOWN_USER_ISSUES) {
+      if (rule.pattern.test(fatalText)) {
+        writeEngineStatus({
+          ...baseMeta,
+          state: "needs_user_action",
+          category: rule.category,
+          diagnosis: errorSummary,
+          fixSummary: "",
+          userActionRequired: rule.userActionRequired,
+        });
+        pushEngineStatus("chore(self-heal): report user action required");
+        writeGhOutput("healed", "false");
+        console.log(`[SELF-HEAL] User action required (${rule.category}): ${rule.userActionRequired}`);
+        process.exit(2);
+      }
     }
   }
 
