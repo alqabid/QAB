@@ -627,7 +627,8 @@ export async function directShort(
   const captions = buildCaptionPages(transcriptResult.words, direction.crimsonWords);
 
   let voResult = null;
-  if (!skipVoSynthesis && isVoEnabled()) {
+  const hasExplicitVoOverride = Boolean(process.env.OVERRIDE_VO?.trim());
+  if (!skipVoSynthesis && (hasExplicitVoOverride || planOverrides?.forceIntroVo) && isVoEnabled()) {
     voResult = await synthesizeVoWithCaptions(
       direction.introVoText,
       path.join(workDir, "intro-vo.mp3"),
@@ -1148,7 +1149,8 @@ Return strict JSON ONLY (no markdown fences):
     }
   }
 
-  if (!skipVoSynthesis && process.env.ENABLE_INTRO_VO !== "false" && dir.introVoText) {
+  const hasExplicitVoOverride = Boolean(process.env.OVERRIDE_VO?.trim());
+  if (!skipVoSynthesis && (hasExplicitVoOverride || planOverrides?.forceIntroVo) && isVoEnabled() && dir.introVoText) {
     dir.voResult = await synthesizeVoWithCaptions(
       dir.introVoText,
       path.join(workDir, "intro-vo.mp3"),

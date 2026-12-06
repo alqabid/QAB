@@ -198,7 +198,11 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
     0,
     Math.round(segment.secondaryStartFromFrame ?? segment.videoStartFromFrame ?? 0)
   );
-  const filterStyle = entryBrightness > 1.005 ? `brightness(${entryBrightness.toFixed(3)})` : undefined;
+  const gradeFilter = "contrast(1.06) saturate(1.1)";
+  const filterStyle =
+    entryBrightness > 1.005
+      ? `brightness(${entryBrightness.toFixed(3)}) ${gradeFilter}`
+      : gradeFilter;
   const srcW = segment.sourceWidth || 1920;
   const srcH = segment.sourceHeight || 1080;
   const hasFacecamSplit = segment.layout === "split" && Boolean(segment.facecamBox);
@@ -665,86 +669,41 @@ export const QabShort: React.FC<ShortJobProps> = ({
         <div
           style={{
             position: "absolute",
-            top: 118,
+            top: 108,
             left: 48,
             right: 48,
             display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 8,
+            justifyContent: "center",
             zIndex: 42,
             pointerEvents: "none",
-            opacity: interpolate(frame, [0, 5, 30, 42], [0, 1, 1, 0], {
+            opacity: interpolate(frame, [0, 4, 30, 42], [0, 1, 1, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
             transform: `scale(${spring({
               frame,
               fps,
-              config: { damping: 14, stiffness: 200, mass: 0.7 },
+              config: { damping: 14, stiffness: 220, mass: 0.65 },
             })})`,
           }}
         >
-          {hookSublabel ? (
-            <div
-              style={{
-                backgroundColor: "#EF1A1A",
-                color: "#FFFFFF",
-                padding: "5px 14px",
-                borderRadius: 999,
-                fontFamily: "'Montserrat', sans-serif",
-                fontSize: 18,
-                fontWeight: 900,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                boxShadow: "0 6px 20px rgba(239, 26, 26, 0.45)",
-              }}
-            >
-              {hookSublabel}
-            </div>
-          ) : null}
           <div
             style={{
-              backgroundColor: "rgba(9, 10, 13, 0.86)",
-              border: "2px solid rgba(255, 255, 255, 0.2)",
               color: "#FFFFFF",
-              padding: "12px 22px",
-              borderRadius: 16,
               fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontSize: 38,
+              fontSize: 42,
               lineHeight: 1.08,
               textAlign: "center",
               letterSpacing: "0.01em",
-              textShadow: "0 4px 16px rgba(0,0,0,0.9)",
-              boxShadow: "0 14px 36px rgba(0,0,0,0.65)",
+              WebkitTextStroke: "10px #000000",
+              paintOrder: "stroke fill",
+              filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.92))",
             }}
           >
             {hookHeadline}
           </div>
         </div>
       ) : null}
-
-      {/* Subtle retention progress bar */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 5,
-          backgroundColor: "rgba(255, 255, 255, 0.14)",
-          zIndex: 50,
-          pointerEvents: "none",
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            width: `${Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))}%`,
-            background: "linear-gradient(90deg, #EF1A1A 0%, #FACC15 100%)",
-          }}
-        />
-      </div>
     </AbsoluteFill>
   );
 };
