@@ -1,1 +1,113 @@
-[]
+[
+  {
+    "id": "prop_mxbllj2w_0dbc",
+    "createdAt": "2026-12-06T08:47:11.576Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Shank",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Shank"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7517b7a0-f793-43a5-8a44-7997a76ad36f/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/shanks_ttv/clip/AliveTenuousCockroachDatSheffy-3_n2T2_Nczr_uqFU",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AliveTenuousCockroachDatSheffy-3_n2T2_Nczr_uqFU",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/shanks_ttv/clip/AliveTenuousCockroachDatSheffy-3_n2T2_Nczr_uqFU",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2023-12-13T14:44:00Z",
+      "gameId": "516575",
+      "titleKey": "shank::shanksvape",
+      "streamerName": "Shank",
+      "streamerHandle": "@SHANK",
+      "platform": "TWITCH",
+      "title": "shanksVape",
+      "viewCount": 46448,
+      "durationSec": 14.3,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7517b7a0-f793-43a5-8a44-7997a76ad36f/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc24ed30-888a-4862-a1b6-ff6bf78878a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "VALORANT",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/516575-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:LitigiousSilkyWaterBlargNaut-RhqTu8GLKJk2gCc8",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shanks_ttv/clip/LitigiousSilkyWaterBlargNaut-RhqTu8GLKJk2gCc8",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2022-11-12T18:20:11Z",
+        "gameId": "516575",
+        "titleKey": "shank::no-more-vaping-or-30-gifted",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANK",
+        "platform": "TWITCH",
+        "title": "no more vaping or 30 gifted",
+        "viewCount": 45434,
+        "durationSec": 18.6,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/db7afb55-09f4-476a-ae7c-a8335bfc1161/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc24ed30-888a-4862-a1b6-ff6bf78878a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "VALORANT",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/516575-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Shank Was Losing It 🤯 #shorts",
+      "hookHeadline": "SHANK WAS LOSING IT",
+      "thumbKicker": "SHANK",
+      "thumbHeadline": "SHANK WAS LOSING IT",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Shank with his exact real face and hyped expression, generated upper body holding a sleek gaming controller/gamepad facing the unmistakable action world of VALORANT",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "SHANK",
+        "mainTitle": "WAS LOSING",
+        "bottomLine": "VALORANT",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Shank with his exact real face and hyped intense expression, generated upper body holding a sleek gaming controller/gamepad, facing the dramatic action world of VALORANT matching \"Shank Was Losing It\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 14.3,
+          "reason": "speech highlight"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 18.69,
+          "reason": "speech highlight"
+        }
+      ],
+      "introVoText": "Wait till you see what Shank pulled off in VALORANT.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Shank caught everyone off guard in this live stream clip.\nClip credit: @SHANK on TWITCH\nSource: https://www.twitch.tv/shanks_ttv/clip/AliveTenuousCockroachDatSheffy-3_n2T2_Nczr_uqFU\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #shank #twitch #kick #youtube"
+    }
+  }
+]
