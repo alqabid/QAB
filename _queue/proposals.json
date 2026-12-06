@@ -1,5 +1,116 @@
 [
   {
+    "id": "prop_mxc8ghbc_4783",
+    "createdAt": "2026-12-06T19:27:07.176Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "pixar-3d",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat Live",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat Live"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:tOmX30phgNI:slice0_535",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+      "videoId": "tOmX30phgNI",
+      "vodOffset": 535,
+      "sectionStartSec": 535,
+      "sectionEndSec": 580,
+      "totalDurationSec": 1453,
+      "titleKey": "kai-cenat-live::i-brought-tota-states-0",
+      "streamerName": "Kai Cenat Live",
+      "streamerHandle": "@KAICENATLIVE",
+      "platform": "YOUTUBE",
+      "title": "I Brought Tota To The States...",
+      "viewCount": 4707175,
+      "durationSec": 45,
+      "thumbnailUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "Hilarious language barrier misunderstanding where Tota tells Kai 'I like girls, ",
+      "videoDescription": "I Brought Tota To The States...\nFOLLOW ME ON TWITCH: https://www.twitch.tv/kaicenat\n\n 🔴Follow My Socials:\nMain Channel: https://youtube.com/c/KaiCenat\nTwitter : https://twitter.com/KaiCenat\nInstagram: https://www.instagram.com/kaicenat\n#KaiCenat #KaiCenatLive #KaiCenatStream"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat can't believe who Tota likes #shorts",
+      "hookHeadline": "KAI FINDS OUT WHO HE LIKES",
+      "thumbKicker": "KAI CENAT LIVE",
+      "thumbHeadline": "HE LIKES WHO?",
+      "thumbPill": "UNEXPECTED MOMENT",
+      "thumbScenePrompt": "Cinematic dark documentary lighting focusing on Kai Cenat looking completely stunned and laughing in disbelief inside a modern streaming studio.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT LIVE",
+        "mainTitle": "LIKES DUKE",
+        "bottomLine": "PURE SHOCK",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat wearing a dark streetwear hoodie reacting in total shock and laughter across from his guest under dramatic contrast studio rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 14.5,
+          "endSec": 44,
+          "reason": "hilarious broken english confusion about who likes who"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Kai never expected this confession on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 9.2,
+      "hookReason": "The hilarious language barrier leads to an unexpected and comedic confession about Duke that viewers must hear unfold.",
+      "youtubeDescription": "Kai Cenat has the most hilarious misunderstanding on stream with Tota. Full credit to @KAICENATLIVE on YouTube! #kaicenat #streamer #funny #reaction #shorts"
+    }
+  },
+  {
     "id": "prop_mxc6ktc2_9582",
     "createdAt": "2026-12-06T18:34:30.147Z",
     "status": "PENDING",

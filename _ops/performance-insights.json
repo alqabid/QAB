@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-06T18:24:30.400Z",
+  "updatedAt": "2026-12-06T19:17:11.783Z",
   "totalVideos": 34,
-  "totalViews": 1832,
+  "totalViews": 1825,
   "avgViews": 54,
   "topFormats": [
     {
       "name": "clip",
-      "count": 20,
-      "totalViews": 1593,
-      "avgViews": 80,
+      "count": 19,
+      "totalViews": 1583,
+      "avgViews": 83,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 185,
-      "avgViews": 31,
+      "totalViews": 181,
+      "avgViews": 30,
       "avgLikes": 1
     },
     {
@@ -28,17 +28,59 @@
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 9,
-      "avgViews": 3,
+      "totalViews": 12,
+      "avgViews": 4,
+      "avgLikes": 0
+    },
+    {
+      "name": "cartoon",
+      "count": 1,
+      "totalViews": 4,
+      "avgViews": 4,
       "avgLikes": 0
     }
   ],
   "topStreamers": [
     {
-      "name": "@qabid1",
-      "count": 34,
-      "totalViews": 1832,
-      "avgViews": 54,
+      "name": "Rakai",
+      "count": 6,
+      "totalViews": 1473,
+      "avgViews": 246,
+      "avgLikes": 2
+    },
+    {
+      "name": "Rakai vs Kai Cenat",
+      "count": 2,
+      "totalViews": 143,
+      "avgViews": 72,
+      "avgLikes": 2
+    },
+    {
+      "name": "Rakai vs IShowSpeed",
+      "count": 1,
+      "totalViews": 16,
+      "avgViews": 16,
+      "avgLikes": 1
+    },
+    {
+      "name": "Duke Dennis",
+      "count": 2,
+      "totalViews": 28,
+      "avgViews": 14,
+      "avgLikes": 1
+    },
+    {
+      "name": "Kai Cenat vs IShowSpeed",
+      "count": 2,
+      "totalViews": 18,
+      "avgViews": 9,
+      "avgLikes": 1
+    },
+    {
+      "name": "IShowSpeed",
+      "count": 3,
+      "totalViews": 28,
+      "avgViews": 9,
       "avgLikes": 1
     }
   ],
@@ -48,8 +90,8 @@
       "title": "Rakai gets deeply emotional on stream #shorts",
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
-      "streamer": "@qabid1",
-      "views": 1429,
+      "streamer": "Rakai",
+      "views": 1428,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -59,8 +101,8 @@
       "title": "Rakai vs Kai Cenat: Ultimate Streamer Showdown! #shorts",
       "url": "https://www.youtube.com/shorts/Or2OaI5135k",
       "format": "comparison",
-      "streamer": "@qabid1",
-      "views": 131,
+      "streamer": "Rakai vs Kai Cenat",
+      "views": 130,
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-05T00:54:34Z"
@@ -70,7 +112,7 @@
       "title": "Rakai gets cursed out by an AI on stream! #shorts",
       "url": "https://www.youtube.com/shorts/PFYFN196cBo",
       "format": "clip",
-      "streamer": "@qabid1",
+      "streamer": "Rakai",
       "views": 36,
       "likes": 1,
       "comments": 0,
@@ -81,7 +123,7 @@
       "title": "Seafood boilreddit 🤯 #shorts",
       "url": "https://www.youtube.com/shorts/GD9YyI0NMws",
       "format": "clip",
-      "streamer": "@qabid1",
+      "streamer": "Duke Dennis",
       "views": 24,
       "likes": 1,
       "comments": 0,
@@ -92,12 +134,12 @@
       "title": "another robber 🤯😂 #shorts",
       "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
       "format": "clip",
-      "streamer": "@qabid1",
+      "streamer": "Kai Cenat",
       "views": 16,
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-04T15:29:56Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (80 avg views across 20 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1429 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (83 avg views across 19 Short(s)). Top-performing creator is Rakai (246 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
 }

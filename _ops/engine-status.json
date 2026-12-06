@@ -1,19 +1,17 @@
 {
-  "state": "healing",
-  "action": "publish-proposal",
-  "proposalId": "prop_mxc6ktc2_9582",
-  "runNumber": 98,
-  "runId": 47686145265,
-  "attempt": 1,
+  "state": "healthy",
+  "action": "propose",
+  "proposalId": "",
+  "runNumber": 99,
+  "runId": 47690398759,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "fatal_error",
-  "errorSummary": "Error: Authenticity check blocked CARTOON: Generated text references unrelated streamer(s): kai-cenat",
-  "diagnosis": "During cartoon format jobs, the authenticity check fails because `assertJobAuthentic` passes an empty or incomplete secondary candidate array for allowed streamers, causing generated text referencing co-hosts or secondary streamers (like Kai Cenat) to be incorrectly flagged as unrelated/disallowed.",
-  "fixSummary": "Include secondaryCandidate or matched secondary streamers in the allowed list during cartoon format authenticity validation.",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
+  "fixSummary": "",
   "userActionRequired": "",
-  "fixedFiles": [
-    "automation/scripts/authenticity.mjs"
-  ],
-  "commitSha": "8a52ddf",
-  "updatedAt": "2026-12-06T18:58:10.332Z"
+  "fixedFiles": [],
+  "commitSha": "",
+  "updatedAt": "2026-12-06T19:27:07.179Z"
 }
