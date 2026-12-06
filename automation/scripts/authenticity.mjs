@@ -273,7 +273,11 @@ export function assertJobAuthentic(job) {
       throw new Error(`Authenticity check blocked RANKING: ${dirCheck.reasons.join("; ")}`);
     }
   } else if (job.format === "cartoon") {
-    const allowed = [job.candidate.streamerName, job.secondaryCandidate?.streamerName].filter(Boolean);
+    const allowed = [
+      job.candidate.streamerName,
+      job.secondaryCandidate?.streamerName,
+      ...(job.secondaryCandidates || []).map((c) => c.streamerName),
+    ].filter(Boolean);
     const dirCheck = validateDirectionAuthenticity({
       format: "clip",
       allowedStreamers: allowed,
