@@ -129,6 +129,9 @@ jobs:
           automation/.venv/bin/pip install --upgrade pip
           automation/.venv/bin/pip install yt-dlp edge-tts
 
+      - name: Refresh yt-dlp to latest version
+        run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp || true
+
       - name: Cache whisper.cpp & model
         uses: actions/cache@v4
         with:

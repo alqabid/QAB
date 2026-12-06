@@ -352,11 +352,16 @@ async function scoutTwitchForStreamer(
   return items;
 }
 
-function getYtDlpBaseArgs(targetUrl = "") {
+function getYtDlpCommonArgs() {
   const args = ["--js-runtimes", "node", "--remote-components", "ejs:github"];
   if (!commandExists("ffmpeg") && ffmpegPath && ffmpegPath !== "ffmpeg") {
     args.push("--ffmpeg-location", ffmpegPath);
   }
+  return args;
+}
+
+function getYtDlpBaseArgs(targetUrl = "") {
+  const args = getYtDlpCommonArgs();
   const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
     const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
@@ -368,6 +373,43 @@ function getYtDlpBaseArgs(targetUrl = "") {
     args.push("--extractor-args", "youtube:player_client=android_vr,tv,mweb,web");
   }
   return args;
+}
+
+function getYtDlpClientProfiles(targetUrl = "") {
+  const isYt = /youtube\.com|youtu\.be/i.test(String(targetUrl || ""));
+  if (!isYt) {
+    return [{ label: "default", args: getYtDlpBaseArgs(targetUrl) }];
+  }
+
+  const common = getYtDlpCommonArgs();
+  const profiles = [];
+  const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
+  if (cookiesContent) {
+    const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
+    if (!fs.existsSync(cookieFile)) {
+      fs.writeFileSync(cookieFile, cookiesContent, "utf8");
+    }
+    profiles.push({
+      label: "cookies+web/tv",
+      args: [
+        ...common,
+        "--cookies",
+        cookieFile,
+        "--extractor-args",
+        "youtube:player_client=web,mweb,tv",
+      ],
+    });
+  }
+
+  profiles.push({
+    label: "android_vr",
+    args: [...common, "--extractor-args", "youtube:player_client=android_vr"],
+  });
+  profiles.push({
+    label: "ios/tv_embedded",
+    args: [...common, "--extractor-args", "youtube:player_client=ios,tv_embedded,mweb"],
+  });
+  return profiles;
 }
 
 async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
@@ -612,26 +654,34 @@ function formatSecClock(sec) {
 async function fetchYouTubeTranscriptTimeline(cleanUrl) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "qab-subs-"));
   try {
-    await runCommand(
-      ytDlpCmd,
-      [
-        ...getYtDlpBaseArgs(cleanUrl),
-        "--skip-download",
-        "--write-auto-subs",
-        "--write-subs",
-        "--sub-langs",
-        "en.*,en",
-        "--sub-format",
-        "vtt",
-        "--no-playlist",
-        "--no-warnings",
-        "-o",
-        path.join(tmpDir, "sub"),
-        cleanUrl,
-      ],
-      { capture: true }
-    );
-    const files = fs.readdirSync(tmpDir).filter((f) => f.endsWith(".vtt"));
+    let files = [];
+    for (const profile of getYtDlpClientProfiles(cleanUrl)) {
+      try {
+        await runCommand(
+          ytDlpCmd,
+          [
+            ...profile.args,
+            "--skip-download",
+            "--write-auto-subs",
+            "--write-subs",
+            "--sub-langs",
+            "en.*,en",
+            "--sub-format",
+            "vtt",
+            "--no-playlist",
+            "--no-warnings",
+            "-o",
+            path.join(tmpDir, "sub"),
+            cleanUrl,
+          ],
+          { capture: true }
+        );
+        files = fs.readdirSync(tmpDir).filter((f) => f.endsWith(".vtt"));
+        if (files.length > 0) break;
+      } catch {
+        // try next yt-dlp profile
+      }
+    }
     if (files.length === 0) return [];
     const raw = fs.readFileSync(path.join(tmpDir, files[0]), "utf8");
     const lines = raw.split(/\r?\n/);
@@ -782,19 +832,35 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
 
   console.log(`[SCOUT] Inspecting custom YouTube link: ${cleanUrl}`);
   try {
-    const { stdout } = await runCommand(
-      ytDlpCmd,
-      [
-        ...getYtDlpBaseArgs(cleanUrl),
-        "--dump-single-json",
-        "--ignore-no-formats-error",
-        "--no-playlist",
-        "--no-warnings",
-        cleanUrl,
-      ],
-      { capture: true }
-    );
-    const meta = JSON.parse(stdout);
+    let meta = null;
+    let lastInspectErr = null;
+    for (const profile of getYtDlpClientProfiles(cleanUrl)) {
+      try {
+        const { stdout } = await runCommand(
+          ytDlpCmd,
+          [
+            ...profile.args,
+            "--dump-single-json",
+            "--ignore-no-formats-error",
+            "--no-playlist",
+            "--no-warnings",
+            cleanUrl,
+          ],
+          { capture: true }
+        );
+        meta = JSON.parse(String(stdout || "").replace(/^\uFEFF/, ""));
+        console.log(`[SCOUT] Inspected YouTube link via yt-dlp profile "${profile.label}".`);
+        break;
+      } catch (err) {
+        lastInspectErr = err;
+        console.warn(
+          `[SCOUT] yt-dlp metadata profile "${profile.label}" failed (${err.message}); trying next profile...`
+        );
+      }
+    }
+    if (!meta) {
+      throw lastInspectErr || new Error("All yt-dlp profiles failed for YouTube URL.");
+    }
     const videoId = meta.id || "";
     const channelName = String(meta.channel || meta.uploader || "Creator").trim();
     const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
@@ -1235,65 +1301,88 @@ export async function downloadClipToPath(candidate, destMp4Path) {
     typeof candidate.sectionEndSec === "number" &&
     candidate.sectionEndSec > candidate.sectionStartSec;
 
-  const baseArgs = [
-    ...getYtDlpBaseArgs(candidate.sourceUrl),
-    "-f",
-    "bestvideo[vcodec^=avc1][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best",
-    "--merge-output-format",
-    "mp4",
-    "--no-playlist",
-  ];
+  let lastErr = null;
+  for (const profile of getYtDlpClientProfiles(candidate.sourceUrl)) {
+    const baseArgs = [
+      ...profile.args,
+      "-f",
+      "bestvideo[vcodec^=avc1][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best",
+      "--merge-output-format",
+      "mp4",
+      "--no-playlist",
+    ];
 
-  if (hasSlice) {
-    const startSec = Math.max(0, Math.floor(candidate.sectionStartSec));
-    const endSec = Math.ceil(candidate.sectionEndSec);
     try {
-      await runCommand(ytDlpCmd, [
-        ...baseArgs,
-        "--download-sections",
-        `*${startSec}-${endSec}`,
-        "-o",
-        destMp4Path,
-        candidate.sourceUrl,
-      ]);
-      if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 10_000) {
+      if (hasSlice) {
+        const startSec = Math.max(0, Math.floor(candidate.sectionStartSec));
+        const endSec = Math.ceil(candidate.sectionEndSec);
+        try {
+          await runCommand(ytDlpCmd, [
+            ...baseArgs,
+            "--download-sections",
+            `*${startSec}-${endSec}`,
+            "-o",
+            destMp4Path,
+            candidate.sourceUrl,
+          ]);
+          if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 10_000) {
+            return destMp4Path;
+          }
+        } catch (err) {
+          if ((candidate.totalDurationSec || 0) > 240) {
+            throw new Error(
+              `Partial section download failed for long video (${candidate.totalDurationSec}s); refusing multi-GB full download: ${err.message}`
+            );
+          }
+          console.warn(
+            `[SCOUT] --download-sections fallback (${err.message}); downloading & trimming locally.`
+          );
+        }
+
+        if ((candidate.totalDurationSec || 0) <= 240) {
+          const fullTemp = `${destMp4Path}.full.mp4`;
+          await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, candidate.sourceUrl]);
+          await runCommand(ffmpegPath, [
+            "-y",
+            "-ss",
+            String(startSec),
+            "-t",
+            String(Math.max(10, endSec - startSec)),
+            "-i",
+            fullTemp,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "20",
+            "-c:a",
+            "aac",
+            destMp4Path,
+          ]);
+          if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
+          return destMp4Path;
+        }
+      } else {
+        await runCommand(ytDlpCmd, [...baseArgs, "-o", destMp4Path, candidate.sourceUrl]);
         return destMp4Path;
       }
     } catch (err) {
-      if ((candidate.totalDurationSec || 0) > 240) {
-        throw new Error(
-          `Partial section download failed for long video (${candidate.totalDurationSec}s); refusing multi-GB full download: ${err.message}`
-        );
+      lastErr = err;
+      if (fs.existsSync(destMp4Path)) {
+        try {
+          fs.unlinkSync(destMp4Path);
+        } catch {
+          // ignore cleanup failure
+        }
       }
-      console.warn(`[SCOUT] --download-sections fallback (${err.message}); downloading & trimming locally.`);
+      console.warn(
+        `[SCOUT] yt-dlp profile "${profile.label}" failed (${err.message}) — trying next profile...`
+      );
     }
-
-    const fullTemp = `${destMp4Path}.full.mp4`;
-    await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, candidate.sourceUrl]);
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-ss",
-      String(startSec),
-      "-t",
-      String(Math.max(10, endSec - startSec)),
-      "-i",
-      fullTemp,
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "20",
-      "-c:a",
-      "aac",
-      destMp4Path,
-    ]);
-    if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
-    return destMp4Path;
   }
 
-  await runCommand(ytDlpCmd, [...baseArgs, "-o", destMp4Path, candidate.sourceUrl]);
-  return destMp4Path;
+  throw lastErr || new Error(`yt-dlp download failed for ${candidate.sourceUrl}`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
