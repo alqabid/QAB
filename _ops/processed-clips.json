@@ -284,5 +284,31 @@
     "title": "the boss",
     "youtubeUrl": "https://www.youtube.com/shorts/OCtvP3mTuTc",
     "processedAt": "2026-12-06T14:52:40.439Z"
+  },
+  {
+    "clipId": "youtube:friwdO_FIb0",
+    "projectId": "propose-skip-c-0",
+    "status": "SKIPPED_DOWNLOAD_ERROR",
+    "streamerName": "IShowSpeed",
+    "sourceUrl": "https://www.youtube.com/shorts/friwdO_FIb0",
+    "videoId": "friwdO_FIb0",
+    "vodOffset": null,
+    "titleKey": "ishowspeed::i-raced-usain-bolt",
+    "title": "I RACED USAIN BOLT!",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-06T15:22:05.560Z"
+  },
+  {
+    "clipId": "twitch:InquisitiveAwkwardMeerkatDendiFace-wqTHsyCndq9FFmWf",
+    "projectId": "propose-skip-c-1",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Tylil",
+    "sourceUrl": "https://www.twitch.tv/tylil/clip/InquisitiveAwkwardMeerkatDendiFace-wqTHsyCndq9FFmWf",
+    "videoId": "2924697378",
+    "vodOffset": 398,
+    "titleKey": "",
+    "title": "😂😂😂😂",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-06T15:23:33.437Z"
   }
 ]
