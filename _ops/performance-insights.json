@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-06T11:46:35.445Z",
-  "totalVideos": 27,
-  "totalViews": 1836,
-  "avgViews": 68,
+  "updatedAt": "2026-12-06T12:25:07.838Z",
+  "totalVideos": 28,
+  "totalViews": 1838,
+  "avgViews": 66,
   "topFormats": [
     {
       "name": "clip",
@@ -27,18 +27,18 @@
     },
     {
       "name": "ranking",
-      "count": 2,
-      "totalViews": 9,
-      "avgViews": 5,
+      "count": 3,
+      "totalViews": 11,
+      "avgViews": 4,
       "avgLikes": 0
     }
   ],
   "topStreamers": [
     {
       "name": "@qabid1",
-      "count": 27,
-      "totalViews": 1836,
-      "avgViews": 68,
+      "count": 28,
+      "totalViews": 1838,
+      "avgViews": 66,
       "avgLikes": 1
     }
   ],
