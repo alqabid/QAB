@@ -1,5 +1,131 @@
 [
   {
+    "id": "prop_mxbyexfz_8416",
+    "createdAt": "2026-12-06T14:45:58.608Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "roast",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/719e63e0-c76d-4b36-af58-8d6bd3eec606/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+      "videoId": "2949407048",
+      "vodOffset": 5979,
+      "createdAt": "2026-12-05T06:43:45Z",
+      "gameId": "509658",
+      "titleKey": "rakai::grow-ass-man-spending-50-000-my-iron-mask-don-t-work",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "Grow the ass man spending $50,000 on my iron mask and it don't work",
+      "viewCount": 9830,
+      "durationSec": 20.5,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/719e63e0-c76d-4b36-af58-8d6bd3eec606/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/OnerousPopularCobraCorgiDerp-NVQJWAc7qaWzpUJv",
+        "videoId": "2949407048",
+        "vodOffset": 14217,
+        "createdAt": "2026-12-05T06:43:50Z",
+        "gameId": "509658",
+        "titleKey": "rakai::what-does-mean-48",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "What does that mean? 48",
+        "viewCount": 4714,
+        "durationSec": 13.9,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cd540654-a5d4-4b36-be44-fd1318059f89/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Grow the ass man spending 50000 on my 🤯 #shorts",
+      "hookHeadline": "GROW THE ASS MAN SPENDING 50000 ON MY",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "GROW THE ASS MAN",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Rakai reacting intensely to \"Grow the ass man spending 50000 on my\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "RAKAI",
+        "mainTitle": "GROW ASS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai in a bespoke editorial portrait pose with warm rim lighting matching \"Grow the ass man spending 50000 on my\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20.53,
+          "reason": "speech highlight"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 13.93,
+          "reason": "speech highlight"
+        }
+      ],
+      "introVoText": "Wait till you see what Rakai just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "21s · Balanced",
+          "totalSec": 21,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 21,
+      "viralScore": 7.8,
+      "hookReason": "",
+      "youtubeDescription": "Rakai caught everyone off guard in this live stream clip.\nClip credit: @2XRAKAI on TWITCH\nSource: https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #rakai #twitch #kick #youtube"
+    }
+  },
+  {
     "id": "prop_mxbvszbs_f667",
     "createdAt": "2026-12-06T13:32:55.385Z",
     "status": "PUBLISHED",
