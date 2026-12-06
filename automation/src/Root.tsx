@@ -2,7 +2,8 @@ import React from "react";
 import { Composition, Still, type CalculateMetadataFunction } from "remotion";
 import { QabShort } from "./QabShort";
 import { QabThumb } from "./QabThumb";
-import type { ShortJobProps, ThumbJobProps } from "./types";
+import { QabCartoonThumb } from "./QabCartoonThumb";
+import type { CartoonThumbProps, ShortJobProps, ThumbJobProps } from "./types";
 
 const defaultProps: ShortJobProps = {
   projectId: "preview-short",
@@ -56,6 +57,31 @@ const defaultThumbProps: ThumbJobProps = {
   pillText: "WATCH FULL CLIP",
 };
 
+const defaultCartoonThumbProps: CartoonThumbProps = {
+  cartoonScene: {
+    style: "saturday-2d",
+    bgPreset: "living-room",
+    castMode: "likeness",
+    renderMode: "vector-rig",
+    sceneRoom: "living-room",
+    audioSrc: "",
+    audioStartFromFrame: 0,
+    characters: [
+      {
+        id: "A",
+        name: "Creator",
+        accentColor: "#FACC15",
+      },
+    ],
+    beats: [],
+    audioEnvelope: [],
+  },
+  headline: "WHAT JUST HAPPENED?!",
+  kicker: "KAI CENAT",
+  brandName: "QAB",
+  brandHandle: "@qabid1",
+};
+
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
   props,
 }) => {
@@ -86,6 +112,13 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={defaultThumbProps}
+      />
+      <Still
+        id="QabCartoonThumb"
+        component={QabCartoonThumb}
+        width={1080}
+        height={1920}
+        defaultProps={defaultCartoonThumbProps}
       />
     </>
   );

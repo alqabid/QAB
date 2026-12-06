@@ -9,84 +9,124 @@ import { removeBackgroundToPng } from "./lib/cutout.mjs";
 let geminiImageQuotaExhausted = false;
 
 export const CARTOON_STYLES = {
+  "saturday-2d": {
+    id: "saturday-2d",
+    label: "2D Cartoon",
+    badge: "CARTOON",
+    prompt:
+      "bold crisp 2D Saturday-morning cartoon cel-animation, clean ink outlines, expressive lighting and vibrant palette",
+  },
+  "south-park": {
+    id: "south-park",
+    label: "Paper Cutout",
+    badge: "PAPER CUTOUT",
+    prompt:
+      "iconic construction-paper cutout comedy cartoon aesthetic, flat geometric shapes, punchy expressions",
+  },
+  "anime-2d": {
+    id: "anime-2d",
+    label: "Anime Comedy",
+    badge: "ANIME",
+    prompt:
+      "modern shonen comedy 2D anime, expressive oversized eyes, dramatic speed lines and vivid color contrast",
+  },
+  "comic-book": {
+    id: "comic-book",
+    label: "Comic / Spider-Verse",
+    badge: "COMIC",
+    prompt:
+      "Spider-Verse comic book cel-shaded animation, halftone shadow dots, bold heavy ink strokes, vibrant rim lighting",
+  },
+  "chibi-pop": {
+    id: "chibi-pop",
+    label: "Chibi Pop",
+    badge: "CHIBI",
+    prompt:
+      "adorable big-head Chibi vinyl pop animation, chunky glossy highlights, lively exaggerated reactions",
+  },
+  // Legacy 3D ID aliases kept so older queued proposals continue working seamlessly
   "pixar-3d": {
     id: "pixar-3d",
     label: "Pixar 3D",
-    badge: "PIXAR 3D",
+    badge: "CARTOON",
     prompt:
-      "Pixar & DreamWorks feature-film 3D CGI animation, rich subsurface scattering skin, expressive oversized eyes, volumetric rim lighting, soft cinema depth of field, ultra-clean stylized 3D materials",
+      "Pixar & DreamWorks feature-film 3D CGI animation, rich subsurface scattering skin, expressive oversized eyes, volumetric rim lighting",
   },
   "spiderverse-3d": {
     id: "spiderverse-3d",
-    label: "Spider-Verse 3D",
-    badge: "SPIDER-VERSE 3D",
+    label: "Spider-Verse",
+    badge: "COMIC",
     prompt:
-      "Into the Spider-Verse 3D stylized CGI animation, subtle comic halftone shadows, crisp chromatic rim highlights, kinetic hand-painted 3D textures, bold high-contrast studio lighting",
+      "Into the Spider-Verse 3D stylized CGI animation, subtle comic halftone shadows, bold high-contrast studio lighting",
   },
   "clay-3d": {
     id: "clay-3d",
-    label: "Claymation 3D",
-    badge: "CLAYMATION 3D",
-    prompt:
-      "Laika-grade handcrafted 3D stop-motion claymation animation, tactile miniature sculpting, soft studio tabletop keylight, charming expressive facial features",
+    label: "Claymation",
+    badge: "CUTOUT",
+    prompt: "tactile handcrafted stylized stop-motion cartoon animation, charming expressive features",
   },
   "anime-3d": {
     id: "anime-3d",
-    label: "Anime 3D",
-    badge: "ANIME 3D",
-    prompt:
-      "Arc System Works & Makoto Shinkai 3D cel-shaded anime style, razor-sharp dramatic rim lighting, vivid vibrant colors, hyper-expressive anime eyes and hair",
+    label: "Anime",
+    badge: "ANIME",
+    prompt: "Arc System Works & Makoto Shinkai cel-shaded anime style, dramatic rim lighting, vivid colors",
   },
   "vinyl-toy-3d": {
     id: "vinyl-toy-3d",
-    label: "Vinyl Toy 3D",
-    badge: "VINYL TOY 3D",
-    prompt:
-      "Designer Kidrobot & Superplastic 3D stylized collectible figure aesthetic, smooth matte-gloss vinyl textures, chunky expressive proportions, studio product rim lighting",
+    label: "Vinyl Toy",
+    badge: "CHIBI",
+    prompt: "designer Superplastic stylized vinyl figure aesthetic, glossy highlights, chunky proportions",
   },
 };
 
 export const CARTOON_BG_PRESETS = {
   "match-video": {
     id: "match-video",
-    label: "Match Video Scene (3D)",
-    prompt:
-      "a faithful 3D cartoon recreation of the real room or environment shown in the reference video frames, with stylized 3D props, cozy cinematic lighting, and rich depth",
+    label: "Match Video Scene ★",
+    prompt: "cartoon recreation of the real room or environment shown in the video",
+    room: null,
+  },
+  "living-room": {
+    id: "living-room",
+    label: "Creator Living Room",
+    prompt: "vibrant animated creator hangout living room with arcade cabinet, couch, city window, and LED plaques",
+    room: "living-room",
   },
   "gaming-studio": {
     id: "gaming-studio",
-    label: "Neon Gaming Studio 3D",
-    prompt:
-      "a vibrant 3D animated streamer gaming room with glowing neon LED wall panels, RGB ambient bounce light, plush gaming chair, dual monitors blurred in depth of field",
+    label: "Neon Gaming Studio",
+    prompt: "vibrant animated streamer gaming room with glowing hexagon LED panels, dual monitors, and RGB desk",
+    room: "gaming-studio",
   },
   "podcast-desk": {
     id: "podcast-desk",
-    label: "Podcast Desk 3D",
-    prompt:
-      "a sleek 3D animated late-night comedy podcast studio with warm amber acoustic wall panels, stylized broadcast boom mics out of focus, moody rim light",
+    label: "Podcast Studio Desk",
+    prompt: "late-night comedy podcast studio with acoustic wood slats, glowing LIVE STUDIO neon sign, and boom mics",
+    room: "podcast-desk",
   },
   "city-street": {
     id: "city-street",
-    label: "City Street 3D",
-    prompt:
-      "a bustling stylized 3D animated downtown street at golden twilight, glowing shopfronts, stylized streetlamps, atmospheric depth bokeh",
+    label: "City Street Sunset",
+    prompt: "golden twilight downtown city street with skyline silhouettes, glowing streetlamp, and brick storefront",
+    room: "city-street",
   },
   "boxing-ring": {
     id: "boxing-ring",
-    label: "Boxing Ring 3D",
-    prompt:
-      "a dramatic 3D animated arena boxing ring under volumetric overhead spotlights, cheering crowd silhouettes in soft bokeh, ropes and electric atmosphere",
+    label: "Arena Boxing Ring",
+    prompt: "dramatic arena boxing ring under overhead spotlights with cheering cartoon crowd silhouettes",
+    room: "boxing-ring",
   },
   "space-station": {
     id: "space-station",
-    label: "Space Station 3D",
-    prompt:
-      "a colorful 3D animated orbital spaceship bridge with holographic consoles, futuristic viewport overlooking a glowing blue planet and stars",
+    label: "Space Station",
+    prompt: "colorful animated spaceship cockpit overlooking a ringed planet, moon, and twinkling stars",
+    room: "space-station",
   },
   custom: {
     id: "custom",
-    label: "Custom 3D World",
-    prompt: "a stylized 3D animated cinematic set",
+    label: "Custom Cartoon World",
+    prompt: "stylized animated cinematic cartoon set",
+    room: null,
   },
 };
 
@@ -95,38 +135,67 @@ export const CARTOON_CAST_MODES = {
     id: "likeness",
     label: "Match People in Video",
     prompt:
-      "a caricature-accurate 3D cartoon version of the EXACT real person shown in the reference face image — preserving their exact skin tone, hairstyle, facial structure, hairline, facial hair, glasses, headphones, hat, and clothing colors",
+      "caricature-accurate cartoon version of the EXACT real person shown in the video — matching skin tone, hairstyle/hat, facial hair, glasses, headphones, and outfit",
   },
   "street-animals": {
     id: "street-animals",
-    label: "3D Street Animals",
-    prompt:
-      "an anthropomorphic cool hip-hop 3D cartoon animal character inspired by the reference person's outfit, glasses/hat, energy, and colors (e.g. swagger fox, wolf, or bulldog wearing matching streetwear)",
+    label: "Cartoon Animals",
+    prompt: "cool expressive anthropomorphic cartoon animal character wearing the person's outfit and accessories",
   },
   "cyber-heroes": {
     id: "cyber-heroes",
-    label: "3D Cyber Heroes",
-    prompt:
-      "a futuristic 3D cartoon cyber-street superhero inspired by the reference person's face traits, hair silhouette, and outfit palette with glowing jacket accents",
+    label: "Cyber Heroes",
+    prompt: "futuristic animated cyber-hero character inspired by the person's colors and silhouette",
   },
   "chibi-toys": {
     id: "chibi-toys",
-    label: "3D Chibi Toys",
-    prompt:
-      "an adorable stylized big-head 3D Chibi toy caricature of the reference person matching their exact hairstyle, skin tone, accessories, and outfit",
+    label: "Chibi Figures",
+    prompt: "adorable big-head Chibi vinyl caricature matching the person's exact hairstyle and outfit",
   },
   custom: {
     id: "custom",
     label: "Custom Characters",
-    prompt:
-      "a custom 3D cartoon character keeping the personality and outfit vibe of the reference person",
+    prompt: "custom cartoon character keeping the personality and outfit vibe of the video person",
   },
 };
+
+const VALID_SPECIES = new Set(["human", "fox", "bulldog", "cat", "bear", "panda", "alien", "robot"]);
+const VALID_HAIR = new Set([
+  "dreads",
+  "afro",
+  "curly-top",
+  "buzz",
+  "braids",
+  "spiky",
+  "wavy",
+  "cap-backwards",
+  "cap-forwards",
+  "beanie",
+  "hoodie-up",
+]);
+const VALID_FACIAL_HAIR = new Set(["none", "goatee", "beard", "mustache", "stubble"]);
+const VALID_GLASSES = new Set(["none", "glasses", "shades"]);
+const VALID_OUTFITS = new Set(["tshirt", "jersey", "hoodie", "jacket", "tracksuit"]);
+const VALID_ROOMS = new Set([
+  "living-room",
+  "gaming-studio",
+  "podcast-desk",
+  "city-street",
+  "boxing-ring",
+  "space-station",
+]);
+const VALID_EMOTIONS = new Set(["talking", "laughing", "shocked", "angry", "smug", "deadpan", "screaming"]);
+const VALID_GESTURES = new Set(["idle", "point", "hands-up", "facepalm", "laugh-clutch", "wave", "mic"]);
+
+function cleanHex(val, fallback) {
+  const s = String(val || "").trim();
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fallback;
+}
 
 export function parseCartoonConfig(raw) {
   const defaults = {
     enabled: false,
-    style: "pixar-3d",
+    style: "saturday-2d",
     bg: "match-video",
     cast: "likeness",
     customCharacter: "",
@@ -196,7 +265,7 @@ function hasAlphaTransparency(pngPath) {
 export function extractAudioEnvelope(videoPath, startSec = 0, durationSec = 25, fps = 30) {
   const totalFrames = Math.max(30, Math.round(durationSec * fps));
   const fallback = Array.from({ length: totalFrames }, (_, i) =>
-    Number((0.28 + 0.25 * Math.abs(Math.sin(i * 0.28))).toFixed(3))
+    Number((0.28 + 0.34 * Math.abs(Math.sin(i * 0.28))).toFixed(3))
   );
 
   if (!videoPath || !fs.existsSync(videoPath)) return fallback;
@@ -257,7 +326,6 @@ export function extractAudioEnvelope(videoPath, startSec = 0, durationSec = 25, 
       Math.max(0, Math.min(1, (v - noiseFloor) / Math.max(0.015, p95 - noiseFloor)))
     );
 
-    // Light 3-tap temporal smoothing so character motion feels fluid instead of jittery
     return normalized.map((v, idx, arr) => {
       const prev = arr[Math.max(0, idx - 1)];
       const next = arr[Math.min(arr.length - 1, idx + 1)];
@@ -300,6 +368,117 @@ async function extractKeyframes(videoPath, startSec, durationSec, count, outDir,
   return frames;
 }
 
+function defaultTraitsForStreamer(streamerName = "", idx = 0) {
+  const low = String(streamerName || "").toLowerCase();
+  if (low.includes("kai")) {
+    return {
+      species: "human",
+      skinTone: "#7A4620",
+      hairStyle: "dreads",
+      hairColor: "#141414",
+      facialHair: "goatee",
+      glasses: "none",
+      headphones: false,
+      chain: true,
+      outfitStyle: "tshirt",
+      shirtColor: "#F8FAFC",
+      shirtAccent: "#FACC15",
+    };
+  }
+  if (low.includes("tota")) {
+    return {
+      species: "human",
+      skinTone: "#C68642",
+      hairStyle: "curly-top",
+      hairColor: "#18181B",
+      facialHair: "none",
+      glasses: "none",
+      headphones: false,
+      chain: false,
+      outfitStyle: "jersey",
+      shirtColor: "#111827",
+      shirtAccent: "#22C55E",
+    };
+  }
+  if (low.includes("speed") || low.includes("ishowspeed")) {
+    return {
+      species: "human",
+      skinTone: "#7E4A24",
+      hairStyle: "dreads",
+      hairColor: "#141414",
+      facialHair: "none",
+      glasses: "none",
+      headphones: true,
+      chain: true,
+      outfitStyle: "jersey",
+      shirtColor: "#DC2626",
+      shirtAccent: "#FACC15",
+    };
+  }
+  if (low.includes("duke")) {
+    return {
+      species: "human",
+      skinTone: "#6F3F1D",
+      hairStyle: "dreads",
+      hairColor: "#141414",
+      facialHair: "goatee",
+      glasses: "shades",
+      headphones: false,
+      chain: true,
+      outfitStyle: "jacket",
+      shirtColor: "#18181B",
+      shirtAccent: "#EF4444",
+    };
+  }
+  if (idx === 1) {
+    return {
+      species: "human",
+      skinTone: "#C68642",
+      hairStyle: "curly-top",
+      hairColor: "#18181B",
+      facialHair: "none",
+      glasses: "none",
+      headphones: false,
+      chain: false,
+      outfitStyle: "hoodie",
+      shirtColor: "#1D4ED8",
+      shirtAccent: "#38BDF8",
+    };
+  }
+  return {
+    species: "human",
+    skinTone: "#8D5524",
+    hairStyle: "cap-backwards",
+    hairColor: "#18181B",
+    hatColor: "#F8FAFC",
+    facialHair: "goatee",
+    glasses: "none",
+    headphones: false,
+    chain: true,
+    outfitStyle: "tshirt",
+    shirtColor: "#F8FAFC",
+    shirtAccent: "#FACC15",
+  };
+}
+
+function sanitizeCharacterTraits(raw, fallback) {
+  const t = raw && typeof raw === "object" ? raw : {};
+  return {
+    species: VALID_SPECIES.has(t.species) ? t.species : fallback.species || "human",
+    skinTone: cleanHex(t.skinTone, fallback.skinTone || "#8D5524"),
+    hairStyle: VALID_HAIR.has(t.hairStyle) ? t.hairStyle : fallback.hairStyle || "curly-top",
+    hairColor: cleanHex(t.hairColor, fallback.hairColor || "#18181B"),
+    hatColor: t.hatColor ? cleanHex(t.hatColor, fallback.hatColor || "#FACC15") : fallback.hatColor,
+    facialHair: VALID_FACIAL_HAIR.has(t.facialHair) ? t.facialHair : fallback.facialHair || "none",
+    glasses: VALID_GLASSES.has(t.glasses) ? t.glasses : fallback.glasses || "none",
+    headphones: typeof t.headphones === "boolean" ? t.headphones : Boolean(fallback.headphones),
+    chain: typeof t.chain === "boolean" ? t.chain : Boolean(fallback.chain),
+    outfitStyle: VALID_OUTFITS.has(t.outfitStyle) ? t.outfitStyle : fallback.outfitStyle || "tshirt",
+    shirtColor: cleanHex(t.shirtColor, fallback.shirtColor || "#F8FAFC"),
+    shirtAccent: cleanHex(t.shirtAccent, fallback.shirtAccent || "#FACC15"),
+  };
+}
+
 function buildFallbackStoryboard(
   candidate,
   secondaryCandidate,
@@ -319,6 +498,7 @@ function buildFallbackStoryboard(
       refFrameIndex: Math.min(1, Math.max(0, keyframes.length - 1)),
       box: [80, 180, 740, 820],
       accentColor: "#FACC15",
+      traits: defaultTraitsForStreamer(nameA, 0),
     },
   ];
   if (hasSecondary) {
@@ -330,6 +510,7 @@ function buildFallbackStoryboard(
       refFrameIndex: Math.max(0, keyframes.length - 1),
       box: [80, 180, 740, 820],
       accentColor: "#38BDF8",
+      traits: defaultTraitsForStreamer(nameB, 1),
     });
   }
 
@@ -348,6 +529,8 @@ function buildFallbackStoryboard(
     const isB = hasSecondary && idx % 3 === 1;
     const posePool = hasPulse ? ["shocked", "laughing"] : ["talking", "laughing", "shocked"];
     const poseA = posePool[idx % posePool.length];
+    const emotionA = hasPulse ? "shocked" : idx % 3 === 1 ? "laughing" : "talking";
+    const gestureA = hasPulse ? "hands-up" : idx % 3 === 1 ? "laugh-clutch" : "point";
     const shot = hasSecondary
       ? idx % 3 === 0
         ? "wide-two-shot"
@@ -364,6 +547,10 @@ function buildFallbackStoryboard(
       activeSpeaker: isB ? "B" : "A",
       poseA,
       poseB: hasSecondary ? (isB ? poseA : idx % 2 === 0 ? "laughing" : "talking") : undefined,
+      emotionA,
+      emotionB: hasSecondary ? (idx % 2 === 0 ? "smug" : "laughing") : undefined,
+      gestureA,
+      gestureB: hasSecondary ? (isB ? "point" : "idle") : undefined,
       cameraShot: shot,
       reactionTag: hasPulse && idx > 0 ? tags[idx % tags.length] : "",
     });
@@ -372,7 +559,9 @@ function buildFallbackStoryboard(
   }
 
   return {
-    sceneDescription: "colorful lively creator room with microphone, warm keylight, and dynamic backdrop",
+    sceneDescription: "lively creator hangout room with glowing wall art, couch, and warm lights",
+    sceneRoom: "living-room",
+    roomPalette: { wall: "#232B4A", accent: "#FACC15", floor: "#3B2820" },
     characters,
     beats,
   };
@@ -405,50 +594,68 @@ async function analyzeCartoonStoryboardWithAI({
     .map((w) => `${(w.startMs / 1000).toFixed(1)}s:${w.text}`)
     .join(" ");
 
-  const prompt = `You are a 3D animated Shorts comedy director turning a real funny clip into an animated cartoon remake.
+  const prompt = `You are an animated Shorts comedy director turning a real funny clip into an animated cartoon scene.
 Clip duration: ${durationSec.toFixed(1)}s. Creator(s): ${candidate?.streamerName || "Creator"}${
     secondaryCandidate ? ` and ${secondaryCandidate.streamerName}` : ""
   }.
 Transcript timeline:
 ${transcriptLines || "(high energy reaction clip)"}
 
-Examine the ${allFrames.length} frames (indexed 0 to ${allFrames.length - 1}). Notice whether there are 1 or 2 people on screen.
+Examine the ${allFrames.length} frames carefully. Look at the exact appearance (skin tone hex, hair/hat/cap/dreads/afro/curly-top, jersey/tshirt/hoodie + shirt hex colors, glasses, headphones, gold chain) and the room around them.
 Return STRICT JSON ONLY (no markdown fences):
 {
-  "sceneDescription": "1-sentence description of the room/setting for building a 3D cartoon set",
+  "sceneRoom": "living-room" | "gaming-studio" | "podcast-desk" | "city-street" | "boxing-ring" | "space-station",
+  "roomPalette": { "wall": "#232B4A", "accent": "#FACC15", "floor": "#3B2820" },
+  "sceneDescription": "1-sentence description of the real setting in the video",
   "characters": [
     {
       "id": "A",
       "name": "Creator name",
-      "visualLikeness": "detailed appearance (skin tone, exact hair/braids/fade, glasses, headphones, facial hair, shirt/hoodie color)",
+      "visualLikeness": "detailed text description of appearance and clothes",
       "refFrameIndex": 0,
-      "box": [ymin, xmin, ymax, xmax],
-      "accentColor": "#FACC15"
+      "box": [80, 180, 740, 820],
+      "accentColor": "#FACC15",
+      "traits": {
+        "species": "human",
+        "skinTone": "#8D5524",
+        "hairStyle": "dreads" | "afro" | "curly-top" | "buzz" | "braids" | "spiky" | "wavy" | "cap-backwards" | "cap-forwards" | "beanie" | "hoodie-up",
+        "hairColor": "#141414",
+        "hatColor": "#F8FAFC",
+        "facialHair": "none" | "goatee" | "beard" | "mustache" | "stubble",
+        "glasses": "none" | "glasses" | "shades",
+        "headphones": false,
+        "chain": false,
+        "outfitStyle": "tshirt" | "jersey" | "hoodie" | "jacket" | "tracksuit",
+        "shirtColor": "#F8FAFC",
+        "shirtAccent": "#22C55E"
+      }
     }
   ],
   "beats": [
     {
       "startSec": 0,
-      "endSec": 4.2,
+      "endSec": 3.8,
       "activeSpeaker": "A",
       "poseA": "talking",
       "poseB": "laughing",
-      "cameraShot": "closeup-a",
+      "emotionA": "talking" | "laughing" | "shocked" | "angry" | "smug" | "deadpan" | "screaming",
+      "emotionB": "talking" | "laughing" | "shocked" | "angry" | "smug" | "deadpan" | "screaming",
+      "gestureA": "idle" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic",
+      "gestureB": "idle" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic",
+      "cameraShot": "wide-two-shot" | "closeup-a" | "closeup-b" | "dutch-punchline",
       "reactionTag": ""
     }
   ]
 }
 Rules:
-- "characters" must have 1 or 2 entries ("A", and optionally "B" ONLY if 2 distinct people are clearly featured).
-- "box" is normalized 0..1000 framing the person's head & upper torso cleanly for reference likeness.
-- "beats" must continuously cover [0, ${durationSec.toFixed(1)}] with 5 to 8 comedic cuts (each 2.5s..6s).
-- Allowed poses: "talking" | "laughing" | "shocked".
-- Allowed cameraShot: "wide-two-shot" | "closeup-a" | "closeup-b" | "dutch-punchline" | "reaction-split".
-- Add short punchy "reactionTag" ("NO WAY", "?!", "CAUGHT", "BRUH") on ONLY the 1-2 funniest punchlines (empty string on others).`;
+- "characters" must have 1 or 2 entries ("A", and "B" ONLY if 2 distinct real people appear talking/reacting in the frames!). Match exact skin tone hex, hair/hat, and shirt colors from the frames!
+- If there are 2 people conversing/laughing in the video, include "wide-two-shot" beats where both A and B appear together plus punchy closeups!
+- "beats" must continuously cover [0, ${durationSec.toFixed(1)}] with 5 to 9 expressive comedic beats (2.2s..5.5s each).
+- Put short punchy "reactionTag" ("NO WAY", "?!", "CAUGHT", "BRUH") on ONLY the 1-2 funniest beats (empty string "" on others).`;
 
   const contents = [
     { text: prompt },
-    ...allFrames.map((f, i) => ({
+    ...allFrames.map((f) => ({
       inlineData: {
         mimeType: "image/jpeg",
         data: fs.readFileSync(f.path).toString("base64"),
@@ -466,41 +673,49 @@ Rules:
 
       const chars = (Array.isArray(parsed.characters) ? parsed.characters : [])
         .slice(0, 2)
-        .map((c, idx) => ({
-          id: idx === 0 ? "A" : "B",
-          name: String(c.name || (idx === 0 ? candidate?.streamerName : secondaryCandidate?.streamerName) || "Creator").slice(0, 32),
-          visualLikeness: String(c.visualLikeness || fallback.characters[0].visualLikeness).slice(0, 240),
-          refFrameIndex: Math.max(0, Math.min(allFrames.length - 1, Number(c.refFrameIndex) || 0)),
-          box:
-            Array.isArray(c.box) && c.box.length === 4
-              ? c.box.map((n) => Math.max(0, Math.min(1000, Number(n) || 0)))
-              : [80, 180, 740, 820],
-          accentColor: /^#[0-9a-fA-F]{6}$/.test(String(c.accentColor || ""))
-            ? c.accentColor
-            : idx === 0
-              ? "#FACC15"
-              : "#38BDF8",
-        }));
+        .map((c, idx) => {
+          const baseName = String(
+            c.name || (idx === 0 ? candidate?.streamerName : secondaryCandidate?.streamerName) || "Creator"
+          ).slice(0, 32);
+          const defTraits = defaultTraitsForStreamer(baseName, idx);
+          return {
+            id: idx === 0 ? "A" : "B",
+            name: baseName,
+            visualLikeness: String(c.visualLikeness || fallback.characters[0].visualLikeness).slice(0, 240),
+            refFrameIndex: Math.max(0, Math.min(allFrames.length - 1, Number(c.refFrameIndex) || 0)),
+            box:
+              Array.isArray(c.box) && c.box.length === 4
+                ? c.box.map((n) => Math.max(0, Math.min(1000, Number(n) || 0)))
+                : [80, 180, 740, 820],
+            accentColor: cleanHex(c.accentColor, idx === 0 ? "#FACC15" : "#38BDF8"),
+            traits: sanitizeCharacterTraits(c.traits, defTraits),
+          };
+        });
 
       if (chars.length === 0) return fallback;
 
       const rawBeats = Array.isArray(parsed.beats) ? parsed.beats : [];
       const sanitizedBeats = [];
       let prevEnd = 0;
+      const validPoses = new Set(["talking", "laughing", "shocked"]);
+      const validShots = new Set(["wide-two-shot", "closeup-a", "closeup-b", "dutch-punchline", "reaction-split"]);
+
       for (const b of rawBeats) {
         const s = prevEnd;
         const rawEnd = Number(b.endSec);
         const e = Math.min(durationSec, Math.max(s + 1.5, Number.isFinite(rawEnd) ? rawEnd : s + 3.5));
         if (s >= durationSec - 0.3) break;
-        const validPoses = new Set(["talking", "laughing", "shocked"]);
-        const validShots = new Set(["wide-two-shot", "closeup-a", "closeup-b", "dutch-punchline", "reaction-split"]);
         sanitizedBeats.push({
           startSec: Number(s.toFixed(2)),
           endSec: Number(e.toFixed(2)),
           activeSpeaker: chars.length > 1 && b.activeSpeaker === "B" ? "B" : b.activeSpeaker === "BOTH" ? "BOTH" : "A",
           poseA: validPoses.has(b.poseA) ? b.poseA : "talking",
           poseB: chars.length > 1 ? (validPoses.has(b.poseB) ? b.poseB : "talking") : undefined,
-          cameraShot: validShots.has(b.cameraShot) ? b.cameraShot : "closeup-a",
+          emotionA: VALID_EMOTIONS.has(b.emotionA) ? b.emotionA : "talking",
+          emotionB: chars.length > 1 ? (VALID_EMOTIONS.has(b.emotionB) ? b.emotionB : "talking") : undefined,
+          gestureA: VALID_GESTURES.has(b.gestureA) ? b.gestureA : "idle",
+          gestureB: chars.length > 1 ? (VALID_GESTURES.has(b.gestureB) ? b.gestureB : "idle") : undefined,
+          cameraShot: validShots.has(b.cameraShot) ? b.cameraShot : chars.length > 1 ? "wide-two-shot" : "closeup-a",
           reactionTag: String(b.reactionTag || "").trim().toUpperCase().slice(0, 14),
         });
         prevEnd = e;
@@ -509,10 +724,19 @@ Rules:
         sanitizedBeats[sanitizedBeats.length - 1].endSec = Number(durationSec.toFixed(2));
       }
 
+      const sceneRoom = VALID_ROOMS.has(parsed.sceneRoom) ? parsed.sceneRoom : fallback.sceneRoom;
+      const roomPalette = {
+        wall: cleanHex(parsed.roomPalette?.wall, "#232B4A"),
+        accent: cleanHex(parsed.roomPalette?.accent, chars[0].accentColor || "#FACC15"),
+        floor: cleanHex(parsed.roomPalette?.floor, "#3B2820"),
+      };
+
       console.log(
-        `[CARTOON] AI storyboarded ${chars.length} character(s) and ${sanitizedBeats.length || fallback.beats.length} comedic beats via ${model}.`
+        `[CARTOON] AI storyboarded ${chars.length} character(s) + traits in "${sceneRoom}" & ${sanitizedBeats.length || fallback.beats.length} beats via ${model}.`
       );
       return {
+        sceneRoom,
+        roomPalette,
         sceneDescription: String(parsed.sceneDescription || fallback.sceneDescription).slice(0, 240),
         characters: chars,
         beats: sanitizedBeats.length > 0 ? sanitizedBeats : fallback.beats,
@@ -522,6 +746,35 @@ Rules:
     }
   }
   return fallback;
+}
+
+function applyCastModeToTraits(traits, castMode, idx, customCharacter = "") {
+  const next = { ...traits };
+  if (castMode === "street-animals") {
+    const pool = ["fox", "bulldog", "cat", "panda", "bear"];
+    next.species = pool[idx % pool.length];
+    return next;
+  }
+  if (castMode === "cyber-heroes") {
+    next.species = idx % 2 === 0 ? "robot" : "alien";
+    next.glasses = "shades";
+    next.shirtAccent = idx % 2 === 0 ? "#38BDF8" : "#EC4899";
+    return next;
+  }
+  if (castMode === "custom" && customCharacter) {
+    const low = customCharacter.toLowerCase();
+    for (const sp of ["panda", "fox", "bulldog", "cat", "bear", "alien", "robot"]) {
+      if (low.includes(sp) || (sp === "bulldog" && low.includes("dog"))) {
+        next.species = sp;
+        break;
+      }
+    }
+    if (low.includes("hoodie")) next.outfitStyle = "hoodie";
+    if (low.includes("jersey")) next.outfitStyle = "jersey";
+    if (low.includes("shades") || low.includes("sunglasses")) next.glasses = "shades";
+    if (low.includes("chain")) next.chain = true;
+  }
+  return next;
 }
 
 async function cropCharacterReference(framePath, box, outPath) {
@@ -565,7 +818,6 @@ async function generateAiImage({
 }) {
   const validRefs = (refPaths || []).filter((p) => p && fs.existsSync(p));
 
-  // 1. OpenAI gpt-image-1 (supports native transparent PNG sprites!)
   const openAiKey = process.env.OPENAI_API_KEY?.trim();
   if (openAiKey) {
     try {
@@ -626,7 +878,6 @@ async function generateAiImage({
     }
   }
 
-  // 2. Fal AI nano-banana-pro
   const falKey = process.env.FAL_KEY?.trim();
   if (falKey) {
     try {
@@ -667,9 +918,10 @@ async function generateAiImage({
     }
   }
 
-  // 3. Gemini native image generation
+  // Only attempt Gemini native image gen when user explicitly configured a billed image model
+  const explicitGeminiImg = process.env.GEMINI_IMAGE_MODEL?.trim();
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  if (geminiKey && !geminiImageQuotaExhausted) {
+  if (explicitGeminiImg && geminiKey && !geminiImageQuotaExhausted) {
     const models = await getGeminiImageModels(geminiKey);
     const ai = new GoogleGenAI({ apiKey: geminiKey });
     const parts = [{ text: prompt }];
@@ -681,8 +933,6 @@ async function generateAiImage({
         },
       });
     }
-    let quotaErrors = 0;
-    let totalErrors = 0;
     for (const modelName of models) {
       if (geminiImageQuotaExhausted) break;
       try {
@@ -702,78 +952,18 @@ async function generateAiImage({
           }
         }
       } catch (err) {
-        totalErrors++;
         const msg = String(err?.message || err);
         if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
-          quotaErrors++;
+          geminiImageQuotaExhausted = true;
+          console.warn(`[CARTOON] ${modelName} quota exceeded — using rigged animated vector engine.`);
+          break;
         }
         console.warn(`[CARTOON] ${modelName} skipped:`, msg.slice(0, 120));
       }
     }
-    if (models.length > 0 && quotaErrors > 0 && quotaErrors === totalErrors && !geminiImageQuotaExhausted) {
-      geminiImageQuotaExhausted = true;
-      console.warn(
-        "[CARTOON] Gemini image generation returned 429 (free-tier image quota is 0). Falling back to local toon styling — add FAL_KEY, OPENAI_API_KEY, or enable Gemini billing in GitHub Secrets for full AI 3D Pixar character renders."
-      );
-    }
   }
 
   return null;
-}
-
-async function createLocalToonBackground(srcFramePath, outPngPath) {
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-i",
-    srcFramePath,
-    "-frames:v",
-    "1",
-    "-vf",
-    "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=1.48:contrast=1.18:brightness=0.02,gblur=sigma=3.2,vignette=PI/4",
-    outPngPath,
-  ]);
-  return outPngPath;
-}
-
-async function createLocalToonCharacterPose(refCropPath, outPngPath, poseKey = "talking") {
-  const tempGradePath = outPngPath.replace(/\.png$/i, "_tmp_toon.png");
-  const zoomMap = { talking: 1.0, laughing: 1.06, shocked: 1.12 };
-  const hueMap = { talking: "0", laughing: "8", shocked: "-8" };
-  const z = zoomMap[poseKey] || 1.0;
-  const cropW = Math.round(768 / z);
-  const off = Math.round((768 - cropW) / 2);
-
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-i",
-    refCropPath,
-    "-frames:v",
-    "1",
-    "-vf",
-    `crop=${cropW}:${cropW}:${off}:${off},scale=900:900:flags=lanczos,eq=saturation=1.55:contrast=1.22,hue=h=${hueMap[poseKey] || 0},unsharp=5:5:1.25:5:5:0.0`,
-    tempGradePath,
-  ]);
-
-  const cutout = await removeBackgroundToPng(tempGradePath, outPngPath);
-  if (fs.existsSync(tempGradePath) && cutout.ok && fs.existsSync(outPngPath)) {
-    fs.unlinkSync(tempGradePath);
-    return outPngPath;
-  }
-
-  // Soft circular portrait cutout guarantees clean transparent edges even on synthetic demo bars
-  const sourceForMask = fs.existsSync(tempGradePath) ? tempGradePath : refCropPath;
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-i",
-    sourceForMask,
-    "-frames:v",
-    "1",
-    "-vf",
-    "scale=780:780:force_original_aspect_ratio=increase,crop=780:780,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),min(W,H)*0.44),255,0)'",
-    outPngPath,
-  ]);
-  if (fs.existsSync(tempGradePath)) fs.unlinkSync(tempGradePath);
-  return outPngPath;
 }
 
 async function runWithConcurrency(tasks, concurrency = 3) {
@@ -787,6 +977,21 @@ async function runWithConcurrency(tasks, concurrency = 3) {
   });
   await Promise.all(workers);
   return results;
+}
+
+function resolveRequestedRoom(cfg, storyboard) {
+  if (cfg.bg === "custom" && cfg.customBg) {
+    const low = cfg.customBg.toLowerCase();
+    if (/space|galaxy|moon|planet|ship|star/i.test(low)) return "space-station";
+    if (/ring|box|arena|fight|stage/i.test(low)) return "boxing-ring";
+    if (/street|city|night|diner|outside|car/i.test(low)) return "city-street";
+    if (/podcast|mic|studio|talk/i.test(low)) return "podcast-desk";
+    if (/game|gaming|rgb|neon|computer|desk/i.test(low)) return "gaming-studio";
+    return "living-room";
+  }
+  const preset = CARTOON_BG_PRESETS[cfg.bg];
+  if (preset?.room && VALID_ROOMS.has(preset.room)) return preset.room;
+  return VALID_ROOMS.has(storyboard.sceneRoom) ? storyboard.sceneRoom : "living-room";
 }
 
 export async function buildCartoonProduction({
@@ -804,7 +1009,10 @@ export async function buildCartoonProduction({
   isDemo = false,
 }) {
   const cfg = parseCartoonConfig({ enabled: true, ...(cartoonConfig || {}) });
-  const styleSpec = CARTOON_STYLES[cfg.style] || CARTOON_STYLES["pixar-3d"];
+  if (cfg.cast === "chibi-toys" && cfg.style !== "chibi-pop" && cfg.style !== "vinyl-toy-3d") {
+    cfg.style = "chibi-pop";
+  }
+  const styleSpec = CARTOON_STYLES[cfg.style] || CARTOON_STYLES["saturday-2d"];
   const bgSpec = CARTOON_BG_PRESETS[cfg.bg] || CARTOON_BG_PRESETS["match-video"];
   const castSpec = CARTOON_CAST_MODES[cfg.cast] || CARTOON_CAST_MODES.likeness;
 
@@ -833,44 +1041,50 @@ export async function buildCartoonProduction({
     zoomPulses,
   });
 
-  // Crop face/upper-body references for each detected character
-  const charRefs = [];
-  for (let i = 0; i < storyboard.characters.length; i++) {
-    const ch = storyboard.characters[i];
-    const frameObj = allFrames[ch.refFrameIndex] || allFrames[0];
-    const cropPath = path.join(cartoonDir, `ref_${ch.id.toLowerCase()}.jpg`);
-    if (frameObj?.path) {
-      await cropCharacterReference(frameObj.path, ch.box, cropPath);
-    }
-    charRefs.push({ ch, refCropPath: fs.existsSync(cropPath) ? cropPath : frameObj?.path || null });
-  }
+  const sceneRoom = resolveRequestedRoom(cfg, storyboard);
 
-  const hasImageApiKey = Boolean(
+  // Only invoke external paid AI sprite rendering when OPENAI_API_KEY, FAL_KEY, or GEMINI_IMAGE_MODEL is configured
+  const hasPaidImageProvider = Boolean(
     process.env.OPENAI_API_KEY?.trim() ||
       process.env.FAL_KEY?.trim() ||
-      process.env.GEMINI_API_KEY?.trim()
+      process.env.GEMINI_IMAGE_MODEL?.trim()
   );
-  const useAiGenerators = hasImageApiKey && !isDemo;
+  const tryAiSprites = hasPaidImageProvider && !isDemo;
 
-  const providersUsed = new Set();
-  const bgOutPath = path.join(cartoonDir, "cartoon-bg.png");
-  const bgRefFrame = keyframesA[Math.floor(keyframesA.length / 2)]?.path || allFrames[0]?.path || null;
+  let renderMode = "vector-rig";
+  let providerSummary = `vector-rig (${styleSpec.badge})`;
+  const mediaFiles = {};
+  let bgOutPath = path.join(cartoonDir, "cartoon-bg.png");
+  const aiSpriteCharAssets = [];
 
-  const bgDescription =
-    cfg.bg === "custom" && cfg.customBg
-      ? cfg.customBg
-      : cfg.bg === "match-video"
-        ? `3D animated recreation of: ${storyboard.sceneDescription}`
-        : bgSpec.prompt;
+  if (tryAiSprites && allFrames.length > 0) {
+    const charRefs = [];
+    for (let i = 0; i < storyboard.characters.length; i++) {
+      const ch = storyboard.characters[i];
+      const frameObj = allFrames[ch.refFrameIndex] || allFrames[0];
+      const cropPath = path.join(cartoonDir, `ref_${ch.id.toLowerCase()}.jpg`);
+      if (frameObj?.path) {
+        await cropCharacterReference(frameObj.path, ch.box, cropPath);
+      }
+      charRefs.push({ ch, refCropPath: fs.existsSync(cropPath) ? cropPath : frameObj?.path || null });
+    }
 
-  const bgPrompt = `Create a vertical 9:16 3D cartoon background environment.
+    const bgRefFrame = keyframesA[Math.floor(keyframesA.length / 2)]?.path || allFrames[0]?.path || null;
+    const bgDescription =
+      cfg.bg === "custom" && cfg.customBg
+        ? cfg.customBg
+        : cfg.bg === "match-video"
+          ? `cartoon recreation of: ${storyboard.sceneDescription}`
+          : bgSpec.prompt;
+    const bgPrompt = `Create a vertical 9:16 animated cartoon background environment.
 Style: ${styleSpec.prompt}.
 Environment: ${bgDescription}.
-CRITICAL RULES: NO people, NO characters, NO faces, NO text, NO logos, NO subtitles, NO watermarks anywhere in the scene. Leave clean open central composition space for animated characters in foreground.`;
+CRITICAL RULES: NO people, NO characters, NO faces, NO text, NO logos, NO subtitles.`;
 
-  const assetTasks = [
-    async () => {
-      if (useAiGenerators) {
+    const providersUsed = new Set();
+    let allSucceeded = true;
+    const tasks = [
+      async () => {
         const hit = await generateAiImage({
           prompt: bgPrompt,
           refPaths: cfg.bg === "match-video" && bgRefFrame ? [bgRefFrame] : [],
@@ -878,84 +1092,94 @@ CRITICAL RULES: NO people, NO characters, NO faces, NO text, NO logos, NO subtit
           aspect: "9:16",
           transparent: false,
         });
-        if (hit) {
-          providersUsed.add(hit.provider);
-          return;
-        }
-      }
-      await createLocalToonBackground(bgRefFrame, bgOutPath);
-      providersUsed.add("local-toon-fallback");
-    },
-  ];
+        if (hit) providersUsed.add(hit.provider);
+        else allSucceeded = false;
+      },
+    ];
 
-  const characterAssets = [];
-  for (const { ch, refCropPath } of charRefs) {
-    const poseFiles = {
-      talking: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-talking.png`),
-      laughing: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-laughing.png`),
-      shocked: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-shocked.png`),
-    };
+    for (const { ch, refCropPath } of charRefs) {
+      const poseFiles = {
+        talking: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-talking.png`),
+        laughing: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-laughing.png`),
+        shocked: path.join(cartoonDir, `char-${ch.id.toLowerCase()}-shocked.png`),
+      };
+      const characterDesc =
+        cfg.cast === "custom" && cfg.customCharacter
+          ? `${cfg.customCharacter} inspired by ${ch.visualLikeness}`
+          : `${castSpec.prompt}. Visual details: ${ch.visualLikeness}`;
 
-    const characterDesc =
-      cfg.cast === "custom" && cfg.customCharacter
-        ? `${cfg.customCharacter} inspired by ${ch.visualLikeness}`
-        : `${castSpec.prompt}. Visual details from the real person: ${ch.visualLikeness}`;
+      const poseInstructions = {
+        talking: "animated mid-sentence talking expressively, dynamic hand gesture",
+        laughing: "laughing hard with big joyful comedic smile",
+        shocked: "jaw-dropped mind-blown shocked expression, hands raised",
+      };
 
-    const poseInstructions = {
-      talking: "animated mid-sentence talking expressively, dynamic hand gesture, confident lively posture",
-      laughing: "laughing hard with big joyful comedic smile, eyes crinkled, leaning slightly back",
-      shocked: "jaw-dropped mind-blown comedic shocked expression, wide eyes, hands raised in disbelief",
-    };
-
-    for (const poseKey of ["talking", "laughing", "shocked"]) {
-      const outPosePath = poseFiles[poseKey];
-      assetTasks.push(async () => {
-        if (useAiGenerators && refCropPath) {
-          const prompt = `Character sprite for 3D animated Shorts.
-Art Style: ${styleSpec.prompt}.
-Subject: Upper-body 3D cartoon portrait (waist up) of ${characterDesc}.
-Pose & Expression: ${poseInstructions[poseKey]}.
-CRITICAL ISOLATION RULES: Centered waist-up character isolated on a pure flat solid #FFFFFF white background (or transparent background), crisp silhouette, ZERO floor shadow, ZERO scenery, ZERO other people, ZERO text or watermarks.`;
-
+      for (const poseKey of ["talking", "laughing", "shocked"]) {
+        tasks.push(async () => {
+          if (!refCropPath) {
+            allSucceeded = false;
+            return;
+          }
+          const prompt = `Cartoon character sprite. Art Style: ${styleSpec.prompt}. Subject: Upper-body ${characterDesc}. Pose: ${poseInstructions[poseKey]}. Isolated on pure flat solid #FFFFFF white background (or transparent), ZERO scenery, ZERO text.`;
           const hit = await generateAiImage({
             prompt,
             refPaths: [refCropPath],
-            outPath: outPosePath,
+            outPath: poseFiles[poseKey],
             aspect: "1:1",
             transparent: true,
           });
           if (hit) {
             providersUsed.add(hit.provider);
-            if (!hasAlphaTransparency(outPosePath)) {
-              const cutTemp = outPosePath.replace(/\.png$/i, "_cut.png");
-              const res = await removeBackgroundToPng(outPosePath, cutTemp);
-              if (res.ok && fs.existsSync(cutTemp)) {
-                fs.renameSync(cutTemp, outPosePath);
-              }
+            if (!hasAlphaTransparency(poseFiles[poseKey])) {
+              const cutTemp = poseFiles[poseKey].replace(/\.png$/i, "_cut.png");
+              const res = await removeBackgroundToPng(poseFiles[poseKey], cutTemp);
+              if (res.ok && fs.existsSync(cutTemp)) fs.renameSync(cutTemp, poseFiles[poseKey]);
             }
-            return;
+          } else {
+            allSucceeded = false;
           }
-        }
-        await createLocalToonCharacterPose(refCropPath, outPosePath, poseKey);
-        providersUsed.add("local-toon-fallback");
-      });
+        });
+      }
+
+      aiSpriteCharAssets.push({ ch, poseFiles });
     }
 
-    characterAssets.push({
+    await runWithConcurrency(tasks, 3);
+    if (allSucceeded && fs.existsSync(bgOutPath)) {
+      renderMode = "ai-sprites";
+      providerSummary = Array.from(providersUsed).join(", ");
+      mediaFiles["cartoon-bg.png"] = bgOutPath;
+      for (const item of aiSpriteCharAssets) {
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-talking.png`] = item.poseFiles.talking;
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-laughing.png`] = item.poseFiles.laughing;
+        mediaFiles[`char-${item.ch.id.toLowerCase()}-shocked.png`] = item.poseFiles.shocked;
+      }
+    }
+  }
+
+  const characters = storyboard.characters.map((ch, idx) => {
+    const finalTraits = applyCastModeToTraits(
+      ch.traits || defaultTraitsForStreamer(ch.name, idx),
+      cfg.cast,
+      idx,
+      cfg.customCharacter
+    );
+    const asset = {
       id: ch.id,
       name: ch.name,
       role: ch.id === "A" ? "Lead" : "Co-Host",
-      accentColor: ch.accentColor || "#FACC15",
-      poses: {
+      accentColor: ch.accentColor || (idx === 0 ? "#FACC15" : "#38BDF8"),
+      traits: finalTraits,
+    };
+    if (renderMode === "ai-sprites") {
+      asset.poses = {
         talking: `work/${projectId}/char-${ch.id.toLowerCase()}-talking.png`,
         laughing: `work/${projectId}/char-${ch.id.toLowerCase()}-laughing.png`,
         shocked: `work/${projectId}/char-${ch.id.toLowerCase()}-shocked.png`,
-      },
-      absPoses: poseFiles,
-    });
-  }
-
-  await runWithConcurrency(assetTasks, 3);
+      };
+    }
+    return asset;
+  });
 
   const fps = 30;
   const totalFrames = Math.max(90, Math.round(durationSec * fps));
@@ -972,6 +1196,13 @@ CRITICAL ISOLATION RULES: Centered waist-up character isolated on a pure flat so
       activeSpeaker: b.activeSpeaker,
       poseA: b.poseA,
       poseB: b.poseB,
+      emotionA: b.emotionA || (b.poseA === "laughing" ? "laughing" : b.poseA === "shocked" ? "shocked" : "talking"),
+      emotionB:
+        characters.length > 1
+          ? b.emotionB || (b.poseB === "laughing" ? "laughing" : b.poseB === "shocked" ? "shocked" : "talking")
+          : undefined,
+      gestureA: b.gestureA || (b.poseA === "shocked" ? "hands-up" : b.poseA === "laughing" ? "laugh-clutch" : "point"),
+      gestureB: characters.length > 1 ? b.gestureB || "idle" : undefined,
       cameraShot: b.cameraShot,
       reactionTag: b.reactionTag || "",
     });
@@ -980,39 +1211,33 @@ CRITICAL ISOLATION RULES: Centered waist-up character isolated on a pure flat so
     beats[beats.length - 1].endFrame = totalFrames;
   }
 
-  const mediaFiles = {
-    "cartoon-bg.png": bgOutPath,
-  };
-  for (const ch of characterAssets) {
-    mediaFiles[`char-${ch.id.toLowerCase()}-talking.png`] = ch.absPoses.talking;
-    mediaFiles[`char-${ch.id.toLowerCase()}-laughing.png`] = ch.absPoses.laughing;
-    mediaFiles[`char-${ch.id.toLowerCase()}-shocked.png`] = ch.absPoses.shocked;
-  }
-
   const cartoonScene = {
     style: cfg.style,
     bgPreset: cfg.bg,
     castMode: cfg.cast,
-    bgImageSrc: `work/${projectId}/cartoon-bg.png`,
+    renderMode,
+    sceneRoom,
+    roomPalette: storyboard.roomPalette || { wall: "#232B4A", accent: "#FACC15", floor: "#3B2820" },
+    ...(renderMode === "ai-sprites" ? { bgImageSrc: `work/${projectId}/cartoon-bg.png` } : {}),
     audioSrc: `work/${projectId}/source.mp4`,
     audioStartFromFrame: Math.max(0, Math.round(startSec * fps)),
-    characters: characterAssets.map(({ absPoses, ...rest }) => rest),
+    characters,
     beats,
     audioEnvelope,
     styleBadge: "",
   };
 
-  const thumbAssets = {
-    bgPath: bgOutPath,
-    subjectAPath:
-      characterAssets[0]?.absPoses?.shocked || characterAssets[0]?.absPoses?.talking || null,
-    subjectBPath:
-      characterAssets[1]?.absPoses?.laughing || characterAssets[1]?.absPoses?.talking || null,
-  };
+  const thumbAssets =
+    renderMode === "ai-sprites"
+      ? {
+          bgPath: bgOutPath,
+          subjectAPath: aiSpriteCharAssets[0]?.poseFiles?.shocked || null,
+          subjectBPath: aiSpriteCharAssets[1]?.poseFiles?.laughing || null,
+        }
+      : null;
 
-  const providerSummary = Array.from(providersUsed).join(", ") || "local-toon-fallback";
   console.log(
-    `[CARTOON] Ready (${styleSpec.badge}) via ${providerSummary} | ${characterAssets.length} character(s) | ${beats.length} beat(s)`
+    `[CARTOON] Ready (${styleSpec.badge}) via ${providerSummary} | room=${sceneRoom} | ${characters.length} character(s) | ${beats.length} beat(s)`
   );
 
   return {

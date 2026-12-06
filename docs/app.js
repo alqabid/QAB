@@ -37,29 +37,30 @@ const CLIP_TOPICS = [
 ];
 
 const CARTOON_STYLES = [
-  { id: "pixar-3d", label: "Pixar 3D", sub: "Expressive studio CGI, soft rim light" },
-  { id: "spiderverse-3d", label: "Spider-Verse 3D", sub: "Comic halftone 3D, bold punchy color" },
-  { id: "clay-3d", label: "Claymation 3D", sub: "Handcrafted Laika stop-motion feel" },
-  { id: "anime-3d", label: "Anime 3D", sub: "Cel-shaded 3D anime energy" },
-  { id: "vinyl-toy-3d", label: "Vinyl Toy 3D", sub: "Chunky collectible 3D figures" },
+  { id: "saturday-2d", label: "2D Cartoon ★", sub: "Bold cel-shaded animated show, live lip-sync" },
+  { id: "south-park", label: "Paper Cutout", sub: "South Park comedy style, snappy mouth" },
+  { id: "anime-2d", label: "Anime Comedy", sub: "Expressive anime eyes & manga FX" },
+  { id: "comic-book", label: "Comic / Spider-Verse", sub: "Halftone shadows & heavy ink strokes" },
+  { id: "chibi-pop", label: "Chibi Pop", sub: "Big-head vinyl toy style, extra bounce" },
 ];
 
 const CARTOON_CAST_MODES = [
   { id: "likeness", label: "Match People in Video ★", shortLabel: "Match People ★" },
-  { id: "street-animals", label: "3D Street Animals", shortLabel: "Street Animals" },
-  { id: "cyber-heroes", label: "3D Cyber Heroes", shortLabel: "Cyber Heroes" },
-  { id: "chibi-toys", label: "3D Chibi Toys", shortLabel: "Chibi Toys" },
+  { id: "street-animals", label: "Cartoon Animals", shortLabel: "Animals" },
+  { id: "cyber-heroes", label: "Cyber Heroes", shortLabel: "Cyber Heroes" },
+  { id: "chibi-toys", label: "Chibi Figures", shortLabel: "Chibi" },
   { id: "custom", label: "Custom Characters", shortLabel: "Custom" },
 ];
 
 const CARTOON_BG_PRESETS = [
-  { id: "match-video", label: "Match Video Scene (3D) ★", shortLabel: "Match Scene ★" },
-  { id: "gaming-studio", label: "Neon Gaming Studio 3D", shortLabel: "Gaming Studio" },
-  { id: "podcast-desk", label: "Podcast Desk 3D", shortLabel: "Podcast Desk" },
-  { id: "city-street", label: "City Street 3D", shortLabel: "City Street" },
-  { id: "boxing-ring", label: "Boxing Ring 3D", shortLabel: "Boxing Ring" },
-  { id: "space-station", label: "Space Station 3D", shortLabel: "Space" },
-  { id: "custom", label: "Custom 3D World", shortLabel: "Custom" },
+  { id: "match-video", label: "Match Video Scene ★", shortLabel: "Match Scene ★" },
+  { id: "living-room", label: "Living Room / Hangout", shortLabel: "Living Room" },
+  { id: "gaming-studio", label: "Neon Gaming Studio", shortLabel: "Gaming Studio" },
+  { id: "podcast-desk", label: "Podcast Desk", shortLabel: "Podcast Desk" },
+  { id: "city-street", label: "City Street Sunset", shortLabel: "City Street" },
+  { id: "boxing-ring", label: "Boxing Ring", shortLabel: "Boxing Ring" },
+  { id: "space-station", label: "Space Station", shortLabel: "Space" },
+  { id: "custom", label: "Custom Cartoon World", shortLabel: "Custom" },
 ];
 
 const state = {
@@ -70,7 +71,7 @@ const state = {
   selectedStreamers: [],
   customStreamer: "",
   youtubeUrl: "",
-  cartoonStyle: "pixar-3d",
+  cartoonStyle: "saturday-2d",
   cartoonCast: "likeness",
   cartoonBg: "match-video",
   cartoonCustomChar: "",
@@ -716,7 +717,7 @@ function getProposalCartoonConfig(p) {
   const saved = p?.cartoonConfig || {};
   return {
     enabled: p?.format === "cartoon" || Boolean(saved.enabled),
-    style: saved.style || "pixar-3d",
+    style: saved.style || "saturday-2d",
     cast: saved.cast || "likeness",
     bg: saved.bg || "match-video",
     customCharacter: saved.customCharacter || "",
@@ -759,7 +760,7 @@ function renderProposals() {
       const effectiveFmt = cCfg.enabled ? "cartoon" : fmt;
       const fmtLabel =
         effectiveFmt === "cartoon"
-          ? "3D Cartoon"
+          ? "Cartoon"
           : fmt === "ranking"
             ? "Ranking"
             : fmt === "comparison"
@@ -868,12 +869,12 @@ function renderProposals() {
         <div class="cartoon-switch-box">
           <div class="cartoon-switch-head">
             <div>
-              <strong style="font-size:12.5px">3D Cartoon Mode</strong>
+              <strong style="font-size:12.5px">Cartoon Mode</strong>
               <div style="font-size:11.5px; color:var(--muted)">
                 ${
                   cCfg.enabled
-                    ? "Creates 3D cartoon characters matching the real people in this clip + 3D world"
-                    : "Switch this clipped video into 3D cartoon characters & 3D background"
+                    ? "Turns the real people in this clip into animated cartoon characters + illustrated set"
+                    : "Switch this clipped video into animated cartoon characters & cartoon background"
                 }
               </div>
             </div>
@@ -885,10 +886,10 @@ function renderProposals() {
             >
               ${
                 fmt === "cartoon"
-                  ? "3D Cartoon ★"
+                  ? "Cartoon ★"
                   : cCfg.enabled
                     ? "Cartoon On ✓"
-                    : "Switch to 3D Cartoon"
+                    : "Switch to Cartoon"
               }
             </button>
           </div>
@@ -924,7 +925,7 @@ function renderProposals() {
                     </div>
                   </div>
                   <div>
-                    <div class="cartoon-mini-label">3D Background</div>
+                    <div class="cartoon-mini-label">Background</div>
                     <div class="streamer-chips">
                       ${CARTOON_BG_PRESETS.filter((b) => b.id !== "custom")
                         .map(
@@ -986,7 +987,7 @@ function renderProposals() {
                   isProposalProcessing(p.id)
                     ? "Publishing…"
                     : cCfg.enabled
-                      ? "Publish as 3D Cartoon →"
+                      ? "Publish as Cartoon →"
                       : "Publish →"
                 }
               </button>
@@ -2132,7 +2133,7 @@ function renderRankingTopicPicker() {
 function getCartoonConfigPayload() {
   return {
     enabled: true,
-    style: state.cartoonStyle || "pixar-3d",
+    style: state.cartoonStyle || "saturday-2d",
     cast: state.cartoonCast || "likeness",
     bg: state.cartoonBg || "match-video",
     customCharacter:
@@ -2204,7 +2205,7 @@ function renderCartoonStudio() {
     }).join("");
     styleGrid.querySelectorAll(".cartoon-style-card").forEach((card) => {
       card.addEventListener("click", () => {
-        state.cartoonStyle = card.dataset.cstyle || "pixar-3d";
+        state.cartoonStyle = card.dataset.cstyle || "saturday-2d";
         renderCartoonStudio();
       });
     });
@@ -2371,7 +2372,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
       <div class="yt-preview-meta">
         <div class="yt-preview-title">${escapeHtml(data.title || "YouTube Video")}</div>
         <div class="yt-preview-sub">
-          <span class="yt-preview-badge">${cardId === "cartoonYoutubePreviewCard" ? "Ready for 3D Cartoon" : "Ready to clip"}</span>
+          <span class="yt-preview-badge">${cardId === "cartoonYoutubePreviewCard" ? "Ready for Cartoon" : "Ready to clip"}</span>
           <span>${escapeHtml(data.author_name || "YouTube")}</span>
           <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
         </div>
@@ -2465,8 +2466,8 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
           action: actionType,
           format: "cartoon",
           title: youtubeUrl
-            ? `3D Cartoon (${styleMeta?.label || "Pixar 3D"}) · YouTube Link`
-            : `3D Cartoon (${styleMeta?.label || "Pixar 3D"})`,
+            ? `Cartoon (${styleMeta?.label || "2D Cartoon"}) · YouTube Link`
+            : `Cartoon (${styleMeta?.label || "2D Cartoon"})`,
           streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "Streamer Clip",
           proposalId: "",
           dispatchedAtMs: Date.now(),
@@ -2480,8 +2481,8 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         updateLiveClocks();
         showToast(
           actionType === "propose"
-            ? "Finding funniest moment & queuing 3D Cartoon…"
-            : "Creating & publishing 3D Cartoon Short…",
+            ? "Finding funniest moment & queuing Cartoon…"
+            : "Creating & publishing Cartoon Short…",
           "success"
         );
         setTimeout(refreshAll, 2500);

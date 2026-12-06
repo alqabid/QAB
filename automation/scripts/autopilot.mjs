@@ -715,7 +715,7 @@ async function buildCartoonJob(
   return {
     projectId,
     format: "cartoon",
-    formatLabel: "Short · 3D Cartoon",
+    formatLabel: "Short · Cartoon",
     candidate,
     secondaryCandidate: secondaryPrepared?.candidate || null,
     secondaryVideoPath: null,
@@ -1716,6 +1716,7 @@ async function main() {
           globalCaptions: job.globalCaptions,
           totalDurationFrames: job.totalDurationFrames,
           zoomPulses: job.zoomPulsesForThumb,
+          captions: job.captions || [],
           rankingTitle: job.rankingTitle,
           rankingItems: job.rankingItems,
           cartoonScene: job.cartoonScene,
@@ -1732,6 +1733,7 @@ async function main() {
           secondaryCandidate: job.secondaryCandidate,
           direction: job.direction,
           cartoonThumbAssets: job.cartoonThumbAssets || null,
+          cartoonScene: job.cartoonScene || null,
         }),
       ]);
 

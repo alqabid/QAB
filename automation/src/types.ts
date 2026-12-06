@@ -27,6 +27,11 @@ export type SegmentLayout = "full" | "split" | "dual-split";
 export type SegmentKind = "vo-intro" | "clip" | "vo-bridge" | "vo-outro" | "news-broll";
 
 export type CartoonArtStyle =
+  | "saturday-2d"
+  | "south-park"
+  | "anime-2d"
+  | "comic-book"
+  | "chibi-pop"
   | "pixar-3d"
   | "spiderverse-3d"
   | "clay-3d"
@@ -35,12 +40,21 @@ export type CartoonArtStyle =
 
 export type CartoonBgPreset =
   | "match-video"
+  | "living-room"
   | "gaming-studio"
   | "podcast-desk"
   | "city-street"
   | "boxing-ring"
   | "space-station"
   | "custom";
+
+export type CartoonSceneRoom =
+  | "living-room"
+  | "gaming-studio"
+  | "podcast-desk"
+  | "city-street"
+  | "boxing-ring"
+  | "space-station";
 
 export type CartoonCastMode =
   | "likeness"
@@ -51,6 +65,50 @@ export type CartoonCastMode =
 
 export type CartoonPoseKey = "talking" | "laughing" | "shocked";
 
+export type CartoonEmotion =
+  | "talking"
+  | "laughing"
+  | "shocked"
+  | "angry"
+  | "smug"
+  | "deadpan"
+  | "screaming";
+
+export type CartoonGesture =
+  | "idle"
+  | "point"
+  | "hands-up"
+  | "facepalm"
+  | "laugh-clutch"
+  | "wave"
+  | "mic";
+
+export type CartoonCharacterTraits = {
+  species: "human" | "fox" | "bulldog" | "cat" | "bear" | "panda" | "alien" | "robot";
+  skinTone: string;
+  hairStyle:
+    | "dreads"
+    | "afro"
+    | "curly-top"
+    | "buzz"
+    | "braids"
+    | "spiky"
+    | "wavy"
+    | "cap-backwards"
+    | "cap-forwards"
+    | "beanie"
+    | "hoodie-up";
+  hairColor: string;
+  hatColor?: string;
+  facialHair: "none" | "goatee" | "beard" | "mustache" | "stubble";
+  glasses: "none" | "glasses" | "shades";
+  headphones: boolean;
+  chain: boolean;
+  outfitStyle: "tshirt" | "jersey" | "hoodie" | "jacket" | "tracksuit";
+  shirtColor: string;
+  shirtAccent: string;
+};
+
 export type CartoonCameraShot =
   | "wide-two-shot"
   | "closeup-a"
@@ -58,40 +116,60 @@ export type CartoonCameraShot =
   | "dutch-punchline"
   | "reaction-split";
 
-export interface CartoonCharacterAsset {
+export type CartoonCharacterAsset = {
   id: "A" | "B";
   name: string;
   role?: string;
   accentColor: string;
-  poses: {
+  traits?: CartoonCharacterTraits;
+  poses?: {
     talking: string;
     laughing: string;
     shocked: string;
   };
-}
+};
 
-export interface CartoonBeat {
+export type CartoonBeat = {
   startFrame: number;
   endFrame: number;
   activeSpeaker: "A" | "B" | "BOTH";
   poseA: CartoonPoseKey;
   poseB?: CartoonPoseKey;
+  emotionA?: CartoonEmotion;
+  emotionB?: CartoonEmotion;
+  gestureA?: CartoonGesture;
+  gestureB?: CartoonGesture;
   cameraShot: CartoonCameraShot;
   reactionTag?: string;
-}
+};
 
-export interface CartoonSceneData {
+export type CartoonSceneData = {
   style: CartoonArtStyle;
   bgPreset: CartoonBgPreset;
   castMode: CartoonCastMode;
-  bgImageSrc: string;
+  renderMode?: "vector-rig" | "ai-sprites";
+  sceneRoom?: CartoonSceneRoom;
+  roomPalette?: {
+    wall: string;
+    accent: string;
+    floor: string;
+  };
+  bgImageSrc?: string;
   audioSrc: string;
   audioStartFromFrame: number;
   characters: CartoonCharacterAsset[];
   beats: CartoonBeat[];
   audioEnvelope: number[];
   styleBadge?: string;
-}
+};
+
+export type CartoonThumbProps = {
+  cartoonScene: CartoonSceneData;
+  headline: string;
+  kicker: string;
+  brandName: string;
+  brandHandle: string;
+};
 
 export type TimelineSegment = {
   id: string;

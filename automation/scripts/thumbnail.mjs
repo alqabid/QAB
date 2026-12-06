@@ -732,6 +732,7 @@ export async function renderShortThumbnail({
   direction,
   styleVariant: explicitVariant = null,
   cartoonThumbAssets = null,
+  cartoonScene = null,
 }) {
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
@@ -744,6 +745,46 @@ export async function renderShortThumbnail({
     secondaryCandidate,
     explicitVariant,
   });
+
+  if (format === "cartoon" && cartoonScene && cartoonScene.renderMode !== "ai-sprites") {
+    const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
+    const serveUrl = await getBundleUrl();
+    const thumbProps = {
+      cartoonScene,
+      headline: design.mainTitle || direction?.thumbHeadline || direction?.hookHeadline || "WAIT FOR IT",
+      kicker: design.topLine || candidate?.streamerName || tokens.brand.displayName,
+      brandName: tokens.brand.displayName,
+      brandHandle: tokens.channel.handle,
+    };
+    const composition = await selectComposition({
+      serveUrl,
+      id: "QabCartoonThumb",
+      inputProps: thumbProps,
+    });
+    console.log(`[THUMB] Rendering 1080x1920 cartoon poster (${cartoonScene.style})...`);
+    await renderStill({
+      composition,
+      serveUrl,
+      output: finalThumbPath,
+      imageFormat: "jpeg",
+      jpegQuality: 90,
+      inputProps: thumbProps,
+    });
+    const stat = fs.statSync(finalThumbPath);
+    if (stat.size > 1_900_000) {
+      const compressedPath = path.join(exportsDir, `${projectId}_THUMB_COMP.jpg`);
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        finalThumbPath,
+        "-q:v",
+        "6",
+        compressedPath,
+      ]);
+      fs.renameSync(compressedPath, finalThumbPath);
+    }
+    return finalThumbPath;
+  }
   const themeSpec = resolvePosterTheme(design.posterTheme, format, projectId);
   const styleRefPath = path.join(PATHS.automation, "public", "thumb-refs", themeSpec.refFile);
 
