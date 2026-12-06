@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "propose",
-  "proposalId": "",
-  "runNumber": 80,
-  "runId": 47651629748,
-  "attempt": 0,
+  "state": "healing",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxbugkrn_d743",
+  "runNumber": 81,
+  "runId": 47652007083,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
+  "category": "diagnosing",
+  "errorSummary": "TypeError: Assignment to constant variable.",
+  "diagnosis": "Issue detected. Inspecting stack trace and preparing an automatic fix…",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T12:55:17.029Z"
+  "updatedAt": "2026-12-06T12:59:01.132Z"
 }
