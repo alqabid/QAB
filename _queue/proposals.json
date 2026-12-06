@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_mxbn2f4z_a536",
+    "createdAt": "2026-12-06T09:28:19.236Z",
+    "status": "PENDING",
+    "format": "ranking",
+    "rankingTopic": "",
+    "streamerName": "Shank",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Shank"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2d37f7f4-2701-4e2e-928a-fcb60b95e289/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/shankcomics/clip/AffluentElatedCaterpillarPanicVis-uU1T-o7h79TmeXuP",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AffluentElatedCaterpillarPanicVis-uU1T-o7h79TmeXuP",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/shankcomics/clip/AffluentElatedCaterpillarPanicVis-uU1T-o7h79TmeXuP",
+      "videoId": "2912976558",
+      "vodOffset": 1311,
+      "createdAt": "2026-11-07T12:58:41Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Shank",
+      "streamerHandle": "@SHANKCOMICS",
+      "platform": "TWITCH",
+      "title": "Dezny",
+      "viewCount": 9,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2d37f7f4-2701-4e2e-928a-fcb60b95e289/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/8089785d-f68b-4a11-973e-238c60ad5a77-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "rankingExtraCandidates": [
+      {
+        "clipId": "twitch:LongBrainyPigeonOSsloth-OFPEzN39DNnWbo1s",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shankcomics/clip/LongBrainyPigeonOSsloth-OFPEzN39DNnWbo1s",
+        "videoId": "2912976558",
+        "vodOffset": 1501,
+        "createdAt": "2026-11-10T20:40:48Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANKCOMICS",
+        "platform": "TWITCH",
+        "title": "zhb",
+        "viewCount": 7,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/9f01b292-3735-461c-a800-235ea15287f1/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/8089785d-f68b-4a11-973e-238c60ad5a77-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:AliveRacyLettuceAMPTropPunch--eg32hZRTsD_uh7f",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/shankcomics/clip/AliveRacyLettuceAMPTropPunch--eg32hZRTsD_uh7f",
+        "videoId": "2912976558",
+        "vodOffset": 1681,
+        "createdAt": "2026-11-10T20:44:42Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Shank",
+        "streamerHandle": "@SHANKCOMICS",
+        "platform": "TWITCH",
+        "title": "fff",
+        "viewCount": 9,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/78205f50-90f5-4b4e-a350-4d58bab77485/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/8089785d-f68b-4a11-973e-238c60ad5a77-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "secondaryCandidate": null,
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Top 3 Wildest Moments on Stream #shorts",
+      "hookHeadline": "TOP 3 WILDEST MOMENTS",
+      "rankingTitle": "TOP 3 WILDEST MOMENTS",
+      "rankingItems": [
+        {
+          "rank": 1,
+          "label": "DEZNY"
+        },
+        {
+          "rank": 2,
+          "label": "FFF"
+        },
+        {
+          "rank": 3,
+          "label": "ZHB"
+        }
+      ],
+      "rankHighlightWindows": [
+        [
+          {
+            "startSec": 11.5,
+            "endSec": 31.5,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 0,
+            "endSec": 20,
+            "reason": "peak reaction"
+          }
+        ],
+        [
+          {
+            "startSec": 2,
+            "endSec": 22,
+            "reason": "peak reaction"
+          }
+        ]
+      ],
+      "thumbKicker": "TOP 3",
+      "thumbHeadline": "WILDEST MOMENTS",
+      "thumbPill": "WAIT FOR #1",
+      "thumbScenePrompt": "Dark moody documentary countdown poster of Shank reacting intensely",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "SHANK",
+        "mainTitle": "MOMENTS",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "STREAMER in a bespoke editorial portrait pose with warm rim lighting matching \"Wildest Moments\""
+      },
+      "introVoText": "Ranking the top 3 wildest moments — wait for number one.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": true,
+      "viralScore": 8.4,
+      "hookReason": "",
+      "youtubeDescription": "TOP 3 WILDEST MOMENTS featuring Shank.\nCredits: @SHANKCOMICS on TWITCH | @SHANKCOMICS on TWITCH | @SHANKCOMICS on TWITCH\nSubscribe to QAB (@qabid1) for daily Shorts.\n#shorts #ranking #streaming #twitch #youtube"
+    }
+  },
+  {
     "id": "prop_mxblvj7c_68af",
     "createdAt": "2026-12-06T08:54:58.297Z",
     "status": "PUBLISHED",
