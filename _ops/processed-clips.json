@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "clipId": "twitch:PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS",
+    "projectId": "2026-12-06_shank_shank-1",
+    "status": "PUBLISHED",
+    "streamerName": "Shank",
+    "sourceUrl": "https://www.twitch.tv/shankcomics/clip/PeacefulOddSushiBudBlast-mk69mDS9PbIX89mS",
+    "videoId": "2912976558",
+    "vodOffset": 2151,
+    "titleKey": "shank::shank-1",
+    "title": "shank 1",
+    "youtubeUrl": "https://www.youtube.com/shorts/yikW8_02uvk",
+    "processedAt": "2026-12-06T09:08:14.211Z"
+  },
+  {
+    "clipId": "twitch:CheerfulFamousPoxPoooound-2Vt8JKI9xYnIVtww",
+    "projectId": "2026-12-06_shank_shank-1",
+    "status": "PUBLISHED",
+    "streamerName": "Shank",
+    "sourceUrl": "https://www.twitch.tv/shankcomics/clip/CheerfulFamousPoxPoooound-2Vt8JKI9xYnIVtww",
+    "videoId": "2912976558",
+    "vodOffset": 920,
+    "titleKey": "shank::shanks-ib",
+    "title": "shanks ib",
+    "youtubeUrl": "https://www.youtube.com/shorts/yikW8_02uvk",
+    "processedAt": "2026-12-06T09:08:14.212Z"
+  }
+]
