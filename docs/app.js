@@ -59,6 +59,7 @@ const CARTOON_BG_PRESETS = [
   { id: "gaming-studio", label: "Neon Gaming Studio", shortLabel: "Gaming Studio" },
   { id: "podcast-desk", label: "Podcast Desk", shortLabel: "Podcast Desk" },
   { id: "city-street", label: "City Street Sunset", shortLabel: "City Street" },
+  { id: "court-arena", label: "Basketball Arena ★", shortLabel: "Arena ★" },
   { id: "boxing-ring", label: "Boxing Ring", shortLabel: "Boxing Ring" },
   { id: "space-station", label: "Space Station", shortLabel: "Space" },
   { id: "custom", label: "Custom Cartoon World", shortLabel: "Custom" },

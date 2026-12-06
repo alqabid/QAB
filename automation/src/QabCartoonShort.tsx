@@ -11,7 +11,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import tokens from "../../_brand/tokens.json";
 import { loadBrandFonts } from "./fonts";
 import { CartoonBackground } from "./cartoon/CartoonBackgrounds";
 import { CartoonCharacterRig } from "./cartoon/CartoonCharacterRig";
@@ -19,6 +18,7 @@ import type {
   CaptionPage,
   CartoonArtStyle,
   CartoonBeat,
+  CartoonCameraShot,
   CartoonCharacterAsset,
   CartoonCharacterTraits,
   CartoonEmotion,
@@ -53,22 +53,27 @@ const DEFAULT_FALLBACK_TRAITS_A: CartoonCharacterTraits = {
   headphones: false,
   chain: true,
   outfitStyle: "tshirt",
-  shirtColor: "#F8FAFC",
+  shirtColor: "#18181B",
   shirtAccent: "#FACC15",
+  build: "athletic",
+  pantsColor: "#374151",
 };
 
 const DEFAULT_FALLBACK_TRAITS_B: CartoonCharacterTraits = {
   species: "human",
   skinTone: "#C68642",
-  hairStyle: "curly-top",
+  hairStyle: "braids",
   hairColor: "#18181B",
-  facialHair: "none",
+  facialHair: "goatee",
   glasses: "none",
   headphones: false,
   chain: false,
   outfitStyle: "jersey",
-  shirtColor: "#111827",
-  shirtAccent: "#22C55E",
+  shirtColor: "#FACC15",
+  shirtAccent: "#6D28D9",
+  build: "athletic",
+  jerseyText: "LIVE",
+  jerseyNumber: "9",
 };
 
 export function resolveSceneRoom(scene: CartoonSceneData): CartoonSceneRoom {
@@ -77,6 +82,7 @@ export function resolveSceneRoom(scene: CartoonSceneData): CartoonSceneRoom {
     case "gaming-studio":
     case "podcast-desk":
     case "city-street":
+    case "court-arena":
     case "boxing-ring":
     case "space-station":
     case "living-room":
@@ -92,7 +98,7 @@ const CartoonCaptionOverlay: React.FC<{
   frame: number;
   fps: number;
   topPx?: number;
-}> = ({ pages, currentMs, frame, fps, topPx = 1310 }) => {
+}> = ({ pages, currentMs, frame, fps, topPx = 1365 }) => {
   const activePage = pages.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
   if (!activePage) return null;
 
@@ -100,7 +106,7 @@ const CartoonCaptionOverlay: React.FC<{
   const captionPop = spring({
     frame: Math.max(0, frame - pageStartFrame),
     fps,
-    config: { damping: 13, stiffness: 340, mass: 0.6 },
+    config: { damping: 16, stiffness: 320, mass: 0.6 },
   });
 
   return (
@@ -110,49 +116,47 @@ const CartoonCaptionOverlay: React.FC<{
         top: topPx,
         left: 64,
         right: 64,
-        height: 230,
         display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
         justifyContent: "center",
-        gap: "8px 20px",
+        alignItems: "center",
         zIndex: 28,
         pointerEvents: "none",
-        transform: `scale(${interpolate(captionPop, [0, 1], [0.88, 1])})`,
+        transform: `scale(${interpolate(captionPop, [0, 1], [0.94, 1])})`,
       }}
     >
-      {activePage.words.map((w, idx) => {
-        const isSpeaking = currentMs >= w.startMs && currentMs <= w.endMs;
-        const highlightYellow =
-          w.emphasis === "volt" ||
-          w.emphasis === "crimson" ||
-          (activePage.words.length > 1 && isSpeaking);
-
-        const fillColor = highlightYellow
-          ? tokens.colors.brand.voltYellow
-          : tokens.colors.brand.pureWhite;
-
-        return (
-          <span
-            key={`${w.startMs}-${idx}`}
-            style={{
-              fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
-              fontWeight: 400,
-              fontSize: 98,
-              lineHeight: 1.0,
-              letterSpacing: "0.02em",
-              textTransform: "uppercase",
-              color: fillColor,
-              WebkitTextStroke: "22px #000000",
-              paintOrder: "stroke fill",
-              filter: "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85))",
-              transform: isSpeaking ? "scale(1.06)" : "scale(1)",
-            }}
-          >
-            {w.text}
-          </span>
-        );
-      })}
+      <div
+        style={{
+          display: "inline-flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "4px 12px",
+          maxWidth: 920,
+          padding: "14px 28px",
+          borderRadius: 16,
+          backgroundColor: "rgba(12, 14, 18, 0.82)",
+          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+        }}
+      >
+        {activePage.words.map((w, idx) => {
+          const isAccent = w.emphasis === "volt" || w.emphasis === "crimson";
+          return (
+            <span
+              key={`${w.startMs}-${idx}`}
+              style={{
+                fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
+                fontWeight: 800,
+                fontSize: 50,
+                lineHeight: 1.18,
+                letterSpacing: "-0.01em",
+                color: isAccent ? "#FDE047" : "#FFFFFF",
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 };
@@ -161,59 +165,281 @@ function getStyleFilter(style: CartoonArtStyle): string {
   switch (style) {
     case "spiderverse-3d":
     case "comic-book":
-      return "contrast(1.1) saturate(1.2)";
-    case "clay-3d":
-    case "south-park":
-      return "contrast(1.04) saturate(1.12)";
+      return "contrast(1.06) saturate(1.12)";
     case "anime-3d":
     case "anime-2d":
     case "neural-anime":
-      return "contrast(1.09) saturate(1.22)";
-    case "vinyl-toy-3d":
-    case "chibi-pop":
-      return "contrast(1.05) saturate(1.16)";
-    case "pixar-3d":
-    case "saturday-2d":
+      return "contrast(1.05) saturate(1.15)";
     default:
-      return "contrast(1.06) saturate(1.14)";
+      return "contrast(1.02) saturate(1.06)";
   }
 }
-
-const ComicSpeedLines: React.FC<{ color: string; rotationDeg: number }> = ({
-  color,
-  rotationDeg,
-}) => {
-  const rays = Array.from({ length: 16 }, (_, i) => i * 22.5);
-  return (
-    <svg
-      viewBox="0 0 800 800"
-      style={{
-        position: "absolute",
-        inset: -90,
-        width: "120%",
-        height: "120%",
-        transform: `rotate(${rotationDeg}deg)`,
-        opacity: 0.24,
-        zIndex: 0,
-        pointerEvents: "none",
-      }}
-    >
-      {rays.map((deg) => (
-        <polygon
-          key={deg}
-          points="400,400 375,18 425,18"
-          fill={color}
-          transform={`rotate(${deg} 400 400)`}
-        />
-      ))}
-    </svg>
-  );
-};
 
 function mapPoseToEmotion(pose: CartoonPoseKey): CartoonEmotion {
   if (pose === "laughing") return "laughing";
   if (pose === "shocked") return "shocked";
   return "talking";
+}
+
+type CharacterShotLayout = {
+  visible: boolean;
+  left: string;
+  bottom: number;
+  width: number;
+  height: number;
+  facing: "left" | "right";
+  lookDirection: "left" | "right" | "camera";
+  brightness: number;
+  zIndex: number;
+  tiltDeg?: number;
+};
+
+function getCharacterShotLayout(
+  shot: CartoonCameraShot,
+  role: "A" | "B",
+  hasTwoChars: boolean,
+  activeSpeaker: "A" | "B" | "BOTH"
+): CharacterShotLayout {
+  if (!hasTwoChars) {
+    if (role === "B") {
+      return {
+        visible: false,
+        left: "50%",
+        bottom: -160,
+        width: 900,
+        height: 1575,
+        facing: "left",
+        lookDirection: "camera",
+        brightness: 1,
+        zIndex: 15,
+      };
+    }
+    if (shot === "extreme-closeup" || shot === "dutch-punchline") {
+      return {
+        visible: true,
+        left: "48%",
+        bottom: -2420,
+        width: 2400,
+        height: 4200,
+        facing: "right",
+        lookDirection: "camera",
+        brightness: 1,
+        zIndex: 18,
+        tiltDeg: shot === "dutch-punchline" ? -2.0 : 0,
+      };
+    }
+    if (shot === "foreground-reaction") {
+      return {
+        visible: true,
+        left: "24%",
+        bottom: -620,
+        width: 1120,
+        height: 1960,
+        facing: "right",
+        lookDirection: "right",
+        brightness: 1,
+        zIndex: 18,
+      };
+    }
+    return {
+      visible: true,
+      left: "58%",
+      bottom: -160,
+      width: 960,
+      height: 1680,
+      facing: "left",
+      lookDirection: "left",
+      brightness: 1,
+      zIndex: 16,
+    };
+  }
+
+  // Two-character cinematic framing
+  if (shot === "extreme-closeup" || shot === "dutch-punchline") {
+    const heroRole = activeSpeaker === "B" ? "B" : "A";
+    if (role !== heroRole) {
+      return {
+        visible: false,
+        left: "50%",
+        bottom: -2780,
+        width: 2400,
+        height: 4200,
+        facing: "right",
+        lookDirection: "camera",
+        brightness: 1,
+        zIndex: 12,
+      };
+    }
+    return {
+      visible: true,
+      left: "48%",
+      bottom: -2420,
+      width: 2400,
+      height: 4200,
+      facing: role === "A" ? "right" : "left",
+      lookDirection: "camera",
+      brightness: 1,
+      zIndex: 18,
+      tiltDeg: shot === "dutch-punchline" ? -2.0 : 0,
+    };
+  }
+
+  if (shot === "closeup-a") {
+    return role === "A"
+      ? {
+          visible: true,
+          left: "60%",
+          bottom: -160,
+          width: 960,
+          height: 1680,
+          facing: "left",
+          lookDirection: "left",
+          brightness: 1,
+          zIndex: 16,
+        }
+      : {
+          visible: false,
+          left: "50%",
+          bottom: -160,
+          width: 960,
+          height: 1680,
+          facing: "right",
+          lookDirection: "right",
+          brightness: 1,
+          zIndex: 12,
+        };
+  }
+
+  if (shot === "closeup-b") {
+    return role === "B"
+      ? {
+          visible: true,
+          left: "40%",
+          bottom: -160,
+          width: 960,
+          height: 1680,
+          facing: "right",
+          lookDirection: "right",
+          brightness: 1,
+          zIndex: 16,
+        }
+      : {
+          visible: false,
+          left: "50%",
+          bottom: -160,
+          width: 960,
+          height: 1680,
+          facing: "left",
+          lookDirection: "left",
+          brightness: 1,
+          zIndex: 12,
+        };
+  }
+
+  if (shot === "over-shoulder-a") {
+    return role === "A"
+      ? {
+          visible: true,
+          left: "62%",
+          bottom: -180,
+          width: 920,
+          height: 1610,
+          facing: "left",
+          lookDirection: "left",
+          brightness: 1.0,
+          zIndex: 15,
+        }
+      : {
+          visible: true,
+          left: "12%",
+          bottom: -480,
+          width: 1020,
+          height: 1785,
+          facing: "right",
+          lookDirection: "right",
+          brightness: 0.45,
+          zIndex: 20,
+        };
+  }
+
+  if (shot === "over-shoulder-b") {
+    return role === "B"
+      ? {
+          visible: true,
+          left: "38%",
+          bottom: -180,
+          width: 920,
+          height: 1610,
+          facing: "right",
+          lookDirection: "right",
+          brightness: 1.0,
+          zIndex: 15,
+        }
+      : {
+          visible: true,
+          left: "88%",
+          bottom: -480,
+          width: 1020,
+          height: 1785,
+          facing: "left",
+          lookDirection: "left",
+          brightness: 0.45,
+          zIndex: 20,
+        };
+  }
+
+  if (shot === "foreground-reaction") {
+    const fgRole = activeSpeaker === "B" ? "A" : "B";
+    if (role === fgRole) {
+      return {
+        visible: true,
+        left: role === "A" ? "20%" : "80%",
+        bottom: -720,
+        width: 1180,
+        height: 2065,
+        facing: role === "A" ? "right" : "left",
+        lookDirection: role === "A" ? "right" : "left",
+        brightness: 1.0,
+        zIndex: 20,
+      };
+    }
+    return {
+      visible: true,
+      left: role === "A" ? "26%" : "74%",
+      bottom: 40,
+      width: 680,
+      height: 1190,
+      facing: role === "A" ? "right" : "left",
+      lookDirection: role === "A" ? "right" : "left",
+      brightness: 0.96,
+      zIndex: 14,
+    };
+  }
+
+  // Default: "wide-two-shot" (modeled after ref_5.jpg)
+  return role === "A"
+    ? {
+        visible: true,
+        left: "27%",
+        bottom: -95,
+        width: 750,
+        height: 1312,
+        facing: "right",
+        lookDirection: "right",
+        brightness: activeSpeaker === "B" ? 0.96 : 1.02,
+        zIndex: activeSpeaker === "A" || activeSpeaker === "BOTH" ? 16 : 13,
+      }
+    : {
+        visible: true,
+        left: "75%",
+        bottom: -75,
+        width: 770,
+        height: 1347,
+        facing: "left",
+        lookDirection: "left",
+        brightness: activeSpeaker === "A" ? 0.96 : 1.02,
+        zIndex: activeSpeaker === "B" || activeSpeaker === "BOTH" ? 16 : 13,
+      };
 }
 
 export const QabCartoonShort: React.FC<
@@ -225,7 +451,6 @@ export const QabCartoonShort: React.FC<
   zoomPulses = [],
   whooshFrames = [],
   sfxCues = [],
-  stickerCues = [],
   seamlessLoop = false,
   musicSrc,
   musicBaseVolume = 0.06,
@@ -237,7 +462,6 @@ export const QabCartoonShort: React.FC<
   const currentMs = (frame / fps) * 1000;
 
   const effSfxCues = sfxCues.length > 0 ? sfxCues : cartoonScene.sfxCues || [];
-  const effStickerCues = stickerCues.length > 0 ? stickerCues : cartoonScene.stickerCues || [];
   const isLoopEnabled = Boolean(seamlessLoop || cartoonScene.seamlessLoop);
   const activePhonemeMouth: PhonemeMouthCode | undefined = (cartoonScene.mouthCues || []).find(
     (c) => frame >= c.startFrame && frame < c.endFrame
@@ -245,7 +469,7 @@ export const QabCartoonShort: React.FC<
 
   const loopSnapScale =
     isLoopEnabled && durationInFrames > 30 && frame >= durationInFrames - 10
-      ? interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 1.04], {
+      ? interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 1.03], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
@@ -266,11 +490,11 @@ export const QabCartoonShort: React.FC<
   const beatSpring = spring({
     frame: beatLocalFrame,
     fps,
-    config: { damping: 14, stiffness: 210, mass: 0.72 },
+    config: { damping: 18, stiffness: 220, mass: 0.7 },
   });
 
-  const envRaw = cartoonScene.audioEnvelope?.[frame] ?? 0.32;
-  const env = Math.max(0, Math.min(1, Number.isFinite(envRaw) ? envRaw : 0.32));
+  const envRaw = cartoonScene.audioEnvelope?.[frame] ?? 0.3;
+  const env = Math.max(0, Math.min(1, Number.isFinite(envRaw) ? envRaw : 0.3));
 
   let activePulseIntensity = 0;
   let shakeX = 0;
@@ -287,10 +511,10 @@ export const QabCartoonShort: React.FC<
               extrapolateRight: "clamp",
             });
       activePulseIntensity = Math.max(activePulseIntensity, p);
-      if (local < 10) {
-        const decay = 1 - local / 10;
-        shakeX = Math.sin(local * 3.1) * 4 * decay;
-        shakeY = Math.cos(local * 2.7) * 4 * decay;
+      if (local < 8) {
+        const decay = 1 - local / 8;
+        shakeX = Math.sin(local * 3.1) * 3 * decay;
+        shakeY = Math.cos(local * 2.7) * 3 * decay;
       }
     }
   }
@@ -305,26 +529,26 @@ export const QabCartoonShort: React.FC<
     Boolean(cartoonScene.bgImageSrc) &&
     Boolean(charA?.poses?.talking);
 
-  const isCloseupA =
-    !hasTwoChars ||
-    activeBeat.cameraShot === "closeup-a" ||
-    activeBeat.cameraShot === "dutch-punchline";
-  const isCloseupB = hasTwoChars && activeBeat.cameraShot === "closeup-b";
+  const shot = activeBeat.cameraShot;
+  const isCloseShot =
+    shot === "closeup-a" ||
+    shot === "closeup-b" ||
+    shot === "extreme-closeup" ||
+    shot === "dutch-punchline";
 
-  // 2.5D Background camera motion
-  const isCloseup = isCloseupA || isCloseupB;
-  const baseBgScale = isCloseup ? 1.1 : 1.03;
   const bgScale =
-    baseBgScale +
-    (isCloseup ? 0.03 * beatSpring : 0.02 * Math.sin(frame / 45)) +
-    activePulseIntensity * 0.045;
+    (isCloseShot ? 1.07 : 1.02) +
+    0.015 * beatSpring +
+    activePulseIntensity * 0.025;
   const bgPanX =
-    (isCloseupA && hasTwoChars ? 22 : isCloseupB ? -22 : 0) +
-    Math.sin(frame / 55) * 9;
+    (shot === "closeup-a" || shot === "over-shoulder-a"
+      ? 16
+      : shot === "closeup-b" || shot === "over-shoulder-b"
+        ? -16
+        : 0) +
+    Math.sin(frame / 65) * 6;
   const bgTilt =
-    activeBeat.cameraShot === "dutch-punchline"
-      ? interpolate(beatSpring, [0, 1], [0, -2.2])
-      : 0;
+    shot === "dutch-punchline" ? interpolate(beatSpring, [0, 1], [0, -1.8]) : 0;
 
   const styleFilter = getStyleFilter(cartoonScene.style);
   const bgSrc = resolveMedia(cartoonScene.bgImageSrc);
@@ -333,42 +557,37 @@ export const QabCartoonShort: React.FC<
   const resolvedWhooshSrc = staticFile("audio/whoosh.mp3");
   const room = resolveSceneRoom(cartoonScene);
 
-  const renderCharacter = (
-    char: CartoonCharacterAsset | undefined,
-    role: "A" | "B"
-  ) => {
+  const renderCharacter = (char: CartoonCharacterAsset | undefined, role: "A" | "B") => {
     if (!char) return null;
+    const layout = getCharacterShotLayout(shot, role, hasTwoChars, activeBeat.activeSpeaker);
+    if (!layout.visible) return null;
+
     const isSpeaker =
       activeBeat.activeSpeaker === role || activeBeat.activeSpeaker === "BOTH";
 
-    let hiddenForCloseup = false;
-    if (hasTwoChars) {
-      if (isCloseupA && role === "B" && activeBeat.cameraShot !== "dutch-punchline") {
-        hiddenForCloseup = true;
-      }
-      if (isCloseupB && role === "A") {
-        hiddenForCloseup = true;
-      }
-    }
-    if (hiddenForCloseup) return null;
-
     let poseKey: CartoonPoseKey =
       role === "A" ? activeBeat.poseA || "talking" : activeBeat.poseB || "talking";
-    if (isSpeaker && (env > 0.78 || activePulseIntensity > 0.55)) {
+    if (isSpeaker && (env > 0.8 || activePulseIntensity > 0.6)) {
       poseKey = poseKey === "laughing" ? "laughing" : "shocked";
     }
 
     const baseEmotion: CartoonEmotion =
       (role === "A" ? activeBeat.emotionA : activeBeat.emotionB) || mapPoseToEmotion(poseKey);
     const effectiveEmotion: CartoonEmotion =
-      isSpeaker && (env > 0.8 || activePulseIntensity > 0.6) && baseEmotion === "talking"
+      isSpeaker && (env > 0.82 || activePulseIntensity > 0.62) && baseEmotion === "talking"
         ? "shocked"
         : baseEmotion;
 
     const gesture: CartoonGesture =
-      (role === "A" ? activeBeat.gestureA : activeBeat.gestureB) ||
+      (shot === "foreground-reaction" && role !== activeBeat.activeSpeaker && (role === "A" ? activeBeat.gestureA : activeBeat.gestureB) === "hands-up"
+        ? "idle"
+        : role === "A"
+          ? activeBeat.gestureA
+          : activeBeat.gestureB) ||
       (effectiveEmotion === "shocked" || effectiveEmotion === "screaming"
-        ? "hands-up"
+        ? shot === "foreground-reaction"
+          ? "idle"
+          : "hands-up"
         : effectiveEmotion === "laughing"
           ? "laugh-clutch"
           : isSpeaker
@@ -379,43 +598,11 @@ export const QabCartoonShort: React.FC<
       ? resolveMedia(char.poses?.[poseKey] || char.poses?.talking)
       : undefined;
 
-    // Live audio-reactive puppet animation
-    const speakingEnergy = isSpeaker ? env : env * 0.16;
-    const breathY = Math.sin(frame * 0.09 + (role === "B" ? 1.7 : 0)) * 5;
-    const bounceY = -speakingEnergy * 20 - activePulseIntensity * (isSpeaker ? 14 : 4);
-    const squashX = 1 - speakingEnergy * 0.024;
-    const stretchY = 1 + speakingEnergy * 0.048;
-    const headTiltDeg = isSpeaker
-      ? Math.sin(frame * 0.22) * (1.1 + speakingEnergy * 2.4)
-      : Math.sin(frame * 0.08 + 1.1) * 1.0;
-
-    const isHeroSolo =
-      !hasTwoChars ||
-      isCloseupB ||
-      (isCloseupA && activeBeat.cameraShot !== "dutch-punchline");
-
-    const widthPx = isAiSprites ? (isHeroSolo ? 860 : 620) : isHeroSolo ? 820 : 560;
-    const heightPx = isAiSprites ? (isHeroSolo ? 1080 : 880) : isHeroSolo ? 1020 : 710;
-    const bottomPx = isAiSprites ? (isHeroSolo ? 240 : 280) : isHeroSolo ? 300 : 395;
-    const leftExpr = isHeroSolo ? "50%" : role === "A" ? "27%" : "73%";
-
-    const shotScale = isHeroSolo
-      ? interpolate(beatSpring, [0, 1], [0.94, 1.02])
-      : isSpeaker
-        ? 1.06
-        : 0.93;
-
-    const brightness = isSpeaker ? 1.02 : 0.9;
-    const showBurst = isSpeaker && (activePulseIntensity > 0.35 || env > 0.72);
-    const lookDirection: "left" | "right" | "camera" =
-      isHeroSolo ||
-      activeBeat.cameraShot === "dutch-punchline" ||
-      effectiveEmotion === "deadpan" ||
-      activeBeat.activeSpeaker === "BOTH"
-        ? "camera"
-        : role === "A"
-          ? "right"
-          : "left";
+    const speakingEnergy = isSpeaker ? env : env * 0.14;
+    const breathY = Math.sin(frame * 0.08 + (role === "B" ? 1.7 : 0)) * 2.5;
+    const speakY = isSpeaker ? -speakingEnergy * 6 : 0;
+    const cameraScale = interpolate(beatSpring, [0, 1], [0.985, 1.0]);
+    const headTiltDeg = (layout.tiltDeg || 0) + (isSpeaker ? Math.sin(frame * 0.16) * 1.1 : 0);
 
     const traits: CartoonCharacterTraits =
       char.traits || (role === "A" ? DEFAULT_FALLBACK_TRAITS_A : DEFAULT_FALLBACK_TRAITS_B);
@@ -425,36 +612,26 @@ export const QabCartoonShort: React.FC<
         key={`char-${role}`}
         style={{
           position: "absolute",
-          left: leftExpr,
-          bottom: bottomPx,
-          width: widthPx,
-          height: heightPx,
+          left: layout.left,
+          bottom: layout.bottom,
+          width: layout.width,
+          height: layout.height,
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "center",
-          transform: `translate(-50%, ${(breathY + bounceY).toFixed(1)}px) scale(${(
-            shotScale * squashX
-          ).toFixed(4)}, ${(shotScale * stretchY).toFixed(4)}) rotate(${headTiltDeg.toFixed(
-            2
-          )}deg)`,
+          transform: `translate(-50%, ${(breathY + speakY).toFixed(1)}px) scale(${cameraScale.toFixed(
+            4
+          )}) rotate(${headTiltDeg.toFixed(2)}deg)`,
           transformOrigin: "center bottom",
-          zIndex: isSpeaker ? 16 : 12,
-          filter: isAiSprites
-            ? `brightness(${brightness}) drop-shadow(0 26px 42px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 28px ${char.accentColor}44)`
-            : `brightness(${brightness}) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55))`,
+          zIndex: layout.zIndex,
+          filter: `brightness(${layout.brightness}) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.35))`,
           pointerEvents: "none",
         }}
       >
-        {showBurst ? (
-          <ComicSpeedLines color={char.accentColor} rotationDeg={frame * 2.5} />
-        ) : null}
-
         {isAiSprites && spriteSrc ? (
           <Img
             src={spriteSrc}
             style={{
-              position: "relative",
-              zIndex: 2,
               width: "100%",
               height: "100%",
               objectFit: "contain",
@@ -462,41 +639,37 @@ export const QabCartoonShort: React.FC<
             }}
           />
         ) : (
-          <div style={{ position: "relative", zIndex: 2, width: "100%", height: "100%" }}>
-            <CartoonCharacterRig
-              traits={traits}
-              style={cartoonScene.style}
-              emotion={effectiveEmotion}
-              gesture={gesture}
-              isSpeaking={isSpeaker}
-              audioLevel={speakingEnergy}
-              phonemeMouth={isSpeaker ? activePhonemeMouth : undefined}
-              frame={frame}
-              fps={fps}
-              seedOffset={role === "A" ? 0 : 37}
-              lookDirection={lookDirection}
-              accentColor={char.accentColor || "#FACC15"}
-              uid={`short-${role}`}
-            />
-          </div>
+          <CartoonCharacterRig
+            traits={traits}
+            style={cartoonScene.style}
+            emotion={effectiveEmotion}
+            gesture={gesture}
+            isSpeaking={isSpeaker}
+            audioLevel={speakingEnergy}
+            phonemeMouth={isSpeaker ? activePhonemeMouth : undefined}
+            frame={frame}
+            fps={fps}
+            seedOffset={role === "A" ? 0 : 37}
+            facing={layout.facing}
+            lookDirection={layout.lookDirection}
+            accentColor={char.accentColor || "#FACC15"}
+            uid={`short-${role}`}
+          />
         )}
       </div>
     );
   };
 
-  const showReactionTag =
-    Boolean(activeBeat.reactionTag) && beatLocalFrame < 34;
-
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#090b12",
+        backgroundColor: "#141824",
         overflow: "hidden",
         filter: styleFilter,
         transform: loopSnapScale !== 1 ? `scale(${loopSnapScale.toFixed(4)})` : undefined,
       }}
     >
-      {/* 2.5D Animated Illustrated Cartoon World (or AI / FLUX / AnimeGAN BG when available) */}
+      {/* Clean 2D Perspective Background Set */}
       <AbsoluteFill
         style={{
           transform: `translate(${(bgPanX + shakeX).toFixed(1)}px, ${shakeY.toFixed(
@@ -525,17 +698,17 @@ export const QabCartoonShort: React.FC<
         )}
       </AbsoluteFill>
 
-      {/* Atmospheric vignette + bottom caption legibility scrim */}
+      {/* Light edge vignette only — keeps characters & arena bright and clean */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(circle at 50% 38%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.42) 100%), linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.82) 100%)",
+            "radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.22) 100%)",
           pointerEvents: "none",
           zIndex: 8,
         }}
       />
 
-      {/* Synchronized Original Funny Audio Source (hidden video layer keeps exact frame sync) */}
+      {/* Synchronized Source Audio */}
       {audioSrc ? (
         <OffthreadVideo
           src={audioSrc}
@@ -565,41 +738,7 @@ export const QabCartoonShort: React.FC<
         {renderCharacter(charB, "B")}
       </AbsoluteFill>
 
-      {/* Stylized Reaction Pill on comedic beats */}
-      {showReactionTag ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 250,
-            right: 54,
-            zIndex: 30,
-            padding: "10px 22px",
-            borderRadius: 999,
-            background: "linear-gradient(135deg, #FACC15 0%, #F97316 100%)",
-            color: "#111111",
-            fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-            fontWeight: 900,
-            fontSize: 34,
-            letterSpacing: "0.03em",
-            border: "4px solid #000000",
-            boxShadow: "0 10px 24px rgba(0,0,0,0.55)",
-            transform: `rotate(6deg) scale(${spring({
-              frame: beatLocalFrame,
-              fps,
-              config: { damping: 11, stiffness: 280 },
-            })})`,
-            opacity: interpolate(beatLocalFrame, [0, 4, 24, 34], [0, 1, 1, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-            pointerEvents: "none",
-          }}
-        >
-          {activeBeat.reactionTag}
-        </div>
-      ) : null}
-
-      {/* Optional subtle background groove with speech-aware auto-ducking */}
+      {/* Background groove with speech-aware auto-ducking */}
       {resolvedMusicSrc ? (
         <Audio
           src={resolvedMusicSrc}
@@ -619,7 +758,7 @@ export const QabCartoonShort: React.FC<
         />
       ) : null}
 
-      {/* Comedy Soundboard SFX (whoosh, vine-boom, pop-ding, record-scratch) */}
+      {/* Comedy SFX */}
       {effSfxCues.map((cue, idx) => (
         <Sequence
           key={`c-sfx-${idx}-${cue.frame}-${cue.sfx}`}
@@ -630,111 +769,55 @@ export const QabCartoonShort: React.FC<
         </Sequence>
       ))}
 
-      {/* Subtle transition whooshes on comedic camera cuts */}
+      {/* Subtle transition whooshes */}
       {whooshFrames.map((wf, idx) => (
         <Sequence
           key={`c-whoosh-${idx}-${wf}`}
           from={Math.max(0, Math.round(wf) - 4)}
           durationInFrames={18}
         >
-          <Audio src={resolvedWhooshSrc} volume={0.18} />
+          <Audio src={resolvedWhooshSrc} volume={0.16} />
         </Sequence>
       ))}
 
-      {/* Keyword-triggered Animated Comic Sticker Popups */}
-      {effStickerCues.map((st, idx) => {
-        if (frame < st.frame || frame >= st.frame + st.durationFrames) return null;
-        const local = frame - st.frame;
-        const popScale = spring({
-          frame: local,
-          fps,
-          config: { damping: 10, stiffness: 300, mass: 0.65 },
-        });
-        const op = interpolate(local, [0, 4, st.durationFrames - 8, st.durationFrames], [0, 1, 1, 0], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        });
-        return (
-          <div
-            key={`c-sticker-${idx}-${st.frame}`}
-            style={{
-              position: "absolute",
-              top: 250,
-              left: 48,
-              zIndex: 34,
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "10px 20px",
-              borderRadius: 24,
-              background: "#111827",
-              border: "4px solid #FACC15",
-              boxShadow: "0 12px 26px rgba(0,0,0,0.62)",
-              transform: `rotate(-6deg) scale(${popScale.toFixed(3)})`,
-              opacity: op,
-              pointerEvents: "none",
-            }}
-          >
-            <span style={{ fontSize: 42, lineHeight: 1 }}>{st.emoji}</span>
-            {st.label ? (
-              <span
-                style={{
-                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-                  fontSize: 28,
-                  color: "#FACC15",
-                  letterSpacing: "0.03em",
-                }}
-              >
-                {st.label}
-              </span>
-            ) : null}
-          </div>
-        );
-      })}
-
-      {/* Word-by-word punchy captions below faces */}
+      {/* Clean Broadcast Pill Subtitles */}
       <CartoonCaptionOverlay
         pages={captions}
         currentMs={currentMs}
         frame={frame}
         fps={fps}
-        topPx={1360}
+        topPx={1365}
       />
 
-      {/* Opening kinetic hook banner (first 1.4s) */}
-      {hookHeadline && frame < 42 ? (
+      {/* Brief Clean Opening Hook Title (first 1.2s) */}
+      {hookHeadline && frame < 36 ? (
         <div
           style={{
             position: "absolute",
             top: 112,
-            left: 48,
-            right: 48,
+            left: 56,
+            right: 56,
             display: "flex",
             justifyContent: "center",
-            zIndex: 42,
+            zIndex: 40,
             pointerEvents: "none",
-            opacity: interpolate(frame, [0, 4, 30, 42], [0, 1, 1, 0], {
+            opacity: interpolate(frame, [0, 4, 26, 36], [0, 1, 1, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            transform: `scale(${spring({
-              frame,
-              fps,
-              config: { damping: 14, stiffness: 220, mass: 0.65 },
-            })})`,
           }}
         >
           <div
             style={{
+              padding: "10px 24px",
+              borderRadius: 14,
+              backgroundColor: "rgba(12, 14, 18, 0.82)",
               color: "#FFFFFF",
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontSize: 44,
-              lineHeight: 1.08,
+              fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
+              fontWeight: 800,
+              fontSize: 38,
+              lineHeight: 1.15,
               textAlign: "center",
-              letterSpacing: "0.01em",
-              WebkitTextStroke: "10px #000000",
-              paintOrder: "stroke fill",
-              filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.92))",
             }}
           >
             {hookHeadline}

@@ -119,6 +119,12 @@ export const CARTOON_BG_PRESETS = {
     prompt: "golden twilight downtown city street with skyline silhouettes, glowing streetlamp, and brick storefront",
     room: "city-street",
   },
+  "court-arena": {
+    id: "court-arena",
+    label: "Basketball Arena ★",
+    prompt: "bright 2D illustrated basketball arena with stadium seat tiers, LED ribbon boards, glass backboard hoop, and hardwood court",
+    room: "court-arena",
+  },
   "boxing-ring": {
     id: "boxing-ring",
     label: "Arena Boxing Ring",
@@ -190,11 +196,26 @@ const VALID_ROOMS = new Set([
   "gaming-studio",
   "podcast-desk",
   "city-street",
+  "court-arena",
   "boxing-ring",
   "space-station",
 ]);
 const VALID_EMOTIONS = new Set(["talking", "laughing", "shocked", "angry", "smug", "deadpan", "screaming"]);
-const VALID_GESTURES = new Set(["idle", "point", "hands-up", "facepalm", "laugh-clutch", "wave", "mic"]);
+const VALID_GESTURES = new Set([
+  "idle",
+  "crossed-arms",
+  "peace",
+  "shrug",
+  "point",
+  "hands-up",
+  "facepalm",
+  "laugh-clutch",
+  "wave",
+  "mic",
+  "phone",
+]);
+const VALID_BUILDS = new Set(["lean", "athletic", "broad"]);
+const VALID_PROPS = new Set(["none", "mic", "phone", "controller", "cash", "remote"]);
 
 function cleanHex(val, fallback) {
   const s = String(val || "").trim();
@@ -390,8 +411,11 @@ function defaultTraitsForStreamer(streamerName = "", idx = 0) {
       headphones: false,
       chain: true,
       outfitStyle: "tshirt",
-      shirtColor: "#F8FAFC",
+      shirtColor: "#18181B",
       shirtAccent: "#FACC15",
+      build: "lean",
+      pantsColor: "#374151",
+      prop: "none",
     };
   }
   if (low.includes("tota")) {
@@ -405,8 +429,12 @@ function defaultTraitsForStreamer(streamerName = "", idx = 0) {
       headphones: false,
       chain: false,
       outfitStyle: "jersey",
-      shirtColor: "#111827",
-      shirtAccent: "#22C55E",
+      shirtColor: "#FACC15",
+      shirtAccent: "#6D28D9",
+      build: "athletic",
+      jerseyText: "LIVE",
+      jerseyNumber: "9",
+      prop: "none",
     };
   }
   if (low.includes("speed") || low.includes("ishowspeed")) {
@@ -422,6 +450,10 @@ function defaultTraitsForStreamer(streamerName = "", idx = 0) {
       outfitStyle: "jersey",
       shirtColor: "#DC2626",
       shirtAccent: "#FACC15",
+      build: "athletic",
+      jerseyText: "SPEED",
+      jerseyNumber: "7",
+      prop: "none",
     };
   }
   if (low.includes("duke")) {
@@ -437,21 +469,28 @@ function defaultTraitsForStreamer(streamerName = "", idx = 0) {
       outfitStyle: "jacket",
       shirtColor: "#18181B",
       shirtAccent: "#EF4444",
+      build: "athletic",
+      pantsColor: "#1F2937",
+      prop: "none",
     };
   }
   if (idx === 1) {
     return {
       species: "human",
       skinTone: "#C68642",
-      hairStyle: "curly-top",
+      hairStyle: "braids",
       hairColor: "#18181B",
-      facialHair: "none",
+      facialHair: "goatee",
       glasses: "none",
       headphones: false,
       chain: false,
-      outfitStyle: "hoodie",
-      shirtColor: "#1D4ED8",
-      shirtAccent: "#38BDF8",
+      outfitStyle: "jersey",
+      shirtColor: "#FACC15",
+      shirtAccent: "#6D28D9",
+      build: "athletic",
+      jerseyText: "LIVE",
+      jerseyNumber: "9",
+      prop: "none",
     };
   }
   return {
@@ -465,8 +504,11 @@ function defaultTraitsForStreamer(streamerName = "", idx = 0) {
     headphones: false,
     chain: true,
     outfitStyle: "tshirt",
-    shirtColor: "#F8FAFC",
+    shirtColor: "#18181B",
     shirtAccent: "#FACC15",
+    build: "athletic",
+    pantsColor: "#374151",
+    prop: "none",
   };
 }
 
@@ -485,6 +527,13 @@ function sanitizeCharacterTraits(raw, fallback) {
     outfitStyle: VALID_OUTFITS.has(t.outfitStyle) ? t.outfitStyle : fallback.outfitStyle || "tshirt",
     shirtColor: cleanHex(t.shirtColor, fallback.shirtColor || "#F8FAFC"),
     shirtAccent: cleanHex(t.shirtAccent, fallback.shirtAccent || "#FACC15"),
+    build: VALID_BUILDS.has(t.build) ? t.build : fallback.build || "athletic",
+    jerseyText: t.jerseyText ? String(t.jerseyText).trim().slice(0, 12).toUpperCase() : fallback.jerseyText,
+    jerseyNumber: t.jerseyNumber ? String(t.jerseyNumber).trim().slice(0, 3) : fallback.jerseyNumber,
+    armSleeve: typeof t.armSleeve === "boolean" ? t.armSleeve : Boolean(fallback.armSleeve),
+    headband: typeof t.headband === "boolean" ? t.headband : Boolean(fallback.headband),
+    pantsColor: t.pantsColor ? cleanHex(t.pantsColor, fallback.pantsColor || "#374151") : fallback.pantsColor,
+    prop: VALID_PROPS.has(t.prop) ? t.prop : fallback.prop || "none",
   };
 }
 
@@ -539,16 +588,11 @@ function buildFallbackStoryboard(
     const posePool = hasPulse ? ["shocked", "laughing"] : ["talking", "laughing", "shocked"];
     const poseA = posePool[idx % posePool.length];
     const emotionA = hasPulse ? "shocked" : idx % 3 === 1 ? "laughing" : "talking";
-    const gestureA = hasPulse ? "hands-up" : idx % 3 === 1 ? "laugh-clutch" : "point";
-    const shot = hasSecondary
-      ? idx % 3 === 0
-        ? "wide-two-shot"
-        : isB
-          ? "closeup-b"
-          : "closeup-a"
-      : hasPulse
-        ? "dutch-punchline"
-        : "closeup-a";
+    const gestureA = hasPulse ? "hands-up" : idx % 4 === 1 ? "peace" : idx % 4 === 2 ? "crossed-arms" : "point";
+    const shotCycle = hasSecondary
+      ? ["wide-two-shot", "closeup-a", "over-shoulder-b", "foreground-reaction", "closeup-b", "extreme-closeup"]
+      : ["closeup-a", "foreground-reaction", "extreme-closeup", "closeup-a"];
+    const shot = hasPulse ? "extreme-closeup" : shotCycle[idx % shotCycle.length];
 
     beats.push({
       startSec: Number(cursor.toFixed(2)),
@@ -613,7 +657,7 @@ ${transcriptLines || "(high energy reaction clip)"}
 Examine the ${allFrames.length} frames carefully. Look at the exact appearance (skin tone hex, hair/hat/cap/dreads/afro/curly-top, jersey/tshirt/hoodie + shirt hex colors, glasses, headphones, gold chain) and the room around them.
 Return STRICT JSON ONLY (no markdown fences):
 {
-  "sceneRoom": "living-room" | "gaming-studio" | "podcast-desk" | "city-street" | "boxing-ring" | "space-station",
+  "sceneRoom": "living-room" | "gaming-studio" | "podcast-desk" | "city-street" | "court-arena" | "boxing-ring" | "space-station",
   "roomPalette": { "wall": "#232B4A", "accent": "#FACC15", "floor": "#3B2820" },
   "sceneDescription": "1-sentence description of the real setting in the video",
   "characters": [
@@ -636,7 +680,14 @@ Return STRICT JSON ONLY (no markdown fences):
         "chain": false,
         "outfitStyle": "tshirt" | "jersey" | "hoodie" | "jacket" | "tracksuit",
         "shirtColor": "#F8FAFC",
-        "shirtAccent": "#22C55E"
+        "shirtAccent": "#22C55E",
+        "build": "lean" | "athletic" | "broad",
+        "jerseyText": "",
+        "jerseyNumber": "",
+        "armSleeve": false,
+        "headband": false,
+        "pantsColor": "#374151",
+        "prop": "none" | "mic" | "phone" | "controller" | "cash" | "remote"
       }
     }
   ],
@@ -649,18 +700,19 @@ Return STRICT JSON ONLY (no markdown fences):
       "poseB": "laughing",
       "emotionA": "talking" | "laughing" | "shocked" | "angry" | "smug" | "deadpan" | "screaming",
       "emotionB": "talking" | "laughing" | "shocked" | "angry" | "smug" | "deadpan" | "screaming",
-      "gestureA": "idle" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic",
-      "gestureB": "idle" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic",
-      "cameraShot": "wide-two-shot" | "closeup-a" | "closeup-b" | "dutch-punchline",
+      "gestureA": "idle" | "crossed-arms" | "peace" | "shrug" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic" | "phone",
+      "gestureB": "idle" | "crossed-arms" | "peace" | "shrug" | "point" | "hands-up" | "facepalm" | "laugh-clutch" | "wave" | "mic" | "phone",
+      "cameraShot": "wide-two-shot" | "closeup-a" | "closeup-b" | "over-shoulder-a" | "over-shoulder-b" | "foreground-reaction" | "extreme-closeup",
       "reactionTag": ""
     }
   ]
 }
 Rules:
-- "characters" must have 1 or 2 entries ("A", and "B" ONLY if 2 distinct real people appear talking/reacting in the frames!). Match exact skin tone hex, hair/hat, and shirt colors from the frames!
-- If there are 2 people conversing/laughing in the video, include "wide-two-shot" beats where both A and B appear together plus punchy closeups!
+- "characters" must have 1 or 2 entries ("A", and "B" ONLY if 2 distinct real people appear talking/reacting in the frames!). Match exact skin tone hex, hair/hat, jerseyText/jerseyNumber, armSleeve, headband, build, and shirt colors from the frames!
+- If sports/basketball/court setting appears, pick "court-arena".
+- Choreograph rich TV-animation camera variety across beats ("wide-two-shot", "closeup-a", "foreground-reaction", "over-shoulder-b", "extreme-closeup" on peak punchlines)!
 - "beats" must continuously cover [0, ${durationSec.toFixed(1)}] with 5 to 9 expressive comedic beats (2.2s..5.5s each).
-- Put short punchy "reactionTag" ("NO WAY", "?!", "CAUGHT", "BRUH") on ONLY the 1-2 funniest beats (empty string "" on others).`;
+- Leave "reactionTag" as "" (empty string) to keep the frame crisp and cinematic.`;
 
   const contents = [
     { text: prompt },
@@ -707,7 +759,17 @@ Rules:
       const sanitizedBeats = [];
       let prevEnd = 0;
       const validPoses = new Set(["talking", "laughing", "shocked"]);
-      const validShots = new Set(["wide-two-shot", "closeup-a", "closeup-b", "dutch-punchline", "reaction-split"]);
+      const validShots = new Set([
+        "wide-two-shot",
+        "closeup-a",
+        "closeup-b",
+        "over-shoulder-a",
+        "over-shoulder-b",
+        "foreground-reaction",
+        "extreme-closeup",
+        "dutch-punchline",
+        "reaction-split",
+      ]);
 
       for (const b of rawBeats) {
         const s = prevEnd;
@@ -992,6 +1054,7 @@ function resolveRequestedRoom(cfg, storyboard) {
   if (cfg.bg === "custom" && cfg.customBg) {
     const low = cfg.customBg.toLowerCase();
     if (/space|galaxy|moon|planet|ship|star/i.test(low)) return "space-station";
+    if (/basketball|court|hoop|nba|lakers|gym/i.test(low)) return "court-arena";
     if (/ring|box|arena|fight|stage/i.test(low)) return "boxing-ring";
     if (/street|city|night|diner|outside|car/i.test(low)) return "city-street";
     if (/podcast|mic|studio|talk/i.test(low)) return "podcast-desk";

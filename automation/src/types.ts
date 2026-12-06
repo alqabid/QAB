@@ -72,6 +72,7 @@ export type CartoonBgPreset =
   | "gaming-studio"
   | "podcast-desk"
   | "city-street"
+  | "court-arena"
   | "boxing-ring"
   | "space-station"
   | "custom";
@@ -81,6 +82,7 @@ export type CartoonSceneRoom =
   | "gaming-studio"
   | "podcast-desk"
   | "city-street"
+  | "court-arena"
   | "boxing-ring"
   | "space-station";
 
@@ -104,12 +106,16 @@ export type CartoonEmotion =
 
 export type CartoonGesture =
   | "idle"
+  | "crossed-arms"
+  | "peace"
+  | "shrug"
   | "point"
   | "hands-up"
   | "facepalm"
   | "laugh-clutch"
   | "wave"
-  | "mic";
+  | "mic"
+  | "phone";
 
 export type CartoonCharacterTraits = {
   species: "human" | "fox" | "bulldog" | "cat" | "bear" | "panda" | "alien" | "robot";
@@ -135,12 +141,23 @@ export type CartoonCharacterTraits = {
   outfitStyle: "tshirt" | "jersey" | "hoodie" | "jacket" | "tracksuit";
   shirtColor: string;
   shirtAccent: string;
+  build?: "lean" | "athletic" | "broad";
+  jerseyText?: string;
+  jerseyNumber?: string;
+  armSleeve?: boolean;
+  headband?: boolean;
+  pantsColor?: string;
+  prop?: "none" | "mic" | "phone" | "controller" | "cash" | "remote";
 };
 
 export type CartoonCameraShot =
   | "wide-two-shot"
   | "closeup-a"
   | "closeup-b"
+  | "over-shoulder-a"
+  | "over-shoulder-b"
+  | "foreground-reaction"
+  | "extreme-closeup"
   | "dutch-punchline"
   | "reaction-split";
 

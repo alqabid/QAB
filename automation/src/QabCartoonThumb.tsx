@@ -17,22 +17,26 @@ const FALLBACK_TRAITS_A: CartoonCharacterTraits = {
   headphones: false,
   chain: true,
   outfitStyle: "tshirt",
-  shirtColor: "#F8FAFC",
+  shirtColor: "#18181B",
   shirtAccent: "#FACC15",
+  build: "athletic",
 };
 
 const FALLBACK_TRAITS_B: CartoonCharacterTraits = {
   species: "human",
   skinTone: "#C68642",
-  hairStyle: "curly-top",
+  hairStyle: "braids",
   hairColor: "#18181B",
-  facialHair: "none",
+  facialHair: "goatee",
   glasses: "none",
   headphones: false,
   chain: false,
   outfitStyle: "jersey",
-  shirtColor: "#111827",
-  shirtAccent: "#22C55E",
+  shirtColor: "#FACC15",
+  shirtAccent: "#6D28D9",
+  build: "athletic",
+  jerseyText: "LIVE",
+  jerseyNumber: "9",
 };
 
 export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
@@ -53,59 +57,40 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
     .split(/\s+/)
     .filter(Boolean);
 
-  const rays = Array.from({ length: 18 }, (_, i) => i * 20);
-
   return (
-    <AbsoluteFill style={{ backgroundColor: "#090b12", overflow: "hidden" }}>
-      {/* Illustrated Cartoon World Background */}
-      <AbsoluteFill style={{ transform: "scale(1.06)" }}>
+    <AbsoluteFill style={{ backgroundColor: "#141824", overflow: "hidden" }}>
+      {/* Crisp 2D Perspective Background */}
+      <AbsoluteFill style={{ transform: "scale(1.04)" }}>
         <CartoonBackground
           frame={12}
           room={room}
           style={cartoonScene.style}
           palette={cartoonScene.roomPalette}
           accentColor={charA?.accentColor || "#FACC15"}
-          pulseIntensity={0.8}
+          pulseIntensity={0.3}
         />
       </AbsoluteFill>
 
-      {/* Comic sunburst glow behind character(s) */}
-      <svg
-        viewBox="0 0 1080 1920"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.25, pointerEvents: "none" }}
-      >
-        {rays.map((deg) => (
-          <polygon
-            key={deg}
-            points="540,940 480,-120 600,-120"
-            fill="#FACC15"
-            transform={`rotate(${deg} 540 940)`}
-          />
-        ))}
-      </svg>
-
-      {/* Dramatic vignette for poster readability */}
+      {/* Subtle top & bottom gradient scrim only for poster text legibility */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0.12) 60%, rgba(0,0,0,0.88) 100%)",
+            "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.82) 100%)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Hero Cartoon Character(s) */}
+      {/* Hero Cartoon Character(s) bleeding cleanly past bottom edge */}
       {charA ? (
         <div
           style={{
             position: "absolute",
-            left: hasTwo ? "30%" : "50%",
-            bottom: 340,
-            width: hasTwo ? 620 : 880,
-            height: hasTwo ? 760 : 1080,
+            left: hasTwo ? "25%" : "52%",
+            bottom: hasTwo ? -120 : -180,
+            width: hasTwo ? 740 : 980,
+            height: hasTwo ? 1295 : 1715,
             transform: "translateX(-50%)",
-            filter: `drop-shadow(0 26px 46px rgba(0,0,0,0.75)) drop-shadow(0 0 32px ${
-              charA.accentColor || "#FACC15"
-            }55)`,
+            filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.45))",
           }}
         >
           <CartoonCharacterRig
@@ -114,10 +99,11 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
             emotion="shocked"
             gesture="hands-up"
             isSpeaking
-            audioLevel={0.95}
+            audioLevel={0.85}
             frame={10}
             fps={30}
             seedOffset={5}
+            facing={hasTwo ? "right" : "left"}
             lookDirection={hasTwo ? "right" : "camera"}
             accentColor={charA.accentColor || "#FACC15"}
             uid="thumb-a"
@@ -129,26 +115,25 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
         <div
           style={{
             position: "absolute",
-            left: "72%",
-            bottom: 340,
-            width: 600,
-            height: 740,
+            left: "76%",
+            bottom: -100,
+            width: 760,
+            height: 1330,
             transform: "translateX(-50%)",
-            filter: `drop-shadow(0 26px 46px rgba(0,0,0,0.75)) drop-shadow(0 0 32px ${
-              charB.accentColor || "#38BDF8"
-            }55)`,
+            filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.45))",
           }}
         >
           <CartoonCharacterRig
             traits={charB.traits || FALLBACK_TRAITS_B}
             style={cartoonScene.style}
             emotion="laughing"
-            gesture="point"
+            gesture="peace"
             isSpeaking
-            audioLevel={0.85}
+            audioLevel={0.8}
             frame={16}
             fps={30}
             seedOffset={41}
+            facing="left"
             lookDirection="left"
             accentColor={charB.accentColor || "#38BDF8"}
             uid="thumb-b"
@@ -156,43 +141,39 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
         </div>
       ) : null}
 
-      {/* Top Brand Kicker Badge */}
+      {/* Top Clean Pill Kicker */}
       <div
         style={{
           position: "absolute",
-          top: 96,
+          top: 92,
           left: 48,
           right: 48,
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          gap: 14,
           zIndex: 25,
         }}
       >
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
             padding: "10px 26px",
-            borderRadius: 999,
-            background: "linear-gradient(135deg, #FACC15 0%, #F97316 100%)",
-            border: "5px solid #000000",
-            boxShadow: "0 10px 26px rgba(0,0,0,0.65)",
+            borderRadius: 14,
+            backgroundColor: "rgba(12, 14, 18, 0.85)",
+            border: "2px solid #FACC15",
+            boxShadow: "0 8px 20px rgba(0,0,0,0.45)",
           }}
         >
           <span
             style={{
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
               fontWeight: 900,
               fontSize: 30,
-              color: "#111111",
-              letterSpacing: "0.04em",
+              color: "#FACC15",
+              letterSpacing: "0.05em",
               textTransform: "uppercase",
             }}
           >
-            ★ {kicker || brandName}
+            {kicker || brandName}
           </span>
         </div>
       </div>
@@ -201,14 +182,14 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
       <div
         style={{
           position: "absolute",
-          bottom: 145,
+          bottom: 130,
           left: 44,
           right: 44,
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: "8px 20px",
+          gap: "8px 18px",
           zIndex: 30,
         }}
       >
@@ -219,13 +200,13 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
               key={idx}
               style={{
                 fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
-                fontSize: 128,
+                fontSize: 118,
                 lineHeight: 0.96,
                 textTransform: "uppercase",
-                color: isPop ? "#FFE600" : "#FFFFFF",
-                WebkitTextStroke: "24px #000000",
+                color: isPop ? "#FACC15" : "#FFFFFF",
+                WebkitTextStroke: "18px #11131A",
                 paintOrder: "stroke fill",
-                filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.9))",
+                filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.85))",
               }}
             >
               {w}
@@ -238,16 +219,15 @@ export const QabCartoonThumb: React.FC<CartoonThumbProps> = ({
       <div
         style={{
           position: "absolute",
-          bottom: 58,
+          bottom: 54,
           left: 0,
           right: 0,
           textAlign: "center",
-          fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-          fontSize: 26,
+          fontFamily: "'Montserrat', 'Inter', sans-serif",
+          fontWeight: 800,
+          fontSize: 24,
           color: "#E2E8F0",
           letterSpacing: "0.08em",
-          WebkitTextStroke: "7px #000000",
-          paintOrder: "stroke fill",
           zIndex: 30,
         }}
       >
