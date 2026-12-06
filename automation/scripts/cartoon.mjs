@@ -991,7 +991,7 @@ CRITICAL ISOLATION RULES: Centered waist-up character isolated on a pure flat so
     characters: characterAssets.map(({ absPoses, ...rest }) => rest),
     beats,
     audioEnvelope,
-    styleBadge: styleSpec.badge,
+    styleBadge: "",
   };
 
   const thumbAssets = {

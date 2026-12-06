@@ -96,6 +96,7 @@ const targetYoutubeUrl = (
 const rankingTopic = (
   rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
 ).trim();
+const preferredTopic = rankingTopic || (targetYoutubeUrl ? "" : "No Gaming");
 const incomingCartoonConfig = parseCartoonConfig(
   cartoonConfigFlag ? cartoonConfigFlag.split("=").slice(1).join("=") : process.env.CARTOON_CONFIG || ""
 );
@@ -231,7 +232,13 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
     }
 
     const zoomPulses = await detectAudioZoomPulses(compatPath, 30);
-    const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
+    const curation = await analyzeClipWithAI(
+      candidate,
+      transcript,
+      durationSec,
+      zoomPulses,
+      preferredTopic
+    );
 
     if (!isDemo && curation.interestScore < 6) {
       console.warn(
@@ -378,8 +385,8 @@ async function main() {
     } else {
       const scoutArgs =
         !targetYoutubeUrl && requestedFormat === "comparison" && targetStreamers.length === 1
-          ? {}
-          : { targetStreamers, targetYoutubeUrl };
+          ? { preferredTopic }
+          : { targetStreamers, targetYoutubeUrl, preferredTopic };
       const [clipScout, newsScout] = await Promise.all([
         findClipCandidates(scoutArgs),
         targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
@@ -779,7 +786,7 @@ async function main() {
             v.transcript,
             v.workDir,
             v.volume,
-            { skipVoSynthesis: true }
+            { skipVoSynthesis: true, forCartoon: fmt === "cartoon" }
           );
           const effectiveCartoonConfig =
             fmt === "cartoon"

@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="logo.png?v=11" />
+    <link rel="icon" type="image/png" href="logo.png?v=12" />
     <script>
       (function () {
         try {
@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -256,17 +256,17 @@
             </button>
           </div>
 
-          <div id="rankingTopicWrap" class="streamer-picker hidden">
+          <div id="rankingTopicWrap" class="streamer-picker">
             <div class="streamer-picker-head">
-              <span class="streamer-picker-title">Ranking Category</span>
-              <span class="streamer-picker-hint">Pick what to rank #3 → #1</span>
+              <span class="streamer-picker-title">Clip Kind / Vibe</span>
+              <span id="topicPickerHint" class="streamer-picker-hint">Defaults to IRL &amp; Funny (No Gaming) — pick the kind of streamer clips you want for any format</span>
             </div>
             <div id="rankingTopicChips" class="streamer-chips"></div>
             <input
               id="customRankingTopicInput"
               type="text"
               class="field-input streamer-input"
-              placeholder="Or type any ranking theme (e.g. Best Outfits, Wildest Roasts)"
+              placeholder="Or type any kind/topic (e.g. Street Interviews, Cooking Fails, Wild Pranks)"
               autocomplete="off"
               spellcheck="false"
             />
@@ -347,6 +347,20 @@
               type="text"
               class="field-input streamer-input"
               placeholder="Or type any Twitch / YouTube handle (e.g. @kaicenat)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <div class="streamer-picker-head" style="margin-top:6px">
+              <span class="streamer-picker-title">Clip Kind (When Scouting a Streamer)</span>
+              <span class="streamer-picker-hint">Skips gaming videos unless you pick Gaming Moments</span>
+            </div>
+            <div id="cartoonTopicChips" class="streamer-chips"></div>
+            <input
+              id="cartoonCustomTopicInput"
+              type="text"
+              class="field-input streamer-input"
+              placeholder="Or type any clip kind (e.g. Street Interviews, Studio Freestyles)"
               autocomplete="off"
               spellcheck="false"
             />
@@ -541,6 +555,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=11"></script>
+    <script src="app.js?v=12"></script>
   </body>
 </html>

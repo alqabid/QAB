@@ -487,7 +487,8 @@ export async function analyzeClipWithAI(
   candidate,
   transcript,
   durationSec = 20,
-  zoomPulses = []
+  zoomPulses = [],
+  preferredTopic = ""
 ) {
   const fallback = classifyDeterministic(candidate, transcript, durationSec, zoomPulses);
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -508,12 +509,20 @@ export async function analyzeClipWithAI(
     .join(", ");
 
   const isCustomUrl = Boolean(candidate?.isCustomYouTubeUrl);
+  const topicClean = String(preferredTopic || "").trim();
+  const topicLower = topicClean.toLowerCase();
+  const topicGuidance = !topicClean || topicLower === "all" || topicLower === "all kinds" || topicLower === "mixed"
+    ? ""
+    : /\bgaming\b|\bgames\b/.test(topicLower) && !/no[\s-]?gaming/.test(topicLower)
+      ? `\nUSER CLIP KIND: Gaming Moments — prioritize hype gameplay clutches, rage, or funny gaming moments (8-10 if exciting gameplay; <=4 if dull/unrelated).`
+      : `\nUSER CLIP KIND: "${topicClean}" (No dry video-game gameplay!). Score pure gameplay/video-game filler <= 4 unless there is a hilarious non-gameplay IRL/comedy moment. Prioritize clips matching "${topicClean}" with 8-10.`;
+
   const prompt = `You are a creative, ruthless viral Shorts editor for QAB (@qabid1).
 Analyze this ${Math.round(durationSec)}s ${
     isCustomUrl
       ? "YouTube video segment (could be podcast, interview, gaming, vlog, documentary, debate, or comedy)"
       : "livestream clip"
-  } and pick ONLY the genuinely gripping, funny, surprising, or insightful highlight window(s) from ANYWHERE in the clip (skip boring intros, dead air, or filler).
+  } and pick ONLY the genuinely gripping, funny, surprising, or insightful highlight window(s) from ANYWHERE in the clip (skip boring intros, dead air, or filler).${topicGuidance}
 
 Return strict JSON ONLY (no markdown fences):
 {

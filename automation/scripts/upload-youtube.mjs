@@ -176,7 +176,7 @@ export async function uploadShortToYouTube({
     YouTube_URL: youtubeUrl,
     Viewed_Pct: "",
     Avg_View_Duration: "",
-    Notes: `Auto-generated via Remotion + Whisper (${candidate.platform})`,
+    Notes: `${formatLabel} (${candidate.platform})`,
   });
 
   recordProcessedClip({

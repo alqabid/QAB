@@ -18,6 +18,105 @@ import {
 import { buildSeenTracker, normalizeTitleKey } from "./lib/curation.mjs";
 import { isSameStreamer, normalizeStreamerKey } from "./authenticity.mjs";
 
+const NON_GAMING_TWITCH_GAME_IDS = new Set([
+  "509658", // Just Chatting
+  "509672", // IRL
+  "509663", // Special Events
+  "417752", // Talk Shows & Podcasts
+  "26936", // Music
+  "518203", // Sports
+  "509667", // Food & Drink
+  "509670", // Science & Tech
+  "509660", // Art
+  "509673", // Fitness & Health
+  "116747788", // Pools, Hot Tubs, and Beaches
+  "509659", // ASMR
+  "509664", // Travel & Outdoors
+  "509671", // Beauty & Body Art
+]);
+
+const NON_GAMING_GAME_NAMES = new Set([
+  "just chatting",
+  "irl",
+  "special events",
+  "talk shows & podcasts",
+  "music",
+  "sports",
+  "food & drink",
+  "travel & outdoors",
+  "fitness & health",
+  "art",
+  "asmr",
+  "watch parties",
+  "science & tech",
+  "beauty & body art",
+]);
+
+const GAMING_TITLE_RE =
+  /\b(fortnite|valorant|warzone|minecraft|gta\s*rp|gta\s*5|gta\s*v|nba\s*2k|2k2\d|fifa|ea\s*fc|roblox|elden\s*ring|apex\s*legends|call\s*of\s*duty|league\s*of\s*legends|counter[- ]strike|cs2|rocket\s*league|madden|ranked\s*match|aimbot|wager\s*match|boss\s*fight|killstreak|1v1\s*build|clutch\s*1v)\b/i;
+
+const TOPIC_KEYWORDS = {
+  funny: ["funny", "laugh", "crying", "lmao", "hilarious", "joke", "prank", "troll", "react", "wild", "fail", "freak"],
+  irl: ["irl", "street", "public", "mall", "car", "fan", "meet", "collab", "party", "outside", "house", "tour", "date"],
+  awkward: ["awkward", "cringe", "freeze", "silent", "weird", "caught", "embarrassing", "exposed", "uncomfortable", "pause"],
+  roast: ["roast", "cooked", "ratio", "argument", "beef", "pressed", "mad", "flame", "violated", "clown", "liar", "drama"],
+  rizz: ["rizz", "girl", "girls", "date", "dating", "crush", "flirt", "love", "phone", "number", "baddie"],
+  fashion: ["fashion", "drip", "outfit", "fit", "shoes", "chain", "hair", "haircut", "jacket", "fitcheck", "style"],
+  sports: ["basketball", "soccer", "football", "boxing", "fight", "sparring", "gym", "race", "sprint", "court", "dunk", "goal", "1v1", "backflip"],
+  music: ["song", "sing", "singing", "rap", "freestyle", "beat", "studio", "dance", "concert", "mic"],
+  gaming: ["game", "gaming", "fortnite", "gta", "valorant", "2k", "minecraft", "roblox", "cod", "warzone", "clutch", "rage", "ranked"],
+};
+
+export function isGamingClip(cand) {
+  if (!cand) return false;
+  const gName = String(cand.gameName || "").trim().toLowerCase();
+  const gId = String(cand.gameId || "").trim();
+  const title = String(cand.title || "");
+  if (gName) {
+    return !NON_GAMING_GAME_NAMES.has(gName);
+  }
+  if (gId && gId !== "0") {
+    return !NON_GAMING_TWITCH_GAME_IDS.has(gId);
+  }
+  return GAMING_TITLE_RE.test(title);
+}
+
+export function scoreCandidateForTopic(cand, preferredTopic = "No Gaming") {
+  const topic = String(preferredTopic || "No Gaming").trim().toLowerCase();
+  const gaming = isGamingClip(cand);
+  const text = `${cand?.title || ""} ${cand?.gameName || ""}`.toLowerCase();
+
+  if (/\bgaming\b|\bgames\b/.test(topic) && !/no[\s-]?gaming/.test(topic)) {
+    return gaming ? 100 : -40;
+  }
+  if (topic === "all" || topic === "all kinds" || topic === "mixed") {
+    return gaming ? 0 : 15;
+  }
+
+  let score = gaming ? -250 : 50;
+  for (const [key, kws] of Object.entries(TOPIC_KEYWORDS)) {
+    if (key === "gaming") continue;
+    if (topic.includes(key) || (key === "irl" && /no[\s-]?gaming/.test(topic))) {
+      for (const kw of kws) {
+        if (text.includes(kw)) score += 45;
+      }
+    }
+  }
+  if (/no[\s-]?gaming/.test(topic)) {
+    for (const kw of TOPIC_KEYWORDS.funny) {
+      if (text.includes(kw)) score += 25;
+    }
+  }
+  const customWords = topic
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !["no", "gaming", "moments", "and", "the", "all"].includes(w));
+  for (const w of customWords) {
+    if (text.includes(w)) score += 45;
+  }
+  return score;
+}
+
 export async function getTwitchAppToken(clientId, clientSecret) {
   const body = new URLSearchParams({
     client_id: clientId,
@@ -77,7 +176,12 @@ async function scoutTwitchForStreamer(
     lookbacksHours = [48, 168, 720],
     allowProcessed = false,
     includeAllTime = false,
+    preferredTopic = "No Gaming",
   } = options;
+  const topicLower = String(preferredTopic || "No Gaming").trim().toLowerCase();
+  const preferNonGaming =
+    !(/\bgaming\b|\bgames\b/.test(topicLower) && !/no[\s-]?gaming/.test(topicLower)) &&
+    !["all", "all kinds", "mixed"].includes(topicLower);
 
   const handle = streamerRow.Channel_Handle_Or_URL.replace(/^@/, "")
     .replace(/^https?:\/\/(www\.)?twitch\.tv\//i, "")
@@ -178,7 +282,10 @@ async function scoutTwitchForStreamer(
         collectedById.set(cand.clipId, cand);
       }
     }
-    if (collectedById.size >= 4) break;
+    const nonGamingCount = Array.from(collectedById.values()).filter(
+      (c) => (!c.gameId || NON_GAMING_TWITCH_GAME_IDS.has(String(c.gameId))) && !GAMING_TITLE_RE.test(c.title || "")
+    ).length;
+    if (preferNonGaming ? nonGamingCount >= 4 : collectedById.size >= 4) break;
   }
 
   if (collectedById.size === 0 && includeAllTime) {
@@ -350,7 +457,7 @@ async function scoutKickForStreamer(streamerRow, seenTracker) {
   }
 }
 
-async function scoutYouTubeForStreamer(streamerRow, seenTracker) {
+async function scoutYouTubeForStreamer(streamerRow, seenTracker, preferredTopic = "No Gaming") {
   if (!commandExists(ytDlpCmd)) {
     return [];
   }
@@ -407,7 +514,8 @@ async function scoutYouTubeForStreamer(streamerRow, seenTracker) {
       .filter((cand) => !seenTracker.has(cand));
 
     if (usable.length === 0) {
-      const searchQuery = `ytsearch8:${streamerRow.Streamer_Name} funny moments stream clip`;
+      const cleanTopic = String(preferredTopic || "").replace(/no[\s-]?gaming|all kinds|mixed/gi, "").trim();
+      const searchQuery = `ytsearch8:${streamerRow.Streamer_Name} ${cleanTopic || "funny irl moments"}`;
       const searchItems = await queryYtDlpPlaylist(searchQuery, 8);
       usable = searchItems
         .filter(
@@ -576,7 +684,7 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl) {
   }
 }
 
-async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries) {
+async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries, preferredTopic = "") {
   const duration = Number(meta?.duration || 0);
   const heuristic = pickSmartYouTubeSlices(meta);
   if (!duration || duration <= 72) return heuristic;
@@ -604,8 +712,11 @@ async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries) {
     .map((e) => `[${formatSecClock(e.sec)} | ${e.sec}s] ${e.text}`)
     .join("\n");
 
+  const topicHintLine = preferredTopic
+    ? `\nRequested Clip Kind / Vibe: "${preferredTopic}". Favor moments matching this vibe (and skip dry gaming filler unless gaming was requested).`
+    : "";
   const prompt = `You are an innovative viral YouTube Shorts producer.
-Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 2 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.
+Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 2 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.${topicHintLine}
 
 Video Title: ${meta.title || ""}
 Creator: ${meta.channel || meta.uploader || ""}
@@ -665,7 +776,7 @@ Rules:
   return heuristic;
 }
 
-export async function inspectYouTubeUrlCandidates(rawUrl) {
+export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
   const cleanUrl = String(rawUrl || "").trim();
   if (!cleanUrl || !commandExists(ytDlpCmd)) return [];
 
@@ -691,7 +802,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
       Number(meta.duration || 0) > 72
         ? await fetchYouTubeTranscriptTimeline(cleanUrl)
         : [];
-    const slices = await pickInnovativeYouTubeSlicesWithAI(meta, timeline);
+    const slices = await pickInnovativeYouTubeSlicesWithAI(meta, timeline, preferredTopic);
     const canonicalUrl = videoId
       ? `https://www.youtube.com/watch?v=${videoId}`
       : cleanUrl;
@@ -768,15 +879,35 @@ export async function inspectYouTubeUrlCandidates(rawUrl) {
   }
 }
 
-function deduplicateAndInterleave(rawCandidates) {
-  const sorted = [...rawCandidates].sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
-  const batchTracker = buildSeenTracker([], []);
-  const deduped = [];
+export function deduplicateAndInterleave(rawCandidates, preferredTopic = "No Gaming") {
+  const topic = String(preferredTopic || "No Gaming").trim().toLowerCase();
+  const skipGaming =
+    !(/\bgaming\b|\bgames\b/.test(topic) && !/no[\s-]?gaming/.test(topic)) &&
+    !["all", "all kinds", "mixed"].includes(topic);
 
-  for (const cand of sorted) {
+  const scored = [...rawCandidates]
+    .map((c) => ({ cand: c, topicScore: scoreCandidateForTopic(c, preferredTopic) }))
+    .sort((a, b) => {
+      if (b.topicScore !== a.topicScore) return b.topicScore - a.topicScore;
+      return (b.cand.viewCount || 0) - (a.cand.viewCount || 0);
+    });
+
+  const batchTracker = buildSeenTracker([], []);
+  const dedupedAll = [];
+
+  for (const { cand } of scored) {
     if (batchTracker.has(cand)) continue;
     batchTracker.add(cand);
-    deduped.push(cand);
+    dedupedAll.push(cand);
+  }
+
+  const nonGamingOnly = dedupedAll.filter((c) => !isGamingClip(c));
+  const deduped =
+    skipGaming && nonGamingOnly.length >= 3 ? nonGamingOnly : dedupedAll;
+  if (rawCandidates.length > 0) {
+    console.log(
+      `[SCOUT] Topic="${preferredTopic || "No Gaming"}" -> kept ${deduped.length} clips (${nonGamingOnly.length} non-gaming out of ${dedupedAll.length})`
+    );
   }
 
   // Interleave round-robin by streamer so comparisons & clips see diverse streamers first
@@ -848,10 +979,11 @@ export function matchesTargetStreamer(rowOrName, targets = []) {
 export async function findClipCandidates({
   targetStreamers = [],
   targetYoutubeUrl = "",
+  preferredTopic = "No Gaming",
 } = {}) {
   const cleanYoutubeUrl = String(targetYoutubeUrl || "").trim();
   if (cleanYoutubeUrl) {
-    const urlCandidates = await inspectYouTubeUrlCandidates(cleanYoutubeUrl);
+    const urlCandidates = await inspectYouTubeUrlCandidates(cleanYoutubeUrl, preferredTopic);
     return {
       candidates: urlCandidates,
       clearedCount: urlCandidates.length > 0 ? 1 : 0,
@@ -1021,7 +1153,7 @@ export async function findClipCandidates({
         twitchToken,
         twitchClientId,
         seenTracker,
-        targets.length > 0 ? { includeAllTime: true } : {}
+        targets.length > 0 ? { includeAllTime: true, preferredTopic } : { preferredTopic }
       );
       streamerHits += twitchClips.length;
       rawCandidates.push(...twitchClips);
@@ -1035,12 +1167,12 @@ export async function findClipCandidates({
       (!skipYouTubeInCloud || primary === "YOUTUBE" || (targets.length > 0 && streamerHits < 3)) &&
       (primary === "YOUTUBE" || other.includes("YOUTUBE"))
     ) {
-      const ytClips = await scoutYouTubeForStreamer(row, seenTracker);
+      const ytClips = await scoutYouTubeForStreamer(row, seenTracker, preferredTopic);
       rawCandidates.push(...ytClips);
     }
   }
 
-  const candidates = deduplicateAndInterleave(rawCandidates);
+  const candidates = deduplicateAndInterleave(rawCandidates, preferredTopic);
   return {
     candidates,
     clearedCount: clearedStreamers.length,

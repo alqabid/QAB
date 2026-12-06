@@ -37,9 +37,9 @@ on:
         default: ""
         type: string
       ranking_topic:
-        description: "Optional ranking theme (e.g. Funny Moments, Awkward Moments, Fashion, Games, Girls)"
+        description: "Clip kind / vibe for any format (e.g. No Gaming, Funny Moments, IRL & Collabs, Awkward Moments, Roasts & Drama, Girls & Rizz, Fashion & Drip, Sports, Music, Gaming Moments, All Kinds)"
         required: false
-        default: ""
+        default: "No Gaming"
         type: string
       max_posts:
         description: "Max Shorts to process in this run"

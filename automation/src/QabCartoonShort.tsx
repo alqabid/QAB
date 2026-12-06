@@ -445,31 +445,6 @@ export const QabCartoonShort: React.FC<
         </div>
       ) : null}
 
-      {/* Top Cartoon Style Pill */}
-      {cartoonScene.styleBadge ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 52,
-            left: 44,
-            zIndex: 34,
-            padding: "8px 16px",
-            borderRadius: 999,
-            backgroundColor: "rgba(15, 23, 42, 0.72)",
-            border: "2px solid rgba(255,255,255,0.22)",
-            color: "#FFFFFF",
-            fontFamily: "'Montserrat', sans-serif",
-            fontWeight: 800,
-            fontSize: 22,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            pointerEvents: "none",
-          }}
-        >
-          {cartoonScene.styleBadge}
-        </div>
-      ) : null}
-
       {/* Optional subtle background groove */}
       {resolvedMusicSrc ? (
         <Audio

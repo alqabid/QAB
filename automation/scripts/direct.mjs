@@ -513,11 +513,83 @@ function buildFallbackClipDirection(
   };
 }
 
+const CARTOON_TOOL_TERM_RE =
+  /\b(?:pixar|dreamworks|spider[- ]?verse|claymation|laika|kidrobot|superplastic|remotion|whisper|gemini|openai|gpt[- ]?image|nano[- ]?banana|fal\.ai|ai[- ]?generated|ai[- ]?cartoon|3d\s+cartoon\s+(?:generator|filter|remake|version|engine|pipeline)|animated\s+with\s+\w+|made\s+with\s+\w+|generated\s+(?:with|by|via)\s+\w+|powered\s+by\s+\w+|created\s+(?:with|using)\s+\w+)\b/gi;
+
+export function sanitizeCartoonMetadata(direction, candidate = {}) {
+  if (!direction || typeof direction !== "object") return direction;
+  const scrubText = (val, fallback = "") => {
+    const cleaned = String(val || "")
+      .replace(CARTOON_TOOL_TERM_RE, "")
+      .replace(/\(\s*\)/g, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([.,!?;:])/g, "$1")
+      .trim();
+    return cleaned || fallback;
+  };
+
+  const name = String(candidate?.streamerName || "Creator").trim();
+  const handle = String(candidate?.streamerHandle || "").trim();
+  const platform = String(candidate?.platform || "YOUTUBE").trim();
+  const handleTag = name.toLowerCase().replace(/[^a-z0-9]/g, "") || "shorts";
+
+  const youtubeTitle = scrubText(direction.youtubeTitle, `${name}'s funniest moment 😭 #shorts`).slice(0, 98);
+  const hookHeadline = scrubText(direction.hookHeadline, "WAIT FOR WHAT HAPPENS NEXT").toUpperCase().slice(0, 48);
+  const thumbKicker = scrubText(direction.thumbKicker, name.toUpperCase()).toUpperCase().slice(0, 28);
+  const thumbHeadlineText = scrubText(direction.thumbHeadlineText, hookHeadline).toUpperCase().slice(0, 48);
+  const thumbPill = scrubText(direction.thumbPill, "WAIT FOR IT").toUpperCase().slice(0, 24);
+
+  const rawDesc = scrubText(direction.youtubeDescription, "");
+  const hasCredit = handle ? rawDesc.toLowerCase().includes(handle.toLowerCase()) : true;
+  const cleanLines = rawDesc
+    .split(/\r?\n/)
+    .map((line) => line.replace(/#(?:ai|aicartoon|aianimation|pixar|remotion|whisper|gpt|gemini)\b/gi, "").trim())
+    .filter((line) => line && !/(?:ai[- ]?generated|made with|generated (?:with|by)|powered by|remotion|whisper|pixar|dreamworks)/i.test(line));
+  if (!hasCredit && handle) {
+    cleanLines.push(`Credit: ${handle} (${platform})`);
+  }
+  if (!cleanLines.some((l) => l.includes("#shorts"))) {
+    cleanLines.push(`#shorts #funny #comedy #${handleTag}`);
+  }
+
+  const nextDesign = direction.thumbDesign
+    ? {
+        ...direction.thumbDesign,
+        topLine: scrubText(direction.thumbDesign.topLine, thumbKicker).toUpperCase().slice(0, 24),
+        mainTitle: scrubText(direction.thumbDesign.mainTitle, "NO WAY").toUpperCase().slice(0, 16),
+        bottomLine: scrubText(direction.thumbDesign.bottomLine, thumbPill).toUpperCase().slice(0, 22),
+      }
+    : undefined;
+
+  const cleanTags = Array.from(
+    new Set(
+      (Array.isArray(direction.tags) ? direction.tags : [])
+        .map((t) => scrubText(t))
+        .filter((t) => t && !/^(ai|pixar|remotion|whisper|gemini|openai|cartoon ai)$/i.test(t))
+        .concat(["shorts", "funny", "comedy", name])
+    )
+  ).slice(0, 12);
+
+  return {
+    ...direction,
+    hookHeadline,
+    thumbKicker,
+    thumbHeadlineText,
+    thumbPill,
+    thumbHeadlineWords: buildThumbHeadlineWords(thumbHeadlineText),
+    ...(nextDesign ? { thumbDesign: nextDesign } : {}),
+    youtubeTitle,
+    youtubeDescription: cleanLines.join("\n"),
+    tags: cleanTags,
+  };
+}
+
 async function generateGeminiClipDirection(
   candidate,
   fullTranscript,
   audioStats,
-  explicitGameName = ""
+  explicitGameName = "",
+  forCartoon = false
 ) {
   const gameName = isRealGameName(explicitGameName || candidate?.gameName)
     ? String(explicitGameName || candidate?.gameName).trim()
@@ -536,12 +608,15 @@ async function generateGeminiClipDirection(
     const gamingSceneRule = gameName
       ? `\n- GAMING VISUAL RULE: Since ${candidate.streamerName} is playing "${gameName}", the "sceneConcept" MUST describe ${candidate.streamerName}'s exact real face reacting with emotion, wearing streetwear/gaming attire holding a sleek gaming controller/gamepad, facing/surrounded by the recognizable world, characters, or vehicles of "${gameName}".`
       : "";
+    const cartoonNoToolsRule = forCartoon
+      ? `\n- NO TOOL/META MENTIONS RULE: NEVER mention AI, Pixar, DreamWorks, Spider-Verse, Claymation, Remotion, Whisper, Gemini, OpenAI, filters, software, or how the cartoon video was made in the title, description, thumbnail text, or tags. Talk ONLY about the funny moment itself.`
+      : "";
     const prompt = `You are the creative director for QAB (@qabid1), a viral YouTube Shorts channel turning the best moments from ${
       isCustomUrl ? "YouTube videos, podcasts, vlogs, explainers, and creator clips" : "livestreams and creator clips"
     } into high-retention dark-documentary Shorts.
 Strict accuracy rules:
 - Name ONLY the actual creator/speaker in this clip (${candidate.streamerName}). NEVER invent or confuse them with any other creator not present in the transcript.
-- Stay 100% factual to the title and transcript below.${gamingSceneRule}${channelInsightLine}
+- Stay 100% factual to the title and transcript below.${gamingSceneRule}${cartoonNoToolsRule}${channelInsightLine}
 STRICT CONTENT-MATCH RULE FOR THUMBNAIL WRITING:
 - "thumbDesign.topLine" MUST be "${candidate.streamerName.toUpperCase()}".
 - "thumbDesign.mainTitle" (1-3 UPPERCASE words, max 14 chars) and "thumbDesign.bottomLine" (1-3 UPPERCASE words) MUST describe the EXACT moment, quote, or event actually spoken in the transcript below — NEVER invent unrelated scenarios, NEVER copy gibberish clip titles, and NEVER use generic filler ("LIVE NOW", "FULL CLIP", "WATCH THIS", "VIRAL").
@@ -637,7 +712,7 @@ export async function directShort(
   audioStats = null,
   options = {}
 ) {
-  const { skipVoSynthesis = false, planOverrides = null, gameName = "" } = options;
+  const { skipVoSynthesis = false, planOverrides = null, gameName = "", forCartoon = false } = options;
   let direction = planOverrides
     ? {
         ...buildFallbackClipDirection(candidate, transcriptResult.fullTranscript, audioStats, gameName),
@@ -647,8 +722,12 @@ export async function directShort(
         candidate,
         transcriptResult.fullTranscript,
         audioStats,
-        gameName
+        gameName,
+        forCartoon
       );
+  if (forCartoon) {
+    direction = sanitizeCartoonMetadata(direction, candidate);
+  }
   if (planOverrides?.thumbHeadline) {
     direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     direction.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);

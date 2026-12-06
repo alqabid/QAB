@@ -22,14 +22,18 @@ const DEFAULT_STREAMERS = [
   "Adin Ross",
 ];
 
-const RANKING_TOPICS = [
-  "",
-  "Funny Moments",
-  "Awkward Moments",
-  "Fashion & Drip",
-  "Gaming Moments",
-  "Girls & Rizz",
-  "Sports & Clutches",
+const CLIP_TOPICS = [
+  { value: "No Gaming", label: "IRL & Funny (No Gaming) ★" },
+  { value: "Funny Moments", label: "Funny Moments" },
+  { value: "IRL & Collabs", label: "IRL & Collabs" },
+  { value: "Awkward Moments", label: "Awkward Moments" },
+  { value: "Roasts & Drama", label: "Roasts & Drama" },
+  { value: "Girls & Rizz", label: "Girls & Rizz" },
+  { value: "Fashion & Drip", label: "Fashion & Drip" },
+  { value: "Sports & Challenges", label: "Sports & Challenges" },
+  { value: "Music & Freestyles", label: "Music & Freestyles" },
+  { value: "Gaming Moments", label: "Gaming Moments" },
+  { value: "All Kinds", label: "All Kinds (Mixed)" },
 ];
 
 const CARTOON_STYLES = [
@@ -61,7 +65,7 @@ const CARTOON_BG_PRESETS = [
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
-  selectedRankingTopic: "",
+  selectedRankingTopic: "No Gaming",
   customRankingTopic: "",
   selectedStreamers: [],
   customStreamer: "",
@@ -74,6 +78,8 @@ const state = {
   cartoonYoutubeUrl: "",
   cartoonSelectedStreamer: "",
   cartoonCustomStreamer: "",
+  cartoonTopic: "No Gaming",
+  cartoonCustomTopic: "",
   proposalCartoonOverrides: {},
   streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
@@ -2077,25 +2083,36 @@ function renderStreamerPicker() {
 }
 
 function getSelectedRankingTopic() {
-  return (state.customRankingTopic || state.selectedRankingTopic || "").trim();
+  return (state.customRankingTopic || state.selectedRankingTopic || "No Gaming").trim();
+}
+
+function getSelectedCartoonTopic() {
+  return (state.cartoonCustomTopic || state.cartoonTopic || "No Gaming").trim();
 }
 
 function renderRankingTopicPicker() {
   const wrap = document.getElementById("rankingTopicWrap");
   const chipsEl = document.getElementById("rankingTopicChips");
+  const hintEl = document.getElementById("topicPickerHint");
   if (!wrap || !chipsEl) return;
 
-  wrap.classList.toggle("hidden", state.selectedFormat !== "ranking");
+  wrap.classList.remove("hidden");
+  if (hintEl) {
+    hintEl.textContent =
+      state.selectedFormat === "ranking"
+        ? "Pick what kind of clips to rank #3 → #1 (gaming skipped unless selected)"
+        : "Pick the kind of streamer clips to scout — gaming is skipped unless selected";
+  }
+
   const customActive = Boolean(state.customRankingTopic.trim());
-  chipsEl.innerHTML = RANKING_TOPICS.map((topic) => {
-    const label = topic || "Auto Pick";
-    const active = !customActive && state.selectedRankingTopic === topic;
-    return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-topic="${escapeHtml(topic)}">${escapeHtml(label)}</button>`;
+  chipsEl.innerHTML = CLIP_TOPICS.map((t) => {
+    const active = !customActive && state.selectedRankingTopic === t.value;
+    return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-topic="${escapeHtml(t.value)}">${escapeHtml(t.label)}</button>`;
   }).join("");
 
   chipsEl.querySelectorAll(".streamer-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.selectedRankingTopic = btn.dataset.topic || "";
+      state.selectedRankingTopic = btn.dataset.topic || "No Gaming";
       state.customRankingTopic = "";
       const inputEl = document.getElementById("customRankingTopicInput");
       if (inputEl) inputEl.value = "";
@@ -2142,6 +2159,24 @@ function renderCartoonStudio() {
         state.cartoonSelectedStreamer = state.cartoonSelectedStreamer === val ? "" : val;
         state.cartoonCustomStreamer = "";
         const inp = document.getElementById("cartoonCustomStreamerInput");
+        if (inp) inp.value = "";
+        renderCartoonStudio();
+      });
+    });
+  }
+
+  const cTopicWrap = document.getElementById("cartoonTopicChips");
+  if (cTopicWrap) {
+    const customActive = Boolean(state.cartoonCustomTopic.trim());
+    cTopicWrap.innerHTML = CLIP_TOPICS.map((t) => {
+      const active = !customActive && state.cartoonTopic === t.value;
+      return `<button type="button" class="streamer-chip${active ? " selected" : ""}" data-ctopic="${escapeHtml(t.value)}">${escapeHtml(t.label)}</button>`;
+    }).join("");
+    cTopicWrap.querySelectorAll(".streamer-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cartoonTopic = btn.dataset.ctopic || "No Gaming";
+        state.cartoonCustomTopic = "";
+        const inp = document.getElementById("cartoonCustomTopicInput");
         if (inp) inp.value = "";
         renderCartoonStudio();
       });
@@ -2385,6 +2420,11 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     renderCartoonStudio();
   });
 
+  document.getElementById("cartoonCustomTopicInput")?.addEventListener("input", (e) => {
+    state.cartoonCustomTopic = e.target.value;
+    renderCartoonStudio();
+  });
+
   document.getElementById("cartoonCustomCharInput")?.addEventListener("input", (e) => {
     state.cartoonCustomChar = e.target.value;
   });
@@ -2398,6 +2438,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const streamerInput = getCartoonStreamerInput();
     const youtubeUrl = state.cartoonYoutubeUrl.trim();
     const cartoonCfg = getCartoonConfigPayload();
+    const cartoonTopic = getSelectedCartoonTopic();
     const styleMeta = CARTOON_STYLES.find((s) => s.id === cartoonCfg.style);
 
     try {
@@ -2407,6 +2448,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         max_posts: "1",
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
+        ranking_topic: cartoonTopic,
         cartoon_config: JSON.stringify(cartoonCfg),
       });
       if (ok) {
@@ -2464,7 +2506,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         max_posts: "1",
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
-        ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
+        ranking_topic: rankingTopic,
       });
       if (ok) {
         addActiveTrack({
@@ -2511,7 +2553,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         max_posts: "1",
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
-        ranking_topic: state.selectedFormat === "ranking" ? rankingTopic : "",
+        ranking_topic: rankingTopic,
       });
       if (ok) {
         addActiveTrack({
@@ -2555,7 +2597,7 @@ async function handleFullReset(triggerBtn) {
   try {
     saveActiveTracks([]);
     state.selectedFormat = "auto";
-    state.selectedRankingTopic = "";
+    state.selectedRankingTopic = "No Gaming";
     state.customRankingTopic = "";
     state.selectedStreamers = [];
     state.customStreamer = "";
@@ -2563,6 +2605,8 @@ async function handleFullReset(triggerBtn) {
     state.cartoonYoutubeUrl = "";
     state.cartoonSelectedStreamer = "";
     state.cartoonCustomStreamer = "";
+    state.cartoonTopic = "No Gaming";
+    state.cartoonCustomTopic = "";
     state.proposalCartoonOverrides = {};
     const customRankInput = document.getElementById("customRankingTopicInput");
     if (customRankInput) customRankInput.value = "";
@@ -2584,6 +2628,8 @@ async function handleFullReset(triggerBtn) {
     }
     const cCustomStr = document.getElementById("cartoonCustomStreamerInput");
     if (cCustomStr) cCustomStr.value = "";
+    const cCustomTopic = document.getElementById("cartoonCustomTopicInput");
+    if (cCustomTopic) cCustomTopic.value = "";
     document.querySelectorAll(".cat-card").forEach((c) => {
       c.classList.toggle("selected", c.dataset.format === "auto");
     });
