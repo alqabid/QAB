@@ -180,5 +180,31 @@
     "title": "I Can't Believe I Did This..",
     "youtubeUrl": "",
     "processedAt": "2026-12-06T12:25:19.834Z"
+  },
+  {
+    "clipId": "twitch:IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "projectId": "2026-12-06_tota_outside",
+    "status": "PUBLISHED",
+    "streamerName": "Tota",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "videoId": "2940111158",
+    "vodOffset": 7680,
+    "titleKey": "tota::outside",
+    "title": "outside",
+    "youtubeUrl": "https://www.youtube.com/shorts/TeJfg0mH-Kc",
+    "processedAt": "2026-12-06T13:11:51.050Z"
+  },
+  {
+    "clipId": "twitch:UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+    "projectId": "2026-12-06_tota_outside",
+    "status": "PUBLISHED",
+    "streamerName": "Tota",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+    "videoId": "2940111158",
+    "vodOffset": 12801,
+    "titleKey": "",
+    "title": "tota",
+    "youtubeUrl": "https://www.youtube.com/shorts/TeJfg0mH-Kc",
+    "processedAt": "2026-12-06T13:11:51.050Z"
   }
 ]
