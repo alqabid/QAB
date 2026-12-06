@@ -115,7 +115,7 @@
   {
     "id": "prop_mxc6ktc2_9582",
     "createdAt": "2026-12-06T18:34:30.147Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "cartoon",
     "cartoonConfig": {
       "enabled": true,
@@ -226,7 +226,9 @@
       "viralScore": 7.8,
       "hookReason": "",
       "youtubeDescription": "Kai Cenat Live caught everyone off guard in this live stream clip.\nClip credit: @KAICENATLIVE on YOUTUBE\nSource: https://www.youtube.com/watch?v=tOmX30phgNI\nSubscribe to QAB (@qabid1) for daily viral stream moments.\n#shorts #streaming #kaicenatlive #twitch #kick #youtube"
-    }
+    },
+    "publishedAt": "2026-12-06T19:54:57.372Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/OkpI_dlXJp0"
   },
   {
     "id": "prop_mxc4pf9d_09ae",
