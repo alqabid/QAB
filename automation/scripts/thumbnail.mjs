@@ -179,76 +179,10 @@ async function downloadImageToFile(url, outPath, minBytes = 1500) {
   }
 }
 
-async function searchOnlinePortraits(rawName, projectId = "") {
-  const name = String(rawName || "").trim();
-  if (!name) return [];
-  const blockedDomains = /shutterstock|gettyimages|alamy|istockphoto|dreamstime|123rf|depositphotos|vectorstock/i;
-  const urls = [];
-
-  try {
-    const q = `${name} streamer portrait photo`;
-    const bingUrl = `https://www.bing.com/images/search?q=${encodeURIComponent(q)}&qft=+filterui:imagesize-large+filterui:face-portrait&form=HDRSC2`;
-    const res = await fetch(bingUrl, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9",
-      },
-    });
-    if (res.ok) {
-      const html = await res.text();
-      const matches = html.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+?)&quot;/g);
-      for (const m of matches) {
-        const u = m[1].replace(/\\u002f/gi, "/");
-        if (!blockedDomains.test(u) && !urls.includes(u)) {
-          urls.push(u);
-          if (urls.length >= 10) break;
-        }
-      }
-    }
-  } catch {
-    // Fall through to Wikipedia fallback
-  }
-
-  try {
-    const wikiRes = await fetch(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/\s+/g, "_"))}`
-    );
-    if (wikiRes.ok) {
-      const data = await wikiRes.json();
-      const wikiImg = data?.originalimage?.source || data?.thumbnail?.source;
-      if (wikiImg && !urls.includes(wikiImg)) {
-        urls.push(wikiImg);
-      }
-    }
-  } catch {
-    // Non-fatal
-  }
-
-  if (urls.length <= 1) return urls;
-  // Rotate starting offset per projectId + timestamp so the same person never repeats the same photo
-  let seed = Date.now() & 0xffff;
-  for (let i = 0; i < projectId.length; i++) {
-    seed = (seed * 31 + projectId.charCodeAt(i)) >>> 0;
-  }
-  const offset = seed % urls.length;
-  return [...urls.slice(offset), ...urls.slice(0, offset)];
-}
-
-async function resolveStreamerPortrait(candidate, outPath, projectId = "") {
+async function resolveStreamerPortrait(candidate, outPath) {
   const rawName = String(candidate?.streamerName || "").split(/\s+vs\s+/i)[0].trim();
 
-  // 1. Try fresh online portrait search first so we never repeat the same photo for a person
-  const onlineUrls = await searchOnlinePortraits(rawName, projectId);
-  for (const imgUrl of onlineUrls.slice(0, 5)) {
-    const hit = await downloadImageToFile(imgUrl, outPath, 10000);
-    if (hit) {
-      console.log(`[THUMB] Using fresh online portrait for ${rawName}.`);
-      return hit;
-    }
-  }
-
-  // 2. Local curated face fallback
+  // 1. Local curated face fallback
   const slug = toKebab(rawName);
   if (slug) {
     const facesDir = path.join(PATHS.automation, "public", "streamer-faces");
@@ -261,12 +195,13 @@ async function resolveStreamerPortrait(candidate, outPath, projectId = "") {
     }
   }
 
+  // 2. Official streamer avatar attached to candidate
   if (candidate?.streamerAvatarUrl) {
     const directHit = await downloadImageToFile(candidate.streamerAvatarUrl, outPath);
     if (directHit) return directHit;
   }
 
-  // Live Twitch Helix avatar lookup when proposal came from an older run without streamerAvatarUrl
+  // 3. Live Twitch Helix avatar lookup when proposal came from an older run without streamerAvatarUrl
   const clientId = process.env.TWITCH_CLIENT_ID?.trim();
   const clientSecret = process.env.TWITCH_CLIENT_SECRET?.trim();
   if (clientId && clientSecret) {
@@ -306,9 +241,6 @@ async function resolveStreamerPortrait(candidate, outPath, projectId = "") {
     }
   }
 
-  if (candidate?.thumbnailUrl) {
-    return downloadImageToFile(candidate.thumbnailUrl, outPath);
-  }
   return null;
 }
 
@@ -319,7 +251,7 @@ async function extractCleanSubjectPortrait(
   outUpperBodyPath,
   outFacePath,
   scratchDir,
-  projectId = ""
+  allowPortraitFallback = true
 ) {
   const { timestamps, width, height } = await pickCandidateTimestamps(videoPath, zoomPulses);
   const probes = [];
@@ -350,9 +282,12 @@ async function extractCleanSubjectPortrait(
 
   const chosenSec = timestamps[pick?.frameIndex ?? 0];
   const needsPortraitFallback =
-    !pick || pick.hasClearFace === false || (pick.faceConfidence ?? 10) < 6;
+    allowPortraitFallback &&
+    Boolean(pick) &&
+    pick.hasClearFace === false &&
+    (pick.faceConfidence ?? 10) <= 3;
   const portraitPath = needsPortraitFallback
-    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`), projectId)
+    ? await resolveStreamerPortrait(candidate, path.join(scratchDir, `_av_${Date.now()}.jpg`))
     : null;
 
   if (needsPortraitFallback && portraitPath) {
@@ -386,7 +321,7 @@ async function extractCleanSubjectPortrait(
       ]);
     }
     if (fs.existsSync(portraitPath)) fs.unlinkSync(portraitPath);
-    return { usedPortraitFallback: true };
+    return { usedPortraitFallback: true, chosenSec };
   }
 
   if (portraitPath && fs.existsSync(portraitPath)) fs.unlinkSync(portraitPath);
@@ -438,7 +373,7 @@ async function extractCleanSubjectPortrait(
       outFacePath,
     ]);
   }
-  return { usedPortraitFallback: false };
+  return { usedPortraitFallback: false, chosenSec };
 }
 
 export async function buildCutoutCompositorAssets({
@@ -463,7 +398,7 @@ export async function buildCutoutCompositorAssets({
     if (cand) {
       const retryPortrait = path.join(exportsDir, `${projectId}_RETRY_PORTRAIT_${suffix}.jpg`);
       tempFiles.push(retryPortrait);
-      const hit = await resolveStreamerPortrait(cand, retryPortrait, projectId);
+      const hit = await resolveStreamerPortrait(cand, retryPortrait);
       if (hit) {
         const secondTry = await removeBackgroundToPng(hit, outPng);
         if (secondTry.ok) return secondTry.pngPath;
@@ -779,8 +714,8 @@ export function resolveThumbnailDesign({
       posterTheme: baseTheme.key,
       ...baseTheme.defaultColors,
       topLine: direction?.thumbKicker || nameA || "LIVE",
-      mainTitle: (direction?.thumbHeadlineText || nameA || "VIRAL").slice(0, 16),
-      bottomLine: direction?.thumbPill || "LIVE NOW",
+      mainTitle: (direction?.thumbHeadlineText || direction?.hookHeadline || nameA).slice(0, 22),
+      bottomLine: direction?.thumbPill || "",
       fighterA: isComparison ? nameA : "",
       fighterB: isComparison ? nameB : "",
       categoryBadge: isComparison ? "QAB SHOWDOWN" : "",
@@ -841,8 +776,17 @@ export async function renderShortThumbnail({
     faceRefB,
   ];
 
+  const isVideoFrame3DBlue = design.posterTheme === "video-frame-3d-blue";
   const hasDuo = Boolean(secondaryVideoPath && fs.existsSync(secondaryVideoPath));
-  await extractCleanSubjectPortrait(videoPath, zoomPulses, candidate, upperA, faceRefA, exportsDir, projectId);
+  const primaryExtract = await extractCleanSubjectPortrait(
+    videoPath,
+    zoomPulses,
+    candidate,
+    upperA,
+    faceRefA,
+    exportsDir,
+    !isVideoFrame3DBlue
+  );
 
   if (hasDuo) {
     await extractCleanSubjectPortrait(
@@ -852,7 +796,7 @@ export async function renderShortThumbnail({
       upperB,
       faceRefB,
       exportsDir,
-      projectId
+      !isVideoFrame3DBlue
     );
     await runCommand(ffmpegPath, [
       "-y",
@@ -868,6 +812,22 @@ export async function renderShortThumbnail({
       "[out]",
       "-frames:v",
       "1",
+      "-q:v",
+      "2",
+      peakPath,
+    ]);
+  } else if (isVideoFrame3DBlue) {
+    const ssSec = Number.isFinite(primaryExtract?.chosenSec) ? primaryExtract.chosenSec : 1.5;
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-ss",
+      ssSec.toFixed(2),
+      "-i",
+      videoPath,
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
       "-q:v",
       "2",
       peakPath,
@@ -894,7 +854,7 @@ export async function renderShortThumbnail({
   let subjectAPath = null;
   let subjectBPath = null;
 
-  if (design.posterTheme === "video-frame-3d-blue") {
+  if (isVideoFrame3DBlue) {
     design = {
       ...design,
       primaryColor: "#00E5FF",
@@ -902,40 +862,21 @@ export async function renderShortThumbnail({
       accentColor: "#38BDF8",
     };
   } else {
-    const facePaths = [
-      faceRefA,
-      ...(hasDuo && fs.existsSync(faceRefB) ? [faceRefB] : []),
-    ];
-    const stylized = await stylizePosterWithAI({
-      facePaths,
+    const cutoutAssets = await buildCutoutCompositorAssets({
+      upperBodyAPath: upperA,
+      upperBodyBPath: hasDuo ? upperB : null,
+      candidateA: candidate,
+      candidateB: hasDuo ? secondaryCandidate || candidate : null,
       fallbackBgPath: gradedPath,
-      styleRefPath: fs.existsSync(styleRefPath) ? styleRefPath : null,
-      candidate,
-      secondaryCandidate,
-      design,
       themeSpec,
-      outImgPath: stylizedPath,
+      exportsDir,
+      projectId,
+      tempFiles,
     });
-    chosenBgPath = stylized.bgPath;
-    bgMode = stylized.mode;
-
-    if (bgMode !== "ai-generated-body") {
-      const cutoutAssets = await buildCutoutCompositorAssets({
-        upperBodyAPath: upperA,
-        upperBodyBPath: hasDuo ? upperB : null,
-        candidateA: candidate,
-        candidateB: hasDuo ? secondaryCandidate || candidate : null,
-        fallbackBgPath: chosenBgPath,
-        themeSpec,
-        exportsDir,
-        projectId,
-        tempFiles,
-      });
-      chosenBgPath = cutoutAssets.bgPath;
-      subjectAPath = cutoutAssets.subjectAPath;
-      subjectBPath = cutoutAssets.subjectBPath;
-      bgMode = cutoutAssets.mode;
-    }
+    chosenBgPath = cutoutAssets.bgPath;
+    subjectAPath = cutoutAssets.subjectAPath;
+    subjectBPath = cutoutAssets.subjectBPath;
+    bgMode = cutoutAssets.mode;
   }
 
   console.log(
@@ -954,7 +895,7 @@ export async function renderShortThumbnail({
     headlineWords: direction?.thumbHeadlineWords || [
       { text: design.mainTitle, style: "boldWhite" },
     ],
-    pillText: design.bottomLine || direction?.thumbPill || "LIVE NOW",
+    pillText: design.bottomLine || direction?.thumbPill || "",
   };
 
   const serveUrl = await getBundleUrl();

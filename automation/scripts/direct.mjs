@@ -406,6 +406,35 @@ export async function synthesizeVoWithCaptions(
   }
 }
 
+function extractTranscriptHookPhrase(fullTranscript, fallbackTitle = "") {
+  const stopWords = new Set([
+    "the", "and", "for", "that", "this", "with", "you", "your", "are", "was", "were",
+    "have", "has", "had", "just", "like", "what", "when", "where", "who", "why", "how",
+    "not", "but", "they", "them", "she", "him", "her", "his", "its", "out", "all",
+  ]);
+  const sentences = String(fullTranscript || "")
+    .replace(/\[[^\]]+\]/g, " ")
+    .split(/[.!?]+/)
+    .map((s) => s.replace(/[^\w\s'-]/g, " ").trim())
+    .filter(Boolean);
+  for (const s of sentences) {
+    const words = s.split(/\s+/).filter(Boolean);
+    const meaningful = words.filter((w) => w.length >= 3 && !stopWords.has(w.toLowerCase()));
+    if (meaningful.length >= 2) {
+      return words.slice(0, 4).join(" ");
+    }
+  }
+  const cleanTitle = String(fallbackTitle || "")
+    .replace(/[^\w\s'-]/g, " ")
+    .trim();
+  const looksGibberish =
+    cleanTitle.length > 14 && !cleanTitle.includes(" ") && /[bcdfghjklmnpqrstvwxz]{5,}/i.test(cleanTitle);
+  if (!looksGibberish && cleanTitle.split(/\s+/).filter(Boolean).length >= 2) {
+    return cleanTitle.split(/\s+/).slice(0, 4).join(" ");
+  }
+  return "CAUGHT ON STREAM";
+}
+
 function buildFallbackClipDirection(
   candidate,
   fullTranscript,
@@ -417,14 +446,17 @@ function buildFallbackClipDirection(
     : "";
   const effectiveCandidate =
     gameName && candidate.gameName !== gameName ? { ...candidate, gameName } : candidate;
-  const cleanRaw = String(effectiveCandidate.title || "He Lost It On Stream")
+  const cleanRaw = String(effectiveCandidate.title || "")
     .replace(/[^\w\s'!?-]/g, "")
     .trim();
   const titleWords = cleanRaw.split(/\s+/).filter(Boolean).slice(0, 8);
+  const looksGibberish =
+    cleanRaw.length > 14 && !cleanRaw.includes(" ") && /[bcdfghjklmnpqrstvwxz]{5,}/i.test(cleanRaw);
+  const transcriptPhrase = extractTranscriptHookPhrase(fullTranscript, cleanRaw);
   const cleanTitle =
-    titleWords.length >= 2
+    !looksGibberish && titleWords.length >= 2
       ? titleWords.join(" ")
-      : `${effectiveCandidate.streamerName} Was Losing It`;
+      : `${effectiveCandidate.streamerName}: ${transcriptPhrase}`;
 
   const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
   const introVoText = gameName
@@ -457,14 +489,14 @@ function buildFallbackClipDirection(
     template,
     needsMusic,
     thumbKicker: effectiveCandidate.streamerName.toUpperCase(),
-    thumbHeadlineText: cleanTitle.toUpperCase().split(/\s+/).slice(0, 4).join(" "),
-    thumbHeadlineWords: buildThumbHeadlineWords(cleanTitle),
-    thumbPill: "WATCH FULL CLIP",
+    thumbHeadlineText: transcriptPhrase.toUpperCase().split(/\s+/).slice(0, 3).join(" "),
+    thumbHeadlineWords: buildThumbHeadlineWords(transcriptPhrase),
+    thumbPill: gameName ? gameName.toUpperCase().slice(0, 18) : "ON STREAM",
     thumbScenePrompt: sceneConcept,
     thumbDesign: buildFallbackThumbDesign({
       format: "clip",
       candidate: effectiveCandidate,
-      headline: cleanTitle,
+      headline: transcriptPhrase,
       kicker: effectiveCandidate.streamerName.toUpperCase(),
     }),
     youtubeTitle,
@@ -510,6 +542,9 @@ async function generateGeminiClipDirection(
 Strict accuracy rules:
 - Name ONLY the actual creator/speaker in this clip (${candidate.streamerName}). NEVER invent or confuse them with any other creator not present in the transcript.
 - Stay 100% factual to the title and transcript below.${gamingSceneRule}${channelInsightLine}
+STRICT CONTENT-MATCH RULE FOR THUMBNAIL WRITING:
+- "thumbDesign.topLine" MUST be "${candidate.streamerName.toUpperCase()}".
+- "thumbDesign.mainTitle" (1-3 UPPERCASE words, max 14 chars) and "thumbDesign.bottomLine" (1-3 UPPERCASE words) MUST describe the EXACT moment, quote, or event actually spoken in the transcript below — NEVER invent unrelated scenarios, NEVER copy gibberish clip titles, and NEVER use generic filler ("LIVE NOW", "FULL CLIP", "WATCH THIS", "VIRAL").
 
 Given this clip metadata and transcript, return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 punchy words summarizing the most intriguing angle
@@ -618,10 +653,13 @@ export async function directShort(
     direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     direction.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
     if (direction.thumbDesign) {
-      direction.thumbDesign = {
-        ...direction.thumbDesign,
-        mainTitle: direction.thumbHeadlineText.slice(0, 22),
-      };
+      direction.thumbDesign = dedupePosterCopy(
+        {
+          ...direction.thumbDesign,
+          mainTitle: direction.thumbHeadlineText.slice(0, 22),
+        },
+        direction.thumbDesign
+      );
     }
   }
   const captions = buildCaptionPages(transcriptResult.words, direction.crimsonWords);
@@ -799,10 +837,13 @@ Clip B (${candB.streamerName}): Title="${candB.title}" | Transcript="${transcrip
     dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
     if (dir.thumbDesign) {
-      dir.thumbDesign = {
-        ...dir.thumbDesign,
-        mainTitle: dir.thumbHeadlineText.slice(0, 22),
-      };
+      dir.thumbDesign = dedupePosterCopy(
+        {
+          ...dir.thumbDesign,
+          mainTitle: dir.thumbHeadlineText.slice(0, 22),
+        },
+        dir.thumbDesign
+      );
     }
   }
 
@@ -916,6 +957,7 @@ Strict storytelling rules:
 - NEVER start with meta filler like "I'm coming to talk about...", "Today we're talking about...", "Let's talk about...", or "Breaking news guys". Jump straight into the story with a vivid opening line!
 - NEVER end with "comment below", "let us know in the comments", "what do you think", or any comment-begging CTA. End cleanly with a sharp final twist, takeaway, or closing line!
 - Mention exact verified names, numbers, and events accurately.
+- STRICT CONTENT-MATCH RULE FOR THUMBNAIL WRITING: "thumbDesign.topLine" MUST be "${newsItem.streamerName.toUpperCase()}", and "thumbDesign.mainTitle" + "thumbDesign.bottomLine" MUST match the EXACT verified news twist in the Story below (never invent unrelated claims or generic filler).
 Return strict JSON ONLY (no markdown fences) with these exact keys:
 - "hookHeadline": string, ALL CAPS, max 6 words
 - "newsScript": string, 48-68 words (~18-25 seconds spoken). Open directly inside the story with a gripping hook, deliver the verified facts and exact names across 2-3 tight cinematic sentences (mentioning ${newsItem.sourceName || "reports"} naturally), and close on a clean punchy line with NO comment CTA.
@@ -987,10 +1029,13 @@ Snippet: ${newsItem.summary || "(none)"}${researchBlock}`;
     dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
     if (dir.thumbDesign) {
-      dir.thumbDesign = {
-        ...dir.thumbDesign,
-        mainTitle: dir.thumbHeadlineText.slice(0, 22),
-      };
+      dir.thumbDesign = dedupePosterCopy(
+        {
+          ...dir.thumbDesign,
+          mainTitle: dir.thumbHeadlineText.slice(0, 22),
+        },
+        dir.thumbDesign
+      );
     }
   }
 
@@ -1085,6 +1130,10 @@ Featured Creators: ${streamerNames.join(", ")}${channelInsightLine}
 Clips (ordered #${count} down to #1):
 ${itemsSummary}
 
+STRICT CONTENT-MATCH RULE:
+- "thumbDesign.topLine" MUST be "TOP ${count}".
+- "thumbDesign.mainTitle" and "thumbDesign.bottomLine" MUST directly describe the actual theme and #1 clip above (no generic filler or invented claims).
+
 Return strict JSON ONLY (no markdown fences):
 {
   "rankingTitle": "ALL CAPS max 22 chars (e.g. TOP 3 FUNNY MOMENTS, TOP 3 DRIP CHECKS)",
@@ -1142,10 +1191,13 @@ Return strict JSON ONLY (no markdown fences):
     dir.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();
     dir.thumbHeadlineWords = buildThumbHeadlineWords(planOverrides.thumbHeadline);
     if (dir.thumbDesign) {
-      dir.thumbDesign = {
-        ...dir.thumbDesign,
-        mainTitle: String(planOverrides.thumbHeadline).toUpperCase().slice(0, 20),
-      };
+      dir.thumbDesign = dedupePosterCopy(
+        {
+          ...dir.thumbDesign,
+          mainTitle: String(planOverrides.thumbHeadline).toUpperCase().slice(0, 20),
+        },
+        dir.thumbDesign
+      );
     }
   }
 
