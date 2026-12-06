@@ -268,8 +268,8 @@ function buildThumbVariants(dir, format = "clip") {
   const headline = String(dir?.thumbHeadlineText || dir?.hookHeadline || "WAIT FOR IT").trim().slice(0, 34);
   if (format === "cartoon") {
     return [
-      { id: "saturday-2d", label: "Cover A (Vibrant Cartoon)", posterTheme: "saturday-2d", headline },
-      { id: "comic-book", label: "Cover B (Comic Halftone)", posterTheme: "comic-book", headline },
+      { id: "saturday-2d", label: "TV Caricature Cover", posterTheme: "saturday-2d", headline },
+      { id: "comic-book", label: "Comic Halftone Cover", posterTheme: "comic-book", headline },
     ];
   }
   const primaryTheme = dir?.thumbDesign?.posterTheme || "sunset-3d-gold";

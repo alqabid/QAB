@@ -1,8 +1,33 @@
-# QAB (`@qabid1`) — Streamer Entertainment Production Hub
+# QAB (`@qabid1`) — Automated YouTube Shorts & 2D Cartoon Studio
 
 Channel: **QAB** · Handle: `@qabid1` · Channel ID: `UCWVxI-LIeNeIWPazXoRJYdA` · [youtube.com/@qabid1](https://www.youtube.com/@qabid1)
 
-A faceless, Shorts-first (9:16) streamer entertainment and viral clip media hub covering Twitch, Kick, and YouTube creators, with long-form commentary compilations (16:9) as a secondary format. Built around CapCut workflows, copyright permission tracking, and YouTube reused-content compliance.
+A zero-cost (`$0/month`), fully automated **YouTube Shorts** and **2D Cartoon Animation Studio** powered by Remotion, FFmpeg, Whisper.cpp, Kokoro-82M / Edge TTS, Rhubarb Lip Sync, and GitHub Actions (`ubuntu-latest`) — with a clean static web control panel in `docs/` (`QAB Shorts Studio`) and autonomous CI self-healing.
+
+---
+
+## What the System Offers
+
+### 1. Live Shorts Formats (`Shorts`)
+- **Auto Mix**: Automatically rotates through **Clip**, **Comparison**, **News**, and **Top-3 Ranking** formats.
+- **Clip**: Single highlight extracted from a Twitch/YouTube streamer or pasted YouTube URL (`1 Best Clip` or `1 Link → Top 3 Viral Clips` via Most-Replayed heatmap + energy scoring), with MediaPipe/OpenCV auto face-tracking, Kokoro/Edge neural voiceover intro, dynamic captions, and comedy SFX.
+- **Comparison**: Two creators head-to-head in a split layout with generated commentary and Cover A/B poster thumbnails.
+- **News**: Breaking creator headlines over synced clip B-roll with neural voiceover.
+- **Ranking**: Top-3 countdown (`#3 → #1`) curated around any chosen topic (`No Gaming` default, `Funny Moments`, `IRL & Collabs`, `Roasts & Drama`, etc.) or custom prompt.
+
+### 2. 2D Cartoon Studio (`Cartoon`)
+- Turns any funny YouTube link or scouted streamer clip into a **9:16 2D adult-animation TV caricature Short** using original clip audio:
+  - **5 2D Styles**: `TV Caricature 2D ★` (`saturday-2d`), `Comic Halftone` (`comic-book`), `Anime 2D` (`anime-2d`), `Painted Anime Set` (`neural-anime` via local AnimeGANv3 ONNX), and `Cutout Comedy` (`south-park`).
+  - **4 Character Cast Modes**: `Match People in Video ★` (Gemini Vision extracts skin tone, hair/hat/fade/braids, beard/stubble, glasses, outfit, jersey text/number, arm sleeve, and build), `Cartoon Animals`, `Cyber Crew`, or `Custom Cast`.
+  - **9 Perspective Sets**: `Auto-Match Clip Scene ★`, `Basketball Arena ★` (`court-arena`), `Creator Loft` (`living-room`), `Gaming Studio` (`gaming-studio`), `Podcast Studio` (`podcast-desk`), `City Street` (`city-street`), `Boxing Arena` (`boxing-ring`), `Space Deck` (`space-station`), or `Custom Scene`.
+  - **TV Shot Framing & Lip-Sync**: `wide-two-shot`, `closeup-a`/`closeup-b`, `over-shoulder-a`/`over-shoulder-b`, `foreground-reaction`, and `extreme-closeup`, driven by beat choreography and **9-phoneme Rhubarb Lip Sync** (`A`–`H`, `X`).
+
+### 3. Open-Source Engine Capabilities (`$0` CPU Stack)
+- **Auto Face-Tracking**: `automation/scripts/py/face_track.py` (MediaPipe + OpenCV Haar fallback) for smooth 9:16 camera centering.
+- **Neural Voiceover**: `automation/scripts/py/kokoro_tts.py` (Kokoro-82M ONNX) with automatic Edge TTS fallback.
+- **Background Cutout & Backdrop Stylization**: `rembg` (`u2net_human_seg`) for subject cutouts + AnimeGANv3 ONNX / Cloudflare FLUX (`CF_ACCOUNT_ID` + `CF_API_TOKEN`) support.
+- **Seamless Loop & Soundboard SFX**: Optional tail-to-hook audio loop bridge (`SEAMLESS_LOOP`) and beat-synced comedy SFX (`whoosh`, `vine-boom`, `pop-ding`, `record-scratch`).
+- **2-Attempt Self-Healing CI**: `.github/workflows/qab-autopilot.yml` automatically diagnoses and patches failures via `automation/scripts/self-heal.mjs` before retrying.
 
 ---
 
@@ -10,85 +35,41 @@ A faceless, Shorts-first (9:16) streamer entertainment and viral clip media hub 
 
 ```text
 YOUTUBE/
-├── _brand/                 # Brand bible, design tokens, live preview, CapCut overlays
-│   ├── BRAND_SYSTEM.md     # Complete visual, typography, pacing, audio & compliance spec
-│   ├── tokens.json         # Machine-readable brand tokens (single source for rebrands)
-│   ├── tokens.css          # CSS variables + Google Fonts imports
-│   ├── brand-preview.html  # Interactive styleguide (open in browser)
-│   └── overlays/           # 9:16 safe-zone guide, corner bug, hook banner, credit pill, divider
-├── _assets/                # Shared CapCut-ready assets
-│   ├── fonts/              # Install guide for Archivo Black, Montserrat Black, JetBrains Mono
-│   ├── sfx/                # Curated 20-SFX library checklist & volume levels
-│   ├── music/              # Background bed guidelines & ducking targets
-│   ├── overlays/           # Custom exported PNG overlays
-│   └── luts/               # Optional color-grade presets
-├── _ops/                   # Production SOPs & compliance trackers
-│   ├── WORKFLOW_SOP.md     # 6-stage clip sourcing -> permission -> edit -> publish workflow
-│   ├── streamer-permissions.csv  # Master creator clip-policy & attribution tracker
-│   └── content-calendar.csv      # Production queue & 24h retention log
-├── _templates/             # Starter project skeletons
-│   ├── short-template/     # 9:16 Short folder structure + clip-log + pre-publish checklist
-│   └── compilation-template/ # 16:9 Compilation structure + commentary script + checklist
-├── .github/workflows/      # 24/7 Cloud Autopilot (GitHub Actions)
-│   └── qab-autopilot.yml
-├── _scripts/               # Automation utilities
-│   ├── new-project.ps1     # Manual CapCut project scaffolder
-│   ├── run-autopilot.ps1   # Local render & YouTube publish runner
-│   ├── install-autopilot-schedule.ps1 # Windows Task Scheduler setup
-│   └── push-to-github.ps1  # Safe push helper for Cloud Autopilot
-├── _queue/                 # Optional drop-in URL/file queue for Autopilot
-│   ├── jobs.json
-│   └── inbox/
-├── automation/             # Hands-off Remotion + Whisper + YouTube API engine
-│   ├── CLOUD_GITHUB_SETUP.md # 24/7 Cloud setup on GitHub Actions ($0/month)
-│   ├── SETUP_GUIDE.md      # Local YouTube OAuth & Autopilot quickstart
-│   ├── src/                # React/Remotion 9:16 video templates & typography
-│   └── scripts/            # Scout, transcribe, direct, render, auth & upload
-├── shorts/                 # Active & archived 9:16 Shorts projects
-└── compilations/           # Active & archived 16:9 Compilation projects
+├── docs/                     # Web Control Panel (Shorts, 2D Cartoon Studio, Queue, Status, History)
+├── automation/
+│   ├── src/
+│   │   ├── cartoon/          # 3/4 adult 2D character rig + perspective cartoon sets
+│   │   ├── QabShort.tsx      # Live Shorts composition (clip, comparison, news, ranking)
+│   │   ├── QabCartoonShort.tsx # 2D Cartoon Short composition + dark-pill broadcast subtitles
+│   │   ├── QabCartoonThumb.tsx # 1080x1920 2D Cartoon thumbnail poster
+│   │   └── QabThumb.tsx      # 1080x1920 Live Shorts thumbnail poster
+│   └── scripts/
+│       ├── py/               # face_track.py, kokoro_tts.py, rembg_cutout.py, animegan_stylize.py
+│       ├── lib/              # env, gemini, lipsync, tts, cutout, layout, comedy-fx, free-image
+│       ├── scout.mjs         # Clip discovery + YouTube heatmap multi-clip extraction
+│       ├── propose.mjs       # Queue proposal generator
+│       ├── cartoon.mjs       # Vision character extraction + 2D storyboard builder
+│       ├── autopilot.mjs     # End-to-end render & YouTube upload orchestrator
+│       └── self-heal.mjs     # Deterministic + LLM CI failure repair & verifier
+├── .github/workflows/
+│   └── qab-autopilot.yml     # 6-hour scheduled + UI-dispatched cloud render pipeline
+├── _brand/                   # Brand tokens, fonts, overlays, visual spec
+├── _ops/                     # Streamer permissions, proposal queue & calendar state
+└── shorts/                   # Generated local Short renders & exports
 ```
 
 ---
 
 ## Quick Start
 
-### Option A: 24/7 Cloud Autopilot on GitHub Actions (Recommended, \$0/month)
-Follow [`automation/CLOUD_GITHUB_SETUP.md`](automation/CLOUD_GITHUB_SETUP.md) to push to a private GitHub repo and connect `@qabid1` once—then GitHub Actions scouts, renders, and posts automatically every 6 hours even with your PC turned off.
+### Cloud Studio (GitHub Actions — `$0/month`)
+1. Open the hosted `docs/` web studio (**QAB Shorts Studio**), unlock with `QAB_ACCESS_KEY`, and use **Shorts** or **2D Cartoon Studio** to queue or publish directly.
+2. GitHub Actions automatically scouts every 6 hours (`propose`), renders queued approvals (`publish-proposal`), and syncs status/history back to `_ops/`.
 
-### Option B: Local Zero-Touch Autopilot
-Follow [`automation/SETUP_GUIDE.md`](automation/SETUP_GUIDE.md) to connect `@qabid1` once, then run:
+### Local CLI Verification & Demo Renders
+From `automation/`:
 ```powershell
-.\_scripts\run-autopilot.ps1 -Demo     # Smoke-test Remotion + Whisper + FFmpeg locally
-.\_scripts\run-autopilot.ps1           # Scout -> Transcribe -> Direct -> Render -> Upload
-.\_scripts\install-autopilot-schedule.ps1 -IntervalHours 6   # Fully automatic every 6h
+npm run autopilot:demo           # Render a sample Clip Short locally (no YouTube upload)
+npm run autopilot:demo:cartoon   # Render a sample 2D Cartoon Short + thumbnail locally
+npm run autopilot:dry            # Run full scout -> render pipeline without uploading
 ```
-
-### Option C: Manual CapCut Workflow
-
-1. **Inspect your Brand Design System**:
-   Open `_brand/brand-preview.html` in any browser to test colors, typography, 1–3 word dynamic captions, 9:16 safe zones, 16:9 thumbnail layout, and live brand-name rebrand previews.
-2. **Install the 3 Brand Fonts**:
-   Follow `_assets/fonts/README.md` so `Archivo Black`, `Montserrat` (Black 900), and `JetBrains Mono` (Bold 700) appear inside CapCut.
-3. **Verify Streamer Clip Permissions First**:
-   Before downloading or editing any clip, check `_ops/streamer-permissions.csv` and read `_ops/WORKFLOW_SOP.md`.
-4. **Scaffold a New Project**:
-   - **New 9:16 Short**:
-     ```powershell
-     .\_scripts\new-project.ps1 -Type short -Streamer "kai-cenat" -Slug "chair-rage"
-     ```
-   - **New 16:9 Compilation**:
-     ```powershell
-     .\_scripts\new-project.ps1 -Type compilation -Slug "wildest-week-in-streaming"
-     ```
-5. **Rebranding Later**:
-   Currently configured with `QAB` (`@qabid1`). When finalizing a new brand name or rebranding, update `_brand/tokens.json` (`brand.displayName` / `brand.placeholderName`) and regenerate or edit your overlays in `_brand/overlays/`.
-
----
-
-## Core Documents
-
-- **Brand Bible**: [`_brand/BRAND_SYSTEM.md`](_brand/BRAND_SYSTEM.md)
-- **Visual Styleguide**: [`_brand/brand-preview.html`](_brand/brand-preview.html)
-- **Production SOP**: [`_ops/WORKFLOW_SOP.md`](_ops/WORKFLOW_SOP.md)
-- **Permissions Tracker**: [`_ops/streamer-permissions.csv`](_ops/streamer-permissions.csv)
-- **Content Calendar**: [`_ops/content-calendar.csv`](_ops/content-calendar.csv)

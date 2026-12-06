@@ -13,110 +13,110 @@ let geminiImageQuotaExhausted = false;
 export const CARTOON_STYLES = {
   "saturday-2d": {
     id: "saturday-2d",
-    label: "2D Cartoon",
+    label: "TV Caricature 2D",
     badge: "CARTOON",
     prompt:
-      "bold crisp 2D Saturday-morning cartoon cel-animation, clean ink outlines, expressive lighting and vibrant palette",
+      "bold crisp 2D adult-animation TV caricature, clean 3px ink outlines, 3/4 cel-shading and expressive lighting",
   },
   "south-park": {
     id: "south-park",
-    label: "Paper Cutout",
-    badge: "PAPER CUTOUT",
+    label: "Cutout Comedy",
+    badge: "CUTOUT",
     prompt:
       "iconic construction-paper cutout comedy cartoon aesthetic, flat geometric shapes, punchy expressions",
   },
   "anime-2d": {
     id: "anime-2d",
-    label: "Anime Comedy",
+    label: "Anime 2D",
     badge: "ANIME",
     prompt:
-      "modern shonen comedy 2D anime, expressive oversized eyes, dramatic speed lines and vivid color contrast",
+      "modern shonen comedy 2D anime, expressive eyes, dramatic speed contrast and vivid color palette",
   },
   "neural-anime": {
     id: "neural-anime",
-    label: "Neural Anime (ONNX)",
+    label: "Painted Anime Set",
     badge: "ANIME AI",
     prompt:
-      "AnimeGANv3 Makoto Shinkai cel-shaded painted world with expressive anime characters and vibrant rim light",
+      "AnimeGANv3 Makoto Shinkai cel-shaded painted backdrop with expressive 2D anime characters and crisp rim light",
   },
   "comic-book": {
     id: "comic-book",
-    label: "Comic / Spider-Verse",
+    label: "Comic Halftone",
     badge: "COMIC",
     prompt:
-      "Spider-Verse comic book cel-shaded animation, halftone shadow dots, bold heavy ink strokes, vibrant rim lighting",
+      "comic book cel-shaded animation, halftone shadow dots, bold heavy ink strokes, vibrant rim lighting",
   },
   "chibi-pop": {
     id: "chibi-pop",
-    label: "Chibi Pop",
-    badge: "CHIBI",
-    prompt:
-      "adorable big-head Chibi vinyl pop animation, chunky glossy highlights, lively exaggerated reactions",
-  },
-  // Legacy 3D ID aliases kept so older queued proposals continue working seamlessly
-  "pixar-3d": {
-    id: "pixar-3d",
-    label: "Pixar 3D",
+    label: "TV Caricature 2D",
     badge: "CARTOON",
     prompt:
-      "Pixar & DreamWorks feature-film 3D CGI animation, rich subsurface scattering skin, expressive oversized eyes, volumetric rim lighting",
+      "lively stylized 2D animated character comedy, glossy highlights, exaggerated expressions",
+  },
+  // Legacy ID aliases kept so older queued proposals continue working seamlessly
+  "pixar-3d": {
+    id: "pixar-3d",
+    label: "TV Caricature 2D",
+    badge: "CARTOON",
+    prompt:
+      "crisp adult 2D TV caricature animation, bold clean ink lines and cel-shaded highlights",
   },
   "spiderverse-3d": {
     id: "spiderverse-3d",
-    label: "Spider-Verse",
+    label: "Comic Halftone",
     badge: "COMIC",
     prompt:
-      "Into the Spider-Verse 3D stylized CGI animation, subtle comic halftone shadows, bold high-contrast studio lighting",
+      "stylized comic halftone cel-shaded animation, bold high-contrast studio lighting",
   },
   "clay-3d": {
     id: "clay-3d",
-    label: "Claymation",
+    label: "Cutout Comedy",
     badge: "CUTOUT",
-    prompt: "tactile handcrafted stylized stop-motion cartoon animation, charming expressive features",
+    prompt: "tactile handcrafted stylized comedy cartoon animation, charming expressive features",
   },
   "anime-3d": {
     id: "anime-3d",
-    label: "Anime",
+    label: "Anime 2D",
     badge: "ANIME",
-    prompt: "Arc System Works & Makoto Shinkai cel-shaded anime style, dramatic rim lighting, vivid colors",
+    prompt: "cel-shaded 2D anime style, dramatic rim lighting, vivid colors",
   },
   "vinyl-toy-3d": {
     id: "vinyl-toy-3d",
-    label: "Vinyl Toy",
-    badge: "CHIBI",
-    prompt: "designer Superplastic stylized vinyl figure aesthetic, glossy highlights, chunky proportions",
+    label: "TV Caricature 2D",
+    badge: "CARTOON",
+    prompt: "stylized 2D comedy character aesthetic, glossy highlights, expressive reactions",
   },
 };
 
 export const CARTOON_BG_PRESETS = {
   "match-video": {
     id: "match-video",
-    label: "Match Video Scene ★",
+    label: "Auto-Match Clip Scene ★",
     prompt: "cartoon recreation of the real room or environment shown in the video",
     room: null,
   },
   "living-room": {
     id: "living-room",
-    label: "Creator Living Room",
-    prompt: "vibrant animated creator hangout living room with arcade cabinet, couch, city window, and LED plaques",
+    label: "Creator Loft",
+    prompt: "vibrant 2D perspective creator hangout loft with city window, couch, plaques, and wood floor",
     room: "living-room",
   },
   "gaming-studio": {
     id: "gaming-studio",
-    label: "Neon Gaming Studio",
-    prompt: "vibrant animated streamer gaming room with glowing hexagon LED panels, dual monitors, and RGB desk",
+    label: "Gaming Studio",
+    prompt: "vibrant 2D perspective streamer gaming room with hexagon LED panels, dual monitors, and RGB desk",
     room: "gaming-studio",
   },
   "podcast-desk": {
     id: "podcast-desk",
-    label: "Podcast Studio Desk",
-    prompt: "late-night comedy podcast studio with acoustic wood slats, glowing LIVE STUDIO neon sign, and boom mics",
+    label: "Podcast Studio",
+    prompt: "late-night 2D perspective podcast studio with acoustic wood slats, ON AIR neon sign, and boom mics",
     room: "podcast-desk",
   },
   "city-street": {
     id: "city-street",
-    label: "City Street Sunset",
-    prompt: "golden twilight downtown city street with skyline silhouettes, glowing streetlamp, and brick storefront",
+    label: "City Street",
+    prompt: "bright 2D 1-point perspective downtown city street with storefronts, skyline, and sidewalk",
     room: "city-street",
   },
   "court-arena": {
@@ -127,20 +127,20 @@ export const CARTOON_BG_PRESETS = {
   },
   "boxing-ring": {
     id: "boxing-ring",
-    label: "Arena Boxing Ring",
-    prompt: "dramatic arena boxing ring under overhead spotlights with cheering cartoon crowd silhouettes",
+    label: "Boxing Arena",
+    prompt: "dramatic arena boxing ring under overhead spotlights with tiered stadium stands",
     room: "boxing-ring",
   },
   "space-station": {
     id: "space-station",
-    label: "Space Station",
-    prompt: "colorful animated spaceship cockpit overlooking a ringed planet, moon, and twinkling stars",
+    label: "Space Deck",
+    prompt: "colorful animated spaceship command deck overlooking a ringed planet and twinkling stars",
     room: "space-station",
   },
   custom: {
     id: "custom",
-    label: "Custom Cartoon World",
-    prompt: "stylized animated cinematic cartoon set",
+    label: "Custom Scene",
+    prompt: "stylized animated cinematic 2D cartoon set",
     room: null,
   },
 };
@@ -159,17 +159,17 @@ export const CARTOON_CAST_MODES = {
   },
   "cyber-heroes": {
     id: "cyber-heroes",
-    label: "Cyber Heroes",
+    label: "Cyber Crew",
     prompt: "futuristic animated cyber-hero character inspired by the person's colors and silhouette",
   },
   "chibi-toys": {
     id: "chibi-toys",
-    label: "Chibi Figures",
-    prompt: "adorable big-head Chibi vinyl caricature matching the person's exact hairstyle and outfit",
+    label: "Match People in Video",
+    prompt: "expressive 2D cartoon caricature matching the person's exact hairstyle and outfit",
   },
   custom: {
     id: "custom",
-    label: "Custom Characters",
+    label: "Custom Cast",
     prompt: "custom cartoon character keeping the personality and outfit vibe of the video person",
   },
 };

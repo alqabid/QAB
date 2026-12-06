@@ -20,7 +20,7 @@ on:
           - dry-run
           - demo
       format:
-        description: "Content format (auto rotates clip/news/comparison/ranking)"
+        description: "Content format (auto rotates clip/comparison/news/ranking; pick cartoon for 2D Cartoon Studio)"
         required: false
         default: "auto"
         type: choice
@@ -32,7 +32,7 @@ on:
           - ranking
           - cartoon
       cartoon_config:
-        description: "Optional JSON 3D cartoon studio settings"
+        description: "Optional JSON 2D cartoon studio settings"
         required: false
         default: ""
         type: string
@@ -82,7 +82,7 @@ on:
         default: ""
         type: string
       override_thumb_style:
-        description: "Optional Cover A/B poster theme or cartoon style override"
+        description: "Optional Cover A/B poster theme override (live-action formats)"
         required: false
         default: ""
         type: string

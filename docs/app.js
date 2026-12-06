@@ -37,37 +37,55 @@ const CLIP_TOPICS = [
 ];
 
 const CARTOON_STYLES = [
-  { id: "saturday-2d", label: "2D Cartoon ★", sub: "Bold cel-shaded animated show, live lip-sync" },
-  { id: "south-park", label: "Paper Cutout", sub: "South Park comedy style, snappy mouth" },
-  { id: "anime-2d", label: "Anime Comedy", sub: "Expressive anime eyes & manga FX" },
-  { id: "neural-anime", label: "Neural Anime AI", sub: "AnimeGANv3 stylized painted anime worlds" },
-  { id: "comic-book", label: "Comic / Spider-Verse", sub: "Halftone shadows & heavy ink strokes" },
-  { id: "chibi-pop", label: "Chibi Pop", sub: "Big-head vinyl toy style, extra bounce" },
+  { id: "saturday-2d", label: "TV Caricature 2D ★", sub: "Adult animated show look, 3/4 cel-shading & lip-sync" },
+  { id: "comic-book", label: "Comic Halftone", sub: "Heavy ink strokes & retro comic dot-screen texture" },
+  { id: "anime-2d", label: "Anime 2D", sub: "Expressive anime eyes & dramatic rim contrast" },
+  { id: "neural-anime", label: "Painted Anime Set", sub: "AnimeGANv3 painted backdrop from the real clip + 2D cast" },
+  { id: "south-park", label: "Cutout Comedy", sub: "Snappy jaw-flap cutout timing & clean flat shapes" },
 ];
 
 const CARTOON_CAST_MODES = [
   { id: "likeness", label: "Match People in Video ★", shortLabel: "Match People ★" },
   { id: "street-animals", label: "Cartoon Animals", shortLabel: "Animals" },
-  { id: "cyber-heroes", label: "Cyber Heroes", shortLabel: "Cyber Heroes" },
-  { id: "chibi-toys", label: "Chibi Figures", shortLabel: "Chibi" },
-  { id: "custom", label: "Custom Characters", shortLabel: "Custom" },
+  { id: "cyber-heroes", label: "Cyber Crew", shortLabel: "Cyber Crew" },
+  { id: "custom", label: "Custom Cast", shortLabel: "Custom" },
 ];
 
 const CARTOON_BG_PRESETS = [
-  { id: "match-video", label: "Match Video Scene ★", shortLabel: "Match Scene ★" },
-  { id: "living-room", label: "Living Room / Hangout", shortLabel: "Living Room" },
-  { id: "gaming-studio", label: "Neon Gaming Studio", shortLabel: "Gaming Studio" },
-  { id: "podcast-desk", label: "Podcast Desk", shortLabel: "Podcast Desk" },
-  { id: "city-street", label: "City Street Sunset", shortLabel: "City Street" },
+  { id: "match-video", label: "Auto-Match Clip Scene ★", shortLabel: "Auto-Match ★" },
   { id: "court-arena", label: "Basketball Arena ★", shortLabel: "Arena ★" },
-  { id: "boxing-ring", label: "Boxing Ring", shortLabel: "Boxing Ring" },
-  { id: "space-station", label: "Space Station", shortLabel: "Space" },
-  { id: "custom", label: "Custom Cartoon World", shortLabel: "Custom" },
+  { id: "living-room", label: "Creator Loft", shortLabel: "Creator Loft" },
+  { id: "gaming-studio", label: "Gaming Studio", shortLabel: "Gaming Studio" },
+  { id: "podcast-desk", label: "Podcast Studio", shortLabel: "Podcast" },
+  { id: "city-street", label: "City Street", shortLabel: "City Street" },
+  { id: "boxing-ring", label: "Boxing Arena", shortLabel: "Boxing" },
+  { id: "space-station", label: "Space Deck", shortLabel: "Space Deck" },
+  { id: "custom", label: "Custom Scene", shortLabel: "Custom" },
 ];
+
+function normalizeUiCartoonStyle(styleId) {
+  switch (styleId) {
+    case "spiderverse-3d":
+    case "comic-book":
+      return "comic-book";
+    case "clay-3d":
+    case "south-park":
+      return "south-park";
+    case "anime-3d":
+    case "anime-2d":
+      return "anime-2d";
+    case "neural-anime":
+      return "neural-anime";
+    default:
+      return "saturday-2d";
+  }
+}
 
 const state = {
   currentPage: "home",
   selectedFormat: "auto",
+  createSourceMode: "scout",
+  cartoonSourceMode: "link",
   selectedRankingTopic: "No Gaming",
   customRankingTopic: "",
   selectedStreamers: [],
@@ -724,8 +742,8 @@ function getProposalCartoonConfig(p) {
   const saved = p?.cartoonConfig || {};
   return {
     enabled: p?.format === "cartoon" || Boolean(saved.enabled),
-    style: saved.style || "saturday-2d",
-    cast: saved.cast || "likeness",
+    style: normalizeUiCartoonStyle(saved.style || "saturday-2d"),
+    cast: saved.cast === "chibi-toys" ? "likeness" : saved.cast || "likeness",
     bg: saved.bg || "match-video",
     customCharacter: saved.customCharacter || "",
     customBg: saved.customBg || "",
@@ -973,17 +991,14 @@ function renderProposals() {
       const thumbVariants =
         Array.isArray(p.plan?.thumbVariants) && p.plan.thumbVariants.length > 0
           ? p.plan.thumbVariants
-          : cCfg.enabled
-            ? [
-                { id: "saturday-2d", label: "Cover A (Vibrant)" },
-                { id: "comic-book", label: "Cover B (Comic)" },
-              ]
-            : [
-                { id: "sunset-3d-gold", label: "Cover A (Poster)" },
-                { id: "blockbuster-impact", label: "Cover B (High Contrast)" },
-              ];
+          : [
+              { id: "sunset-3d-gold", label: "Cover A (Poster)" },
+              { id: "blockbuster-impact", label: "Cover B (High Contrast)" },
+            ];
       const selectedThumbStyle = state.proposalThumbOverrides[p.id] || thumbVariants[0]?.id || "";
-      const thumbPickerHtml = `<div class="field-wrap">
+      const thumbPickerHtml = cCfg.enabled
+        ? ""
+        : `<div class="field-wrap">
         <label>Cover Style (A/B)</label>
         <div class="streamer-chips">
           ${thumbVariants
@@ -994,6 +1009,13 @@ function renderProposals() {
             .join("")}
         </div>
       </div>`;
+
+      const audioOrVoHtml = cCfg.enabled
+        ? `<div class="cartoon-audio-note">Audio: Original clip audio + automatic Rhubarb lip-sync</div>`
+        : `<div class="field-wrap">
+              <label>${voLabel}</label>
+              <textarea class="prop-vo">${escapeHtml(voVal)}</textarea>
+            </div>`;
 
       return `
         <article class="prop-card${cCfg.enabled ? " cartoon-active" : ""}" data-prop-id="${escapeHtml(p.id)}">
@@ -1022,10 +1044,7 @@ function renderProposals() {
                 p.plan?.thumbHeadline || p.plan?.hookHeadline || ""
               )}" />
             </div>
-            <div class="field-wrap">
-              <label>${voLabel}</label>
-              <textarea class="prop-vo">${escapeHtml(voVal)}</textarea>
-            </div>
+            ${audioOrVoHtml}
             ${cartoonSwitchHtml}
             <div class="prop-actions">
               <button
@@ -2522,6 +2541,40 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     });
   });
 
+  function applySourceTabVisibility() {
+    const createScoutPane = document.getElementById("createScoutPane");
+    const createLinkPane = document.getElementById("createLinkPane");
+    if (createScoutPane && createLinkPane) {
+      createScoutPane.classList.toggle("hidden", state.createSourceMode !== "scout");
+      createLinkPane.classList.toggle("hidden", state.createSourceMode !== "link");
+    }
+    const cartoonLinkPane = document.getElementById("cartoonLinkPane");
+    const cartoonScoutPane = document.getElementById("cartoonScoutPane");
+    if (cartoonLinkPane && cartoonScoutPane) {
+      cartoonLinkPane.classList.toggle("hidden", state.cartoonSourceMode !== "link");
+      cartoonScoutPane.classList.toggle("hidden", state.cartoonSourceMode !== "scout");
+    }
+  }
+
+  document.querySelectorAll("#createSourceTabs .source-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#createSourceTabs .source-tab").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.createSourceMode = btn.dataset.src === "link" ? "link" : "scout";
+      applySourceTabVisibility();
+    });
+  });
+
+  document.querySelectorAll("#cartoonSourceTabs .source-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cartoonSourceTabs .source-tab").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.cartoonSourceMode = btn.dataset.csrc === "scout" ? "scout" : "link";
+      applySourceTabVisibility();
+    });
+  });
+  applySourceTabVisibility();
+
   document.getElementById("createSeamlessLoopChk")?.addEventListener("change", (e) => {
     state.seamlessLoop = Boolean(e.target.checked);
   });
@@ -2531,20 +2584,26 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   });
 
   async function launchCartoonWorkflow(actionType, triggerBtn) {
+    const isLinkMode = state.cartoonSourceMode === "link";
+    const youtubeUrl = isLinkMode ? state.cartoonYoutubeUrl.trim() : "";
+    const streamerInput = isLinkMode ? "" : getCartoonStreamerInput();
+    if (isLinkMode && !youtubeUrl) {
+      showToast("Paste a YouTube video or Shorts URL first (or switch to Scout a Streamer).", "error");
+      return;
+    }
+
     if (triggerBtn) triggerBtn.disabled = true;
-    const streamerInput = getCartoonStreamerInput();
-    const youtubeUrl = state.cartoonYoutubeUrl.trim();
     const cartoonCfg = getCartoonConfigPayload();
     const cartoonTopic = getSelectedCartoonTopic();
     const styleMeta = CARTOON_STYLES.find((s) => s.id === cartoonCfg.style);
-    const clipCount = state.cartoonClipCount === "3" ? "3" : "1";
+    const clipCount = isLinkMode && state.cartoonClipCount === "3" ? "3" : "1";
 
     try {
       const ok = await triggerWorkflow({
         action: actionType,
         format: "cartoon",
         max_posts: clipCount,
-        streamer: youtubeUrl ? "" : streamerInput,
+        streamer: streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: cartoonTopic,
         seamless_loop: state.cartoonSeamlessLoop ? "true" : "false",
@@ -2556,8 +2615,8 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
           action: actionType,
           format: "cartoon",
           title: youtubeUrl
-            ? `Cartoon (${styleMeta?.label || "2D Cartoon"}) · YouTube Link`
-            : `Cartoon (${styleMeta?.label || "2D Cartoon"})`,
+            ? `2D Cartoon (${styleMeta?.label || "TV Caricature"}) · YouTube Link`
+            : `2D Cartoon (${styleMeta?.label || "TV Caricature"})`,
           streamerName: youtubeUrl ? "YouTube Link" : streamerInput || "Streamer Clip",
           proposalId: "",
           dispatchedAtMs: Date.now(),
@@ -2571,8 +2630,8 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         updateLiveClocks();
         showToast(
           actionType === "propose"
-            ? "Finding funniest moment & queuing Cartoon…"
-            : "Creating & publishing Cartoon Short…",
+            ? "Finding funniest moment & queuing 2D Cartoon…"
+            : "Creating & publishing 2D Cartoon Short…",
           "success"
         );
         setTimeout(refreshAll, 2500);
@@ -2593,18 +2652,25 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   });
 
   document.getElementById("scoutProposeBtn").addEventListener("click", async () => {
+    const isLinkMode = state.createSourceMode === "link";
+    const youtubeUrl = isLinkMode ? state.youtubeUrl.trim() : "";
+    const streamerInput = isLinkMode ? "" : getSelectedStreamerInput();
+    if (isLinkMode && !youtubeUrl) {
+      showToast("Paste a YouTube video or Shorts URL first (or switch to Scout a Streamer).", "error");
+      return;
+    }
+
     const btn = document.getElementById("scoutProposeBtn");
     btn.disabled = true;
-    const streamerInput = getSelectedStreamerInput();
-    const youtubeUrl = state.youtubeUrl.trim();
     const rankingTopic = getSelectedRankingTopic();
-    const clipCount = state.createClipCount === "3" ? "3" : "1";
+    const clipCount = isLinkMode && state.createClipCount === "3" ? "3" : "1";
+    const resolvedFmt = youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat;
     try {
       const ok = await triggerWorkflow({
         action: "propose",
-        format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+        format: resolvedFmt,
         max_posts: clipCount,
-        streamer: youtubeUrl ? "" : streamerInput,
+        streamer: streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
         seamless_loop: state.seamlessLoop ? "true" : "false",
@@ -2613,7 +2679,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         addActiveTrack({
           id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           action: "propose",
-          format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+          format: resolvedFmt,
           title:
             state.selectedFormat === "ranking"
               ? `Building Top 3 Ranking${rankingTopic ? ` (${rankingTopic})` : ""}`
@@ -2642,18 +2708,25 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   });
 
   document.getElementById("quickPublishBtn").addEventListener("click", async () => {
+    const isLinkMode = state.createSourceMode === "link";
+    const youtubeUrl = isLinkMode ? state.youtubeUrl.trim() : "";
+    const streamerInput = isLinkMode ? "" : getSelectedStreamerInput();
+    if (isLinkMode && !youtubeUrl) {
+      showToast("Paste a YouTube video or Shorts URL first (or switch to Scout a Streamer).", "error");
+      return;
+    }
+
     const btn = document.getElementById("quickPublishBtn");
     btn.disabled = true;
-    const streamerInput = getSelectedStreamerInput();
-    const youtubeUrl = state.youtubeUrl.trim();
     const rankingTopic = getSelectedRankingTopic();
-    const clipCount = state.createClipCount === "3" ? "3" : "1";
+    const clipCount = isLinkMode && state.createClipCount === "3" ? "3" : "1";
+    const resolvedFmt = youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat;
     try {
       const ok = await triggerWorkflow({
         action: "live",
-        format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+        format: resolvedFmt,
         max_posts: clipCount,
-        streamer: youtubeUrl ? "" : streamerInput,
+        streamer: streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
         seamless_loop: state.seamlessLoop ? "true" : "false",
@@ -2662,7 +2735,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         addActiveTrack({
           id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           action: "live",
-          format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
+          format: resolvedFmt,
           title:
             state.selectedFormat === "ranking"
               ? `Direct Publish Ranking${rankingTopic ? ` (${rankingTopic})` : ""}`
