@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { ffmpegPath, probeMedia, runCommand } from "./env.mjs";
+import { getGeminiTextModels } from "./gemini.mjs";
 
 export const NON_GAME_CATEGORIES = new Set([
   "just chatting",
@@ -141,16 +142,7 @@ Strict rules:
       })),
     ];
 
-    const models = Array.from(
-      new Set(
-        [
-          process.env.GEMINI_VISION_MODEL?.trim(),
-          "gemini-2.5-flash",
-          "gemini-2.0-flash",
-          "gemini-2.5-flash-lite",
-        ].filter(Boolean)
-      )
-    );
+    const models = await getGeminiTextModels(apiKey, { preferVision: true });
 
     const ai = new GoogleGenAI({ apiKey });
     for (const model of models) {

@@ -16,6 +16,7 @@ import {
   ytDlpCmd,
 } from "./lib/env.mjs";
 import { buildSeenTracker, normalizeTitleKey } from "./lib/curation.mjs";
+import { getGeminiTextModels } from "./lib/gemini.mjs";
 import { isSameStreamer, normalizeStreamerKey } from "./authenticity.mjs";
 
 const NON_GAMING_TWITCH_GAME_IDS = new Set([
@@ -369,8 +370,6 @@ function getYtDlpBaseArgs(targetUrl = "") {
       fs.writeFileSync(cookieFile, cookiesContent, "utf8");
     }
     args.push("--cookies", cookieFile);
-  } else if (/youtube\.com|youtu\.be/i.test(String(targetUrl || ""))) {
-    args.push("--extractor-args", "youtube:player_client=android_vr,tv,mweb,web");
   }
   return args;
 }
@@ -389,25 +388,21 @@ function getYtDlpClientProfiles(targetUrl = "") {
     if (!fs.existsSync(cookieFile)) {
       fs.writeFileSync(cookieFile, cookiesContent, "utf8");
     }
+    // Use cookies with yt-dlp's native 2026 default client chain (full 1080p60 formats)
     profiles.push({
-      label: "cookies+web/tv",
-      args: [
-        ...common,
-        "--cookies",
-        cookieFile,
-        "--extractor-args",
-        "youtube:player_client=web,mweb,tv",
-      ],
+      label: "cookies+default",
+      args: [...common, "--cookies", cookieFile],
     });
   }
 
+  // Cookieless native 2026 default bypasses stale/expired cookies while keeping full HD streams
   profiles.push({
-    label: "android_vr",
-    args: [...common, "--extractor-args", "youtube:player_client=android_vr"],
+    label: "default-cookieless",
+    args: [...common],
   });
   profiles.push({
-    label: "ios/tv_embedded",
-    args: [...common, "--extractor-args", "youtube:player_client=ios,tv_embedded,mweb"],
+    label: "android_vr-fallback",
+    args: [...common, "--extractor-args", "youtube:player_client=android_vr,mweb"],
   });
   return profiles;
 }
@@ -790,7 +785,8 @@ Rules:
 
   try {
     const ai = new GoogleGenAI({ apiKey });
-    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+    const models = await getGeminiTextModels(apiKey);
+    for (const model of models) {
       try {
         const res = await ai.models.generateContent({ model, contents: prompt });
         const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");

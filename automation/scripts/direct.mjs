@@ -8,18 +8,10 @@ import { isRealGameName } from "./lib/layout.mjs";
 import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { loadPerformanceInsights } from "./analytics-sync.mjs";
+import { getGeminiTextModels } from "./lib/gemini.mjs";
 
 async function callGeminiText(ai, prompt) {
-  const models = Array.from(
-    new Set(
-      [
-        process.env.GEMINI_TEXT_MODEL?.trim(),
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-2.5-flash-lite",
-      ].filter(Boolean)
-    )
-  );
+  const models = await getGeminiTextModels(process.env.GEMINI_API_KEY?.trim());
   let lastErr = null;
   for (const model of models) {
     try {

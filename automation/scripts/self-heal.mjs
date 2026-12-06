@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
 import { WORKSPACE_ROOT, AUTOMATION_ROOT } from "./lib/env.mjs";
+import { getGeminiTextModels } from "./lib/gemini.mjs";
 import {
   readEngineStatus,
   writeEngineStatus,
@@ -24,7 +25,7 @@ const KNOWN_USER_ISSUES = [
       "YouTube OAuth token is expired or revoked. Re-run `npm run auth:youtube` locally and update the `YOUTUBE_TOKEN_JSON` secret in GitHub.",
   },
   {
-    pattern: /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser/i,
+    pattern: /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Could not extract\/download clips from.*youtu/i,
     category: "credentials",
     userActionRequired:
       "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
@@ -349,7 +350,7 @@ async function callDoctorModel(prompt) {
 
   if (geminiKey) {
     const ai = new GoogleGenAI({ apiKey: geminiKey });
-    const models = await discoverGeminiModels(geminiKey);
+    const models = await getGeminiTextModels(geminiKey);
     for (const model of models) {
       try {
         const response = await ai.models.generateContent({ model, contents: prompt });
@@ -396,7 +397,7 @@ async function callDoctorModel(prompt) {
     }
   }
 
-  throw new Error(errors[0] || "No AI API key configured for self-heal.");
+  throw new Error(errors[errors.length - 1] || errors[0] || "No AI API key configured for self-heal.");
 }
 
 function buildDoctorPrompt({ errorSummary, focal, tail, codeSnippets, previousFeedback = "" }) {

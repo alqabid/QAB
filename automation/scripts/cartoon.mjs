@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
 import { ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
+import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 
 export const CARTOON_STYLES = {
@@ -454,7 +455,8 @@ Rules:
   ];
 
   const ai = new GoogleGenAI({ apiKey });
-  for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+  const models = await getGeminiTextModels(apiKey, { preferVision: true });
+  for (const model of models) {
     try {
       const res = await ai.models.generateContent({ model, contents });
       const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
@@ -666,16 +668,7 @@ async function generateAiImage({
   // 3. Gemini native image generation
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
-    const models = Array.from(
-      new Set(
-        [
-          process.env.GEMINI_IMAGE_MODEL?.trim(),
-          "gemini-2.5-flash-image",
-          "gemini-3-pro-image-preview",
-          "gemini-2.0-flash-exp-image-generation",
-        ].filter(Boolean)
-      )
-    );
+    const models = await getGeminiImageModels(geminiKey);
     const ai = new GoogleGenAI({ apiKey: geminiKey });
     const parts = [{ text: prompt }];
     for (const fp of validRefs) {

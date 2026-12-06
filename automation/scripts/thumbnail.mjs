@@ -15,6 +15,7 @@ import { isSameStreamer } from "./authenticity.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getTwitchAppToken } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
+import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
 import {
   buildMultiRefPosterPrompt,
   normalizeThumbDesign,
@@ -73,16 +74,7 @@ Rules:
     })),
   ];
 
-  const models = Array.from(
-    new Set(
-      [
-        process.env.GEMINI_VISION_MODEL?.trim(),
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-2.5-flash-lite",
-      ].filter(Boolean)
-    )
-  );
+  const models = await getGeminiTextModels(apiKey, { preferVision: true });
 
   const ai = new GoogleGenAI({ apiKey });
   for (const visionModel of models) {
@@ -548,16 +540,7 @@ async function tryGeminiMultiRefPoster(facePaths, styleRefPath, prompt, outImgPa
     });
   }
 
-  const candidateModels = Array.from(
-    new Set(
-      [
-        process.env.GEMINI_IMAGE_MODEL?.trim(),
-        "gemini-2.5-flash-image",
-        "gemini-3-pro-image-preview",
-        "gemini-2.0-flash-exp-image-generation",
-      ].filter(Boolean)
-    )
-  );
+  const candidateModels = await getGeminiImageModels(apiKey);
 
   const ai = new GoogleGenAI({ apiKey });
   for (const modelName of candidateModels) {

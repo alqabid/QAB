@@ -173,12 +173,13 @@ async function synthesizeDemoClip(outPath, voTempPath, voice, line, pattern = "t
   }
 }
 
-async function verifyAudibleCandidate(candidate, tempRoot, tag) {
+async function verifyAudibleCandidate(candidate, tempRoot, tag, onSkip = null) {
   const workDir = path.join(tempRoot, `verify-${toKebab(tag)}`);
   fs.mkdirSync(workDir, { recursive: true });
   const rawPath = path.join(workDir, "raw-clip.mp4");
 
-  const recordSkip = (status) => {
+  const recordSkip = (status, reason = "") => {
+    if (reason && typeof onSkip === "function") onSkip(reason);
     if (isDemo) return;
     recordProcessedClip({
       clipId: candidate.clipId,
@@ -199,7 +200,7 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
     await downloadClipToPath(candidate, rawPath);
   } catch (err) {
     console.warn(`[PROPOSE] Skipping undownloadable clip "${candidate.title}": ${err.message}`);
-    recordSkip("SKIPPED_DOWNLOAD_ERROR");
+    recordSkip("SKIPPED_DOWNLOAD_ERROR", err.message);
     return null;
   }
   try {
@@ -427,13 +428,22 @@ async function main() {
     const consumedClipIds = new Set();
     let candCursor = 0;
     let verifyCounter = 0;
+    let lastVerifyFailureReason = "";
+    const recordFailureReason = (reason) => {
+      if (reason) lastVerifyFailureReason = reason;
+    };
 
     const verifyNextFromCandidates = async () => {
       while (candCursor < clipCandidates.length) {
         const cand = clipCandidates[candCursor++];
         if (seenTracker.has(cand)) continue;
         seenTracker.add(cand);
-        const verified = await verifyAudibleCandidate(cand, tempRoot, `c-${verifyCounter++}`);
+        const verified = await verifyAudibleCandidate(
+          cand,
+          tempRoot,
+          `c-${verifyCounter++}`,
+          recordFailureReason
+        );
         if (verified) {
           verifiedPool.push(verified);
           return verified;
@@ -453,8 +463,9 @@ async function main() {
       if (batch.length === 0) return [];
       const results = await Promise.all(
         batch.map(({ cand, tag }) =>
-          verifyAudibleCandidate(cand, tempRoot, tag).catch((err) => {
+          verifyAudibleCandidate(cand, tempRoot, tag, recordFailureReason).catch((err) => {
             console.warn(`[PROPOSE] Candidate verification skipped (${err.message})`);
+            recordFailureReason(err.message);
             return null;
           })
         )
@@ -842,8 +853,9 @@ async function main() {
 
     if (newProposals.length === 0) {
       if (targetYoutubeUrl) {
+        const detail = lastVerifyFailureReason ? ` Last error: ${lastVerifyFailureReason}` : "";
         throw new Error(
-          `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube often requires YOUTUBE_COOKIES in GitHub Secrets.`
+          `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
         );
       }
       console.log("[PROPOSE] No new verified proposals could be created right now.");

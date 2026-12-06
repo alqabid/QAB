@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { toKebab } from "./env.mjs";
+import { getGeminiTextModels } from "./gemini.mjs";
 import { isSameStreamer } from "../authenticity.mjs";
 
 export const VIBE_CATEGORIES = [
@@ -494,15 +495,7 @@ export async function analyzeClipWithAI(
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return fallback;
 
-  const models = Array.from(
-    new Set(
-      [
-        process.env.GEMINI_TEXT_MODEL?.trim(),
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-      ].filter(Boolean)
-    )
-  );
+  const models = await getGeminiTextModels(apiKey);
 
   const peaksText = (zoomPulses || [])
     .map((p) => `${(p.startFrame / 30).toFixed(1)}s`)
