@@ -5,6 +5,8 @@ import { GoogleGenAI } from "@google/genai";
 import { ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
 import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
+import { generatePhonemeCues } from "./lib/lipsync.mjs";
+import { generateFreeAiImage, stylizeImageWithAnimeGan } from "./lib/free-image.mjs";
 
 let geminiImageQuotaExhausted = false;
 
@@ -29,6 +31,13 @@ export const CARTOON_STYLES = {
     badge: "ANIME",
     prompt:
       "modern shonen comedy 2D anime, expressive oversized eyes, dramatic speed lines and vivid color contrast",
+  },
+  "neural-anime": {
+    id: "neural-anime",
+    label: "Neural Anime (ONNX)",
+    badge: "ANIME AI",
+    prompt:
+      "AnimeGANv3 Makoto Shinkai cel-shaded painted world with expressive anime characters and vibrant rim light",
   },
   "comic-book": {
     id: "comic-book",
@@ -1055,7 +1064,44 @@ export async function buildCartoonProduction({
   let providerSummary = `vector-rig (${styleSpec.badge})`;
   const mediaFiles = {};
   let bgOutPath = path.join(cartoonDir, "cartoon-bg.png");
+  let vectorHasCustomBg = false;
   const aiSpriteCharAssets = [];
+
+  // Neural Anime (AnimeGANv3 ONNX) or Free Cloudflare FLUX / Pollinations world background behind rigged characters
+  const bgRefFrame = keyframesA[Math.floor(keyframesA.length / 2)]?.path || allFrames[0]?.path || null;
+  if (!tryAiSprites && !isDemo) {
+    if (cfg.style === "neural-anime" && bgRefFrame) {
+      const styled = stylizeImageWithAnimeGan({
+        inputPath: bgRefFrame,
+        outputPath: bgOutPath,
+        style: "shinkai",
+      });
+      if (styled?.path) {
+        mediaFiles["cartoon-bg.png"] = bgOutPath;
+        vectorHasCustomBg = true;
+        providerSummary = `vector-rig+${styled.provider}`;
+      }
+    } else if (
+      (process.env.CF_ACCOUNT_ID?.trim() && process.env.CF_API_TOKEN?.trim()) ||
+      (cfg.bg === "custom" && cfg.customBg)
+    ) {
+      const freeWorldDesc =
+        cfg.bg === "custom" && cfg.customBg
+          ? cfg.customBg
+          : storyboard.sceneDescription || bgSpec.prompt;
+      const freeHit = await generateFreeAiImage({
+        prompt: `Vertical 9:16 colorful animated cartoon background scene (${styleSpec.prompt}): ${freeWorldDesc}. Clean empty room/world for animated foreground characters, ZERO people, ZERO text, ZERO faces.`,
+        outPath: bgOutPath,
+        width: 768,
+        height: 1344,
+      });
+      if (freeHit?.path) {
+        mediaFiles["cartoon-bg.png"] = bgOutPath;
+        vectorHasCustomBg = true;
+        providerSummary = `vector-rig+${freeHit.provider}`;
+      }
+    }
+  }
 
   if (tryAiSprites && allFrames.length > 0) {
     const charRefs = [];
@@ -1183,7 +1229,19 @@ CRITICAL RULES: NO people, NO characters, NO faces, NO text, NO logos, NO subtit
 
   const fps = 30;
   const totalFrames = Math.max(90, Math.round(durationSec * fps));
-  const audioEnvelope = extractAudioEnvelope(videoPath, startSec, durationSec, fps);
+  const [audioEnvelope, mouthCues] = await Promise.all([
+    Promise.resolve(extractAudioEnvelope(videoPath, startSec, durationSec, fps)),
+    isDemo
+      ? Promise.resolve([])
+      : generatePhonemeCues({
+          videoPath,
+          startSec,
+          durationSec,
+          transcriptText: transcript?.fullTranscript || "",
+          workDir: cartoonDir,
+          fps,
+        }),
+  ]);
 
   const beats = [];
   for (const b of storyboard.beats) {
@@ -1218,12 +1276,15 @@ CRITICAL RULES: NO people, NO characters, NO faces, NO text, NO logos, NO subtit
     renderMode,
     sceneRoom,
     roomPalette: storyboard.roomPalette || { wall: "#232B4A", accent: "#FACC15", floor: "#3B2820" },
-    ...(renderMode === "ai-sprites" ? { bgImageSrc: `work/${projectId}/cartoon-bg.png` } : {}),
+    ...(renderMode === "ai-sprites" || vectorHasCustomBg
+      ? { bgImageSrc: `work/${projectId}/cartoon-bg.png` }
+      : {}),
     audioSrc: `work/${projectId}/source.mp4`,
     audioStartFromFrame: Math.max(0, Math.round(startSec * fps)),
     characters,
     beats,
     audioEnvelope,
+    mouthCues,
     styleBadge: "",
   };
 

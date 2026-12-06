@@ -4,6 +4,7 @@ import type {
   CartoonCharacterTraits,
   CartoonEmotion,
   CartoonGesture,
+  PhonemeMouthCode,
 } from "../types";
 
 export interface CartoonCharacterRigProps {
@@ -13,6 +14,7 @@ export interface CartoonCharacterRigProps {
   gesture: CartoonGesture;
   isSpeaking: boolean;
   audioLevel: number;
+  phonemeMouth?: PhonemeMouthCode;
   frame: number;
   fps: number;
   seedOffset: number;
@@ -39,7 +41,8 @@ function normalizeRigStyle(style: CartoonArtStyle): {
       return { mode: "south-park", extraVolume: false };
     case "anime-3d":
     case "anime-2d":
-      return { mode: "anime-2d", extraVolume: false };
+    case "neural-anime":
+      return { mode: "anime-2d", extraVolume: style === "neural-anime" };
     case "vinyl-toy-3d":
     case "chibi-pop":
       return { mode: "chibi-pop", extraVolume: true };
@@ -77,6 +80,7 @@ export const CartoonCharacterRig: React.FC<CartoonCharacterRigProps> = ({
   gesture,
   isSpeaking,
   audioLevel,
+  phonemeMouth,
   frame,
   seedOffset,
   lookDirection,
@@ -112,7 +116,14 @@ export const CartoonCharacterRig: React.FC<CartoonCharacterRigProps> = ({
 
   // Subtle head bob & jaw bounce synced to speech
   const talkBob = isSpeaking ? Math.sin(frame * 0.55 + seedOffset) * (2.5 + audioLevel * 5) : Math.sin(frame * 0.08 + seedOffset) * 2;
-  const jawDropPx = mode === "south-park" && isSpeaking ? mouthDrive * 16 : 0;
+  const jawDropPx =
+    mode === "south-park" && (isSpeaking || (phonemeMouth && phonemeMouth !== "X" && phonemeMouth !== "A"))
+      ? phonemeMouth === "D" || phonemeMouth === "E"
+        ? 16
+        : phonemeMouth === "C" || phonemeMouth === "G"
+          ? 11
+          : mouthDrive * 15
+      : 0;
   const headScale = mode === "chibi-pop" ? 1.2 : mode === "south-park" ? 1.06 : 1.0;
   const pupilXOffset = lookDirection === "left" ? -6.5 : lookDirection === "right" ? 6.5 : 0;
 
@@ -681,7 +692,98 @@ export const CartoonCharacterRig: React.FC<CartoonCharacterRigProps> = ({
     const mx = 250;
     const my = 306;
 
-    // South Park snappy paper cutout flap when speaking
+    // 1. Frame-accurate Rhubarb Lip Sync Preston Blair phoneme mouth shapes (when active & not screaming)
+    if (
+      phonemeMouth &&
+      isSpeaking &&
+      emotion !== "shocked" &&
+      emotion !== "screaming" &&
+      !(emotion === "laughing" && mouthDrive > 0.72)
+    ) {
+      if (phonemeMouth === "A") {
+        // Pressed closed lips (P, B, M)
+        return (
+          <path
+            d={`M ${mx - 22} ${my + 1} Q ${mx} ${my + 5} ${mx + 22} ${my + 1}`}
+            fill="none"
+            stroke={ink}
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+        );
+      }
+      if (phonemeMouth === "B") {
+        // Slightly open clenched teeth (K, S, T, D, EE)
+        return (
+          <g>
+            <rect x={mx - 24} y={my - 4} width="48" height="14" rx="6" fill="#FFFFFF" stroke={ink} strokeWidth="4" />
+            <line x1={mx - 20} y1={my + 3} x2={mx + 20} y2={my + 3} stroke={ink} strokeWidth="2.5" opacity="0.55" />
+          </g>
+        );
+      }
+      if (phonemeMouth === "C") {
+        // Medium open mouth (EH, AE)
+        return (
+          <g>
+            <path
+              d={`M ${mx - 26} ${my - 4} Q ${mx} ${my + 26} ${mx + 26} ${my - 4} Z`}
+              fill="#450A0A"
+              stroke={ink}
+              strokeWidth="4.5"
+              strokeLinejoin="round"
+            />
+            <rect x={mx - 18} y={my - 3} width="36" height="6" rx="2" fill="#FFFFFF" />
+            <ellipse cx={mx} cy={my + 9} rx="12" ry="5" fill="#FB7185" />
+          </g>
+        );
+      }
+      if (phonemeMouth === "D") {
+        // Wide open mouth (AA, AH, loud exclamation)
+        return (
+          <g>
+            <path
+              d={`M ${mx - 33} ${my - 7} Q ${mx} ${my + 42} ${mx + 33} ${my - 7} Z`}
+              fill="#450A0A"
+              stroke={ink}
+              strokeWidth="4.5"
+              strokeLinejoin="round"
+            />
+            <rect x={mx - 22} y={my - 6} width="44" height="8" rx="3" fill="#FFFFFF" />
+            <ellipse cx={mx} cy={my + 16} rx="15" ry="7" fill="#FB7185" />
+          </g>
+        );
+      }
+      if (phonemeMouth === "E") {
+        // Rounded vowel mouth (AO, ER, OH)
+        return (
+          <ellipse cx={mx} cy={my + 4} rx="17" ry="15" fill="#450A0A" stroke={ink} strokeWidth="4.5" />
+        );
+      }
+      if (phonemeMouth === "F") {
+        // Upper teeth tucked on lower lip (F, V)
+        return (
+          <g>
+            <rect x={mx - 22} y={my - 4} width="44" height="10" rx="4" fill="#FFFFFF" stroke={ink} strokeWidth="4" />
+            <path d={`M ${mx - 18} ${my + 7} Q ${mx} ${my + 12} ${mx + 18} ${my + 7}`} fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+          </g>
+        );
+      }
+      if (phonemeMouth === "G") {
+        // Open mouth with raised tongue (L)
+        return (
+          <g>
+            <ellipse cx={mx} cy={my + 4} rx="22" ry="15" fill="#450A0A" stroke={ink} strokeWidth="4.5" />
+            <path d={`M ${mx - 14} ${my + 12} Q ${mx} ${my - 4} ${mx + 14} ${my + 12}`} fill="#FB7185" stroke={ink} strokeWidth="2.5" />
+          </g>
+        );
+      }
+      if (phonemeMouth === "H") {
+        // Tight rounded O/W (OO, W)
+        return <ellipse cx={mx} cy={my + 3} rx="12" ry="12" fill="#450A0A" stroke={ink} strokeWidth="4.5" />;
+      }
+    }
+
+    // 2. South Park snappy paper cutout flap when phoneme unavailable
     if (mode === "south-park" && (isSpeaking || emotion === "shocked" || emotion === "screaming")) {
       const openH = Math.max(12, Math.round(14 + mouthDrive * 30));
       return (

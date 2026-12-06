@@ -3,7 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { removeBackground } from "@imgly/background-removal-node";
-import { PATHS, ffmpegPath } from "./env.mjs";
+import { PATHS, commandExists, ffmpegPath } from "./env.mjs";
 
 function measureOpaqueFraction(pngPath) {
   try {
@@ -45,6 +45,31 @@ export async function removeBackgroundToPng(inputImagePath, outputPngPath) {
     return { ok: false, pngPath: null };
   }
 
+  // 1. Try rembg (u2net_human_seg ONNX) when available in Python venv for sharper human silhouettes
+  if (commandExists(PATHS.venvPython)) {
+    const pyScript = path.join(PATHS.automation, "scripts", "py", "rembg_cutout.py");
+    if (fs.existsSync(pyScript)) {
+      try {
+        fs.mkdirSync(path.dirname(outputPngPath), { recursive: true });
+        const pyRes = spawnSync(
+          PATHS.venvPython,
+          [pyScript, inputImagePath, outputPngPath, "u2net_human_seg"],
+          { cwd: PATHS.automation, encoding: "utf8", timeout: 35_000, windowsHide: true }
+        );
+        if (pyRes.status === 0 && fs.existsSync(outputPngPath) && fs.statSync(outputPngPath).size > 1500) {
+          const opaque = measureOpaqueFraction(outputPngPath);
+          if (opaque >= 0.08) {
+            return { ok: true, pngPath: outputPngPath, engine: "rembg:u2net_human_seg" };
+          }
+          fs.unlinkSync(outputPngPath);
+        }
+      } catch {
+        // Fall through cleanly to @imgly/background-removal-node
+      }
+    }
+  }
+
+  // 2. Reliable @imgly/background-removal-node ONNX fallback
   try {
     const ext = path.extname(inputImagePath).toLowerCase();
     const mime =

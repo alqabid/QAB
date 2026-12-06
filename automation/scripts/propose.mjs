@@ -264,6 +264,23 @@ function makeProposalId() {
   return `prop_${Date.now().toString(36)}_${crypto.randomBytes(2).toString("hex")}`;
 }
 
+function buildThumbVariants(dir, format = "clip") {
+  const headline = String(dir?.thumbHeadlineText || dir?.hookHeadline || "WAIT FOR IT").trim().slice(0, 34);
+  if (format === "cartoon") {
+    return [
+      { id: "saturday-2d", label: "Cover A (Vibrant Cartoon)", posterTheme: "saturday-2d", headline },
+      { id: "comic-book", label: "Cover B (Comic Halftone)", posterTheme: "comic-book", headline },
+    ];
+  }
+  const primaryTheme = dir?.thumbDesign?.posterTheme || "sunset-3d-gold";
+  const altTheme =
+    primaryTheme === "blockbuster-impact" ? "mafiathon-vintage" : "blockbuster-impact";
+  return [
+    { id: primaryTheme, label: "Cover A (Poster)", posterTheme: primaryTheme, headline },
+    { id: altTheme, label: "Cover B (High Contrast)", posterTheme: altTheme, headline },
+  ];
+}
+
 async function main() {
   const isHealRetry = process.env.SELF_HEAL_RETRY === "true";
   writeEngineStatus({
@@ -842,7 +859,18 @@ async function main() {
               needsMusic: false,
               durationOptions: buildDurationOptions("clip", [v.durationSec]),
               selectedDurationSec: Math.min(28, Math.max(18, Math.round(v.durationSec || 28))),
-              viralScore: dir.viralScore || 7.8,
+              viralScore: Math.round(
+                Math.min(
+                  99,
+                  Math.max(
+                    68,
+                    (v.curation?.interestScore || 7.5) * 10 + (v.candidate.heatmapScore || 0) * 14
+                  )
+                )
+              ),
+              heatmapPeakSec: v.candidate.heatmapPeakSec ?? v.candidate.sectionStartSec ?? null,
+              sliceReason: v.candidate.sliceReason || "",
+              thumbVariants: buildThumbVariants(dir, fmt),
               hookReason: dir.hookReason || "",
               youtubeDescription: dir.youtubeDescription,
             },

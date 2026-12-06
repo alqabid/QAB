@@ -102,12 +102,83 @@ async function buildWhoosh(outDir) {
   return mp3;
 }
 
+async function buildVineBoom(outDir) {
+  const wav = path.join(outDir, "vine-boom.tmp.wav");
+  const mp3 = path.join(outDir, "vine-boom.mp3");
+  const dur = 0.55;
+  let phase = 0;
+
+  writeStereoWav(wav, dur, (t) => {
+    const p = t / dur;
+    const freq = 58 - 32 * Math.min(1, p * 1.4);
+    phase += (2 * Math.PI * freq) / SAMPLE_RATE;
+    const punch = Math.exp(-t * 5.2);
+    const click = Math.exp(-t * 90) * Math.sin(2 * Math.PI * 190 * t) * 0.35;
+    const sub = softSat((Math.sin(phase) * 0.92 + Math.sin(phase * 2) * 0.18 + click) * punch * 1.15);
+    return [sub, sub];
+  });
+
+  await encodeMp3(wav, mp3, "lowpass=f=220,loudnorm=I=-14:TP=-1.0:LRA=7");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
+async function buildPopDing(outDir) {
+  const wav = path.join(outDir, "pop-ding.tmp.wav");
+  const mp3 = path.join(outDir, "pop-ding.mp3");
+  const dur = 0.22;
+
+  writeStereoWav(wav, dur, (t) => {
+    const p = t / dur;
+    const popFreq = 440 + 620 * Math.min(1, p * 3.5);
+    const pop = Math.sin(2 * Math.PI * popFreq * t) * Math.exp(-t * 28) * 0.7;
+    const chime = Math.sin(2 * Math.PI * 1320 * t) * Math.exp(-t * 16) * 0.38;
+    const sample = softSat((pop + chime) * 0.95);
+    return [sample, sample];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=180,loudnorm=I=-16:TP=-1.5:LRA=7");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
+async function buildRecordScratch(outDir) {
+  const wav = path.join(outDir, "record-scratch.tmp.wav");
+  const mp3 = path.join(outDir, "record-scratch.mp3");
+  const dur = 0.32;
+  const rand = createNoiseGen(404);
+  let phase = 0;
+  let lp = 0;
+
+  writeStereoWav(wav, dur, (t) => {
+    const p = t / dur;
+    const sweep = Math.sin(p * Math.PI * 3.5);
+    const freq = 380 + sweep * 520;
+    phase += (2 * Math.PI * Math.max(120, freq)) / SAMPLE_RATE;
+    const env = Math.sin(Math.PI * p) ** 0.7;
+    const grain = rand() * 0.28;
+    lp += 0.22 * (grain - lp);
+    const tone = Math.sin(phase) * 0.55 + Math.sin(phase * 1.5) * 0.25 + lp;
+    const s = softSat(tone * env * 0.85);
+    return [s, s];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=160,lowpass=f=4200,loudnorm=I=-15:TP=-1.5:LRA=8");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
 async function main() {
   const outDir = path.join(PATHS.automation, "public", "audio");
   fs.mkdirSync(outDir, { recursive: true });
 
-  console.log("[AUDIO] Generating transition SFX (clean whoosh only)...");
-  const files = [await buildWhoosh(outDir)];
+  console.log("[AUDIO] Generating SFX pack (whoosh, vine-boom, pop-ding, record-scratch)...");
+  const files = [
+    await buildWhoosh(outDir),
+    await buildVineBoom(outDir),
+    await buildPopDing(outDir),
+    await buildRecordScratch(outDir),
+  ];
 
   for (const f of files) {
     const info = await probeMedia(f);

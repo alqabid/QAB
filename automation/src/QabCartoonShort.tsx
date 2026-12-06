@@ -26,8 +26,16 @@ import type {
   CartoonPoseKey,
   CartoonSceneData,
   CartoonSceneRoom,
+  PhonemeMouthCode,
   ShortJobProps,
 } from "./types";
+
+const SFX_FILE_MAP = {
+  whoosh: "audio/whoosh.mp3",
+  boom: "audio/vine-boom.mp3",
+  pop: "audio/pop-ding.mp3",
+  scratch: "audio/record-scratch.mp3",
+} as const;
 
 function resolveMedia(src?: string): string | undefined {
   if (!src) return undefined;
@@ -159,6 +167,7 @@ function getStyleFilter(style: CartoonArtStyle): string {
       return "contrast(1.04) saturate(1.12)";
     case "anime-3d":
     case "anime-2d":
+    case "neural-anime":
       return "contrast(1.09) saturate(1.22)";
     case "vinyl-toy-3d":
     case "chibi-pop":
@@ -215,6 +224,9 @@ export const QabCartoonShort: React.FC<
   captions = [],
   zoomPulses = [],
   whooshFrames = [],
+  sfxCues = [],
+  stickerCues = [],
+  seamlessLoop = false,
   musicSrc,
   musicBaseVolume = 0.06,
   hookHeadline = "",
@@ -223,6 +235,21 @@ export const QabCartoonShort: React.FC<
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentMs = (frame / fps) * 1000;
+
+  const effSfxCues = sfxCues.length > 0 ? sfxCues : cartoonScene.sfxCues || [];
+  const effStickerCues = stickerCues.length > 0 ? stickerCues : cartoonScene.stickerCues || [];
+  const isLoopEnabled = Boolean(seamlessLoop || cartoonScene.seamlessLoop);
+  const activePhonemeMouth: PhonemeMouthCode | undefined = (cartoonScene.mouthCues || []).find(
+    (c) => frame >= c.startFrame && frame < c.endFrame
+  )?.mouth;
+
+  const loopSnapScale =
+    isLoopEnabled && durationInFrames > 30 && frame >= durationInFrames - 10
+      ? interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 1.04], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
 
   const beats = cartoonScene.beats || [];
   const activeBeat: CartoonBeat =
@@ -300,7 +327,7 @@ export const QabCartoonShort: React.FC<
       : 0;
 
   const styleFilter = getStyleFilter(cartoonScene.style);
-  const bgSrc = isAiSprites ? resolveMedia(cartoonScene.bgImageSrc) : undefined;
+  const bgSrc = resolveMedia(cartoonScene.bgImageSrc);
   const audioSrc = resolveMedia(cartoonScene.audioSrc);
   const resolvedMusicSrc = resolveMedia(musicSrc);
   const resolvedWhooshSrc = staticFile("audio/whoosh.mp3");
@@ -443,6 +470,7 @@ export const QabCartoonShort: React.FC<
               gesture={gesture}
               isSpeaking={isSpeaker}
               audioLevel={speakingEnergy}
+              phonemeMouth={isSpeaker ? activePhonemeMouth : undefined}
               frame={frame}
               fps={fps}
               seedOffset={role === "A" ? 0 : 37}
@@ -465,9 +493,10 @@ export const QabCartoonShort: React.FC<
         backgroundColor: "#090b12",
         overflow: "hidden",
         filter: styleFilter,
+        transform: loopSnapScale !== 1 ? `scale(${loopSnapScale.toFixed(4)})` : undefined,
       }}
     >
-      {/* 2.5D Animated Illustrated Cartoon World (or AI Sprite BG when keys provided) */}
+      {/* 2.5D Animated Illustrated Cartoon World (or AI / FLUX / AnimeGAN BG when available) */}
       <AbsoluteFill
         style={{
           transform: `translate(${(bgPanX + shakeX).toFixed(1)}px, ${shakeY.toFixed(
@@ -475,7 +504,7 @@ export const QabCartoonShort: React.FC<
           )}px) scale(${bgScale.toFixed(4)}) rotate(${bgTilt.toFixed(2)}deg)`,
         }}
       >
-        {isAiSprites && bgSrc ? (
+        {bgSrc ? (
           <Img
             src={bgSrc}
             style={{
@@ -570,23 +599,36 @@ export const QabCartoonShort: React.FC<
         </div>
       ) : null}
 
-      {/* Optional subtle background groove */}
+      {/* Optional subtle background groove with speech-aware auto-ducking */}
       {resolvedMusicSrc ? (
         <Audio
           src={resolvedMusicSrc}
           loop
           volume={(f) => {
-            const fadeOutStart = Math.max(0, durationInFrames - 15);
+            const activeEnv = cartoonScene.audioEnvelope?.[f] ?? 0.25;
+            const ducked = activeEnv > 0.25 ? musicBaseVolume * 0.34 : musicBaseVolume;
+            const fadeOutStart = Math.max(0, durationInFrames - (isLoopEnabled ? 10 : 15));
             if (f >= fadeOutStart) {
-              return interpolate(f, [fadeOutStart, durationInFrames], [musicBaseVolume, 0], {
+              return interpolate(f, [fadeOutStart, durationInFrames], [ducked, 0], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               });
             }
-            return musicBaseVolume;
+            return ducked;
           }}
         />
       ) : null}
+
+      {/* Comedy Soundboard SFX (whoosh, vine-boom, pop-ding, record-scratch) */}
+      {effSfxCues.map((cue, idx) => (
+        <Sequence
+          key={`c-sfx-${idx}-${cue.frame}-${cue.sfx}`}
+          from={Math.max(0, Math.round(cue.frame))}
+          durationInFrames={cue.sfx === "boom" ? 22 : 16}
+        >
+          <Audio src={staticFile(SFX_FILE_MAP[cue.sfx] || SFX_FILE_MAP.whoosh)} volume={cue.volume ?? 0.22} />
+        </Sequence>
+      ))}
 
       {/* Subtle transition whooshes on comedic camera cuts */}
       {whooshFrames.map((wf, idx) => (
@@ -598,6 +640,57 @@ export const QabCartoonShort: React.FC<
           <Audio src={resolvedWhooshSrc} volume={0.18} />
         </Sequence>
       ))}
+
+      {/* Keyword-triggered Animated Comic Sticker Popups */}
+      {effStickerCues.map((st, idx) => {
+        if (frame < st.frame || frame >= st.frame + st.durationFrames) return null;
+        const local = frame - st.frame;
+        const popScale = spring({
+          frame: local,
+          fps,
+          config: { damping: 10, stiffness: 300, mass: 0.65 },
+        });
+        const op = interpolate(local, [0, 4, st.durationFrames - 8, st.durationFrames], [0, 1, 1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        return (
+          <div
+            key={`c-sticker-${idx}-${st.frame}`}
+            style={{
+              position: "absolute",
+              top: 250,
+              left: 48,
+              zIndex: 34,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "10px 20px",
+              borderRadius: 24,
+              background: "#111827",
+              border: "4px solid #FACC15",
+              boxShadow: "0 12px 26px rgba(0,0,0,0.62)",
+              transform: `rotate(-6deg) scale(${popScale.toFixed(3)})`,
+              opacity: op,
+              pointerEvents: "none",
+            }}
+          >
+            <span style={{ fontSize: 42, lineHeight: 1 }}>{st.emoji}</span>
+            {st.label ? (
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontSize: 28,
+                  color: "#FACC15",
+                  letterSpacing: "0.03em",
+                }}
+              >
+                {st.label}
+              </span>
+            ) : null}
+          </div>
+        );
+      })}
 
       {/* Word-by-word punchy captions below faces */}
       <CartoonCaptionOverlay

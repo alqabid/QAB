@@ -30,6 +30,7 @@ export type CartoonArtStyle =
   | "saturday-2d"
   | "south-park"
   | "anime-2d"
+  | "neural-anime"
   | "comic-book"
   | "chibi-pop"
   | "pixar-3d"
@@ -37,6 +38,33 @@ export type CartoonArtStyle =
   | "clay-3d"
   | "anime-3d"
   | "vinyl-toy-3d";
+
+export type PhonemeMouthCode = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "X";
+
+export type PhonemeCue = {
+  startFrame: number;
+  endFrame: number;
+  mouth: PhonemeMouthCode;
+};
+
+export type SfxCue = {
+  frame: number;
+  sfx: "whoosh" | "boom" | "pop" | "scratch";
+  volume?: number;
+};
+
+export type StickerCue = {
+  frame: number;
+  durationFrames: number;
+  emoji: string;
+  label?: string;
+};
+
+export type FaceTrackKeyframe = {
+  frame: number;
+  xPct: number;
+  yPct: number;
+};
 
 export type CartoonBgPreset =
   | "match-video"
@@ -160,6 +188,10 @@ export type CartoonSceneData = {
   characters: CartoonCharacterAsset[];
   beats: CartoonBeat[];
   audioEnvelope: number[];
+  mouthCues?: PhonemeCue[];
+  sfxCues?: SfxCue[];
+  stickerCues?: StickerCue[];
+  seamlessLoop?: boolean;
   styleBadge?: string;
 };
 
@@ -189,6 +221,7 @@ export type TimelineSegment = {
   facecamBox?: [number, number, number, number];
   gameFocusBox?: [number, number, number, number];
   faceFocus?: [number, number];
+  faceTrack?: FaceTrackKeyframe[];
   sourceWidth?: number;
   sourceHeight?: number;
   rankNumber?: number;
@@ -214,6 +247,9 @@ export type ShortJobProps = {
   introVoDurationFrames?: number;
   segments?: TimelineSegment[];
   whooshFrames?: number[];
+  sfxCues?: SfxCue[];
+  stickerCues?: StickerCue[];
+  seamlessLoop?: boolean;
   musicSrc?: string;
   musicBaseVolume?: number;
   continuousVoSrc?: string;

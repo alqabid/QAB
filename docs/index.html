@@ -299,6 +299,16 @@
               spellcheck="false"
             />
             <div id="youtubePreviewCard" class="yt-preview-card hidden"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:8px">
+              <div class="streamer-chips" id="createClipCountChips">
+                <button type="button" class="streamer-chip selected" data-clipcount="1">1 Best Clip</button>
+                <button type="button" class="streamer-chip" data-clipcount="3">1 Link → Top 3 Viral Clips</button>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
+                <input id="createSeamlessLoopChk" type="checkbox" />
+                Seamless Loop Ending
+              </label>
+            </div>
           </div>
 
           <div class="action-bar">
@@ -402,7 +412,18 @@
             />
           </div>
 
-          <div class="action-bar" style="margin-top:16px">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:12px 0">
+            <div class="streamer-chips" id="cartoonClipCountChips">
+              <button type="button" class="streamer-chip selected" data-cclipcount="1">1 Best Clip</button>
+              <button type="button" class="streamer-chip" data-cclipcount="3">1 Link → Top 3 Cartoons</button>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
+              <input id="cartoonSeamlessLoopChk" type="checkbox" />
+              Seamless Loop Ending
+            </label>
+          </div>
+
+          <div class="action-bar" style="margin-top:8px">
             <button id="cartoonQueueBtn" type="button" class="pill-btn pill-cartoon">
               Find Funny Clip &amp; Queue Cartoon (~55s)
             </button>

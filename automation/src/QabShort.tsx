@@ -211,9 +211,32 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
     ? (segment.facecamBox[1] + segment.facecamBox[3]) / 2000
     : 0.5;
   const gamePosX = faceCx < 0.35 ? 62 : faceCx > 0.65 ? 38 : 50;
-  const fullFocusPos = segment.faceFocus
-    ? `${segment.faceFocus[0]}% ${segment.faceFocus[1]}%`
-    : "50% 42%";
+
+  let trackX = segment.faceFocus ? segment.faceFocus[0] : 50;
+  let trackY = segment.faceFocus ? segment.faceFocus[1] : 42;
+  const ft = segment.faceTrack;
+  if (ft && ft.length > 0) {
+    if (frame <= ft[0].frame || ft.length === 1) {
+      trackX = ft[0].xPct;
+      trackY = ft[0].yPct;
+    } else if (frame >= ft[ft.length - 1].frame) {
+      trackX = ft[ft.length - 1].xPct;
+      trackY = ft[ft.length - 1].yPct;
+    } else {
+      for (let i = 0; i < ft.length - 1; i++) {
+        const a = ft[i];
+        const b = ft[i + 1];
+        if (frame >= a.frame && frame <= b.frame) {
+          const span = Math.max(1, b.frame - a.frame);
+          const t = (frame - a.frame) / span;
+          trackX = a.xPct + (b.xPct - a.xPct) * t;
+          trackY = a.yPct + (b.yPct - a.yPct) * t;
+          break;
+        }
+      }
+    }
+  }
+  const fullFocusPos = `${trackX.toFixed(1)}% ${trackY.toFixed(1)}%`;
   const captionTopPx = hasFacecamSplit ? 705 : 860;
 
   return (
@@ -433,6 +456,9 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
   introVoDurationFrames = 0,
   segments,
   whooshFrames = [],
+  sfxCues = [],
+  stickerCues = [],
+  seamlessLoop = false,
   musicSrc,
   musicBaseVolume = 0.09,
   continuousVoSrc,
@@ -446,6 +472,13 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentMs = (frame / fps) * 1000;
+  const loopSnapScale =
+    seamlessLoop && durationInFrames > 30 && frame >= durationInFrames - 10
+      ? interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 1.04], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
 
   const activeSegNow = (segments && segments.length > 0 ? segments : []).find(
     (s) => frame >= s.startFrame && frame < s.startFrame + s.durationFrames
@@ -478,7 +511,13 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
   const resolvedWhooshSrc = staticFile("audio/whoosh.mp3");
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#000000",
+        overflow: "hidden",
+        transform: loopSnapScale !== 1 ? `scale(${loopSnapScale.toFixed(4)})` : undefined,
+      }}
+    >
       {activeSegments.map((seg) => (
         <Sequence
           key={seg.id}
@@ -524,6 +563,78 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
           <Audio src={resolvedWhooshSrc} volume={0.55} />
         </Sequence>
       ))}
+
+      {/* Comedy SFX soundboard cues */}
+      {sfxCues.map((cue, idx) => {
+        const sfxFile =
+          cue.sfx === "boom"
+            ? "audio/vine-boom.mp3"
+            : cue.sfx === "pop"
+              ? "audio/pop-ding.mp3"
+              : cue.sfx === "scratch"
+                ? "audio/record-scratch.mp3"
+                : "audio/whoosh.mp3";
+        return (
+          <Sequence
+            key={`live-sfx-${idx}-${cue.frame}-${cue.sfx}`}
+            from={Math.max(0, Math.round(cue.frame))}
+            durationInFrames={cue.sfx === "boom" ? 22 : 16}
+          >
+            <Audio src={staticFile(sfxFile)} volume={cue.volume ?? 0.22} />
+          </Sequence>
+        );
+      })}
+
+      {/* Keyword-triggered animated comic sticker popups */}
+      {stickerCues.map((st, idx) => {
+        if (frame < st.frame || frame >= st.frame + st.durationFrames) return null;
+        const local = frame - st.frame;
+        const popScale = spring({
+          frame: local,
+          fps,
+          config: { damping: 10, stiffness: 300, mass: 0.65 },
+        });
+        const op = interpolate(local, [0, 4, st.durationFrames - 8, st.durationFrames], [0, 1, 1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        return (
+          <div
+            key={`live-sticker-${idx}-${st.frame}`}
+            style={{
+              position: "absolute",
+              top: 220,
+              right: 48,
+              zIndex: 38,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "10px 20px",
+              borderRadius: 24,
+              background: "#111827",
+              border: "4px solid #FACC15",
+              boxShadow: "0 12px 26px rgba(0,0,0,0.62)",
+              transform: `rotate(5deg) scale(${popScale.toFixed(3)})`,
+              opacity: op,
+              pointerEvents: "none",
+            }}
+          >
+            <span style={{ fontSize: 40, lineHeight: 1 }}>{st.emoji}</span>
+            {st.label ? (
+              <span
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontSize: 26,
+                  color: "#FACC15",
+                  letterSpacing: "0.03em",
+                }}
+              >
+                {st.label}
+              </span>
+            ) : null}
+          </div>
+        );
+      })}
 
       {/* Continuous narrator VO & global subtitles for Streamer News Shorts */}
       {resolvedContinuousVoSrc ? (

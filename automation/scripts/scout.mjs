@@ -576,7 +576,7 @@ async function scoutYouTubeForStreamer(streamerRow, seenTracker, preferredTopic 
 function pickSmartYouTubeSlices(meta) {
   const duration = Number(meta?.duration || 0);
   if (!duration || duration <= 72) {
-    return [{ startSec: null, endSec: null, reason: "full video" }];
+    return [{ startSec: null, endSec: null, reason: "full video", heatmapScore: 0.78, peakSec: null }];
   }
 
   const slices = [];
@@ -592,9 +592,11 @@ function pickSmartYouTubeSlices(meta) {
       slices.push({
         startSec,
         endSec: Math.min(duration, startSec + 52),
-        reason: "most-replayed peak",
+        reason: `most-replayed peak (${Math.round(peak.value * 100)}%)`,
+        heatmapScore: Math.max(0, Math.min(1, Number(peak.value) || 0.7)),
+        peakSec: Math.round(peak.start_time),
       });
-      if (slices.length >= 2) break;
+      if (slices.length >= 3) break;
     }
   }
 
@@ -611,20 +613,25 @@ function pickSmartYouTubeSlices(meta) {
         startSec,
         endSec: Math.min(duration, startSec + 52),
         reason: ch.title || "chapter highlight",
+        heatmapScore: 0.65,
+        peakSec: Math.round(ch.start_time),
       });
-      if (slices.length >= 2) break;
+      if (slices.length >= 3) break;
     }
   }
 
   if (slices.length === 0) {
-    for (const pct of [0.22, 0.56]) {
+    for (const pct of [0.18, 0.48, 0.76]) {
       const startSec = Math.max(0, Math.min(duration - 50, Math.round(duration * pct)));
       if (overlaps(startSec)) continue;
       slices.push({
         startSec,
         endSec: Math.min(duration, startSec + 52),
         reason: `highlight @ ${Math.round(pct * 100)}%`,
+        heatmapScore: 0.5,
+        peakSec: startSec + 10,
       });
+      if (slices.length >= 3) break;
     }
   }
 
@@ -761,7 +768,7 @@ async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries, preferre
     ? `\nRequested Clip Kind / Vibe: "${preferredTopic}". Favor moments matching this vibe (and skip dry gaming filler unless gaming was requested).`
     : "";
   const prompt = `You are an innovative viral YouTube Shorts producer.
-Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 2 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.${topicHintLine}
+Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 3 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.${topicHintLine}
 
 Video Title: ${meta.title || ""}
 Creator: ${meta.channel || meta.uploader || ""}
@@ -779,7 +786,7 @@ Return strict JSON ONLY (no markdown fences):
   ]
 }
 Rules:
-- Pick 1 or 2 non-overlapping moments anywhere in [0, ${Math.round(duration)}].
+- Pick up to 3 non-overlapping moments anywhere in [0, ${Math.round(duration)}] ranked best-first.
 - Each slice MUST have endSec - startSec between 38 and 52 seconds.
 - Avoid boring intros, sponsor reads, or dead air. Prioritize comedy, chaos, wild reactions, punchlines, or gripping storytelling.`;
 
@@ -797,12 +804,19 @@ Rules:
           const e = Math.min(duration, Math.max(s + 38, Math.min(s + 52, Math.round(Number(item.endSec) || s + 48))));
           if (Number.isNaN(s) || Number.isNaN(e)) continue;
           if (picked.some((p) => Math.abs(p.startSec - s) < 55)) continue;
+          const nearbyHeatmap = Array.isArray(meta.heatmap)
+            ? meta.heatmap
+                .filter((h) => h?.start_time >= s && h?.start_time <= e && typeof h?.value === "number")
+                .reduce((max, h) => Math.max(max, h.value), 0)
+            : 0;
           picked.push({
             startSec: s,
             endSec: e,
             reason: String(item.reason || "AI funny/interesting peak").slice(0, 80),
+            heatmapScore: nearbyHeatmap || 0.72,
+            peakSec: Math.round((s + e) / 2),
           });
-          if (picked.length >= 2) break;
+          if (picked.length >= 3) break;
         }
         if (picked.length > 0) {
           console.log(
@@ -895,6 +909,8 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
       templateHint: "split",
       isCustomYouTubeUrl: true,
       sliceReason: sl.reason,
+      heatmapScore: sl.heatmapScore ?? 0.65,
+      heatmapPeakSec: sl.peakSec ?? sl.startSec ?? null,
       videoDescription: String(meta.description || "").slice(0, 400),
     }));
   } catch (err) {

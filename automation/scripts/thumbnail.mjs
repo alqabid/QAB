@@ -16,6 +16,7 @@ import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getTwitchAppToken } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
+import { generateFreeAiImage } from "./lib/free-image.mjs";
 import {
   buildMultiRefPosterPrompt,
   normalizeThumbDesign,
@@ -412,12 +413,30 @@ export async function buildCutoutCompositorAssets({
   );
   const hasWorld = fs.existsSync(worldFile);
 
-  if (cutoutA && hasWorld && (!upperBodyBPath || cutoutB)) {
+  let chosenWorldBg = worldFile;
+  if (cutoutA && (!upperBodyBPath || cutoutB)) {
+    // Optional Cloudflare FLUX.1-schnell / Pollinations atmospheric poster backdrop (real streamer cutout sits cleanly in foreground)
+    if (process.env.CF_ACCOUNT_ID?.trim() || process.env.ENABLE_FREE_POSTER_BG === "true") {
+      const freeBgOut = path.join(exportsDir, `${projectId}_FREE_WORLD.png`);
+      tempFiles.push(freeBgOut);
+      const freeBgHit = await generateFreeAiImage({
+        prompt: `Vertical 9:16 dramatic YouTube Shorts movie poster background environment for theme "${themeSpec.key}". Atmospheric volumetric rim lighting, deep moody cinema color palette (${themeSpec.defaultColors?.primaryColor || "#FACC15"} and ${themeSpec.defaultColors?.secondaryColor || "#1E1B4B"}). ZERO people, ZERO faces, ZERO text, ZERO logos.`,
+        outPath: freeBgOut,
+        width: 768,
+        height: 1344,
+      });
+      if (freeBgHit?.path && fs.existsSync(freeBgHit.path)) {
+        chosenWorldBg = freeBgHit.path;
+      }
+    }
+  }
+
+  if (cutoutA && fs.existsSync(chosenWorldBg) && (!upperBodyBPath || cutoutB)) {
     return {
-      bgPath: worldFile,
+      bgPath: chosenWorldBg,
       subjectAPath: cutoutA,
       subjectBPath: cutoutB,
-      mode: "cutout-editorial-poster",
+      mode: chosenWorldBg === worldFile ? "cutout-editorial-poster" : "cutout-flux-poster",
     };
   }
 

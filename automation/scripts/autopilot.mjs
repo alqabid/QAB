@@ -26,6 +26,7 @@ import {
 } from "./lib/curation.mjs";
 import { detectStreamLayout } from "./lib/layout.mjs";
 import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
+import { detectComedySfxAndStickers } from "./lib/comedy-fx.mjs";
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -90,6 +91,8 @@ const overrideTitle = (process.env.OVERRIDE_TITLE || "").trim();
 const overrideThumbHeadline = (process.env.OVERRIDE_THUMB_HEADLINE || "").trim();
 const overrideVo = (process.env.OVERRIDE_VO || "").trim();
 const overrideDurationSec = Math.max(0, Math.min(58, Number(process.env.OVERRIDE_DURATION_SEC || 0) || 0));
+const overrideThumbStyle = (process.env.OVERRIDE_THUMB_STYLE || "").trim();
+const seamlessLoop = process.env.SEAMLESS_LOOP === "true";
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
 )
@@ -576,6 +579,15 @@ async function buildClipJob(
         facecamBox: layoutInfo?.facecamBox || undefined,
         gameFocusBox: layoutInfo?.gameFocusBox || undefined,
         faceFocus: layoutInfo?.faceFocus || undefined,
+        faceTrack: Array.isArray(layoutInfo?.faceTrack)
+          ? layoutInfo.faceTrack
+              .map((kf) => ({
+                frame: Math.round((Number(kf.sec) || 0) * FPS) - startFrameOffset,
+                xPct: Number(kf.xPct),
+                yPct: Number(kf.yPct),
+              }))
+              .filter((kf) => kf.frame >= -FPS && kf.frame <= segFrames + FPS)
+          : undefined,
         sourceWidth: layoutInfo?.sourceWidth,
         sourceHeight: layoutInfo?.sourceHeight,
       });
@@ -1699,6 +1711,34 @@ async function main() {
       assertJobAuthentic(job);
       inRunFormats.push(job.format);
 
+      const allJobCaptions =
+        job.captions?.length > 0
+          ? job.captions
+          : (job.segments || []).flatMap((seg) =>
+              (seg.captions || []).map((pg) => ({
+                ...pg,
+                startMs: (pg.startMs || 0) + (seg.startFrame / FPS) * 1000,
+                endMs: (pg.endMs || 0) + (seg.startFrame / FPS) * 1000,
+                words: (pg.words || []).map((w) => ({
+                  ...w,
+                  startMs: (w.startMs || 0) + (seg.startFrame / FPS) * 1000,
+                  endMs: (w.endMs || 0) + (seg.startFrame / FPS) * 1000,
+                })),
+              }))
+            );
+      const fx = detectComedySfxAndStickers({
+        captions: allJobCaptions,
+        zoomPulses: job.zoomPulsesForThumb || [],
+        beats: job.cartoonScene?.beats || [],
+        durationFrames: job.totalDurationFrames,
+        fps: FPS,
+      });
+
+      const effectiveCartoonThumbScene =
+        job.cartoonScene && overrideThumbStyle && ["saturday-2d", "south-park", "anime-2d", "neural-anime", "comic-book", "chibi-pop"].includes(overrideThumbStyle)
+          ? { ...job.cartoonScene, style: overrideThumbStyle }
+          : job.cartoonScene || null;
+
       const projectDir = path.join(PATHS.shortsDir, job.projectId);
       const [rendered, thumbnailPath] = await Promise.all([
         renderShortProject({
@@ -1710,6 +1750,9 @@ async function main() {
           mediaFiles: job.mediaFiles,
           segments: job.segments,
           whooshFrames: job.whooshFrames,
+          sfxCues: fx.sfxCues,
+          stickerCues: fx.stickerCues,
+          seamlessLoop,
           musicSrc: job.musicSrc,
           musicBaseVolume: job.musicBaseVolume,
           continuousVoRel: job.continuousVoRel,
@@ -1719,7 +1762,14 @@ async function main() {
           captions: job.captions || [],
           rankingTitle: job.rankingTitle,
           rankingItems: job.rankingItems,
-          cartoonScene: job.cartoonScene,
+          cartoonScene: job.cartoonScene
+            ? {
+                ...job.cartoonScene,
+                sfxCues: fx.sfxCues,
+                stickerCues: fx.stickerCues,
+                seamlessLoop,
+              }
+            : undefined,
         }),
         renderShortThumbnail({
           projectId: job.projectId,
@@ -1732,8 +1782,9 @@ async function main() {
           candidate: job.candidate,
           secondaryCandidate: job.secondaryCandidate,
           direction: job.direction,
+          styleVariant: overrideThumbStyle || null,
           cartoonThumbAssets: job.cartoonThumbAssets || null,
-          cartoonScene: job.cartoonScene || null,
+          cartoonScene: effectiveCartoonThumbScene,
         }),
       ]);
 

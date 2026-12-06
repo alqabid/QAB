@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { GoogleGenAI } from "@google/genai";
-import { ffmpegPath, probeMedia, runCommand } from "./env.mjs";
+import { PATHS, commandExists, ffmpegPath, probeMedia, runCommand } from "./env.mjs";
 import { getGeminiTextModels } from "./gemini.mjs";
 
 export const NON_GAME_CATEGORIES = new Set([
@@ -53,6 +54,37 @@ function normalizeFocusPoint(rawFocus) {
   ];
 }
 
+export function trackFaceFocusTimeline(videoPath) {
+  if (!videoPath || !fs.existsSync(videoPath) || !commandExists(PATHS.venvPython)) {
+    return { ok: false, keyframes: [], twoPersonRatio: 0 };
+  }
+  const pyScript = path.join(PATHS.automation, "scripts", "py", "face_track.py");
+  if (!fs.existsSync(pyScript)) return { ok: false, keyframes: [], twoPersonRatio: 0 };
+
+  try {
+    const res = spawnSync(
+      PATHS.venvPython,
+      [pyScript, videoPath, "2"],
+      { cwd: PATHS.automation, encoding: "utf8", timeout: 25_000, windowsHide: true }
+    );
+    if (res.status !== 0 || !res.stdout) {
+      return { ok: false, keyframes: [], twoPersonRatio: 0 };
+    }
+    const parsed = JSON.parse(String(res.stdout).trim());
+    if (!parsed?.ok || !Array.isArray(parsed.keyframes)) {
+      return { ok: false, keyframes: [], twoPersonRatio: 0 };
+    }
+    if (parsed.keyframes.length > 0) {
+      console.log(
+        `[LAYOUT] Smooth face tracking (${parsed.engine}): ${parsed.keyframes.length} keyframes (twoPersonRatio=${parsed.twoPersonRatio ?? 0}).`
+      );
+    }
+    return parsed;
+  } catch {
+    return { ok: false, keyframes: [], twoPersonRatio: 0 };
+  }
+}
+
 export async function detectStreamLayout(videoPath, candidate = null, workDir = null) {
   let width = 1920;
   let height = 1080;
@@ -66,13 +98,26 @@ export async function detectStreamLayout(videoPath, candidate = null, workDir = 
     // Keep safe defaults
   }
 
+  const faceTrackData = trackFaceFocusTimeline(videoPath);
+  const trackedKeyframes = faceTrackData.keyframes || [];
+  let trackedMedianFocus = null;
+  if (trackedKeyframes.length > 0) {
+    const xs = trackedKeyframes.map((k) => k.xPct).sort((a, b) => a - b);
+    const ys = trackedKeyframes.map((k) => k.yPct).sort((a, b) => a - b);
+    trackedMedianFocus = [
+      Math.round(xs[Math.floor(xs.length / 2)]),
+      Math.round(ys[Math.floor(ys.length / 2)]),
+    ];
+  }
+
   const knownGame = isRealGameName(candidate?.gameName) ? String(candidate.gameName).trim() : "";
   const buildFallback = (detectedGame = knownGame) => ({
     streamType: detectedGame ? "gaming-facecam" : "full-cam",
     recommendedLayout: detectedGame ? "split" : "full",
     facecamBox: null,
     gameFocusBox: null,
-    faceFocus: [50, 38],
+    faceFocus: trackedMedianFocus || [50, 38],
+    faceTrack: trackedKeyframes,
     gameName: detectedGame || "",
     sourceWidth: width,
     sourceHeight: height,
@@ -161,7 +206,9 @@ Strict rules:
         const candidateFacecam = clampBox(parsed.facecamBox);
         const validFacecam = isValidPiPFacecamBox(candidateFacecam) ? candidateFacecam : null;
         const gameFocusBox = clampBox(parsed.gameFocusBox);
-        const faceFocus = normalizeFocusPoint(parsed.faceFocus);
+        const faceFocus = parsed.faceFocus
+          ? normalizeFocusPoint(parsed.faceFocus)
+          : trackedMedianFocus || [50, 38];
         const aiGame = String(parsed.detectedGameName || "").trim();
         const gameName = knownGame || (isRealGameName(aiGame) ? aiGame : "");
 
@@ -174,6 +221,7 @@ Strict rules:
           facecamBox: validFacecam,
           gameFocusBox,
           faceFocus,
+          faceTrack: trackedKeyframes,
           gameName,
           sourceWidth: width,
           sourceHeight: height,

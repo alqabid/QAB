@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
-import { PATHS, commandExists, edgeTtsCmd, probeMedia, runCommand } from "./lib/env.mjs";
+import { PATHS, probeMedia } from "./lib/env.mjs";
+import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
 import { validateDirectionAuthenticity } from "./authenticity.mjs";
 import { CATEGORY_LABELS } from "./lib/curation.mjs";
 import { isRealGameName } from "./lib/layout.mjs";
@@ -352,23 +353,25 @@ export async function synthesizeVoWithCaptions(
   rate = "+10%"
 ) {
   const spokenText = prepareTextForTts(text);
-  if (!spokenText || !commandExists(edgeTtsCmd)) {
+  if (!spokenText) {
     return null;
   }
 
-  const voice = process.env.EDGE_TTS_VOICE?.trim() || "en-GB-RyanNeural";
   fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
 
   try {
-    await runCommand(edgeTtsCmd, [
-      "--voice",
-      voice,
-      `--rate=${rate}`,
-      "--text",
-      spokenText,
-      "--write-media",
+    const speedNum = rate === "+8%" || rate === "+10%" ? 1.07 : 1.03;
+    const synth = await synthesizeSpeechToMp3({
+      text: spokenText,
       outMp3Path,
-    ]);
+      speed: speedNum,
+    });
+    if (!synth.ok) {
+      return null;
+    }
+    if (synth.engine === "kokoro-82m") {
+      console.log(`[DIRECT] Synthesized ${tag} VO via Kokoro-82M Neural ONNX (${synth.voice}).`);
+    }
     const info = await probeMedia(outMp3Path);
     const voWorkDir = path.join(workDir, `whisper-${tag}`);
     fs.mkdirSync(voWorkDir, { recursive: true });

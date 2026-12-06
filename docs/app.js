@@ -40,6 +40,7 @@ const CARTOON_STYLES = [
   { id: "saturday-2d", label: "2D Cartoon ★", sub: "Bold cel-shaded animated show, live lip-sync" },
   { id: "south-park", label: "Paper Cutout", sub: "South Park comedy style, snappy mouth" },
   { id: "anime-2d", label: "Anime Comedy", sub: "Expressive anime eyes & manga FX" },
+  { id: "neural-anime", label: "Neural Anime AI", sub: "AnimeGANv3 stylized painted anime worlds" },
   { id: "comic-book", label: "Comic / Spider-Verse", sub: "Halftone shadows & heavy ink strokes" },
   { id: "chibi-pop", label: "Chibi Pop", sub: "Big-head vinyl toy style, extra bounce" },
 ];
@@ -81,7 +82,12 @@ const state = {
   cartoonCustomStreamer: "",
   cartoonTopic: "No Gaming",
   cartoonCustomTopic: "",
+  createClipCount: "1",
+  cartoonClipCount: "1",
+  seamlessLoop: false,
+  cartoonSeamlessLoop: false,
   proposalCartoonOverrides: {},
+  proposalThumbOverrides: {},
   streamers: [...DEFAULT_STREAMERS],
   authenticated: false,
   serverConfigured: true,
@@ -807,14 +813,32 @@ function renderProposals() {
         Array.isArray(p.footageStreamers) && p.footageStreamers.length > 0
           ? p.footageStreamers.join(" & ")
           : streamerTitle;
-      const viralScore = p.plan?.viralScore ? `Score ${Number(p.plan.viralScore).toFixed(1)}/10` : "";
-      const hookReason = p.plan?.hookReason || "";
+      const rawViral = Number(p.plan?.viralScore || 0);
+      const viralScore = rawViral
+        ? rawViral > 10
+          ? `Viral ${Math.round(rawViral)}/100`
+          : `Score ${rawViral.toFixed(1)}/10`
+        : "";
+      const peakSecNum = p.plan?.heatmapPeakSec;
+      const peakBadge =
+        peakSecNum != null && Number.isFinite(Number(peakSecNum))
+          ? `Peak ${Math.floor(Number(peakSecNum) / 60)}:${String(
+              Math.round(Number(peakSecNum) % 60)
+            ).padStart(2, "0")}`
+          : "";
+      const hookReason = p.plan?.hookReason || p.plan?.sliceReason || "";
       const matchBadge = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px">Video: ${escapeHtml(
         footageList
       )} · Voice: ${escapeHtml(streamerTitle)}</span>${
         viralScore
           ? `<span style="font-size:11.5px;font-weight:800;color:#78350f;background:#fef3c7;padding:5px 10px;border-radius:10px">${escapeHtml(
               viralScore
+            )}</span>`
+          : ""
+      }${
+        peakBadge
+          ? `<span style="font-size:11.5px;font-weight:700;color:#1e3a8a;background:#dbeafe;padding:5px 10px;border-radius:10px">${escapeHtml(
+              peakBadge
             )}</span>`
           : ""
       }</div>${
@@ -945,6 +969,31 @@ function renderProposals() {
         </div>
       `;
 
+      const thumbVariants =
+        Array.isArray(p.plan?.thumbVariants) && p.plan.thumbVariants.length > 0
+          ? p.plan.thumbVariants
+          : cCfg.enabled
+            ? [
+                { id: "saturday-2d", label: "Cover A (Vibrant)" },
+                { id: "comic-book", label: "Cover B (Comic)" },
+              ]
+            : [
+                { id: "sunset-3d-gold", label: "Cover A (Poster)" },
+                { id: "blockbuster-impact", label: "Cover B (High Contrast)" },
+              ];
+      const selectedThumbStyle = state.proposalThumbOverrides[p.id] || thumbVariants[0]?.id || "";
+      const thumbPickerHtml = `<div class="field-wrap">
+        <label>Cover Style (A/B)</label>
+        <div class="streamer-chips">
+          ${thumbVariants
+            .map((v) => {
+              const isSel = selectedThumbStyle === v.id;
+              return `<button type="button" class="streamer-chip prop-thumb-chip${isSel ? " selected" : ""}" data-id="${escapeHtml(p.id)}" data-style="${escapeHtml(v.id)}">${escapeHtml(v.label)}</button>`;
+            })
+            .join("")}
+        </div>
+      </div>`;
+
       return `
         <article class="prop-card${cCfg.enabled ? " cartoon-active" : ""}" data-prop-id="${escapeHtml(p.id)}">
           <div class="prop-media ${isSplit ? "split" : ""}">
@@ -959,6 +1008,7 @@ function renderProposals() {
             ${matchBadge}
             <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap">${links.join("")}</div>
             ${durationHtml}
+            ${thumbPickerHtml}
             <div class="field-wrap">
               <label>Title</label>
               <input class="prop-title" type="text" maxlength="98" value="${escapeHtml(
@@ -1059,6 +1109,15 @@ function renderProposals() {
         enabled: true,
         [field]: val,
       };
+      renderProposals();
+    })
+  );
+  container.querySelectorAll(".prop-thumb-chip").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const propId = btn.dataset.id;
+      const styleId = btn.dataset.style || "";
+      if (!propId) return;
+      state.proposalThumbOverrides[propId] = styleId;
       renderProposals();
     })
   );
@@ -1744,6 +1803,8 @@ async function dispatchProposalJob(proposalId) {
   const durVal = card?.querySelector(".prop-dur-chips")?.dataset?.selectedDur || "";
   const cCfg = prop ? getProposalCartoonConfig(prop) : null;
   const isCartoon = Boolean(cCfg?.enabled);
+  const selectedThumbStyle = state.proposalThumbOverrides[proposalId] || "";
+  const loopEnabled = Boolean(state.seamlessLoop || state.cartoonSeamlessLoop);
 
   await triggerWorkflow({
     action: "publish-proposal",
@@ -1753,6 +1814,8 @@ async function dispatchProposalJob(proposalId) {
     override_title: titleVal.slice(0, 98),
     override_thumb_headline: thumbVal.slice(0, 48),
     override_vo: voVal.slice(0, 400),
+    ...(selectedThumbStyle ? { override_thumb_style: selectedThumbStyle } : {}),
+    ...(loopEnabled ? { seamless_loop: "true" } : {}),
     ...(durVal ? { override_duration: String(durVal) } : {}),
     ...(isCartoon
       ? {
@@ -2442,6 +2505,30 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     state.cartoonCustomBg = e.target.value;
   });
 
+  document.querySelectorAll("#createClipCountChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#createClipCountChips .streamer-chip").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.createClipCount = btn.dataset.clipcount || "1";
+    });
+  });
+
+  document.querySelectorAll("#cartoonClipCountChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cartoonClipCountChips .streamer-chip").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.cartoonClipCount = btn.dataset.cclipcount || "1";
+    });
+  });
+
+  document.getElementById("createSeamlessLoopChk")?.addEventListener("change", (e) => {
+    state.seamlessLoop = Boolean(e.target.checked);
+  });
+
+  document.getElementById("cartoonSeamlessLoopChk")?.addEventListener("change", (e) => {
+    state.cartoonSeamlessLoop = Boolean(e.target.checked);
+  });
+
   async function launchCartoonWorkflow(actionType, triggerBtn) {
     if (triggerBtn) triggerBtn.disabled = true;
     const streamerInput = getCartoonStreamerInput();
@@ -2449,15 +2536,17 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const cartoonCfg = getCartoonConfigPayload();
     const cartoonTopic = getSelectedCartoonTopic();
     const styleMeta = CARTOON_STYLES.find((s) => s.id === cartoonCfg.style);
+    const clipCount = state.cartoonClipCount === "3" ? "3" : "1";
 
     try {
       const ok = await triggerWorkflow({
         action: actionType,
         format: "cartoon",
-        max_posts: "1",
+        max_posts: clipCount,
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: cartoonTopic,
+        seamless_loop: state.cartoonSeamlessLoop ? "true" : "false",
         cartoon_config: JSON.stringify(cartoonCfg),
       });
       if (ok) {
@@ -2508,14 +2597,16 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const streamerInput = getSelectedStreamerInput();
     const youtubeUrl = state.youtubeUrl.trim();
     const rankingTopic = getSelectedRankingTopic();
+    const clipCount = state.createClipCount === "3" ? "3" : "1";
     try {
       const ok = await triggerWorkflow({
         action: "propose",
         format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
-        max_posts: "1",
+        max_posts: clipCount,
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
+        seamless_loop: state.seamlessLoop ? "true" : "false",
       });
       if (ok) {
         addActiveTrack({
@@ -2555,14 +2646,16 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const streamerInput = getSelectedStreamerInput();
     const youtubeUrl = state.youtubeUrl.trim();
     const rankingTopic = getSelectedRankingTopic();
+    const clipCount = state.createClipCount === "3" ? "3" : "1";
     try {
       const ok = await triggerWorkflow({
         action: "live",
         format: youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat,
-        max_posts: "1",
+        max_posts: clipCount,
         streamer: youtubeUrl ? "" : streamerInput,
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
+        seamless_loop: state.seamlessLoop ? "true" : "false",
       });
       if (ok) {
         addActiveTrack({

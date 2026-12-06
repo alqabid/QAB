@@ -81,6 +81,16 @@ on:
         required: false
         default: ""
         type: string
+      override_thumb_style:
+        description: "Optional Cover A/B poster theme or cartoon style override"
+        required: false
+        default: ""
+        type: string
+      seamless_loop:
+        description: "Enable seamless loop ending bridge (true/false)"
+        required: false
+        default: "false"
+        type: string
 
 permissions:
   contents: write
@@ -113,21 +123,22 @@ jobs:
       - name: Install Linux build & headless Chromium dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg build-essential libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 || true
+          sudo apt-get install -y --no-install-recommends ffmpeg unzip build-essential libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 || true
 
-      - name: Cache Python venv (yt-dlp + edge-tts)
+      - name: Cache Python venv (yt-dlp + edge-tts + open-source AI)
         id: cache-venv
         uses: actions/cache@v4
         with:
           path: automation/.venv
-          key: venv-py312-ytdlp-edgetts-v2-${{ runner.os }}
+          key: venv-py312-ytdlp-edgetts-ai-v3-${{ runner.os }}
 
-      - name: Setup Python venv (yt-dlp + edge-tts)
+      - name: Setup Python venv (yt-dlp + edge-tts + open-source AI)
         if: steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip
           automation/.venv/bin/pip install yt-dlp edge-tts
+          automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow || true
 
       - name: Refresh yt-dlp to latest version
         run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp || true
@@ -141,8 +152,13 @@ jobs:
       - name: Cache cutout segmentation assets
         uses: actions/cache@v4
         with:
-          path: ~/.cache/imgly
-          key: imgly-cutout-v1-${{ runner.os }}
+          path: |
+            ~/.cache/imgly
+            ~/.u2net
+            automation/.rhubarb
+            automation/.kokoro-tts
+            automation/.animegan-models
+          key: qab-models-v2-${{ runner.os }}
 
       - name: Install Node dependencies
         working-directory: automation
@@ -161,6 +177,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -168,6 +186,7 @@ jobs:
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
+          KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
@@ -180,6 +199,8 @@ jobs:
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
           OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
+          OVERRIDE_THUMB_STYLE: ${{ inputs.override_thumb_style || '' }}
+          SEAMLESS_LOOP: ${{ inputs.seamless_loop || 'false' }}
         run: |
           set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
@@ -224,6 +245,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -231,6 +254,7 @@ jobs:
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
+          KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
@@ -243,6 +267,8 @@ jobs:
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
           OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
+          OVERRIDE_THUMB_STYLE: ${{ inputs.override_thumb_style || '' }}
+          SEAMLESS_LOOP: ${{ inputs.seamless_loop || 'false' }}
         run: |
           set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
@@ -286,6 +312,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -293,6 +321,7 @@ jobs:
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
+          KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
@@ -305,6 +334,8 @@ jobs:
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
           OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
+          OVERRIDE_THUMB_STYLE: ${{ inputs.override_thumb_style || '' }}
+          SEAMLESS_LOOP: ${{ inputs.seamless_loop || 'false' }}
         run: |
           ACTION="${{ inputs.action || 'propose' }}"
           echo "Resuming QAB Engine after Self-Heal (Attempt 2) | action=$ACTION | proposal_id=$PROPOSAL_ID"
