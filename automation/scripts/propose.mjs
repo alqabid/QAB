@@ -196,49 +196,55 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag) {
     recordSkip("SKIPPED_DOWNLOAD_ERROR");
     return null;
   }
-  const volume = await measureAudioVolume(rawPath);
+  try {
+    const volume = await measureAudioVolume(rawPath);
 
-  if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
-    console.warn(`[PROPOSE] Skipping muted clip "${candidate.title}" (${volume.maxVolumeDb} dB).`);
-    recordSkip("SKIPPED_MUTED");
-    return null;
-  }
+    if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
+      console.warn(`[PROPOSE] Skipping muted clip "${candidate.title}" (${volume.maxVolumeDb} dB).`);
+      recordSkip("SKIPPED_MUTED");
+      return null;
+    }
 
-  const compatPath = await ensureH264Compatible(
-    rawPath,
-    path.join(workDir, "compat-clip.mp4")
-  );
-  const mediaInfo = await probeMedia(compatPath);
-  const durationSec = Math.max(4, mediaInfo.durationSec || 12);
-  const transcript = await transcribeClip(compatPath, workDir);
+    const compatPath = await ensureH264Compatible(
+      rawPath,
+      path.join(workDir, "compat-clip.mp4")
+    );
+    const mediaInfo = await probeMedia(compatPath);
+    const durationSec = Math.max(4, mediaInfo.durationSec || 12);
+    const transcript = await transcribeClip(compatPath, workDir);
 
-  if (!isDemo) {
-    const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
-    if (!fillerCheck.ok) {
-      console.warn(`[PROPOSE] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`);
+    if (!isDemo) {
+      const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
+      if (!fillerCheck.ok) {
+        console.warn(`[PROPOSE] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`);
+        recordSkip("SKIPPED_LOW_INTEREST");
+        return null;
+      }
+    } else if (transcript.words.length < 4) {
+      console.warn(`[PROPOSE] Skipping demo clip with <4 words ("${candidate.title}").`);
+      return null;
+    }
+
+    const zoomPulses = await detectAudioZoomPulses(compatPath, 30);
+    const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
+
+    if (!isDemo && curation.interestScore < 6) {
+      console.warn(
+        `[PROPOSE] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
+      );
       recordSkip("SKIPPED_LOW_INTEREST");
       return null;
     }
-  } else if (transcript.words.length < 4) {
-    console.warn(`[PROPOSE] Skipping demo clip with <4 words ("${candidate.title}").`);
-    return null;
-  }
 
-  const zoomPulses = await detectAudioZoomPulses(compatPath, 30);
-  const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
-
-  if (!isDemo && curation.interestScore < 6) {
-    console.warn(
-      `[PROPOSE] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
+    console.log(
+      `[CURATE] Accepted "${candidate.title}" (${candidate.streamerName}) | vibe=${curation.vibeCategory} | score=${curation.interestScore}/10 | cuts=${curation.highlightWindows.length}`
     );
-    recordSkip("SKIPPED_LOW_INTEREST");
+    return { candidate, transcript, volume, workDir, durationSec, zoomPulses, curation };
+  } catch (err) {
+    console.warn(`[PROPOSE] Skipping clip "${candidate.title}" due to processing error: ${err.message}`);
+    recordSkip("SKIPPED_PROCESS_ERROR");
     return null;
   }
-
-  console.log(
-    `[CURATE] Accepted "${candidate.title}" (${candidate.streamerName}) | vibe=${curation.vibeCategory} | score=${curation.interestScore}/10 | cuts=${curation.highlightWindows.length}`
-  );
-  return { candidate, transcript, volume, workDir, durationSec, zoomPulses, curation };
 }
 
 function makeProposalId() {
@@ -432,7 +438,12 @@ async function main() {
       }
       if (batch.length === 0) return [];
       const results = await Promise.all(
-        batch.map(({ cand, tag }) => verifyAudibleCandidate(cand, tempRoot, tag))
+        batch.map(({ cand, tag }) =>
+          verifyAudibleCandidate(cand, tempRoot, tag).catch((err) => {
+            console.warn(`[PROPOSE] Candidate verification skipped (${err.message})`);
+            return null;
+          })
+        )
       );
       const passed = results.filter(Boolean);
       verifiedPool.push(...passed);

@@ -340,77 +340,83 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
     return null;
   }
 
-  const volume = await measureAudioVolume(rawClipPath);
-  console.log(
-    `[AUTOPILOT] Audio check: hasAudio=${volume.hasAudio}, mean=${volume.meanVolumeDb} dB, max=${volume.maxVolumeDb} dB`
-  );
-  if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
-    console.warn(
-      `[AUTOPILOT] Skipping muted/silent clip "${candidate.title}" (${volume.maxVolumeDb} dB).`
+  try {
+    const volume = await measureAudioVolume(rawClipPath);
+    console.log(
+      `[AUTOPILOT] Audio check: hasAudio=${volume.hasAudio}, mean=${volume.meanVolumeDb} dB, max=${volume.maxVolumeDb} dB`
     );
-    recordSkip("SKIPPED_MUTED");
-    return null;
-  }
-
-  const compatPath = await ensureH264Compatible(
-    rawClipPath,
-    path.join(clipWorkDir, "compat-clip.mp4")
-  );
-
-  console.log("[AUTOPILOT] Running local Whisper transcription + audio peak detection...");
-  const transcript = await transcribeClip(compatPath, clipWorkDir);
-  console.log(`[AUTOPILOT] Whisper detected ${transcript.words.length} spoken words.`);
-
-  const mediaInfo = await probeMedia(compatPath);
-  const durationSec = Math.max(4, mediaInfo.durationSec || 10);
-
-  if (!isDemo && !skipInterestFilter) {
-    const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
-    if (!fillerCheck.ok) {
+    if (!volume.hasAudio || volume.maxVolumeDb < -35 || volume.meanVolumeDb < -55) {
       console.warn(
-        `[AUTOPILOT] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`
+        `[AUTOPILOT] Skipping muted/silent clip "${candidate.title}" (${volume.maxVolumeDb} dB).`
+      );
+      recordSkip("SKIPPED_MUTED");
+      return null;
+    }
+
+    const compatPath = await ensureH264Compatible(
+      rawClipPath,
+      path.join(clipWorkDir, "compat-clip.mp4")
+    );
+
+    console.log("[AUTOPILOT] Running local Whisper transcription + audio peak detection...");
+    const transcript = await transcribeClip(compatPath, clipWorkDir);
+    console.log(`[AUTOPILOT] Whisper detected ${transcript.words.length} spoken words.`);
+
+    const mediaInfo = await probeMedia(compatPath);
+    const durationSec = Math.max(4, mediaInfo.durationSec || 10);
+
+    if (!isDemo && !skipInterestFilter) {
+      const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);
+      if (!fillerCheck.ok) {
+        console.warn(
+          `[AUTOPILOT] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`
+        );
+        recordSkip("SKIPPED_LOW_INTEREST");
+        return null;
+      }
+    } else if (transcript.words.length < 4) {
+      console.warn(
+        `[AUTOPILOT] Skipping clip with <4 spoken words for subtitles ("${candidate.title}").`
+      );
+      recordSkip("SKIPPED_NO_SPEECH");
+      return null;
+    }
+
+    const zoomPulses = await detectAudioZoomPulses(compatPath, FPS);
+    const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
+
+    if (!isDemo && !skipInterestFilter && curation.interestScore < 6) {
+      console.warn(
+        `[AUTOPILOT] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
       );
       recordSkip("SKIPPED_LOW_INTEREST");
       return null;
     }
-  } else if (transcript.words.length < 4) {
-    console.warn(
-      `[AUTOPILOT] Skipping clip with <4 spoken words for subtitles ("${candidate.title}").`
+
+    const streamLayout = await detectStreamLayout(compatPath, candidate, clipWorkDir);
+    const enrichedCandidate =
+      streamLayout.gameName && !candidate.gameName
+        ? { ...candidate, gameName: streamLayout.gameName }
+        : candidate;
+    console.log(
+      `[LAYOUT] Detected streamType=${streamLayout.streamType} -> layout=${streamLayout.recommendedLayout}${streamLayout.facecamBox ? ` | facecam=${JSON.stringify(streamLayout.facecamBox)}` : ""}${enrichedCandidate.gameName ? ` | game="${enrichedCandidate.gameName}"` : ""}`
     );
-    recordSkip("SKIPPED_NO_SPEECH");
+
+    return {
+      candidate: enrichedCandidate,
+      compatPath,
+      transcript,
+      volume,
+      durationSec,
+      zoomPulses,
+      curation,
+      streamLayout,
+    };
+  } catch (err) {
+    console.warn(`[AUTOPILOT] Skipping clip "${candidate.title}" due to processing error: ${err.message}`);
+    recordSkip("SKIPPED_PROCESS_ERROR");
     return null;
   }
-
-  const zoomPulses = await detectAudioZoomPulses(compatPath, FPS);
-  const curation = await analyzeClipWithAI(candidate, transcript, durationSec, zoomPulses);
-
-  if (!isDemo && !skipInterestFilter && curation.interestScore < 6) {
-    console.warn(
-      `[AUTOPILOT] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
-    );
-    recordSkip("SKIPPED_LOW_INTEREST");
-    return null;
-  }
-
-  const streamLayout = await detectStreamLayout(compatPath, candidate, clipWorkDir);
-  const enrichedCandidate =
-    streamLayout.gameName && !candidate.gameName
-      ? { ...candidate, gameName: streamLayout.gameName }
-      : candidate;
-  console.log(
-    `[LAYOUT] Detected streamType=${streamLayout.streamType} -> layout=${streamLayout.recommendedLayout}${streamLayout.facecamBox ? ` | facecam=${JSON.stringify(streamLayout.facecamBox)}` : ""}${enrichedCandidate.gameName ? ` | game="${enrichedCandidate.gameName}"` : ""}`
-  );
-
-  return {
-    candidate: enrichedCandidate,
-    compatPath,
-    transcript,
-    volume,
-    durationSec,
-    zoomPulses,
-    curation,
-    streamLayout,
-  };
 }
 
 async function prepareBrollClip(candidate, workDir, tag = "broll") {
@@ -1136,9 +1142,21 @@ async function buildJobFromProposal(proposal, tempRoot) {
         `No authentic footage found for ${proposal.candidate.streamerName} on news proposal ${proposal.id}`
       );
     }
-    const preparedBroll = await Promise.all(
-      brollSources.slice(0, 2).map((src, i) => prepareBrollClip(src, tempRoot, `prop-broll-${i}`))
-    );
+    const preparedBroll = (
+      await Promise.all(
+        brollSources.slice(0, 2).map((src, i) =>
+          prepareBrollClip(src, tempRoot, `prop-broll-${i}`).catch((err) => {
+            console.warn(`[AUTOPILOT] B-roll clip skipped (${err.message})`);
+            return null;
+          })
+        )
+      )
+    ).filter(Boolean);
+    if (preparedBroll.length === 0) {
+      throw new Error(
+        `No authentic footage could be processed for ${proposal.candidate.streamerName} on news proposal ${proposal.id}`
+      );
+    }
     return buildNewsJob(proposal.candidate, preparedBroll, tempRoot, mergedPlan);
   }
 
@@ -1152,6 +1170,9 @@ async function buildJobFromProposal(proposal, tempRoot) {
         sources.map((src, i) =>
           prepareAudibleClip(src, tempRoot, `prop-rank-${i}`, {
             skipInterestFilter: true,
+          }).catch((err) => {
+            console.warn(`[AUTOPILOT] Ranking clip skipped (${err.message})`);
+            return null;
           })
         )
       )
@@ -1169,10 +1190,16 @@ async function buildJobFromProposal(proposal, tempRoot) {
     const [prepA, prepB] = await Promise.all([
       prepareAudibleClip(proposal.candidate, tempRoot, "prop-a", {
         skipInterestFilter: true,
+      }).catch((err) => {
+        console.warn(`[AUTOPILOT] Comparison clip A skipped (${err.message})`);
+        return null;
       }),
       proposal.secondaryCandidate
         ? prepareAudibleClip(proposal.secondaryCandidate, tempRoot, "prop-b", {
             skipInterestFilter: true,
+          }).catch((err) => {
+            console.warn(`[AUTOPILOT] Comparison clip B skipped (${err.message})`);
+            return null;
           })
         : Promise.resolve(null),
     ]);
@@ -1382,7 +1409,12 @@ async function main() {
             }
             if (batch.length === 0) break;
             const res = await Promise.all(
-              batch.map((cand) => prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`))
+              batch.map((cand) =>
+                prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`).catch((err) => {
+                  console.warn(`[AUTOPILOT] Ranking candidate skipped (${err.message})`);
+                  return null;
+                })
+              )
             );
             for (const p of res) {
               if (p) preparedPool.push(p);
