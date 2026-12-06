@@ -1,5 +1,134 @@
 [
   {
+    "id": "prop_mxcb5j6c_1317",
+    "createdAt": "2026-12-06T20:42:35.221Z",
+    "status": "PENDING",
+    "format": "cartoon",
+    "cartoonConfig": {
+      "enabled": true,
+      "style": "saturday-2d",
+      "bg": "match-video",
+      "cast": "likeness",
+      "customCharacter": "",
+      "customBg": ""
+    },
+    "vibeCategory": "comedy",
+    "streamerName": "Kai Cenat Live",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat Live"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:tOmX30phgNI:slice0_1165",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=tOmX30phgNI",
+      "videoId": "tOmX30phgNI",
+      "vodOffset": 1165,
+      "sectionStartSec": 1165,
+      "sectionEndSec": 1210,
+      "totalDurationSec": 1453,
+      "titleKey": "kai-cenat-live::i-brought-tota-states-0",
+      "streamerName": "Kai Cenat Live",
+      "streamerHandle": "@KAICENATLIVE",
+      "platform": "YOUTUBE",
+      "title": "I Brought Tota To The States...",
+      "viewCount": 4707568,
+      "durationSec": 45,
+      "thumbnailUrl": "https://i.ytimg.com/vi/tOmX30phgNI/maxresdefault.jpg",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "Kai tries to teach Tota the English alphabet from the top, leading to hilarious ",
+      "heatmapScore": 0.738117826318416,
+      "heatmapPeakSec": 1188,
+      "videoDescription": "I Brought Tota To The States...\nFOLLOW ME ON TWITCH: https://www.twitch.tv/kaicenat\n\n 🔴Follow My Socials:\nMain Channel: https://youtube.com/c/KaiCenat\nTwitter : https://twitter.com/KaiCenat\nInstagram: https://www.instagram.com/kaicenat\n#KaiCenat #KaiCenatLive #KaiCenatStream"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat tries teaching Tota the alphabet 😂 #shorts",
+      "hookHeadline": "KAI CENAT TEACHES THE ALPHABET",
+      "thumbKicker": "KAI CENAT LIVE",
+      "thumbHeadline": "ALPHABET TEST FAIL",
+      "thumbPill": "WATCH TOTA TRY",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting illuminating Kai Cenat leaning forward with animated hand gestures in front of a warm streaming desk setup.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT LIVE",
+        "mainTitle": "ABC TEST",
+        "bottomLine": "TRYING HIS BEST",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat sitting in an oversized graphic hoodie reacting with disbelief and encouragement across a high-end streaming desk with moody neon rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 2.2,
+          "endSec": 29.8,
+          "reason": "wild alphabet recitation failure"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Kai Cenat really thought this lesson would be easy.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": 1188,
+      "sliceReason": "Kai tries to teach Tota the English alphabet from the top, leading to hilarious ",
+      "thumbVariants": [
+        {
+          "id": "saturday-2d",
+          "label": "Cover A (Vibrant Cartoon)",
+          "posterTheme": "saturday-2d",
+          "headline": "ALPHABET TEST FAIL"
+        },
+        {
+          "id": "comic-book",
+          "label": "Cover B (Comic Halftone)",
+          "posterTheme": "comic-book",
+          "headline": "ALPHABET TEST FAIL"
+        }
+      ],
+      "hookReason": "Viewers love wholesome and chaotic language barriers and stick around to hear how Tota recites the alphabet.",
+      "youtubeDescription": "Kai Cenat patiently helps Tota recite the English alphabet on stream. Credit: @KAICENATLIVE on YouTube #kaicenat #shorts #funny #streamer #kai"
+    }
+  },
+  {
     "id": "prop_mxc8ghbc_4783",
     "createdAt": "2026-12-06T19:27:07.176Z",
     "status": "PUBLISHED",
