@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-05T23:51:56.466Z",
+  "updatedAt": "2026-12-06T05:56:47.954Z",
   "totalVideos": 23,
-  "totalViews": 1695,
-  "avgViews": 74,
+  "totalViews": 1773,
+  "avgViews": 77,
   "topFormats": [
     {
       "name": "clip",
       "count": 13,
-      "totalViews": 1516,
-      "avgViews": 117,
+      "totalViews": 1557,
+      "avgViews": 120,
       "avgLikes": 2
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 148,
-      "avgViews": 25,
+      "totalViews": 182,
+      "avgViews": 30,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 3,
-      "totalViews": 27,
-      "avgViews": 9,
+      "totalViews": 30,
+      "avgViews": 10,
       "avgLikes": 1
     },
     {
@@ -37,8 +37,8 @@
     {
       "name": "@qabid1",
       "count": 23,
-      "totalViews": 1695,
-      "avgViews": 74,
+      "totalViews": 1773,
+      "avgViews": 77,
       "avgLikes": 1
     }
   ],
@@ -49,7 +49,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 1375,
+      "views": 1405,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -60,8 +60,8 @@
       "url": "https://www.youtube.com/shorts/Or2OaI5135k",
       "format": "comparison",
       "streamer": "@qabid1",
-      "views": 92,
-      "likes": 3,
+      "views": 122,
+      "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-05T00:54:34Z"
     },
@@ -71,21 +71,10 @@
       "url": "https://www.youtube.com/shorts/PFYFN196cBo",
       "format": "clip",
       "streamer": "@qabid1",
-      "views": 32,
+      "views": 37,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-04T17:11:38Z"
-    },
-    {
-      "videoId": "XiX5Yq5PEk8",
-      "title": "another robber 🤯😂 #shorts",
-      "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
-      "format": "clip",
-      "streamer": "@qabid1",
-      "views": 17,
-      "likes": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-04T15:29:56Z"
     },
     {
       "videoId": "8i5bTvTbU0g",
@@ -93,11 +82,22 @@
       "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
       "format": "comparison",
       "streamer": "@qabid1",
-      "views": 16,
+      "views": 19,
       "likes": 1,
       "comments": 0,
       "publishedAt": "2026-12-05T08:59:55Z"
+    },
+    {
+      "videoId": "GD9YyI0NMws",
+      "title": "Seafood boilreddit 🤯 #shorts",
+      "url": "https://www.youtube.com/shorts/GD9YyI0NMws",
+      "format": "clip",
+      "streamer": "@qabid1",
+      "views": 19,
+      "likes": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-05T16:19:12Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (117 avg views across 13 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1375 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (120 avg views across 13 Short(s)). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1405 views)."
 }
