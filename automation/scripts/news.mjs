@@ -18,7 +18,7 @@ const STREAMER_ALIASES = {
   tota: ["tota", "totamc"],
   n3on: ["n3on", "neon"],
   tylil: ["tylil"],
-  shank: ["shank"],
+  shank: ["shankcomics", "shank comics", "shank"],
 };
 
 function decodeHtmlEntities(str) {
