@@ -6,6 +6,8 @@ import { ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
 import { getGeminiImageModels, getGeminiTextModels } from "./lib/gemini.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 
+let geminiImageQuotaExhausted = false;
+
 export const CARTOON_STYLES = {
   "pixar-3d": {
     id: "pixar-3d",
@@ -667,7 +669,7 @@ async function generateAiImage({
 
   // 3. Gemini native image generation
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  if (geminiKey) {
+  if (geminiKey && !geminiImageQuotaExhausted) {
     const models = await getGeminiImageModels(geminiKey);
     const ai = new GoogleGenAI({ apiKey: geminiKey });
     const parts = [{ text: prompt }];
@@ -679,7 +681,10 @@ async function generateAiImage({
         },
       });
     }
+    let quotaErrors = 0;
+    let totalErrors = 0;
     for (const modelName of models) {
+      if (geminiImageQuotaExhausted) break;
       try {
         const response = await ai.models.generateContent({
           model: modelName,
@@ -697,9 +702,19 @@ async function generateAiImage({
           }
         }
       } catch (err) {
+        totalErrors++;
         const msg = String(err?.message || err);
+        if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
+          quotaErrors++;
+        }
         console.warn(`[CARTOON] ${modelName} skipped:`, msg.slice(0, 120));
       }
+    }
+    if (models.length > 0 && quotaErrors > 0 && quotaErrors === totalErrors && !geminiImageQuotaExhausted) {
+      geminiImageQuotaExhausted = true;
+      console.warn(
+        "[CARTOON] Gemini image generation returned 429 (free-tier image quota is 0). Falling back to local toon styling — add FAL_KEY, OPENAI_API_KEY, or enable Gemini billing in GitHub Secrets for full AI 3D Pixar character renders."
+      );
     }
   }
 

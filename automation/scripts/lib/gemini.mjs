@@ -77,7 +77,7 @@ export async function getGeminiTextModels(apiKey, { preferVision = false } = {})
 export async function getGeminiImageModels(apiKey) {
   const envOverride = process.env.GEMINI_IMAGE_MODEL?.trim();
   const staticFallbacks = [
-    "gemini-3.5-flash-image",
+    "gemini-3.1-flash-image-preview",
     "gemini-3-pro-image-preview",
     "gemini-2.5-flash-image",
   ];

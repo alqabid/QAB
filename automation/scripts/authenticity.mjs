@@ -96,7 +96,19 @@ export function normalizeStreamerKey(name) {
   if (!raw) return "";
   const kebab = toKebab(raw);
   const compact = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return ALIAS_TO_KEY.get(kebab) || ALIAS_TO_KEY.get(compact) || kebab;
+  const direct = ALIAS_TO_KEY.get(kebab) || ALIAS_TO_KEY.get(compact);
+  if (direct) return direct;
+  const stripped = raw
+    .replace(/\b(?:live|clips|vods|tv|official|shorts|highlights|extra|gaming|streams?)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (stripped && stripped.toLowerCase() !== raw.toLowerCase()) {
+    const sKebab = toKebab(stripped);
+    const sCompact = stripped.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const strippedHit = ALIAS_TO_KEY.get(sKebab) || ALIAS_TO_KEY.get(sCompact);
+    if (strippedHit) return strippedHit;
+  }
+  return kebab;
 }
 
 export function isSameStreamer(nameA, nameB) {
@@ -157,7 +169,12 @@ export function validateDirectionAuthenticity({
   const allowedKeys = new Set(
     allowedStreamers.map((s) => normalizeStreamerKey(s)).filter(Boolean)
   );
-  // Also allow roster names genuinely spoken or titled inside the source material itself
+  // Also allow roster names mentioned inside channel names (e.g. "Kai Cenat Live") or source material
+  for (const s of allowedStreamers) {
+    for (const k of findMentionedRosterStreamers(s)) {
+      allowedKeys.add(k);
+    }
+  }
   for (const k of findMentionedRosterStreamers(sourceText)) {
     allowedKeys.add(k);
   }
