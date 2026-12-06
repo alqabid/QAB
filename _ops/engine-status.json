@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
+  "state": "healthy",
   "action": "propose",
   "proposalId": "",
-  "runNumber": 89,
-  "runId": 47666374145,
-  "attempt": 1,
+  "runNumber": 90,
+  "runId": 47676252440,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "credentials",
-  "errorSummary": "ReferenceError: vA is not defined",
-  "diagnosis": "ReferenceError: vA is not defined",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T15:25:35.461Z"
+  "updatedAt": "2026-12-06T17:08:39.636Z"
 }
