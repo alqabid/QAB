@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-06T19:17:11.783Z",
-  "totalVideos": 34,
-  "totalViews": 1825,
-  "avgViews": 54,
+  "updatedAt": "2026-12-06T20:30:11.812Z",
+  "totalVideos": 35,
+  "totalViews": 1796,
+  "avgViews": 51,
   "topFormats": [
     {
       "name": "clip",
       "count": 19,
-      "totalViews": 1583,
-      "avgViews": 83,
+      "totalViews": 1563,
+      "avgViews": 82,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 181,
-      "avgViews": 30,
+      "totalViews": 169,
+      "avgViews": 28,
       "avgLikes": 1
     },
     {
       "name": "news",
       "count": 5,
-      "totalViews": 45,
+      "totalViews": 46,
       "avgViews": 9,
       "avgLikes": 1
     },
     {
-      "name": "ranking",
-      "count": 3,
-      "totalViews": 12,
-      "avgViews": 4,
+      "name": "cartoon",
+      "count": 2,
+      "totalViews": 9,
+      "avgViews": 5,
       "avgLikes": 0
     },
     {
-      "name": "cartoon",
-      "count": 1,
-      "totalViews": 4,
-      "avgViews": 4,
+      "name": "ranking",
+      "count": 3,
+      "totalViews": 9,
+      "avgViews": 3,
       "avgLikes": 0
     }
   ],
@@ -44,15 +44,15 @@
     {
       "name": "Rakai",
       "count": 6,
-      "totalViews": 1473,
-      "avgViews": 246,
+      "totalViews": 1467,
+      "avgViews": 245,
       "avgLikes": 2
     },
     {
       "name": "Rakai vs Kai Cenat",
       "count": 2,
-      "totalViews": 143,
-      "avgViews": 72,
+      "totalViews": 135,
+      "avgViews": 68,
       "avgLikes": 2
     },
     {
@@ -63,25 +63,25 @@
       "avgLikes": 1
     },
     {
-      "name": "Duke Dennis",
-      "count": 2,
-      "totalViews": 28,
-      "avgViews": 14,
-      "avgLikes": 1
-    },
-    {
-      "name": "Kai Cenat vs IShowSpeed",
-      "count": 2,
-      "totalViews": 18,
-      "avgViews": 9,
-      "avgLikes": 1
-    },
-    {
       "name": "IShowSpeed",
       "count": 3,
-      "totalViews": 28,
-      "avgViews": 9,
+      "totalViews": 29,
+      "avgViews": 10,
       "avgLikes": 1
+    },
+    {
+      "name": "Duke Dennis",
+      "count": 2,
+      "totalViews": 19,
+      "avgViews": 10,
+      "avgLikes": 1
+    },
+    {
+      "name": "Ray",
+      "count": 2,
+      "totalViews": 17,
+      "avgViews": 9,
+      "avgLikes": 0
     }
   ],
   "topVideos": [
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/Or2OaI5135k",
       "format": "comparison",
       "streamer": "Rakai vs Kai Cenat",
-      "views": 130,
+      "views": 122,
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-05T00:54:34Z"
@@ -119,17 +119,6 @@
       "publishedAt": "2026-12-04T17:11:38Z"
     },
     {
-      "videoId": "GD9YyI0NMws",
-      "title": "Seafood boilreddit 🤯 #shorts",
-      "url": "https://www.youtube.com/shorts/GD9YyI0NMws",
-      "format": "clip",
-      "streamer": "Duke Dennis",
-      "views": 24,
-      "likes": 1,
-      "comments": 0,
-      "publishedAt": "2026-12-05T16:19:12Z"
-    },
-    {
       "videoId": "XiX5Yq5PEk8",
       "title": "another robber 🤯😂 #shorts",
       "url": "https://www.youtube.com/shorts/XiX5Yq5PEk8",
@@ -139,7 +128,18 @@
       "likes": 2,
       "comments": 0,
       "publishedAt": "2026-12-04T15:29:56Z"
+    },
+    {
+      "videoId": "8i5bTvTbU0g",
+      "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
+      "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
+      "format": "comparison",
+      "streamer": "Rakai vs IShowSpeed",
+      "views": 16,
+      "likes": 1,
+      "comments": 0,
+      "publishedAt": "2026-12-05T08:59:55Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (83 avg views across 19 Short(s)). Top-performing creator is Rakai (246 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (82 avg views across 19 Short(s)). Top-performing creator is Rakai (245 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1428 views)."
 }
