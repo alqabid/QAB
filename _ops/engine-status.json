@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "propose",
-  "proposalId": "",
-  "runNumber": 97,
-  "runId": 47684970955,
-  "attempt": 0,
+  "state": "healing",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxc6ktc2_9582",
+  "runNumber": 98,
+  "runId": 47686145265,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
+  "category": "diagnosing",
+  "errorSummary": "Error: Authenticity check blocked CARTOON: Generated text references unrelated streamer(s): kai-cenat",
+  "diagnosis": "Issue detected. Inspecting stack trace and preparing an automatic fix…",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T18:34:30.148Z"
+  "updatedAt": "2026-12-06T18:43:18.754Z"
 }
