@@ -991,7 +991,7 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
     whooshFrames.push(cursor);
   }
 
-  const perClipMaxSec = Math.max(10, Math.floor((54 - cursor / FPS) / count));
+  const perClipMaxSec = Math.max(5, Math.min(8, Math.floor((26 - cursor / FPS) / count)));
   const rankingItems =
     planOverrides?.rankingItems ||
     rankedPrepared

@@ -536,88 +536,132 @@ export const QabShort: React.FC<ShortJobProps> = ({
       ) : null}
 
       {rankingItems.length > 0 ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 96,
-            left: 34,
-            display: "flex",
-            flexDirection: "column",
-            gap: 8,
-            zIndex: 40,
-            pointerEvents: "none",
-            maxWidth: 460,
-          }}
-        >
+        <>
+          {/* Polar Ranks-inspired top header */}
           <div
             style={{
-              backgroundColor: "#EF1A1A",
-              color: "#FFFFFF",
-              padding: "6px 14px",
-              borderRadius: 10,
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontSize: 22,
-              fontWeight: 900,
-              letterSpacing: "0.04em",
-              width: "fit-content",
-              boxShadow: "0 6px 18px rgba(0,0,0,0.65)",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              padding: "68px 36px 28px",
+              background:
+                "linear-gradient(180deg, #000000 0%, rgba(0,0,0,0.92) 70%, rgba(0,0,0,0) 100%)",
+              display: "flex",
+              justifyContent: "center",
+              zIndex: 40,
+              pointerEvents: "none",
             }}
           >
-            {rankingTitle || "TOP 3 RANKING"}
+            <div
+              style={{
+                fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                fontWeight: 900,
+                fontSize: 46,
+                lineHeight: 1.08,
+                textAlign: "center",
+                letterSpacing: "0.01em",
+                textShadow: "0 4px 16px rgba(0,0,0,0.9)",
+                maxWidth: 920,
+              }}
+            >
+              {(rankingTitle || "TOP 3 RANKING")
+                .split(/\s+/)
+                .map((word, idx, arr) => {
+                  const color =
+                    idx === 1
+                      ? "#FACC15"
+                      : idx === arr.length - 1 && arr.length >= 3
+                        ? "#38BDF8"
+                        : "#FFFFFF";
+                  return (
+                    <span key={`rt-${idx}`} style={{ color, marginRight: 10 }}>
+                      {word}
+                    </span>
+                  );
+                })}
+            </div>
           </div>
-          {rankingItems.map((item) => {
-            const isCurrent = currentRank === item.rank;
-            const isRevealed = currentRank !== null && currentRank <= item.rank;
-            return (
-              <div
-                key={`rank-${item.rank}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "6px 12px",
-                  borderRadius: 10,
-                  backgroundColor: isCurrent
-                    ? "rgba(250, 204, 21, 0.95)"
-                    : "rgba(10, 12, 16, 0.78)",
-                  border: isCurrent
-                    ? "2px solid #FFFFFF"
-                    : "1px solid rgba(255,255,255,0.16)",
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.55)",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "'Archivo Black', sans-serif",
-                    fontSize: 22,
-                    fontWeight: 900,
-                    color: isCurrent ? "#090A0D" : "#FACC15",
-                    minWidth: 32,
-                  }}
-                >
-                  #{item.rank}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Montserrat', sans-serif",
-                    fontSize: 19,
-                    fontWeight: 800,
-                    color: isCurrent ? "#090A0D" : "#FFFFFF",
-                    letterSpacing: "0.02em",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    maxWidth: 360,
-                  }}
-                >
-                  {isRevealed ? item.label : "???"}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+
+          {/* Clean outlined countdown numbers on the left (1. Gold, 2. Blue, 3. Red) */}
+          <div
+            style={{
+              position: "absolute",
+              top: 290,
+              left: 34,
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+              zIndex: 40,
+              pointerEvents: "none",
+              maxWidth: 620,
+            }}
+          >
+            {[...rankingItems]
+              .sort((a, b) => a.rank - b.rank)
+              .map((item) => {
+                const isCurrent = currentRank === item.rank;
+                const isRevealed = currentRank !== null && currentRank <= item.rank;
+                const numColor =
+                  item.rank === 1
+                    ? "#FACC15"
+                    : item.rank === 2
+                      ? "#38BDF8"
+                      : item.rank === 3
+                        ? "#EF1A1A"
+                        : "#FFFFFF";
+                return (
+                  <div
+                    key={`rank-${item.rank}`}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      transform: isCurrent ? "scale(1.06)" : "scale(1)",
+                      transformOrigin: "left center",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                        fontSize: 44,
+                        fontWeight: 900,
+                        color: numColor,
+                        WebkitTextStroke: "9px #000000",
+                        paintOrder: "stroke fill",
+                        filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.9))",
+                        minWidth: 52,
+                        lineHeight: 1,
+                      }}
+                    >
+                      {item.rank}.
+                    </span>
+                    {isRevealed ? (
+                      <span
+                        style={{
+                          fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                          fontSize: 30,
+                          fontWeight: 900,
+                          color: isCurrent ? "#FACC15" : "#FFFFFF",
+                          WebkitTextStroke: "7px #000000",
+                          paintOrder: "stroke fill",
+                          filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.9))",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          maxWidth: 520,
+                        }}
+                      >
+                        {item.label}
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })}
+          </div>
+        </>
       ) : null}
-      {rankingItems.length === 0 && hookHeadline && frame < 56 ? (
+      {rankingItems.length === 0 && hookHeadline && frame < 42 ? (
         <div
           style={{
             position: "absolute",
@@ -630,7 +674,7 @@ export const QabShort: React.FC<ShortJobProps> = ({
             gap: 8,
             zIndex: 42,
             pointerEvents: "none",
-            opacity: interpolate(frame, [0, 6, 42, 56], [0, 1, 1, 0], {
+            opacity: interpolate(frame, [0, 5, 30, 42], [0, 1, 1, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
