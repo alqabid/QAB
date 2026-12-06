@@ -2,16 +2,16 @@
   "state": "needs_user_action",
   "action": "propose",
   "proposalId": "",
-  "runNumber": 95,
-  "runId": 47682865869,
+  "runNumber": 96,
+  "runId": 47683940338,
   "attempt": 1,
   "maxAttempts": 2,
-  "category": "ai_error",
-  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/tOmX30phgNI?si=z2PqOobCbtvZ--If\". On GitHub Actions cloud runners, YouTube often requires YOUTUBE_COOKIES in GitHub Secrets.",
-  "diagnosis": "Error: gemini-2.5-flash: ApiError: {\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements.",
+  "category": "credentials",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/tOmX30phgNI?si=obQ67y76QW6z59sC\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets.",
+  "diagnosis": "Error: Could not extract/download clips from \"https://youtu.be/tOmX30phgNI?si=obQ67y76QW6z59sC\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets.",
   "fixSummary": "",
-  "userActionRequired": "Auto-heal AI call failed (Error: gemini-2.5-flash: ApiError: {\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements.). Check GitHub Actions logs for details.",
+  "userActionRequired": "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-06T18:04:38.449Z"
+  "updatedAt": "2026-12-06T18:14:52.185Z"
 }
