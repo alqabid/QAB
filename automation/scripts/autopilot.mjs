@@ -83,6 +83,7 @@ const proposalIdArg = (
 const overrideTitle = (process.env.OVERRIDE_TITLE || "").trim();
 const overrideThumbHeadline = (process.env.OVERRIDE_THUMB_HEADLINE || "").trim();
 const overrideVo = (process.env.OVERRIDE_VO || "").trim();
+const overrideDurationSec = Math.max(0, Math.min(58, Number(process.env.OVERRIDE_DURATION_SEC || 0) || 0));
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
 )
@@ -512,6 +513,13 @@ async function buildClipJob(
     whooshFrames.push(cursorFrame);
   }
 
+  const effectiveTargetSec = Math.max(
+    0,
+    Math.min(58, Number(planOverrides?.targetDurationSec || overrideDurationSec || 0) || 0)
+  );
+  const jobMaxFrames =
+    effectiveTargetSec >= 12 ? Math.min(MAX_SHORT_FRAMES, Math.round(effectiveTargetSec * FPS)) : MAX_SHORT_FRAMES;
+
   const appendHighlightSegments = (
     windows,
     videoRel,
@@ -522,7 +530,7 @@ async function buildClipJob(
   ) => {
     const segLayout = layoutInfo?.recommendedLayout || mainLayout;
     for (let idx = 0; idx < windows.length; idx++) {
-      const remainingFrames = MAX_SHORT_FRAMES - cursorFrame;
+      const remainingFrames = jobMaxFrames - cursorFrame;
       if (remainingFrames < 3 * FPS) break;
       const win = windows[idx];
       const startFrameOffset = Math.round(win.startSec * FPS);
@@ -972,16 +980,15 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
   if (direction.voResult?.filePath && fs.existsSync(direction.voResult.filePath)) {
     mediaFiles["intro-vo.mp3"] = direction.voResult.filePath;
     const introFrames = Math.max(45, Math.ceil((direction.voResult.durationSec + 0.22) * FPS));
-    mediaFiles["intro-bg.mp4"] = lead.compatPath;
     segments.push({
       id: "rank-intro",
       kind: "vo-intro",
       startFrame: 0,
       durationFrames: introFrames,
       layout: "full",
-      videoSrc: `work/${projectId}/intro-bg.mp4`,
+      videoSrc: "",
       videoStartFromFrame: 0,
-      videoVolume: 0.06,
+      videoVolume: 0,
       voSrc: `work/${projectId}/intro-vo.mp3`,
       captions: direction.voResult.captions || [],
       zoomPulses: [],
@@ -991,7 +998,11 @@ async function buildRankingJob(rankedPrepared, tempRoot, planOverrides = null) {
     whooshFrames.push(cursor);
   }
 
-  const perClipMaxSec = Math.max(5, Math.min(8, Math.floor((26 - cursor / FPS) / count)));
+  const targetTotalSec = Math.max(
+    18,
+    Math.min(55, Number(planOverrides?.targetDurationSec || overrideDurationSec || 32) || 32)
+  );
+  const perClipMaxSec = Math.max(5, Math.min(18, Math.floor((targetTotalSec - cursor / FPS) / count)));
   const rankingItems =
     planOverrides?.rankingItems ||
     rankedPrepared
@@ -1104,6 +1115,11 @@ async function buildJobFromProposal(proposal, tempRoot) {
     } else {
       mergedPlan.introVoText = overrideVo;
     }
+  }
+  if (overrideDurationSec > 0) {
+    mergedPlan.targetDurationSec = overrideDurationSec;
+  } else if (proposal.plan?.selectedDurationSec) {
+    mergedPlan.targetDurationSec = Number(proposal.plan.selectedDurationSec);
   }
 
   if (proposal.format === "news") {

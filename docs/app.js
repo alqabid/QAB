@@ -569,6 +569,48 @@ function renderProposals() {
           : ""
       }`;
 
+      const durationOpts =
+        Array.isArray(p.plan?.durationOptions) && p.plan.durationOptions.length > 0
+          ? p.plan.durationOptions
+          : fmt === "ranking"
+            ? [
+                { id: "snappy", label: "22s · Snappy (~7s/clip)", totalSec: 22 },
+                { id: "balanced", label: "32s · Balanced (~10s/clip)", totalSec: 32, recommended: true },
+                { id: "extended", label: "44s · Extended (~14s/clip)", totalSec: 44 },
+              ]
+            : fmt === "comparison"
+              ? [
+                  { id: "snappy", label: "22s · Quick 1v1", totalSec: 22 },
+                  { id: "balanced", label: "32s · Balanced 1v1", totalSec: 32, recommended: true },
+                  { id: "extended", label: "44s · Full 1v1", totalSec: 44 },
+                ]
+              : fmt === "news"
+                ? []
+                : [
+                    { id: "snappy", label: "18s · Snappy", totalSec: 18 },
+                    { id: "balanced", label: "28s · Balanced", totalSec: 28, recommended: true },
+                    { id: "extended", label: "45s · Full Moment", totalSec: 45 },
+                  ];
+      const defaultDur =
+        p.plan?.selectedDurationSec ||
+        durationOpts.find((o) => o.recommended)?.totalSec ||
+        durationOpts[0]?.totalSec ||
+        "";
+      const durationHtml =
+        durationOpts.length > 0
+          ? `<div class="field-wrap">
+              <label>Target Length (pick one)</label>
+              <div class="streamer-chips prop-dur-chips" data-selected-dur="${escapeHtml(String(defaultDur))}">
+                ${durationOpts
+                  .map((o) => {
+                    const isSel = Number(defaultDur) === Number(o.totalSec);
+                    return `<button type="button" class="streamer-chip prop-dur-chip${isSel ? " selected" : ""}" data-dur="${escapeHtml(String(o.totalSec))}">${escapeHtml(o.label)}${o.recommended ? " ★" : ""}</button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
       return `
         <article class="prop-card" data-prop-id="${escapeHtml(p.id)}">
           <div class="prop-media ${isSplit ? "split" : ""}">
@@ -582,6 +624,7 @@ function renderProposals() {
             </div>
             ${matchBadge}
             <div style="display:flex; gap:12px; font-size:12px; flex-wrap:wrap">${links.join("")}</div>
+            ${durationHtml}
             <div class="field-wrap">
               <label>Title</label>
               <input class="prop-title" type="text" maxlength="98" value="${escapeHtml(
@@ -613,6 +656,15 @@ function renderProposals() {
     .join("");
 
   container.innerHTML = `<div class="proposals-grid">${cards}</div>`;
+  container.querySelectorAll(".prop-dur-chip").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const group = btn.closest(".prop-dur-chips");
+      if (!group) return;
+      group.dataset.selectedDur = btn.dataset.dur || "";
+      group.querySelectorAll(".prop-dur-chip").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    })
+  );
   container.querySelectorAll(".approve-btn").forEach((btn) =>
     btn.addEventListener("click", () => handleApproveProposal(btn.dataset.id))
   );
@@ -1179,6 +1231,8 @@ async function handleApproveProposal(proposalId) {
     btn.textContent = "Starting…";
   }
 
+  const durVal = card?.querySelector(".prop-dur-chips")?.dataset?.selectedDur || "";
+
   try {
     await triggerWorkflow({
       action: "publish-proposal",
@@ -1188,6 +1242,7 @@ async function handleApproveProposal(proposalId) {
       override_title: titleVal.slice(0, 98),
       override_thumb_headline: thumbVal.slice(0, 48),
       override_vo: voVal.slice(0, 400),
+      ...(durVal ? { override_duration: String(durVal) } : {}),
     });
 
     saveActiveTrack({

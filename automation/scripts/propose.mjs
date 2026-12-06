@@ -24,6 +24,37 @@ import {
 } from "./lib/curation.mjs";
 import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
 import { syncChannelInsights } from "./analytics-sync.mjs";
+
+function buildDurationOptions(format, clipDurationsSec = []) {
+  const validDurs = clipDurationsSec.filter((d) => Number.isFinite(d) && d > 0);
+  const sumDur = validDurs.reduce((a, b) => a + b, 0);
+  if (format === "ranking") {
+    const count = Math.max(1, validDurs.length || 3);
+    const maxTotal = Math.min(54, Math.max(22, Math.round(sumDur) + 3));
+    const opts = [
+      { id: "snappy", label: "22s · Snappy (~7s/clip)", totalSec: 22, recommended: false },
+      { id: "balanced", label: "32s · Balanced (~10s/clip)", totalSec: Math.min(32, maxTotal), recommended: true },
+      { id: "extended", label: `${Math.min(44, maxTotal)}s · Extended (~14s/clip)`, totalSec: Math.min(44, maxTotal), recommended: false },
+    ];
+    return opts.filter((o, i, arr) => arr.findIndex((x) => x.totalSec === o.totalSec) === i);
+  }
+  if (format === "comparison") {
+    const maxTotal = Math.min(54, Math.max(22, Math.round(sumDur) + 4));
+    const opts = [
+      { id: "snappy", label: "22s · Quick 1v1", totalSec: 22, recommended: false },
+      { id: "balanced", label: "32s · Balanced 1v1", totalSec: Math.min(32, maxTotal), recommended: true },
+      { id: "extended", label: `${Math.min(44, maxTotal)}s · Full 1v1`, totalSec: Math.min(44, maxTotal), recommended: false },
+    ];
+    return opts.filter((o, i, arr) => arr.findIndex((x) => x.totalSec === o.totalSec) === i);
+  }
+  const maxClip = Math.min(54, Math.max(18, Math.round(sumDur || 30)));
+  const opts = [
+    { id: "snappy", label: "18s · Snappy", totalSec: Math.min(18, maxClip), recommended: false },
+    { id: "balanced", label: `${Math.min(28, maxClip)}s · Balanced`, totalSec: Math.min(28, maxClip), recommended: true },
+    { id: "extended", label: `${Math.min(45, maxClip)}s · Full Moment`, totalSec: Math.min(45, maxClip), recommended: false },
+  ];
+  return opts.filter((o, i, arr) => arr.findIndex((x) => x.totalSec === o.totalSec) === i);
+}
 import {
   downloadClipToPath,
   findAuthenticBrollForStreamer,
@@ -483,6 +514,8 @@ async function main() {
               outroVoText: "",
               template: "split",
               needsMusic: false,
+              durationOptions: buildDurationOptions("comparison", [vA.durationSec, vB.durationSec]),
+              selectedDurationSec: 32,
               youtubeDescription: dir.youtubeDescription,
             },
           });
@@ -581,6 +614,8 @@ async function main() {
               newsScript: "",
               template: "split",
               needsMusic: false,
+              durationOptions: buildDurationOptions("comparison", [vA.durationSec, vB.durationSec]),
+              selectedDurationSec: 32,
               youtubeDescription: dir.youtubeDescription,
             },
           });
@@ -673,6 +708,8 @@ async function main() {
               newsScript: "",
               template: "split",
               needsMusic: true,
+              durationOptions: buildDurationOptions("ranking", picked.map((p) => p.durationSec)),
+              selectedDurationSec: 32,
               viralScore: dir.viralScore || 8.4,
               hookReason: dir.hookReason || "",
               youtubeDescription: dir.youtubeDescription,
@@ -762,6 +799,8 @@ async function main() {
               newsScript: "",
               template: dir.template || "split",
               needsMusic: false,
+              durationOptions: buildDurationOptions("clip", [v.durationSec]),
+              selectedDurationSec: Math.min(28, Math.max(18, Math.round(v.durationSec || 28))),
               viralScore: dir.viralScore || 7.8,
               hookReason: dir.hookReason || "",
               youtubeDescription: dir.youtubeDescription,

@@ -117,6 +117,12 @@ export function buildSeenTracker(processedClips = [], existingProposals = []) {
     for (const comp of p.companionCandidates || []) {
       indexRecord(comp);
     }
+    for (const rankExtra of p.rankingExtraCandidates || []) {
+      indexRecord(rankExtra);
+    }
+    for (const broll of p.brollCandidates || []) {
+      indexRecord(broll);
+    }
   }
 
   const has = (candidate) => {

@@ -68,6 +68,11 @@ on:
         required: false
         default: ""
         type: string
+      override_duration:
+        description: "Optional target Short duration in seconds from dashboard"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -162,6 +167,7 @@ jobs:
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
+          OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
         run: |
           set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
@@ -221,6 +227,7 @@ jobs:
           OVERRIDE_TITLE: ${{ inputs.override_title || '' }}
           OVERRIDE_THUMB_HEADLINE: ${{ inputs.override_thumb_headline || '' }}
           OVERRIDE_VO: ${{ inputs.override_vo || '' }}
+          OVERRIDE_DURATION_SEC: ${{ inputs.override_duration || '' }}
         run: |
           ACTION="${{ inputs.action || 'propose' }}"
           echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID"
