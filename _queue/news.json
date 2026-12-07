@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:15:31.227Z",
+  "updatedAt": "2026-12-07T13:16:06.768Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -132,31 +132,23 @@
         "#shorts"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Northern Ireland",
-        "Euro",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NorthernIreland",
-        "Republic",
-        "Ireland",
         "Euro2028",
+        "NorthernIreland",
         "RepublicOfIreland",
-        "FootballNews"
+        "FootballNews",
+        "SportsNews",
+        "EuroQualifiers",
+        "UEFA",
+        "QAB",
+        "ShortsNews",
+        "Football",
+        "BreakingNews",
+        "shorts"
       ],
-      "youtubeDescription": "NI and Republic of Ireland learn Euro 2028 qualifying dates\nNorthern Ireland and the Republic of Ireland have officially received their fixture dates for the upcoming Euro 2028 qualifying matches.\nReported via BBC Sport.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#Euro2028 #NorthernIreland #RepublicOfIreland #FootballNews #SportsNews #EuroQualifiers #UEFA #QAB #ShortsNews #Football #BreakingNews #shorts",
+      "youtubeDescription": "NI and Republic of Ireland learn Euro 2028 qualifying dates\n\nNorthern Ireland and the Republic of Ireland have officially received their fixture dates for the upcoming Euro 2028 qualifying matches.\n\n#Euro2028 #NorthernIreland #RepublicOfIreland #FootballNews #SportsNews #EuroQualifiers #UEFA #QAB #ShortsNews #Football #BreakingNews #shorts",
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "The road to the massive Euro 2028 tournament just officially unlocked for two legendary football nations!",
           "highlightStat": "Euro 2028",
           "subjects": [
@@ -172,7 +164,7 @@
           "sfx": "boom"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Official fixture dates are now locked in for Northern Ireland as their qualification journey begins.",
           "highlightStat": "Dates Locked",
           "subjects": [
@@ -188,7 +180,7 @@
           "sfx": "whoosh"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "The Republic of Ireland also confirmed their schedule, setting up a thrilling fight for glory.",
           "highlightStat": "Schedule Set",
           "subjects": [
@@ -204,7 +196,7 @@
           "sfx": "pop"
         },
         {
-          "id": 4,
+          "id": "beat-4",
           "text": "Both teams now know their exact path as anticipation builds across the entire region!",
           "highlightStat": "Path Set",
           "subjects": [
@@ -221,8 +213,10 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T13:16:06.195Z"
     },
     {
       "id": "wn_17f21e8f20",
