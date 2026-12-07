@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "publish-news",
-  "proposalId": "prop_mxdizber_65bc",
-  "runNumber": 181,
-  "runId": 47899132922,
+  "state": "needs_user_action",
+  "action": "propose",
+  "proposalId": "",
+  "runNumber": 188,
+  "runId": 47919488000,
   "attempt": 1,
   "maxAttempts": 2,
-  "category": "skipped_no_video",
-  "errorSummary": "",
-  "diagnosis": "No verified current video footage found for \"Ruth Kadiri Sparks Debate On Feminism, Says Women Must Protect Themselves\". Paste a YouTube clip URL or pick another story with live video coverage.",
+  "category": "credentials",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/-5VYaTepAQA?si=Rgh0UHUVMtdxWdCH\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: /home/runner/work/QAB/QAB/automati",
+  "diagnosis": "Error: Could not extract/download clips from \"https://youtu.be/-5VYaTepAQA?si=Rgh0UHUVMtdxWdCH\". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: /home/runner/work/QAB/QAB/automati",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-07T20:17:03.107Z"
+  "updatedAt": "2026-12-07T21:09:51.477Z"
 }
