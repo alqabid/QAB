@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:22:49.202Z",
+  "updatedAt": "2026-12-07T14:45:39.800Z",
   "stories": [
     {
       "id": "wn_68c13db561",
@@ -51,15 +51,9 @@
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Ruby Rose",
-        "Katy Perry",
-        "Page Six See",
         "celebritynews",
         "popculture",
+        "entertainment",
         "musicnews",
         "celeb",
         "RubyRose",
@@ -67,7 +61,7 @@
         "PageSixSee",
         "fyp"
       ],
-      "youtubeDescription": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation\n\nReported via Page Six.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #RubyRose #KatyPerry #PageSixSee #fyp",
+      "youtubeDescription": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation\n\nRuby Rose reacts after major update in Katy Perry sexual assault investigation Page Six See more headlines & perspectives on Google News\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #RubyRose #KatyPerry #PageSixSee #fyp",
       "videoQueries": [
         "Ruby Rose interview speech news",
         "Ruby Rose reacts after major news clip",
@@ -89,12 +83,15 @@
           ],
           "visualPrompt": "News broadcast footage for Ruby Rose reacts after major update in Katy Perry sexual assault investigation",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T14:45:39.243Z"
     },
     {
       "id": "wn_787fd72161",
@@ -2015,5 +2012,6 @@
       "status": "PENDING",
       "youtubeUrl": ""
     }
-  ]
+  ],
+  "history": []
 }
