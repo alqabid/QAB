@@ -891,9 +891,14 @@ async function main() {
 
     if (newProposals.length === 0) {
       if (targetYoutubeUrl) {
+        const isCookieOrBotErr =
+          !lastVerifyFailureReason ||
+          /bot|cookie|sign in|confirm your age|403|login/i.test(lastVerifyFailureReason);
         const detail = lastVerifyFailureReason ? ` Last error: ${lastVerifyFailureReason}` : "";
         throw new Error(
-          `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube often requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
+          isCookieOrBotErr
+            ? `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
+            : `Could not extract/download clips from "${targetYoutubeUrl}".${detail}`
         );
       }
       console.log("[PROPOSE] No new verified proposals could be created right now.");

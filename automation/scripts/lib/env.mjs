@@ -232,27 +232,52 @@ export function appendCalendarRow(row) {
 export function runCommand(cmd, args, options = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
-      stdio: options.capture ? ["ignore", "pipe", "pipe"] : "inherit",
+      stdio: ["ignore", "pipe", "pipe"],
       cwd: options.cwd || AUTOMATION_ROOT,
       windowsHide: true,
     });
 
     let stdout = "";
     let stderr = "";
+    let stdoutTail = "";
+    let stderrTail = "";
 
-    if (options.capture) {
-      child.stdout.on("data", (d) => {
-        stdout += d.toString();
-      });
-      child.stderr.on("data", (d) => {
-        stderr += d.toString();
-      });
-    }
+    child.stdout.on("data", (d) => {
+      const str = d.toString();
+      if (options.capture) {
+        stdout += str;
+      } else {
+        process.stdout.write(str);
+      }
+      stdoutTail = (stdoutTail + str).slice(-4000);
+    });
+
+    child.stderr.on("data", (d) => {
+      const str = d.toString();
+      if (options.capture) {
+        stderr += str;
+      } else {
+        process.stderr.write(str);
+      }
+      stderrTail = (stderrTail + str).slice(-4000);
+    });
 
     child.on("error", reject);
     child.on("close", (code) => {
       if (code !== 0) {
-        reject(new Error(`${cmd} exited with code ${code}: ${stderr || stdout}`));
+        const rawErrText = (stderr || stderrTail || stdout || stdoutTail).trim();
+        const errLines = rawErrText
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const errorOnlyLines = errLines.filter((l) => /\bERROR:/i.test(l));
+        const detail = (
+          errorOnlyLines.length > 0
+            ? errorOnlyLines.slice(-2).join(" | ")
+            : errLines.slice(-4).join(" | ")
+        ).slice(-600);
+        const cmdLabel = path.basename(String(cmd || "cmd")).replace(/\.exe$/i, "");
+        reject(new Error(`${cmdLabel} exited with code ${code}${detail ? `: ${detail}` : ""}`));
       } else {
         resolve({ stdout, stderr, code });
       }

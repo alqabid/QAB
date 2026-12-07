@@ -394,6 +394,10 @@ function getYtDlpClientProfiles(targetUrl = "") {
       label: "cookies+default",
       args: [...common, "--cookies", cookieFile],
     });
+    profiles.push({
+      label: "cookies+mweb",
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=mweb,web_embedded"],
+    });
   }
 
   // Cookieless native 2026 default bypasses stale/expired cookies while keeping full HD streams
@@ -402,8 +406,16 @@ function getYtDlpClientProfiles(targetUrl = "") {
     args: [...common],
   });
   profiles.push({
+    label: "web_embedded-hls",
+    args: [...common, "--extractor-args", "youtube:player_client=web_embedded"],
+  });
+  profiles.push({
     label: "android_vr-fallback",
     args: [...common, "--extractor-args", "youtube:player_client=android_vr,mweb"],
+  });
+  profiles.push({
+    label: "tv_simply-fallback",
+    args: [...common, "--extractor-args", "youtube:player_client=tv_simply"],
   });
   return profiles;
 }
@@ -1063,25 +1075,102 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       if (oeRes.ok) {
         const oe = await oeRes.json();
         const channelName = String(oe.author_name || "Creator").trim();
+        const channelUrl = String(oe.author_url || "").trim();
         const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
         const idMatch = /(?:v=|youtu\.be\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/.exec(cleanUrl);
         const videoId = idMatch ? idMatch[1] : "";
+        const canonicalUrl = videoId ? `https://www.youtube.com/watch?v=${videoId}` : cleanUrl;
+
+        let duration = 0;
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 6000);
+          const htmlRes = await fetch(canonicalUrl, {
+            headers: {
+              "User-Agent":
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+              "Accept-Language": "en-US,en;q=0.9",
+            },
+            signal: ctrl.signal,
+          });
+          clearTimeout(t);
+          if (htmlRes.ok) {
+            const html = await htmlRes.text();
+            const lenMatch = /"lengthSeconds"\s*:\s*"(\d+)"/.exec(html);
+            if (lenMatch) duration = Number(lenMatch[1]) || 0;
+          }
+        } catch {
+          // non-fatal duration probe failure
+        }
+
+        const rec = recommendClipParts(duration, oe.title || "");
+        const reqNum = Number(requestedCount || 0);
+        const effectiveCount =
+          reqNum >= 1 && reqNum <= 6 ? Math.round(reqNum) : rec.recommendedParts;
+
+        if (duration > 72) {
+          let slices = pickSmartYouTubeSlices({ duration, title: oe.title || "" }, effectiveCount);
+          if (slices.length > 1 && rec.isMovieOrLongForm) {
+            slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
+          }
+          return slices.map((sl, idx) => ({
+            clipId: `youtube:${videoId || Date.now()}:oembed_slice${idx}_${sl.startSec ?? 0}`,
+            sourceType: "url",
+            sourceUrl: canonicalUrl,
+            watchUrl: canonicalUrl,
+            videoId,
+            vodOffset: sl.startSec,
+            sectionStartSec: sl.startSec,
+            sectionEndSec: sl.endSec,
+            totalDurationSec: duration,
+            titleKey: normalizeTitleKey(channelName, `${oe.title || ""} ${idx}`),
+            streamerName: channelName,
+            streamerHandle: cleanHandle,
+            platform: "YOUTUBE",
+            title: oe.title || "YouTube Video Highlight",
+            sourceVideoTitle: String(oe.title || "").trim(),
+            sourceChannelName: channelName,
+            sourceChannelUrl: channelUrl,
+            partNumber: idx + 1,
+            totalParts: slices.length,
+            isMovieOrLongForm: rec.isMovieOrLongForm,
+            viewCount: 0,
+            durationSec:
+              sl.startSec != null && sl.endSec != null ? sl.endSec - sl.startSec : 45,
+            thumbnailUrl:
+              oe.thumbnail_url || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ""),
+            policyStatus: "OPEN_WITH_CREDIT",
+            permissionProofUrl: "User-submitted YouTube URL",
+            templateHint: "split",
+            isCustomYouTubeUrl: true,
+            sliceReason: sl.reason || "oembed duration slice",
+          }));
+        }
+
         return [
           {
             clipId: `youtube:${videoId || Date.now()}:oembed`,
             sourceType: "url",
-            sourceUrl: videoId ? `https://www.youtube.com/watch?v=${videoId}` : cleanUrl,
+            sourceUrl: canonicalUrl,
+            watchUrl: canonicalUrl,
             videoId,
             vodOffset: null,
             sectionStartSec: null,
             sectionEndSec: null,
+            totalDurationSec: duration,
             titleKey: normalizeTitleKey(channelName, oe.title || ""),
             streamerName: channelName,
             streamerHandle: cleanHandle,
             platform: "YOUTUBE",
             title: oe.title || "YouTube Video Highlight",
+            sourceVideoTitle: String(oe.title || "").trim(),
+            sourceChannelName: channelName,
+            sourceChannelUrl: channelUrl,
+            partNumber: 1,
+            totalParts: 1,
+            isMovieOrLongForm: rec.isMovieOrLongForm,
             viewCount: 0,
-            durationSec: 45,
+            durationSec: duration || 45,
             thumbnailUrl: oe.thumbnail_url || "",
             policyStatus: "OPEN_WITH_CREDIT",
             permissionProofUrl: "User-submitted YouTube URL",
@@ -1492,16 +1581,42 @@ export async function downloadClipToPath(candidate, destMp4Path) {
             `*${startSec}-${endSec}`,
             "-o",
             destMp4Path,
+            "--",
             candidate.sourceUrl,
           ]);
           if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 10_000) {
             return destMp4Path;
           }
         } catch (err) {
-          if ((candidate.totalDurationSec || 0) > 240) {
-            throw new Error(
-              `Partial section download failed for long video (${candidate.totalDurationSec}s); refusing multi-GB full download: ${err.message}`
-            );
+          // Retry once on same client with single-stream progressive/HLS format (avoids DASH merge failures on long movies)
+          try {
+            if (fs.existsSync(destMp4Path)) fs.unlinkSync(destMp4Path);
+          } catch {}
+          try {
+            await runCommand(ytDlpCmd, [
+              ...profile.args,
+              "-f",
+              "best[ext=mp4][height<=1080]/best[height<=1080]/best",
+              "--merge-output-format",
+              "mp4",
+              "--no-playlist",
+              ...(dateAfterYmd ? ["--dateafter", dateAfterYmd] : []),
+              "--download-sections",
+              `*${startSec}-${endSec}`,
+              "-o",
+              destMp4Path,
+              "--",
+              candidate.sourceUrl,
+            ]);
+            if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 10_000) {
+              return destMp4Path;
+            }
+          } catch (singleErr) {
+            if ((candidate.totalDurationSec || 0) > 240) {
+              throw new Error(
+                `Partial section download failed for long video (${candidate.totalDurationSec}s): ${singleErr.message || err.message}`
+              );
+            }
           }
           console.warn(
             `[SCOUT] --download-sections fallback (${err.message}); downloading & trimming locally.`
@@ -1510,7 +1625,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
 
         if ((candidate.totalDurationSec || 0) <= 240) {
           const fullTemp = `${destMp4Path}.full.mp4`;
-          await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, candidate.sourceUrl]);
+          await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, "--", candidate.sourceUrl]);
           await runCommand(ffmpegPath, [
             "-y",
             "-ss",
@@ -1533,7 +1648,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
           return destMp4Path;
         }
       } else {
-        await runCommand(ytDlpCmd, [...baseArgs, "-o", destMp4Path, candidate.sourceUrl]);
+        await runCommand(ytDlpCmd, [...baseArgs, "-o", destMp4Path, "--", candidate.sourceUrl]);
         return destMp4Path;
       }
     } catch (err) {
