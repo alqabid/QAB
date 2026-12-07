@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:12:43.446Z",
+  "updatedAt": "2026-12-07T14:13:09.631Z",
   "stories": [
     {
       "id": "wn_f82916849e",
@@ -406,7 +406,7 @@
         "#City",
         "#fyp"
       ],
-      "youtubeDescription": "As regulator investigates, who's in the Man City 'circle of trust'?\n\nReported via BBC Sport.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManCity #ManchesterCity #City #fyp",
+      "youtubeDescription": "As regulator investigates, who's in the Man City 'circle of trust'?\n\nBBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManCity #ManchesterCity #City #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -422,7 +422,8 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -443,11 +444,28 @@
             }
           ],
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ManCity",
+        "ManchesterCity",
+        "City",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-07T14:13:09.050Z"
     },
     {
       "id": "wn_ce37f2f4f0",
