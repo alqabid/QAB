@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:55:24.172Z",
+  "updatedAt": "2026-12-07T12:55:33.218Z",
   "stories": [
     {
       "id": "wn_742e0fdd7c",
@@ -894,7 +894,7 @@
         "#FortniteTracker",
         "#Fortnite"
       ],
-      "youtubeDescription": "Fortnite Performance Evaluation in NA East: Event 1 Event 1 Round 1\n\nReported via Fortnite Tracker.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #FortnitePerformance #NAEast #FortniteTracker #Fortnite",
+      "youtubeDescription": "Fortnite Performance Evaluation in NA East: Event 1 Event 1 Round 1\n\nFortnite Performance Evaluation in NA East: Event 1 Event 1 Round 1 Fortnite Tracker Trios Cash Cup Battle Royale in Oceania: Event 1 Event 1 Round 1 Fortnite Tracker Duos ZB Reload Cash Cup in Europe: Event 1 Event 1 Round 1 Fortnite Tracker Fortnite Performance Evaluation in NA\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #FortnitePerformance #NAEast #FortniteTracker #Fortnite",
       "beats": [
         {
           "id": "beat-1",
@@ -942,8 +942,23 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "FortnitePerformance",
+        "NAEast",
+        "FortniteTracker",
+        "Fortnite"
+      ],
+      "updatedAt": "2026-12-07T12:55:32.701Z"
     }
   ]
 }
