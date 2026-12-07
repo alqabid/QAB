@@ -1762,6 +1762,7 @@ async function refreshAll() {
       }
 
       const activeCandidates = [];
+      const nowMs = Date.now();
       for (const s of rawRepoStories) {
         if (!s?.id) continue;
         const stUpper = String(s.status || "PENDING").toUpperCase();
@@ -1769,7 +1770,13 @@ async function refreshAll() {
         const isStaleApproved =
           stUpper === "APPROVED" &&
           !Number.isNaN(approvedTs) &&
-          Date.now() - approvedTs > STALE_APPROVED_NEWS_MS;
+          nowMs - approvedTs > STALE_APPROVED_NEWS_MS;
+        const pubTs = Date.parse(s.pubDate || s.createdAt || "");
+        const isExpiredPending =
+          stUpper === "PENDING" &&
+          !Number.isNaN(pubTs) &&
+          nowMs - pubTs > STALE_PENDING_NEWS_MS;
+        if (isExpiredPending) continue;
         if (ARCHIVED_NEWS_STATUSES.has(stUpper) || isStaleApproved) {
           if (!historyMap.has(s.id)) {
             historyMap.set(s.id, {
@@ -2886,6 +2893,7 @@ const ARCHIVED_NEWS_STATUSES = new Set([
   "CLEARED",
 ]);
 const STALE_APPROVED_NEWS_MS = 30 * 60 * 1000;
+const STALE_PENDING_NEWS_MS = 36 * 3600 * 1000;
 
 function renderNewsBadgeAndAlert() {
   const pending = (state.newsStories || []).filter((s) => !s.status || s.status === "PENDING");
@@ -2918,6 +2926,8 @@ const NEWS_TOPIC_STOPWORDS = new Set([
 
 function extractNewsTopicTokens(headline = "") {
   return String(headline || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]s\b/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
@@ -2937,7 +2947,7 @@ function isSimilarNewsHeadline(a = "", b = "") {
   for (const tok of setA) if (setB.has(tok)) shared++;
   const jaccard = shared / Math.max(1, setA.size + setB.size - shared);
   const minSize = Math.min(setA.size, setB.size);
-  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+  return jaccard >= 0.5 || shared >= 4 || (minSize <= 5 && shared >= 3);
 }
 
 async function saveNewsDbToRepo(
@@ -3009,13 +3019,24 @@ function renderNewsFeed() {
 
   const historyIds = new Set((state.newsHistory || []).map((h) => h?.id).filter(Boolean));
   const historyHeadlines = (state.newsHistory || []).map((h) => h?.headline).filter(Boolean);
-  const pending = (state.newsStories || []).filter((s) => {
-    const stUpper = String(s?.status || "PENDING").toUpperCase();
-    if (stUpper !== "PENDING") return false;
-    if (historyIds.has(s?.id)) return false;
-    if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
-    return true;
-  });
+  const nowMs = Date.now();
+  const pending = (state.newsStories || [])
+    .filter((s) => {
+      const stUpper = String(s?.status || "PENDING").toUpperCase();
+      if (stUpper !== "PENDING") return false;
+      const pubTs = Date.parse(s?.pubDate || s?.createdAt || "");
+      if (!Number.isNaN(pubTs) && nowMs - pubTs > STALE_PENDING_NEWS_MS) return false;
+      if (historyIds.has(s?.id)) return false;
+      if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      const trDiff = (b?.isTrending ? 1 : 0) - (a?.isTrending ? 1 : 0);
+      if (trDiff !== 0) return trDiff;
+      const tb = Date.parse(b?.pubDate || b?.createdAt || "") || 0;
+      const ta = Date.parse(a?.pubDate || a?.createdAt || "") || 0;
+      return tb - ta;
+    });
   const filteredByCat =
     state.newsCategory === "all"
       ? pending
@@ -3100,9 +3121,9 @@ function renderNewsFeed() {
         </div>
         <div class="news-body">
           <div class="news-meta-line">
-            <span>${escapeHtml(s.sourceName || "Global News")}${
-              regionLabels[s.region] ? ` · ${escapeHtml(regionLabels[s.region])}` : ""
-            }</span>
+            <span>${s.isTrending ? `<strong style="color:#E11D2E; margin-right:6px">TRENDING</strong>` : ""}${escapeHtml(
+              s.sourceName || "Global News"
+            )}${regionLabels[s.region] ? ` · ${escapeHtml(regionLabels[s.region])}` : ""}</span>
             <span>${escapeHtml(
               s.pubDate ? formatRelativeTime(new Date(s.pubDate).toISOString()) : "Breaking"
             )}</span>

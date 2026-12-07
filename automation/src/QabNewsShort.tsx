@@ -343,7 +343,7 @@ const GenZIntroOverlay: React.FC<{
           style={{
             fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
             fontWeight: 400,
-            fontSize: 62,
+            fontSize: headline.length > 68 ? 50 : headline.length > 48 ? 56 : 62,
             lineHeight: 1.07,
             letterSpacing: "0.012em",
             textTransform: "uppercase",
@@ -493,7 +493,7 @@ const TabloidIntroOverlay: React.FC<{
           style={{
             fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
             fontWeight: 400,
-            fontSize: 60,
+            fontSize: headline.length > 68 ? 50 : headline.length > 48 ? 56 : 60,
             lineHeight: 1.07,
             letterSpacing: "0.012em",
             textTransform: "uppercase",
@@ -857,11 +857,11 @@ const NewsBeatView: React.FC<{
         </AbsoluteFill>
       ) : null}
 
-      {/* Gentle Top & Lower-Third Legibility Scrim — Center 14%..66% Stays Bright */}
+      {/* Gentle Top & Lower-Third Legibility Scrim — Center Stays Bright */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(8,10,14,0.62) 0%, rgba(8,10,14,0) 14%, rgba(8,10,14,0) 66%, rgba(8,10,14,0.88) 100%)",
+            "linear-gradient(180deg, rgba(8,10,14,0.72) 0%, rgba(8,10,14,0) 16%, rgba(8,10,14,0) 64%, rgba(8,10,14,0.90) 100%)",
           pointerEvents: "none",
           zIndex: 14,
         }}

@@ -1320,6 +1320,15 @@ export async function findAuthenticBrollForStreamer(streamerName) {
   return [];
 }
 
+function formatDateAfterYmd(maxAgeDays) {
+  const days = Number(maxAgeDays || 0);
+  if (!(days > 0)) return "";
+  const dt = new Date(Date.now() - days * 86_400_000);
+  return `${dt.getUTCFullYear()}${String(dt.getUTCMonth() + 1).padStart(2, "0")}${String(
+    dt.getUTCDate()
+  ).padStart(2, "0")}`;
+}
+
 export async function downloadClipToPath(candidate, destMp4Path) {
   if (candidate.sourceType === "file" && candidate.filePath) {
     fs.copyFileSync(candidate.filePath, destMp4Path);
@@ -1334,6 +1343,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
     typeof candidate.sectionStartSec === "number" &&
     typeof candidate.sectionEndSec === "number" &&
     candidate.sectionEndSec > candidate.sectionStartSec;
+  const dateAfterYmd = formatDateAfterYmd(candidate.maxAgeDays);
 
   let lastErr = null;
   for (const profile of getYtDlpClientProfiles(candidate.sourceUrl)) {
@@ -1344,6 +1354,7 @@ export async function downloadClipToPath(candidate, destMp4Path) {
       "--merge-output-format",
       "mp4",
       "--no-playlist",
+      ...(dateAfterYmd ? ["--dateafter", dateAfterYmd] : []),
     ];
 
     try {
@@ -1431,6 +1442,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   const endSec = Math.max(startSec + 4, Math.ceil(Number(opts.endSec ?? startSec + 20)));
   const totalDurationSec = Number(opts.totalDurationSec ?? 60);
   const useImpersonate = Boolean(opts.useImpersonate);
+  const dateAfterYmd = formatDateAfterYmd(opts.maxAgeDays);
 
   const isYt = /youtube\.com|youtu\.be/i.test(url);
   const profiles = [];
@@ -1456,7 +1468,13 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
 
   let lastErr = null;
   for (const profile of profiles) {
-    const baseArgs = [...profile.args, "-f", fmtSelector, "--no-playlist"];
+    const baseArgs = [
+      ...profile.args,
+      "-f",
+      fmtSelector,
+      "--no-playlist",
+      ...(dateAfterYmd ? ["--dateafter", dateAfterYmd] : []),
+    ];
     const fullTemp = `${destMp4Path}.full.mp4`;
     try {
       try {

@@ -32,6 +32,7 @@ const FPS = 30;
 
 const FEED_SOURCES = {
   world: [
+    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
     {
@@ -100,6 +101,7 @@ const FEED_SOURCES = {
 
 const REGION_FEEDS = {
   us: [
+    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
     {
       name: "Google News US",
       url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
@@ -111,6 +113,7 @@ const REGION_FEEDS = {
     },
   ],
   uk: [
+    { name: "Google Trends UK", url: "https://trends.google.com/trending/rss?geo=GB" },
     { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
     { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
     {
@@ -126,6 +129,8 @@ const REGION_FEEDS = {
     },
   ],
   africa: [
+    { name: "Google Trends Nigeria", url: "https://trends.google.com/trending/rss?geo=NG" },
+    { name: "Google Trends South Africa", url: "https://trends.google.com/trending/rss?geo=ZA" },
     { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
     {
       name: "Google News Africa",
@@ -133,6 +138,7 @@ const REGION_FEEDS = {
     },
   ],
   "middle-east": [
+    { name: "Google Trends UAE", url: "https://trends.google.com/trending/rss?geo=AE" },
     { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
     { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
     {
@@ -143,7 +149,7 @@ const REGION_FEEDS = {
 };
 
 const FLUFF_HEADLINE_RE =
-  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals)\b/i;
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
 
 const NON_ENTITY_STOPWORDS = new Set([
   "The", "This", "That", "After", "Before", "Amid", "Over", "Under", "Inside", "Breaking",
@@ -185,6 +191,8 @@ const CLICHE_FILLER_RE =
 
 export function extractTopicTokens(headline = "") {
   return String(headline || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]s\b/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
@@ -207,7 +215,7 @@ export function isSimilarHeadline(a = "", b = "") {
   const union = setA.size + setB.size - shared;
   const jaccard = shared / Math.max(1, union);
   const minSize = Math.min(setA.size, setB.size);
-  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+  return jaccard >= 0.5 || shared >= 4 || (minSize <= 5 && shared >= 3);
 }
 
 export function sanitizeNewsBeats(rawBeats = [], headline = "", sourceName = "") {
@@ -276,6 +284,7 @@ const ARCHIVED_NEWS_STATUSES = new Set([
   "CLEARED",
 ]);
 const STALE_APPROVED_NEWS_MS = 30 * 60 * 1000;
+const STALE_PENDING_NEWS_MS = 36 * 3600 * 1000;
 
 function readNewsDb({ activePublishId = "" } = {}) {
   const raw = readJsonSafe(NEWS_QUEUE_PATH, { updatedAt: "", stories: [], history: [] });
@@ -284,6 +293,7 @@ function readNewsDb({ activePublishId = "" } = {}) {
     if (h?.id && !historyMap.has(h.id)) historyMap.set(h.id, h);
   }
   const activeStories = [];
+  const now = Date.now();
   for (const s of Array.isArray(raw.stories) ? raw.stories : []) {
     if (!s?.id) continue;
     const stUpper = String(s.status || "PENDING").toUpperCase();
@@ -292,7 +302,14 @@ function readNewsDb({ activePublishId = "" } = {}) {
       stUpper === "APPROVED" &&
       s.id !== activePublishId &&
       !Number.isNaN(approvedTs) &&
-      Date.now() - approvedTs > STALE_APPROVED_NEWS_MS;
+      now - approvedTs > STALE_APPROVED_NEWS_MS;
+    const pubTs = Date.parse(s.pubDate || s.createdAt || "");
+    const isExpiredPending =
+      stUpper === "PENDING" &&
+      s.id !== activePublishId &&
+      !Number.isNaN(pubTs) &&
+      now - pubTs > STALE_PENDING_NEWS_MS;
+    if (isExpiredPending) continue;
     if (ARCHIVED_NEWS_STATUSES.has(stUpper) || isStaleApproved) {
       if (!historyMap.has(s.id)) {
         historyMap.set(s.id, {
@@ -376,10 +393,36 @@ function parseFeedXml(xml, feedName, category) {
   const matches = String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi);
   for (const m of matches) {
     const block = m[1];
+    const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
+    const parsedTs = pubDate ? Date.parse(pubDate) : NaN;
+    const approxTraffic = decodeHtml(extractXmlTag(block, "ht:approx_traffic"));
+    const newsBlock = extractXmlTag(block, "ht:news_item");
+
+    if (newsBlock) {
+      const nt = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title"));
+      const nu = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_url"));
+      const ns = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_source"));
+      const np = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_picture")) || extractRssImage(block);
+      if (nt && nt.length >= 14) {
+        items.push({
+          category,
+          headline: nt,
+          sourceName: ns || feedName,
+          sourceUrl: nu || decodeHtml(extractXmlTag(block, "link")),
+          pubDate,
+          pubTimestamp: Number.isNaN(parsedTs) ? Date.now() : parsedTs,
+          summary: decodeHtml(extractXmlTag(newsBlock, "ht:news_item_snippet")).slice(0, 280),
+          heroImageUrl: np,
+          isTrending: true,
+          approxTraffic,
+        });
+        continue;
+      }
+    }
+
     const rawTitle = decodeHtml(extractXmlTag(block, "title"));
     if (!rawTitle || rawTitle.length < 14) continue;
     const link = decodeHtml(extractXmlTag(block, "link"));
-    const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
     const rawDesc = extractXmlTag(block, "description");
     const explicitSource = decodeHtml(extractXmlTag(block, "source"));
     const heroImageUrl = extractRssImage(block);
@@ -405,7 +448,6 @@ function parseFeedXml(xml, feedName, category) {
         ? ""
         : decodedDesc;
 
-    const parsedTs = pubDate ? Date.parse(pubDate) : NaN;
     items.push({
       category,
       headline,
@@ -415,6 +457,8 @@ function parseFeedXml(xml, feedName, category) {
       pubTimestamp: Number.isNaN(parsedTs) ? Date.now() : parsedTs,
       summary: cleanSummary,
       heroImageUrl,
+      isTrending: false,
+      approxTraffic: "",
     });
   }
   return items;
@@ -544,16 +588,26 @@ export function extractDistinctiveTopicWords(text = "") {
   return Array.from(new Set(tokensList));
 }
 
+const OLD_VIDEO_REFERENCE_RE =
+  /\b(throwback|old video|old clip|resurfaced|from 19\d\d|from 20[01]\d|from 202[0-4]|years ago|decades ago|archive footage|classic clip|lost tapes)\b/i;
+
+export function storyReferencesOldVideo(story = {}) {
+  const txt = `${story?.headline || ""} ${story?.summary || ""}`;
+  return OLD_VIDEO_REFERENCE_RE.test(txt);
+}
+
 const ARCHIVE_OR_FAKE_TITLE_RE =
   /\b(19\d\d|200\d|201\d|2020|2021|2022|2023|2024|history of|archive|archival|throwback|documentary|compilation|full movie|trailer|gameplay|reaction|podcast|top 10|explained in \d+)\b/i;
 
-export function isModernIncidentTitle(title = "", headline = "") {
+export function isModernIncidentTitle(title = "", headline = "", { allowOlderReference = false } = {}) {
   const t = String(title || "");
   if (!t.trim()) return false;
+  if (allowOlderReference) return true;
+  const h = String(headline || "").toLowerCase();
+  if (/\b2025\b/.test(t) && !h.includes("2025")) return false;
   const match = t.match(ARCHIVE_OR_FAKE_TITLE_RE);
   if (!match) return true;
   // Allow the term only if the headline itself explicitly refers to that year/term
-  const h = String(headline || "").toLowerCase();
   for (const m of t.matchAll(new RegExp(ARCHIVE_OR_FAKE_TITLE_RE.source, "gi"))) {
     const token = String(m[0] || "").toLowerCase();
     if (token && !h.includes(token)) return false;
@@ -590,7 +644,7 @@ export function scoreCandidateTitleRelevance(title = "", story = {}, beatQuery =
   return { hits, score: hits * 6 + (entityMatch ? 5 : 0), entityMatch };
 }
 
-async function searchYouTubeRecentNews(query, limit = 8) {
+async function searchYouTubeRecentNews(query, { limit = 8, allowOlderReference = false } = {}) {
   const cleanQ = String(query || "").trim();
   if (!cleanQ) return [];
   const seen = new Set();
@@ -605,23 +659,29 @@ async function searchYouTubeRecentNews(query, limit = 8) {
     }
   };
 
-  // Tier A: This Week filter on YouTube
-  const weekUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAxAB`;
-  const weekRows = await queryYtDlpPlaylist(weekUrl, limit).catch(() => []);
-  pushUnique(weekRows, "week");
+  // Tier A: TODAY (last 24 hours) native YouTube search filter
+  const todayUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAhAB`;
+  const todayRows = await queryYtDlpPlaylist(todayUrl, limit).catch(() => []);
+  pushUnique(todayRows, "today");
 
-  // Tier B: This Month filter if fewer than 3 fresh candidates returned
+  // Tier B: THIS WEEK (last 7 days) if fewer than 3 Today candidates
   if (combined.length < 3) {
+    const weekUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAxAB`;
+    const weekRows = await queryYtDlpPlaylist(weekUrl, limit).catch(() => []);
+    pushUnique(weekRows, "week");
+  }
+
+  // Tier C: THIS MONTH (last 30 days) ONLY if still fewer than 2 candidates
+  if (combined.length < 2) {
     const monthUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIBBAB`;
     const monthRows = await queryYtDlpPlaylist(monthUrl, limit).catch(() => []);
     pushUnique(monthRows, "month");
   }
 
-  // Tier C: Current-year fallback search if still thin
-  if (combined.length < 2) {
-    const year = new Date().getUTCFullYear();
-    const yrRows = await queryYtDlpPlaylist(`ytsearch6:${cleanQ} ${year}`, 6).catch(() => []);
-    pushUnique(yrRows, "year");
+  // Undated fallback ONLY when the news story explicitly references an older/archival video
+  if (allowOlderReference && combined.length < 2) {
+    const yrRows = await queryYtDlpPlaylist(`ytsearch6:${cleanQ}`, 6).catch(() => []);
+    pushUnique(yrRows, "archive");
   }
 
   return combined;
@@ -932,12 +992,16 @@ export async function scoutWorldwideNews({
     return out;
   };
 
-  // Sort newest first across all feeds
-  allItems.sort((a, b) => (b.pubTimestamp || 0) - (a.pubTimestamp || 0));
+  // Sort trending & newest first across all feeds
+  allItems.sort((a, b) => {
+    const tDiff = (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
+    if (tDiff !== 0) return tDiff;
+    return (b.pubTimestamp || 0) - (a.pubTimestamp || 0);
+  });
 
-  let deduped = collectFreshDeduped(48 * 3600 * 1000);
-  if (deduped.length === 0) {
-    deduped = collectFreshDeduped(72 * 3600 * 1000);
+  let deduped = collectFreshDeduped(24 * 3600 * 1000);
+  if (deduped.length < 3) {
+    deduped = collectFreshDeduped(36 * 3600 * 1000);
   }
 
   // Interleave categories when scouting "all" across global feeds
@@ -998,6 +1062,7 @@ export async function scoutWorldwideNews({
       sourceName: cand.sourceName,
       sourceUrl: cand.sourceUrl,
       pubDate: cand.pubDate,
+      isTrending: Boolean(cand.isTrending),
       createdAt: new Date().toISOString(),
       heroImageUrl: cand.heroImageUrl || portraits[0]?.imageUrl || "",
       subjects: portraits,
@@ -1213,6 +1278,7 @@ async function fetchBeatMatchedVideoClips({
     totalDur = 60,
     credit = story.sourceName || "News Footage",
     useImpersonate = false,
+    maxAgeDays = 0,
   }) => {
     if (!targetUrl || downloadedUrls.has(targetUrl)) return null;
     downloadedUrls.add(targetUrl);
@@ -1228,6 +1294,7 @@ async function fetchBeatMatchedVideoClips({
         endSec,
         totalDurationSec: totalDur || 60,
         useImpersonate,
+        maxAgeDays,
       });
       if (!fs.existsSync(rawAbs)) return null;
       await normalizeClipForRemotion(rawAbs, finalAbs);
@@ -1279,6 +1346,7 @@ async function fetchBeatMatchedVideoClips({
       .join(" ") || headClean;
   const personA = story.subjects?.[0]?.name || "";
   const currentYear = new Date().getUTCFullYear();
+  const allowOlderReference = storyReferencesOldVideo(story);
   const topAgencyRe =
     /afp|reuters|associated press|france 24|euronews|sky news|bbc|60 minutes|cbs|nbc|abc|cnn|fox news|the sun|al jazeera|guardian|dw news|espn|itv|channel 4|global news|ctv/i;
   const trustedRe =
@@ -1299,7 +1367,7 @@ async function fetchBeatMatchedVideoClips({
       }
     }
 
-    // Per-beat dedicated shot matching: Tier 1 Recent YouTube -> Tier 2 Recent 30-day Dailymotion (NO Wikimedia archives)
+    // Per-beat dedicated shot matching: Tier 1 Today/Recent YouTube -> Tier 2 Recent Dailymotion
     for (let bi = 0; bi < beatCount; bi++) {
       if (beatClipMap[bi]) continue;
       const b = beats[bi] || {};
@@ -1320,15 +1388,15 @@ async function fetchBeatMatchedVideoClips({
 
       for (const q of beatQueries) {
         if (beatClipMap[bi]) break;
-        const results = await searchYouTubeRecentNews(q, 8);
-        console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 1 Recent YT "${q}" -> ${results.length} candidate(s)`);
+        const results = await searchYouTubeRecentNews(q, { limit: 8, allowOlderReference });
+        console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 1 YT (${allowOlderReference ? "ref" : "today-first"}) "${q}" -> ${results.length} candidate(s)`);
         const ranked = results
           .filter(
             (r) =>
               (r?.webpage_url || r?.url || r?.id) &&
               !r?.is_live &&
               !usedVideoIds.has(String(r.id || r.webpage_url || "")) &&
-              isModernIncidentTitle(r.title, story.headline) &&
+              isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) &&
               (typeof r?.duration !== "number" || (r.duration >= 12 && r.duration <= 1200))
           )
           .map((r) => ({
@@ -1339,8 +1407,9 @@ async function fetchBeatMatchedVideoClips({
           .sort((a, bItem) => {
             const chA = `${a.r.uploader || ""} ${a.r.channel || ""}`;
             const chB = `${bItem.r.uploader || ""} ${bItem.r.channel || ""}`;
-            const recA = a.r.recencyTier === "week" ? 6 : a.r.recencyTier === "month" ? 3 : 0;
-            const recB = bItem.r.recencyTier === "week" ? 6 : bItem.r.recencyTier === "month" ? 3 : 0;
+            const recWeight = { today: 10, week: 6, month: 2, archive: 0 };
+            const recA = recWeight[a.r.recencyTier] ?? 0;
+            const recB = recWeight[bItem.r.recencyTier] ?? 0;
             const agA = topAgencyRe.test(chA) ? 4 : trustedRe.test(chA) ? 2 : 0;
             const agB = topAgencyRe.test(chB) ? 4 : trustedRe.test(chB) ? 2 : 0;
             const durA =
@@ -1364,10 +1433,12 @@ async function fetchBeatMatchedVideoClips({
           if (vidKey) usedVideoIds.add(vidKey);
           const targetUrl =
             pick.webpage_url || pick.url || (pick.id ? `https://www.youtube.com/watch?v=${pick.id}` : "");
+          const clipMaxAgeDays = allowOlderReference ? 0 : pick.recencyTier === "month" ? 31 : 15;
           const clipObj = await tryDownloadYtOrDm({
             targetUrl,
             totalDur: Number(pick.duration || 60),
             credit: String(pick.uploader || pick.channel || story.sourceName || "News Footage"),
+            maxAgeDays: clipMaxAgeDays,
           });
           if (clipObj) {
             clips.push(clipObj);
@@ -1377,9 +1448,10 @@ async function fetchBeatMatchedVideoClips({
         }
       }
 
-      // Tier 2: Dailymotion Recent 30-day fallback for this beat if YouTube missed
+      // Tier 2: Dailymotion Recent 7-day fallback (or 365d when story references an old clip)
       if (!beatClipMap[bi] && clips.length < 3) {
-        const createdAfter = Math.floor(Date.now() / 1000) - 30 * 86400;
+        const dmDays = allowOlderReference ? 365 : 7;
+        const createdAfter = Math.floor(Date.now() / 1000) - dmDays * 86400;
         for (const q of beatQueries.slice(0, 2)) {
           if (beatClipMap[bi]) break;
           try {
@@ -1394,7 +1466,7 @@ async function fetchBeatMatchedVideoClips({
                 (v) =>
                   v?.id &&
                   !usedVideoIds.has(`dm:${v.id}`) &&
-                  isModernIncidentTitle(v.title, story.headline) &&
+                  isModernIncidentTitle(v.title, story.headline, { allowOlderReference }) &&
                   Number(v.duration || 0) >= 12 &&
                   Number(v.duration || 0) <= 420
               )
@@ -1405,7 +1477,7 @@ async function fetchBeatMatchedVideoClips({
               .filter(({ rel }) => rel.hits >= 1)
               .sort((a, bItem) => bItem.rel.score - a.rel.score)
               .map(({ v }) => v);
-            console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 2 Dailymotion (30d) "${q}" -> ${candidates.length} relevant candidate(s)`);
+            console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 2 Dailymotion (${dmDays}d) "${q}" -> ${candidates.length} relevant candidate(s)`);
             for (const v of candidates.slice(0, 2)) {
               usedVideoIds.add(`dm:${v.id}`);
               const clipObj = await tryDownloadYtOrDm({
@@ -1413,6 +1485,7 @@ async function fetchBeatMatchedVideoClips({
                 totalDur: Number(v.duration || 60),
                 credit: String(v["owner.screenname"] || "Dailymotion News"),
                 useImpersonate: true,
+                maxAgeDays: allowOlderReference ? 0 : dmDays + 1,
               });
               if (clipObj) {
                 clips.push(clipObj);
@@ -1468,17 +1541,18 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
     });
   }
 
+  const allowOlderReference = storyReferencesOldVideo(story);
   const trustedRe =
     /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|c-span|associated press|news/i;
   for (const q of queries) {
     if (candidates.length >= 4) break;
-    const rows = await searchYouTubeRecentNews(q, 8);
+    const rows = await searchYouTubeRecentNews(q, { limit: 8, allowOlderReference });
     const ranked = rows
       .filter(
         (r) =>
           (r?.webpage_url || r?.url || r?.id) &&
           !r?.is_live &&
-          isModernIncidentTitle(r.title, story.headline) &&
+          isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) &&
           typeof r?.duration === "number" &&
           r.duration >= 20 &&
           r.duration <= 300
@@ -1491,8 +1565,9 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
       .sort((a, bItem) => {
         const at = trustedRe.test(`${a.r.uploader || ""} ${a.r.channel || ""}`) ? 2 : 0;
         const bt = trustedRe.test(`${bItem.r.uploader || ""} ${bItem.r.channel || ""}`) ? 2 : 0;
-        const recA = a.r.recencyTier === "week" ? 6 : a.r.recencyTier === "month" ? 3 : 0;
-        const recB = bItem.r.recencyTier === "week" ? 6 : bItem.r.recencyTier === "month" ? 3 : 0;
+        const recWeight = { today: 10, week: 6, month: 2, archive: 0 };
+        const recA = recWeight[a.r.recencyTier] ?? 0;
+        const recB = recWeight[bItem.r.recencyTier] ?? 0;
         return bItem.rel.score + recB + bt - (a.rel.score + recA + at);
       })
       .map(({ r }) => r);
@@ -1504,6 +1579,7 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
           url: targetUrl,
           duration: Number(r.duration || 45),
           credit: String(r.uploader || r.channel || story.sourceName || "News Feed"),
+          maxAgeDays: allowOlderReference ? 0 : r.recencyTier === "month" ? 31 : 15,
         });
       }
     }
@@ -1524,6 +1600,7 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
           sectionStartSec: startSec,
           sectionEndSec: endSec,
           totalDurationSec: cand.duration,
+          maxAgeDays: cand.maxAgeDays || 0,
         },
         rawAbs
       );
@@ -2171,6 +2248,7 @@ export function scoreStoryForAutopilot(story) {
   if (!story) return 0;
   let score = 0;
   if (story.status === "APPROVED") score += 100;
+  if (story.isTrending) score += 5;
   if (String(story.videoRefUrl || "").trim()) score += 3;
   if (Array.isArray(story.subjects) && story.subjects.length > 0) score += 2;
   if (
@@ -2184,7 +2262,8 @@ export function scoreStoryForAutopilot(story) {
     ? Math.max(0, (Date.now() - Date.parse(story.pubDate)) / 3_600_000)
     : 12;
   if (!Number.isNaN(ageHrs)) {
-    if (ageHrs <= 12) score += 2;
+    if (ageHrs <= 6) score += 3;
+    else if (ageHrs <= 12) score += 2;
     else if (ageHrs <= 24) score += 1;
   }
   if (String(story.summary || "").length > 40) score += 1;

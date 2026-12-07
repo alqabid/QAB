@@ -3,6 +3,7 @@ import { jsonResponse, verifySessionRequest } from "./_session.js";
 
 const FEED_SOURCES = {
   world: [
+    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
     {
@@ -71,6 +72,7 @@ const FEED_SOURCES = {
 
 const REGION_FEEDS = {
   us: [
+    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
     {
       name: "Google News US",
       url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
@@ -82,6 +84,7 @@ const REGION_FEEDS = {
     },
   ],
   uk: [
+    { name: "Google Trends UK", url: "https://trends.google.com/trending/rss?geo=GB" },
     { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
     { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
     {
@@ -97,6 +100,8 @@ const REGION_FEEDS = {
     },
   ],
   africa: [
+    { name: "Google Trends Nigeria", url: "https://trends.google.com/trending/rss?geo=NG" },
+    { name: "Google Trends South Africa", url: "https://trends.google.com/trending/rss?geo=ZA" },
     { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
     {
       name: "Google News Africa",
@@ -104,6 +109,7 @@ const REGION_FEEDS = {
     },
   ],
   "middle-east": [
+    { name: "Google Trends UAE", url: "https://trends.google.com/trending/rss?geo=AE" },
     { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
     { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
     {
@@ -114,7 +120,7 @@ const REGION_FEEDS = {
 };
 
 const FLUFF_HEADLINE_RE =
-  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals)\b/i;
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
 
 const CATEGORY_HASHTAGS = {
   world: ["#worldnews", "#breakingnews", "#globalnews", "#newsupdate", "#dailynews"],
@@ -165,6 +171,8 @@ const CLICHE_FILLER_RE =
 
 function extractTopicTokens(headline = "") {
   return String(headline || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]s\b/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
@@ -184,7 +192,7 @@ function isSimilarHeadline(a = "", b = "") {
   for (const tok of setA) if (setB.has(tok)) shared++;
   const jaccard = shared / Math.max(1, setA.size + setB.size - shared);
   const minSize = Math.min(setA.size, setB.size);
-  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+  return jaccard >= 0.5 || shared >= 4 || (minSize <= 5 && shared >= 3);
 }
 
 function sanitizeNewsBeats(rawBeats = [], headline = "", sourceName = "") {
@@ -264,10 +272,33 @@ function parseRssXml(xml, feedName, category) {
   const items = [];
   for (const m of String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const block = m[1];
+    const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
+    const ts = pubDate ? Date.parse(pubDate) : NaN;
+    const newsBlock = extractXmlTag(block, "ht:news_item");
+    if (newsBlock) {
+      const nt = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title"));
+      const nu = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_url"));
+      const ns = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_source"));
+      const np = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_picture")) || extractRssImage(block);
+      if (nt && nt.length >= 14) {
+        items.push({
+          category,
+          headline: nt,
+          sourceName: ns || feedName,
+          sourceUrl: nu || decodeHtml(extractXmlTag(block, "link")),
+          pubDate,
+          pubTimestamp: Number.isNaN(ts) ? Date.now() : ts,
+          summary: decodeHtml(extractXmlTag(newsBlock, "ht:news_item_snippet")).slice(0, 280),
+          heroImageUrl: np,
+          isTrending: true,
+        });
+        continue;
+      }
+    }
+
     const rawTitle = decodeHtml(extractXmlTag(block, "title"));
     if (!rawTitle || rawTitle.length < 14) continue;
     const link = decodeHtml(extractXmlTag(block, "link"));
-    const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
     const rawDesc = extractXmlTag(block, "description");
     const explicitSource = decodeHtml(extractXmlTag(block, "source"));
     const heroImageUrl = extractRssImage(block);
@@ -291,7 +322,6 @@ function parseRssXml(xml, feedName, category) {
         ? ""
         : decodedDesc;
 
-    const ts = pubDate ? Date.parse(pubDate) : NaN;
     items.push({
       category,
       headline,
@@ -301,6 +331,7 @@ function parseRssXml(xml, feedName, category) {
       pubTimestamp: Number.isNaN(ts) ? Date.now() : ts,
       summary: cleanSummary,
       heroImageUrl,
+      isTrending: false,
     });
   }
   return items;
@@ -546,7 +577,11 @@ export async function GET(request) {
     );
 
     const all = (await Promise.all(jobs)).flat();
-    all.sort((a, b) => (b.pubTimestamp || 0) - (a.pubTimestamp || 0));
+    all.sort((a, b) => {
+      const tDiff = (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
+      if (tDiff !== 0) return tDiff;
+      return (b.pubTimestamp || 0) - (a.pubTimestamp || 0);
+    });
 
     const now = Date.now();
     const collectFresh = (maxAgeMs) => {
@@ -564,9 +599,9 @@ export async function GET(request) {
       return out;
     };
 
-    let deduped = collectFresh(48 * 3600 * 1000);
-    if (deduped.length === 0) {
-      deduped = collectFresh(72 * 3600 * 1000);
+    let deduped = collectFresh(24 * 3600 * 1000);
+    if (deduped.length < 3) {
+      deduped = collectFresh(36 * 3600 * 1000);
     }
 
     // Interleave categories evenly when scanning global "all"
@@ -645,6 +680,7 @@ export async function GET(request) {
           sourceName: item.sourceName,
           sourceUrl: item.sourceUrl,
           pubDate: item.pubDate,
+          isTrending: Boolean(item.isTrending),
           createdAt: new Date().toISOString(),
           heroImageUrl: item.heroImageUrl || portraits[0]?.imageUrl || "",
           subjects: portraits,

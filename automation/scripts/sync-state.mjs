@@ -43,6 +43,8 @@ const NEWS_STOPWORDS = new Set([
 
 export function extractNewsTokens(headline = "") {
   return String(headline || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]s\b/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
@@ -62,7 +64,7 @@ export function isSimilarNewsHeadline(a = "", b = "") {
   for (const tok of setA) if (setB.has(tok)) shared++;
   const jaccard = shared / Math.max(1, setA.size + setB.size - shared);
   const minSize = Math.min(setA.size, setB.size);
-  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+  return jaccard >= 0.5 || shared >= 4 || (minSize <= 5 && shared >= 3);
 }
 
 export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, processedClips = []) {
@@ -160,11 +162,19 @@ export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, proc
     candidates.push(r);
   }
 
+  const stalePendingMs = 36 * 3600 * 1000;
+  const now = Date.now();
+  const isExpiredPending = (s) => {
+    if (String(s?.status || "PENDING").toUpperCase() !== "PENDING") return false;
+    const ts = Date.parse(s?.pubDate || s?.createdAt || "");
+    return !Number.isNaN(ts) && now - ts > stalePendingMs;
+  };
   const activeStories = [];
   const seenIds = new Set();
   for (const st of candidates) {
     if (!st?.id || seenIds.has(st.id) || historyMap.has(st.id)) continue;
     if (archiveStatuses.has(String(st.status || "").toUpperCase()) || isStaleApproved(st)) continue;
+    if (isExpiredPending(st)) continue;
     if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, st.headline))) continue;
     if (activeStories.some((kept) => isSimilarNewsHeadline(kept.headline, st.headline))) continue;
     seenIds.add(st.id);
