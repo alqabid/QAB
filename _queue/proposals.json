@@ -1,5 +1,370 @@
 [
   {
+    "id": "prop_mxci6ccq_6276",
+    "createdAt": "2026-12-06T23:59:10.346Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CharmingDoubtfulSashimiAsianGlow-SEIzrYv6k36MmB2H",
+      "videoId": "2908755591",
+      "vodOffset": 5180,
+      "createdAt": "2026-12-03T19:43:06Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::speed-mimicks-fan",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "speed mimicks a fan 🤣🤣",
+      "viewCount": 409,
+      "durationSec": 30.3,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/7e02e980-722a-4767-bce1-221da5b51fbe/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed perfectly MIMICS a fan on stream 🤣🤣 #shorts",
+      "hookHeadline": "SPEED PERFECTLY MIMICS A CRAZY FAN",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "MIMICS FAN",
+      "thumbPill": "WATCH MOMENT",
+      "thumbScenePrompt": "Dark documentary studio shot of IShowSpeed leaning toward a professional broadcast microphone with an exaggerated shocked facial expression, dark moody background with green rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "MIMICS FAN",
+        "bottomLine": "EXACT VOICE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed leaning dramatically into his setup wearing a dark jersey, mouth wide open mimicking a fan voice, surrounded by dark cinematic studio shadows and green accent lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 24.5,
+          "reason": "speed hysterically mimicking shouting fan"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Speed did the funniest fan impression on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "MIMICS FAN"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "MIMICS FAN"
+        }
+      ],
+      "hookReason": "Speed's unexpected voice pitch shift and comical audio repetition trigger high instant engagement and re-watchability.",
+      "youtubeDescription": "IShowSpeed drops an hilarious fan impression live on stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#IShowSpeed #Speed #Shorts #Twitch #Streamer"
+    }
+  },
+  {
+    "id": "prop_mxci6jco_8d62",
+    "createdAt": "2026-12-06T23:59:19.416Z",
+    "status": "PENDING",
+    "format": "news",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat",
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/099b3fc6-ef74-4a0e-a0f9-7686e226adef/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQU1dscEJlYWhJemFjeTlHM1oza0h3dnIxbkN1dXlna0wtNktLVlFja2tWYzZUelp6SHkzc1VwaDdKLWZnR0ZpZEl2cTNnaExYeTBGMVcxODRWTWhJU1N6cU8xWVN2UUlsNXU3ejN3YURqVGtZV1NOWV9SMERDRXZHWnJ6NG1ydFh4dHZiYXBKenprWEFpZnVlOU9adDF3Sm5GX2d6QTd1VXJMQmFDM3BHdlNEWWs5bjFLWXJXazRiZFlfaDNCdG5jQ3BSc1pRVGpwcWppT3FrVnlURWFCT2xKbWZ1QWdQdnFSb2lRUUFjLVM5MUJ2SlRSRTlEeFVUejdnMWlBR2lITzRZcWdIeEctM2p4LTJudkd20gGeAkFVX3lxTE5sVW1vdkFJcWtqcGk2d09laUZtNFNoNEtWU25XVVkyWGtYT3I4cXNqYTN6elFPU29JUEljYmYxSnJ0blV3b0duajYtVFFTZWtaNnFJNTRSY281NWdFaFpxMnZrZU5HalNLa3RBNTN2cE5CLXRUSlRDOVI2bU5xczMwT2k5TVRMc2lXckFmNGMzTktZUzlENmk1bzVSOXVOYTVTa2U4RldNY21nVThkX0JNbHU1cG1ucWQ3Y0ljWUdSSk81Yk12M1V5ZThObDBRdHFMYjVmMmpDNlZERXA5SlNCaWw3RDQ1S0dlV3ZPTWJ5UzcwcFdueGpFZlJKNVlpcS0taFdNWjdoSloxVkFRbmNSdDIxYTZYOWFrcWRKTUE?oc=5",
+    "secondarySourceUrl": "https://www.twitch.tv/kaicenat/clip/BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+    "candidate": {
+      "clipId": "news:35bb47c5f594",
+      "format": "news",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "matchedStreamers": [
+        "Kai Cenat"
+      ],
+      "platform": "NEWS",
+      "headline": "Kai Cenat teases ‘unheard of’ streaming announcement, says it could be one of the biggest moments of his",
+      "title": "Kai Cenat teases ‘unheard of’ streaming announcement, says it could be one of the biggest moments of his",
+      "sourceName": "The Times of India",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQU1dscEJlYWhJemFjeTlHM1oza0h3dnIxbkN1dXlna0wtNktLVlFja2tWYzZUelp6SHkzc1VwaDdKLWZnR0ZpZEl2cTNnaExYeTBGMVcxODRWTWhJU1N6cU8xWVN2UUlsNXU3ejN3YURqVGtZV1NOWV9SMERDRXZHWnJ6NG1ydFh4dHZiYXBKenprWEFpZnVlOU9adDF3Sm5GX2d6QTd1VXJMQmFDM3BHdlNEWWs5bjFLWXJXazRiZFlfaDNCdG5jQ3BSc1pRVGpwcWppT3FrVnlURWFCT2xKbWZ1QWdQdnFSb2lRUUFjLVM5MUJ2SlRSRTlEeFVUejdnMWlBR2lITzRZcWdIeEctM2p4LTJudkd20gGeAkFVX3lxTE5sVW1vdkFJcWtqcGk2d09laUZtNFNoNEtWU25XVVkyWGtYT3I4cXNqYTN6elFPU29JUEljYmYxSnJ0blV3b0duajYtVFFTZWtaNnFJNTRSY281NWdFaFpxMnZrZU5HalNLa3RBNTN2cE5CLXRUSlRDOVI2bU5xczMwT2k5TVRMc2lXckFmNGMzTktZUzlENmk1bzVSOXVOYTVTa2U4RldNY21nVThkX0JNbHU1cG1ucWQ3Y0ljWUdSSk81Yk12M1V5ZThObDBRdHFMYjVmMmpDNlZERXA5SlNCaWw3RDQ1S0dlV3ZPTWJ5UzcwcFdueGpFZlJKNVlpcS0taFdNWjdoSloxVkFRbmNSdDIxYTZYOWFrcWRKTUE?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 19:05:00 GMT",
+      "pubTimestamp": 1796583900000,
+      "summary": "Kai Cenat teases ‘unheard of’ streaming announcement, says it could be one of the biggest moments of his The Times of India",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "researchContext": "- [Google News] \"It's one of the biggest things I have to announce\": Kai Cenat teases potential major project, claims it will be \"good for the streaming community\": Popular Twitch streamer Kai Cenat recently teased what seems to be a major upcoming project that he believes will be beneficial to the streaming community.\n- [Google News] Major announcement: Kai Cenat teases project reveal; could benefit streaming community: Kai Cenat has teased a major project that he says will benefit the streaming community. During a livestream, he called it his favourite achievement and said he might cry when he reveals it. He also ...\n- [Google News] Kai Cenat Announces Return to Streaming After 9-Month Hiatus: ‘Missed yall’: Kai Cenat is making a comeback to what he’s known for! The 24-year-old YouTuber and streamer took a step back from content creation and streaming to focus on other projects, such as his clothing brand ...\n- [Google News] \"'Forced and fake': Mizkif questions Kai Cenat's new gaming channel after Twitch star completes GTA 6: Kai Cenat plans to share offline gameplay and horror games on his new channel, but Mizkif believes the move does not feel natural."
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [
+      {
+        "clipId": "twitch:BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+        "videoId": "2910392998",
+        "vodOffset": 7830,
+        "createdAt": "2026-11-30T08:43:19Z",
+        "gameId": "509658",
+        "titleKey": "kai-cenat::bro-car-inspired-kiacenat",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "Bro car inspired  KiaCenat",
+        "viewCount": 524,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/099b3fc6-ef74-4a0e-a0f9-7686e226adef/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/PoorFaithfulAlpacaStrawBeary-gFll7IRweCQwkLVU",
+        "videoId": "2945762113",
+        "vodOffset": 1366,
+        "createdAt": "2026-12-01T01:27:23Z",
+        "gameId": "509658",
+        "titleKey": "kai-cenat::kai-reacts-emily-as-tone-ambassador",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "Kai reacts to Emily as a Tone ambassador",
+        "viewCount": 14069,
+        "durationSec": 20.4,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d69592d1-4915-408c-b7b7-62a8486567e8/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "plan": {
+      "youtubeTitle": "Kai Cenat Teases 'Unheard Of' Project That Could Change Streaming Forever #shorts",
+      "hookHeadline": "KAI CENAT TEASES HUGE ANNOUNCEMENT",
+      "thumbKicker": "BIGGEST REVEAL",
+      "thumbHeadline": "GAME CHANGER",
+      "thumbPill": "UNHEARD OF",
+      "thumbScenePrompt": "Dramatic action movie poster featuring Kai Cenat in bespoke hero attire matching the news headline",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT",
+        "mainTitle": "UNHEARD OF",
+        "bottomLine": "MASSIVE REVEAL",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat sitting in a dark, atmospheric broadcasting setup lit by striking yellow rim lighting, looking emotionally focused toward a microphone with dramatic cinematic studio shadows."
+      },
+      "newsScript": "Twitch giant Kai Cenat is teasing an unheard-of project that he calls his ultimate achievement. As reported by The Times of India, the twenty-four-year-old revealed he might even cry when unveiling this monumental secret, claiming it will fundamentally benefit the entire streaming community. After months focusing on side projects, Cenat is ready to change the game forever.",
+      "introVoText": "",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "Twitch star Kai Cenat teases a massive upcoming announcement that he claims will benefit the entire streaming community and marks his greatest achievement.\n\nSource: The Times of India\nClips: @KAICENAT, @KAICENAT\n\n#KaiCenat #Twitch #Streaming #News #QAB #Shorts"
+    }
+  },
+  {
+    "id": "prop_mxcicsbr_3cee",
+    "createdAt": "2026-12-07T00:04:10.983Z",
+    "status": "PENDING",
+    "format": "comparison",
+    "sharedCategory": "irl",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": "Ray",
+    "footageStreamers": [
+      "Kai Cenat",
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/099b3fc6-ef74-4a0e-a0f9-7686e226adef/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e4cd6d0b-d238-4f47-a573-d147252c48a2/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+    "secondarySourceUrl": "https://www.twitch.tv/rayasianboy/clip/ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
+    "candidate": {
+      "clipId": "twitch:BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5",
+      "videoId": "2910392998",
+      "vodOffset": 7830,
+      "createdAt": "2026-11-30T08:43:19Z",
+      "gameId": "509658",
+      "titleKey": "kai-cenat::bro-car-inspired-kiacenat",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "Bro car inspired  KiaCenat",
+      "viewCount": 524,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/099b3fc6-ef74-4a0e-a0f9-7686e226adef/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": {
+      "clipId": "twitch:ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
+      "videoId": "2950428392",
+      "vodOffset": 3145,
+      "createdAt": "2026-12-05T23:11:27Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "a",
+      "viewCount": 204,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e4cd6d0b-d238-4f47-a573-d147252c48a2/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat vs Ray 1V1 IRL Chaos #shorts",
+      "hookHeadline": "WILD IRL MOMENTS",
+      "thumbKicker": "1V1 IRL CHAOS",
+      "thumbHeadline": "KAI CENAT VS RAY",
+      "thumbPill": "1V1 CLASH",
+      "thumbScenePrompt": "Kai Cenat and Ray standing shoulder-to-shoulder seamlessly inside a dramatic cinematic sunset cityscape poster world tied to this wild irl showdown",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#111111",
+        "secondaryColor": "#E50914",
+        "accentColor": "#FFFFFF",
+        "topLine": "1V1 IRL CHAOS",
+        "mainTitle": "KAI X RAY",
+        "bottomLine": "WHO WON?",
+        "fighterA": "KAI CENAT",
+        "fighterB": "RAY",
+        "categoryBadge": "1V1 IRL CHAOS",
+        "sceneConcept": "Kai Cenat and Ray standing shoulder-to-shoulder seamlessly inside a dramatic cinematic sunset cityscape poster world tied to this wild irl showdown"
+      },
+      "highlightWindowsA": [
+        {
+          "startSec": 0,
+          "endSec": 8,
+          "reason": "fan telling streamer he is inspirational for a car"
+        },
+        {
+          "startSec": 33,
+          "endSec": 45,
+          "reason": "need for speed Tokyo nightlife reaction"
+        }
+      ],
+      "highlightWindowsB": [
+        {
+          "startSec": 13,
+          "endSec": 33,
+          "reason": "ray threatens to bite the dog back"
+        }
+      ],
+      "introVoText": "Absolute pure chaos in this epic irl showdown between Kai Cenat and Ray.",
+      "bridgeVoText": "Now switch over to Ray.",
+      "outroVoText": "Unfiltered irl energy proves these two always keep it unpredictable.",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "22s · Quick 1v1",
+          "totalSec": 22,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "32s · Balanced 1v1",
+          "totalSec": 32,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "44s · Full 1v1",
+          "totalSec": 44,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 32,
+      "youtubeDescription": "Ultimate irl comparison featuring @KAICENAT (https://www.twitch.tv/kaicenat/clip/BigConsiderateRaisinOSkomodo-efqxT0Pl7Z_ZDTR5) and @RAYASIANBOY (https://www.twitch.tv/rayasianboy/clip/ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6). #KaiCenat #Ray #IRL #Shorts"
+    }
+  },
+  {
     "id": "prop_mxceijxz_42cc",
     "createdAt": "2026-12-06T22:16:41.592Z",
     "status": "PUBLISHED",
