@@ -120,35 +120,12 @@ const state = {
     title: "My Animated Story",
     style: "saturday-2d",
     useHfMotion: false,
-    scenes: [
-      {
-        id: "scene-1",
-        speakerName: "Alex",
-        dialogue: "Wait did you just see what appeared on our screen?!",
-        visualPrompt: "bright modern creator apartment studio at sunset, animated perspective",
-        emotion: "shocked",
-        gesture: "point",
-        motion: "zoom-in",
-        transition: "slide",
-        sfx: "whoosh",
-      },
-      {
-        id: "scene-2",
-        speakerName: "Sam",
-        dialogue: "Relax, I let the AI storyboard build the whole Short.",
-        visualPrompt: "sleek desk glowing cyan with floating holograms in animated 2D room",
-        emotion: "smug",
-        gesture: "peace",
-        motion: "dramatic-push",
-        transition: "none",
-        sfx: "pop",
-      },
-    ],
+    scenes: [],
   },
   chatMessages: [
     {
       role: "assistant",
-      text: "Drop any story idea or script lines (e.g. 'Alex: ... / Sam: ...') and I'll generate full scenes, voices, motions & transitions.",
+      text: "Type any story idea or paste your full script below — I'll turn it into animated scenes ready to render.",
     },
   ],
   isGeneratingStoryboard: false,
@@ -2424,8 +2401,10 @@ function renderCartoonStudio() {
 
 function renderSbCharacters() {
   const el = document.getElementById("sbCharList");
-  if (!el) return;
   const chars = state.customCharacters || [];
+  const countBadge = document.getElementById("sbCharCountBadge");
+  if (countBadge) countBadge.textContent = String(chars.length);
+  if (!el) return;
   if (chars.length === 0) {
     el.innerHTML = `<div style="font-size:12px; color:var(--muted)">No custom characters yet — click <strong>+ Add Character</strong> to save your own recurring cast!</div>`;
     return;
@@ -2458,19 +2437,69 @@ function renderSbChat() {
   const log = document.getElementById("sbChatLog");
   if (log) {
     log.innerHTML = (state.chatMessages || [])
-      .map(
-        (m) =>
-          `<div class="sb-msg ${m.role === "user" ? "user" : "assistant"}">${escapeHtml(
-            m.text || ""
-          )}</div>`
-      )
+      .map((m) => {
+        const preview = m.scenesPreview?.scenes?.length
+          ? `<div class="sb-msg-card">
+              <div class="sb-msg-card-title">${escapeHtml(m.scenesPreview.title || "Storyboard")} (${m.scenesPreview.scenes.length} scenes)</div>
+              ${m.scenesPreview.scenes
+                .slice(0, 6)
+                .map(
+                  (s, i) =>
+                    `<div class="sb-msg-card-row"><strong>${i + 1}. ${escapeHtml(
+                      s.speakerName || "Narrator"
+                    )}:</strong> ${escapeHtml(s.dialogue || "")}</div>`
+                )
+                .join("")}
+              ${
+                m.scenesPreview.scenes.length > 6
+                  ? `<div class="sb-msg-card-row" style="color:var(--muted)">+${
+                      m.scenesPreview.scenes.length - 6
+                    } more scenes</div>`
+                  : ""
+              }
+              <div class="sb-msg-card-actions">
+                <button type="button" class="pill-btn pill-soft sb-inline-edit" style="padding:5px 11px; font-size:11.5px">Edit Scenes</button>
+                <button type="button" class="pill-btn pill-cartoon sb-inline-render" style="padding:5px 12px; font-size:11.5px">Render Video →</button>
+              </div>
+            </div>`
+          : "";
+        return `<div class="sb-msg ${m.role === "user" ? "user" : "assistant"}">${escapeHtml(
+          m.text || ""
+        )}${preview}</div>`;
+      })
       .join("");
-    log.scrollTop = log.scrollHeight;
+    log.querySelectorAll(".sb-inline-edit").forEach((btn) =>
+      btn.addEventListener("click", () => openSbDrawer("scenes"))
+    );
+    log.querySelectorAll(".sb-inline-render").forEach((btn) =>
+      btn.addEventListener("click", () => document.getElementById("sbRenderVideoBtn")?.click())
+    );
+  }
+  const chips = document.getElementById("sbChatPromptChips");
+  if (chips) {
+    const hasUserMsg = (state.chatMessages || []).some((m) => m.role === "user");
+    chips.classList.toggle("hidden", hasUserMsg);
   }
   const loader = document.getElementById("sbChatLoader");
   if (loader) {
     loader.classList.toggle("hidden", !state.isGeneratingStoryboard);
   }
+  const body = document.getElementById("sbChatBody");
+  if (body) body.scrollTop = body.scrollHeight;
+  else if (log) log.scrollTop = log.scrollHeight;
+}
+
+function openSbDrawer(which) {
+  const charsDrawer = document.getElementById("sbCharsDrawer");
+  const scenesDrawer = document.getElementById("sbScenesDrawer");
+  const charsBtn = document.getElementById("sbToggleCharsDrawerBtn");
+  const scenesBtn = document.getElementById("sbToggleScenesDrawerBtn");
+  const showChars = which === "chars" && charsDrawer?.classList.contains("hidden");
+  const showScenes = which === "scenes" && (scenesDrawer?.classList.contains("hidden") || which === "scenes");
+  if (charsDrawer) charsDrawer.classList.toggle("hidden", which !== "chars" ? true : !showChars);
+  if (scenesDrawer) scenesDrawer.classList.toggle("hidden", which !== "scenes" ? true : !showScenes);
+  if (charsBtn) charsBtn.classList.toggle("active", Boolean(charsDrawer && !charsDrawer.classList.contains("hidden")));
+  if (scenesBtn) scenesBtn.classList.toggle("active", Boolean(scenesDrawer && !scenesDrawer.classList.contains("hidden")));
 }
 
 function syncStoryboardHeaderControls() {
@@ -2478,19 +2507,27 @@ function syncStoryboardHeaderControls() {
   const styleSel = document.getElementById("sbStyleSelect");
   const motionChk = document.getElementById("sbHfMotionChk");
   const badge = document.getElementById("sbRuntimeBadge");
+  const sceneCountBadge = document.getElementById("sbSceneCountBadge");
+  const renderBtn = document.getElementById("sbRenderVideoBtn");
   const sb = state.storyboard || { scenes: [] };
   if (titleIn && document.activeElement !== titleIn) titleIn.value = sb.title || "";
   if (styleSel && sb.style) styleSel.value = sb.style;
   if (motionChk) motionChk.checked = Boolean(sb.useHfMotion);
+  const scenes = sb.scenes || [];
+  if (sceneCountBadge) sceneCountBadge.textContent = String(scenes.length);
+  if (renderBtn) renderBtn.classList.toggle("hidden", scenes.length === 0);
   if (badge) {
-    const scenes = sb.scenes || [];
-    const estSec = Math.round(
-      scenes.reduce(
-        (acc, s) => acc + Math.max(2.2, (String(s.dialogue || "").split(/\s+/).length || 5) / 2.5 + 0.5),
-        0
-      )
-    );
-    badge.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"} · ~${estSec}s`;
+    if (scenes.length === 0) {
+      badge.textContent = "0 scenes";
+    } else {
+      const estSec = Math.round(
+        scenes.reduce(
+          (acc, s) => acc + Math.max(2.2, (String(s.dialogue || "").split(/\s+/).length || 5) / 2.5 + 0.5),
+          0
+        )
+      );
+      badge.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"} · ~${estSec}s`;
+    }
   }
 }
 
@@ -2717,6 +2754,7 @@ async function sendStoryboardChat(promptText) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    let previewSnapshot = null;
     if (data.storyboard?.scenes?.length) {
       state.storyboard = {
         ...state.storyboard,
@@ -2724,10 +2762,18 @@ async function sendStoryboardChat(promptText) {
         id: state.storyboard.id || "",
       };
       renderSbScenes();
+      previewSnapshot = {
+        title: state.storyboard.title || "Storyboard",
+        scenes: state.storyboard.scenes.map((s) => ({
+          speakerName: s.speakerName,
+          dialogue: s.dialogue,
+        })),
+      };
     }
     state.chatMessages.push({
       role: "assistant",
       text: `${data.assistantMessage || "Updated storyboard."}${data.provider ? ` (${data.provider})` : ""}`,
+      scenesPreview: previewSnapshot,
     });
   } catch (err) {
     state.chatMessages.push({ role: "assistant", text: `Error: ${err.message}` });
@@ -3282,6 +3328,26 @@ async function handleFullReset(triggerBtn) {
     });
   }
 
+  document.getElementById("sbToggleCharsDrawerBtn")?.addEventListener("click", () => {
+    const charsDrawer = document.getElementById("sbCharsDrawer");
+    const scenesDrawer = document.getElementById("sbScenesDrawer");
+    const willOpen = charsDrawer?.classList.contains("hidden");
+    charsDrawer?.classList.toggle("hidden", !willOpen);
+    scenesDrawer?.classList.add("hidden");
+    document.getElementById("sbToggleCharsDrawerBtn")?.classList.toggle("active", Boolean(willOpen));
+    document.getElementById("sbToggleScenesDrawerBtn")?.classList.remove("active");
+  });
+
+  document.getElementById("sbToggleScenesDrawerBtn")?.addEventListener("click", () => {
+    const charsDrawer = document.getElementById("sbCharsDrawer");
+    const scenesDrawer = document.getElementById("sbScenesDrawer");
+    const willOpen = scenesDrawer?.classList.contains("hidden");
+    scenesDrawer?.classList.toggle("hidden", !willOpen);
+    charsDrawer?.classList.add("hidden");
+    document.getElementById("sbToggleScenesDrawerBtn")?.classList.toggle("active", Boolean(willOpen));
+    document.getElementById("sbToggleCharsDrawerBtn")?.classList.remove("active");
+  });
+
   document.getElementById("sbToggleCharFormBtn")?.addEventListener("click", () => {
     document.getElementById("sbCharForm")?.classList.toggle("hidden");
   });
@@ -3323,11 +3389,32 @@ async function handleFullReset(triggerBtn) {
     });
   });
 
+  const sbChatInput = document.getElementById("sbChatInput");
+  if (sbChatInput) {
+    sbChatInput.addEventListener("input", () => {
+      sbChatInput.style.height = "auto";
+      sbChatInput.style.height = `${Math.min(sbChatInput.scrollHeight, 220)}px`;
+    });
+    sbChatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        const val = sbChatInput.value.trim();
+        if (!val) return;
+        sbChatInput.value = "";
+        sbChatInput.style.height = "auto";
+        sendStoryboardChat(val);
+      }
+    });
+  }
+
   document.getElementById("sbSendChatBtn")?.addEventListener("click", () => {
     const inp = document.getElementById("sbChatInput");
     const val = inp?.value?.trim() || "";
     if (!val) return;
-    if (inp) inp.value = "";
+    if (inp) {
+      inp.value = "";
+      inp.style.height = "auto";
+    }
     sendStoryboardChat(val);
   });
 

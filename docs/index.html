@@ -468,13 +468,13 @@
           </div>
         </section>
 
-        <!-- PAGE 2C: AI SCRIPT & STORYBOARD STUDIO -->
+        <!-- PAGE 2C: AI SCRIPT & STORYBOARD CHAT -->
         <section id="page-storyboard" class="page">
           <div class="page-head">
             <div>
-              <h2 class="page-title">Script &amp; Storyboard Studio</h2>
+              <h2 class="page-title">Storyboard Chat</h2>
               <p class="page-desc">
-                Write or chat your story idea — generate animated scenes, assign your custom characters &amp; neural voices, pick camera motions and transitions, then render in 1080×1920.
+                Type an idea or paste a full script — AI turns it into scenes and renders your Short.
               </p>
             </div>
             <button type="button" class="pill-btn pill-soft page-head-link" data-nav="cartoon">
@@ -482,105 +482,111 @@
             </button>
           </div>
 
-          <div class="sb-layout">
-            <!-- Left Column: Custom Characters + AI Script Chat -->
-            <div style="display:flex; flex-direction:column; gap:14px">
-              <div class="sb-panel">
-                <div class="streamer-picker-head" style="margin-bottom:0">
-                  <div>
-                    <span class="streamer-picker-title">My Characters</span>
-                    <span class="streamer-picker-hint">Saved characters are reused across scenes &amp; AI art</span>
-                  </div>
-                  <button id="sbToggleCharFormBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">
-                    + Add Character
-                  </button>
-                </div>
-                <div id="sbCharList" class="sb-char-grid"></div>
-                <div id="sbCharForm" class="sb-char-form hidden">
-                  <input id="sbCharNameInput" type="text" class="sb-mini-input" placeholder="Character name (e.g. Kai, Nova)" />
-                  <input id="sbCharDescInput" type="text" class="sb-mini-input" placeholder="Visual look for AI art (e.g. young man in red puffer jacket, curly hair)" />
-                  <div class="sb-scene-grid">
-                    <select id="sbCharVoiceSelect" class="sb-mini-input">
-                      <option value="am_michael">Voice: Michael (Energetic Male)</option>
-                      <option value="am_adam">Voice: Adam (Deep Male)</option>
-                      <option value="bm_george">Voice: George (British Host)</option>
-                      <option value="af_heart">Voice: Heart (Expressive Female)</option>
-                      <option value="af_bella">Voice: Bella (Warm Female)</option>
-                    </select>
-                    <input id="sbCharImgInput" type="url" class="sb-mini-input" placeholder="Optional character image URL" />
-                  </div>
-                  <div style="display:flex; gap:8px; justify-content:flex-end">
-                    <button id="sbCancelCharBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">Cancel</button>
-                    <button id="sbSaveCharBtn" type="button" class="pill-btn pill-dark" style="padding:6px 14px; font-size:12px">Save Character</button>
-                  </div>
-                </div>
+          <div class="sb-chat-shell">
+            <!-- Top Bar -->
+            <div class="sb-chat-topbar">
+              <span id="sbRuntimeBadge" class="sb-meta-pill">0 scenes</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                <button id="sbToggleCharsDrawerBtn" type="button" class="sb-drawer-pill">
+                  Characters <span id="sbCharCountBadge" class="sb-count-pill">0</span>
+                </button>
+                <button id="sbToggleScenesDrawerBtn" type="button" class="sb-drawer-pill">
+                  Edit Scenes <span id="sbSceneCountBadge" class="sb-count-pill">0</span>
+                </button>
               </div>
+            </div>
 
-              <div class="sb-panel">
-                <div class="streamer-picker-head" style="margin-bottom:0">
-                  <span class="streamer-picker-title">AI Script &amp; Storyboard Chat</span>
-                  <span class="streamer-picker-hint">Powered by free Hugging Face / Groq / OpenRouter / Gemini models</span>
+            <!-- Collapsible Characters Drawer -->
+            <div id="sbCharsDrawer" class="sb-drawer hidden">
+              <div class="streamer-picker-head" style="margin-bottom:0">
+                <div>
+                  <span class="streamer-picker-title">My Characters</span>
+                  <span class="streamer-picker-hint">Saved characters are reused across scenes</span>
                 </div>
-                <div class="streamer-chips" id="sbChatPromptChips">
-                  <button type="button" class="streamer-chip" data-sbprompt="Two friends argue because an AI robot started making pancakes at 3AM">3AM AI Robot Comedy</button>
-                  <button type="button" class="streamer-chip" data-sbprompt="A basketball rookie claims he has all the answers while his veteran teammate stares in disbelief">Arena Locker Room Skit</button>
-                  <button type="button" class="streamer-chip" data-sbprompt="Mystery late-night podcast where the guest accidentally reveals a wild secret live on air">Podcast Secret Twist</button>
+                <button id="sbToggleCharFormBtn" type="button" class="pill-btn pill-soft" style="padding:5px 12px; font-size:12px">
+                  + Add
+                </button>
+              </div>
+              <div id="sbCharList" class="sb-char-grid"></div>
+              <div id="sbCharForm" class="sb-char-form hidden">
+                <input id="sbCharNameInput" type="text" class="sb-mini-input" placeholder="Character name (e.g. Kai, Nova)" />
+                <input id="sbCharDescInput" type="text" class="sb-mini-input" placeholder="Visual look for AI art (e.g. young man in red puffer jacket, curly hair)" />
+                <div class="sb-scene-grid">
+                  <select id="sbCharVoiceSelect" class="sb-mini-input">
+                    <option value="am_michael">Voice: Michael (Energetic Male)</option>
+                    <option value="am_adam">Voice: Adam (Deep Male)</option>
+                    <option value="bm_george">Voice: George (British Host)</option>
+                    <option value="af_heart">Voice: Heart (Expressive Female)</option>
+                    <option value="af_bella">Voice: Bella (Warm Female)</option>
+                  </select>
+                  <input id="sbCharImgInput" type="url" class="sb-mini-input" placeholder="Optional character image URL" />
                 </div>
-                <div id="sbChatLog" class="sb-chat-log"></div>
-                <div id="sbChatLoader" class="sb-chat-loader hidden">
-                  <span class="typing-dots"><span></span><span></span><span></span></span>
-                  <span id="sbChatLoaderText">Writing script → Designing scenes → Assigning voices &amp; transitions…</span>
-                </div>
-                <div style="display:flex; gap:8px; align-items:flex-end">
-                  <textarea
-                    id="sbChatInput"
-                    class="sb-mini-input"
-                    rows="2"
-                    placeholder="Write an idea or paste dialogue lines (e.g. 'Alex: Wait what? / Sam: Watch this!')…"
-                  ></textarea>
-                  <button id="sbSendChatBtn" type="button" class="pill-btn pill-cartoon" style="padding:10px 16px; white-space:nowrap">
-                    Generate
-                  </button>
+                <div style="display:flex; gap:8px; justify-content:flex-end">
+                  <button id="sbCancelCharBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">Cancel</button>
+                  <button id="sbSaveCharBtn" type="button" class="pill-btn pill-dark" style="padding:6px 14px; font-size:12px">Save Character</button>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Interactive Visual Storyboard Editor -->
-            <div class="sb-panel">
+            <!-- Collapsible Scenes Drawer -->
+            <div id="sbScenesDrawer" class="sb-drawer hidden">
               <div class="streamer-picker-head" style="margin-bottom:0">
-                <div>
-                  <span class="streamer-picker-title">Visual Storyboard Timeline</span>
-                  <span id="sbRuntimeBadge" class="streamer-picker-hint">0 scenes · ~0s</span>
+                <input id="sbTitleInput" type="text" class="sb-mini-input" style="max-width:280px; font-weight:700" placeholder="Short title…" value="My Animated Story" />
+                <div style="display:flex; gap:6px; flex-wrap:wrap">
+                  <button id="sbAddSceneBtn" type="button" class="pill-btn pill-soft" style="padding:5px 12px; font-size:12px">
+                    + Add Scene
+                  </button>
+                  <button id="sbSaveDraftBtn" type="button" class="pill-btn pill-outline" style="padding:5px 12px; font-size:12px">
+                    Save Draft
+                  </button>
                 </div>
-                <button id="sbAddSceneBtn" type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px">
-                  + Add Scene
-                </button>
               </div>
-
-              <div class="sb-scene-grid">
-                <input id="sbTitleInput" type="text" class="sb-mini-input" placeholder="Short title…" value="My Animated Story" />
-                <select id="sbStyleSelect" class="sb-mini-input">
-                  <option value="saturday-2d">Style: 2D Illustrated Show (FLUX Art)</option>
-                  <option value="comic-book">Style: Comic Book Halftone</option>
-                  <option value="anime-2d">Style: Anime 2D</option>
-                  <option value="neural-anime">Style: Painted Anime Set</option>
-                </select>
-              </div>
-
-              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); cursor:pointer">
-                <input id="sbHfMotionChk" type="checkbox" />
-                Enable Hugging Face EchoMimic portrait motion when public Space is available
-              </label>
-
               <div id="sbSceneList" class="sb-scene-list"></div>
+            </div>
 
-              <div class="action-bar" style="margin-top:4px; justify-content:space-between">
-                <button id="sbSaveDraftBtn" type="button" class="pill-btn pill-outline">
-                  Save Draft
-                </button>
-                <button id="sbRenderVideoBtn" type="button" class="pill-btn pill-cartoon">
-                  Render &amp; Generate Video →
-                </button>
+            <!-- Main Chat Canvas -->
+            <div id="sbChatBody" class="sb-chat-body">
+              <div id="sbChatLog" class="sb-chat-log"></div>
+              <div class="sb-starter-chips" id="sbChatPromptChips">
+                <button type="button" class="streamer-chip" data-sbprompt="Two friends argue because an AI robot started making pancakes at 3AM">3AM AI Robot Comedy</button>
+                <button type="button" class="streamer-chip" data-sbprompt="A basketball rookie claims he has all the answers while his veteran teammate stares in disbelief">Locker Room Skit</button>
+                <button type="button" class="streamer-chip" data-sbprompt="Mystery late-night podcast where the guest accidentally reveals a wild secret live on air">Podcast Secret Twist</button>
+              </div>
+              <div id="sbChatLoader" class="sb-chat-loader hidden">
+                <span class="typing-dots"><span></span><span></span><span></span></span>
+                <span id="sbChatLoaderText">Writing scenes, voices &amp; transitions…</span>
+              </div>
+            </div>
+
+            <!-- Sleek Unified Chat Composer -->
+            <div class="sb-composer">
+              <textarea
+                id="sbChatInput"
+                class="sb-composer-input"
+                rows="3"
+                placeholder="Type a story idea or paste your full script (e.g. Alex: ... / Sam: ...)&#10;Press Enter to send · Shift+Enter for new line"
+              ></textarea>
+              <div class="sb-composer-bar">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                  <select id="sbStyleSelect" class="sb-pill-select">
+                    <option value="saturday-2d">2D Illustrated</option>
+                    <option value="comic-book">Comic Halftone</option>
+                    <option value="anime-2d">Anime 2D</option>
+                    <option value="neural-anime">Painted Anime</option>
+                  </select>
+                  <label class="sb-toggle-pill">
+                    <input id="sbHfMotionChk" type="checkbox" />
+                    <span>EchoMimic</span>
+                  </label>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+                  <button id="sbRenderVideoBtn" type="button" class="pill-btn pill-cartoon sb-render-btn hidden">
+                    Render Video →
+                  </button>
+                  <button id="sbSendChatBtn" type="button" class="pill-btn pill-dark sb-send-btn">
+                    Send ↑
+                  </button>
+                </div>
               </div>
             </div>
           </div>
