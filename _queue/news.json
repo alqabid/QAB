@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:52:12.078Z",
+  "updatedAt": "2026-12-07T12:52:20.399Z",
   "stories": [
     {
       "id": "wn_742e0fdd7c",
@@ -520,7 +520,7 @@
         "#dailynews",
         "#fyp"
       ],
-      "youtubeDescription": "julian sayin ohio state future\n\nReported via Google Trends US.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #fyp",
+      "youtubeDescription": "julian sayin ohio state future\n\njulian sayin ohio state future\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -550,8 +550,20 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-07T12:52:19.960Z"
     },
     {
       "id": "wn_71684b0175",
