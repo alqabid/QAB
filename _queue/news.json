@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:59:02.955Z",
+  "updatedAt": "2026-12-07T16:59:05.838Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -1735,150 +1735,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_8cdd5564b7",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Global Summit: Police urge early start after Day 1 congestion",
-      "hookHeadline": "POLICE ISSUE SUMMIT TRAFFIC ALERT",
-      "viralTitle": "Police urge early start after Day 1 Global Summit traffic chaos #shorts",
-      "summary": "Police have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.",
-      "sourceName": "The Siasat Daily",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMEZLTU12RHNPYzRYR3ZiME5ZVFlYLU9yMXFUNHY5SkdHT2pxWFo1aldwYWNsN0ctQTg1RkU0ZWF1dFg2Mjl4aUdYZkFVZFNxWVJzNVBrNjN0X1dpRzJSMkp5b19MMGRCb0ZyVU1JYnVGaVF2RlJnWVRoZks4WTRZTnc3dGMwQ21SUUpOTVBrclVvNld4MWZV0gGcAUFVX3lxTFBHWFJYUkhyc0xVYzQ1b2pqaFc2QjZSSmlfbS1BbDFwZmEtR2VDRG1lS1dHQ2lkajA0VV92MFE3YUJNblRCcDF5c1M2eThVaGhuTFRDbTI3WFdnLXRSSl85UmZFbjhOVHlyMkI1QnZROUx1ZEtsM0JQTWJRR2NodGhZb1FGbzBpVXpWUWYwWUJLbkh6dDVoLWZaWXp3cA?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:16:54 GMT",
-      "createdAt": "2026-12-07T16:27:51.512Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Summit",
-          "canonicalTitle": "Summit",
-          "role": "Point on a surface with a higher elevation tha",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Police",
-          "canonicalTitle": "Police",
-          "role": "Law-enforcement body",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GlobalSummit",
-        "#TrafficAlert",
-        "#News",
-        "#BreakingNews",
-        "#PoliceNotice",
-        "#SummitNews",
-        "#TrafficCongestion",
-        "#TravelDelay",
-        "#WorldNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "GlobalSummit",
-        "TrafficAlert",
-        "News",
-        "BreakingNews",
-        "PoliceNotice",
-        "SummitNews",
-        "TrafficCongestion",
-        "TravelDelay",
-        "WorldNews",
-        "shorts",
-        "viral",
-        "trending"
-      ],
-      "youtubeDescription": "Global Summit: Police urge early start after Day 1 congestion\n\nPolice have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.\n\n#GlobalSummit #TrafficAlert #News #BreakingNews #PoliceNotice #SummitNews #TrafficCongestion #TravelDelay #WorldNews #shorts #viral #trending",
-      "videoQueries": [
-        "Police directing summit venue traffic",
-        "Global summit traffic gridlock",
-        "Police advisory signage venue",
-        "Summit venue aerial view roads",
-        "Summit interview speech news",
-        "Global Summit Police urge early news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Police urged Global Summit attendees to leave early following severe traffic congestion on Day 1.",
-          "layout": "full",
-          "videoQuery": "Police directing summit venue traffic",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Police officers managing heavy traffic outside a large international summit conference hall.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "Major roads around the venue suffered massive gridlock, trapping delegates and local commuters in heavy delays.",
-          "layout": "full",
-          "videoQuery": "Global summit traffic gridlock",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Aerial shot of long lines of cars gridlocked near a modern international summit building.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Officers released urgent travel advice instructing all attendees to adjust schedules before tomorrow's opening sessions.",
-          "layout": "full",
-          "videoQuery": "Police advisory signage venue",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Digital road sign displaying travel advisories near a summit security checkpoint.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:59:02.361Z"
-    },
-    {
       "id": "wn_edba9bd95e",
       "category": "tech",
       "newsStyle": "tabloid-brief",
@@ -1908,10 +1764,6 @@
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
         "technews",
         "ainews",
         "innovation",
@@ -1920,7 +1772,7 @@
         "fyp",
         "news"
       ],
-      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nReported via Ars Technica.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
+      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nHow I helped make a documentary about the history of arcades\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
       "videoQueries": [
         "How helped make documentary about news clip"
       ],
@@ -1935,12 +1787,15 @@
           "videoQuery": "helped make documentary history news footage",
           "visualPrompt": "News broadcast footage for How I helped make a documentary about the history of arcades",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:59:05.308Z"
     }
   ],
   "history": [
