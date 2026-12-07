@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:52:10.174Z",
+  "updatedAt": "2026-12-07T19:08:49.846Z",
   "stories": [
     {
       "id": "wn_761e074d9f",
@@ -45,28 +45,20 @@
         "#trending"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Michael Jackson",
-        "Thriller",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
         "MichaelJackson",
-        "fyp",
-        "news",
+        "Thriller",
         "MusicHistory",
         "AuctionRecord",
-        "PopMusic"
+        "PopMusic",
+        "CelebrityNews",
+        "MusicNews",
+        "IconicStyle",
+        "QAB",
+        "shorts",
+        "viral",
+        "trending"
       ],
-      "youtubeDescription": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record\nMichael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.\nReported via CNN.\nFollow @qabid1 for fast daily world news.\n#MichaelJackson #Thriller #MusicHistory #AuctionRecord #PopMusic #CelebrityNews #MusicNews #IconicStyle #QAB #shorts #viral #trending",
+      "youtubeDescription": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record\n\nMichael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.\n\n#MichaelJackson #Thriller #MusicHistory #AuctionRecord #PopMusic #CelebrityNews #MusicNews #IconicStyle #QAB #shorts #viral #trending",
       "videoQueries": [
         "Michael Jackson Thriller jacket auction",
         "iconic music memorabilia auction sales",
@@ -77,7 +69,7 @@
       ],
       "beats": [
         {
-          "id": "1",
+          "id": "beat-1",
           "text": "Michael Jackson's iconic Thriller jacket has sold for a staggering thirteen point three million dollars.",
           "layout": "full",
           "videoQuery": "Michael Jackson Thriller jacket auction",
@@ -97,10 +89,11 @@
           ],
           "visualPrompt": "Close up shot of iconic red and black leather jacket similar to Michael Jackson Thriller style displayed at auction.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": "2",
+          "id": "beat-2",
           "text": "The massive sale completely smashes previous auction records for the late American singer and songwriter's memorabilia.",
           "layout": "full",
           "videoQuery": "iconic music memorabilia auction sales",
@@ -115,10 +108,11 @@
           ],
           "visualPrompt": "Auction room atmosphere with bidders and high-value memorabilia display screens.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": "3",
+          "id": "beat-3",
           "text": "The legendary outerwear piece stems from his landmark nineteen eighty-two studio album release.",
           "layout": "full",
           "videoQuery": "Michael Jackson Thriller album era",
@@ -138,12 +132,15 @@
           ],
           "visualPrompt": "Vintage footage montage of Michael Jackson performing during the era of his landmark 1982 studio album.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T19:08:49.090Z"
     },
     {
       "id": "wn_9d15e5fb06",
