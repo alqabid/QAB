@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:13:09.631Z",
+  "updatedAt": "2026-12-07T14:13:12.972Z",
   "stories": [
     {
       "id": "wn_f82916849e",
@@ -406,7 +406,7 @@
         "#City",
         "#fyp"
       ],
-      "youtubeDescription": "As regulator investigates, who's in the Man City 'circle of trust'?\n\nBBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManCity #ManchesterCity #City #fyp",
+      "youtubeDescription": "As regulator investigates, who's in the Man City 'circle of trust'?\n\nReported via BBC Sport.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManCity #ManchesterCity #City #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -422,8 +422,7 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
+          "sfx": "boom"
         },
         {
           "id": "beat-2",
@@ -444,28 +443,11 @@
             }
           ],
           "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
+          "sfx": "none"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "ManCity",
-        "ManchesterCity",
-        "City",
-        "fyp"
-      ],
-      "updatedAt": "2026-12-07T14:13:09.050Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_ce37f2f4f0",
@@ -590,7 +572,7 @@
         "#ABCNews",
         "#Britain"
       ],
-      "youtubeDescription": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy\n\nReported via AP News.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #ZelenskyyBritain #ZelenskyyAP #ABCNews #Britain",
+      "youtubeDescription": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy\n\nBritain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy AP News Russia plans to increase hybrid attacks against Europe, Zelenskyy says on UK visit ABC News - Breaking News, Latest News and Videos Zelensky interview: Putin hates Britain The Telegraph Ukrai\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #ZelenskyyBritain #ZelenskyyAP #ABCNews #Britain",
       "beats": [
         {
           "id": "beat-1",
@@ -606,11 +588,28 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ZelenskyyBritain",
+        "ZelenskyyAP",
+        "ABCNews",
+        "Britain"
+      ],
+      "updatedAt": "2026-12-07T14:13:12.581Z"
     },
     {
       "id": "wn_57cd9a6d26",
