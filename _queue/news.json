@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:12:26.303Z",
+  "updatedAt": "2026-12-07T14:12:43.446Z",
   "stories": [
     {
       "id": "wn_f82916849e",
@@ -763,7 +763,7 @@
         "#Ukraine",
         "#Zelensky"
       ],
-      "youtubeDescription": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London\n\nReported via BBC Politics.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #LondonThe #StormShadow #Ukraine #Zelensky",
+      "youtubeDescription": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London\n\nThe prime minister also confirmed details of a new package of Storm Shadow long-range missiles for Ukraine.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #LondonThe #StormShadow #Ukraine #Zelensky",
       "beats": [
         {
           "id": "beat-1",
@@ -779,7 +779,8 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -800,11 +801,28 @@
             }
           ],
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "politics",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "LondonThe",
+        "StormShadow",
+        "Ukraine",
+        "Zelensky"
+      ],
+      "updatedAt": "2026-12-07T14:12:42.762Z"
     },
     {
       "id": "wn_2e4a32402a",
