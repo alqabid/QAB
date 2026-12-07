@@ -46,7 +46,75 @@ const FEED_SOURCES = {
       url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
     },
   ],
+  genz: [
+    {
+      name: "Google News Rap & Culture",
+      url: "https://news.google.com/rss/search?q=(rapper+OR+hip-hop+OR+Drake+OR+Kendrick+OR+Travis+Scott+OR+Playboi+Carti+OR+Billboard+OR+musician+OR+NBA+OR+NFL)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+    { name: "XXL Mag", url: "https://www.xxlmag.com/feed/" },
+    {
+      name: "Google News Music & Athletes",
+      url: "https://news.google.com/rss/search?q=(Afrobeats+OR+UK+rap+OR+Central+Cee+OR+Burna+Boy+OR+Tyla+OR+NBA+player+OR+athlete)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  campus: [
+    {
+      name: "Google News Campus US",
+      url: "https://news.google.com/rss/search?q=(university+OR+college+OR+high+school+OR+students+OR+campus+OR+NCAA)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+    {
+      name: "Google News Campus UK & World",
+      url: "https://news.google.com/rss/search?q=(students+OR+university+campus+OR+school)+UK+OR+Europe+OR+Africa+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
 };
+
+const REGION_FEEDS = {
+  us: [
+    {
+      name: "Google News US",
+      url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+    },
+    { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
+    {
+      name: "Google News US Culture",
+      url: "https://news.google.com/rss/search?q=(US+rapper+OR+NBA+OR+NFL+OR+college+campus+OR+musician)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  uk: [
+    { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
+    { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
+    {
+      name: "Google News UK",
+      url: "https://news.google.com/rss/search?q=UK+OR+London+OR+Manchester+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
+  europe: [
+    { name: "BBC Europe", url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
+    {
+      name: "Google News Europe",
+      url: "https://news.google.com/rss/search?q=(Europe+OR+EU+OR+France+OR+Germany+OR+Spain)+news+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
+  africa: [
+    { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+    {
+      name: "Google News Africa",
+      url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+South+Africa+OR+Kenya+OR+Afrobeats)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  "middle-east": [
+    { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
+    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    {
+      name: "Google News Middle East",
+      url: "https://news.google.com/rss/search?q=(Middle+East+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+};
+
+const FLUFF_HEADLINE_RE =
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals)\b/i;
 
 const CATEGORY_HASHTAGS = {
   world: ["#worldnews", "#breakingnews", "#globalnews", "#newsupdate", "#dailynews"],
@@ -54,6 +122,8 @@ const CATEGORY_HASHTAGS = {
   entertainment: ["#celebritynews", "#popculture", "#entertainment", "#musicnews", "#celeb"],
   politics: ["#politics", "#worldpolitics", "#breakingnews", "#government", "#headlines"],
   tech: ["#technews", "#ainews", "#innovation", "#future", "#trendingnow"],
+  genz: ["#hiphopnews", "#rapnews", "#genznews", "#popculture", "#musicnews"],
+  campus: ["#campusnews", "#schoolnews", "#collegelife", "#studentnews", "#genz"],
 };
 
 const STOP_ENTITIES = new Set([
@@ -422,56 +492,92 @@ export async function GET(request) {
   try {
     const url = new URL(request.url);
     const reqCat = (url.searchParams.get("category") || "all").trim().toLowerCase();
+    const rawRegion = (url.searchParams.get("region") || "global").trim().toLowerCase();
+    const reqRegion = REGION_FEEDS[rawRegion] ? rawRegion : "global";
+    const reqStyle = (url.searchParams.get("style") || "").trim().toLowerCase();
     const cats =
       reqCat !== "all" && FEED_SOURCES[reqCat]
         ? [reqCat]
-        : ["world", "sports", "entertainment", "politics", "tech"];
+        : ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"];
 
-    const jobs = [];
-    for (const cat of cats) {
-      for (const feed of FEED_SOURCES[cat] || []) {
-        jobs.push(
-          (async () => {
-            try {
-              const c = new AbortController();
-              const t = setTimeout(() => c.abort(), 5000);
-              const res = await fetch(feed.url, {
-                headers: { "User-Agent": "Mozilla/5.0 (compatible; QAB-NewsScout/1.0)" },
-                signal: c.signal,
-              });
-              clearTimeout(t);
-              if (!res.ok) return [];
-              return parseRssXml(await res.text(), feed.name, cat);
-            } catch {
-              return [];
-            }
-          })()
-        );
+    const feedSpecs = [];
+    if (reqRegion !== "global" && REGION_FEEDS[reqRegion]) {
+      if (reqCat === "genz" || reqCat === "campus") {
+        for (const feed of FEED_SOURCES[reqCat] || []) {
+          feedSpecs.push({ ...feed, cat: reqCat, region: reqRegion });
+        }
+        if (reqCat === "genz" && reqRegion === "us") {
+          const usCulture = REGION_FEEDS.us.find((f) => /culture/i.test(f.name));
+          if (usCulture) feedSpecs.push({ ...usCulture, cat: "genz", region: "us" });
+        }
+      } else {
+        const catTag = reqCat !== "all" && FEED_SOURCES[reqCat] ? reqCat : "world";
+        for (const feed of REGION_FEEDS[reqRegion]) {
+          feedSpecs.push({ ...feed, cat: catTag, region: reqRegion });
+        }
+      }
+    } else {
+      for (const cat of cats) {
+        for (const feed of FEED_SOURCES[cat] || []) {
+          feedSpecs.push({ ...feed, cat, region: "global" });
+        }
       }
     }
+
+    const jobs = feedSpecs.map((feed) =>
+      (async () => {
+        try {
+          const c = new AbortController();
+          const t = setTimeout(() => c.abort(), 5000);
+          const res = await fetch(feed.url, {
+            headers: { "User-Agent": "Mozilla/5.0 (compatible; QAB-NewsScout/1.0)" },
+            signal: c.signal,
+          });
+          clearTimeout(t);
+          if (!res.ok) return [];
+          return parseRssXml(await res.text(), feed.name, feed.cat).map((it) => ({
+            ...it,
+            region: feed.region,
+          }));
+        } catch {
+          return [];
+        }
+      })()
+    );
 
     const all = (await Promise.all(jobs)).flat();
     all.sort((a, b) => (b.pubTimestamp || 0) - (a.pubTimestamp || 0));
 
-    const seen = new Set();
-    const deduped = [];
-    for (const item of all) {
-      const k = item.headline.toLowerCase().trim();
-      const id = `wn_${crypto.createHash("sha1").update(k).digest("hex").slice(0, 10)}`;
-      if (seen.has(k) || deduped.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
-      seen.add(k);
-      deduped.push({ ...item, id });
+    const now = Date.now();
+    const collectFresh = (maxAgeMs) => {
+      const seen = new Set();
+      const out = [];
+      for (const item of all) {
+        if (item.pubTimestamp && now - item.pubTimestamp > maxAgeMs) continue;
+        if (FLUFF_HEADLINE_RE.test(item.headline || "")) continue;
+        const k = item.headline.toLowerCase().trim();
+        const id = `wn_${crypto.createHash("sha1").update(k).digest("hex").slice(0, 10)}`;
+        if (seen.has(k) || out.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
+        seen.add(k);
+        out.push({ ...item, id });
+      }
+      return out;
+    };
+
+    let deduped = collectFresh(48 * 3600 * 1000);
+    if (deduped.length === 0) {
+      deduped = collectFresh(72 * 3600 * 1000);
     }
 
-    // Interleave categories evenly
+    // Interleave categories evenly when scanning global "all"
     const picks = [];
-    if (reqCat === "all") {
+    if (reqCat === "all" && reqRegion === "global") {
       const byCat = Object.fromEntries(cats.map((c) => [c, deduped.filter((x) => x.category === c)]));
       let r = 0;
-      while (picks.length < 10 && r < 6) {
+      while (picks.length < 12 && r < 6) {
         let any = false;
         for (const c of cats) {
-          if (byCat[c][r] && picks.length < 10) {
+          if (byCat[c][r] && picks.length < 12) {
             picks.push(byCat[c][r]);
             any = true;
           }
@@ -480,7 +586,7 @@ export async function GET(request) {
         r++;
       }
     } else {
-      picks.push(...deduped.slice(0, 10));
+      picks.push(...deduped.slice(0, 12));
     }
 
     // Resolve Wikipedia portraits cleanly in parallel for named entities across picks
@@ -523,9 +629,15 @@ export async function GET(request) {
               ]
             : []),
         ];
+        const itemStyle =
+          reqStyle === "genz-culture" || item.category === "genz" || item.category === "campus"
+            ? "genz-culture"
+            : reqStyle || "tabloid-brief";
         return {
           id: item.id,
           category: item.category,
+          region: item.region || reqRegion,
+          newsStyle: itemStyle,
           headline: cleanHead,
           hookHeadline: cleanHead.toUpperCase().slice(0, 56),
           viralTitle: `${cleanHead.slice(0, 82)} #shorts`,
@@ -564,6 +676,7 @@ export async function POST(request) {
       return jsonResponse({ error: "Missing news story headline." }, 400);
     }
     const category = FEED_SOURCES[story.category] ? story.category : "world";
+    const resolvedStyle = String(body?.newsStyle || story.newsStyle || "").trim().toLowerCase() || (category === "genz" || category === "campus" ? "genz-culture" : "tabloid-brief");
     const subjects = Array.isArray(story.subjects) ? story.subjects : [];
     const hashtagsBase = buildViralHashtags(
       category,
@@ -571,12 +684,16 @@ export async function POST(request) {
       headline
     );
 
-    const systemPrompt = `You are a concise, high-impact broadcast news producer (Sky News / BBC Reels Shorts style) for QAB (@qabid1).
-Write a straightforward, punchy 18-30 second news Short based ONLY on verified facts provided.
+    const toneIntro =
+      resolvedStyle === "genz-culture"
+        ? "GEN Z CULTURE DESK (Complex / RapTV / Bleacher Report / Pubity pace): crisp, high-energy everyday speech for rappers, athletes, musicians & students — zero stiff anchor clichés and zero forced slang."
+        : "concise, high-impact broadcast news producer (The Sun / Sky News Shorts style) for QAB (@qabid1).";
+    const systemPrompt = `You are a ${toneIntro}
+Write a straightforward, punchy 20-35 second news Short based ONLY on verified facts provided.
 STRICT RULES:
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT immediately. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
-2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3 = concrete impact or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with clichés ("only time will tell", "everyone is watching", "comment below").
-3. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
+2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with clichés ("only time will tell", "everyone is watching", "comment below").
+3. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "videoQuery": string, "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
 
     const userPrompt = `Category: ${category}
 Headline: ${headline}

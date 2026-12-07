@@ -622,10 +622,19 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
               <select id="newsStyleSelect" class="sb-pill-select" title="Choose News Video Style">
                 <option value="tabloid-brief" selected>Style: Tabloid Brief (Sun #1)</option>
+                <option value="genz-culture">Style: Gen Z Culture (Rap/Athletes/Campus)</option>
                 <option value="auto">Style: Auto Mix</option>
                 <option value="direct-clip">Style: Direct Clip</option>
                 <option value="split-broadcast">Style: Split Broadcast</option>
                 <option value="deep-brief">Style: Deep Brief</option>
+              </select>
+              <select id="newsRegionSelect" class="sb-pill-select" title="Choose News Region">
+                <option value="global" selected>Region: Worldwide</option>
+                <option value="us">Region: USA</option>
+                <option value="uk">Region: UK</option>
+                <option value="europe">Region: Europe</option>
+                <option value="africa">Region: Africa</option>
+                <option value="middle-east">Region: Middle East</option>
               </select>
               <button id="newsAutopilotBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
                 Run Autopilot Now
@@ -646,6 +655,8 @@
             <button type="button" class="streamer-chip" data-newscat="entertainment">Entertainment</button>
             <button type="button" class="streamer-chip" data-newscat="politics">Politics</button>
             <button type="button" class="streamer-chip" data-newscat="tech">Tech &amp; Viral</button>
+            <button type="button" class="streamer-chip" data-newscat="genz">Gen Z &amp; Hip-Hop</button>
+            <button type="button" class="streamer-chip" data-newscat="campus">Schools &amp; Campus</button>
           </div>
 
           <div id="newsFeedContainer"></div>
@@ -802,6 +813,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=21"></script>
+    <script src="app.js?v=22"></script>
   </body>
 </html>

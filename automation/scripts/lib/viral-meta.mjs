@@ -117,10 +117,73 @@ export const CATEGORY_META = {
     edgeVoice: "en-US-GuyNeural",
     hashtags: ["#technews", "#ainews", "#innovation", "#future", "#trendingnow"],
   },
+  genz: {
+    id: "genz",
+    label: "GEN Z · CULTURE",
+    displayName: "Gen Z & Hip-Hop",
+    primary: "#F59E0B",
+    accent: "#FACC15",
+    bgTint: "#1C1406",
+    youtubeCategoryId: "24",
+    defaultVoice: "am_michael",
+    edgeVoice: "en-US-AndrewNeural",
+    hashtags: ["#hiphopnews", "#rapnews", "#genznews", "#popculture", "#musicnews"],
+  },
+  campus: {
+    id: "campus",
+    label: "CAMPUS · SCHOOLS",
+    displayName: "Schools & Campus",
+    primary: "#06B6D4",
+    accent: "#FACC15",
+    bgTint: "#071E26",
+    youtubeCategoryId: "25",
+    defaultVoice: "af_heart",
+    edgeVoice: "en-US-JennyNeural",
+    hashtags: ["#campusnews", "#schoolnews", "#collegelife", "#studentnews", "#genz"],
+  },
 };
+
+export const VALID_NEWS_REGIONS = new Set([
+  "global",
+  "us",
+  "uk",
+  "europe",
+  "africa",
+  "middle-east",
+]);
+
+export function normalizeNewsRegion(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (s === "usa" || s === "america" || s === "united states") return "us";
+  if (s === "britain" || s === "united kingdom" || s === "england") return "uk";
+  if (s === "eu") return "europe";
+  if (s === "middle east" || s === "middleeast" || s === "mena") return "middle-east";
+  return VALID_NEWS_REGIONS.has(s) ? s : "global";
+}
 
 export function normalizeNewsCategory(raw) {
   const s = String(raw || "").trim().toLowerCase();
+  if (
+    s.includes("genz") ||
+    s.includes("gen z") ||
+    s.includes("rap") ||
+    s.includes("hiphop") ||
+    s.includes("hip-hop") ||
+    s.includes("culture") ||
+    s.includes("musician")
+  ) {
+    return "genz";
+  }
+  if (
+    s.includes("campus") ||
+    s.includes("school") ||
+    s.includes("college") ||
+    s.includes("student") ||
+    s.includes("university") ||
+    s.includes("ncaa")
+  ) {
+    return "campus";
+  }
   if (s.includes("sport") || s.includes("nba") || s.includes("nfl") || s.includes("football") || s.includes("soccer") || s.includes("ufc") || s.includes("f1")) {
     return "sports";
   }

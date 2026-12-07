@@ -25,6 +25,7 @@ import { loadBrandFonts } from "./fonts";
 import type {
   CaptionPage,
   NewsBeat,
+  NewsRegion,
   NewsStyle,
   StoryboardTransition,
   WorldNewsCategory,
@@ -74,6 +75,27 @@ const CATEGORY_THEME: Record<
     accent: "#38BDF8",
     gradient: "radial-gradient(circle at 50% 30%, #20163B 0%, #0F131D 58%, #0A0C10 100%)",
   },
+  genz: {
+    label: "GEN Z · CULTURE",
+    primary: "#F59E0B",
+    accent: "#FACC15",
+    gradient: "radial-gradient(circle at 50% 30%, #2E1F06 0%, #111218 58%, #0A0C10 100%)",
+  },
+  campus: {
+    label: "CAMPUS · SCHOOLS",
+    primary: "#06B6D4",
+    accent: "#FACC15",
+    gradient: "radial-gradient(circle at 50% 30%, #0A2530 0%, #0D141C 58%, #0A0C10 100%)",
+  },
+};
+
+const REGION_DISPLAY: Record<NewsRegion, string> = {
+  global: "",
+  us: "USA",
+  uk: "UK",
+  europe: "EUROPE",
+  africa: "AFRICA",
+  "middle-east": "MIDDLE EAST",
 };
 
 function resolveMedia(src?: string): string | undefined {
@@ -183,6 +205,158 @@ const NewsCaptionsOverlay: React.FC<{
         })}
       </div>
     </div>
+  );
+};
+
+const GenZIntroOverlay: React.FC<{
+  headline: string;
+  categoryLabel: string;
+  regionLabel: string;
+  frame: number;
+  fps: number;
+}> = ({ headline, categoryLabel, regionLabel, frame, fps }) => {
+  if (frame >= 66) return null;
+
+  const opacity = interpolate(frame, [0, 5, 52, 66], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const introSpring = spring({
+    frame,
+    fps,
+    config: { damping: 15, stiffness: 280, mass: 0.55 },
+  });
+  const scale = interpolate(introSpring, [0, 1], [0.9, 1.0]);
+  const barWidth = interpolate(frame, [2, 13], [0, 380], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const pillLabel = regionLabel ? `${categoryLabel} · ${regionLabel}` : categoryLabel;
+
+  return (
+    <AbsoluteFill
+      style={{
+        background:
+          "radial-gradient(circle at 50% 50%, rgba(8,10,14,0.62) 0%, rgba(8,10,14,0.22) 70%, rgba(8,10,14,0.48) 100%)",
+        opacity,
+        zIndex: 28,
+        pointerEvents: "none",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0 60px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          maxWidth: 920,
+          gap: 16,
+          transform: `scale(${scale.toFixed(4)})`,
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "5px 14px",
+            borderRadius: 99,
+            backgroundColor: "rgba(10, 12, 18, 0.78)",
+            border: "1px solid rgba(250, 204, 21, 0.42)",
+          }}
+        >
+          <span
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              backgroundColor: "#FACC15",
+            }}
+          />
+          <span
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 15,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "#FACC15",
+            }}
+          >
+            {pillLabel}
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontWeight: 900,
+              fontSize: 42,
+              lineHeight: 1,
+              letterSpacing: "-0.04em",
+              color: "#FFFFFF",
+              textShadow: "0 4px 18px rgba(0, 0, 0, 0.82)",
+            }}
+          >
+            QAB
+          </span>
+          <span
+            style={{
+              backgroundColor: "#FACC15",
+              color: "#0A0C10",
+              padding: "6px 14px",
+              borderRadius: 4,
+              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontWeight: 900,
+              fontSize: 32,
+              lineHeight: 1,
+              letterSpacing: "0.02em",
+              boxShadow: "0 6px 20px rgba(250, 204, 21, 0.32)",
+            }}
+          >
+            CULTURE
+          </span>
+        </div>
+
+        <div
+          style={{
+            width: Math.round(barWidth),
+            height: 8,
+            backgroundColor: "#FACC15",
+            borderRadius: 2,
+            boxShadow: "0 4px 16px rgba(250, 204, 21, 0.48)",
+          }}
+        />
+
+        <div
+          style={{
+            fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
+            fontWeight: 400,
+            fontSize: 62,
+            lineHeight: 1.07,
+            letterSpacing: "0.012em",
+            textTransform: "uppercase",
+            color: "#FFFFFF",
+            WebkitTextStroke: "2px rgba(10, 12, 18, 0.45)",
+            paintOrder: "stroke fill",
+            textShadow: "0 8px 30px rgba(0, 0, 0, 0.94)",
+          }}
+        >
+          {headline}
+        </div>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -480,9 +654,10 @@ const NewsBeatView: React.FC<{
   beatIndex: number;
   headline: string;
   category: WorldNewsCategory;
+  regionLabel: string;
   sourceName: string;
   newsStyle: NewsStyle;
-}> = ({ beat, beatIndex, headline, category, sourceName, newsStyle }) => {
+}> = ({ beat, beatIndex, headline, category, regionLabel, sourceName, newsStyle }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = Math.max(42, Math.round(beat.durationInFrames || 90));
@@ -494,11 +669,16 @@ const NewsBeatView: React.FC<{
   const keepOriginal = Boolean(beat.keepOriginalAudio);
 
   const isSplit = beat.layout === "split" && Boolean(videoSrc) && Boolean(secondaryVideoSrc);
+  const isGenZ = newsStyle === "genz-culture";
   const driftScale = isSplit
     ? interpolate(frame, [0, dur], [1.0, 1.032], { extrapolateRight: "clamp" })
     : beatIndex % 2 === 0
-      ? interpolate(frame, [0, dur], [1.02, 1.07], { extrapolateRight: "clamp" })
-      : interpolate(frame, [0, dur], [1.07, 1.02], { extrapolateRight: "clamp" });
+      ? interpolate(frame, [0, dur], [isGenZ ? 1.03 : 1.02, isGenZ ? 1.09 : 1.07], {
+          extrapolateRight: "clamp",
+        })
+      : interpolate(frame, [0, dur], [isGenZ ? 1.09 : 1.07, isGenZ ? 1.03 : 1.02], {
+          extrapolateRight: "clamp",
+        });
   const cutFlashBrightness =
     beatIndex > 0 && frame <= 3
       ? interpolate(frame, [0, 3], [1.12, 1.0], {
@@ -512,7 +692,10 @@ const NewsBeatView: React.FC<{
   const displayRole = beat.speakerRole || beat.subjects?.[0]?.role || "";
   const lowerThirdStart = beatIndex === 0 ? 46 : 6;
   const showLowerThird =
-    newsStyle !== "tabloid-brief" && Boolean(displayName) && frame >= lowerThirdStart;
+    newsStyle !== "tabloid-brief" &&
+    newsStyle !== "genz-culture" &&
+    Boolean(displayName) &&
+    frame >= lowerThirdStart;
   const ltSpring = spring({
     frame: Math.max(0, frame - lowerThirdStart),
     fps,
@@ -686,10 +869,18 @@ const NewsBeatView: React.FC<{
 
       {/* Opening Card Overlay (Beat 0 only, per newsStyle) */}
       {beatIndex === 0 ? (
-        newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
-          <TabloidIntroOverlay
+        newsStyle === "genz-culture" ? (
+          <GenZIntroOverlay
             headline={headline}
             categoryLabel={theme.label}
+            regionLabel={regionLabel}
+            frame={frame}
+            fps={fps}
+          />
+        ) : newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
+          <TabloidIntroOverlay
+            headline={headline}
+            categoryLabel={regionLabel ? `${theme.label} · ${regionLabel}` : theme.label}
             frame={frame}
             fps={fps}
           />
@@ -761,7 +952,9 @@ const NewsBeatView: React.FC<{
         <div
           style={{
             position: "absolute",
-            ...(newsStyle === "tabloid-brief" || newsStyle === "deep-brief"
+            ...(newsStyle === "tabloid-brief" ||
+            newsStyle === "deep-brief" ||
+            newsStyle === "genz-culture"
               ? { top: 78, right: 44 }
               : { bottom: 126, right: 44 }),
             zIndex: 26,
@@ -775,14 +968,22 @@ const NewsBeatView: React.FC<{
             textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
           }}
         >
-          {newsStyle === "tabloid-brief" || newsStyle === "deep-brief"
+          {newsStyle === "tabloid-brief" ||
+          newsStyle === "deep-brief" ||
+          newsStyle === "genz-culture"
             ? creditText
             : `SOURCE · ${creditText}`}
         </div>
       ) : null}
 
-      {/* Clean Compact Broadcast Captions (hidden during opening tabloid splash) */}
-      {!(beatIndex === 0 && (newsStyle === "tabloid-brief" || newsStyle === "deep-brief") && frame < 52) ? (
+      {/* Clean Compact Broadcast Captions (hidden during opening splash) */}
+      {!(
+        beatIndex === 0 &&
+        (newsStyle === "tabloid-brief" ||
+          newsStyle === "deep-brief" ||
+          newsStyle === "genz-culture") &&
+        frame < 52
+      ) ? (
         <NewsCaptionsOverlay
           pages={fallbackCaptions}
           frame={frame}
@@ -857,6 +1058,7 @@ function renderNewsTransitionEl(
 
 export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   category = "world",
+  region = "global",
   newsStyle = "tabloid-brief",
   headline = "Breaking Global News",
   sourceName = "QAB News Desk",
@@ -869,13 +1071,17 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const theme = CATEGORY_THEME[category] || CATEGORY_THEME.world;
+  const regionLabel = REGION_DISPLAY[region] || "";
   const resolvedMusicSrc = resolveMedia(musicSrc);
   const totalFrames = durationInFrames || computeNewsTotalFrames(beats);
   const hasDirectAudio =
     newsStyle === "direct-clip" || beats.some((b) => Boolean(b.keepOriginalAudio));
   const effectiveMusicVolume = hasDirectAudio ? 0 : musicBaseVolume;
   const showTabloidBug =
-    (newsStyle === "tabloid-brief" || newsStyle === "deep-brief") && frame >= 54;
+    (newsStyle === "tabloid-brief" ||
+      newsStyle === "deep-brief" ||
+      newsStyle === "genz-culture") &&
+    frame >= 54;
 
   return (
     <AbsoluteFill style={{ backgroundColor: STUDIO_CANVAS }}>
@@ -893,6 +1099,7 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
                   beatIndex={idx}
                   headline={headline}
                   category={category}
+                  regionLabel={regionLabel}
                   sourceName={sourceName}
                   newsStyle={newsStyle}
                 />
@@ -923,13 +1130,75 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
           style={{
             height: "100%",
             width: `${Math.min(100, Math.max(0, (frame / Math.max(1, totalFrames)) * 100)).toFixed(2)}%`,
-            backgroundColor: "#E11D2E",
+            backgroundColor: newsStyle === "genz-culture" ? "#FACC15" : "#E11D2E",
           }}
         />
       </div>
 
       {/* Corner Broadcast Bug per News Style */}
-      {newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
+      {newsStyle === "genz-culture" ? (
+        showTabloidBug ? (
+          <div
+            style={{
+              position: "absolute",
+              top: 74,
+              left: 44,
+              zIndex: 40,
+              pointerEvents: "none",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 5,
+            }}
+          >
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span
+                style={{
+                  fontFamily: "'Montserrat', 'Inter', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 30,
+                  lineHeight: 1,
+                  letterSpacing: "-0.04em",
+                  color: "#FFFFFF",
+                  textShadow: "0 3px 14px rgba(0, 0, 0, 0.78)",
+                }}
+              >
+                QAB
+              </span>
+              <span
+                style={{
+                  backgroundColor: "#FACC15",
+                  color: "#0A0C10",
+                  padding: "4px 10px",
+                  borderRadius: 3,
+                  fontFamily: "'Montserrat', 'Inter', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 22,
+                  lineHeight: 1,
+                  letterSpacing: "0.02em",
+                  boxShadow: "0 3px 12px rgba(0, 0, 0, 0.42)",
+                }}
+              >
+                CULTURE
+              </span>
+            </div>
+            {regionLabel ? (
+              <div
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontWeight: 700,
+                  fontSize: 13,
+                  letterSpacing: "0.12em",
+                  color: "rgba(250, 204, 21, 0.92)",
+                  textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
+                }}
+              >
+                {regionLabel}
+              </div>
+            ) : null}
+          </div>
+        ) : null
+      ) : newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
         showTabloidBug ? (
           <div
             style={{

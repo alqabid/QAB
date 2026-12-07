@@ -116,6 +116,7 @@ const state = {
   newsStories: [],
   newsHistory: [],
   newsStyle: "tabloid-brief",
+  newsRegion: "global",
   newsHistory: [],
   newsCategory: "all",
   isScanningNews: false,
@@ -3015,16 +3016,20 @@ function renderNewsFeed() {
     if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
     return true;
   });
-  const filtered =
+  const filteredByCat =
     state.newsCategory === "all"
       ? pending
       : pending.filter((s) => (s.category || "world") === state.newsCategory);
+  const filtered =
+    !state.newsRegion || state.newsRegion === "global"
+      ? filteredByCat
+      : filteredByCat.filter((s) => (s.region || "global") === state.newsRegion);
 
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="empty-box">
         <div><strong>No trending stories loaded yet for this filter.</strong></div>
-        <div>Click <strong>Scan Live News</strong> to pull breaking World, Sports, Entertainment &amp; Politics stories with real named portraits.</div>
+        <div>Click <strong>Scan Live News</strong> to pull fresh World, Gen Z, Campus &amp; Regional stories (&lt;48h).</div>
         <button type="button" class="pill-btn pill-dark" id="newsEmptyScanBtn">Scan Live News Now</button>
       </div>
     `;
@@ -3038,6 +3043,16 @@ function renderNewsFeed() {
     entertainment: "Entertainment",
     politics: "Politics",
     tech: "Tech & Viral",
+    genz: "Gen Z & Hip-Hop",
+    campus: "Schools & Campus",
+  };
+  const regionLabels = {
+    global: "",
+    us: "USA",
+    uk: "UK",
+    europe: "Europe",
+    africa: "Africa",
+    "middle-east": "Middle East",
   };
 
   container.innerHTML = `<div class="news-grid">${filtered
@@ -3085,7 +3100,9 @@ function renderNewsFeed() {
         </div>
         <div class="news-body">
           <div class="news-meta-line">
-            <span>${escapeHtml(s.sourceName || "Global News")}</span>
+            <span>${escapeHtml(s.sourceName || "Global News")}${
+              regionLabels[s.region] ? ` · ${escapeHtml(regionLabels[s.region])}` : ""
+            }</span>
             <span>${escapeHtml(
               s.pubDate ? formatRelativeTime(new Date(s.pubDate).toISOString()) : "Breaking"
             )}</span>
@@ -3154,9 +3171,14 @@ async function handleScanLiveNews() {
   state.isScanningNews = true;
   renderNewsFeed();
   try {
-    const res = await fetch(`/api/news?category=${encodeURIComponent(state.newsCategory || "all")}`, {
-      credentials: "same-origin",
-    });
+    const res = await fetch(
+      `/api/news?category=${encodeURIComponent(state.newsCategory || "all")}&region=${encodeURIComponent(
+        state.newsRegion || "global"
+      )}&style=${encodeURIComponent(state.newsStyle || "tabloid-brief")}`,
+      {
+        credentials: "same-origin",
+      }
+    );
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     const incoming = Array.isArray(data.stories) ? data.stories : [];
@@ -3203,7 +3225,10 @@ async function handleDraftNewsWithAi(storyId, card) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
-      body: JSON.stringify({ story: state.newsStories[idx] }),
+      body: JSON.stringify({
+        story: state.newsStories[idx],
+        newsStyle: state.newsStyle || "tabloid-brief",
+      }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -3357,6 +3382,7 @@ async function handleRunNewsAutopilot(e) {
     const ok = await triggerWorkflow({
       action: "autopilot-news",
       news_category: state.newsCategory || "all",
+      news_region: state.newsRegion || "global",
       news_style: selectedStyle,
     });
     if (ok) {
@@ -4101,6 +4127,15 @@ async function handleFullReset(triggerBtn) {
     });
   }
 
+  const newsRegionEl = document.getElementById("newsRegionSelect");
+  if (newsRegionEl) {
+    newsRegionEl.value = state.newsRegion || "global";
+    newsRegionEl.addEventListener("change", () => {
+      state.newsRegion = newsRegionEl.value || "global";
+      renderNewsFeed();
+    });
+  }
+
   document.getElementById("newsAutopilotBtn")?.addEventListener("click", handleRunNewsAutopilot);
 
   document.getElementById("newsScanLiveBtn")?.addEventListener("click", handleScanLiveNews);
@@ -4112,6 +4147,8 @@ async function handleFullReset(triggerBtn) {
       const ok = await triggerWorkflow({
         action: "scout-news",
         news_category: state.newsCategory || "all",
+        news_region: state.newsRegion || "global",
+        news_style: state.newsStyle || "tabloid-brief",
       });
       if (ok) {
         addActiveTrack({

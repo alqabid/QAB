@@ -377,9 +377,23 @@ export type StoryboardJobProps = {
   seamlessLoop?: boolean;
 };
 
-export type WorldNewsCategory = "world" | "sports" | "entertainment" | "politics" | "tech";
+export type WorldNewsCategory =
+  | "world"
+  | "sports"
+  | "entertainment"
+  | "politics"
+  | "tech"
+  | "genz"
+  | "campus";
 
-export type NewsStyle = "tabloid-brief" | "split-broadcast" | "direct-clip" | "deep-brief";
+export type NewsRegion = "global" | "us" | "uk" | "europe" | "africa" | "middle-east";
+
+export type NewsStyle =
+  | "tabloid-brief"
+  | "genz-culture"
+  | "split-broadcast"
+  | "direct-clip"
+  | "deep-brief";
 
 export type NewsSubject = {
   name: string;
@@ -418,6 +432,7 @@ export type NewsBeat = {
 export type WorldNewsJobProps = {
   projectId: string;
   category: WorldNewsCategory;
+  region?: NewsRegion;
   newsStyle?: NewsStyle;
   headline: string;
   kicker?: string;

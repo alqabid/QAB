@@ -19,6 +19,7 @@ import {
   buildViralHashtagsAndTags,
   enrichCaptionWordEmphasis,
   normalizeNewsCategory,
+  normalizeNewsRegion,
 } from "./lib/viral-meta.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { downloadClipToPath, downloadNewsVideoClip, queryYtDlpPlaylist } from "./scout.mjs";
@@ -74,7 +75,75 @@ const FEED_SOURCES = {
       url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
     },
   ],
+  genz: [
+    {
+      name: "Google News Rap & Culture",
+      url: "https://news.google.com/rss/search?q=(rapper+OR+hip-hop+OR+Drake+OR+Kendrick+OR+Travis+Scott+OR+Playboi+Carti+OR+Billboard+OR+musician+OR+NBA+OR+NFL)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+    { name: "XXL Mag", url: "https://www.xxlmag.com/feed/" },
+    {
+      name: "Google News Music & Athletes",
+      url: "https://news.google.com/rss/search?q=(Afrobeats+OR+UK+rap+OR+Central+Cee+OR+Burna+Boy+OR+Tyla+OR+NBA+player+OR+athlete)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  campus: [
+    {
+      name: "Google News Campus US",
+      url: "https://news.google.com/rss/search?q=(university+OR+college+OR+high+school+OR+students+OR+campus+OR+NCAA)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+    {
+      name: "Google News Campus UK & World",
+      url: "https://news.google.com/rss/search?q=(students+OR+university+campus+OR+school)+UK+OR+Europe+OR+Africa+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
 };
+
+const REGION_FEEDS = {
+  us: [
+    {
+      name: "Google News US",
+      url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+    },
+    { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
+    {
+      name: "Google News US Culture",
+      url: "https://news.google.com/rss/search?q=(US+rapper+OR+NBA+OR+NFL+OR+college+campus+OR+musician)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  uk: [
+    { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
+    { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
+    {
+      name: "Google News UK",
+      url: "https://news.google.com/rss/search?q=UK+OR+London+OR+Manchester+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
+  europe: [
+    { name: "BBC Europe", url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
+    {
+      name: "Google News Europe",
+      url: "https://news.google.com/rss/search?q=(Europe+OR+EU+OR+France+OR+Germany+OR+Spain)+news+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+    },
+  ],
+  africa: [
+    { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+    {
+      name: "Google News Africa",
+      url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+South+Africa+OR+Kenya+OR+Afrobeats)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+  "middle-east": [
+    { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
+    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    {
+      name: "Google News Middle East",
+      url: "https://news.google.com/rss/search?q=(Middle+East+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    },
+  ],
+};
+
+const FLUFF_HEADLINE_RE =
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals)\b/i;
 
 const NON_ENTITY_STOPWORDS = new Set([
   "The", "This", "That", "After", "Before", "Amid", "Over", "Under", "Inside", "Breaking",
@@ -560,6 +629,7 @@ async function searchYouTubeRecentNews(query, limit = 8) {
 
 const VALID_NEWS_STYLES = new Set([
   "tabloid-brief",
+  "genz-culture",
   "split-broadcast",
   "direct-clip",
   "deep-brief",
@@ -665,14 +735,18 @@ export async function generateAddictiveNewsScript({
       : "Key public figures mentioned in headline";
   const beatRangeHint = resolvedStyle === "deep-brief" ? "4 to 6" : "3 to 5";
   const maxBeats = resolvedStyle === "deep-brief" ? 6 : 5;
+  const styleVoiceGuide =
+    resolvedStyle === "genz-culture"
+      ? "GEN Z CULTURE DESK (Complex / RapTV / Bleacher Report / Pubity pace): Fast, rhythmic, modern everyday speech covering music/rappers, athletes, students & viral culture — crisp, authentic, zero stiff news-anchor stiffness and zero forced cringe slang."
+      : "High-impact broadcast news producer (The Sun / Sky News Shorts style) for QAB (@qabid1).";
 
-  const systemPrompt = `You are a concise, high-impact broadcast news producer (The Sun / Sky News Shorts style) for QAB (@qabid1).
+  const systemPrompt = `You are a ${styleVoiceGuide}
 Write a straightforward, punchy ${resolvedStyle === "deep-brief" ? "35-55" : "20-38"} second news Short based ONLY on verified facts provided.
 STRICT RULES:
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT right away. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
 2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact, counter-reaction, or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with empty clichés ("only time will tell", "everyone is watching", "reminds us all", "comment below").
 3. Use ${beatRangeHint} tight spoken beats (10-17 words each). Map exact speakerName/speakerRole/subjectNames onto each beat.
-4. For EVERY beat, include a specific 3-6 word "videoQuery" naming the EXACT CURRENT INCIDENT, key people, and location for THAT beat (e.g. "Vincent Bollore slapped outside court", "Jontay Porter NBA ban testimony") — never generic phrases like "dramatic footage" — plus 3-4 overall "videoQueries".
+4. For EVERY beat, include a specific 3-6 word "videoQuery" naming the EXACT CURRENT INCIDENT, key people, and location for THAT beat (e.g. "Kendrick Lamar concert statement", "NBA player postgame interview", "University student protest campus") — never generic phrases like "dramatic footage" — plus 3-4 overall "videoQueries".
 5. Return strict JSON ONLY with keys: hookHeadline, viralTitle (<= 90 chars ending with #shorts), summary (1 crisp factual sentence), hashtags (8-12 viral hashtags array), videoQueries (string[]), beats (array of { id, text, layout: "full"|"split", videoQuery: string, speakerName: string, speakerRole: string, subjectNames: string[], visualPrompt }).`;
 
   const userPrompt = `Style: ${resolvedStyle}
@@ -706,7 +780,7 @@ Named People In Story: ${subjectHint}`;
       id: b.id || `beat-${idx + 1}`,
       text: String(b.text || "").trim() || cleanHeadline,
       layout:
-        resolvedStyle === "tabloid-brief"
+        resolvedStyle === "tabloid-brief" || resolvedStyle === "genz-culture"
           ? "full"
           : b.layout === "split" || idx % 2 === 1
             ? "split"
@@ -762,36 +836,64 @@ Named People In Story: ${subjectHint}`;
   };
 }
 
-export async function scoutWorldwideNews({ category = "all", limit = 8 } = {}) {
+export async function scoutWorldwideNews({
+  category = "all",
+  region = "global",
+  newsStyle = "",
+  limit = 8,
+} = {}) {
   const catFilter = category && category !== "all" ? normalizeNewsCategory(category) : "all";
+  const resolvedRegion = normalizeNewsRegion(region);
   const targetCategories =
     catFilter === "all"
-      ? ["world", "sports", "entertainment", "politics", "tech"]
+      ? ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"]
       : [catFilter];
 
-  const feedJobs = [];
-  for (const cat of targetCategories) {
-    for (const feed of FEED_SOURCES[cat] || []) {
-      feedJobs.push(
-        (async () => {
-          try {
-            const ctrl = new AbortController();
-            const t = setTimeout(() => ctrl.abort(), 8000);
-            const res = await fetch(feed.url, {
-              headers: { "User-Agent": "Mozilla/5.0 (compatible; QAB-NewsScout/1.0)" },
-              signal: ctrl.signal,
-            });
-            clearTimeout(t);
-            if (!res.ok) return [];
-            const xml = await res.text();
-            return parseFeedXml(xml, feed.name, cat);
-          } catch {
-            return [];
-          }
-        })()
-      );
+  const feedSpecs = [];
+  if (resolvedRegion !== "global" && REGION_FEEDS[resolvedRegion]) {
+    if (catFilter === "genz" || catFilter === "campus") {
+      for (const f of FEED_SOURCES[catFilter] || []) {
+        feedSpecs.push({ ...f, feedCategory: catFilter, feedRegion: resolvedRegion });
+      }
+      if (catFilter === "genz" && resolvedRegion === "us") {
+        const usCulture = REGION_FEEDS.us.find((f) => /culture/i.test(f.name));
+        if (usCulture) feedSpecs.push({ ...usCulture, feedCategory: "genz", feedRegion: "us" });
+      }
+    } else {
+      const fallbackCat = catFilter === "all" ? "world" : catFilter;
+      for (const f of REGION_FEEDS[resolvedRegion]) {
+        feedSpecs.push({ ...f, feedCategory: fallbackCat, feedRegion: resolvedRegion });
+      }
+    }
+  } else {
+    for (const cat of targetCategories) {
+      for (const f of FEED_SOURCES[cat] || []) {
+        feedSpecs.push({ ...f, feedCategory: cat, feedRegion: "global" });
+      }
     }
   }
+
+  const feedJobs = feedSpecs.map((feed) =>
+    (async () => {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(feed.url, {
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; QAB-NewsScout/1.0)" },
+          signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        if (!res.ok) return [];
+        const xml = await res.text();
+        return parseFeedXml(xml, feed.name, feed.feedCategory).map((it) => ({
+          ...it,
+          region: feed.feedRegion || resolvedRegion,
+        }));
+      } catch {
+        return [];
+      }
+    })()
+  );
 
   const rawLists = await Promise.all(feedJobs);
   const allItems = rawLists.flat();
@@ -806,34 +908,41 @@ export async function scoutWorldwideNews({ category = "all", limit = 8 } = {}) {
   const processedList = loadProcessedClips();
   const processedSet = new Set(processedList.map((x) => x.clipId));
 
-  const maxAgeMs = 72 * 3600 * 1000;
   const now = Date.now();
-  const deduped = [];
-  const batchSeen = new Set();
+  const collectFreshDeduped = (maxAgeMs) => {
+    const out = [];
+    const batchSeen = new Set();
+    for (const item of allItems) {
+      if (item.pubTimestamp && now - item.pubTimestamp > maxAgeMs) continue;
+      if (FLUFF_HEADLINE_RE.test(item.headline || "")) continue;
+      const hash = crypto
+        .createHash("sha1")
+        .update(item.headline.toLowerCase())
+        .digest("hex")
+        .slice(0, 10);
+      const id = `wn_${hash}`;
+      if (batchSeen.has(id) || existingMap.has(id) || historyIds.has(id)) continue;
+      if (processedSet.has(`worldnews:${id}`)) continue;
+      if (processedList.some((p) => p?.title && isSimilarHeadline(p.title, item.headline))) continue;
+      if (priorHeadlines.some((prev) => isSimilarHeadline(prev, item.headline))) continue;
+      if (out.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
+      batchSeen.add(id);
+      out.push({ ...item, id });
+    }
+    return out;
+  };
 
   // Sort newest first across all feeds
   allItems.sort((a, b) => (b.pubTimestamp || 0) - (a.pubTimestamp || 0));
 
-  for (const item of allItems) {
-    if (item.pubTimestamp && now - item.pubTimestamp > maxAgeMs) continue;
-    const hash = crypto
-      .createHash("sha1")
-      .update(item.headline.toLowerCase())
-      .digest("hex")
-      .slice(0, 10);
-    const id = `wn_${hash}`;
-    if (batchSeen.has(id) || existingMap.has(id) || historyIds.has(id)) continue;
-    if (processedSet.has(`worldnews:${id}`)) continue;
-    if (processedList.some((p) => p?.title && isSimilarHeadline(p.title, item.headline))) continue;
-    if (priorHeadlines.some((prev) => isSimilarHeadline(prev, item.headline))) continue;
-    if (deduped.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
-    batchSeen.add(id);
-    deduped.push({ ...item, id });
+  let deduped = collectFreshDeduped(48 * 3600 * 1000);
+  if (deduped.length === 0) {
+    deduped = collectFreshDeduped(72 * 3600 * 1000);
   }
 
-  // Interleave categories when scouting "all" so Sports, World, Entertainment, Politics all appear
+  // Interleave categories when scouting "all" across global feeds
   const picks = [];
-  if (catFilter === "all") {
+  if (catFilter === "all" && resolvedRegion === "global") {
     const byCat = Object.fromEntries(targetCategories.map((c) => [c, deduped.filter((x) => x.category === c)]));
     let round = 0;
     while (picks.length < limit && round < 10) {
@@ -861,18 +970,27 @@ export async function scoutWorldwideNews({ category = "all", limit = 8 } = {}) {
       await Promise.all(entityNames.slice(0, 3).map((name) => resolveWikipediaPortrait(name)))
     ).filter(Boolean);
 
+    const requestedCandStyle =
+      newsStyle && VALID_NEWS_STYLES.has(String(newsStyle).toLowerCase())
+        ? String(newsStyle).toLowerCase()
+        : cand.category === "genz" || cand.category === "campus"
+          ? "genz-culture"
+          : "tabloid-brief";
+
     const scripted = await generateAddictiveNewsScript({
       headline: cand.headline,
       summary: cand.summary,
       sourceName: cand.sourceName,
       category: cand.category,
       subjects: portraits,
+      newsStyle: requestedCandStyle,
     });
 
     enrichedStories.push({
       id: cand.id,
       category: cand.category,
-      newsStyle: scripted.newsStyle || "tabloid-brief",
+      region: cand.region || resolvedRegion,
+      newsStyle: scripted.newsStyle || requestedCandStyle,
       headline: cand.headline,
       hookHeadline: scripted.hookHeadline,
       viralTitle: scripted.viralTitle,
@@ -900,7 +1018,7 @@ export async function scoutWorldwideNews({ category = "all", limit = 8 } = {}) {
   }
 
   console.log(
-    `[WORLD-NEWS] Scout complete (category=${catFilter}) | Fetched ${allItems.length} RSS items | Added ${enrichedStories.length} fresh stories.`
+    `[WORLD-NEWS] Scout complete (category=${catFilter}, region=${resolvedRegion}) | Fetched ${allItems.length} RSS items | Added ${enrichedStories.length} fresh stories.`
   );
   return { added: enrichedStories.length, stories: enrichedStories };
 }
@@ -1751,9 +1869,9 @@ export async function publishWorldNews({
       const synth = await synthesizeSpeechToMp3({
         text,
         outMp3Path: voAbs,
-        voice: catMeta.edgeVoice,
-        kokoroVoice: catMeta.defaultVoice,
-        speed: 1.07,
+        voice: resolvedStyle === "genz-culture" ? "en-US-AndrewNeural" : catMeta.edgeVoice,
+        kokoroVoice: resolvedStyle === "genz-culture" ? "am_michael" : catMeta.defaultVoice,
+        speed: resolvedStyle === "genz-culture" ? 1.12 : 1.07,
       });
 
       let durSec = Math.max(2.4, text.split(/\s+/).length / 2.65 + 0.55);
@@ -1814,6 +1932,7 @@ export async function publishWorldNews({
 
         if (
           resolvedStyle !== "tabloid-brief" &&
+          resolvedStyle !== "genz-culture" &&
           desiredLayout === "split" &&
           (videoClips.length >= 2 || primaryClip.durationSec >= 14)
         ) {
@@ -1886,6 +2005,7 @@ export async function publishWorldNews({
   const inputProps = {
     projectId,
     category,
+    region: normalizeNewsRegion(story.region),
     newsStyle: resolvedStyle,
     headline: story.headline,
     kicker: "BREAKING",
@@ -2075,6 +2195,9 @@ export function scoreStoryForAutopilot(story) {
 export function selectAutopilotNewsStyle(story, requestedStyle = "auto") {
   const req = String(requestedStyle || "").trim().toLowerCase();
   if (req && req !== "auto" && VALID_NEWS_STYLES.has(req)) return req;
+  if (story?.category === "genz" || story?.category === "campus") {
+    return "genz-culture";
+  }
   const h = String(story?.headline || "");
   if (
     /\b(interview|press conference|tells|speaks|remarks|quote)\b/i.test(h) &&
@@ -2090,28 +2213,28 @@ export function selectAutopilotNewsStyle(story, requestedStyle = "auto") {
 
 export async function runWorldNewsAutopilot({
   category = "all",
+  region = "global",
   maxPosts = 1,
   newsStyle = "auto",
   isDemo = false,
   isDry = false,
 } = {}) {
   const catFilter = category && category !== "all" ? normalizeNewsCategory(category) : "all";
+  const resolvedRegion = normalizeNewsRegion(region);
   let db = readNewsDb();
-  let pool = (db.stories || []).filter(
-    (s) =>
-      (s.status === "APPROVED" || s.status === "PENDING") &&
-      (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter)
-  );
+  const matchesFilter = (s) =>
+    (s.status === "APPROVED" || s.status === "PENDING") &&
+    (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter) &&
+    (resolvedRegion === "global" || normalizeNewsRegion(s.region) === resolvedRegion);
+  let pool = (db.stories || []).filter(matchesFilter);
 
   if (pool.length < 3 && !isDemo) {
-    console.log(`[WORLD-NEWS] Autopilot scouting fresh stories (category=${catFilter})...`);
-    await scoutWorldwideNews({ category: catFilter, limit: 8 });
-    db = readNewsDb();
-    pool = (db.stories || []).filter(
-      (s) =>
-        (s.status === "APPROVED" || s.status === "PENDING") &&
-        (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter)
+    console.log(
+      `[WORLD-NEWS] Autopilot scouting fresh stories (category=${catFilter}, region=${resolvedRegion})...`
     );
+    await scoutWorldwideNews({ category: catFilter, region: resolvedRegion, newsStyle, limit: 8 });
+    db = readNewsDb();
+    pool = (db.stories || []).filter(matchesFilter);
   }
 
   const ranked = [...pool].sort((a, b) => scoreStoryForAutopilot(b) - scoreStoryForAutopilot(a));
@@ -2177,6 +2300,10 @@ if (isMain) {
     argv.find((a) => a.startsWith("--category="))?.split("=")[1] ||
     process.env.NEWS_CATEGORY ||
     "all";
+  const regionArg =
+    argv.find((a) => a.startsWith("--region="))?.split("=")[1] ||
+    process.env.NEWS_REGION ||
+    "global";
   const idArg =
     argv.find((a) => a.startsWith("--publish-id="))?.split("=")[1] ||
     process.env.NEWS_ID ||
@@ -2192,10 +2319,11 @@ if (isMain) {
   );
 
   if (isScout) {
-    await scoutWorldwideNews({ category: catArg, limit: 8 });
+    await scoutWorldwideNews({ category: catArg, region: regionArg, newsStyle: styleArg, limit: 8 });
   } else if (isAutopilot) {
     await runWorldNewsAutopilot({
       category: catArg,
+      region: regionArg,
       maxPosts: maxPostsArg,
       newsStyle: styleArg,
       isDemo,
