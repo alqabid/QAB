@@ -1740,53 +1740,51 @@ async function main() {
           : job.cartoonScene || null;
 
       const projectDir = path.join(PATHS.shortsDir, job.projectId);
-      const [rendered, thumbnailPath] = await Promise.all([
-        renderShortProject({
-          projectId: job.projectId,
-          format: job.format,
-          candidate: job.candidate,
-          secondaryCandidate: job.secondaryCandidate,
-          direction: job.direction,
-          mediaFiles: job.mediaFiles,
-          segments: job.segments,
-          whooshFrames: job.whooshFrames,
-          sfxCues: fx.sfxCues,
-          stickerCues: fx.stickerCues,
-          seamlessLoop,
-          musicSrc: job.musicSrc,
-          musicBaseVolume: job.musicBaseVolume,
-          continuousVoRel: job.continuousVoRel,
-          globalCaptions: job.globalCaptions,
-          totalDurationFrames: job.totalDurationFrames,
-          zoomPulses: job.zoomPulsesForThumb,
-          captions: job.captions || [],
-          rankingTitle: job.rankingTitle,
-          rankingItems: job.rankingItems,
-          cartoonScene: job.cartoonScene
-            ? {
-                ...job.cartoonScene,
-                sfxCues: fx.sfxCues,
-                stickerCues: fx.stickerCues,
-                seamlessLoop,
-              }
-            : undefined,
-        }),
-        renderShortThumbnail({
-          projectId: job.projectId,
-          projectDir,
-          format: job.format,
-          videoPath: job.videoPathForThumb,
-          zoomPulses: job.zoomPulsesForThumb,
-          secondaryVideoPath: job.secondaryVideoPath,
-          secondaryZoomPulses: job.secondaryZoomPulses,
-          candidate: job.candidate,
-          secondaryCandidate: job.secondaryCandidate,
-          direction: job.direction,
-          styleVariant: overrideThumbStyle || null,
-          cartoonThumbAssets: job.cartoonThumbAssets || null,
-          cartoonScene: effectiveCartoonThumbScene,
-        }),
-      ]);
+      const rendered = await renderShortProject({
+        projectId: job.projectId,
+        format: job.format,
+        candidate: job.candidate,
+        secondaryCandidate: job.secondaryCandidate,
+        direction: job.direction,
+        mediaFiles: job.mediaFiles,
+        segments: job.segments,
+        whooshFrames: job.whooshFrames,
+        sfxCues: fx.sfxCues,
+        stickerCues: fx.stickerCues,
+        seamlessLoop,
+        musicSrc: job.musicSrc,
+        musicBaseVolume: job.musicBaseVolume,
+        continuousVoRel: job.continuousVoRel,
+        globalCaptions: job.globalCaptions,
+        totalDurationFrames: job.totalDurationFrames,
+        zoomPulses: job.zoomPulsesForThumb,
+        captions: job.captions || [],
+        rankingTitle: job.rankingTitle,
+        rankingItems: job.rankingItems,
+        cartoonScene: job.cartoonScene
+          ? {
+              ...job.cartoonScene,
+              sfxCues: fx.sfxCues,
+              stickerCues: fx.stickerCues,
+              seamlessLoop,
+            }
+          : undefined,
+      });
+      const thumbnailPath = await renderShortThumbnail({
+        projectId: job.projectId,
+        projectDir,
+        format: job.format,
+        videoPath: job.videoPathForThumb,
+        zoomPulses: job.zoomPulsesForThumb,
+        secondaryVideoPath: job.secondaryVideoPath,
+        secondaryZoomPulses: job.secondaryZoomPulses,
+        candidate: job.candidate,
+        secondaryCandidate: job.secondaryCandidate,
+        direction: job.direction,
+        styleVariant: overrideThumbStyle || null,
+        cartoonThumbAssets: job.cartoonThumbAssets || null,
+        cartoonScene: effectiveCartoonThumbScene,
+      });
 
       console.log(`[AUTOPILOT] Final mastered Short ready: ${rendered.finalExportPath}`);
       console.log(`[AUTOPILOT] 1080x1920 Shorts thumbnail ready: ${thumbnailPath}`);

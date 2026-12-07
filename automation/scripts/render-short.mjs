@@ -193,9 +193,6 @@ ${secondaryCandidate ? `- **Secondary Source URL:** ${secondaryCandidate.sourceU
 `;
   fs.writeFileSync(path.join(projectDir, "pre-publish-checklist.md"), checklist, "utf8");
 
-  // Clean up staging directory
-  fs.rmSync(publicStageDir, { recursive: true, force: true });
-
   return {
     projectDir,
     finalExportPath,
