@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:20:18.142Z",
+  "updatedAt": "2026-12-07T16:20:28.955Z",
   "stories": [
     {
       "id": "wn_151e7d534e",
@@ -345,28 +345,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Culture Summit Abu",
-        "Dhabi",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "CultureSummitAbu",
         "CultureSummit",
-        "fyp",
         "AbuDhabi",
         "UAE",
         "CultureSummit2026",
-        "GlobalCulture"
+        "GlobalCulture",
+        "ArtsNews",
+        "AbuDhabiEvents",
+        "WorldCulture",
+        "QAB",
+        "NewsShorts",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries\nCulture Summit Abu Dhabi 2026 officially opens tomorrow, welcoming 280 participants from over 100 countries to the UAE capital.\nReported via www.wam.ae.\nFollow @qabid1 for fast daily world news.\n#CultureSummit #AbuDhabi #UAE #CultureSummit2026 #GlobalCulture #ArtsNews #AbuDhabiEvents #WorldCulture #QAB #NewsShorts #shorts #viral",
+      "youtubeDescription": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries\n\nCulture Summit Abu Dhabi 2026 officially opens tomorrow, welcoming 280 participants from over 100 countries to the UAE capital.\n\n#CultureSummit #AbuDhabi #UAE #CultureSummit2026 #GlobalCulture #ArtsNews #AbuDhabiEvents #WorldCulture #QAB #NewsShorts #shorts #viral",
       "videoQueries": [
         "Abu Dhabi skyline aerial view",
         "global cultural delegates gathering",
@@ -392,7 +384,8 @@
           ],
           "visualPrompt": "Cinematic aerial shot of the Abu Dhabi skyline during daytime.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -410,7 +403,8 @@
           ],
           "visualPrompt": "Diverse group of international delegates walking into a modern conference venue.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -428,12 +422,15 @@
           ],
           "visualPrompt": "Interior shot of a grand summit hall prepared for international speakers.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:20:28.281Z"
     },
     {
       "id": "wn_6c38cccb79",
