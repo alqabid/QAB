@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:44:26.469Z",
+  "updatedAt": "2026-12-07T18:44:52.666Z",
   "stories": [
     {
       "id": "wn_9ca5b48480",
@@ -643,28 +643,20 @@
         "#trending"
       ],
       "youtubeTags": [
+        "TravisScott",
+        "GoldenGlobes",
+        "TheOdyssey",
+        "RapTV",
+        "Complex",
+        "HipHop",
+        "MusicNews",
+        "AwardSeason",
+        "Culture",
         "shorts",
         "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Travis Scott Scores",
-        "First Golden Globe",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScottScores",
-        "FirstGoldenGlobe",
-        "TravisScott",
-        "ScoresFirst",
-        "GoldenGlobes",
-        "TheOdyssey"
+        "trending"
       ],
-      "youtubeDescription": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'\nTravis Scott earned his first career Golden Globe nomination for his work on the film project The Odyssey.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#TravisScott #GoldenGlobes #TheOdyssey #RapTV #Complex #HipHop #MusicNews #AwardSeason #Culture #shorts #viral #trending",
+      "youtubeDescription": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'\n\nTravis Scott earned his first career Golden Globe nomination for his work on the film project The Odyssey.\n\n#TravisScott #GoldenGlobes #TheOdyssey #RapTV #Complex #HipHop #MusicNews #AwardSeason #Culture #shorts #viral #trending",
       "videoQueries": [
         "Travis Scott Golden Globe nomination announcement",
         "Travis Scott red carpet fashion",
@@ -675,7 +667,7 @@
       ],
       "beats": [
         {
-          "id": "1",
+          "id": "beat-1",
           "text": "Travis Scott officially just secured his very first Golden Globe nomination for the project The Odyssey.",
           "layout": "full",
           "videoQuery": "Travis Scott Golden Globe nomination announcement",
@@ -690,10 +682,11 @@
           ],
           "visualPrompt": "Dynamic text graphic showing Travis Scott and the Golden Globe nomination announcement for The Odyssey.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": "2",
+          "id": "beat-2",
           "text": "The massive nod marks a major milestone for the rapper as he crosses over into elite film territory.",
           "layout": "full",
           "videoQuery": "Travis Scott red carpet fashion",
@@ -708,10 +701,11 @@
           ],
           "visualPrompt": "Montage of Travis Scott performing live and stepping out in high fashion looks.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": "3",
+          "id": "beat-3",
           "text": "Fans and industry heavyweights are already flooding social media to celebrate the historic career achievement.",
           "layout": "full",
           "videoQuery": "Travis Scott award show reaction",
@@ -726,12 +720,15 @@
           ],
           "visualPrompt": "Trending social media posts and fan reactions reacting to the Golden Globe nomination news.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T18:44:51.910Z"
     },
     {
       "id": "wn_a109d020c1",
