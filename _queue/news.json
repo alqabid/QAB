@@ -1,6 +1,690 @@
 {
-  "updatedAt": "2026-12-07T16:20:59.795Z",
+  "updatedAt": "2026-12-07T16:27:04.932Z",
   "stories": [
+    {
+      "id": "wn_be78c0fae3",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "French billionaire Vincent Bolloré slapped inside courthouse",
+      "hookHeadline": "FRENCH BILLIONAIRE VINCENT BOLLORÉ SLAPPED INSIDE COURTHOUSE",
+      "viralTitle": "French Billionaire Vincent Bolloré Slapped Inside Paris Courthouse #shorts",
+      "summary": "French billionaire Vincent Bolloré was physically assaulted inside a Paris courthouse during a high-profile legal proceeding.",
+      "sourceName": "Financial Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPalgxNzRQQnJmX25MOHZySEFXRHRYY1dSWFpJRnRtTVJFY0gyUGpZMkdjLUdnVTB0cXJHM29HX0N1VmxoSUl0aDZFSi01WjVSME1ERUpweWtoUmxsUElhOG42U3NGUTdjNFJRU0NIUFZpejVkVTY0OERyX1pEeDlSUEZob3M?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:48:34 GMT",
+      "createdAt": "2026-12-07T16:25:59.785Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Vincent Bollor",
+          "canonicalTitle": "Rampage: President Down",
+          "role": "2016 action thriller film by Uwe Boll",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#VincentBollore",
+        "#FranceNews",
+        "#ParisCourthouse",
+        "#Bollore",
+        "#WorldNews",
+        "#NewsShorts",
+        "#BreakingNews",
+        "#FrenchBillionaire",
+        "#CourtroomDrama",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Vincent Bollor",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "VincentBollor",
+        "French",
+        "fyp",
+        "news",
+        "VincentBollore",
+        "FranceNews",
+        "ParisCourthouse"
+      ],
+      "youtubeDescription": "French billionaire Vincent Bolloré slapped inside courthouse\nFrench billionaire Vincent Bolloré was physically assaulted inside a Paris courthouse during a high-profile legal proceeding.\nReported via Financial Times.\nFollow @qabid1 for fast daily world news.\n#VincentBollore #FranceNews #ParisCourthouse #Bollore #WorldNews #NewsShorts #BreakingNews #FrenchBillionaire #CourtroomDrama #QAB #shorts #viral",
+      "videoQueries": [
+        "Paris courthouse exterior wide shot",
+        "Vincent Bollore arrival press conference",
+        "French police security patrol corridor",
+        "Vincent Bollor interview speech news",
+        "French billionaire Vincent Bollor slapped news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "French billionaire Vincent Bolloré was physically slapped by an individual inside a Paris courthouse.",
+          "layout": "full",
+          "videoQuery": "Paris courthouse exterior wide shot",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Vincent Bollor",
+              "role": "2016 action thriller film by Uwe Boll",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior shot of Paris courthouse with media vans parked outside.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The shocking courtroom altercation immediately triggered heavy security intervention and widespread media attention across France.",
+          "layout": "full",
+          "videoQuery": "Vincent Bollore arrival press conference",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Vincent Bollor",
+              "role": "2016 action thriller film by Uwe Boll",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of Vincent Bolloré walking past cameras.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Authorities are investigating the security breach to determine how the assailant breached courtroom access.",
+          "layout": "full",
+          "videoQuery": "French police security patrol corridor",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Vincent Bollor",
+              "role": "2016 action thriller film by Uwe Boll",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "French law enforcement officers patrolling inside a government building.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b77510a796",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Bath to play final two Prem home games at Reading",
+      "hookHeadline": "BATH RUGBY MOVE FINAL TWO HOME GAMES TO READING",
+      "viralTitle": "Bath Rugby Shock Move To Reading Stadium! #shorts",
+      "summary": "Bath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's stadium.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/articles/c6wy4jx70zd3o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:02:56 GMT",
+      "createdAt": "2026-12-07T16:26:05.951Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/58a2/live/34821130-f254-11f1-ab47-41c52e61b6df.jpg",
+      "subjects": [
+        {
+          "name": "Reading",
+          "canonicalTitle": "Reading",
+          "role": "Taking in the meaning of letters or symbols",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Muse_reading_Louvre_CA2220_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BathRugby",
+        "#PremiershipRugby",
+        "#ReadingFC",
+        "#RugbyNews",
+        "#PremRugby",
+        "#RugbyUnion",
+        "#SportsNews",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Reading",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Bath",
+        "Prem",
+        "fyp",
+        "BathRugby",
+        "PremiershipRugby",
+        "ReadingFC",
+        "RugbyNews"
+      ],
+      "youtubeDescription": "Bath to play final two Prem home games at Reading\nBath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's stadium.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#BathRugby #PremiershipRugby #ReadingFC #RugbyNews #PremRugby #RugbyUnion #SportsNews #QAB #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Bath Rugby stadium action",
+        "Reading FC stadium aerial",
+        "Premiership Rugby match",
+        "Rugby players running pitch",
+        "Reading interview speech news",
+        "Bath play final two Prem news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Bath Rugby will play their final two Premiership home fixtures at Reading Football Club.",
+          "layout": "full",
+          "videoQuery": "Bath Rugby stadium action",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Reading",
+              "role": "Taking in the meaning of letters or symbols",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Muse_reading_Louvre_CA2220_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of Bath Rugby team training session.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The crucial matches for the 2026-27 season are moving to the Select Car Leasing Stadium.",
+          "layout": "full",
+          "videoQuery": "Reading FC stadium aerial",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Reading",
+              "role": "Taking in the meaning of letters or symbols",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Muse_reading_Louvre_CA2220_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Aerial drone shot of Reading FC stadium.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_67818c46f9",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "Banksy tribute to Michael Caine appears in London",
+      "hookHeadline": "BANKSY TRIBUTE TO MICHAEL CAINE APPEARS IN LONDON",
+      "viralTitle": "Banksy tribute to Michael Caine appears in London #shorts",
+      "summary": "The art work is a tribute to the British actor Michael Caine who died last week.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqy7r1j3xxrro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:16:16 GMT",
+      "createdAt": "2026-12-07T16:26:32.563Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb14/live/b99f1020-f254-11f1-ab47-41c52e61b6df.jpg",
+      "subjects": [
+        {
+          "name": "Michael Caine",
+          "canonicalTitle": "Michael Caine",
+          "role": "English actor (1933–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Banksy",
+          "canonicalTitle": "Banksy",
+          "role": "Graffiti artist, political activist and painte",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#MichaelCaine",
+        "#Banksy",
+        "#London",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Michael Caine",
+        "Banksy",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MichaelCaine",
+        "London",
+        "fyp"
+      ],
+      "youtubeDescription": "Banksy tribute to Michael Caine appears in London\n\nReported via BBC Entertainment.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MichaelCaine #Banksy #London #fyp",
+      "videoQueries": [
+        "Michael Caine interview speech news",
+        "Banksy tribute Michael Caine appears news clip",
+        "Banksy news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Banksy tribute to Michael Caine appears in London.",
+          "layout": "full",
+          "speakerName": "Michael Caine",
+          "speakerRole": "English actor (1933–2026)",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Michael Caine news footage",
+          "visualPrompt": "News broadcast footage for Banksy tribute to Michael Caine appears in London",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The art work is a tribute to the British actor Michael Caine who died last week.",
+          "layout": "full",
+          "speakerName": "Banksy",
+          "speakerRole": "Graffiti artist, political activist and painte",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Banksy",
+              "role": "Graffiti artist, political activist and painte",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Banksy news",
+          "visualPrompt": "Direct news footage showing key figures in Banksy tribute to Michael Caine appears in London",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_09e0b0c49c",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics",
+      "hookHeadline": "AMERICANS PREFER FOREIGN CULTURE OVER US POLITICS",
+      "viralTitle": "Americans Love Foreign Food & Music More Than US Politics! #shorts",
+      "summary": "Pew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.",
+      "sourceName": "Pew Research Center",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUFtd3lnR25YRF96SndpZklKUVJJWHdnZDk3alFLOTFBeUxfdkUyTnVUeHdxOVVQTEozckFEN1VIN25QQmFZUjhxTnpKbzRsUFFFNnltVGstMFVqRDdTMTJGRFQwWEQzenFWMVJTdnR0LVJyYnZxUk1NcGJFdEJybzNKX3plVUlnUFR6ZEpqbTBEdUhubTVfU216cjluazZ0SW1pMGJRT1VVaUROa0E4enUyMnNDVXMzc2lsYktBQ0REQVBU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:52:34 GMT",
+      "createdAt": "2026-12-07T16:26:41.172Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Americans Like Other",
+          "canonicalTitle": "Be Like Others",
+          "role": "2008 Canada, United Kingdom, United States, Fr",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music More Than",
+          "canonicalTitle": "More than This (Roxy Music song)",
+          "role": "1982 single by Roxy Music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Their Politics",
+          "canonicalTitle": "Politics",
+          "role": "Activities associated with group decisions",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#pewresearch",
+        "#news",
+        "#politics",
+        "#culture",
+        "#food",
+        "#music",
+        "#america",
+        "#worldnews",
+        "#trends",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Americans Like Other",
+        "Music More Than",
+        "Their Politics",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "AmericansLikeOther",
+        "MusicMoreThan",
+        "TheirPolitics",
+        "AmericansLike",
+        "pewresearch",
+        "news"
+      ],
+      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\nPew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.\nReported via Pew Research Center.\nFollow @qabid1 for fast daily world news.\n#shorts #pewresearch #news #politics #culture #food #music #america #worldnews #trends #viral #trending",
+      "videoQueries": [
+        "Americans eating international food",
+        "global music concert crowd",
+        "US Capitol building exterior",
+        "international athletes competing",
+        "Americans Like Other interview speech news",
+        "Americans Like Other Countries Food news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Americans overwhelmingly prefer foreign food, athletes, and music over international politics, new Pew data shows.",
+          "layout": "full",
+          "videoQuery": "Americans eating international food",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Americans Like Other",
+              "role": "2008 Canada, United Kingdom, United States, Fr",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Diverse people enjoying global cuisine in a restaurant.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Cultural exports from nations like Canada and the United Kingdom scored massive approval ratings from citizens.",
+          "layout": "full",
+          "videoQuery": "global music concert crowd",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music More Than",
+              "role": "1982 single by Roxy Music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Excited crowd at a live music concert with stage lights.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Meanwhile, public perception of government activities and group decision-making structures lagged significantly behind cultural appeal.",
+          "layout": "full",
+          "videoQuery": "US Capitol building exterior",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Their Politics",
+              "role": "Activities associated with group decisions",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Low-angle shot of the US Capitol dome against a cloudy sky.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_edba9bd95e",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "How I helped make a documentary about the history of arcades",
+      "hookHeadline": "HOW I HELPED MAKE A DOCUMENTARY ABOUT THE HISTORY OF ARC",
+      "viralTitle": "How I helped make a documentary about the history of arcades #shorts",
+      "summary": "How I helped make a documentary about the history of arcades",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUNuWm9iUVpIaFplT21qQWl2dXJvVUVnUE1fLVhqUnEtX25PcFo1MTQyY3M5djJGWk8tXzh2bU9tZWYzeUc3bXhxdWt6dUlJVFlNUERjQXdZc0IzeDBCa21zRUtaY2J6SXlDX04xVFlnYzBkMlZJbGx0dlFiaTFLclRKLWVHY05Zc3VwQ1JRQXhaUDBsbk82SklNTmM2bllvYnc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:37:31 GMT",
+      "createdAt": "2026-12-07T16:26:51.431Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nReported via Ars Technica.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
+      "videoQueries": [
+        "How helped make documentary about news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "How I helped make a documentary about the history of arcades.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Ars Technica",
+          "subjects": [],
+          "videoQuery": "helped make documentary history news footage",
+          "visualPrompt": "News broadcast footage for How I helped make a documentary about the history of arcades",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_cddbc17581",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News",
+      "hookHeadline": "CROCODILE ATTACK SURVIVOR RECALLS MEXICO HORROR",
+      "viralTitle": "Man Survives Vicious Mexico Crocodile Attack! #shorts",
+      "summary": "A man attacked by a crocodile in Mexico has spoken out about the reptile's terrifying lightning speed.",
+      "sourceName": "ABC News - Breaking News, Latest News and Videos",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU3A1MDFIb0thMm1QdjVad0MydG9objBSWHI3eEtDYUEtYkRvaVdlOGtDR0tPZjkxcWExRnJrVFpHWDlxZldybzk0ZnF6X18zVVdGai0wLWJVeVZGZXhQcF82QnRISnZEWWZ0R1lYQXA0LW9CLVNFV3lIV3FJMjBybEN5WlJNUlBmaC1KN21FTFo4cXVRZkFobWJWWWU3WGUzbm9sSjYwTWM2YUhObU5j0gG0AUFVX3lxTE5GU1VxbU5mRHp6VTY0bFI1V1FKX3Fvd3p1dzBzNk9pSWE3RjRHUGdpNTlYdDZEeFZYWkJoX2ZDNXdGb25IRERaWjNkRDhsRVB0b1NmNmFKUTMtZWJocVFPc202WmxGdUQ1b2Jqb000VTExQkdsSzVOZ1JCSGIxMlp0T25tRWRIdW5YcVNlTGxpVUd6V1ZmWWo5Y0RhbUdXeUtFcHE0bHdIRUN3N2RNV0dyT0xPOA?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:45:57 GMT",
+      "createdAt": "2026-12-07T16:27:02.174Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Man",
+          "canonicalTitle": "Man",
+          "role": "Male adult human",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Mexico",
+          "canonicalTitle": "Mexico",
+          "role": "Country in North America",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#CrocodileAttack",
+        "#MexicoNews",
+        "#WildlifeAttack",
+        "#SurvivalStory",
+        "#AnimalAttack",
+        "#WorldNews",
+        "#BreakingNews",
+        "#NewsShorts",
+        "#Mexico",
+        "#WildAnimals",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Man",
+        "Mexico",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "News",
+        "fyp",
+        "CrocodileAttack",
+        "MexicoNews",
+        "WildlifeAttack",
+        "SurvivalStory"
+      ],
+      "youtubeDescription": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News\nA man attacked by a crocodile in Mexico has spoken out about the reptile's terrifying lightning speed.\nReported via ABC News - Breaking News, Latest News and Videos.\nFollow @qabid1 for fast daily world news.\n#CrocodileAttack #MexicoNews #WildlifeAttack #SurvivalStory #AnimalAttack #WorldNews #BreakingNews #NewsShorts #Mexico #WildAnimals #shorts #viral",
+      "videoQueries": [
+        "crocodile in mexican river water",
+        "man recounting attack interview setup",
+        "hospital recovery room medical bed",
+        "wild crocodile striking fast motion",
+        "Man interview speech news",
+        "Man who was attacked crocodile news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "A man in Mexico has survived a terrifying sudden attack by a massive wild crocodile.",
+          "layout": "full",
+          "videoQuery": "crocodile in mexican river water",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Man",
+              "role": "Male adult human",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Mexico",
+              "role": "Country in North America",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of a wild crocodile moving through murky water.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The victim recalled the exact moment of the strike, describing the reptile's unbelievable lightning speed.",
+          "layout": "full",
+          "videoQuery": "man recounting attack interview setup",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Man",
+              "role": "Male adult human",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A male survivor speaking from a seated interview position.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Medical professionals confirmed he is now recovering from severe injuries following the shocking river encounter.",
+          "layout": "full",
+          "videoQuery": "hospital recovery room medical bed",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Man",
+              "role": "Male adult human",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Medical equipment and hospital room environment representing recovery.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_151e7d534e",
       "category": "world",
@@ -301,135 +985,6 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ee7be6f265",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
-      "hookHeadline": "CULTURE SUMMIT ABU DHABI 2026 OPENS TOMORROW",
-      "viralTitle": "Culture Summit Abu Dhabi 2026 Kicks Off! #shorts",
-      "summary": "Culture Summit Abu Dhabi 2026 officially opens tomorrow, welcoming 280 participants from over 100 countries to the UAE capital.",
-      "sourceName": "www.wam.ae",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY1dNTkUtMXMwcVJqcWduUlVBVGFENTVrQklLZFhWOTVkQ1IzUDBqR1ZsOGVoLVNmbUdiWFBFRC1pczc1bk5Ub0Y0YVhHb0JycnRlTkhTVi1UT3E2SzZGdXNPWC1BY2ZCT2k3WXpDVkI0X0h4S0t4eWJBdENxLVIwb2Z5Q0hYbzVkT0ZzYVJlM1Y?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:53:31 GMT",
-      "createdAt": "2026-12-07T16:01:59.205Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Culture Summit Abu",
-          "canonicalTitle": "Culture Summit Abu Dhabi",
-          "role": "",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Dhabi",
-          "canonicalTitle": "Abu Dhabi",
-          "role": "Capital city of the United Arab Emirates",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/3840px-Abu_dhabi_skylines_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#CultureSummit",
-        "#AbuDhabi",
-        "#UAE",
-        "#CultureSummit2026",
-        "#GlobalCulture",
-        "#ArtsNews",
-        "#AbuDhabiEvents",
-        "#WorldCulture",
-        "#QAB",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "CultureSummit",
-        "AbuDhabi",
-        "UAE",
-        "CultureSummit2026",
-        "GlobalCulture",
-        "ArtsNews",
-        "AbuDhabiEvents",
-        "WorldCulture",
-        "QAB",
-        "NewsShorts",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries\n\nCulture Summit Abu Dhabi 2026 officially opens tomorrow, welcoming 280 participants from over 100 countries to the UAE capital.\n\n#CultureSummit #AbuDhabi #UAE #CultureSummit2026 #GlobalCulture #ArtsNews #AbuDhabiEvents #WorldCulture #QAB #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "Abu Dhabi skyline aerial view",
-        "global cultural delegates gathering",
-        "Culture Summit Abu Dhabi venue",
-        "Abu Dhabi skyline aerial",
-        "UAE capital landmark architecture",
-        "Culture Summit Abu interview speech news"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Culture Summit Abu Dhabi 2026 opens tomorrow in the United Arab Emirates capital.",
-          "layout": "full",
-          "videoQuery": "Abu Dhabi skyline aerial view",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Culture Summit Abu",
-              "role": "",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Cinematic aerial shot of the Abu Dhabi skyline during daytime.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "Two hundred eighty participants from over one hundred countries arrive for the major event.",
-          "layout": "full",
-          "videoQuery": "global cultural delegates gathering",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Dhabi",
-              "role": "Capital city of the United Arab Emirates",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/3840px-Abu_dhabi_skylines_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Diverse group of international delegates walking into a modern conference venue.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Delegates will collaborate on global cultural initiatives throughout the summit.",
-          "layout": "full",
-          "videoQuery": "Culture Summit Abu Dhabi venue",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Culture Summit Abu",
-              "role": "",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Interior shot of a grand summit hall prepared for international speakers.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:20:28.281Z"
     },
     {
       "id": "wn_6c38cccb79",
@@ -1446,6 +2001,15 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_ee7be6f265",
+      "headline": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/-ChN9vD3bdA",
+      "finishedAt": "2026-12-07T16:25:50.793Z"
+    },
     {
       "id": "wn_787fd72161",
       "headline": "Attack on Titan 3 Xbox achievements revealed with weird Gamerscore values",
