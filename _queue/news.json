@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:55:34.860Z",
+  "updatedAt": "2026-12-07T15:55:46.033Z",
   "stories": [
     {
       "id": "wn_787fd72161",
@@ -29,28 +29,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "TrueAchievements You Can",
-        "For Free Right",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "TrueAchievementsYouCan",
-        "ForFreeRight",
-        "Attack",
-        "Titan",
         "AttackOnTitan",
-        "AOT3"
+        "AOT3",
+        "GamingNews",
+        "Xbox",
+        "TrueAchievements",
+        "AnimeGames",
+        "GamingShorts",
+        "GamingUpdate",
+        "AOT",
+        "XboxSeriesX",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Attack on Titan 3 Xbox achievements revealed with weird Gamerscore values\nXbox achievements for Attack on Titan 3 have surfaced online featuring unusual Gamerscore values ahead of its December game release.\nReported via TrueAchievements.\nFollow @qabid1 for fast daily world news.\n#AttackOnTitan #AOT3 #GamingNews #Xbox #TrueAchievements #AnimeGames #GamingShorts #GamingUpdate #AOT #XboxSeriesX #shorts #viral",
+      "youtubeDescription": "Attack on Titan 3 Xbox achievements revealed with weird Gamerscore values\n\nXbox achievements for Attack on Titan 3 have surfaced online featuring unusual Gamerscore values ahead of its December game release.\n\n#AttackOnTitan #AOT3 #GamingNews #Xbox #TrueAchievements #AnimeGames #GamingShorts #GamingUpdate #AOT #XboxSeriesX #shorts #viral",
       "videoQueries": [
         "Attack on Titan 3 game trailer",
         "Attack on Titan Xbox gameplay",
@@ -58,7 +50,7 @@
       ],
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "Xbox achievements for Attack on Titan 3 have officially surfaced online featuring unusual Gamerscore point values.",
           "layout": "full",
           "speakerName": "",
@@ -72,10 +64,11 @@
           ],
           "visualPrompt": "Dynamic footage of Xbox dashboard showcasing game achievement notifications with dark cinematic graphic overlays.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Gaming outlet TrueAchievements confirmed the list, clarifying this December return is a video game, not Season 5.",
           "layout": "split",
           "speakerName": "",
@@ -89,10 +82,11 @@
           ],
           "visualPrompt": "Split screen depicting Attack on Titan game promotional art alongside TrueAchievements database interface.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "A free playable trial is currently available for fans ahead of the official launch date countdown.",
           "layout": "full",
           "speakerName": "",
@@ -106,12 +100,15 @@
           ],
           "visualPrompt": "Fast-paced action gameplay of Attack on Titan 3 featuring high-flying combat and game demo text callout.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T15:55:45.435Z"
     },
     {
       "id": "wn_919bf8ec4b",
