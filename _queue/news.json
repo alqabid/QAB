@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:20:43.545Z",
+  "updatedAt": "2026-12-07T16:20:59.795Z",
   "stories": [
     {
       "id": "wn_151e7d534e",
@@ -40,21 +40,17 @@
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Counterterrorism",
         "worldnews",
         "breakingnews",
         "globalnews",
         "newsupdate",
         "dailynews",
+        "Counterterrorism",
         "News",
         "fyp",
         "news"
       ],
-      "youtubeDescription": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News\n\nReported via ABC News - Breaking News, Latest News and Videos.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Counterterrorism #News #fyp #news",
+      "youtubeDescription": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News\n\nCounterterrorism police investigate suspicious package sent to UK military barracks - ABC News\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Counterterrorism #News #fyp #news",
       "videoQueries": [
         "Counterterrorism interview speech news",
         "Counterterrorism police investigate suspicious package news clip"
@@ -76,12 +72,15 @@
           "videoQuery": "Counterterrorism news footage",
           "visualPrompt": "News broadcast footage for Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:20:59.372Z"
     },
     {
       "id": "wn_0be72aa1d7",
