@@ -557,6 +557,18 @@ const EDGE_ENTITY_STOPWORDS = new Set([
   "watch", "live", "read", "more", "here", "what", "who", "where", "when", "will", "says",
   "said", "tells", "with", "from", "into", "about", "tries", "save", "his", "her", "free",
   "mother", "woman", "london", "deccan", "global", "invest", "page",
+  "in", "on", "at", "to", "by", "of", "as", "is", "are", "was", "were",
+  "former", "south", "north", "east", "west", "african", "american", "british",
+  "nigerian", "ghanaian", "kenyan", "ugandan", "honoured", "honored", "meets",
+  "tribute", "sets", "hits", "leads", "wins", "brings", "clears", "lauds", "urges",
+  "laments", "admonishes", "announces", "reveals", "shares", "scores", "drops",
+  "gifts", "fears", "calls", "warns", "slams", "takes", "makes", "becomes",
+  "state", "city", "county", "province", "region", "tour", "concert", "festival",
+  "premiere", "awards", "title", "fans", "star", "stars", "singer", "actor", "rapper",
+  "africa", "nigeria", "ghana", "kenya", "uganda", "johannesburg", "lagos", "accra",
+  "nairobi", "osun", "ablekuma", "mzansi",
+  "first", "last", "next", "second", "third", "golden", "globe", "globes", "nomination",
+  "nominations", "oscar", "oscars", "grammy", "grammys", "emmy", "emmys",
 ]);
 
 const TOPIC_STOPWORDS = new Set([
@@ -672,6 +684,14 @@ function extractRssImage(block) {
   return imgTag?.[1] || "";
 }
 
+export function cleanRssHeadline(raw = "") {
+  return String(raw || "")
+    .replace(/\s+/g, " ")
+    .replace(/(?:\s+|(?<=[a-z0-9]))By\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}(?:,\s*[A-Z]{2,8})?\s*$/, "")
+    .replace(/\s+[-|]\s*(?:GNA|NAN|AFP|Reuters|AP|BBC|CNN)\s*$/i, "")
+    .trim();
+}
+
 function parseRssXml(xml, feedName, category) {
   const items = [];
   for (const m of String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
@@ -680,7 +700,7 @@ function parseRssXml(xml, feedName, category) {
     const ts = pubDate ? Date.parse(pubDate) : NaN;
     const newsBlock = extractXmlTag(block, "ht:news_item");
     if (newsBlock) {
-      const nt = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title"));
+      const nt = cleanRssHeadline(decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title")));
       const nu = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_url"));
       const ns = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_source"));
       const np = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_picture")) || extractRssImage(block);
@@ -714,6 +734,8 @@ function parseRssXml(xml, feedName, category) {
       headline = rawTitle.slice(0, dashIdx).trim();
       if (!explicitSource) sourceName = rawTitle.slice(dashIdx + 3).trim();
     }
+    headline = cleanRssHeadline(headline);
+    if (!headline || headline.length < 14) continue;
 
     const isGoogleLinkSoup =
       /<ol|<li|news\.google\.com\/rss\/articles|&nbsp;<font/i.test(rawDesc);
@@ -742,16 +764,19 @@ function parseRssXml(xml, feedName, category) {
 }
 
 function extractEntities(text = "") {
-  const clean = String(text || "").replace(/['’]s\b/g, "");
+  const clean = String(cleanRssHeadline(text) || "").replace(/['’]s\b/g, " , ");
   const out = [];
   const seen = new Set();
+  const badInnerWordRe =
+    /^(?:she|he|they|we|you|over|under|with|from|into|about|for|and|the|this|that|record-setting|taking|fighting|reveals|performs|honoured|honored|according|campuses|murderer|chief|chieftaincy|breaking)$/i;
   for (const m of clean.matchAll(/\b([A-Z][a-zA-Z0-9-]{1,16}(?:\s+(?:de|van|von|al-|El|Mc|O')?[A-Z][a-zA-Z0-9-]{1,16}){1,2})\b/g)) {
-    const name = m[1].trim();
+    let words = m[1].trim().split(/\s+/);
+    while (words.length > 0 && EDGE_ENTITY_STOPWORDS.has(words[0].toLowerCase())) words.shift();
+    while (words.length > 0 && EDGE_ENTITY_STOPWORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+    if (words.length < 2) continue;
+    if (words.some((w) => badInnerWordRe.test(w))) continue;
+    const name = words.join(" ");
     if (STOP_ENTITIES.has(name) || seen.has(name.toLowerCase())) continue;
-    const words = name.split(/\s+/);
-    const first = words[0]?.toLowerCase() || "";
-    const last = words[words.length - 1]?.toLowerCase() || "";
-    if (EDGE_ENTITY_STOPWORDS.has(first) || EDGE_ENTITY_STOPWORDS.has(last)) continue;
     seen.add(name.toLowerCase());
     out.push(name);
   }

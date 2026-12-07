@@ -115,9 +115,9 @@ const state = {
   calendarRows: [],
   newsStories: [],
   newsHistory: [],
+  processedClips: [],
   newsStyle: "tabloid-brief",
   newsRegion: "global",
-  newsHistory: [],
   newsCategory: "all",
   isScanningNews: false,
   draftingNewsIds: {},
@@ -1293,20 +1293,47 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
     track?.action ||
     (String(run?.display_title || "").toLowerCase().includes("propose") ? "propose" : "live");
   const isProposeTrack = actionType === "propose";
+  const isScoutNewsTrack = actionType === "scout-news";
+  const isNonPublishTrack = isProposeTrack || isScoutNewsTrack;
 
   let publishedUrl = track?.youtubeUrl || "";
-  if (isSuccess && !publishedUrl && !isProposeTrack) {
-    const matchedProp = track?.proposalId
-      ? state.proposals.find((p) => p.id === track.proposalId)
-      : null;
-    if (matchedProp?.youtubeUrl) {
-      publishedUrl = matchedProp.youtubeUrl;
+  let skippedNoVideo = false;
+  if (isSuccess && !publishedUrl && !isNonPublishTrack) {
+    if (actionType === "publish-news" && track?.newsId) {
+      const matchedNews = (state.newsHistory || []).find((h) => h?.id === track.newsId);
+      if (matchedNews?.status === "PUBLISHED" && matchedNews.youtubeUrl) {
+        publishedUrl = matchedNews.youtubeUrl;
+      } else if (matchedNews?.status === "SKIPPED_NO_VIDEO") {
+        skippedNoVideo = true;
+        publishedUrl = "";
+      }
+    } else if (actionType === "autopilot-news") {
+      const matchedAp = (state.newsHistory || []).find(
+        (h) => h?.status === "PUBLISHED" && h.youtubeUrl && Date.parse(h.finishedAt || "") >= startMs - 15000
+      );
+      if (matchedAp?.youtubeUrl) {
+        publishedUrl = matchedAp.youtubeUrl;
+      } else if (
+        (state.newsHistory || []).some(
+          (h) => h?.status === "SKIPPED_NO_VIDEO" && Date.parse(h.finishedAt || "") >= startMs - 15000
+        )
+      ) {
+        skippedNoVideo = true;
+      }
     } else {
-      const latestReal = state.calendarRows
-        .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
-        .slice(-1)[0];
-      if (latestReal && run?.updated_at && Date.parse(run.updated_at) >= startMs) {
-        publishedUrl = latestReal.YouTube_URL;
+      const matchedProp = track?.proposalId
+        ? state.proposals.find((p) => p.id === track.proposalId)
+        : null;
+      if (matchedProp?.youtubeUrl) {
+        publishedUrl = matchedProp.youtubeUrl;
+      } else {
+        const recentProcessed = (state.processedClips || [])
+          .slice()
+          .reverse()
+          .find((pc) => pc?.youtubeUrl && Date.parse(pc.processedAt || "") >= startMs - 15000);
+        if (recentProcessed?.youtubeUrl) {
+          publishedUrl = recentProcessed.youtubeUrl;
+        }
       }
     }
   }
@@ -1441,11 +1468,25 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
       <div class="published-celebration ${isSuccess ? "" : "hidden"}">
         <div>
           <div style="font-size:15px; font-weight:800">
-            ${isProposeTrack ? "Queued for review" : "Published to @qabid1"}
+            ${
+              isProposeTrack
+                ? "Queued for review"
+                : isScoutNewsTrack
+                  ? "Fresh news scouted"
+                  : skippedNoVideo
+                    ? "Skipped — No verified video footage found"
+                    : publishedUrl
+                      ? "Published to @qabid1"
+                      : "Completed (no new Short uploaded)"
+            }
           </div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:2px">
+          ${
+            skippedNoVideo
+              ? `<div style="font-size:12px; color:var(--muted); margin-top:2px">Paste a YouTube clip URL on the News card or pick another story with live video coverage.</div>`
+              : `<div style="font-size:12.5px; color:var(--muted); margin-top:2px">
             Total time: <span class="mono">${formatDuration(elapsedMs)}</span>
-          </div>
+          </div>`
+          }
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap">
           ${
@@ -1453,11 +1494,21 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
               ? `<button type="button" class="pill-btn pill-dark tracker-go-queue-btn" data-dismiss-track="${escapeHtml(
                   track?.id || ""
                 )}">Open Queue →</button>`
-              : publishedUrl
-                ? `<a class="pill-btn pill-dark" href="${escapeHtml(
-                    publishedUrl
-                  )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
-                : `<a class="pill-btn pill-dark" href="https://www.youtube.com/@qabid1/shorts" target="_blank" rel="noopener noreferrer">Open @qabid1 ↗</a>`
+              : isScoutNewsTrack
+                ? `<button type="button" class="pill-btn pill-dark tracker-go-news-btn" data-dismiss-track="${escapeHtml(
+                    track?.id || ""
+                  )}">Open News →</button>`
+                : skippedNoVideo
+                  ? `<button type="button" class="pill-btn pill-dark tracker-go-news-btn" data-dismiss-track="${escapeHtml(
+                      track?.id || ""
+                    )}">Pick Another Story →</button>`
+                  : publishedUrl
+                    ? `<a class="pill-btn pill-dark" href="${escapeHtml(
+                        publishedUrl
+                      )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
+                    : `<button type="button" class="pill-btn pill-soft tracker-go-news-btn" data-dismiss-track="${escapeHtml(
+                        track?.id || ""
+                      )}">Back to News →</button>`
           }
           <button type="button" class="pill-btn pill-soft tracker-next-btn" data-dismiss-track="${escapeHtml(
             track?.id || ""
@@ -1566,6 +1617,14 @@ function renderTracker() {
       updateLiveClocks();
       renderTracker();
       navigateTo("approvals");
+    })
+  );
+  body.querySelectorAll(".tracker-go-news-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.dataset.dismissTrack) removeActiveTrack(btn.dataset.dismissTrack);
+      updateLiveClocks();
+      renderTracker();
+      navigateTo("news");
     })
   );
   body.querySelectorAll(".tracker-next-btn").forEach((btn) =>
@@ -1743,6 +1802,7 @@ async function refreshAll() {
       const repoHistory = Array.isArray(nParsed?.history) ? nParsed.history : [];
       const historyMap = new Map(repoHistory.filter((h) => h?.id).map((h) => [h.id, h]));
       const processedList = JSON.parse(processedClipsFile?.text || "[]");
+      state.processedClips = Array.isArray(processedList) ? processedList : [];
       if (Array.isArray(processedList)) {
         for (const pc of processedList) {
           const cid = String(pc?.clipId || "");
@@ -3399,6 +3459,7 @@ async function handleApproveNewsStory(storyId, card) {
       action: "publish-news",
       news_id: current.id,
       news_category: current.category || "world",
+      news_region: current.region || state.newsRegion || "global",
       news_style: state.newsStyle || "tabloid-brief",
     });
 
@@ -3414,6 +3475,7 @@ async function handleApproveNewsStory(storyId, card) {
       addActiveTrack({
         id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         action: "publish-news",
+        newsId: current.id,
         format: "news",
         title: `News · ${current.headline.slice(0, 52)}`,
         streamerName: current.sourceName || "World News",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:43:50.340Z",
+  "updatedAt": "2026-12-07T20:05:53.303Z",
   "stories": [
     {
       "id": "wn_9d15e5fb06",
@@ -24,10 +24,8 @@
           "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "NHL",
-          "canonicalTitle": "National Hockey League",
-          "role": "Professional ice hockey league in the US and C",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/05_NHL_Shield.svg/330px-05_NHL_Shield.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Ilya Nabokov",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -81,13 +79,18 @@
           "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
           "layout": "full",
           "videoQuery": "Ilya Nabokov Avalanche practice ice",
-          "speakerName": "Broadcast Anchor",
+          "speakerName": "Avalanche",
           "speakerRole": "News Host",
           "subjects": [
             {
               "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
               "role": "Rapid flow of a mass of snow down a slope",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
           "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
@@ -99,18 +102,18 @@
           "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
           "layout": "full",
           "videoQuery": "Colorado Avalanche NHL game action",
-          "speakerName": "Broadcast Anchor",
+          "speakerName": "Avalanche",
           "speakerRole": "News Host",
           "subjects": [
             {
               "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
               "role": "Rapid flow of a mass of snow down a slope",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             },
             {
-              "name": "NHL",
-              "role": "Professional ice hockey league in the US and C",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/05_NHL_Shield.svg/330px-05_NHL_Shield.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
           "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
@@ -196,11 +199,12 @@
           "text": "Great British Bake Off judge Dame Prue Leith exposed the absolute worst dish on TV.",
           "layout": "full",
           "videoQuery": "Dame Prue Leith television interview",
-          "speakerName": "Narrator",
+          "speakerName": "Dame Prue Leith",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
               "role": "South African-British chef, broadcaster, and w",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -214,11 +218,12 @@
           "text": "She revealed a disastrous Welsh cakes pudding was the worst thing she has ever judged.",
           "layout": "full",
           "videoQuery": "traditional Welsh cakes baking",
-          "speakerName": "Narrator",
+          "speakerName": "Dame Prue Leith",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
               "role": "South African-British chef, broadcaster, and w",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -232,11 +237,12 @@
           "text": "Fellow chef Angela Hartnett immediately agreed that the failed dessert was a truly dreadful idea.",
           "layout": "full",
           "videoQuery": "Angela Hartnett chef interview",
-          "speakerName": "Narrator",
+          "speakerName": "Dame Prue Leith",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
               "role": "South African-British chef, broadcaster, and w",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -265,14 +271,7 @@
       "isTrending": true,
       "createdAt": "2026-12-07T18:52:01.925Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
-      "subjects": [
-        {
-          "name": "Michigan",
-          "canonicalTitle": "Michigan",
-          "role": "U.S. state",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#Michigan",
         "#MusicFestival",
@@ -323,15 +322,9 @@
           "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
           "layout": "full",
           "videoQuery": "Michigan music festival stage crowd",
-          "speakerName": "News Desk",
+          "speakerName": "",
           "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michigan",
-              "role": "U.S. state",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
           "transition": "none",
           "sfx": "boom"
@@ -341,15 +334,9 @@
           "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
           "layout": "full",
           "videoQuery": "concert festival lineup announcement screen",
-          "speakerName": "News Desk",
+          "speakerName": "",
           "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michigan",
-              "role": "U.S. state",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
           "transition": "none",
           "sfx": "none"
@@ -359,15 +346,9 @@
           "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
           "layout": "full",
           "videoQuery": "live music festival performance Michigan",
-          "speakerName": "News Desk",
+          "speakerName": "",
           "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michigan",
-              "role": "U.S. state",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
@@ -451,11 +432,12 @@
           "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
           "layout": "full",
           "videoQuery": "Crusader Kings 3 gameplay screen",
-          "speakerName": "News Anchor",
+          "speakerName": "Crusader Kings",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
               "role": "2004 video game",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -469,11 +451,12 @@
           "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
           "layout": "full",
           "videoQuery": "Crusader Kings video game interface",
-          "speakerName": "News Anchor",
+          "speakerName": "Crusader Kings",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
               "role": "2004 video game",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -504,16 +487,8 @@
       "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-drake-fortnite.jpg?format=natural",
       "subjects": [
         {
-          "name": "Drake Performs Record-Setting",
-          "canonicalTitle": "Drake (musician)",
-          "role": "Canadian rapper and singer (born 1986)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Concert",
-          "canonicalTitle": "Concert",
-          "role": "Live performance of music in front of an audie",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/ACL2009SBH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Drake",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -567,13 +542,12 @@
           "text": "Canadian rapper Drake just pulled up and performed a record-setting live concert right inside Fortnite.",
           "layout": "full",
           "videoQuery": "Drake Fortnite concert gameplay setup",
-          "speakerName": "Desk Anchor",
+          "speakerName": "Drake",
           "speakerRole": "Culture Desk Host",
           "subjects": [
             {
-              "name": "Drake Performs Record-Setting",
-              "role": "Canadian rapper and singer (born 1986)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Drake",
+              "role": ""
             }
           ],
           "visualPrompt": "Fast cuts of the Fortnite virtual concert environment featuring digital avatars and massive stage lighting.",
@@ -585,13 +559,12 @@
           "text": "The massive virtual setlist featured five of his biggest career hits, including 'God's Plan' and 'Hotline Bling.'",
           "layout": "full",
           "videoQuery": "Drake performing Gods Plan in Fortnite",
-          "speakerName": "Desk Anchor",
+          "speakerName": "Drake",
           "speakerRole": "Culture Desk Host",
           "subjects": [
             {
-              "name": "Concert",
-              "role": "Live performance of music in front of an audie",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/ACL2009SBH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Drake",
+              "role": ""
             }
           ],
           "visualPrompt": "In-game footage showing the virtual crowd reacting as the opening chords of Gods Plan drop.",
@@ -683,13 +656,20 @@
           "text": "The youngest suspect in the killing of Brooklyn chef Jacky Liang is facing a murder charge.",
           "layout": "full",
           "videoQuery": "Brooklyn court exterior news report",
-          "speakerName": "News Anchor",
+          "speakerName": "Jacky Liang",
           "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Jacky Liang",
+              "canonicalTitle": "Liang (surname)",
               "role": "Surname list",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Brooklyn",
+              "canonicalTitle": "Brooklyn",
+              "role": "Borough and county in New York, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "visualPrompt": "News broadcast graphic showing court exterior in Brooklyn New York.",
@@ -701,13 +681,20 @@
           "text": "Investigators confirmed the juvenile will be formally arraigned on homicide counts in a Brooklyn courtroom.",
           "layout": "full",
           "videoQuery": "police investigation Brooklyn New York",
-          "speakerName": "Reporter",
+          "speakerName": "Jacky Liang",
           "speakerRole": "Field Correspondent",
           "subjects": [
             {
               "name": "Jacky Liang",
+              "canonicalTitle": "Liang (surname)",
               "role": "Surname list",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Brooklyn",
+              "canonicalTitle": "Brooklyn",
+              "role": "Borough and county in New York, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "visualPrompt": "B-roll footage of police officers outside in Brooklyn.",
@@ -719,16 +706,18 @@
           "text": "The tragic death of the local chef sparked massive outrage across the New York borough.",
           "layout": "full",
           "videoQuery": "Jacky Liang Brooklyn crime scene",
-          "speakerName": "Anchor",
+          "speakerName": "Jacky Liang",
           "speakerRole": "News Anchor",
           "subjects": [
             {
               "name": "Jacky Liang",
+              "canonicalTitle": "Liang (surname)",
               "role": "Surname list",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             },
             {
               "name": "Brooklyn",
+              "canonicalTitle": "Brooklyn",
               "role": "Borough and county in New York, US",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
@@ -808,7 +797,7 @@
           "text": "The Welsh Rugby Union denied using strict contract clauses to stop public criticism.",
           "layout": "full",
           "videoQuery": "Welsh Rugby Union Senedd committee hearing",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Close up of news anchor reporting in studio with graphic",
@@ -820,7 +809,7 @@
           "text": "Executives appeared before the Senedd to address major financial concerns and upcoming club cuts.",
           "layout": "full",
           "videoQuery": "WRU officials giving evidence parliament",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Footage of WRU officials speaking at the Senedd committee table",
@@ -832,7 +821,7 @@
           "text": "Lawmakers pressed the governing body over allegations regarding confidentiality agreements in professional rugby.",
           "layout": "full",
           "videoQuery": "Senedd building Cardiff exterior",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Wide shot of the Senedd building in Cardiff bay",
@@ -917,11 +906,12 @@
           "text": "English musician Phil Collins made a shocking health admission after severe medical struggles.",
           "layout": "full",
           "videoQuery": "Phil Collins vintage concert performance",
-          "speakerName": "News Anchor",
+          "speakerName": "Phil Collins",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
               "role": "English musician (born 1951)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -935,11 +925,12 @@
           "text": "The legendary artist revealed that his declining physical condition left him dangerously close to death.",
           "layout": "full",
           "videoQuery": "Phil Collins recent public appearance",
-          "speakerName": "News Anchor",
+          "speakerName": "Phil Collins",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
               "role": "English musician (born 1951)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -968,14 +959,7 @@
       "isTrending": false,
       "createdAt": "2026-12-07T18:05:54.022Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "UN",
-          "canonicalTitle": "United Nations",
-          "role": "Global intergovernmental organization",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#UN",
         "#WaterCrisis",
@@ -1027,15 +1011,9 @@
           "text": "The United Nations is launching urgent negotiations to tackle global water scarcity after fierce debates fractured recent climate summits.",
           "layout": "full",
           "videoQuery": "UN headquarters water summit",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Producer",
-          "subjects": [
-            {
-              "name": "UN",
-              "role": "Global intergovernmental organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Wide shot of UN flag flying outside New York headquarters with blue water-themed overlays.",
           "transition": "none",
           "sfx": "boom"
@@ -1045,15 +1023,9 @@
           "text": "Delegates aim to secure binding commitments on infrastructure and resource management before the current session expires next week.",
           "layout": "full",
           "videoQuery": "UN climate change delegates",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Producer",
-          "subjects": [
-            {
-              "name": "UN",
-              "role": "Global intergovernmental organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Close up of delegates talking and reviewing documents in a crowded UN conference hall.",
           "transition": "none",
           "sfx": "none"
@@ -1063,15 +1035,9 @@
           "text": "This push follows significant disagreements between major powers regarding funding responsibilities for climate-resilient water systems in developing nations.",
           "layout": "full",
           "videoQuery": "diplomatic meetings New York",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Producer",
-          "subjects": [
-            {
-              "name": "UN",
-              "role": "Global intergovernmental organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Footage of a tense diplomatic meeting with nameplates from various countries on a long table.",
           "transition": "none",
           "sfx": "none"
@@ -1081,15 +1047,9 @@
           "text": "Failure to align policy risks stalling essential infrastructure projects for over two billion people currently facing water insecurity.",
           "layout": "full",
           "videoQuery": "global water scarcity footage",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Producer",
-          "subjects": [
-            {
-              "name": "UN",
-              "role": "Global intergovernmental organization",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Cinematic B-roll of dried riverbeds and urban water infrastructure.",
           "transition": "none",
           "sfx": "none"
@@ -1165,7 +1125,7 @@
           "text": "Apple has officially released iOS 27.3, bringing a massive upgrade to the built-in dark mode.",
           "layout": "full",
           "videoQuery": "Apple iOS 27.3 dark mode feature",
-          "speakerName": "Broadcast Host",
+          "speakerName": "",
           "speakerRole": "News Anchor",
           "subjects": [],
           "visualPrompt": "Close-up shot of an iPhone screen showcasing the new iOS 27.3 dark mode interface.",
@@ -1177,7 +1137,7 @@
           "text": "The latest software update introduces a fresh visual feature that users are praising for daily usability.",
           "layout": "full",
           "videoQuery": "iPhone running iOS 27.3 update",
-          "speakerName": "Broadcast Host",
+          "speakerName": "",
           "speakerRole": "News Anchor",
           "subjects": [],
           "visualPrompt": "Split screen showing a user navigating settings and activating the upgraded dark mode.",
@@ -1189,7 +1149,7 @@
           "text": "Tech reviewers report the enhancement makes nighttime browsing significantly easier on the eyes.",
           "layout": "full",
           "videoQuery": "Tech reviewer testing dark mode",
-          "speakerName": "Broadcast Host",
+          "speakerName": "",
           "speakerRole": "News Anchor",
           "subjects": [],
           "visualPrompt": "Over-the-shoulder view of a tech expert scrolling through apps in low-light conditions.",
@@ -1280,11 +1240,18 @@
           "text": "American actor Jesse Eisenberg has launched a scathing critique against pretentious industry blowhards.",
           "layout": "full",
           "videoQuery": "Jesse Eisenberg interview red carpet",
-          "speakerName": "QAB News Anchor",
+          "speakerName": "Early Addition",
           "speakerRole": "Broadcast Host",
           "subjects": [
             {
+              "name": "Early Addition",
+              "canonicalTitle": "Addition",
+              "role": "Arithmetic operation",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
               "name": "Jesse Eisenberg",
+              "canonicalTitle": "Jesse Eisenberg",
               "role": "American actor, playwright, and filmmaker (bor",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
@@ -1298,11 +1265,18 @@
           "text": "The playwright and filmmaker specifically targeted colleagues riding high horses with fake moral superiority.",
           "layout": "full",
           "videoQuery": "Actor Jesse Eisenberg film premiere",
-          "speakerName": "QAB News Anchor",
+          "speakerName": "Early Addition",
           "speakerRole": "Broadcast Host",
           "subjects": [
             {
+              "name": "Early Addition",
+              "canonicalTitle": "Addition",
+              "role": "Arithmetic operation",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
               "name": "Jesse Eisenberg",
+              "canonicalTitle": "Jesse Eisenberg",
               "role": "American actor, playwright, and filmmaker (bor",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
@@ -1316,11 +1290,18 @@
           "text": "Gothamist highlighted the fiery remarks from the filmmaker as the latest debate shakes up the entertainment world.",
           "layout": "full",
           "videoQuery": "Jesse Eisenberg talking about acting",
-          "speakerName": "QAB News Anchor",
+          "speakerName": "Early Addition",
           "speakerRole": "Broadcast Host",
           "subjects": [
             {
+              "name": "Early Addition",
+              "canonicalTitle": "Addition",
+              "role": "Arithmetic operation",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
               "name": "Jesse Eisenberg",
+              "canonicalTitle": "Jesse Eisenberg",
               "role": "American actor, playwright, and filmmaker (bor",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
@@ -1350,22 +1331,8 @@
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "A-XX According To",
-          "canonicalTitle": "Xx (The xx album)",
-          "role": "2009 studio album by the xx",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Naval Operations",
-          "canonicalTitle": "Chief of Naval Operations",
-          "role": "Highest-ranking officer of the United States N",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Seal_of_the_Chief_of_Naval_Operations.svg/960px-Seal_of_the_Chief_of_Naval_Operations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Boeing",
-          "canonicalTitle": "Boeing",
-          "role": "American aerospace and defense corporation",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Boeing_Virginia_Headquarters_%28cropped_and_brighter%29.jpg/3840px-Boeing_Virginia_Headquarters_%28cropped_and_brighter%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Boeing Won",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -1413,13 +1380,12 @@
           "id": "beat-1",
           "text": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations.",
           "layout": "full",
-          "speakerName": "A-XX According To",
+          "speakerName": "Boeing Won",
           "speakerRole": "2009 studio album by the xx",
           "subjects": [
             {
-              "name": "A-XX According To",
-              "role": "2009 studio album by the xx",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Boeing Won",
+              "role": ""
             }
           ],
           "videoQuery": "A-XX According To news footage",
@@ -1517,13 +1483,20 @@
           "text": "The Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a failed pairing.",
           "layout": "full",
           "videoQuery": "Los Angeles Chargers stadium exterior",
-          "speakerName": "News Anchor",
+          "speakerName": "OC Mike McDaniel",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
               "role": "American football coach (born 1983)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "visualPrompt": "Exterior shot of the Los Angeles Chargers stadium with breaking news graphic.",
@@ -1535,18 +1508,20 @@
           "text": "Head coach Jim Harbaugh and quarterback Justin Herbert struggled to find offensive rhythm this season.",
           "layout": "full",
           "videoQuery": "Jim Harbaugh coaching Chargers",
-          "speakerName": "News Anchor",
+          "speakerName": "OC Mike McDaniel",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Jim Harbaugh",
-              "role": "American football coach (born 1963)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             },
             {
-              "name": "Justin Herbert",
-              "role": "American football player (born 1998)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "visualPrompt": "Jim Harbaugh on the sideline talking with Justin Herbert.",
@@ -1558,13 +1533,20 @@
           "text": "The franchise is now searching for a new coordinator to salvage their playoff aspirations.",
           "layout": "full",
           "videoQuery": "Justin Herbert throwing football",
-          "speakerName": "News Anchor",
+          "speakerName": "OC Mike McDaniel",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Justin Herbert",
-              "role": "American football player (born 1998)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "visualPrompt": "Justin Herbert practicing passes during a Chargers training session.",
@@ -1645,6 +1627,7 @@
           "subjects": [
             {
               "name": "Vincent Bollor",
+              "canonicalTitle": "Rampage: President Down",
               "role": "2016 action thriller film by Uwe Boll",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -1735,8 +1718,15 @@
           "subjects": [
             {
               "name": "Michael Caine",
+              "canonicalTitle": "Michael Caine",
               "role": "English actor (1933–2026)",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Banksy",
+              "canonicalTitle": "Banksy",
+              "role": "Graffiti artist, political activist and painte",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "videoQuery": "Michael Caine news footage",
@@ -1748,16 +1738,18 @@
           "id": "beat-2",
           "text": "The graffiti has appeared on a brick wall just off Whitehall and uses two security cameras for eyes.",
           "layout": "full",
-          "speakerName": "Banksy",
+          "speakerName": "Michael Caine",
           "speakerRole": "Graffiti artist, political activist and painte",
           "subjects": [
             {
               "name": "Michael Caine",
+              "canonicalTitle": "Michael Caine",
               "role": "English actor (1933–2026)",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             },
             {
               "name": "Banksy",
+              "canonicalTitle": "Banksy",
               "role": "Graffiti artist, political activist and painte",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -1850,6 +1842,7 @@
           "subjects": [
             {
               "name": "Android Auto",
+              "canonicalTitle": "Android Auto",
               "role": "Mobile app providing a vehicle-optimized user ",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -1868,6 +1861,7 @@
           "subjects": [
             {
               "name": "Android Auto",
+              "canonicalTitle": "Android Auto",
               "role": "Mobile app providing a vehicle-optimized user ",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -1886,6 +1880,7 @@
           "subjects": [
             {
               "name": "Android Auto",
+              "canonicalTitle": "Android Auto",
               "role": "Mobile app providing a vehicle-optimized user ",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -1973,13 +1968,7 @@
           "layout": "split",
           "speakerName": "",
           "speakerRole": "New York Post",
-          "subjects": [
-            {
-              "name": "Newsday Mother",
-              "role": "American political journalist",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Tina_Dupuy_Zucotti.JPG/1920px-Tina_Dupuy_Zucotti.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "B-roll of prison visitation area corridors and cell blocks",
           "transition": "none",
           "sfx": "none"
@@ -1990,13 +1979,7 @@
           "layout": "full",
           "speakerName": "",
           "speakerRole": "New York Post",
-          "subjects": [
-            {
-              "name": "TradingView Woman",
-              "role": "",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Albrecht_D%C3%BCrer%2C_Adam_and_Eve%2C_1504%2C_Engraving.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Police patrol vehicles outside Belgian correctional facility with flashing emergency lights",
           "transition": "none",
           "sfx": "none"
@@ -2019,7 +2002,16 @@
       "pubDate": "Mon, 07 Dec 2026 13:02:00 GMT",
       "createdAt": "2026-12-07T14:12:25.226Z",
       "heroImageUrl": "",
-      "subjects": [],
+      "subjects": [
+        {
+          "name": "Visa",
+          "role": ""
+        },
+        {
+          "name": "Trump",
+          "role": ""
+        }
+      ],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -2039,9 +2031,18 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effect on international culture’.",
-          "speakerName": "",
+          "speakerName": "Visa",
           "speakerRole": "The Guardian",
-          "subjects": [],
+          "subjects": [
+            {
+              "name": "Visa",
+              "role": ""
+            },
+            {
+              "name": "Trump",
+              "role": ""
+            }
+          ],
           "transition": "none",
           "sfx": "boom"
         }
@@ -2062,7 +2063,12 @@
       "pubDate": "Mon, 7 Dec 2026 08:49:19 EST",
       "createdAt": "2026-12-07T14:12:25.534Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [],
+      "subjects": [
+        {
+          "name": "Jontay Porter",
+          "role": ""
+        }
+      ],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -2083,13 +2089,12 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling.",
-          "speakerName": "",
+          "speakerName": "Jontay Porter",
           "speakerRole": "ESPN Top News",
           "subjects": [
             {
-              "name": "Former NBA",
-              "role": "Postgame show for NBA on ESPN broadcasts",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Jontay Porter",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -2099,13 +2104,12 @@
           "id": "beat-2",
           "layout": "split",
           "text": "Former NBA player Jontay Porter, in an interview that aired Sunday, told \"60 Minutes\" he wagered roughly $500 million over three years and that the league knew about his prolific gambli",
-          "speakerName": "",
+          "speakerName": "Jontay Porter",
           "speakerRole": "ESPN Top News",
           "subjects": [
             {
-              "name": "Former NBA",
-              "role": "Postgame show for NBA on ESPN broadcasts",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Jontay Porter",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -2188,11 +2192,12 @@
           "text": "German political parties are scrambling to find a consensus candidate to block AfD's Siegmund.",
           "layout": "full",
           "videoQuery": "German parliament building Berlin",
-          "speakerName": "Anchor",
+          "speakerName": "AfD Siegmund",
           "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
               "role": "German politician (born 1990)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2206,11 +2211,12 @@
           "text": "Mainstream lawmakers are uniting across party lines to stop the far-right politician from securing the regional leadership.",
           "layout": "full",
           "videoQuery": "AfD politician Siegmund speaking",
-          "speakerName": "Anchor",
+          "speakerName": "AfD Siegmund",
           "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
               "role": "German politician (born 1990)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2224,11 +2230,12 @@
           "text": "The high-stakes parliamentary maneuver aims to neutralize the surging influence of the Alternative for Germany party.",
           "layout": "full",
           "videoQuery": "Berlin political protest street",
-          "speakerName": "Anchor",
+          "speakerName": "AfD Siegmund",
           "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
               "role": "German politician (born 1990)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2256,20 +2263,7 @@
       "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
       "createdAt": "2026-12-07T17:06:37.504Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
-      "subjects": [
-        {
-          "name": "Wales",
-          "canonicalTitle": "Wales",
-          "role": "Country within the United Kingdom",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lithuania",
-          "canonicalTitle": "Lithuania",
-          "role": "Country in Northern Europe",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -2313,15 +2307,9 @@
           "id": "beat-1",
           "text": "Wales memories led Coleman to shock Lithuania role.",
           "layout": "full",
-          "speakerName": "Wales",
+          "speakerName": "",
           "speakerRole": "Country within the United Kingdom",
-          "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "videoQuery": "Wales news footage",
           "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
@@ -2331,20 +2319,9 @@
           "id": "beat-2",
           "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
           "layout": "full",
-          "speakerName": "Lithuania",
+          "speakerName": "",
           "speakerRole": "Country in Northern Europe",
-          "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Lithuania",
-              "role": "Country in Northern Europe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "videoQuery": "Lithuania news",
           "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
@@ -2375,12 +2352,6 @@
           "canonicalTitle": "Killing of Jacky Jie Cai Liang",
           "role": "2026 killing in Brooklyn, New York",
           "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "York",
-          "canonicalTitle": "York",
-          "role": "City in North Yorkshire, England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
@@ -2434,11 +2405,12 @@
           "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
           "layout": "full",
           "videoQuery": "New York subway station entrance",
-          "speakerName": "News Anchor",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
               "role": "2026 killing in Brooklyn, New York",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2452,11 +2424,12 @@
           "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
           "layout": "full",
           "videoQuery": "Brooklyn subway platform exterior",
-          "speakerName": "News Anchor",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
               "role": "2026 killing in Brooklyn, New York",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2470,11 +2443,12 @@
           "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
           "layout": "full",
           "videoQuery": "Police tape New York transit",
-          "speakerName": "News Anchor",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
               "role": "2026 killing in Brooklyn, New York",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2516,10 +2490,8 @@
           "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Ukraine",
-          "canonicalTitle": "Ukraine",
-          "role": "Country in Eastern Europe",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Ukraine.svg/1280px-Flag_of_Ukraine.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Zelensky",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -2571,8 +2543,15 @@
           "subjects": [
             {
               "name": "Storm Shadow",
+              "canonicalTitle": "Storm Shadow",
               "role": "Franco-British cruise missile",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Prince William",
+              "canonicalTitle": "William, Prince of Wales",
+              "role": "Heir apparent to the British throne (born 1982",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "videoQuery": "Storm Shadow news footage",
@@ -2584,16 +2563,18 @@
           "id": "beat-2",
           "text": "It marks the Ukrainian president's first official audience with the Prince of Wales.",
           "layout": "full",
-          "speakerName": "Prince William",
+          "speakerName": "Storm Shadow",
           "speakerRole": "Heir apparent to the British throne (born 1982",
           "subjects": [
             {
               "name": "Storm Shadow",
+              "canonicalTitle": "Storm Shadow",
               "role": "Franco-British cruise missile",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             },
             {
               "name": "Prince William",
+              "canonicalTitle": "William, Prince of Wales",
               "role": "Heir apparent to the British throne (born 1982",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
@@ -2623,14 +2604,8 @@
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mindy_Kaling_at_WWD_Style_Awards_2026.jpg/330px-Mindy_Kaling_at_WWD_Style_Awards_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Mindy Kaling Reveals",
-          "role": "American actress, comedian, and writer (born",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mindy_Kaling_at_WWD_Style_Awards_2026.jpg/330px-Mindy_Kaling_at_WWD_Style_Awards_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "She Taking",
-          "role": "American visual artist (born 1973)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Alexandra_Grant_May_2014.jpg/330px-Alexandra_Grant_May_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Mindy Kaling",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -2653,13 +2628,12 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss.",
-          "speakerName": "Mindy Kaling Reveals",
+          "speakerName": "Mindy Kaling",
           "speakerRole": "American actress, comedian, and writer (born",
           "subjects": [
             {
-              "name": "Mindy Kaling Reveals",
-              "role": "American actress, comedian, and writer (born",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mindy_Kaling_at_WWD_Style_Awards_2026.jpg/330px-Mindy_Kaling_at_WWD_Style_Awards_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Mindy Kaling",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -2692,6 +2666,10 @@
           "name": "Mark Consuelos Reveal",
           "role": "American actor and talk show host (born 1971",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Son Michael",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -2721,6 +2699,11 @@
               "name": "Kelly Ripa",
               "role": "American actress and talk show host (born 19",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Mark Consuelos Reveal",
+              "role": "American actor and talk show host (born 1971",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -2809,6 +2792,14 @@
           "name": "Harry Potter",
           "role": "Series of fantasy novels by J. K. Rowling",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "White Lotus",
+          "role": ""
+        },
+        {
+          "name": "All-Star Season",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -2838,6 +2829,11 @@
               "name": "HBO Boss",
               "role": "American supernatural horror television seri",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Welcome_to_derrylogo.svg/330px-Welcome_to_derrylogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -2899,6 +2895,11 @@
               "name": "Prince Harry",
               "role": "British prince (born 1984)",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg/330px-Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Meghan Markle",
+              "role": "American member of the British royal family ",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg/330px-SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -2922,20 +2923,7 @@
       "pubDate": "Mon, 07 Dec 2026 17:14:27 GMT",
       "createdAt": "2026-12-07T17:16:19.644Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d63/live/99961960-f25c-11f1-96a0-edd3735fea89.jpg",
-      "subjects": [
-        {
-          "name": "Former South African",
-          "canonicalTitle": "White South Africans",
-          "role": "South African citizens of European ancestry",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Johannesburg",
-          "canonicalTitle": "Johannesburg",
-          "role": "Largest city in South Africa",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#SouthAfrica",
         "#Johannesburg",
@@ -2987,15 +2975,9 @@
           "text": "Former South African football star Mngomeni has been found murdered in Johannesburg.",
           "layout": "full",
           "videoQuery": "Johannesburg police crime scene tape",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Dramatic tabloid news visual featuring police tape stretched across a Johannesburg street with breaking news graphic.",
           "transition": "none",
           "sfx": "boom"
@@ -3005,15 +2987,9 @@
           "text": "His wife first raised the alarm after she was suddenly unable to reach him.",
           "layout": "full",
           "videoQuery": "South Africa police emergency response",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Flashing lights of emergency vehicles responding along a city road at dusk.",
           "transition": "none",
           "sfx": "none"
@@ -3023,15 +2999,9 @@
           "text": "Officers located his body following an urgent search across the city.",
           "layout": "full",
           "videoQuery": "Forensic investigators searching crime scene",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Former South African",
-              "role": "South African citizens of European ancestry",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Forensic team inspecting an urban area in South Africa under police lights.",
           "transition": "none",
           "sfx": "none"
@@ -3041,15 +3011,9 @@
           "text": "South African authorities have now launched a full homicide investigation into the killing.",
           "layout": "full",
           "videoQuery": "South African police headquarters Pretoria",
-          "speakerName": "News Anchor",
+          "speakerName": "",
           "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
+          "subjects": [],
           "visualPrompt": "Exterior view of South African law enforcement headquarters with official insignia.",
           "transition": "none",
           "sfx": "none"
@@ -3073,14 +3037,7 @@
       "pubDate": "Mon, 07 Dec 2026 16:34:55 GMT",
       "createdAt": "2026-12-07T17:16:29.993Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/593a/live/e8794b80-f21e-11f1-805c-8fbfca3a3de6.jpg",
-      "subjects": [
-        {
-          "name": "Norwich",
-          "canonicalTitle": "Norwich",
-          "role": "City and non-metropolitan district in Norfolk,",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -3123,15 +3080,9 @@
           "id": "beat-1",
           "text": "Norwich boss Clement to take medical leave from club.",
           "layout": "full",
-          "speakerName": "Norwich",
+          "speakerName": "",
           "speakerRole": "City and non-metropolitan district in Norfolk,",
-          "subjects": [
-            {
-              "name": "Norwich",
-              "role": "City and non-metropolitan district in Norfolk,",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "subjects": [],
           "videoQuery": "Norwich news footage",
           "visualPrompt": "News broadcast footage for Norwich boss Clement to take medical leave from club",
           "transition": "none",
@@ -3141,15 +3092,9 @@
           "id": "beat-2",
           "text": "Norwich City boss Philippe Clement will take a \"period of medical leave\" from his role as head coach, the Championship club have announced.",
           "layout": "full",
-          "speakerName": "Norwich",
+          "speakerName": "",
           "speakerRole": "City and non-metropolitan district in Norfolk,",
-          "subjects": [
-            {
-              "name": "Norwich",
-              "role": "City and non-metropolitan district in Norfolk,",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "subjects": [],
           "videoQuery": "norwich boss clement take news",
           "visualPrompt": "Direct news footage showing key figures in Norwich boss Clement to take medical leave from club",
           "transition": "none",
@@ -3180,12 +3125,6 @@
           "canonicalTitle": "White tiger",
           "role": "Tiger morph",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Online",
-          "canonicalTitle": "Online and offline",
-          "role": "Connected or disconnected state for equipment ",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/O2_Wireless_Box_V.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
@@ -3237,6 +3176,7 @@
           "subjects": [
             {
               "name": "White Tiger",
+              "canonicalTitle": "White tiger",
               "role": "Tiger morph",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
@@ -3266,11 +3206,6 @@
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Golden Globes",
-          "role": "Annual awards for film and TV productions",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
           "name": "Tom Cruise",
           "role": "American actor and film producer (born 1962)",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -3296,13 +3231,13 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’.",
-          "speakerName": "Golden Globes",
+          "speakerName": "Tom Cruise",
           "speakerRole": "Annual awards for film and TV productions",
           "subjects": [
             {
-              "name": "Golden Globes",
-              "role": "Annual awards for film and TV productions",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Tom Cruise",
+              "role": "American actor and film producer (born 1962)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -3330,6 +3265,14 @@
           "name": "Harry Potter",
           "role": "Series of fantasy novels by J. K. Rowling",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Marauders Adaptation",
+          "role": ""
+        },
+        {
+          "name": "Playing Voldemort",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -3359,6 +3302,10 @@
               "name": "Harry Potter",
               "role": "Series of fantasy novels by J. K. Rowling",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Marauders Adaptation",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -3383,7 +3330,20 @@
       "pubDate": "Mon, 7 Dec 2026 12:30:01 EST",
       "createdAt": "2026-12-07T17:35:55.276Z",
       "heroImageUrl": "",
-      "subjects": [],
+      "subjects": [
+        {
+          "name": "Jags",
+          "role": ""
+        },
+        {
+          "name": "Bills",
+          "role": ""
+        },
+        {
+          "name": "Bengals",
+          "role": ""
+        }
+      ],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -3403,9 +3363,18 @@
           "id": "beat-1",
           "layout": "full",
           "text": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Bengals?.",
-          "speakerName": "",
+          "speakerName": "Jags",
           "speakerRole": "ESPN Top News",
-          "subjects": [],
+          "subjects": [
+            {
+              "name": "Jags",
+              "role": ""
+            },
+            {
+              "name": "Bills",
+              "role": ""
+            }
+          ],
           "transition": "none",
           "sfx": "boom"
         },
@@ -3413,9 +3382,18 @@
           "id": "beat-2",
           "layout": "split",
           "text": "Were flaws exposed for Jacksonville, Buffalo and Cincinnati in their Week 13 losses? What now for all three teams in a tight race for the AFC's top seed?",
-          "speakerName": "",
+          "speakerName": "Jags",
           "speakerRole": "ESPN Top News",
-          "subjects": [],
+          "subjects": [
+            {
+              "name": "Jags",
+              "role": ""
+            },
+            {
+              "name": "Bills",
+              "role": ""
+            }
+          ],
           "transition": "none",
           "sfx": "none"
         }
@@ -3439,14 +3417,8 @@
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/330px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Justin Bieber Fans",
-          "role": "Canadian singer (born 1994)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/330px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Fighting Over SKYLRK",
-          "role": "Canadian singer (born 1994)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/330px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Justin Bieber",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -3469,13 +3441,12 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Justin Bieber Fans Roasted for Fighting Over SKYLRK Earbuds at Target.",
-          "speakerName": "Justin Bieber Fans",
+          "speakerName": "Justin Bieber",
           "speakerRole": "Canadian singer (born 1994)",
           "subjects": [
             {
-              "name": "Justin Bieber Fans",
-              "role": "Canadian singer (born 1994)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/330px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Justin Bieber",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -3544,16 +3515,14 @@
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e5a6/live/efe7a040-f261-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
-          "name": "White House",
-          "canonicalTitle": "White House",
-          "role": "Residence and workplace of the US president",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
           "name": "Trump DC",
           "canonicalTitle": "Old Post Office (Washington, D.C.)",
           "role": "Hotel in Washington, DC",
           "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Trump",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -3601,13 +3570,18 @@
           "id": "beat-1",
           "text": "White House uses $300m in settlement funds for Trump's DC projects, reports say.",
           "layout": "full",
-          "speakerName": "White House",
+          "speakerName": "Trump DC",
           "speakerRole": "Residence and workplace of the US president",
           "subjects": [
             {
-              "name": "White House",
-              "role": "Residence and workplace of the US president",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Trump DC",
+              "canonicalTitle": "Old Post Office (Washington, D.C.)",
+              "role": "Hotel in Washington, DC",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Trump",
+              "role": ""
             }
           ],
           "videoQuery": "White House news footage",
@@ -3623,14 +3597,14 @@
           "speakerRole": "Hotel in Washington, DC",
           "subjects": [
             {
-              "name": "White House",
-              "role": "Residence and workplace of the US president",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
               "name": "Trump DC",
+              "canonicalTitle": "Old Post Office (Washington, D.C.)",
               "role": "Hotel in Washington, DC",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Trump",
+              "role": ""
             }
           ],
           "videoQuery": "Trump DC news",
@@ -3658,18 +3632,7 @@
       "isTrending": false,
       "createdAt": "2026-12-07T19:09:18.914Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/Big_Brother_Mzansi%2C_Bazozwa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Mzansi Meets",
-          "role": "Season of television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/Big_Brother_Mzansi%2C_Bazozwa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "South Africa",
-          "role": "Country in Southern Africa",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_South_Africa.svg/330px-Flag_of_South_Africa.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -3690,96 +3653,15 @@
           "id": "beat-1",
           "layout": "full",
           "text": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotlight.",
-          "speakerName": "Mzansi Meets",
+          "speakerName": "",
           "speakerRole": "Season of television series",
-          "subjects": [
-            {
-              "name": "Mzansi Meets",
-              "role": "Season of television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/Big_Brother_Mzansi%2C_Bazozwa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "subjects": [],
           "transition": "none",
           "sfx": "boom"
         }
       ],
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d7773ea5ce",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "deep-brief",
-      "headline": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA",
-      "hookHeadline": "HUNNYBOY BRINGS MAIDEN HUNNYVERSE CONCERT TO ABLEKUMABY ",
-      "viralTitle": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA #shorts",
-      "summary": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA",
-      "sourceName": "Ghana News Agency",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTE1SHNqamZkMkFFZHEzY3RENGs2M3g5aXhzYVhjTUdmUEpFVExlNG5kRmJnNnM1T3ByZHBpbURvSjF1NXBuWk1NSHZZdUNOendYSDFqRHZyWVgxWC0xUFk0V2tNZkIwcUgtRGVlVWVweng2a1pvdlo3blRlMzQyeTAtWGNpQ0NLZndIN3lWOXBPODkwUERVZTZuUmVfdGY1?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:41:50 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T19:09:18.419Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Coat_of_arms_of_Ghana.svg/330px-Coat_of_arms_of_Ghana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "AblekumaBy Simon Asare",
-          "role": "MPs of the Fourth Republic of Ghana",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Coat_of_arms_of_Ghana.svg/330px-Coat_of_arms_of_Ghana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#HunnyverseConcert",
-        "#AblekumaBySimon",
-        "#Hunnyboy",
-        "#Hunnyverse"
-      ],
-      "youtubeDescription": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA\n\nHunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HunnyverseConcert #AblekumaBySimon #Hunnyboy #Hunnyverse",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA.",
-          "speakerName": "AblekumaBy Simon Asare",
-          "speakerRole": "MPs of the Fourth Republic of Ghana",
-          "subjects": [
-            {
-              "name": "AblekumaBy Simon Asare",
-              "role": "MPs of the Fourth Republic of Ghana",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Coat_of_arms_of_Ghana.svg/330px-Coat_of_arms_of_Ghana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "HunnyverseConcert",
-        "AblekumaBySimon",
-        "Hunnyboy",
-        "Hunnyverse"
-      ],
-      "updatedAt": "2026-12-07T19:43:49.673Z"
     },
     {
       "id": "wn_ee4c58cb39",
@@ -3798,14 +3680,13 @@
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png/330px-Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Bebe Cool Tribute",
-          "role": "Ugandan musician (born 1977)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png/330px-Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
           "name": "Jose Chameleone",
           "role": "Ugandan musician (1979–2026)",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Jose_Chameleone.webp/330px-Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Bebe Cool",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -3828,13 +3709,17 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Bebe Cool’s Tribute to Jose Chameleone.",
-          "speakerName": "Bebe Cool Tribute",
+          "speakerName": "Jose Chameleone",
           "speakerRole": "Ugandan musician (born 1977)",
           "subjects": [
             {
-              "name": "Bebe Cool Tribute",
-              "role": "Ugandan musician (born 1977)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png/330px-Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Jose Chameleone",
+              "role": "Ugandan musician (1979–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Jose_Chameleone.webp/330px-Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Bebe Cool",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -3861,14 +3746,8 @@
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Cropped_Photo_of_Kola_Oyewo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Kunle Afod Honoured",
-          "role": "Nigerian actor (1946–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Cropped_Photo_of_Kola_Oyewo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "In Osun State",
-          "role": "State of Nigeria",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Erin-ijesha-water-fall.jpg/330px-Erin-ijesha-water-fall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Kunle Afod",
+          "role": ""
         }
       ],
       "hashtags": [
@@ -3891,13 +3770,12 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Kunle Afod Honoured With Chieftaincy Title In Osun State.",
-          "speakerName": "Kunle Afod Honoured",
+          "speakerName": "Kunle Afod",
           "speakerRole": "Nigerian actor (1946–2026)",
           "subjects": [
             {
-              "name": "Kunle Afod Honoured",
-              "role": "Nigerian actor (1946–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Cropped_Photo_of_Kola_Oyewo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Kunle Afod",
+              "role": ""
             }
           ],
           "transition": "none",
@@ -3909,6 +3787,15 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_d7773ea5ce",
+      "headline": "Hunnyboy brings maiden Hunnyverse Concert to Ablekuma",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "reason": "No verified current video footage available for glued wire item.",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T20:05:00.486Z"
+    },
     {
       "id": "wn_6c80dd777c",
       "headline": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'",

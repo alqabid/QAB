@@ -14,6 +14,7 @@ import {
   tokens,
 } from "./lib/env.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
+import { writeEngineStatus } from "./lib/engine-status.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import {
   CATEGORY_META,
@@ -575,6 +576,18 @@ const EDGE_ENTITY_STOPWORDS = new Set([
   "watch", "live", "read", "more", "here", "what", "who", "where", "when", "will", "says",
   "said", "tells", "with", "from", "into", "about", "tries", "save", "his", "her", "free",
   "mother", "woman", "london", "deccan", "global", "invest", "page",
+  "in", "on", "at", "to", "by", "of", "as", "is", "are", "was", "were",
+  "former", "south", "north", "east", "west", "african", "american", "british",
+  "nigerian", "ghanaian", "kenyan", "ugandan", "honoured", "honored", "meets",
+  "tribute", "sets", "hits", "leads", "wins", "brings", "clears", "lauds", "urges",
+  "laments", "admonishes", "announces", "reveals", "shares", "scores", "drops",
+  "gifts", "fears", "calls", "warns", "slams", "takes", "makes", "becomes",
+  "state", "city", "county", "province", "region", "tour", "concert", "festival",
+  "premiere", "awards", "title", "fans", "star", "stars", "singer", "actor", "rapper",
+  "africa", "nigeria", "ghana", "kenya", "uganda", "johannesburg", "lagos", "accra",
+  "nairobi", "osun", "ablekuma", "mzansi",
+  "first", "last", "next", "second", "third", "golden", "globe", "globes", "nomination",
+  "nominations", "oscar", "oscars", "grammy", "grammys", "emmy", "emmys",
 ]);
 
 const TOPIC_STOPWORDS = new Set([
@@ -790,6 +803,14 @@ function extractRssImage(block) {
   return imgTag?.[1] || "";
 }
 
+export function cleanRssHeadline(raw = "") {
+  return String(raw || "")
+    .replace(/\s+/g, " ")
+    .replace(/(?:\s+|(?<=[a-z0-9]))By\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}(?:,\s*[A-Z]{2,8})?\s*$/, "")
+    .replace(/\s+[-|]\s*(?:GNA|NAN|AFP|Reuters|AP|BBC|CNN)\s*$/i, "")
+    .trim();
+}
+
 function parseFeedXml(xml, feedName, category) {
   const items = [];
   const matches = String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi);
@@ -801,7 +822,7 @@ function parseFeedXml(xml, feedName, category) {
     const newsBlock = extractXmlTag(block, "ht:news_item");
 
     if (newsBlock) {
-      const nt = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title"));
+      const nt = cleanRssHeadline(decodeHtml(extractXmlTag(newsBlock, "ht:news_item_title")));
       const nu = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_url"));
       const ns = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_source"));
       const np = decodeHtml(extractXmlTag(newsBlock, "ht:news_item_picture")) || extractRssImage(block);
@@ -838,6 +859,8 @@ function parseFeedXml(xml, feedName, category) {
         sourceName = rawTitle.slice(dashIdx + 3).trim();
       }
     }
+    headline = cleanRssHeadline(headline);
+    if (!headline || headline.length < 14) continue;
 
     const isGoogleLinkSoup =
       /<ol|<li|news\.google\.com\/rss\/articles|&nbsp;<font/i.test(rawDesc);
@@ -867,31 +890,35 @@ function parseFeedXml(xml, feedName, category) {
 }
 
 export function extractNamedEntities(text = "") {
-  const clean = String(text || "").replace(/['’]s\b/g, "");
+  const clean = String(cleanRssHeadline(text) || "").replace(/['’]s\b/g, " , ");
   const found = [];
   const seen = new Set();
 
-  // Multi-word Proper Nouns first (e.g. "Taylor Swift", "Kylian Mbappe", "White House")
+  const badInnerWordRe =
+    /^(?:she|he|they|we|you|over|under|with|from|into|about|for|and|the|this|that|record-setting|taking|fighting|reveals|performs|honoured|honored|according|campuses|murderer|chief|chieftaincy|breaking)$/i;
+
+  // Multi-word Proper Nouns first (e.g. "Taylor Swift", "Kunle Afod", "Bebe Cool", "Mindy Kaling")
   const multiRe = /\b([A-Z][a-zA-Z0-9-]{1,16}(?:\s+(?:de|van|von|al-|El|Mc|O')?[A-Z][a-zA-Z0-9-]{1,16}){1,2})\b/g;
   for (const m of clean.matchAll(multiRe)) {
-    const candidate = m[1].trim();
+    let words = m[1].trim().split(/\s+/);
+    while (words.length > 0 && EDGE_ENTITY_STOPWORDS.has(words[0].toLowerCase())) words.shift();
+    while (words.length > 0 && EDGE_ENTITY_STOPWORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+    if (words.length < 2) continue;
+    if (words.some((w) => badInnerWordRe.test(w))) continue;
+    const candidate = words.join(" ");
     if (NON_ENTITY_STOPWORDS.has(candidate)) continue;
-    const words = candidate.split(/\s+/);
-    const first = words[0]?.toLowerCase() || "";
-    const last = words[words.length - 1]?.toLowerCase() || "";
-    if (EDGE_ENTITY_STOPWORDS.has(first) || EDGE_ENTITY_STOPWORDS.has(last)) continue;
     const key = candidate.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     found.push(candidate);
   }
 
-  // Known acronyms / single capitalized power nouns if still fewer than 3
-  const singleRe = /\b([A-Z][a-zA-Z]{2,15}|NBA|NFL|UFC|FIFA|UEFA|NASA|NATO|UN|AI)\b/g;
-  for (const m of clean.matchAll(singleRe)) {
+  // Known leagues/orgs or notable single-word artists ONLY (never arbitrary Title-Case nouns)
+  const knownSingleRe =
+    /\b(Wizkid|Davido|Rema|Asake|Tyla|Tems|Usher|Drake|Kendrick|Beyonce|Rihanna|Madonna|Shakira|Ronaldo|Messi|Mbappe|Zelensky|Putin|Trump|Biden|Stonebwoy|Sarkodie|Hunnyboy|Reinna|AratheJay|NBA|NFL|UFC|FIFA|UEFA|NASA|NATO)\b/g;
+  for (const m of clean.matchAll(knownSingleRe)) {
     if (found.length >= 4) break;
     const candidate = m[1].trim();
-    if (NON_ENTITY_STOPWORDS.has(candidate) || EDGE_ENTITY_STOPWORDS.has(candidate.toLowerCase())) continue;
     const key = candidate.toLowerCase();
     if (Array.from(seen).some((s) => s.includes(key))) continue;
     seen.add(key);
@@ -999,10 +1026,27 @@ export function storyReferencesOldVideo(story = {}) {
 }
 
 const NON_PERSON_ROLE_RE =
-  /\b(film|movie|award|accolade|ceremony|album|song|single|television|series|company|corporation|city|country|state|club|team|league|stadium|building|university|organization|festival|event|tournament|software|game|video game|brand|product)\b/i;
+  /\b(film|movie|award|accolade|ceremony|album|song|single|television|series|company|corporation|city|country|state|capital|municipality|province|region|island|river|mountain|town|village|suburb|club|team|league|stadium|building|university|organization|festival|event|tournament|software|game|video game|brand|product)\b/i;
 
 const NON_PERSON_ENTITY_NAME_RE =
-  /^(the\s+)?(golden globe|golden globes|oscar|oscars|grammy|grammys|emmy|emmys|the odyssey|odyssey|super bowl|world cup|premier league|champions league|europa league|nations league|white house|supreme court|billboard|afrobeats|amapiano|nollywood|hollywood|united states|united kingdom|south africa|middle east|new york|los angeles|abu dhabi)$/i;
+  /\b(golden globe|golden globes|oscar|oscars|grammy|grammys|emmy|emmys|the odyssey|odyssey|super bowl|world cup|premier league|champions league|europa league|nations league|white house|supreme court|billboard|afrobeats|amapiano|nollywood|hollywood|united states|united kingdom|south africa|middle east|new york|los angeles|abu dhabi|johannesburg|lagos|accra|nairobi|nigeria|ghana|kenya|uganda|africa|ablekuma|osun state)\b/i;
+
+const TRAILING_VERB_OR_NOUN_STRIP_RE =
+  /\s+(?:Honoured|Honored|Tribute|Meets|Sets|Hits|Clears|Lauds|Urges|Brings|Scores|Reveals|Announces|Shares|Drops|Laments|Admonishes)$/i;
+
+const INVALID_PERSON_PREFIX_RE =
+  /^(?:Former|In|On|At|To|By|Of|As|Is|Are|Was|Were|South|North|East|West|African|Nigerian|Ghanaian|Kenyan|Ugandan|American|British|State|City|County|Mzansi|Ablekuma|Johannesburg|Lagos|Accra|Nairobi)\b/i;
+
+function sanitizePersonName(raw = "") {
+  let clean = String(raw || "")
+    .replace(/(?:\s+|(?<=[a-z]))By\s+[A-Z].*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  for (let i = 0; i < 2; i++) {
+    clean = clean.replace(TRAILING_VERB_OR_NOUN_STRIP_RE, "").trim();
+  }
+  return clean;
+}
 
 function normalizeMatchText(str = "") {
   return String(str || "")
@@ -1019,10 +1063,20 @@ function escapeRegExp(str = "") {
 }
 
 function isValidPersonCandidate(name = "", role = "") {
-  const clean = String(name || "").trim();
+  const clean = sanitizePersonName(name);
   if (!clean || clean.length < 3) return false;
+  if (/^(?:NBA|NFL|UFC|FIFA|UEFA|NASA|NATO|UN|AI|WRU|AFC|EU|UK|US|USA)$/i.test(clean)) return false;
   if (NON_ENTITY_STOPWORDS.has(clean)) return false;
   if (NON_PERSON_ENTITY_NAME_RE.test(clean)) return false;
+  if (INVALID_PERSON_PREFIX_RE.test(clean)) return false;
+  if (/(?:By\s+[A-Z]|[a-z]By[A-Z])/.test(String(name || ""))) return false;
+  const words = clean.split(/\s+/);
+  if (words.some((w) => /^(?:she|he|they|over|under|with|from|into|about|according|fighting|taking|record-setting|murderer|campuses|chieftaincy|tribute|naval|operations)$/i.test(w))) {
+    return false;
+  }
+  if (words.some((w, idx) => EDGE_ENTITY_STOPWORDS.has(w.toLowerCase()) && (idx === 0 || idx === words.length - 1))) {
+    return false;
+  }
   if (role && NON_PERSON_ROLE_RE.test(String(role))) return false;
   return true;
 }
@@ -1030,7 +1084,7 @@ function isValidPersonCandidate(name = "", role = "") {
 export function extractPrimaryPersonNames(story = {}, beat = null) {
   const seen = new Set();
   const addName = (target, name, role = "") => {
-    const clean = String(name || "").trim();
+    const clean = sanitizePersonName(name);
     if (!isValidPersonCandidate(clean, role)) return;
     const key = normalizeMatchText(clean);
     if (!key || seen.has(key)) return;
@@ -1041,13 +1095,17 @@ export function extractPrimaryPersonNames(story = {}, beat = null) {
   const storySubjects = Array.isArray(story?.subjects) ? story.subjects : [];
   const validStoryPersons = [];
   for (const s of storySubjects) {
-    if (s?.name && isValidPersonCandidate(s.name, s.role)) {
-      validStoryPersons.push(s.name.trim());
+    const cleaned = sanitizePersonName(s?.name || "");
+    if (cleaned && isValidPersonCandidate(cleaned, s.role)) {
+      validStoryPersons.push(cleaned);
     }
   }
-  if (validStoryPersons.length === 0 && story?.headline) {
+  if (story?.headline) {
     for (const n of extractNamedEntities(story.headline)) {
-      if (isValidPersonCandidate(n, "")) validStoryPersons.push(n);
+      const cleaned = sanitizePersonName(n);
+      if (cleaned && isValidPersonCandidate(cleaned, "") && !validStoryPersons.some((p) => normalizeMatchText(p) === normalizeMatchText(cleaned))) {
+        validStoryPersons.push(cleaned);
+      }
     }
   }
 
@@ -1112,7 +1170,7 @@ const NON_NEWS_VIDEO_TITLE_RE =
   /\b(official teaser|teaser trailer|teaser|movie clip|film clip|first look|sneak peek|behind the scenes|concept trailer|fan made|fan-made|ai concept|official music video|music video|official video|official audio|lyric video|visualizer|type beat|instrumental|fortnite|minecraft|roblox|gta|battle royale|item shop|pirate shop|skin|skins|reacts to|reaction|i tried|favorite meals|tier list|iceberg|rise and fall|what happened to|mukbang|asmr|unboxing|parody|spoof)\b/i;
 
 const TRUSTED_NEWS_INTERVIEW_RE =
-  /afp|reuters|associated press|france 24|euronews|sky news|bbc|60 minutes|cbs|nbc|abc|cnn|fox news|the sun|al jazeera|guardian|dw news|espn|itv|channel 4|global news|ctv|vanity fair|collider|entertainment tonight|e! news|variety|hollywood reporter|billboard|complex|rolling stone|gq|tmz|access hollywood|extra|people|genius|vladtv|breakfast club|channels television|arise news|enca|sabc/i;
+  /afp|reuters|associated press|france 24|euronews|sky news|bbc|60 minutes|cbs|nbc|abc|cnn|fox news|the sun|al jazeera|guardian|dw news|espn|itv|channel 4|global news|ctv|vanity fair|collider|entertainment tonight|e! news|variety|hollywood reporter|billboard|complex|rolling stone|gq|tmz|access hollywood|extra|people|genius|vladtv|breakfast club|channels television|arise news|enca|sabc|pulse nigeria|tvc news|hip tv|soundcity|legit tv|goldmyne|notjustok|joynews|tv3|utv ghana|adom tv|citinewsroom|ghpage|zionfelix|sammykay|gossips24|citizen tv|ntv kenya|ktn news|k24|newzroom afrika|timeslive|news24|supersport|s24 television|africanews|bbc news africa|bigapple|with chude|one king multimedia|theboyfromojo/i;
 
 export function isModernIncidentTitle(title = "", headline = "", { allowOlderReference = false } = {}) {
   const t = String(title || "");
@@ -1157,7 +1215,7 @@ export function scoreCandidateForBeat(candidate = {}, story = {}, beat = null, b
   }
   const channelStr = `${candidate?.uploader || ""} ${candidate?.channel || ""}`;
   const isTrusted = TRUSTED_NEWS_INTERVIEW_RE.test(channelStr);
-  const hasInterviewHint = /\b(interview|news|speaks|talks|reveals|reacts|statement|press|nominated|nomination|wins)\b/i.test(candTitle);
+  const hasInterviewHint = /\b(interview|news|speaks|talks|reveals|reacts|statement|press|nominated|nomination|wins|premiere|concert|live performance|honoured|honored|achieves|hits|breaks record|tribute)\b/i.test(candTitle);
 
   const storyPersons = extractPrimaryPersonNames(story, null);
   const beatPersons = extractPrimaryPersonNames(story, beat);
@@ -1225,7 +1283,7 @@ export function scoreCandidateTitleRelevance(title = "", story = {}, beatQuery =
   return { hits: res.hits, score: res.totalScore, entityMatch: res.entityMatch };
 }
 
-async function searchYouTubeRecentNews(query, { limit = 8, allowOlderReference = false } = {}) {
+async function searchYouTubeRecentNews(query, { limit = 8, allowOlderReference = false, filterFn = null } = {}) {
   const cleanQ = String(query || "").trim();
   if (!cleanQ) return [];
   const seen = new Set();
@@ -1240,27 +1298,30 @@ async function searchYouTubeRecentNews(query, { limit = 8, allowOlderReference =
     }
   };
 
+  const countValid = () =>
+    typeof filterFn === "function" ? combined.filter((r) => filterFn(r)).length : combined.length;
+
   // Tier A: TODAY (last 24 hours) native YouTube search filter
   const todayUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAhAB`;
   const todayRows = await queryYtDlpPlaylist(todayUrl, limit).catch(() => []);
   pushUnique(todayRows, "today");
 
-  // Tier B: THIS WEEK (last 7 days) if fewer than 3 Today candidates
-  if (combined.length < 3) {
+  // Tier B: THIS WEEK (last 7 days) if fewer than 3 valid candidates on Today
+  if (countValid() < 3) {
     const weekUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAxAB`;
     const weekRows = await queryYtDlpPlaylist(weekUrl, limit).catch(() => []);
     pushUnique(weekRows, "week");
   }
 
-  // Tier C: THIS MONTH (last 30 days) ONLY if still fewer than 2 candidates
-  if (combined.length < 2) {
+  // Tier C: THIS MONTH (last 30 days) if fewer than 2 valid candidates across Today + Week
+  if (countValid() < 2) {
     const monthUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIBBAB`;
     const monthRows = await queryYtDlpPlaylist(monthUrl, limit).catch(() => []);
     pushUnique(monthRows, "month");
   }
 
   // Undated fallback ONLY when the news story explicitly references an older/archival video
-  if (allowOlderReference && combined.length < 2) {
+  if (allowOlderReference && countValid() < 2) {
     const yrRows = await queryYtDlpPlaylist(`ytsearch6:${cleanQ}`, 6).catch(() => []);
     pushUnique(yrRows, "archive");
   }
@@ -1992,38 +2053,46 @@ export async function fetchBeatMatchedVideoClips({
               ? `${beatPerson} ${nonPersonWords.slice(0, 2).join(" ")} interview`
               : "",
             beatPerson ? `${beatPerson} news interview` : `${distinctivePhrase} news`,
+            beatPerson ? `${beatPerson} interview` : "",
           ]
             .map((q) => String(q || "").trim())
             .filter(Boolean)
         )
-      ).slice(0, bi === 0 ? 3 : 2);
+      ).slice(0, bi === 0 ? 4 : 2);
 
       const isSecondary = bi > 0 && clips.length > 0 && (clips[0].durationSec || 0) >= 18;
 
       for (const q of beatQueries) {
         if (beatClipMap[bi]) break;
-        const results = await searchYouTubeRecentNews(q, { limit: 8, allowOlderReference });
+        const candidateFilter = (r) => {
+          if (
+            !(r?.webpage_url || r?.url || r?.id) ||
+            r?.is_live ||
+            usedVideoIds.has(String(r.id || r.webpage_url || "")) ||
+            !isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) ||
+            (typeof r?.duration === "number" && (r.duration < 12 || r.duration > 1800))
+          ) {
+            return false;
+          }
+          const rel = scoreCandidateForBeat(r, story, b, q);
+          return isSecondary
+            ? rel.qualified && rel.personOk && rel.nonPersonHits >= 1 && rel.totalScore >= 20
+            : rel.qualified;
+        };
+        const results = await searchYouTubeRecentNews(q, {
+          limit: 8,
+          allowOlderReference,
+          filterFn: candidateFilter,
+        });
         console.log(
           `[WORLD-NEWS] Beat ${bi + 1} Tier 1 YT (${allowOlderReference ? "ref" : "today-first"}) "${q}" -> ${results.length} candidate(s)`
         );
         const ranked = results
-          .filter(
-            (r) =>
-              (r?.webpage_url || r?.url || r?.id) &&
-              !r?.is_live &&
-              !usedVideoIds.has(String(r.id || r.webpage_url || "")) &&
-              isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) &&
-              (typeof r?.duration !== "number" || (r.duration >= 12 && r.duration <= 1500))
-          )
+          .filter(candidateFilter)
           .map((r) => ({
             r,
             rel: scoreCandidateForBeat(r, story, b, q),
           }))
-          .filter(({ rel }) =>
-            isSecondary
-              ? rel.qualified && rel.personOk && rel.nonPersonHits >= 1 && rel.totalScore >= 20
-              : rel.qualified
-          )
           .sort((a, bItem) => {
             const chA = `${a.r.uploader || ""} ${a.r.channel || ""}`;
             const chB = `${bItem.r.uploader || ""} ${bItem.r.channel || ""}`;
@@ -2181,23 +2250,29 @@ async function fetchDirectConversationClip({
   const allowOlderReference = storyReferencesOldVideo(story);
   for (const q of queries) {
     if (candidates.length >= 4) break;
-    const rows = await searchYouTubeRecentNews(q, { limit: 8, allowOlderReference });
+    const directFilter = (r) =>
+      (r?.webpage_url || r?.url || r?.id) &&
+      !r?.is_live &&
+      !priorUsedVideoIds.has(String(r.id || r.webpage_url || "")) &&
+      isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) &&
+      typeof r?.duration === "number" &&
+      r.duration >= 20 &&
+      r.duration <= 420 &&
+      (() => {
+        const rel = scoreCandidateForBeat(r, story, null, q);
+        return rel.qualified && rel.personOk;
+      })();
+    const rows = await searchYouTubeRecentNews(q, {
+      limit: 8,
+      allowOlderReference,
+      filterFn: directFilter,
+    });
     const ranked = rows
-      .filter(
-        (r) =>
-          (r?.webpage_url || r?.url || r?.id) &&
-          !r?.is_live &&
-          !priorUsedVideoIds.has(String(r.id || r.webpage_url || "")) &&
-          isModernIncidentTitle(r.title, story.headline, { allowOlderReference }) &&
-          typeof r?.duration === "number" &&
-          r.duration >= 20 &&
-          r.duration <= 420
-      )
+      .filter(directFilter)
       .map((r) => ({
         r,
         rel: scoreCandidateForBeat(r, story, null, q),
       }))
-      .filter(({ rel }) => rel.qualified && rel.personOk)
       .sort((a, bItem) => {
         const bt = bItem.rel.isTrusted ? 4 : 0;
         const at = a.rel.isTrusted ? 4 : 0;
@@ -2363,6 +2438,7 @@ export async function publishWorldNews({
   requireRealVideo = true,
   isDemo = false,
   isDry = false,
+  archiveOnSkip = true,
 } = {}) {
   const db = readNewsDb({ activePublishId: newsId });
   let story = null;
@@ -2624,6 +2700,32 @@ export async function publishWorldNews({
       try {
         fs.rmSync(workDir, { recursive: true, force: true });
       } catch {}
+      if (archiveOnSkip && !isDry && Array.isArray(db.stories)) {
+        const remaining = db.stories.filter((s) => s.id !== story.id);
+        const nextHistory = [
+          {
+            id: story.id,
+            headline: story.headline,
+            category,
+            newsStyle: resolvedStyle,
+            status: "SKIPPED_NO_VIDEO",
+            reason: "No verified current video footage found on YouTube/Dailymotion.",
+            youtubeUrl: "",
+            finishedAt: new Date().toISOString(),
+          },
+          ...(db.history || []).filter((h) => h?.id && h.id !== story.id),
+        ];
+        writeNewsDb({ ...db, stories: remaining, history: nextHistory });
+        writeEngineStatus({
+          state: "healthy",
+          action: process.env.ACTION || "publish-news",
+          category: "skipped_no_video",
+          errorSummary: "",
+          diagnosis: `No verified current video footage found for "${story.headline}". Paste a YouTube clip URL or pick another story with live video coverage.`,
+          fixSummary: "",
+          userActionRequired: "",
+        });
+      }
       return { skippedNoVideo: true, storyId: story.id, headline: story.headline };
     }
 
@@ -2912,6 +3014,17 @@ export async function publishWorldNews({
       ...(db.history || []).filter((h) => h?.id && h.id !== story.id),
     ];
     writeNewsDb({ ...db, stories: remaining, history: nextHistory });
+    if (youtubeUrl) {
+      writeEngineStatus({
+        state: "healthy",
+        action: process.env.ACTION || "publish-news",
+        category: "published",
+        errorSummary: "",
+        diagnosis: "",
+        fixSummary: "",
+        userActionRequired: "",
+      });
+    }
     console.log(`[WORLD-NEWS] Archived "${story.headline}" (${finalStatus}, ${resolvedStyle}) and cleared from active desk.`);
 
     try {
@@ -3038,6 +3151,7 @@ export async function runWorldNewsAutopilot({
       requireRealVideo: !isDemo,
       isDemo,
       isDry,
+      archiveOnSkip: false,
     });
     if (res?.skippedNoVideo) {
       if (!isDemo && !isDry) {
