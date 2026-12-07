@@ -4,12 +4,12 @@ run-name: >-
 
 on:
   schedule:
-    # Auto-scouts every 6 hours and sends proposals for your confirmation
-    - cron: "0 */6 * * *"
+    # Auto-scouts & runs hands-free World News autopilot every 4 hours
+    - cron: "0 */4 * * *"
   workflow_dispatch:
     inputs:
       action:
-        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish, render-storyboard = render interactive storyboard, scout-news = scout worldwide breaking news, publish-news = render+upload approved news)"
+        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish, render-storyboard = render interactive storyboard, scout-news = scout worldwide breaking news, publish-news = render+upload approved news, autopilot-news = full hands-free breaking news autopilot)"
         required: true
         default: "propose"
         type: choice
@@ -20,6 +20,7 @@ on:
           - render-storyboard
           - scout-news
           - publish-news
+          - autopilot-news
           - dry-run
           - demo
       news_id:
@@ -32,6 +33,17 @@ on:
         required: false
         default: "all"
         type: string
+      news_style:
+        description: "News Short visual format (auto, tabloid-brief, split-broadcast, direct-clip, deep-brief)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - tabloid-brief
+          - split-broadcast
+          - direct-clip
+          - deep-brief
       storyboard_id:
         description: "Storyboard ID in _queue/storyboards.json (used with render-storyboard)"
         required: false
@@ -205,6 +217,8 @@ jobs:
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
+          NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
+          AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -232,9 +246,15 @@ jobs:
           ACTION="${{ inputs.action || 'propose' }}"
           echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | streamer=$TARGET_STREAMER | proposal_id=$PROPOSAL_ID"
           if [ "$ACTION" = "propose" ]; then
-            npm run propose 2>&1 | tee /tmp/qab-engine.log
             if [ "${{ github.event_name }}" = "schedule" ]; then
-              node scripts/world-news.mjs --scout --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
+              npm run propose 2>&1 | tee /tmp/qab-engine.log || true
+              if [ "$AUTO_PUBLISH_NEWS" != "false" ]; then
+                node scripts/world-news.mjs --autopilot --category=all --max-posts=1 --style="$NEWS_STYLE" 2>&1 | tee -a /tmp/qab-engine.log || true
+              else
+                node scripts/world-news.mjs --scout --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
+              fi
+            else
+              npm run propose 2>&1 | tee /tmp/qab-engine.log
             fi
           elif [ "$ACTION" = "publish-proposal" ]; then
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine.log
@@ -243,7 +263,9 @@ jobs:
           elif [ "$ACTION" = "scout-news" ]; then
             node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "publish-news" ]; then
-            node scripts/world-news.mjs --publish-id="$NEWS_ID" 2>&1 | tee /tmp/qab-engine.log
+            node scripts/world-news.mjs --publish-id="$NEWS_ID" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "autopilot-news" ]; then
+            node scripts/world-news.mjs --autopilot --category="$NEWS_CATEGORY" --max-posts=1 --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -290,6 +312,8 @@ jobs:
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
+          NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
+          AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -325,7 +349,9 @@ jobs:
           elif [ "$ACTION" = "scout-news" ]; then
             node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "publish-news" ]; then
-            node scripts/world-news.mjs --publish-id="$NEWS_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
+            node scripts/world-news.mjs --publish-id="$NEWS_ID" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "autopilot-news" ]; then
+            node scripts/world-news.mjs --autopilot --category="$NEWS_CATEGORY" --max-posts=1 --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -371,6 +397,8 @@ jobs:
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
+          NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
+          AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}

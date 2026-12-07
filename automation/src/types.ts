@@ -379,6 +379,8 @@ export type StoryboardJobProps = {
 
 export type WorldNewsCategory = "world" | "sports" | "entertainment" | "politics" | "tech";
 
+export type NewsStyle = "tabloid-brief" | "split-broadcast" | "direct-clip" | "deep-brief";
+
 export type NewsSubject = {
   name: string;
   role?: string;
@@ -391,6 +393,8 @@ export type NewsBeat = {
   text: string;
   layout?: "full" | "split";
   visualPrompt?: string;
+  videoQuery?: string;
+  keepOriginalAudio?: boolean;
   bgImageSrc?: string;
   bgVideoSrc?: string;
   bgVideoStartFrame?: number;
@@ -414,6 +418,7 @@ export type NewsBeat = {
 export type WorldNewsJobProps = {
   projectId: string;
   category: WorldNewsCategory;
+  newsStyle?: NewsStyle;
   headline: string;
   kicker?: string;
   sourceName: string;

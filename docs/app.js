@@ -114,6 +114,7 @@ const state = {
   proposals: [],
   calendarRows: [],
   newsStories: [],
+  newsStyle: "tabloid-brief",
   newsHistory: [],
   newsCategory: "all",
   isScanningNews: false,
@@ -3219,6 +3220,7 @@ async function handleApproveNewsStory(storyId, card) {
       action: "publish-news",
       news_id: current.id,
       news_category: current.category || "world",
+      news_style: state.newsStyle || "tabloid-brief",
     });
 
     if (ok) {
@@ -3273,6 +3275,44 @@ async function handleDismissNewsStory(storyId) {
     showToast("Story dismissed and cleared.", "info");
   } catch (err) {
     showToast(`Dismiss notice: ${err.message}`, "error");
+  }
+}
+
+async function handleRunNewsAutopilot(e) {
+  if (!requireAuth()) return;
+  const btn = e?.currentTarget;
+  if (btn) btn.disabled = true;
+  try {
+    const selectedStyle = state.newsStyle || "tabloid-brief";
+    const ok = await triggerWorkflow({
+      action: "autopilot-news",
+      news_category: state.newsCategory || "all",
+      news_style: selectedStyle,
+    });
+    if (ok) {
+      addActiveTrack({
+        id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        action: "autopilot-news",
+        format: "news",
+        title: `News Autopilot (${selectedStyle})`,
+        streamerName: (state.newsCategory || "all").toUpperCase(),
+        proposalId: "",
+        dispatchedAtMs: Date.now(),
+        matchedRunId: null,
+        status: "dispatching",
+        youtubeUrl: "",
+        completedAtMs: null,
+      });
+      navigateTo("tracker");
+      renderTracker();
+      updateLiveClocks();
+      showToast("Hands-free News Autopilot dispatched!", "success");
+      setTimeout(refreshAll, 2500);
+    }
+  } catch (err) {
+    showToast(`Autopilot launch failed: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -3982,6 +4022,16 @@ async function handleFullReset(triggerBtn) {
       btn.disabled = false;
     }
   });
+
+  const newsStyleEl = document.getElementById("newsStyleSelect");
+  if (newsStyleEl) {
+    newsStyleEl.value = state.newsStyle || "tabloid-brief";
+    newsStyleEl.addEventListener("change", () => {
+      state.newsStyle = newsStyleEl.value || "tabloid-brief";
+    });
+  }
+
+  document.getElementById("newsAutopilotBtn")?.addEventListener("click", handleRunNewsAutopilot);
 
   document.getElementById("newsScanLiveBtn")?.addEventListener("click", handleScanLiveNews);
 

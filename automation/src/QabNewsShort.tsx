@@ -25,6 +25,7 @@ import { loadBrandFonts } from "./fonts";
 import type {
   CaptionPage,
   NewsBeat,
+  NewsStyle,
   StoryboardTransition,
   WorldNewsCategory,
   WorldNewsJobProps,
@@ -147,6 +148,9 @@ const NewsCaptionsOverlay: React.FC<{
           gap: "4px 12px",
           maxWidth: 920,
           textAlign: "center",
+          backgroundColor: "rgba(10, 12, 18, 0.72)",
+          padding: "8px 20px",
+          borderRadius: 10,
         }}
       >
         {activePage.words.map((w, idx) => {
@@ -174,6 +178,167 @@ const NewsCaptionsOverlay: React.FC<{
             </span>
           );
         })}
+      </div>
+    </div>
+  );
+};
+
+const TabloidIntroOverlay: React.FC<{
+  headline: string;
+  frame: number;
+}> = ({ headline, frame }) => {
+  if (frame >= 66) return null;
+
+  const opacity = interpolate(frame, [0, 5, 52, 66], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = interpolate(frame, [0, 66], [0.97, 1.015], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "rgba(8, 10, 14, 0.34)",
+        opacity,
+        zIndex: 28,
+        pointerEvents: "none",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0 64px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          maxWidth: 920,
+          gap: 18,
+          transform: `scale(${scale.toFixed(4)})`,
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontWeight: 900,
+              fontSize: 42,
+              lineHeight: 1,
+              letterSpacing: "-0.04em",
+              color: "#FFFFFF",
+              textShadow: "0 4px 18px rgba(0, 0, 0, 0.78)",
+            }}
+          >
+            QAB
+          </span>
+          <span
+            style={{
+              backgroundColor: "#E11D2E",
+              color: "#FFFFFF",
+              padding: "6px 14px",
+              borderRadius: 3,
+              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontWeight: 900,
+              fontSize: 34,
+              lineHeight: 1,
+              letterSpacing: "0.02em",
+              boxShadow: "0 6px 20px rgba(0, 0, 0, 0.45)",
+            }}
+          >
+            NEWS
+          </span>
+        </div>
+
+        <div
+          style={{
+            width: 340,
+            height: 7,
+            backgroundColor: "#E11D2E",
+            borderRadius: 2,
+            boxShadow: "0 4px 16px rgba(225, 29, 46, 0.5)",
+          }}
+        />
+
+        <div
+          style={{
+            fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
+            fontWeight: 400,
+            fontSize: 60,
+            lineHeight: 1.07,
+            letterSpacing: "0.012em",
+            textTransform: "uppercase",
+            color: "#FFFFFF",
+            textShadow: "0 8px 30px rgba(0, 0, 0, 0.92)",
+          }}
+        >
+          {headline}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const DirectClipHeadlineOverlay: React.FC<{
+  headline: string;
+  frame: number;
+}> = ({ headline, frame }) => {
+  if (frame >= 78) return null;
+
+  const opacity = interpolate(frame, [0, 5, 64, 78], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 56,
+        right: 56,
+        bottom: 390,
+        zIndex: 28,
+        pointerEvents: "none",
+        display: "flex",
+        justifyContent: "center",
+        opacity,
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#FFFFFF",
+          color: "#111318",
+          padding: "20px 28px",
+          borderRadius: 4,
+          maxWidth: 920,
+          textAlign: "center",
+          boxShadow: "0 14px 40px rgba(0, 0, 0, 0.55)",
+          borderTop: "6px solid #E11D2E",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: "'Montserrat', 'Inter', sans-serif",
+            fontWeight: 900,
+            fontSize: 38,
+            lineHeight: 1.14,
+            letterSpacing: "-0.015em",
+            textTransform: "uppercase",
+            color: "#111318",
+          }}
+        >
+          {headline}
+        </div>
       </div>
     </div>
   );
@@ -271,7 +436,8 @@ const NewsBeatView: React.FC<{
   headline: string;
   category: WorldNewsCategory;
   sourceName: string;
-}> = ({ beat, beatIndex, headline, category, sourceName }) => {
+  newsStyle: NewsStyle;
+}> = ({ beat, beatIndex, headline, category, sourceName, newsStyle }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = Math.max(42, Math.round(beat.durationInFrames || 90));
@@ -280,6 +446,7 @@ const NewsBeatView: React.FC<{
   const videoSrc = resolveMedia(beat.bgVideoSrc);
   const secondaryVideoSrc = resolveMedia(beat.secondaryVideoSrc);
   const audioSrc = resolveMedia(beat.audioSrc);
+  const keepOriginal = Boolean(beat.keepOriginalAudio);
 
   const isSplit = beat.layout === "split" && Boolean(videoSrc) && Boolean(secondaryVideoSrc);
   const driftScale = interpolate(frame, [0, dur], [1.0, isSplit ? 1.032 : 1.04], {
@@ -289,7 +456,8 @@ const NewsBeatView: React.FC<{
   const displayName = beat.speakerName || beat.subjects?.[0]?.name || "";
   const displayRole = beat.speakerRole || beat.subjects?.[0]?.role || "";
   const lowerThirdStart = beatIndex === 0 ? 46 : 6;
-  const showLowerThird = Boolean(displayName) && frame >= lowerThirdStart;
+  const showLowerThird =
+    newsStyle !== "tabloid-brief" && Boolean(displayName) && frame >= lowerThirdStart;
   const ltSpring = spring({
     frame: Math.max(0, frame - lowerThirdStart),
     fps,
@@ -340,7 +508,8 @@ const NewsBeatView: React.FC<{
               <OffthreadVideo
                 src={videoSrc!}
                 startFrom={Math.max(0, Math.round(beat.bgVideoStartFrame || 0))}
-                muted
+                muted={!keepOriginal}
+                volume={keepOriginal ? 1.0 : 0}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </AbsoluteFill>
@@ -377,7 +546,8 @@ const NewsBeatView: React.FC<{
           <OffthreadVideo
             src={videoSrc}
             startFrom={Math.max(0, Math.round(beat.bgVideoStartFrame || 0))}
-            muted
+            muted={!keepOriginal}
+            volume={keepOriginal ? 1.0 : 0}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         </AbsoluteFill>
@@ -441,8 +611,16 @@ const NewsBeatView: React.FC<{
         }}
       />
 
-      {/* Opening 1.6s Architectural Grid Title Card (Beat 0 only) */}
-      {beatIndex === 0 ? <OpeningTitleGridOverlay headline={headline} frame={frame} /> : null}
+      {/* Opening Card Overlay (Beat 0 only, per newsStyle) */}
+      {beatIndex === 0 ? (
+        newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
+          <TabloidIntroOverlay headline={headline} frame={frame} />
+        ) : newsStyle === "direct-clip" ? (
+          <DirectClipHeadlineOverlay headline={headline} frame={frame} />
+        ) : (
+          <OpeningTitleGridOverlay headline={headline} frame={frame} />
+        )
+      ) : null}
 
       {/* Minimalist Unboxed Sky-Style Lower-Third Nameplate */}
       {showLowerThird ? (
@@ -505,8 +683,9 @@ const NewsBeatView: React.FC<{
         <div
           style={{
             position: "absolute",
-            bottom: 126,
-            right: 44,
+            ...(newsStyle === "tabloid-brief" || newsStyle === "deep-brief"
+              ? { top: 78, right: 44 }
+              : { bottom: 126, right: 44 }),
             zIndex: 26,
             pointerEvents: "none",
             fontFamily: "'JetBrains Mono', monospace",
@@ -514,24 +693,28 @@ const NewsBeatView: React.FC<{
             fontSize: 14,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "rgba(255, 255, 255, 0.64)",
+            color: "rgba(255, 255, 255, 0.72)",
             textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
           }}
         >
-          SOURCE · {creditText}
+          {newsStyle === "tabloid-brief" || newsStyle === "deep-brief"
+            ? creditText
+            : `SOURCE · ${creditText}`}
         </div>
       ) : null}
 
-      {/* Clean Compact Broadcast Captions */}
-      <NewsCaptionsOverlay
-        pages={fallbackCaptions}
-        frame={frame}
-        fps={fps}
-        accentColor={theme.accent}
-      />
+      {/* Clean Compact Broadcast Captions (hidden during opening tabloid splash) */}
+      {!(beatIndex === 0 && (newsStyle === "tabloid-brief" || newsStyle === "deep-brief") && frame < 52) ? (
+        <NewsCaptionsOverlay
+          pages={fallbackCaptions}
+          frame={frame}
+          fps={fps}
+          accentColor={theme.accent}
+        />
+      ) : null}
 
-      {/* Synchronized Narration Audio */}
-      {audioSrc ? <Audio src={audioSrc} volume={1.0} /> : null}
+      {/* Synchronized Narration Audio (suppressed when direct clip keeps original audio) */}
+      {audioSrc && !keepOriginal ? <Audio src={audioSrc} volume={1.0} /> : null}
 
       {/* Subtle Cut SFX */}
       {beat.sfx && beat.sfx !== "none" ? (
@@ -596,6 +779,7 @@ function renderNewsTransitionEl(
 
 export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   category = "world",
+  newsStyle = "tabloid-brief",
   headline = "Breaking Global News",
   sourceName = "QAB News Desk",
   beats = [],
@@ -604,10 +788,16 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   durationInFrames,
 }) => {
   loadBrandFonts();
+  const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const theme = CATEGORY_THEME[category] || CATEGORY_THEME.world;
   const resolvedMusicSrc = resolveMedia(musicSrc);
   const totalFrames = durationInFrames || computeNewsTotalFrames(beats);
+  const hasDirectAudio =
+    newsStyle === "direct-clip" || beats.some((b) => Boolean(b.keepOriginalAudio));
+  const effectiveMusicVolume = hasDirectAudio ? 0 : musicBaseVolume;
+  const showTabloidBug =
+    (newsStyle === "tabloid-brief" || newsStyle === "deep-brief") && frame >= 54;
 
   return (
     <AbsoluteFill style={{ backgroundColor: STUDIO_CANVAS }}>
@@ -626,6 +816,7 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
                   headline={headline}
                   category={category}
                   sourceName={sourceName}
+                  newsStyle={newsStyle}
                 />
               </TransitionSeries.Sequence>
 
@@ -637,86 +828,176 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
         })}
       </TransitionSeries>
 
-      {/* Minimal Top-Left Broadcast Bug */}
-      <div
-        style={{
-          position: "absolute",
-          top: 74,
-          left: 44,
-          zIndex: 40,
-          pointerEvents: "none",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: 6,
-        }}
-      >
+      {/* Corner Broadcast Bug per News Style */}
+      {newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
+        showTabloidBug ? (
+          <div
+            style={{
+              position: "absolute",
+              top: 74,
+              left: 44,
+              zIndex: 40,
+              pointerEvents: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Montserrat', 'Inter', sans-serif",
+                fontWeight: 900,
+                fontSize: 30,
+                lineHeight: 1,
+                letterSpacing: "-0.04em",
+                color: "#FFFFFF",
+                textShadow: "0 3px 14px rgba(0, 0, 0, 0.78)",
+              }}
+            >
+              QAB
+            </span>
+            <span
+              style={{
+                backgroundColor: "#E11D2E",
+                color: "#FFFFFF",
+                padding: "4px 10px",
+                borderRadius: 2,
+                fontFamily: "'Montserrat', 'Inter', sans-serif",
+                fontWeight: 900,
+                fontSize: 24,
+                lineHeight: 1,
+                letterSpacing: "0.02em",
+                boxShadow: "0 3px 12px rgba(0, 0, 0, 0.42)",
+              }}
+            >
+              NEWS
+            </span>
+          </div>
+        ) : null
+      ) : newsStyle === "direct-clip" ? (
         <div
           style={{
+            position: "absolute",
+            top: 74,
+            right: 44,
+            zIndex: 40,
+            pointerEvents: "none",
             display: "inline-flex",
             alignItems: "center",
-            gap: 8,
+            gap: 6,
           }}
         >
           <span
             style={{
               fontFamily: "'Montserrat', 'Inter', sans-serif",
               fontWeight: 900,
-              fontSize: 32,
+              fontSize: 28,
               lineHeight: 1,
               letterSpacing: "-0.04em",
               color: "#FFFFFF",
-              textShadow: "0 3px 14px rgba(0, 0, 0, 0.72)",
+              textShadow: "0 3px 14px rgba(0, 0, 0, 0.78)",
             }}
           >
-            qab
+            QAB
           </span>
           <span
             style={{
-              backgroundColor: "#FFFFFF",
-              color: "#111318",
-              padding: "3px 10px 4px",
+              backgroundColor: "#E11D2E",
+              color: "#FFFFFF",
+              padding: "4px 9px",
               borderRadius: 2,
               fontFamily: "'Montserrat', 'Inter', sans-serif",
-              fontWeight: 800,
-              fontSize: 28,
+              fontWeight: 900,
+              fontSize: 22,
               lineHeight: 1,
-              letterSpacing: "-0.02em",
-              boxShadow: "0 3px 12px rgba(0, 0, 0, 0.35)",
+              letterSpacing: "0.02em",
+              boxShadow: "0 3px 12px rgba(0, 0, 0, 0.42)",
             }}
           >
-            news
+            NEWS
           </span>
         </div>
-
+      ) : (
         <div
           style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontWeight: 700,
-            fontSize: 14,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "rgba(255, 255, 255, 0.82)",
-            textShadow: "0 2px 10px rgba(0, 0, 0, 0.85)",
+            position: "absolute",
+            top: 74,
+            left: 44,
+            zIndex: 40,
+            pointerEvents: "none",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: 6,
           }}
         >
-          {theme.label}
-        </div>
-      </div>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Montserrat', 'Inter', sans-serif",
+                fontWeight: 900,
+                fontSize: 32,
+                lineHeight: 1,
+                letterSpacing: "-0.04em",
+                color: "#FFFFFF",
+                textShadow: "0 3px 14px rgba(0, 0, 0, 0.72)",
+              }}
+            >
+              qab
+            </span>
+            <span
+              style={{
+                backgroundColor: "#FFFFFF",
+                color: "#111318",
+                padding: "3px 10px 4px",
+                borderRadius: 2,
+                fontFamily: "'Montserrat', 'Inter', sans-serif",
+                fontWeight: 800,
+                fontSize: 28,
+                lineHeight: 1,
+                letterSpacing: "-0.02em",
+                boxShadow: "0 3px 12px rgba(0, 0, 0, 0.35)",
+              }}
+            >
+              news
+            </span>
+          </div>
 
-      {resolvedMusicSrc ? (
+          <div
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 14,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "rgba(255, 255, 255, 0.82)",
+              textShadow: "0 2px 10px rgba(0, 0, 0, 0.85)",
+            }}
+          >
+            {theme.label}
+          </div>
+        </div>
+      )}
+
+      {resolvedMusicSrc && effectiveMusicVolume > 0 ? (
         <Audio
           src={resolvedMusicSrc}
           loop
           volume={(f) => {
             const fadeOutStart = Math.max(0, totalFrames - 18);
             if (f >= fadeOutStart) {
-              return interpolate(f, [fadeOutStart, totalFrames], [musicBaseVolume, 0], {
+              return interpolate(f, [fadeOutStart, totalFrames], [effectiveMusicVolume, 0], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               });
             }
-            return musicBaseVolume;
+            return effectiveMusicVolume;
           }}
         />
       ) : null}

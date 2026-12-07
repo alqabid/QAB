@@ -619,8 +619,18 @@
                 Breaking stories across World, Sports, Entertainment &amp; Politics — with named subject photos, addictive scripts &amp; trending viral hashtags.
               </p>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap">
-              <button id="newsScanLiveBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+              <select id="newsStyleSelect" class="sb-pill-select" title="Choose News Video Style">
+                <option value="tabloid-brief" selected>Style: Tabloid Brief (Sun #1)</option>
+                <option value="auto">Style: Auto Mix</option>
+                <option value="direct-clip">Style: Direct Clip</option>
+                <option value="split-broadcast">Style: Split Broadcast</option>
+                <option value="deep-brief">Style: Deep Brief</option>
+              </select>
+              <button id="newsAutopilotBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
+                Run Autopilot Now
+              </button>
+              <button id="newsScanLiveBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
                 Scan Live News
               </button>
               <button id="newsCloudScoutBtn" type="button" class="pill-btn pill-outline" style="padding:9px 15px; font-size:12.5px">
@@ -792,6 +802,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=19"></script>
+    <script src="app.js?v=20"></script>
   </body>
 </html>

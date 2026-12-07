@@ -22,7 +22,7 @@ import {
   normalizeNewsCategory,
 } from "./lib/viral-meta.mjs";
 import { transcribeClip } from "./transcribe.mjs";
-import { downloadNewsVideoClip, queryYtDlpPlaylist } from "./scout.mjs";
+import { downloadClipToPath, downloadNewsVideoClip, queryYtDlpPlaylist } from "./scout.mjs";
 import { buildCaptionPages } from "./direct.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
@@ -439,13 +439,63 @@ export async function resolveWikipediaPortrait(entityName) {
   }
 }
 
+const GENERIC_NEWS_STOPWORDS = new Set([
+  "news", "clip", "clips", "video", "footage", "interview", "press", "conference",
+  "live", "watch", "report", "reports", "today", "breaking", "official", "speech",
+  "remarks", "statement", "world", "politics", "sports", "entertainment", "tech",
+  "calls", "says", "said", "tells", "over", "with", "from", "about", "that", "this",
+  "will", "have", "been", "after", "before", "amid", "into", "more", "peer", "cover",
+  "under", "their", "would", "could", "should", "update", "story", "latest",
+]);
+
+export function extractDistinctiveTopicWords(text = "") {
+  const tokensList = String(text || "")
+    .toLowerCase()
+    .replace(/['’]s\b/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 4 && !GENERIC_NEWS_STOPWORDS.has(w));
+  return Array.from(new Set(tokensList));
+}
+
+export function scoreCandidateTitleRelevance(title = "", story = {}, beatQuery = "") {
+  const candTitle = String(title || "").toLowerCase();
+  if (!candTitle) return { hits: 0, score: 0 };
+  const subjectNames = (story?.subjects || []).map((s) => s?.name || "").join(" ");
+  const keywords = extractDistinctiveTopicWords(
+    `${beatQuery || ""} ${story?.headline || ""} ${subjectNames}`
+  );
+  if (keywords.length === 0) return { hits: 1, score: 1 };
+
+  let hits = 0;
+  for (const kw of keywords) {
+    if (candTitle.includes(kw)) hits++;
+  }
+  return { hits, score: hits * 4 };
+}
+
+const VALID_NEWS_STYLES = new Set([
+  "tabloid-brief",
+  "split-broadcast",
+  "direct-clip",
+  "deep-brief",
+]);
+
+export function normalizeNewsStyle(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  return VALID_NEWS_STYLES.has(s) ? s : "tabloid-brief";
+}
+
 export async function generateAddictiveNewsScript({
   headline,
   summary,
   sourceName,
   category,
   subjects = [],
+  newsStyle = "tabloid-brief",
 }) {
+  const resolvedStyle = normalizeNewsStyle(newsStyle);
   const catMeta = CATEGORY_META[normalizeNewsCategory(category)] || CATEGORY_META.world;
   const subjectNames = subjects.map((s) => s.name).filter(Boolean);
   const viralMeta = buildViralHashtagsAndTags({
@@ -456,6 +506,14 @@ export async function generateAddictiveNewsScript({
 
   const cleanHeadline = String(headline || "Breaking Global Story").trim();
   const cleanSummary = String(summary || "").trim();
+  const headKeywords = cleanHeadline
+    .replace(/[^\w\s-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3)
+    .slice(0, 5)
+    .join(" ");
+  const distinctiveWords = extractDistinctiveTopicWords(`${cleanHeadline} ${subjectNames.join(" ")}`);
+  const distinctivePhrase = distinctiveWords.slice(0, 4).join(" ") || headKeywords;
   const useSummary =
     cleanSummary.length > 24 && !isSimilarHeadline(cleanHeadline, cleanSummary);
   const rawFallbackBeats = [
@@ -466,6 +524,7 @@ export async function generateAddictiveNewsScript({
       speakerName: subjects[0]?.name || "",
       speakerRole: subjects[0]?.role || sourceName || "",
       subjects: subjects.slice(0, 1).map((s) => ({ name: s.name, role: s.role, imageUrl: s.imageUrl })),
+      videoQuery: `${subjectNames[0] || distinctivePhrase} news footage`,
       visualPrompt: `News broadcast footage for ${cleanHeadline}`,
       transition: "none",
       sfx: "boom",
@@ -475,10 +534,11 @@ export async function generateAddictiveNewsScript({
           {
             id: "beat-2",
             text: cleanSummary.slice(0, 185),
-            layout: "split",
+            layout: resolvedStyle === "tabloid-brief" ? "full" : "split",
             speakerName: subjects[1]?.name || subjects[0]?.name || "",
             speakerRole: subjects[1]?.role || subjects[0]?.role || sourceName || "",
             subjects: subjects.slice(0, 2).map((s) => ({ name: s.name, role: s.role, imageUrl: s.imageUrl })),
+            videoQuery: `${subjectNames[1] || distinctivePhrase} news`,
             visualPrompt: `Direct news footage showing key figures in ${cleanHeadline}`,
             transition: "none",
             sfx: "none",
@@ -488,13 +548,16 @@ export async function generateAddictiveNewsScript({
   ];
   const fallbackBeats = sanitizeNewsBeats(rawFallbackBeats, cleanHeadline, sourceName);
 
-  const defaultVideoQueries = [
-    ...(subjectNames[0] ? [`${subjectNames[0]} interview speech news`] : []),
-    `${cleanHeadline.replace(/[^\w\s-]/g, " ").split(/\s+/).slice(0, 5).join(" ")} news clip`,
-    ...(subjectNames[1] ? [`${subjectNames[1]} news interview`] : []),
-  ].slice(0, 3);
+  const defaultVideoQueries = Array.from(
+    new Set([
+      ...(subjectNames[0] ? [`${subjectNames[0]} interview speech news`] : []),
+      `${headKeywords} news clip`,
+      ...(subjectNames[1] ? [`${subjectNames[1]} news interview`] : []),
+    ])
+  ).slice(0, 4);
 
   const fallback = {
+    newsStyle: resolvedStyle,
     hookHeadline: cleanHeadline.toUpperCase().slice(0, 56),
     viralTitle: `${cleanHeadline.slice(0, 82)} #shorts`,
     summary: cleanSummary || cleanHeadline,
@@ -517,17 +580,20 @@ export async function generateAddictiveNewsScript({
     subjects.length > 0
       ? subjects.map((s) => `${s.name}${s.role ? ` (${s.role})` : ""}`).join(", ")
       : "Key public figures mentioned in headline";
+  const beatRangeHint = resolvedStyle === "deep-brief" ? "4 to 6" : "3 to 5";
+  const maxBeats = resolvedStyle === "deep-brief" ? 6 : 5;
 
-  const systemPrompt = `You are a concise, high-impact broadcast news producer (Sky News / BBC Reels Shorts style) for QAB (@qabid1).
-Write a straightforward, punchy 18-30 second news Short based ONLY on verified facts provided.
+  const systemPrompt = `You are a concise, high-impact broadcast news producer (The Sun / Sky News Shorts style) for QAB (@qabid1).
+Write a straightforward, punchy ${resolvedStyle === "deep-brief" ? "35-55" : "20-38"} second news Short based ONLY on verified facts provided.
 STRICT RULES:
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT right away. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
-2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3 = concrete impact, counter-reaction, or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with empty clichés ("only time will tell", "everyone is watching", "reminds us all", "comment below").
-3. Use 3 to 4 tight spoken beats (10-17 words each). Map exact speakerName/speakerRole/subjectNames onto each beat so clean lower-third nameplates match the person shown.
-4. Provide 2-3 specific YouTube video search queries ("videoQueries") to pull real footage of the people in question and the event (e.g. "Avram Glazer interview", "Manchester United Carrington protest").
-5. Return strict JSON ONLY with keys: hookHeadline, viralTitle (<= 90 chars ending with #shorts), summary (1 crisp factual sentence), hashtags (8-12 viral hashtags array), videoQueries (string[]), beats (array of { id, text, layout: "full"|"split", speakerName: string, speakerRole: string, subjectNames: string[], visualPrompt }).`;
+2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact, counter-reaction, or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with empty clichés ("only time will tell", "everyone is watching", "reminds us all", "comment below").
+3. Use ${beatRangeHint} tight spoken beats (10-17 words each). Map exact speakerName/speakerRole/subjectNames onto each beat.
+4. For EVERY beat, include a specific 3-6 word "videoQuery" describing real footage for THAT exact beat's visual shot (e.g. "Putin Kremlin statement", "British ambassador Moscow arrival", "MI6 building London aerial"), plus 3-4 overall "videoQueries".
+5. Return strict JSON ONLY with keys: hookHeadline, viralTitle (<= 90 chars ending with #shorts), summary (1 crisp factual sentence), hashtags (8-12 viral hashtags array), videoQueries (string[]), beats (array of { id, text, layout: "full"|"split", videoQuery: string, speakerName: string, speakerRole: string, subjectNames: string[], visualPrompt }).`;
 
-  const userPrompt = `Category: ${catMeta.displayName}
+  const userPrompt = `Style: ${resolvedStyle}
+Category: ${catMeta.displayName}
 Source: ${sourceName}
 Headline: ${cleanHeadline}
 Details: ${cleanSummary || "(use headline facts accurately)"}
@@ -539,7 +605,7 @@ Named People In Story: ${subjectHint}`;
   }
 
   const d = llm.data;
-  const rawLlmBeats = d.beats.slice(0, 4).map((b, idx) => {
+  const rawLlmBeats = d.beats.slice(0, maxBeats).map((b, idx) => {
     const wantedNames = Array.isArray(b.subjectNames) ? b.subjectNames : [];
     const matchedSubjects = [];
     for (const wn of wantedNames) {
@@ -550,10 +616,19 @@ Named People In Story: ${subjectHint}`;
       const pick = subjects[idx % subjects.length];
       matchedSubjects.push({ name: pick.name, role: pick.role, imageUrl: pick.imageUrl });
     }
+    const beatQuery = String(
+      b.videoQuery || `${matchedSubjects[0]?.name || headKeywords} news clip`
+    ).trim();
     return {
       id: b.id || `beat-${idx + 1}`,
       text: String(b.text || "").trim() || cleanHeadline,
-      layout: b.layout === "split" || idx % 2 === 1 ? "split" : "full",
+      layout:
+        resolvedStyle === "tabloid-brief"
+          ? "full"
+          : b.layout === "split" || idx % 2 === 1
+            ? "split"
+            : "full",
+      videoQuery: beatQuery,
       speakerName: String(b.speakerName || matchedSubjects[0]?.name || "").trim(),
       speakerRole: String(b.speakerRole || matchedSubjects[0]?.role || "").trim(),
       subjects: matchedSubjects.slice(0, 2),
@@ -565,10 +640,11 @@ Named People In Story: ${subjectHint}`;
   const resolvedBeats = sanitizeNewsBeats(rawLlmBeats, cleanHeadline, sourceName);
   const videoQueries = Array.from(
     new Set([
+      ...resolvedBeats.map((b) => String(b.videoQuery || "").trim()).filter(Boolean),
       ...(Array.isArray(d.videoQueries) ? d.videoQueries.map((q) => String(q || "").trim()).filter(Boolean) : []),
       ...defaultVideoQueries,
     ])
-  ).slice(0, 3);
+  ).slice(0, 6);
 
   const mergedTags = Array.from(
     new Set([
@@ -578,6 +654,7 @@ Named People In Story: ${subjectHint}`;
   ).slice(0, 12);
 
   return {
+    newsStyle: resolvedStyle,
     hookHeadline: String(d.hookHeadline || fallback.hookHeadline).toUpperCase().slice(0, 60),
     viralTitle: String(d.viralTitle || fallback.viralTitle).slice(0, 95),
     summary: String(d.summary || fallback.summary).slice(0, 240),
@@ -712,6 +789,7 @@ export async function scoutWorldwideNews({ category = "all", limit = 8 } = {}) {
     enrichedStories.push({
       id: cand.id,
       category: cand.category,
+      newsStyle: scripted.newsStyle || "tabloid-brief",
       headline: cand.headline,
       hookHeadline: scripted.hookHeadline,
       viralTitle: scripted.viralTitle,
@@ -852,8 +930,16 @@ async function normalizeClipForRemotion(inputPath, outPath) {
   ]);
 }
 
-async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
+async function fetchBeatMatchedVideoClips({
+  story,
+  beats = [],
+  workDir,
+  projectId,
+  isDemo,
+}) {
   const clips = [];
+  const beatCount = Math.max(1, beats.length);
+  const beatClipMap = new Array(beatCount).fill(null);
 
   if (isDemo) {
     // Synthesize two visually distinct 18s 30fps clips so demos verify both full-bleed cuts and 50/50 split-screen
@@ -911,11 +997,15 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
         });
       }
     }
-    return clips;
+    for (let i = 0; i < beatCount; i++) {
+      beatClipMap[i] = clips.length ? clips[i % clips.length] : null;
+    }
+    return { clips, beatClipMap };
   }
 
   const usedVideoIds = new Set();
   const downloadedUrls = new Set();
+  let nextClipIdx = 1;
 
   const tryDownloadYtOrDm = async ({
     targetUrl,
@@ -925,7 +1015,7 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
   }) => {
     if (!targetUrl || downloadedUrls.has(targetUrl)) return null;
     downloadedUrls.add(targetUrl);
-    const idx = clips.length + 1;
+    const idx = nextClipIdx++;
     const rawAbs = path.join(workDir, `clip-${idx}-raw.mp4`);
     const finalAbs = path.join(workDir, `clip-${idx}.mp4`);
     const startSec = totalDur > 45 ? 6 : 2;
@@ -961,7 +1051,7 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
   const tryDirectHttpVideoSlice = async ({ directUrl, credit = "Wikimedia Commons" }) => {
     if (!directUrl || downloadedUrls.has(directUrl)) return null;
     downloadedUrls.add(directUrl);
-    const idx = clips.length + 1;
+    const idx = nextClipIdx++;
     const finalAbs = path.join(workDir, `clip-${idx}.mp4`);
     try {
       await runCommand(ffmpegPath, [
@@ -1015,21 +1105,18 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
     .split(/\s+/)
     .slice(0, 5)
     .join(" ");
+  const distinctivePhrase =
+    extractDistinctiveTopicWords(
+      `${story.headline || ""} ${(story.subjects || []).map((s) => s?.name || "").join(" ")}`
+    )
+      .slice(0, 4)
+      .join(" ") || headClean;
   const personA = story.subjects?.[0]?.name || "";
-  const personB = story.subjects?.[1]?.name || "";
-
-  const rawQueries = [
-    ...(Array.isArray(story.videoQueries) ? story.videoQueries : []),
-    `${personA ? `${personA} ` : ""}${headClean} news`,
-    ...(personA ? [`${personA} interview speech news`] : []),
-    ...(personB ? [`${personB} interview news clip`] : [`${headClean} news footage`]),
-  ];
-  const queries = Array.from(
-    new Set(rawQueries.map((q) => String(q || "").trim()).filter(Boolean))
-  ).slice(0, 4);
+  const trustedRe =
+    /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|forces news|al jazeera|euronews|afp|france 24|odn|official|sport|news/i;
 
   try {
-    // Priority #0: Manual Video Reference URL
+    // Priority #0: Manual Video Reference URL anchors Beat 0
     const manualUrl = String(story.videoRefUrl || "").trim();
     if (manualUrl) {
       const manualClip = await tryDownloadYtOrDm({
@@ -1037,90 +1124,125 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
         totalDur: 60,
         credit: story.sourceName || "Submitted Clip",
       });
-      if (manualClip) clips.push(manualClip);
+      if (manualClip) {
+        clips.push(manualClip);
+        beatClipMap[0] = manualClip;
+      }
     }
 
-    // Tier 1: YouTube Broadcast Clips (ranked short/medium trusted news & sports channels, up to 3 attempts/query)
-    for (const q of queries) {
-      if (clips.length >= 3) break;
-      const results = await queryYtDlpPlaylist(`ytsearch8:${q}`, 8).catch(() => []);
-      console.log(`[WORLD-NEWS] Tier 1 YT "${q}" -> ${results.length} candidate(s)`);
-      const ranked = results
-        .filter(
-          (r) =>
-            (r?.webpage_url || r?.url || r?.id) &&
-            !r?.is_live &&
-            !usedVideoIds.has(String(r.id || r.webpage_url || "")) &&
-            (typeof r?.duration !== "number" || (r.duration >= 12 && r.duration <= 1200))
+    // Per-beat dedicated shot matching: Tier 1 YouTube -> Tier 2 Dailymotion
+    for (let bi = 0; bi < beatCount; bi++) {
+      if (beatClipMap[bi]) continue;
+      const b = beats[bi] || {};
+      const beatSubj = b.subjects?.[0]?.name || "";
+      const beatQueries = Array.from(
+        new Set(
+          [
+            b.videoQuery,
+            story.videoQueries?.[bi],
+            beatSubj ? `${beatSubj} news clip` : "",
+            personA && bi === 0 ? `${personA} news interview` : "",
+            `${distinctivePhrase} news`,
+          ]
+            .map((q) => String(q || "").trim())
+            .filter(Boolean)
         )
-        .sort((a, b) => {
-          const trustedRe =
-            /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|forces news|al jazeera|euronews|afp|france 24|odn|official|sport|news/i;
-          const aTrusted = trustedRe.test(`${a.uploader || ""} ${a.channel || ""}`) ? 2 : 0;
-          const bTrusted = trustedRe.test(`${b.uploader || ""} ${b.channel || ""}`) ? 2 : 0;
-          const aIdealDur = typeof a.duration === "number" && a.duration >= 15 && a.duration <= 240 ? 1 : 0;
-          const bIdealDur = typeof b.duration === "number" && b.duration >= 15 && b.duration <= 240 ? 1 : 0;
-          return bTrusted + bIdealDur - (aTrusted + aIdealDur);
-        });
+      ).slice(0, 2);
 
-      for (const pick of ranked.slice(0, 3)) {
-        if (clips.length >= 3) break;
-        const vidKey = String(pick.id || pick.webpage_url || "");
-        if (vidKey) usedVideoIds.add(vidKey);
-        const targetUrl =
-          pick.webpage_url || pick.url || (pick.id ? `https://www.youtube.com/watch?v=${pick.id}` : "");
-        const clipObj = await tryDownloadYtOrDm({
-          targetUrl,
-          totalDur: Number(pick.duration || 60),
-          credit: String(pick.uploader || pick.channel || story.sourceName || "News Footage"),
-        });
-        if (clipObj) {
-          clips.push(clipObj);
-          break;
-        }
-      }
-    }
+      for (const q of beatQueries) {
+        if (beatClipMap[bi]) break;
+        const results = await queryYtDlpPlaylist(`ytsearch6:${q}`, 6).catch(() => []);
+        console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 1 YT "${q}" -> ${results.length} candidate(s)`);
+        const ranked = results
+          .filter(
+            (r) =>
+              (r?.webpage_url || r?.url || r?.id) &&
+              !r?.is_live &&
+              !usedVideoIds.has(String(r.id || r.webpage_url || "")) &&
+              (typeof r?.duration !== "number" || (r.duration >= 12 && r.duration <= 1200))
+          )
+          .map((r) => ({
+            r,
+            rel: scoreCandidateTitleRelevance(r.title, story, q),
+          }))
+          .filter(({ rel }) => rel.hits >= 1)
+          .sort((a, bItem) => {
+            const aTrusted = trustedRe.test(`${a.r.uploader || ""} ${a.r.channel || ""}`) ? 2 : 0;
+            const bTrusted = trustedRe.test(`${bItem.r.uploader || ""} ${bItem.r.channel || ""}`) ? 2 : 0;
+            const aIdeal = typeof a.r.duration === "number" && a.r.duration >= 15 && a.r.duration <= 240 ? 1 : 0;
+            const bIdeal =
+              typeof bItem.r.duration === "number" && bItem.r.duration >= 15 && bItem.r.duration <= 240 ? 1 : 0;
+            return bItem.rel.score + bTrusted + bIdeal - (a.rel.score + aTrusted + aIdeal);
+          })
+          .map(({ r }) => r);
 
-    // Tier 2: Dailymotion Broadcast News Video API
-    if (clips.length < 2) {
-      for (const q of queries.slice(0, 3)) {
-        if (clips.length >= 2) break;
-        try {
-          const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(
-            q
-          )}&fields=id,title,duration,owner.screenname,url&limit=6&sort=relevance`;
-          const dmRes = await fetch(dmUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
-          if (!dmRes.ok) continue;
-          const dmJson = await dmRes.json();
-          const candidates = (dmJson?.list || []).filter(
-            (v) =>
-              v?.id &&
-              !usedVideoIds.has(`dm:${v.id}`) &&
-              Number(v.duration || 0) >= 12 &&
-              Number(v.duration || 0) <= 420
-          );
-          console.log(`[WORLD-NEWS] Tier 2 Dailymotion "${q}" -> ${candidates.length} candidate(s)`);
-          for (const v of candidates.slice(0, 2)) {
-            if (clips.length >= 2) break;
-            usedVideoIds.add(`dm:${v.id}`);
-            const clipObj = await tryDownloadYtOrDm({
-              targetUrl: v.url || `https://www.dailymotion.com/video/${v.id}`,
-              totalDur: Number(v.duration || 60),
-              credit: String(v["owner.screenname"] || "Dailymotion News"),
-              useImpersonate: true,
-            });
-            if (clipObj) {
-              clips.push(clipObj);
-              break;
-            }
+        for (const pick of ranked.slice(0, 2)) {
+          const vidKey = String(pick.id || pick.webpage_url || "");
+          if (vidKey) usedVideoIds.add(vidKey);
+          const targetUrl =
+            pick.webpage_url || pick.url || (pick.id ? `https://www.youtube.com/watch?v=${pick.id}` : "");
+          const clipObj = await tryDownloadYtOrDm({
+            targetUrl,
+            totalDur: Number(pick.duration || 60),
+            credit: String(pick.uploader || pick.channel || story.sourceName || "News Footage"),
+          });
+          if (clipObj) {
+            clips.push(clipObj);
+            beatClipMap[bi] = clipObj;
+            break;
           }
-        } catch (err) {
-          console.warn(`[WORLD-NEWS] Dailymotion query skipped: ${err.message}`);
+        }
+      }
+
+      // Tier 2: Dailymotion fallback for this beat if YouTube missed
+      if (!beatClipMap[bi] && clips.length < 3) {
+        for (const q of beatQueries.slice(0, 2)) {
+          if (beatClipMap[bi]) break;
+          try {
+            const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(
+              q
+            )}&fields=id,title,duration,owner.screenname,url&limit=6&sort=relevance`;
+            const dmRes = await fetch(dmUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
+            if (!dmRes.ok) continue;
+            const dmJson = await dmRes.json();
+            const candidates = (dmJson?.list || [])
+              .filter(
+                (v) =>
+                  v?.id &&
+                  !usedVideoIds.has(`dm:${v.id}`) &&
+                  Number(v.duration || 0) >= 12 &&
+                  Number(v.duration || 0) <= 420
+              )
+              .map((v) => ({
+                v,
+                rel: scoreCandidateTitleRelevance(v.title, story, q),
+              }))
+              .filter(({ rel }) => rel.hits >= 1)
+              .sort((a, bItem) => bItem.rel.score - a.rel.score)
+              .map(({ v }) => v);
+            console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 2 Dailymotion "${q}" -> ${candidates.length} relevant candidate(s)`);
+            for (const v of candidates.slice(0, 2)) {
+              usedVideoIds.add(`dm:${v.id}`);
+              const clipObj = await tryDownloadYtOrDm({
+                targetUrl: v.url || `https://www.dailymotion.com/video/${v.id}`,
+                totalDur: Number(v.duration || 60),
+                credit: String(v["owner.screenname"] || "Dailymotion News"),
+                useImpersonate: true,
+              });
+              if (clipObj) {
+                clips.push(clipObj);
+                beatClipMap[bi] = clipObj;
+                break;
+              }
+            }
+          } catch (err) {
+            console.warn(`[WORLD-NEWS] Dailymotion query skipped: ${err.message}`);
+          }
         }
       }
     }
 
-    // Tier 3: Wikimedia Commons Direct Public-Domain Video API (100% Cloud-IP Immune)
+    // Tier 3: Wikimedia Commons Direct Public-Domain Video API (if fewer than 2 clips overall)
     if (clips.length < 2) {
       const cat = normalizeNewsCategory(story.category);
       const categoryBroll = {
@@ -1179,10 +1301,189 @@ async function fetchNewsVideoClips({ story, workDir, projectId, isDemo }) {
     console.warn(`[WORLD-NEWS] Multi-clip video sourcing note: ${err.message}`);
   }
 
-  return clips;
+  for (let i = 0; i < beatCount; i++) {
+    if (!beatClipMap[i] && clips.length > 0) {
+      beatClipMap[i] = clips[i % clips.length];
+    }
+  }
+
+  return { clips, beatClipMap };
 }
 
-export async function publishWorldNews({ newsId = "", isDemo = false, isDry = false } = {}) {
+async function fetchDirectConversationClip({ story, workDir, projectId }) {
+  const headClean = String(story.headline || "")
+    .replace(/[^\w\s-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 5)
+    .join(" ");
+  const personA = story.subjects?.[0]?.name || "";
+  const queries = Array.from(
+    new Set(
+      [
+        personA ? `${personA} interview remarks statement` : "",
+        `${headClean} press conference interview`,
+        ...(Array.isArray(story.videoQueries) ? story.videoQueries : []),
+      ]
+        .map((q) => String(q || "").trim())
+        .filter(Boolean)
+    )
+  ).slice(0, 3);
+
+  const candidates = [];
+  if (story.videoRefUrl) {
+    candidates.push({
+      url: String(story.videoRefUrl).trim(),
+      duration: 60,
+      credit: story.sourceName || "Submitted Clip",
+    });
+  }
+
+  const trustedRe =
+    /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|c-span|associated press|news/i;
+  for (const q of queries) {
+    if (candidates.length >= 4) break;
+    const rows = await queryYtDlpPlaylist(`ytsearch6:${q}`, 6).catch(() => []);
+    const ranked = rows
+      .filter(
+        (r) =>
+          (r?.webpage_url || r?.url || r?.id) &&
+          !r?.is_live &&
+          typeof r?.duration === "number" &&
+          r.duration >= 20 &&
+          r.duration <= 300
+      )
+      .map((r) => ({
+        r,
+        rel: scoreCandidateTitleRelevance(r.title, story, q),
+      }))
+      .filter(({ rel }) => rel.hits >= 1)
+      .sort((a, bItem) => {
+        const at = trustedRe.test(`${a.r.uploader || ""} ${a.r.channel || ""}`) ? 2 : 0;
+        const bt = trustedRe.test(`${bItem.r.uploader || ""} ${bItem.r.channel || ""}`) ? 2 : 0;
+        return bItem.rel.score + bt - (a.rel.score + at);
+      })
+      .map(({ r }) => r);
+    for (const r of ranked.slice(0, 2)) {
+      const targetUrl =
+        r.webpage_url || r.url || (r.id ? `https://www.youtube.com/watch?v=${r.id}` : "");
+      if (targetUrl && !candidates.some((c) => c.url === targetUrl)) {
+        candidates.push({
+          url: targetUrl,
+          duration: Number(r.duration || 45),
+          credit: String(r.uploader || r.channel || story.sourceName || "News Feed"),
+        });
+      }
+    }
+  }
+
+  for (let ci = 0; ci < Math.min(3, candidates.length); ci++) {
+    const cand = candidates[ci];
+    const rawAbs = path.join(workDir, `direct-${ci + 1}-raw.mp4`);
+    const finalAbs = path.join(workDir, `direct-${ci + 1}.mp4`);
+    const wavAbs = path.join(workDir, `direct-${ci + 1}.wav`);
+    const startSec = cand.duration > 48 ? 6 : 0;
+    const endSec = Math.min(cand.duration, startSec + 36);
+    try {
+      await downloadClipToPath(
+        {
+          sourceType: "url",
+          sourceUrl: cand.url,
+          sectionStartSec: startSec,
+          sectionEndSec: endSec,
+          totalDurationSec: cand.duration,
+        },
+        rawAbs
+      );
+      if (!fs.existsSync(rawAbs)) continue;
+
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        rawAbs,
+        "-t",
+        "36",
+        "-vf",
+        "fps=30,scale='min(1280,iw)':-2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "22",
+        "-g",
+        "15",
+        "-bf",
+        "0",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-movflags",
+        "+faststart",
+        finalAbs,
+      ]);
+      try {
+        if (fs.existsSync(rawAbs)) fs.unlinkSync(rawAbs);
+      } catch {}
+      if (!fs.existsSync(finalAbs)) continue;
+
+      const info = await probeMedia(finalAbs);
+      if (!info.videoCodec || !info.hasAudio || (info.durationSec || 0) < 8) continue;
+
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        finalAbs,
+        "-vn",
+        "-acodec",
+        "pcm_s16le",
+        "-ar",
+        "16000",
+        "-ac",
+        "1",
+        wavAbs,
+      ]);
+      const whDir = path.join(workDir, `wh-direct-${ci + 1}`);
+      fs.mkdirSync(whDir, { recursive: true });
+      const tr = await transcribeClip(wavAbs, whDir).catch(() => ({ words: [] }));
+      try {
+        if (fs.existsSync(wavAbs)) fs.unlinkSync(wavAbs);
+      } catch {}
+
+      const words = Array.isArray(tr?.words) ? tr.words : [];
+      if (words.length < 16) {
+        console.log(
+          `[WORLD-NEWS] Direct clip candidate ${ci + 1} had only ${words.length} transcribed words (<16); trying next.`
+        );
+        continue;
+      }
+
+      return {
+        filePath: finalAbs,
+        filename: `direct-${ci + 1}.mp4`,
+        relPath: `work/${projectId}/direct-${ci + 1}.mp4`,
+        durationSec: info.durationSec,
+        credit: String(cand.credit || story.sourceName || "News Feed").slice(0, 32),
+        words,
+      };
+    } catch (err) {
+      console.warn(`[WORLD-NEWS] Direct conversation clip attempt failed: ${err.message}`);
+    }
+  }
+
+  return null;
+}
+
+export async function publishWorldNews({
+  newsId = "",
+  newsStyle = "",
+  requireRealVideo = false,
+  isDemo = false,
+  isDry = false,
+} = {}) {
   const db = readNewsDb();
   let story = null;
   if (isDemo) {
@@ -1202,6 +1503,9 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
 
   const category = normalizeNewsCategory(story.category);
   const catMeta = CATEGORY_META[category] || CATEGORY_META.world;
+  let resolvedStyle = normalizeNewsStyle(
+    newsStyle && newsStyle !== "auto" ? newsStyle : story.newsStyle || "tabloid-brief"
+  );
 
   const badDescRe =
     /\b(newspaper|news agency|television network|website|magazine|publication|broadcasting|currency|banknote|calendar year|day of the week|disambiguation|month of the year|unit of)\b/i;
@@ -1217,267 +1521,347 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
     };
   }
 
-  // Auto-expand thin/raw RSS stories before sourcing clips or rendering
-  if (
-    !isDemo &&
-    !story.llmProvider &&
-    ((story.beats?.length || 0) < 3 || !(story.videoQueries?.length))
-  ) {
-    try {
-      const expanded = await generateAddictiveNewsScript({
-        headline: story.headline,
-        summary: story.summary,
-        sourceName: story.sourceName,
-        category,
-        subjects: story.subjects || [],
-      });
-      story = {
-        ...story,
-        hookHeadline: expanded.hookHeadline || story.hookHeadline,
-        viralTitle: expanded.viralTitle || story.viralTitle,
-        summary: expanded.summary || story.summary,
-        hashtags: expanded.hashtags?.length ? expanded.hashtags : story.hashtags,
-        youtubeTags: expanded.youtubeTags?.length ? expanded.youtubeTags : story.youtubeTags,
-        youtubeDescription: expanded.youtubeDescription || story.youtubeDescription,
-        videoQueries: expanded.videoQueries || story.videoQueries || [],
-        beats:
-          (story.beats?.length || 0) >= 3
-            ? story.beats
-            : expanded.beats || story.beats,
-        llmProvider: expanded.provider,
-      };
-    } catch (err) {
-      console.warn(`[WORLD-NEWS] Story auto-expansion skipped: ${err.message}`);
-    }
-  }
-
   const projectId = `${new Date().toISOString().slice(0, 10)}_${toKebab(story.headline || story.id).slice(0, 34)}-${isDemo ? "newsdemo" : "news"}`;
   const workDir = path.join(PATHS.automation, ".tmp-autopilot", projectId);
   fs.mkdirSync(workDir, { recursive: true });
 
-  console.log(`[WORLD-NEWS] Producing "${story.headline}" (${catMeta.label}, demo=${isDemo})...`);
+  console.log(`[WORLD-NEWS] Producing "${story.headline}" (${catMeta.label}, style=${resolvedStyle}, demo=${isDemo})...`);
 
-  // Resolve/download real photos for every named subject
   const portraitCache = new Map();
   const mediaFiles = {};
   let imgCounter = 0;
-
-  if (isDemo) {
-    // Generate crisp colorful studio demo portraits via ffmpeg test patterns so offline demos render real visuals
-    for (const s of story.subjects || []) {
-      const pName = `demo-portrait-${++imgCounter}.jpg`;
-      const pAbs = path.join(workDir, pName);
-      const col = imgCounter % 2 === 1 ? "#1e3a8a" : "#7c2d12";
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-f",
-        "lavfi",
-        "-i",
-        `color=c=${col}:s=600x720:d=1`,
-        "-frames:v",
-        "1",
-        pAbs,
-      ]);
-      if (fs.existsSync(pAbs)) {
-        mediaFiles[pName] = pAbs;
-        portraitCache.set(s.name.toLowerCase(), `work/${projectId}/${pName}`);
-      }
-    }
-  } else {
-    const allSubjects = [];
-    for (const s of story.subjects || []) allSubjects.push(s);
-    for (const b of story.beats || []) {
-      for (const s of b.subjects || []) allSubjects.push(s);
-    }
-    for (const subj of allSubjects) {
-      const key = String(subj?.name || "").trim().toLowerCase();
-      if (!key || portraitCache.has(key)) continue;
-      let imgUrl = subj.imageUrl || "";
-      if (!imgUrl) {
-        const wikiHit = await resolveWikipediaPortrait(subj.name);
-        if (wikiHit?.imageUrl) imgUrl = wikiHit.imageUrl;
-      }
-      if (imgUrl) {
-        const fname = `subj-${++imgCounter}.jpg`;
-        const abs = path.join(workDir, fname);
-        if (await downloadImageSafe(imgUrl, abs)) {
-          mediaFiles[fname] = abs;
-          portraitCache.set(key, `work/${projectId}/${fname}`);
-        }
-      }
-    }
-  }
-
-  let sharedHeroBgRel;
-  if (!isDemo && story.heroImageUrl) {
-    const heroAbs = path.join(workDir, "hero-bg.jpg");
-    if (await downloadImageSafe(story.heroImageUrl, heroAbs)) {
-      mediaFiles["hero-bg.jpg"] = heroAbs;
-      sharedHeroBgRel = `work/${projectId}/hero-bg.jpg`;
-    }
-  }
-
-  // Fetch or synthesize multiple real moving video clips (people in question + event footage)
-  const videoClips = await fetchNewsVideoClips({ story, workDir, projectId, isDemo });
-  for (const clip of videoClips) {
-    mediaFiles[clip.filename] = clip.filePath;
-  }
-  console.log(
-    `[WORLD-NEWS] Sourced ${videoClips.length} real moving video clip(s)${
-      videoClips.length ? ` (${videoClips.map((c) => `${c.filename}:${c.durationSec.toFixed(1)}s`).join(", ")})` : ""
-    }.`
-  );
 
   const extraEntityWords = [
     ...(story.subjects || []).map((s) => s.name),
     ...(story.headline || "").split(/\s+/).filter((w) => w.length >= 5),
   ];
 
-  const renderedBeats = [];
-  const rawBeatsInput =
-    Array.isArray(story.beats) && story.beats.length > 0 ? story.beats : buildDemoNewsStory().beats;
-  const rawBeats = sanitizeNewsBeats(rawBeatsInput, story.headline, story.sourceName);
+  let renderedBeats = [];
+  let effectiveMusicRel;
+  let effectiveMusicVolume = 0.08;
 
-  for (let i = 0; i < rawBeats.length; i++) {
-    const b = rawBeats[i];
-    const beatKey = `beat-${i + 1}`;
-    const text = String(b.text || "").trim() || story.headline;
+  // Attempt Direct Conversation / Interview Clip mode when requested
+  let directClipUsed = false;
+  if (resolvedStyle === "direct-clip" && !isDemo) {
+    const directRes = await fetchDirectConversationClip({ story, workDir, projectId });
+    if (directRes) {
+      directClipUsed = true;
+      mediaFiles[directRes.filename] = directRes.filePath;
+      effectiveMusicVolume = 0;
 
-    const voAbs = path.join(workDir, `${beatKey}.mp3`);
-    const synth = await synthesizeSpeechToMp3({
-      text,
-      outMp3Path: voAbs,
-      voice: catMeta.edgeVoice,
-      kokoroVoice: catMeta.defaultVoice,
-      speed: 1.07,
-    });
-
-    let durSec = Math.max(2.4, text.split(/\s+/).length / 2.65 + 0.55);
-    let audioRel;
-    let words = [];
-    if (synth.ok && fs.existsSync(voAbs)) {
-      const info = await probeMedia(voAbs);
-      if (info.durationSec > 0.5) durSec = info.durationSec + 0.3;
-      mediaFiles[`${beatKey}.mp3`] = voAbs;
-      audioRel = `work/${projectId}/${beatKey}.mp3`;
-      try {
-        const whDir = path.join(workDir, `wh-${beatKey}`);
-        fs.mkdirSync(whDir, { recursive: true });
-        const tr = await transcribeClip(voAbs, whDir);
-        words = tr.words || [];
-      } catch {}
-    }
-
-    if (words.length < 2) {
-      const tokensList = text.split(/\s+/).filter(Boolean);
-      const totalMs = Math.round(durSec * 1000) - 80;
-      const step = Math.max(120, Math.floor(totalMs / Math.max(1, tokensList.length)));
-      words = tokensList.map((w, j) => ({
-        text: w,
-        startMs: j * step,
-        endMs: j === tokensList.length - 1 ? totalMs : (j + 1) * step,
-      }));
-    }
-
-    const enrichedWords = enrichCaptionWordEmphasis(words, extraEntityWords);
-    const captions = buildCaptionPages(enrichedWords, extraEntityWords);
-
-    let bgRel = sharedHeroBgRel;
-    if (!isDemo && videoClips.length === 0 && b.visualPrompt) {
-      const aiBgAbs = path.join(workDir, `${beatKey}-bg.png`);
-      const aiHit = await generateFreeAiImage({
-        prompt: `Vertical 9:16 sleek editorial broadcast photograph for ${catMeta.displayName}: ${b.visualPrompt}. Dramatic journalism lighting, clean framing, ZERO text overlays.`,
-        outPath: aiBgAbs,
-        width: 768,
-        height: 1344,
-        seed: 500 + i * 17,
-      });
-      if (aiHit?.path) {
-        mediaFiles[`${beatKey}-bg.png`] = aiBgAbs;
-        bgRel = `work/${projectId}/${beatKey}-bg.png`;
+      const totalMs = Math.max(8000, Math.round(directRes.durationSec * 1000));
+      const beatCount = directRes.durationSec >= 18 ? 3 : 2;
+      const chunkMs = totalMs / beatCount;
+      for (let i = 0; i < beatCount; i++) {
+        const winStartMs = Math.round(i * chunkMs);
+        const winEndMs = Math.round((i + 1) * chunkMs);
+        const startFrame = Math.min(
+          Math.max(0, Math.floor(directRes.durationSec * FPS) - 60),
+          Math.round((winStartMs / 1000) * FPS)
+        );
+        const beatFrames = Math.max(
+          48,
+          Math.round(((winEndMs - winStartMs) / 1000) * FPS)
+        );
+        const sliceWords = directRes.words
+          .filter((w) => w.startMs >= winStartMs && w.startMs < winEndMs)
+          .map((w) => ({
+            ...w,
+            startMs: Math.max(0, w.startMs - winStartMs),
+            endMs: Math.max(40, w.endMs - winStartMs),
+          }));
+        const enriched = enrichCaptionWordEmphasis(sliceWords, extraEntityWords);
+        const captions = buildCaptionPages(enriched, extraEntityWords);
+        renderedBeats.push({
+          id: `beat-${i + 1}`,
+          layout: "full",
+          keepOriginalAudio: true,
+          text: sliceWords.map((w) => w.text).join(" ") || story.headline,
+          bgVideoSrc: directRes.relPath,
+          bgVideoStartFrame: startFrame,
+          videoCredit: directRes.credit,
+          speakerName: story.subjects?.[0]?.name || "",
+          speakerRole: story.subjects?.[0]?.role || "",
+          subjects: story.subjects?.slice(0, 1) || [],
+          highlightStat: "",
+          lowerThird: "",
+          motion: "none",
+          transition: "none",
+          transitionFrames: 0,
+          sfx: "none",
+          durationInFrames: beatFrames,
+          audioSrc: undefined,
+          captions,
+        });
       }
+      console.log(
+        `[WORLD-NEWS] Direct conversation clip locked (${directRes.durationSec.toFixed(1)}s, ${directRes.words.length} transcribed words).`
+      );
+    } else {
+      console.log(`[WORLD-NEWS] No clear direct conversation clip found; falling back to tabloid-brief.`);
+      resolvedStyle = "tabloid-brief";
     }
-
-    const mappedSubjects = (b.subjects || []).map((s) => ({
-      name: s.name,
-      role: s.role,
-      imageSrc: portraitCache.get(String(s.name || "").toLowerCase()) || undefined,
-      accentColor: i % 2 === 0 ? catMeta.primary : catMeta.accent,
-    }));
-
-    const beatDurationFrames = Math.max(48, Math.round(durSec * FPS));
-    let bgVideoSrc;
-    let bgVideoStartFrame = 0;
-    let secondaryVideoSrc;
-    let secondaryVideoStartFrame = 0;
-    let videoCredit = "";
-    const desiredLayout = b.layout || (i % 2 === 1 ? "split" : "full");
-    let beatLayout = "full";
-
-    if (videoClips.length > 0) {
-      const primaryClip = videoClips[i % videoClips.length];
-      const pTotalFrames = Math.floor((primaryClip.durationSec || 15) * FPS);
-      const pMaxStart = Math.max(0, pTotalFrames - beatDurationFrames - 10);
-      bgVideoSrc = primaryClip.relPath;
-      bgVideoStartFrame = pMaxStart > 0 ? Math.min(pMaxStart, Math.round(i * 3.2 * FPS) % pMaxStart) : 0;
-      videoCredit = primaryClip.credit || story.sourceName || "";
-
-      if (desiredLayout === "split" && (videoClips.length >= 2 || primaryClip.durationSec >= 14)) {
-        const secondaryClip =
-          videoClips.length >= 2 ? videoClips[(i + 1) % videoClips.length] : primaryClip;
-        const sTotalFrames = Math.floor((secondaryClip.durationSec || 15) * FPS);
-        const sMaxStart = Math.max(0, sTotalFrames - beatDurationFrames - 10);
-        beatLayout = "split";
-        secondaryVideoSrc = secondaryClip.relPath;
-        secondaryVideoStartFrame =
-          sMaxStart > 0
-            ? Math.min(
-                sMaxStart,
-                videoClips.length >= 2
-                  ? Math.round((i + 0.5) * 2.5 * FPS) % sMaxStart
-                  : (bgVideoStartFrame + 6 * FPS) % sMaxStart
-              )
-            : 0;
-      }
-    }
-
-    const speakerName =
-      String(b.speakerName || "").trim() || mappedSubjects[0]?.name || "";
-    const speakerRole =
-      String(b.speakerRole || "").trim() || mappedSubjects[0]?.role || "";
-
-    renderedBeats.push({
-      id: b.id || beatKey,
-      layout: beatLayout,
-      text,
-      visualPrompt: b.visualPrompt,
-      bgImageSrc: bgRel,
-      bgVideoSrc,
-      bgVideoStartFrame,
-      secondaryVideoSrc,
-      secondaryVideoStartFrame,
-      videoCredit,
-      speakerName,
-      speakerRole,
-      subjects: mappedSubjects,
-      highlightStat: b.highlightStat || "",
-      lowerThird: b.lowerThird || "",
-      motion: b.motion || "zoom-in",
-      transition: "none",
-      transitionFrames: 0,
-      sfx: b.sfx || (i === 0 ? "boom" : "none"),
-      durationInFrames: beatDurationFrames,
-      audioSrc: audioRel,
-      captions,
-    });
   }
 
-  let musicRel;
-  const musicDir = path.join(PATHS.automation, "public", "audio", "music");
-  if (fs.existsSync(musicDir)) {
-    const tracks = fs.readdirSync(musicDir).filter((f) => /\.(mp3|wav|m4a)$/i.test(f));
-    if (tracks.length > 0) {
-      musicRel = `audio/music/${tracks[Math.floor(Math.random() * tracks.length)]}`;
+  if (!directClipUsed) {
+    const needsExpand =
+      !isDemo &&
+      ((story.beats?.length || 0) < 3 ||
+        (resolvedStyle === "deep-brief" && (story.beats?.length || 0) < 4) ||
+        !(story.beats || []).some((b) => String(b?.videoQuery || "").trim()));
+    if (needsExpand) {
+      try {
+        const expanded = await generateAddictiveNewsScript({
+          headline: story.headline,
+          summary: story.summary,
+          sourceName: story.sourceName,
+          category,
+          subjects: story.subjects || [],
+          newsStyle: resolvedStyle,
+        });
+        story = {
+          ...story,
+          hookHeadline: expanded.hookHeadline || story.hookHeadline,
+          viralTitle: expanded.viralTitle || story.viralTitle,
+          summary: expanded.summary || story.summary,
+          hashtags: expanded.hashtags?.length ? expanded.hashtags : story.hashtags,
+          youtubeTags: expanded.youtubeTags?.length ? expanded.youtubeTags : story.youtubeTags,
+          youtubeDescription: expanded.youtubeDescription || story.youtubeDescription,
+          videoQueries: expanded.videoQueries || story.videoQueries || [],
+          beats: expanded.beats?.length ? expanded.beats : story.beats,
+          llmProvider: expanded.provider,
+        };
+      } catch (err) {
+        console.warn(`[WORLD-NEWS] Story auto-expansion skipped: ${err.message}`);
+      }
+    }
+
+    // Resolve/download real photos for every named subject (fallback portraits only)
+    if (isDemo) {
+      for (const s of story.subjects || []) {
+        const pName = `demo-portrait-${++imgCounter}.jpg`;
+        const pAbs = path.join(workDir, pName);
+        const col = imgCounter % 2 === 1 ? "#1e3a8a" : "#7c2d12";
+        await runCommand(ffmpegPath, [
+          "-y",
+          "-f",
+          "lavfi",
+          "-i",
+          `color=c=${col}:s=600x720:d=1`,
+          "-frames:v",
+          "1",
+          pAbs,
+        ]);
+        if (fs.existsSync(pAbs)) {
+          mediaFiles[pName] = pAbs;
+          portraitCache.set(s.name.toLowerCase(), `work/${projectId}/${pName}`);
+        }
+      }
+    } else {
+      const allSubjects = [];
+      for (const s of story.subjects || []) allSubjects.push(s);
+      for (const b of story.beats || []) {
+        for (const s of b.subjects || []) allSubjects.push(s);
+      }
+      for (const subj of allSubjects) {
+        const key = String(subj?.name || "").trim().toLowerCase();
+        if (!key || portraitCache.has(key)) continue;
+        let imgUrl = subj.imageUrl || "";
+        if (!imgUrl) {
+          const wikiHit = await resolveWikipediaPortrait(subj.name);
+          if (wikiHit?.imageUrl) imgUrl = wikiHit.imageUrl;
+        }
+        if (imgUrl) {
+          const fname = `subj-${++imgCounter}.jpg`;
+          const abs = path.join(workDir, fname);
+          if (await downloadImageSafe(imgUrl, abs)) {
+            mediaFiles[fname] = abs;
+            portraitCache.set(key, `work/${projectId}/${fname}`);
+          }
+        }
+      }
+    }
+
+    let sharedHeroBgRel;
+    if (!isDemo && story.heroImageUrl) {
+      const heroAbs = path.join(workDir, "hero-bg.jpg");
+      if (await downloadImageSafe(story.heroImageUrl, heroAbs)) {
+        mediaFiles["hero-bg.jpg"] = heroAbs;
+        sharedHeroBgRel = `work/${projectId}/hero-bg.jpg`;
+      }
+    }
+
+    const rawBeatsInput =
+      Array.isArray(story.beats) && story.beats.length > 0 ? story.beats : buildDemoNewsStory().beats;
+    const rawBeats = sanitizeNewsBeats(rawBeatsInput, story.headline, story.sourceName);
+
+    const { clips: videoClips, beatClipMap } = await fetchBeatMatchedVideoClips({
+      story,
+      beats: rawBeats,
+      workDir,
+      projectId,
+      isDemo,
+    });
+    for (const clip of videoClips) {
+      mediaFiles[clip.filename] = clip.filePath;
+    }
+    console.log(
+      `[WORLD-NEWS] Sourced ${videoClips.length} real moving video clip(s)${
+        videoClips.length ? ` (${videoClips.map((c) => `${c.filename}:${c.durationSec.toFixed(1)}s`).join(", ")})` : ""
+      }.`
+    );
+
+    if (requireRealVideo && !isDemo && videoClips.length === 0) {
+      console.warn(`[WORLD-NEWS] Skipping "${story.headline}" — 0 verified real video clips available.`);
+      try {
+        fs.rmSync(workDir, { recursive: true, force: true });
+      } catch {}
+      return { skippedNoVideo: true, storyId: story.id, headline: story.headline };
+    }
+
+    for (let i = 0; i < rawBeats.length; i++) {
+      const b = rawBeats[i];
+      const beatKey = `beat-${i + 1}`;
+      const text = String(b.text || "").trim() || story.headline;
+
+      const voAbs = path.join(workDir, `${beatKey}.mp3`);
+      const synth = await synthesizeSpeechToMp3({
+        text,
+        outMp3Path: voAbs,
+        voice: catMeta.edgeVoice,
+        kokoroVoice: catMeta.defaultVoice,
+        speed: 1.07,
+      });
+
+      let durSec = Math.max(2.4, text.split(/\s+/).length / 2.65 + 0.55);
+      let audioRel;
+      let words = [];
+      if (synth.ok && fs.existsSync(voAbs)) {
+        const info = await probeMedia(voAbs);
+        if (info.durationSec > 0.5) durSec = info.durationSec + 0.3;
+        mediaFiles[`${beatKey}.mp3`] = voAbs;
+        audioRel = `work/${projectId}/${beatKey}.mp3`;
+        try {
+          const whDir = path.join(workDir, `wh-${beatKey}`);
+          fs.mkdirSync(whDir, { recursive: true });
+          const tr = await transcribeClip(voAbs, whDir);
+          words = tr.words || [];
+        } catch {}
+      }
+
+      if (words.length < 2) {
+        const tokensList = text.split(/\s+/).filter(Boolean);
+        const totalMs = Math.round(durSec * 1000) - 80;
+        const step = Math.max(120, Math.floor(totalMs / Math.max(1, tokensList.length)));
+        words = tokensList.map((w, j) => ({
+          text: w,
+          startMs: j * step,
+          endMs: j === tokensList.length - 1 ? totalMs : (j + 1) * step,
+        }));
+      }
+
+      const enrichedWords = enrichCaptionWordEmphasis(words, extraEntityWords);
+      const captions = buildCaptionPages(enrichedWords, extraEntityWords);
+
+      let bgRel = sharedHeroBgRel;
+      if (!isDemo && videoClips.length === 0 && b.visualPrompt) {
+        const aiBgAbs = path.join(workDir, `${beatKey}-bg.png`);
+        const aiHit = await generateFreeAiImage({
+          prompt: `Vertical 9:16 sleek editorial broadcast photograph for ${catMeta.displayName}: ${b.visualPrompt}. Dramatic journalism lighting, clean framing, ZERO text overlays.`,
+          outPath: aiBgAbs,
+          width: 768,
+          height: 1344,
+          seed: 500 + i * 17,
+        });
+        if (aiHit?.path) {
+          mediaFiles[`${beatKey}-bg.png`] = aiBgAbs;
+          bgRel = `work/${projectId}/${beatKey}-bg.png`;
+        }
+      }
+
+      const mappedSubjects = (b.subjects || []).map((s) => ({
+        name: s.name,
+        role: s.role,
+        imageSrc: portraitCache.get(String(s.name || "").toLowerCase()) || undefined,
+        accentColor: i % 2 === 0 ? catMeta.primary : catMeta.accent,
+      }));
+
+      const beatDurationFrames = Math.max(48, Math.round(durSec * FPS));
+      let bgVideoSrc;
+      let bgVideoStartFrame = 0;
+      let secondaryVideoSrc;
+      let secondaryVideoStartFrame = 0;
+      let videoCredit = "";
+      const desiredLayout = b.layout || (i % 2 === 1 ? "split" : "full");
+      let beatLayout = "full";
+
+      const primaryClip = beatClipMap[i] || (videoClips.length ? videoClips[i % videoClips.length] : null);
+      if (primaryClip) {
+        const pTotalFrames = Math.floor((primaryClip.durationSec || 15) * FPS);
+        const pMaxStart = Math.max(0, pTotalFrames - beatDurationFrames - 10);
+        bgVideoSrc = primaryClip.relPath;
+        bgVideoStartFrame = pMaxStart > 0 ? Math.min(pMaxStart, Math.round(i * 3.2 * FPS) % pMaxStart) : 0;
+        videoCredit = primaryClip.credit || story.sourceName || "";
+
+        if (
+          resolvedStyle !== "tabloid-brief" &&
+          desiredLayout === "split" &&
+          (videoClips.length >= 2 || primaryClip.durationSec >= 14)
+        ) {
+          const secondaryClip =
+            videoClips.length >= 2 ? videoClips[(i + 1) % videoClips.length] : primaryClip;
+          const sTotalFrames = Math.floor((secondaryClip.durationSec || 15) * FPS);
+          const sMaxStart = Math.max(0, sTotalFrames - beatDurationFrames - 10);
+          beatLayout = "split";
+          secondaryVideoSrc = secondaryClip.relPath;
+          secondaryVideoStartFrame =
+            sMaxStart > 0
+              ? Math.min(
+                  sMaxStart,
+                  videoClips.length >= 2
+                    ? Math.round((i + 0.5) * 2.5 * FPS) % sMaxStart
+                    : (bgVideoStartFrame + 6 * FPS) % sMaxStart
+                )
+              : 0;
+        }
+      }
+
+      const speakerName = String(b.speakerName || "").trim() || mappedSubjects[0]?.name || "";
+      const speakerRole = String(b.speakerRole || "").trim() || mappedSubjects[0]?.role || "";
+
+      renderedBeats.push({
+        id: b.id || beatKey,
+        layout: beatLayout,
+        text,
+        videoQuery: b.videoQuery || "",
+        visualPrompt: b.visualPrompt,
+        bgImageSrc: bgRel,
+        bgVideoSrc,
+        bgVideoStartFrame,
+        secondaryVideoSrc,
+        secondaryVideoStartFrame,
+        videoCredit,
+        speakerName,
+        speakerRole,
+        subjects: mappedSubjects,
+        highlightStat: b.highlightStat || "",
+        lowerThird: b.lowerThird || "",
+        motion: b.motion || "zoom-in",
+        transition: "none",
+        transitionFrames: 0,
+        sfx: b.sfx || (i === 0 ? "boom" : "none"),
+        durationInFrames: beatDurationFrames,
+        audioSrc: audioRel,
+        captions,
+      });
+    }
+
+    const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+    if (fs.existsSync(musicDir)) {
+      const tracks = fs.readdirSync(musicDir).filter((f) => /\.(mp3|wav|m4a)$/i.test(f));
+      if (tracks.length > 0) {
+        effectiveMusicRel = `audio/music/${tracks[Math.floor(Math.random() * tracks.length)]}`;
+      }
     }
   }
 
@@ -1493,6 +1877,7 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
   const inputProps = {
     projectId,
     category,
+    newsStyle: resolvedStyle,
     headline: story.headline,
     kicker: "BREAKING",
     sourceName: story.sourceName || "QAB News Desk",
@@ -1501,8 +1886,8 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
     fps: FPS,
     durationInFrames: 0,
     beats: renderedBeats,
-    musicSrc: musicRel,
-    musicBaseVolume: 0.08,
+    musicSrc: effectiveMusicRel,
+    musicBaseVolume: effectiveMusicVolume,
   };
 
   const composition = await selectComposition({
@@ -1586,7 +1971,7 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
       formatLabel: `World News · ${catMeta.displayName}`,
       candidate: {
         clipId: `worldnews:${story.id}`,
-        streamerName: (story.subjects?.[0]?.name || catMeta.displayName),
+        streamerName: story.subjects?.[0]?.name || catMeta.displayName,
         streamerHandle: story.sourceName || tokens.channel.handle,
         platform: "NEWS",
         sourceUrl: story.sourceUrl || "",
@@ -1611,6 +1996,7 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
         id: story.id,
         headline: story.headline,
         category,
+        newsStyle: resolvedStyle,
         status: finalStatus,
         youtubeUrl: youtubeUrl || "",
         finishedAt: new Date().toISOString(),
@@ -1618,7 +2004,7 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
       ...(db.history || []).filter((h) => h?.id && h.id !== story.id),
     ];
     writeNewsDb({ ...db, stories: remaining, history: nextHistory });
-    console.log(`[WORLD-NEWS] Archived "${story.headline}" (${finalStatus}) and cleared from active desk.`);
+    console.log(`[WORLD-NEWS] Archived "${story.headline}" (${finalStatus}, ${resolvedStyle}) and cleared from active desk.`);
 
     try {
       await scoutWorldwideNews({ category: "all", limit: 6 });
@@ -1627,7 +2013,124 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
     }
   }
 
-  return { projectId, finalMp4, thumbJpg, youtubeUrl };
+  return { projectId, finalMp4, thumbJpg, youtubeUrl, newsStyle: resolvedStyle };
+}
+
+export function scoreStoryForAutopilot(story) {
+  if (!story) return 0;
+  let score = 0;
+  if (story.status === "APPROVED") score += 100;
+  if (String(story.videoRefUrl || "").trim()) score += 3;
+  if (Array.isArray(story.subjects) && story.subjects.length > 0) score += 2;
+  if (
+    /\b(says|tells|warns|slams|speaks|interview|video|watch|captured|moment|summons|announces)\b/i.test(
+      story.headline || ""
+    )
+  ) {
+    score += 2;
+  }
+  const ageHrs = story.pubDate
+    ? Math.max(0, (Date.now() - Date.parse(story.pubDate)) / 3_600_000)
+    : 12;
+  if (!Number.isNaN(ageHrs)) {
+    if (ageHrs <= 12) score += 2;
+    else if (ageHrs <= 24) score += 1;
+  }
+  if (String(story.summary || "").length > 40) score += 1;
+  if (Array.isArray(story.beats) && story.beats.length >= 3) score += 1;
+  return score;
+}
+
+export function selectAutopilotNewsStyle(story, requestedStyle = "auto") {
+  const req = String(requestedStyle || "").trim().toLowerCase();
+  if (req && req !== "auto" && VALID_NEWS_STYLES.has(req)) return req;
+  const h = String(story?.headline || "");
+  if (
+    /\b(interview|press conference|tells|speaks|remarks|quote)\b/i.test(h) &&
+    (story?.videoRefUrl || (story?.subjects?.length || 0) > 0)
+  ) {
+    return "direct-clip";
+  }
+  if (String(story?.summary || "").length > 170 && (story?.subjects?.length || 0) >= 2) {
+    return "deep-brief";
+  }
+  return "tabloid-brief";
+}
+
+export async function runWorldNewsAutopilot({
+  category = "all",
+  maxPosts = 1,
+  newsStyle = "auto",
+  isDemo = false,
+  isDry = false,
+} = {}) {
+  const catFilter = category && category !== "all" ? normalizeNewsCategory(category) : "all";
+  let db = readNewsDb();
+  let pool = (db.stories || []).filter(
+    (s) =>
+      (s.status === "APPROVED" || s.status === "PENDING") &&
+      (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter)
+  );
+
+  if (pool.length < 3 && !isDemo) {
+    console.log(`[WORLD-NEWS] Autopilot scouting fresh stories (category=${catFilter})...`);
+    await scoutWorldwideNews({ category: catFilter, limit: 8 });
+    db = readNewsDb();
+    pool = (db.stories || []).filter(
+      (s) =>
+        (s.status === "APPROVED" || s.status === "PENDING") &&
+        (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter)
+    );
+  }
+
+  const ranked = [...pool].sort((a, b) => scoreStoryForAutopilot(b) - scoreStoryForAutopilot(a));
+  const limitPosts = Math.max(1, Math.min(3, Number(maxPosts) || 1));
+  const maxAttempts = Math.min(ranked.length, Math.max(4, limitPosts * 4));
+  const results = [];
+  let publishedCount = 0;
+
+  for (let idx = 0; idx < maxAttempts && publishedCount < limitPosts; idx++) {
+    const cand = ranked[idx];
+    const pickedStyle = selectAutopilotNewsStyle(cand, newsStyle);
+    console.log(
+      `[WORLD-NEWS] Autopilot attempt ${idx + 1}/${maxAttempts}: "${cand.headline}" (score=${scoreStoryForAutopilot(
+        cand
+      )}, style=${pickedStyle})`
+    );
+    const res = await publishWorldNews({
+      newsId: cand.id,
+      newsStyle: pickedStyle,
+      requireRealVideo: !isDemo,
+      isDemo,
+      isDry,
+    });
+    if (res?.skippedNoVideo) {
+      if (!isDemo && !isDry) {
+        const curDb = readNewsDb();
+        const remaining = (curDb.stories || []).filter((s) => s.id !== cand.id);
+        const nextHistory = [
+          {
+            id: cand.id,
+            headline: cand.headline,
+            category: normalizeNewsCategory(cand.category),
+            status: "SKIPPED_NO_VIDEO",
+            youtubeUrl: "",
+            finishedAt: new Date().toISOString(),
+          },
+          ...(curDb.history || []).filter((h) => h?.id && h.id !== cand.id),
+        ];
+        writeNewsDb({ ...curDb, stories: remaining, history: nextHistory });
+      }
+      continue;
+    }
+    results.push(res);
+    publishedCount++;
+  }
+
+  console.log(
+    `[WORLD-NEWS] Autopilot finished: published=${publishedCount}/${limitPosts} story(ies).`
+  );
+  return { publishedCount, results };
 }
 
 const isMain =
@@ -1636,6 +2139,7 @@ const isMain =
 if (isMain) {
   const argv = process.argv.slice(2);
   const isScout = argv.includes("--scout");
+  const isAutopilot = argv.includes("--autopilot");
   const isDemo = argv.includes("--demo");
   const isDry = argv.includes("--dry-run") || isDemo;
   const catArg =
@@ -1646,10 +2150,27 @@ if (isMain) {
     argv.find((a) => a.startsWith("--publish-id="))?.split("=")[1] ||
     process.env.NEWS_ID ||
     "";
+  const styleArg =
+    argv.find((a) => a.startsWith("--style="))?.split("=")[1] ||
+    process.env.NEWS_STYLE ||
+    (isAutopilot ? "auto" : "tabloid-brief");
+  const maxPostsArg = Number(
+    argv.find((a) => a.startsWith("--max-posts="))?.split("=")[1] ||
+      process.env.NEWS_MAX_POSTS ||
+      "1"
+  );
 
   if (isScout) {
     await scoutWorldwideNews({ category: catArg, limit: 8 });
+  } else if (isAutopilot) {
+    await runWorldNewsAutopilot({
+      category: catArg,
+      maxPosts: maxPostsArg,
+      newsStyle: styleArg,
+      isDemo,
+      isDry,
+    });
   } else {
-    await publishWorldNews({ newsId: idArg, isDemo, isDry });
+    await publishWorldNews({ newsId: idArg, newsStyle: styleArg, isDemo, isDry });
   }
 }
