@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:06:47.729Z",
+  "updatedAt": "2026-12-07T17:06:59.354Z",
   "stories": [
     {
       "id": "wn_53c905a804",
@@ -135,7 +135,7 @@
       "sourceName": "BBC Sport",
       "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:05:37.147Z",
+      "createdAt": "2026-12-07T17:06:37.504Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
       "subjects": [
         {
@@ -241,13 +241,13 @@
       "category": "entertainment",
       "newsStyle": "tabloid-brief",
       "headline": "A new generation of actors take on the iconic world of Harry Potter",
-      "hookHeadline": "NEW GENERATION OF ACTORS TAKE ON HARRY POTTER WORLD",
-      "viralTitle": "New Cast Steps Into The Magical World Of Harry Potter! #shorts",
-      "summary": "A fresh generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
+      "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
+      "viralTitle": "Fresh Faces Cast in Iconic Harry Potter World #shorts",
+      "summary": "A brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
       "sourceName": "AP News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:05:42.184Z",
+      "createdAt": "2026-12-07T17:06:42.959Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -259,15 +259,15 @@
       ],
       "hashtags": [
         "#HarryPotter",
+        "#WizardingWorld",
         "#CastingNews",
-        "#Magic",
-        "#Movies",
-        "#Entertainment",
+        "#EntertainmentNews",
+        "#MovieNews",
         "#PopCulture",
-        "#Film",
+        "#FilmUpdates",
         "#GeekCulture",
+        "#BookAdaptation",
         "#QAB",
-        "#News",
         "#shorts",
         "#viral"
       ],
@@ -287,29 +287,29 @@
         "HarryPotter",
         "fyp",
         "news",
+        "WizardingWorld",
         "CastingNews",
-        "Magic",
-        "Movies",
-        "Entertainment",
+        "EntertainmentNews",
+        "MovieNews",
         "PopCulture"
       ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA fresh generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #CastingNews #Magic #Movies #Entertainment #PopCulture #Film #GeekCulture #QAB #News #shorts #viral",
+      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #MovieNews #PopCulture #FilmUpdates #GeekCulture #BookAdaptation #QAB #shorts #viral",
       "videoQueries": [
-        "Harry Potter magical castle exterior",
-        "actors auditioning on stage",
-        "wizarding world set production",
-        "red carpet premiere lights",
+        "Harry Potter castle aerial shot",
+        "actor auditioning script reading",
+        "movie set behind the scenes",
+        "red carpet film premiere",
         "Harry Potter interview speech news",
         "new generation actors take the news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "A brand new generation of young actors is officially stepping into the iconic magical world of Harry Potter.",
+          "id": 1,
+          "text": "A brand new generation of rising actors is officially taking over the iconic wizarding world.",
           "layout": "full",
-          "videoQuery": "Harry Potter magical castle exterior",
+          "videoQuery": "Harry Potter castle aerial shot",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Harry Potter",
@@ -317,17 +317,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Cinematic shot of magical castle exterior.",
+          "visualPrompt": "Cinematic aerial view of Hogwarts castle with magical atmosphere.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Fresh faces are being chosen to breathe life back into the legendary characters created by J.K. Rowling.",
+          "id": 2,
+          "text": "Fresh faces are stepping into legendary roles for the massive upcoming fantasy screen adaptation project.",
           "layout": "full",
-          "videoQuery": "actors auditioning on stage",
+          "videoQuery": "actor auditioning script reading",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Harry Potter",
@@ -335,17 +335,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Actors preparing scripts on a production stage.",
+          "visualPrompt": "Young actors reading scripts intensely in a modern casting studio.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Production teams promise a faithful yet modern retelling of the fantasy series that defined an entire generation.",
+          "id": 3,
+          "text": "Production is gearing up to bring J.K. Rowling's beloved magical universe back to life.",
           "layout": "full",
-          "videoQuery": "wizarding world set production",
+          "videoQuery": "movie set behind the scenes",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Harry Potter",
@@ -353,7 +353,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Behind-the-scenes look at magical set design.",
+          "visualPrompt": "Busy film set crew setting up lighting and cameras for a fantasy scene.",
           "transition": "none",
           "sfx": "none"
         }
@@ -367,13 +367,13 @@
       "category": "politics",
       "newsStyle": "tabloid-brief",
       "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-      "hookHeadline": "POOR ARRANGEMENTS, COORDINATION ISSUES MAR FIRST DAY OF ",
-      "viralTitle": "Poor arrangements, coordination issues mar first day of Telangana Global Summit #shorts",
-      "summary": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
+      "hookHeadline": "TELANGANA GLOBAL SUMMIT PLAGUED BY CHAOS",
+      "viralTitle": "Telangana Global Summit Day One Hit By Chaos! #shorts",
+      "summary": "The first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.",
       "sourceName": "Telangana Today",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:06:26.552Z",
+      "createdAt": "2026-12-07T17:06:45.654Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -390,18 +390,18 @@
         }
       ],
       "hashtags": [
+        "#Telangana",
+        "#GlobalSummit",
+        "#TelanganaNews",
+        "#IndiaNews",
+        "#SummitChaos",
+        "#BreakingNews",
+        "#QAB",
+        "#WorldNews",
+        "#EventDisaster",
+        "#NewsShorts",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#TelanganaGlobalSummit",
-        "#Poor",
-        "#TelanganaGlobal",
-        "#Summit"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -419,21 +419,29 @@
         "headlines",
         "TelanganaGlobalSummit",
         "TelanganaGlobal",
-        "Summit"
+        "Summit",
+        "Telangana",
+        "GlobalSummit",
+        "TelanganaNews",
+        "IndiaNews"
       ],
-      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\n\nReported via Telangana Today.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #TelanganaGlobalSummit #Poor #TelanganaGlobal #Summit",
+      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\nThe first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #GlobalSummit #TelanganaNews #IndiaNews #SummitChaos #BreakingNews #QAB #WorldNews #EventDisaster #NewsShorts #shorts #viral",
       "videoQueries": [
+        "Telangana Global Summit venue crowd",
+        "Indian police official at event",
+        "confused attendees at summit",
+        "empty convention center seats",
         "Telangana Global Summit interview speech news",
-        "Poor arrangements coordination issues mar news clip",
-        "Poor news interview"
+        "Poor arrangements coordination issues mar news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Poor arrangements, coordination issues mar first day of Telangana Global Summit.",
+          "text": "Poor arrangements and severe coordination issues completely marred the opening day of the Telangana Global Summit.",
           "layout": "full",
-          "speakerName": "Telangana Global Summit",
-          "speakerRole": "Indian police official",
+          "videoQuery": "Telangana Global Summit venue crowd",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
           "subjects": [
             {
               "name": "Telangana Global Summit",
@@ -441,13 +449,48 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "Telangana Global Summit news footage",
-          "visualPrompt": "News broadcast footage for Poor arrangements, coordination issues mar first day of Telangana Global Summit",
+          "visualPrompt": "Wide shot of crowded summit entrance with confused attendees.",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Local authorities and event organizers struggled to manage the massive crowds arriving at the major economic conference.",
+          "layout": "full",
+          "videoQuery": "Indian police official at event",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of police official trying to manage restless crowds.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Attendees voiced heavy frustration over long delays and complete lack of basic logistical support inside the venue.",
+          "layout": "full",
+          "videoQuery": "confused attendees at summit",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Poor",
+              "role": "Lack of economic resources",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Frustrated delegates waiting in crowded convention center hallways.",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -456,41 +499,41 @@
       "category": "tech",
       "newsStyle": "tabloid-brief",
       "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO DROPS HOLIDAY DEALS",
-      "viralTitle": "Nintendo Drops Massive Holiday Deals On Switch Gear! #shorts",
-      "summary": "Nintendo announces its official holiday deals covering Switch hardware and games ahead of the shopping season.",
+      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
+      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
+      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
       "sourceName": "Kotaku",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:06:30.773Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "createdAt": "2026-12-07T17:06:53.177Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
           "name": "Nintendo Reveals Its",
-          "canonicalTitle": "Nintendo Switch 2",
-          "role": "Hybrid video game console",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "canonicalTitle": "Wii",
+          "role": "Home video game console by Nintendo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "name": "Holiday Deals On",
-          "canonicalTitle": "Black Friday (shopping)",
-          "role": "Friday following Thanksgiving in the US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Black_Friday_by_Powhusku.jpg/3840px-Black_Friday_by_Powhusku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#Nintendo",
-        "#Switch",
-        "#Gaming",
-        "#HolidayDeals",
-        "#TechNews",
-        "#BlackFriday",
-        "#VideoGames",
-        "#QAB",
-        "#News",
         "#shorts",
         "#viral",
-        "#trending"
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#NintendoRevealsIts",
+        "#HolidayDealsOn",
+        "#NintendoReveals",
+        "#HolidayDeals"
       ],
       "youtubeTags": [
         "shorts",
@@ -510,76 +553,35 @@
         "NintendoRevealsIts",
         "HolidayDealsOn",
         "NintendoReveals",
-        "HolidayDeals",
-        "Nintendo",
-        "Switch"
+        "HolidayDeals"
       ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\nNintendo announces its official holiday deals covering Switch hardware and games ahead of the shopping season.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Nintendo #Switch #Gaming #HolidayDeals #TechNews #BlackFriday #VideoGames #QAB #News #shorts #viral #trending",
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
       "videoQueries": [
-        "Nintendo Switch console closeup",
-        "Holiday shopping retail store",
-        "Video game shelves display",
-        "Nintendo gaming controller action",
         "Nintendo Reveals Its interview speech news",
-        "Nintendo Reveals Its Holiday Deals news clip"
+        "Nintendo Reveals Its Holiday Deals news clip",
+        "Holiday Deals On news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "Nintendo has officially revealed its major holiday deals covering Switch hardware and game titles.",
+          "id": "beat-1",
+          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
           "layout": "full",
-          "videoQuery": "Nintendo Switch console closeup",
-          "speakerName": "News Anchor",
-          "speakerRole": "Host",
+          "speakerName": "Nintendo Reveals Its",
+          "speakerRole": "Home video game console by Nintendo",
           "subjects": [
             {
               "name": "Nintendo Reveals Its",
-              "role": "Hybrid video game console",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "role": "Home video game console by Nintendo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up shot of a Nintendo Switch console on a sleek studio desk.",
+          "videoQuery": "Nintendo Reveals Its news footage",
+          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
           "transition": "none",
           "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The massive seasonal discounts roll out just ahead of the busy Black Friday shopping weekend.",
-          "layout": "full",
-          "videoQuery": "Holiday shopping retail store",
-          "speakerName": "News Anchor",
-          "speakerRole": "Host",
-          "subjects": [
-            {
-              "name": "Holiday Deals On",
-              "role": "Friday following Thanksgiving in the US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Black_Friday_by_Powhusku.jpg/3840px-Black_Friday_by_Powhusku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing busy shoppers browsing holiday displays in a bright retail store.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Gamers can expect reduced prices on select hybrid consoles and popular software across major retailers.",
-          "layout": "full",
-          "videoQuery": "Video game shelves display",
-          "speakerName": "News Anchor",
-          "speakerRole": "Host",
-          "subjects": [
-            {
-              "name": "Nintendo Reveals Its",
-              "role": "Hybrid video game console",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of video game shelves stacked with popular Switch game titles.",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -594,7 +596,7 @@
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:06:44.128Z",
+      "createdAt": "2026-12-07T17:06:56.144Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
@@ -611,18 +613,18 @@
         }
       ],
       "hashtags": [
-        "#NYC",
         "#NewYork",
-        "#SubwayCrime",
-        "#WorldNews",
+        "#NYCNews",
+        "#SubwayAttack",
         "#CrimeNews",
+        "#WorldNews",
+        "#USNews",
         "#Justice",
+        "#BreakingNews",
         "#QAB",
         "#NewsShorts",
-        "#BreakingNews",
         "#shorts",
-        "#viral",
-        "#trending"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -642,27 +644,27 @@
         "LiangJieCai",
         "What",
         "Liang",
-        "NYC",
         "NewYork",
-        "SubwayCrime"
+        "NYCNews",
+        "SubwayAttack"
       ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NYC #NewYork #SubwayCrime #WorldNews #CrimeNews #Justice #QAB #NewsShorts #BreakingNews #shorts #viral #trending",
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
       "videoQueries": [
         "New York subway station entrance",
-        "Police tape Brooklyn subway",
-        "NYC police press conference",
-        "Subway platform security camera",
+        "Brooklyn subway platform exterior",
+        "Police tape New York transit",
+        "NYC police department press conference",
         "Liang Jie Cai interview speech news",
         "What know about New York news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Two teenagers and a twelve-year-old are charged over the fatal subway beating of Liang Jie Cai.",
+          "id": "1",
+          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
           "layout": "full",
           "videoQuery": "New York subway station entrance",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -675,12 +677,12 @@
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The Chinese immigrant was attacked on a Brooklyn platform, sparking outrage across the city.",
+          "id": "2",
+          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
           "layout": "full",
-          "videoQuery": "Police tape Brooklyn subway",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "videoQuery": "Brooklyn subway platform exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -688,17 +690,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Police crime scene tape cordoning off a Brooklyn subway station platform.",
+          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Investigators confirmed the three young suspects now face serious charges for the brutal homicide.",
+          "id": "3",
+          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
           "layout": "full",
-          "videoQuery": "NYC police press conference",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "videoQuery": "Police tape New York transit",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -706,7 +708,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "New York City police department microphones at a press briefing podium.",
+          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1852,153 +1854,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_8cdd5564b7",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Global Summit: Police urge early start after Day 1 congestion",
-      "hookHeadline": "POLICE ISSUE SUMMIT TRAFFIC ALERT",
-      "viralTitle": "Police urge early start after Day 1 Global Summit traffic chaos #shorts",
-      "summary": "Police have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.",
-      "sourceName": "The Siasat Daily",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMEZLTU12RHNPYzRYR3ZiME5ZVFlYLU9yMXFUNHY5SkdHT2pxWFo1aldwYWNsN0ctQTg1RkU0ZWF1dFg2Mjl4aUdYZkFVZFNxWVJzNVBrNjN0X1dpRzJSMkp5b19MMGRCb0ZyVU1JYnVGaVF2RlJnWVRoZks4WTRZTnc3dGMwQ21SUUpOTVBrclVvNld4MWZV0gGcAUFVX3lxTFBHWFJYUkhyc0xVYzQ1b2pqaFc2QjZSSmlfbS1BbDFwZmEtR2VDRG1lS1dHQ2lkajA0VV92MFE3YUJNblRCcDF5c1M2eThVaGhuTFRDbTI3WFdnLXRSSl85UmZFbjhOVHlyMkI1QnZROUx1ZEtsM0JQTWJRR2NodGhZb1FGbzBpVXpWUWYwWUJLbkh6dDVoLWZaWXp3cA?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:16:54 GMT",
-      "createdAt": "2026-12-07T16:27:51.512Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Summit",
-          "canonicalTitle": "Summit",
-          "role": "Point on a surface with a higher elevation tha",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Police",
-          "canonicalTitle": "Police",
-          "role": "Law-enforcement body",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GlobalSummit",
-        "#TrafficAlert",
-        "#News",
-        "#BreakingNews",
-        "#PoliceNotice",
-        "#SummitNews",
-        "#TrafficCongestion",
-        "#TravelDelay",
-        "#WorldNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Summit",
-        "Police",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "GlobalSummit",
-        "fyp",
-        "TrafficAlert",
-        "News",
-        "BreakingNews",
-        "PoliceNotice",
-        "SummitNews"
-      ],
-      "youtubeDescription": "Global Summit: Police urge early start after Day 1 congestion\nPolice have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.\nReported via The Siasat Daily.\nFollow @qabid1 for fast daily world news.\n#GlobalSummit #TrafficAlert #News #BreakingNews #PoliceNotice #SummitNews #TrafficCongestion #TravelDelay #WorldNews #shorts #viral #trending",
-      "videoQueries": [
-        "Police directing summit venue traffic",
-        "Global summit traffic gridlock",
-        "Police advisory signage venue",
-        "Summit venue aerial view roads",
-        "Summit interview speech news",
-        "Global Summit Police urge early news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Police urged Global Summit attendees to leave early following severe traffic congestion on Day 1.",
-          "layout": "full",
-          "videoQuery": "Police directing summit venue traffic",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Police officers managing heavy traffic outside a large international summit conference hall.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Major roads around the venue suffered massive gridlock, trapping delegates and local commuters in heavy delays.",
-          "layout": "full",
-          "videoQuery": "Global summit traffic gridlock",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Aerial shot of long lines of cars gridlocked near a modern international summit building.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Officers released urgent travel advice instructing all attendees to adjust schedules before tomorrow's opening sessions.",
-          "layout": "full",
-          "videoQuery": "Police advisory signage venue",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Police",
-              "role": "Law-enforcement body",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Summit",
-              "role": "Point on a surface with a higher elevation tha",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Digital road sign displaying travel advisories near a summit security checkpoint.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_e2571ace98",
       "category": "tech",
       "newsStyle": "tabloid-brief",
@@ -2364,13 +2219,13 @@
   ],
   "history": [
     {
-      "id": "wn_b77510a796",
-      "headline": "Bath to play final two Prem home games at Reading",
-      "category": "sports",
+      "id": "wn_8cdd5564b7",
+      "headline": "Global Summit: Police urge early start after Day 1 congestion",
+      "category": "politics",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/VFMj8apJ30I",
-      "finishedAt": "2026-12-07T17:05:07.729Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/8q89077vVAk",
+      "finishedAt": "2026-12-07T17:05:13.860Z"
     },
     {
       "id": "wn_0be72aa1d7",
@@ -2664,6 +2519,15 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T16:20:42.912Z"
+    },
+    {
+      "id": "wn_b77510a796",
+      "headline": "Bath to play final two Prem home games at Reading",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/VFMj8apJ30I",
+      "finishedAt": "2026-12-07T17:05:07.729Z"
     },
     {
       "id": "wn_edba9bd95e",
