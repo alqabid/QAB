@@ -1,653 +1,32 @@
 {
-  "updatedAt": "2026-12-07T17:59:38.283Z",
+  "updatedAt": "2026-12-07T18:01:01.797Z",
   "stories": [
     {
-      "id": "wn_6286aa4c4a",
+      "id": "wn_268be94de3",
       "category": "world",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Legal weddings will be held at Stonehenge for the first time next year",
-      "hookHeadline": "WEDDINGS AT STONEHENGE",
-      "viralTitle": "First Ever Legal Weddings Coming To Stonehenge #shorts",
-      "summary": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
-      "sourceName": "The Washington Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ1hkRHlsQkpLSVllVmwtM0Q0OUZFWnNaZDZHcjB4VzRGMTNSX0pHaHVCXzJYUkJKajF4N05fVmlqeDFNMFBQZ29CMUJYZmJwN29QM3p5Z01BeGhFb3lkV2h1Q3JEdFQtd0hvVUFqMkM0YXF2MWxSMmwwcGhyLXhwSjQyelFIWlFHa2dLRndsRGZCYWxNOXZRUWZ5Q2hQV2R2NzBPYUlpMWVCdw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:05:56 GMT",
-      "createdAt": "2026-12-07T17:37:11.507Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "headline": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
+      "hookHeadline": "WHITE HOUSE USES $300M IN SETTLEMENT FUNDS FOR TRUMP'S D",
+      "viralTitle": "White House uses $300m in settlement funds for Trump's DC projects, reports say #shorts",
+      "summary": "The White House says the funding strategy was 'thoroughly vetted' by the justice department but some experts are questioning it.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 17:38:53 GMT",
+      "createdAt": "2026-12-07T17:55:33.344Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e5a6/live/efe7a040-f261-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
-          "name": "Legal",
-          "canonicalTitle": "Law",
-          "role": "System of enforceable rules",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "White House",
+          "canonicalTitle": "White House",
+          "role": "Residence and workplace of the US president",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Stonehenge",
-          "canonicalTitle": "Stonehenge",
-          "role": "Prehistoric monument in England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Stonehenge",
-        "#WorldNews",
-        "#History",
-        "#TravelNews",
-        "#UKNews",
-        "#Weddings",
-        "#Heritage",
-        "#EnglishHeritage",
-        "#NewsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Stonehenge",
-        "WorldNews",
-        "History",
-        "TravelNews",
-        "UKNews",
-        "Weddings",
-        "Heritage",
-        "EnglishHeritage",
-        "NewsShorts",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Legal weddings will be held at Stonehenge for the first time next year\n\nLegal weddings will be held at the prehistoric monument Stonehenge for the first time next year.\n\n#Stonehenge #WorldNews #History #TravelNews #UKNews #Weddings #Heritage #EnglishHeritage #NewsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Stonehenge prehistoric monument England aerial",
-        "English Heritage landmark UK tourism",
-        "Stonehenge historical site visitor center",
-        "Legal interview speech news",
-        "Legal weddings will held Stonehenge news clip",
-        "Stonehenge news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
-          "layout": "full",
-          "videoQuery": "Stonehenge prehistoric monument England aerial",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide drone shot of the ancient stone circle at Stonehenge.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "English Heritage confirmed couples can officially tie the knot inside the ancient stone circle.",
-          "layout": "full",
-          "videoQuery": "English Heritage landmark UK tourism",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of the massive weathered sarsen stones.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The landmark policy opens up the four-thousand-year-old World Heritage site for private marriage ceremonies.",
-          "layout": "full",
-          "videoQuery": "Stonehenge historical site visitor center",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Tourists walking around the perimeter ropes at the historic monument.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:58:48.172Z"
-    },
-    {
-      "id": "wn_61c52dc540",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'She needs her A-game'",
-      "hookHeadline": "PUNDIT BACKS BEAU GREAVES FOR ALLY PALLY SHOCK",
-      "viralTitle": "Beau Greaves tipped for World Darts Championship upset #shorts",
-      "summary": "Pundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.",
-      "sourceName": "Could Greaves shock Wade in Worlds opener?",
-      "sourceUrl": "https://news.sky.com/story/world-darts-championship-could-beau-greaves-shock-james-wade-in-blockbuster-opener-at-alexandra-palace-13621150",
-      "pubDate": "Mon, 07 Dec 2026 17:30:00 +0000",
-      "createdAt": "2026-12-07T17:37:21.807Z",
-      "heroImageUrl": "https://e3.365dm.com/26/11/1920x1080/skysports-wade-greaves_7420885.jpg?20261130205539",
-      "subjects": [],
-      "hashtags": [
-        "#BeauGreaves",
-        "#JamesWade",
-        "#WorldDartsChampionship",
-        "#AllyPally",
-        "#Darts",
-        "#LauraTurner",
-        "#PDC",
-        "#DartsNews",
-        "#SportsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "BeauGreaves",
-        "JamesWade",
-        "WorldDartsChampionship",
-        "AllyPally",
-        "Darts",
-        "LauraTurner",
-        "PDC",
-        "DartsNews",
-        "SportsShorts",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "'She needs her A-game'\n\nPundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.\n\n#BeauGreaves #JamesWade #WorldDartsChampionship #AllyPally #Darts #LauraTurner #PDC #DartsNews #SportsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Laura Turner darts pundit interview",
-        "World Darts Championship Alexandra Palace venue",
-        "Beau Greaves darts match Alexandra Palace",
-        "James Wade World Darts Championship stage",
-        "She needs her A-game news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Pundit Laura Turner is backing Beau Greaves to shock four-time semi-finalist James Wade.",
-          "layout": "full",
-          "videoQuery": "Laura Turner darts pundit interview",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Pundit Laura Turner speaking in a broadcast studio setting.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The pair face off in a blockbuster opening match at the World Darts Championship.",
-          "layout": "full",
-          "videoQuery": "World Darts Championship Alexandra Palace venue",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Exterior and signage of Alexandra Palace for the darts tournament.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Turner warns that Greaves will need her absolute A-game against the experienced star.",
-          "layout": "full",
-          "videoQuery": "Beau Greaves darts match Alexandra Palace",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Beau Greaves throwing darts on the main stage.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:57:50.033Z"
-    },
-    {
-      "id": "wn_a109d020c1",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse",
-      "hookHeadline": "JESSE EISENBERG TAKES AIM AT PRETENCIOUS ACTING CULTURE",
-      "viralTitle": "Jesse Eisenberg Slams Hollywood Blowhards #shorts",
-      "summary": "Actor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.",
-      "sourceName": "Gothamist",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdEJjSjJ3blJVZE80RHRiS184eW9ScmFXTG9DUFZRZWtsbG5kVU14VmVhR0FsNWRPU3AzYzZ6TW5iVXZueXJKYklna3FHYTZvdTlBUlA3OWJOX29jTlVLTVRqYmZ5eTEwQ3k2VnduZEpsZW1nZ1lEdTRHNGdsNjhpR1ZHaHJKSlAzbFZ2czZJQ2pmTEJmVnhDeVVuMkt3NWNQdDhyT1pmTkxVZw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:00:00 GMT",
-      "createdAt": "2026-12-07T17:37:33.398Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Early Addition",
-          "canonicalTitle": "Addition",
-          "role": "Arithmetic operation",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Jesse Eisenberg",
-          "canonicalTitle": "Jesse Eisenberg",
-          "role": "American actor, playwright, and filmmaker (bor",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#JesseEisenberg",
-        "#Hollywood",
-        "#ActorLife",
-        "#Gothamist",
-        "#EntertainmentNews",
-        "#FilmIndustry",
-        "#CelebrityNews",
-        "#PopCulture",
-        "#MovieStars",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Early Addition",
-        "Jesse Eisenberg",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "EarlyAddition",
-        "JesseEisenberg",
-        "fyp",
-        "news",
-        "Hollywood",
-        "ActorLife",
-        "Gothamist"
-      ],
-      "youtubeDescription": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse\nActor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.\nReported via Gothamist.\nFollow @qabid1 for fast daily world news.\n#JesseEisenberg #Hollywood #ActorLife #Gothamist #EntertainmentNews #FilmIndustry #CelebrityNews #PopCulture #MovieStars #QAB #shorts #viral",
-      "videoQueries": [
-        "Jesse Eisenberg interview red carpet",
-        "Actor Jesse Eisenberg film premiere",
-        "Jesse Eisenberg talking about acting",
-        "Hollywood actor speaking at event",
-        "Early Addition interview speech news",
-        "Early Addition Jesse Eisenberg the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "American actor Jesse Eisenberg has launched a scathing critique against pretentious industry blowhards.",
-          "layout": "full",
-          "videoQuery": "Jesse Eisenberg interview red carpet",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dynamic cut to Jesse Eisenberg speaking at a press event.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The playwright and filmmaker specifically targeted colleagues riding high horses with fake moral superiority.",
-          "layout": "full",
-          "videoQuery": "Actor Jesse Eisenberg film premiere",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up on Jesse Eisenberg gesturing during an interview.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Gothamist highlighted the fiery remarks from the filmmaker as the latest debate shakes up the entertainment world.",
-          "layout": "full",
-          "videoQuery": "Jesse Eisenberg talking about acting",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Graphic overlay displaying the Gothamist article headline.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5ca1d879d6",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show",
-      "hookHeadline": "USHER SURPRISES YUNG MIAMI WITH LUXURY BAG AND USHER BUCKS",
-      "viralTitle": "Usher makes it rain Usher Bucks on Yung Miami in Miami! #shorts",
-      "summary": "Usher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSkRybmhuSVcwWmRtMER6UmY0bXFUQmZTN25TSU8xVlFybGREQ215ZzFhcTZOeGJLc0FSNmRIMUl4cTc1RVNoUUx0cmhPYWUtZzlOZzZJNm1HNVc4ZGtwTTQ1dGd3U21LZkc5UmNYU1M4azQtNThtNU95bFJyLW01dFZZMkFQTnpYZlBDWXN1TnhIVzdsUjlubXdjX2U0Nk5aTXM1cE53?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:27:22 GMT",
-      "createdAt": "2026-12-07T17:37:54.664Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Usher Gifts Yung",
-          "canonicalTitle": "Zaytoven",
-          "role": "American record producer (born 1980)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Luxury Bag",
-          "canonicalTitle": "Black Bag",
-          "role": "2025 film by Steven Soderbergh",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Black_Bag_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Usher",
-        "#YungMiami",
-        "#MiamiConcert",
-        "#SpendDat",
-        "#UsherBucks",
-        "#HipHopNews",
-        "#LiveMusic",
-        "#Billboard",
-        "#RapUpdates",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Usher",
-        "YungMiami",
-        "MiamiConcert",
-        "SpendDat",
-        "UsherBucks",
-        "HipHopNews",
-        "LiveMusic",
-        "Billboard",
-        "RapUpdates",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show\n\nUsher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.\n\n#Usher #YungMiami #MiamiConcert #SpendDat #UsherBucks #HipHopNews #LiveMusic #Billboard #RapUpdates #QAB #shorts #viral",
-      "videoQueries": [
-        "Usher gifting luxury bag Miami concert",
-        "Usher making it rain Usher Bucks",
-        "Yung Miami Spend Dat live performance",
-        "Usher Yung Miami Miami concert",
-        "Usher luxury bag gift stage",
-        "Usher Bucks concert performance"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Usher shocked the Miami crowd by gifting Yung Miami a luxury bag on stage.",
-          "layout": "full",
-          "videoQuery": "Usher gifting luxury bag Miami concert",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Usher Gifts Yung",
-              "role": "American record producer (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic footage of Usher handing a luxury designer bag to Yung Miami on a brightly lit concert stage in Miami.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The superstar R and B artist made it rain custom Usher Bucks during their live track.",
-          "layout": "full",
-          "videoQuery": "Usher making it rain Usher Bucks",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Luxury Bag",
-              "role": "2025 film by Steven Soderbergh",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Black_Bag_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Concertgoers cheering as customized paper currency branded as Usher Bucks falls from the venue rafters during the performance.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The viral moment went down during a high energy performance of their hit song Spend Dat.",
-          "layout": "full",
-          "videoQuery": "Yung Miami Spend Dat live performance",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Usher Gifts Yung",
-              "role": "American record producer (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Action shot of Usher and Yung Miami performing the track Spend Dat together in front of a massive cheering audience.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:58:00.969Z"
-    },
-    {
-      "id": "wn_2cdb777e95",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Wahpeton High School ranks in top 10% of state schools",
-      "hookHeadline": "WAHPETON HIGH SCHOOL CRACKS NORTH DAKOTA TOP TEN PERCENT",
-      "viralTitle": "Wahpeton High School Ranks In State Top 10% #shorts",
-      "summary": "Wahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.",
-      "sourceName": "Wahpeton Daily News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQzNWVnJ5b044LXdUQUJfTEpTQzlpZ3U4SEtLalBramZzRjlNYVhPVVQwWVJQcGxYOHJWaWVTSC1scW5MUk1QQ2ZVXzR2RUtKak1ibDQ4bUNkN3NPRTlfWGNpejJtazFNUUxMR1JFMVZpZzVxbjB1Q2h4cXZyRlZXdlV0aFFYZGQyRnZtMEU4dHpUQzFHSTg4NG45bk1pa3M?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:33:57 GMT",
-      "createdAt": "2026-12-07T17:38:04.210Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Wahpeton High School",
-          "canonicalTitle": "Wahpeton, North Dakota",
-          "role": "City in North Dakota, United States",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#WahpetonHighSchool",
-        "#NorthDakota",
-        "#SchoolRanking",
-        "#EducationNews",
-        "#TopSchools",
-        "#Wahpeton",
-        "#HighSchool",
-        "#StudentSuccess",
-        "#NDNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "WahpetonHighSchool",
-        "NorthDakota",
-        "SchoolRanking",
-        "EducationNews",
-        "TopSchools",
-        "Wahpeton",
-        "HighSchool",
-        "StudentSuccess",
-        "NDNews",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Wahpeton High School ranks in top 10% of state schools\n\nWahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.\n\n#WahpetonHighSchool #NorthDakota #SchoolRanking #EducationNews #TopSchools #Wahpeton #HighSchool #StudentSuccess #NDNews #QAB #shorts #viral",
-      "videoQueries": [
-        "Wahpeton High School exterior building North Dakota",
-        "students walking hallways Wahpeton High School",
-        "classroom learning environment Wahpeton North Dakota",
-        "school achievement celebration North Dakota",
-        "Wahpeton High School interview speech news",
-        "Wahpeton High School ranks top news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Wahpeton High School officially ranks in the top ten percent of all schools across North Dakota.",
-          "layout": "full",
-          "videoQuery": "Wahpeton High School exterior building North Dakota",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide exterior shot of Wahpeton High School in North Dakota during daytime.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The latest state data highlights exceptional academic performance and student achievement within the Wahpeton district.",
-          "layout": "full",
-          "videoQuery": "students walking hallways Wahpeton High School",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Students walking through the bright hallways of Wahpeton High School between classes.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Local educators credit this major milestone to the relentless hard work of students, teachers, and staff.",
-          "layout": "full",
-          "videoQuery": "classroom learning environment Wahpeton North Dakota",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Teacher interacting with attentive students inside a modern Wahpeton classroom.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:58:32.159Z"
-    },
-    {
-      "id": "wn_95f3471854",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
-      "hookHeadline": "WHY BOEING WON F/A-XX ACCORDING TO THE CHIEF OF NAVAL OP",
-      "viralTitle": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations #shorts",
-      "summary": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
-      "sourceName": "TWZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWXp5cnM5ajlhWF9fTWgwSkNiOXJXeXpKR2NMbEpEMkhvUU50LXM1cnhCNFN4aFVwZ1hfTHl1Rm9IQV9XVXl4dHFjdEdQNS1XLVNyT0hlRGtFajhmVFYzUmZJVjk1VW9RT0VTc1JoTDV2bG4zRDFqZUNhTEp3LWFXUlktZVBrV1pUYVdEa1pIT01MZw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:01:56 GMT",
-      "createdAt": "2026-12-07T17:38:18.309Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "A-XX According To",
-          "canonicalTitle": "Xx (The xx album)",
-          "role": "2009 studio album by the xx",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Naval Operations",
-          "canonicalTitle": "Chief of Naval Operations",
-          "role": "Highest-ranking officer of the United States N",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Seal_of_the_Chief_of_Naval_Operations.svg/960px-Seal_of_the_Chief_of_Naval_Operations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Boeing",
-          "canonicalTitle": "Boeing",
-          "role": "American aerospace and defense corporation",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Boeing_Virginia_Headquarters_%28cropped_and_brighter%29.jpg/3840px-Boeing_Virginia_Headquarters_%28cropped_and_brighter%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Trump DC",
+          "canonicalTitle": "Old Post Office (Washington, D.C.)",
+          "role": "Hotel in Washington, DC",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
@@ -659,10 +38,10 @@
         "#globalnews",
         "#newsupdate",
         "#dailynews",
-        "#AXXAccording",
-        "#NavalOperations",
-        "#Boeing",
-        "#According"
+        "#WhiteHouse",
+        "#TrumpDC",
+        "#Trump",
+        "#fyp"
       ],
       "youtubeTags": [
         "shorts",
@@ -672,42 +51,65 @@
         "world news",
         "daily news",
         "qab",
-        "A-XX According To",
-        "Naval Operations",
-        "Boeing",
+        "White House",
+        "Trump DC",
         "worldnews",
         "breakingnews",
         "globalnews",
         "newsupdate",
         "dailynews",
-        "AXXAccording",
-        "NavalOperations",
-        "According"
+        "WhiteHouse",
+        "TrumpDC",
+        "Trump",
+        "fyp"
       ],
-      "youtubeDescription": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations\n\nReported via TWZ.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #AXXAccording #NavalOperations #Boeing #According",
+      "youtubeDescription": "White House uses $300m in settlement funds for Trump's DC projects, reports say\n\nReported via BBC World.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #WhiteHouse #TrumpDC #Trump #fyp",
       "videoQueries": [
-        "A-XX According To interview speech news",
-        "Why Boeing Won A-XX According news clip",
-        "Naval Operations news interview"
+        "White House interview speech news",
+        "White House uses 300m settlement news clip",
+        "Trump DC news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations.",
+          "text": "White House uses $300m in settlement funds for Trump's DC projects, reports say.",
           "layout": "full",
-          "speakerName": "A-XX According To",
-          "speakerRole": "2009 studio album by the xx",
+          "speakerName": "White House",
+          "speakerRole": "Residence and workplace of the US president",
           "subjects": [
             {
-              "name": "A-XX According To",
-              "role": "2009 studio album by the xx",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "White House",
+              "role": "Residence and workplace of the US president",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "A-XX According To news footage",
-          "visualPrompt": "News broadcast footage for Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
+          "videoQuery": "White House news footage",
+          "visualPrompt": "News broadcast footage for White House uses $300m in settlement funds for Trump's DC projects, reports say",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The White House says the funding strategy was 'thoroughly vetted' by the justice department but some experts are questioning it.",
+          "layout": "full",
+          "speakerName": "Trump DC",
+          "speakerRole": "Hotel in Washington, DC",
+          "subjects": [
+            {
+              "name": "White House",
+              "role": "Residence and workplace of the US president",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/3840px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Trump DC",
+              "role": "Hotel in Washington, DC",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trump DC news",
+          "visualPrompt": "Direct news footage showing key figures in White House uses $300m in settlement funds for Trump's DC projects, reports say",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
       "llmProvider": "deterministic-fallback",
@@ -715,52 +117,46 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_d71c888145",
+      "id": "wn_166cc51f78",
       "category": "sports",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Chargers fire OC Mike McDaniel after failed pairing with Jim Harbaugh, Justin Herbert",
-      "hookHeadline": "CHARGERS FIRE OC MIKE MCDANIEL",
-      "viralTitle": "Chargers Fire OC Mike McDaniel After Failed Pairing! #shorts",
-      "summary": "The Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a disappointing season with Jim Harbaugh and Justin Herbert.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPc3dLZXA0RFZNS2ZRaEJVekx6dXpIUjJ2ZXh5ODZfS0ZQSVBaazFnNjlXaWVVcmRUNzZuZUlFX1hOV3pfZGV1UWRfOXlCUGFwcGhVcWpCWDN3VDlsYXBkMVpoeXZwVEpkZ0dndWVPVjhMOTVlNl9nU181SThlVzJZN0stRXhHTTl1Yk1hMFhsU1VHS3VwQVg1NWcxQ0tkR2xzVmtBdmRRcmtxX21wVFlxRzhnRFhuN2JEelVrNUNlZU1KQU45U3pNNzhKaWNubG5hNkFBd3pNTG4xaUNKc2JZeTNkR1Q?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:14:36 GMT",
-      "createdAt": "2026-12-07T17:38:28.458Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "headline": "Rap: Jahmyr Gibbs will undergo tests on ankle",
+      "hookHeadline": "JAHMYR GIBBS UNDERGOES ANKLE TESTS",
+      "viralTitle": "Jahmyr Gibbs Undergoes Urgent Ankle Medical Tests #shorts",
+      "summary": "Detroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.",
+      "sourceName": "NBC Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVmNSb0h5WXpMT0FfZEl1YXNsNjdyWllEWU1TaDZTc2h0UzVoZ0RVS3N4a3dCR1hWSDFScmIxc01sY2R3M0Z6Q2xPRm52REUzVXlrV09rUk5vVGtodGU2WlQ5SnAyekRCZk9PMi00ZmgzZVF5SnJGQ0p2WnhnNnBib05TR1h5Uy1sWjBRNjZJbVFYQUEtTmdENS1EOWItdjk4OUVhOWlRNjdHME1oeWU4?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:35:51 GMT",
+      "createdAt": "2026-12-07T17:55:44.323Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "OC Mike McDaniel",
-          "canonicalTitle": "Mike McDaniel",
-          "role": "American football coach (born 1983)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Jahmyr Gibbs",
+          "canonicalTitle": "Jahmyr Gibbs",
+          "role": "American football player (born 2002)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Jim Harbaugh",
-          "canonicalTitle": "Jim Harbaugh",
-          "role": "American football coach (born 1963)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Justin Herbert",
-          "canonicalTitle": "Justin Herbert",
-          "role": "American football player (born 1998)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Rap",
+          "canonicalTitle": "Rapping",
+          "role": "Type of musical delivery involving rhythmic sp",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/50_cent_en_concierto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#Chargers",
-        "#MikeMcDaniel",
-        "#JimHarbaugh",
-        "#JustinHerbert",
+        "#JahmyrGibbs",
         "#NFL",
+        "#DetroitLions",
         "#FootballNews",
         "#SportsNews",
+        "#InjuryUpdate",
         "#NFLUpdate",
-        "#LAChargers",
-        "#QAB",
+        "#NBCSports",
+        "#Football",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -770,86 +166,484 @@
         "sports",
         "daily news",
         "qab",
-        "OC Mike McDaniel",
-        "Jim Harbaugh",
-        "Justin Herbert",
+        "Jahmyr Gibbs",
+        "Rap",
         "sportsnews",
         "highlights",
         "sportsshorts",
         "athlete",
         "breaking",
-        "OCMikeMcDaniel",
-        "JimHarbaugh",
-        "JustinHerbert",
-        "Chargers",
-        "MikeMcDaniel"
+        "JahmyrGibbs",
+        "fyp",
+        "news",
+        "NFL",
+        "DetroitLions",
+        "FootballNews"
       ],
-      "youtubeDescription": "Chargers fire OC Mike McDaniel after failed pairing with Jim Harbaugh, Justin Herbert\nThe Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a disappointing season with Jim Harbaugh and Justin Herbert.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#Chargers #MikeMcDaniel #JimHarbaugh #JustinHerbert #NFL #FootballNews #SportsNews #NFLUpdate #LAChargers #QAB #shorts #viral",
+      "youtubeDescription": "Rap: Jahmyr Gibbs will undergo tests on ankle\nDetroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.\nReported via NBC Sports.\nFollow @qabid1 for fast daily world news.\n#JahmyrGibbs #NFL #DetroitLions #FootballNews #SportsNews #InjuryUpdate #NFLUpdate #NBCSports #Football #shorts #viral #trending",
       "videoQueries": [
-        "Los Angeles Chargers stadium exterior",
-        "Jim Harbaugh coaching Chargers",
-        "Justin Herbert throwing football",
-        "Mike McDaniel NFL sideline",
-        "OC Mike McDaniel interview speech news",
-        "Chargers fire Mike McDaniel after news clip"
+        "Jahmyr Gibbs running back action",
+        "Detroit Lions practice facility",
+        "NFL player medical test",
+        "Jahmyr Gibbs football training field",
+        "Jahmyr Gibbs interview speech news",
+        "Rap Jahmyr Gibbs will undergo news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "The Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a failed pairing.",
+          "text": "Detroit Lions running back Jahmyr Gibbs is set to undergo crucial medical tests on his ankle.",
           "layout": "full",
-          "videoQuery": "Los Angeles Chargers stadium exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Jahmyr Gibbs running back action",
+          "speakerName": "QAB News Desk",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "OC Mike McDaniel",
-              "role": "American football coach (born 1983)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Jahmyr Gibbs",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Exterior shot of the Los Angeles Chargers stadium with breaking news graphic.",
+          "visualPrompt": "Action shot of Jahmyr Gibbs playing American football on the field.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Head coach Jim Harbaugh and quarterback Justin Herbert struggled to find offensive rhythm this season.",
+          "text": "According to NBC Sports reports, team medical staff are evaluating the severity of the joint issue.",
           "layout": "full",
-          "videoQuery": "Jim Harbaugh coaching Chargers",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Detroit Lions practice facility",
+          "speakerName": "QAB News Desk",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Jim Harbaugh",
-              "role": "American football coach (born 1963)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Justin Herbert",
-              "role": "American football player (born 1998)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Jahmyr Gibbs",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Jim Harbaugh on the sideline talking with Justin Herbert.",
+          "visualPrompt": "Exterior view of the Detroit Lions training facility.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": "beat-3",
-          "text": "The franchise is now searching for a new coordinator to salvage their playoff aspirations.",
+          "text": "Coaches are awaiting the final scan results before making any decisions on his upcoming game availability.",
           "layout": "full",
-          "videoQuery": "Justin Herbert throwing football",
+          "videoQuery": "NFL player medical test",
+          "speakerName": "QAB News Desk",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jahmyr Gibbs",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Medical staff reviewing sports injury scans in a training room.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_da8928a080",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’",
+      "hookHeadline": "PHIL COLLINS MAKES SHOCKING HEALTH ADMISSION",
+      "viralTitle": "Phil Collins Makes Shocking Health Admission About Past Medical Struggles #shorts",
+      "summary": "English musician Phil Collins made a shocking health admission after medical struggles left him at death's door.",
+      "sourceName": "Page Six",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQV2Z3Z3pwZm5XNnZqeGp4a25zUTdxQUxKaHVVckNMc3RCS1U1d3lHYzFubWotaWZxT1hzUElBaXZ4Z25WN0pZcEZJTnBLc3BKZVVOem81b3NYQVRDMlZBdGcyY2RtVDl6V1Zac0JXT1pVOFRObVQtYnhlLVhPWTJyWU1fVDJhRE94OW93YXgtWE9aSXhjY3NTeDN2U1p0ZURPUmVVQlZNODNsbjdGa3VWM0RzTkZOVHp0ekkyUHFrZmhkMUx6?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:52:00 GMT",
+      "createdAt": "2026-12-07T17:55:46.464Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Phil Collins",
+          "canonicalTitle": "Phil Collins",
+          "role": "English musician (born 1951)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PhilCollins",
+        "#MusicNews",
+        "#PageSix",
+        "#CelebrityNews",
+        "#EntertainmentNews",
+        "#HealthUpdate",
+        "#Genesis",
+        "#MusicLegend",
+        "#BreakingNews",
+        "#NewsUpdate",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Phil Collins",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PhilCollins",
+        "fyp",
+        "news",
+        "MusicNews",
+        "PageSix",
+        "CelebrityNews",
+        "EntertainmentNews",
+        "HealthUpdate"
+      ],
+      "youtubeDescription": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’\nEnglish musician Phil Collins made a shocking health admission after medical struggles left him at death's door.\nReported via Page Six.\nFollow @qabid1 for fast daily world news.\n#PhilCollins #MusicNews #PageSix #CelebrityNews #EntertainmentNews #HealthUpdate #Genesis #MusicLegend #BreakingNews #NewsUpdate #shorts #viral",
+      "videoQueries": [
+        "Phil Collins historical music performance",
+        "Phil Collins vintage concert footage",
+        "Page Six entertainment news studio",
+        "Phil Collins interview speech news",
+        "Phil Collins makes shocking health news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "English musician Phil Collins made a shocking health admission after severe medical struggles.",
+          "layout": "full",
+          "videoQuery": "Phil Collins historical music performance",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Justin Herbert",
-              "role": "American football player (born 1998)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Justin Herbert practicing passes during a Chargers training session.",
+          "visualPrompt": "Tabloid style graphic showing Phil Collins archival photo with bold text overlay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The legendary artist revealed that his recent health complications left him completely at death's door.",
+          "layout": "full",
+          "videoQuery": "Phil Collins vintage concert footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing news headline text and classic music performance footage.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans and music insiders worldwide are reacting to the profound revelation from the star.",
+          "layout": "full",
+          "videoQuery": "Page Six entertainment news studio",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News desk background displaying Page Six logo and breaking entertainment news banner.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1911fb75a3",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge explore Hyderabad campus; Meteorite Group eyes USD 1 billion investment",
+      "hookHeadline": "INVEST TELANGANA GLOBAL SUMMIT 2026: UNIVERSITY OF LEICE",
+      "viralTitle": "Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge exp #shorts",
+      "summary": "Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge explore Hyderabad campus; Meteorite Group eyes USD 1 billion investment",
+      "sourceName": "ANI News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQT2dZbFREOVpfRVRtYUhTYVlVSEh6dUd2eUZLOTl1dDVYRnNqbHNWUWQtTmNNM2VXSGdaX3c5bGptRTFyOGpqMXp3UFZnWUtrRGVmckt5ekl3YmVkNFo5dVBfZzRuZVNGOWNNNHFtTnFwVE1TWTNid01FbnF4Q3liVHNDVWdmNDhrMDFUenYwRk1HZWdsOWdRcXBiNnI0WFhlVUp2SVhBSUZ0TlRQbEhxSjlPZFNTbzZFWGRKWEsyOTNIejNDX0RFTWFkSEg4cEJRM3hzcFpzTFMxd0g2Qkp2UV8tX291S0d6MUthUk80UHhvUWJzZTQ3TkU5dTBDaDJUTmZoNk5HLXRQZVV1b0xmS25yYTVhNncwNm9TcUlqU1laaVRqV0J6ZzBiYmZIMXR4NEdVclFB?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:28:00 GMT",
+      "createdAt": "2026-12-07T18:00:50.070Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Italy-3104_-_Apollo_%285378415112%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Apollo Knowledge",
+          "canonicalTitle": "Apollo",
+          "role": "Ancient Greek god",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Italy-3104_-_Apollo_%285378415112%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Meteorite Group",
+          "canonicalTitle": "Iron meteorite",
+          "role": "Meteorite composed of iron-nickel alloy called",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/TamentitMeteorite.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Telangana",
+          "canonicalTitle": "Telangana",
+          "role": "State in southern India",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/A_typical_charminar_evening.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#ApolloKnowledge",
+        "#MeteoriteGroup",
+        "#Telangana",
+        "#InvestTelangana"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Apollo Knowledge",
+        "Meteorite Group",
+        "Telangana",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "ApolloKnowledge",
+        "MeteoriteGroup",
+        "InvestTelangana"
+      ],
+      "youtubeDescription": "Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge explore Hyderabad campus; Meteorite Group eyes USD 1 billion investment\n\nReported via ANI News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #ApolloKnowledge #MeteoriteGroup #Telangana #InvestTelangana",
+      "videoQueries": [
+        "Apollo Knowledge interview speech news",
+        "Invest Telangana Global Summit 2026 news clip",
+        "Meteorite Group news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge explore Hyderabad campus; Meteorite Group eyes USD 1 billion investment.",
+          "layout": "full",
+          "speakerName": "Apollo Knowledge",
+          "speakerRole": "Ancient Greek god",
+          "subjects": [
+            {
+              "name": "Apollo Knowledge",
+              "role": "Ancient Greek god",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Italy-3104_-_Apollo_%285378415112%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Apollo Knowledge news footage",
+          "visualPrompt": "News broadcast footage for Invest Telangana Global Summit 2026: University of Leicester, Apollo Knowledge explore Hyderabad campus; Meteorite Group eyes USD 1 billion investment",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2fda820e32",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "iOS 27.3 upgrades dark mode with new feature I’ve been really loving",
+      "hookHeadline": "IOS 27.3 UPGRADES DARK MODE WITH NEW FEATURE I’VE BEEN R",
+      "viralTitle": "iOS 27.3 upgrades dark mode with new feature I’ve been really loving #shorts",
+      "summary": "iOS 27.3 upgrades dark mode with new feature I’ve been really loving",
+      "sourceName": "9to5Mac",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOM1ZsWVlNc0loTmd4V2NwVnliR3hjQzdIYzRKVGl5c3ZDY2taejd4d0IxenhWVU9oNjNTTTFMb1hJYVZUNzJPbkNWWGUzaVA5UktSbmMwUENKclhydFBkNURDdkZKUk1tTTk3TjI2U3dveUd0Zmp3Y2lTdDZxUGk4Z2xfRnVIR3p4OTNqdWJJN3RoeFIzT19MVFBFRW56Njlr?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:31:00 GMT",
+      "createdAt": "2026-12-07T18:00:54.345Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "iOS 27.3 upgrades dark mode with new feature I’ve been really loving\n\nReported via 9to5Mac.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
+      "videoQueries": [
+        "iOS upgrades dark mode with news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "IOS 27.3 upgrades dark mode with new feature I’ve been really loving.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "9to5Mac",
+          "subjects": [],
+          "videoQuery": "upgrades dark mode feature news footage",
+          "visualPrompt": "News broadcast footage for iOS 27.3 upgrades dark mode with new feature I’ve been really loving",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_cb7e9a3041",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Cardi B Honored With Variety's Global Innovator Award",
+      "hookHeadline": "CARDI B HONORED WITH VARIETY'S GLOBAL INNOVATOR AWARD",
+      "viralTitle": "Cardi B Accepts Variety's Global Innovator Award #shorts",
+      "summary": "Cardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/cardi-b-variety-innovator-award-speech/",
+      "pubDate": "Mon, 07 Dec 2026 17:06:09 GMT",
+      "createdAt": "2026-12-07T18:00:59.612Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-cardi-b-variety.jpg?format=natural",
+      "subjects": [
+        {
+          "name": "Cardi",
+          "canonicalTitle": "Cardi B",
+          "role": "American rapper (born 1992)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg/1920px-Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Innovator",
+          "canonicalTitle": "Innovation",
+          "role": "Practical implementation of improvements",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edison_and_phonograph_edit2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CardiB",
+        "#KellyRowland",
+        "#Variety",
+        "#GlobalInnovator",
+        "#HipHop",
+        "#RapNews",
+        "#MusicNews",
+        "#FemaleRap",
+        "#Trending",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Cardi",
+        "Innovator",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "HonoredWith",
+        "Variety",
+        "CardiB",
+        "KellyRowland",
+        "GlobalInnovator",
+        "HipHop"
+      ],
+      "youtubeDescription": "Cardi B Honored With Variety's Global Innovator Award\nCardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#CardiB #KellyRowland #Variety #GlobalInnovator #HipHop #RapNews #MusicNews #FemaleRap #Trending #Shorts #shorts #viral",
+      "videoQueries": [
+        "Cardi B Variety award speech",
+        "Kelly Rowland presenting award",
+        "Cardi B red carpet look",
+        "Variety Global Innovator event",
+        "Cardi interview speech news",
+        "Cardi Honored With Variety Global news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Cardi B just pulled up and secured Variety's prestigious Global Innovator Award.",
+          "layout": "full",
+          "videoQuery": "Cardi B Variety award speech",
+          "speakerName": "Culture Desk",
+          "speakerRole": "Host",
+          "subjects": [
+            {
+              "name": "Cardi",
+              "role": "American rapper (born 1992)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg/1920px-Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Cardi B accepting her award on stage at the Variety event.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "RnB icon Kelly Rowland stepped to the podium to personally present the massive plaque.",
+          "layout": "full",
+          "videoQuery": "Kelly Rowland presenting award",
+          "speakerName": "Culture Desk",
+          "speakerRole": "Host",
+          "subjects": [
+            {
+              "name": "Innovator",
+              "role": "Practical implementation of improvements",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edison_and_phonograph_edit2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Kelly Rowland handing the award to Cardi B.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1180,6 +974,179 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_34c0905ae2",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+      "hookHeadline": "AFTER FIVE DECADES, GRAM PARSONS’S LOST TAPES FOUND THEI",
+      "viralTitle": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home #shorts",
+      "summary": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeDN6R21ydUNEOWpJVEVxY0xMX093RTNzM3UwS2ZnY0toa0stYXhvVU1SM1ZVcU81UVhwTVRaaXlOc0VNZ1A1cHFYWWJkU29DeS0yeS1zVmV5UHdoRmk5VnpKRzFldWp1Njh3YTVmZDVMeDhRWFljckV4bTJBUGNhY1JlUnBlbnZBNHhacm0zZHdmdkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:09:08 GMT",
+      "createdAt": "2026-12-07T16:01:46.443Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Gram Parsons Lost",
+          "canonicalTitle": "Gram Parsons",
+          "role": "American singer-songwriter (1946–1973)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Tapes Found Their",
+          "canonicalTitle": "The Creep Tapes",
+          "role": "2024 American horror television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Way Home",
+          "canonicalTitle": "Spider-Man: No Way Home",
+          "role": "2021 Marvel Studios film",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GramParsonsLost",
+        "#TapesFoundTheir",
+        "#WayHome",
+        "#AfterFive"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Gram Parsons Lost",
+        "Tapes Found Their",
+        "Way Home",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "GramParsonsLost",
+        "TapesFoundTheir",
+        "WayHome",
+        "AfterFive"
+      ],
+      "youtubeDescription": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GramParsonsLost #TapesFoundTheir #WayHome #AfterFive",
+      "videoQueries": [
+        "Gram Parsons Lost interview speech news",
+        "After Five Decades Gram Parsons news clip",
+        "Tapes Found Their news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home.",
+          "layout": "full",
+          "speakerName": "Gram Parsons Lost",
+          "speakerRole": "American singer-songwriter (1946–1973)",
+          "subjects": [
+            {
+              "name": "Gram Parsons Lost",
+              "role": "American singer-songwriter (1946–1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Gram Parsons Lost news footage",
+          "visualPrompt": "News broadcast footage for After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6e63950af9",
+      "category": "world",
+      "headline": "French billionaire Bollore slapped as he arrives at corruption trial",
+      "hookHeadline": "FRENCH BILLIONAIRE BOLLORE SLAPPED AS HE ARRIVES AT CORR",
+      "viralTitle": "French billionaire Bollore slapped as he arrives at corruption trial #shorts",
+      "summary": "French billionaire Bollore slapped as he arrives at corruption trial Reuters See more headlines & perspectives on Google News",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSEFXVV9VWllmYXZDT0t0ZTF1V3RiekxyTkVyNHRhdXg3VFdObGctZkduVTBURFRNQ2VWU3JIaHJVWm96R0JMVnF1V2kxTmgwTmNveEFQeEZwNDJDNGtvbHBGVlRha0tvVVBPRjhuS3V0WkgxaFYyNEEzc2R1SkNualZrelIzOUNxSTF2cG5SNWRqcDhaZUphUU9SLW5MM0xOQ1pNTUV2SW5iYU5tSnNONmZhVQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:45:56 GMT",
+      "createdAt": "2026-12-07T14:20:36.186Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_of_5_Canada_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Bollore",
+          "canonicalTitle": "Bolloré",
+          "role": "French conglomerate",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Tour_France.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#ReutersSee",
+        "#Bollore",
+        "#French",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Reuters See",
+        "Bollore",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ReutersSee",
+        "French",
+        "fyp"
+      ],
+      "youtubeDescription": "French billionaire Bollore slapped as he arrives at corruption trial\n\nReported via Reuters.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #ReutersSee #Bollore #French #fyp",
+      "videoQueries": [
+        "Reuters See interview speech news",
+        "French billionaire Bollore slapped as news clip",
+        "Bollore news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "French billionaire Bollore slapped as he arrives at corruption trial.",
+          "layout": "full",
+          "speakerName": "Bollore",
+          "speakerRole": "French conglomerate",
+          "subjects": [],
+          "visualPrompt": "News broadcast footage for French billionaire Bollore slapped as he arrives at corruption trial",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_29e1e2844d",
       "category": "world",
       "headline": "Murderer swaps places with teen daughter in daring escape from prison",
@@ -1403,6 +1370,100 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_6812ef7d26",
+      "category": "tech",
+      "headline": "New edition of Legions Imperialis makes epic-scale warfare even more epic",
+      "hookHeadline": "NEW LEGIONS IMPERIALIS EDITION UNVEILED",
+      "viralTitle": "New Legions Imperialis Edition Makes Warfare Epic #shorts",
+      "summary": "Warhammer Community has announced a new edition of Legions Imperialis designed to expand epic-scale warfare.",
+      "sourceName": "Warhammer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTkVyT0lfTFZpR1hRcmN6eWg5RnhWbHZhRVJ6NlRabEFtcnczVm40UW1fRjZLN1d5M3JtWDRCcVc2ekQwekFjOWlOSjJmTEFEOFdDdHg5b3pCMmNhSjl2NHBRZnEwV0pfVTV0TVoteHZpYlNveXA2UjRpNnF0dWIyTU9NeDdhRk1FYkI2al82OW4wMDVseFh2OC0wdEVhUkJfTHpmdDlqT2l2aG1pbkc1UVNXVmVESU1JQVpXN2hJTEt3ZjlkZFpmRUkycnJHNVU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 13:56:53 GMT",
+      "createdAt": "2026-12-07T14:18:54.653Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Warhammer",
+        "#LegionsImperialis",
+        "#TabletopGaming",
+        "#WarhammerCommunity",
+        "#GamingNews",
+        "#Wargaming",
+        "#MiniatureWargaming",
+        "#TechNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LegionsImperialis",
+        "fyp",
+        "news",
+        "Warhammer",
+        "TabletopGaming",
+        "WarhammerCommunity",
+        "GamingNews",
+        "Wargaming"
+      ],
+      "youtubeDescription": "New edition of Legions Imperialis makes epic-scale warfare even more epic\nWarhammer Community has announced a new edition of Legions Imperialis designed to expand epic-scale warfare.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer #LegionsImperialis #TabletopGaming #WarhammerCommunity #GamingNews #Wargaming #MiniatureWargaming #TechNews #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Legions Imperialis Warhammer Community",
+        "Legions Imperialis trailer reveal",
+        "Warhammer epic scale warfare gameplay"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Warhammer Community officially unveiled a new edition of Legions Imperialis today.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
+          "subjects": [],
+          "visualPrompt": "Broadcast news style visual showing Warhammer logo and Legions Imperialis title graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This updated release focuses directly on expanding the scope of epic-scale miniature warfare.",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
+          "subjects": [],
+          "visualPrompt": "Cinematic close-up of epic-scale tabletop miniatures deployed on a futuristic battlefield terrain.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Tabletop coverage highlights that the new system makes massive battlefield engagements even more epic.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
+          "subjects": [],
+          "visualPrompt": "High-impact graphics detailing tabletop game layout and Warhammer Community announcement text.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_ce37f2f4f0",
       "category": "politics",
       "headline": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day",
@@ -1547,6 +1608,55 @@
           ],
           "transition": "none",
           "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2e4a32402a",
+      "category": "tech",
+      "headline": "Why Your Next Set Of Tires Might Have Bluetooth",
+      "hookHeadline": "WHY YOUR NEXT SET OF TIRES MIGHT HAVE BLUETOOTH",
+      "viralTitle": "Why Your Next Set Of Tires Might Have Bluetooth #shorts",
+      "summary": "Why Your Next Set Of Tires Might Have Bluetooth Engadget Introducing the Pirelli Cyber Tyre: The Smart Tires That Talk to Us A Girls Guide to Cars",
+      "sourceName": "Engadget",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4c3JrSXEzZkhDdERrdkhEUzl3X2haa2dCV25SRDQzN05mcXNJVm9vXy13bWI3b0FoUTZTS0FyYW9TRDJRdXhfQjFfZUZoZDlCakw0U1RMb0YwZzlIQUNoSi1SQ3Z1NEVvRXhrMlFhQl9sUQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT",
+      "createdAt": "2026-12-07T14:12:25.638Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#WhyYour",
+        "#SetOf",
+        "#MightHave",
+        "#Your"
+      ],
+      "youtubeDescription": "Why Your Next Set Of Tires Might Have Bluetooth\n\nReported via Engadget.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #WhyYour #SetOf #MightHave #Your",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Why Your Next Set Of Tires Might Have Bluetooth.",
+          "speakerName": "",
+          "speakerRole": "Engadget",
+          "subjects": [
+            {
+              "name": "Why Your Next",
+              "role": "Open HDR standard",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
         }
       ],
       "status": "PENDING",
@@ -1791,132 +1901,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_395b78be3e",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "headline": "A new generation of actors take on the iconic world of Harry Potter",
-      "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
-      "viralTitle": "Fresh Faces Cast in Iconic Harry Potter World #shorts",
-      "summary": "A brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
-      "sourceName": "AP News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:06:42.959Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Harry Potter",
-          "canonicalTitle": "Harry Potter",
-          "role": "Series of fantasy novels by J. K. Rowling",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#HarryPotter",
-        "#WizardingWorld",
-        "#CastingNews",
-        "#EntertainmentNews",
-        "#MovieNews",
-        "#PopCulture",
-        "#FilmUpdates",
-        "#GeekCulture",
-        "#BookAdaptation",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Harry Potter",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HarryPotter",
-        "fyp",
-        "news",
-        "WizardingWorld",
-        "CastingNews",
-        "EntertainmentNews",
-        "MovieNews",
-        "PopCulture"
-      ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #MovieNews #PopCulture #FilmUpdates #GeekCulture #BookAdaptation #QAB #shorts #viral",
-      "videoQueries": [
-        "Harry Potter castle aerial shot",
-        "actor auditioning script reading",
-        "movie set behind the scenes",
-        "red carpet film premiere",
-        "Harry Potter interview speech news",
-        "new generation actors take the news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "A brand new generation of rising actors is officially taking over the iconic wizarding world.",
-          "layout": "full",
-          "videoQuery": "Harry Potter castle aerial shot",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Cinematic aerial view of Hogwarts castle with magical atmosphere.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fresh faces are stepping into legendary roles for the massive upcoming fantasy screen adaptation project.",
-          "layout": "full",
-          "videoQuery": "actor auditioning script reading",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Young actors reading scripts intensely in a modern casting studio.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Production is gearing up to bring J.K. Rowling's beloved magical universe back to life.",
-          "layout": "full",
-          "videoQuery": "movie set behind the scenes",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Busy film set crew setting up lighting and cameras for a fantasy scene.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_42543d58d2",
       "category": "politics",
       "newsStyle": "tabloid-brief",
@@ -2045,6 +2029,97 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ae79a31af",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
+      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
+      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
+      "createdAt": "2026-12-07T17:06:53.177Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nintendo Reveals Its",
+          "canonicalTitle": "Wii",
+          "role": "Home video game console by Nintendo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Holiday Deals On",
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#NintendoRevealsIts",
+        "#HolidayDealsOn",
+        "#NintendoReveals",
+        "#HolidayDeals"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Reveals Its",
+        "Holiday Deals On",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoRevealsIts",
+        "HolidayDealsOn",
+        "NintendoReveals",
+        "HolidayDeals"
+      ],
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "videoQueries": [
+        "Nintendo Reveals Its interview speech news",
+        "Nintendo Reveals Its Holiday Deals news clip",
+        "Holiday Deals On news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "layout": "full",
+          "speakerName": "Nintendo Reveals Its",
+          "speakerRole": "Home video game console by Nintendo",
+          "subjects": [
+            {
+              "name": "Nintendo Reveals Its",
+              "role": "Home video game console by Nintendo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Nintendo Reveals Its news footage",
+          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2181,134 +2256,114 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_50994ab185",
-      "category": "entertainment",
+      "id": "wn_e2571ace98",
+      "category": "tech",
       "newsStyle": "tabloid-brief",
-      "headline": "The Odyssey leads Golden Globe nominations as Hollywood awards race kicks off",
-      "hookHeadline": "THE ODYSSEY LEADS GOLDEN GLOBE NOMINATIONS",
-      "viralTitle": "Golden Globes 2025: The Odyssey and Olivia Wilde Lead Nominations #shorts",
-      "summary": "The Odyssey has secured top Golden Globe nominations as Hollywood's awards season officially begins alongside major nods for Olivia Wilde's The Invite and La Bola Negra.",
-      "sourceName": "BBC Entertainment",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6kg7wk2mwy3o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 15:58:57 GMT",
-      "createdAt": "2026-12-07T17:02:39.043Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/863a/live/605628b0-8034-11f1-bee8-53ce494e1abc.jpg",
+      "headline": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+      "hookHeadline": "OPENAI AND ANTHROPIC SAY THEIR DISCOVERY PROMPTED US ENC",
+      "viralTitle": "OpenAI and Anthropic say their discovery prompted US encryption warning #shorts",
+      "summary": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Sat, 05 Dec 2026 20:56:26 GMT",
+      "createdAt": "2026-12-07T17:03:13.003Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/645a/live/f52494d0-f0dd-11f1-9e7a-2f3e6e7f1688.jpg",
       "subjects": [
         {
-          "name": "Golden Globe",
-          "canonicalTitle": "Golden Globes",
-          "role": "Annual awards for film and TV productions",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "OpenAI",
+          "canonicalTitle": "OpenAI",
+          "role": "American artificial intelligence company",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Odyssey",
-          "canonicalTitle": "Odyssey",
-          "role": "Epic poem attributed to Homer",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Anthropic",
+          "canonicalTitle": "Anthropic",
+          "role": "American artificial intelligence company",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#GoldenGlobes",
-        "#Hollywood",
-        "#TheOdyssey",
-        "#OliviaWilde",
-        "#TheInvite",
-        "#LaBolaNegra",
-        "#FilmNews",
-        "#AwardsSeason",
-        "#EntertainmentNews",
-        "#Movies",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#OpenAI",
+        "#Anthropic",
+        "#fyp",
+        "#news"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "entertainment",
+        "tech & viral",
         "daily news",
         "qab",
-        "Golden Globe",
-        "Odyssey",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "GoldenGlobe",
-        "Hollywood",
+        "OpenAI",
+        "Anthropic",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
         "fyp",
-        "GoldenGlobes",
-        "TheOdyssey",
-        "OliviaWilde",
-        "TheInvite"
+        "news"
       ],
-      "youtubeDescription": "The Odyssey leads Golden Globe nominations as Hollywood awards race kicks off\nThe Odyssey has secured top Golden Globe nominations as Hollywood's awards season officially begins alongside major nods for Olivia Wilde's The Invite and La Bola Negra.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#GoldenGlobes #Hollywood #TheOdyssey #OliviaWilde #TheInvite #LaBolaNegra #FilmNews #AwardsSeason #EntertainmentNews #Movies #shorts #viral",
+      "youtubeDescription": "OpenAI and Anthropic say their discovery prompted US encryption warning\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #OpenAI #Anthropic #fyp #news",
       "videoQueries": [
-        "Golden Globes red carpet trophy",
-        "Olivia Wilde Hollywood red carpet",
-        "Hollywood movie award ceremony stage",
-        "Golden Globe nominations announcement",
-        "Golden Globe interview speech news",
-        "The Odyssey leads Golden Globe news clip"
+        "OpenAI interview speech news",
+        "OpenAI and Anthropic say their news clip",
+        "Anthropic news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "The Odyssey leads Golden Globe nominations as Hollywood’s prestigious annual awards race officially kicks off.",
+          "id": "beat-1",
+          "text": "OpenAI and Anthropic say their discovery prompted US encryption warning.",
           "layout": "full",
-          "videoQuery": "Golden Globes red carpet trophy",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
+          "speakerName": "OpenAI",
+          "speakerRole": "American artificial intelligence company",
           "subjects": [
             {
-              "name": "Golden Globe",
-              "role": "Annual awards for film and TV productions",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "OpenAI",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Golden Globe trophy shining under bright studio lights on a sleek pedestal.",
+          "videoQuery": "OpenAI news footage",
+          "visualPrompt": "News broadcast footage for OpenAI and Anthropic say their discovery prompted US encryption warning",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "Olivia Wilde’s comedy drama The Invite captured multiple nominations across key major film categories.",
+          "id": "beat-2",
+          "text": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
           "layout": "full",
-          "videoQuery": "Olivia Wilde Hollywood red carpet",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
+          "speakerName": "Anthropic",
+          "speakerRole": "American artificial intelligence company",
           "subjects": [
             {
-              "name": "Odyssey",
-              "role": "Epic poem attributed to Homer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Director Olivia Wilde posing for photographers on a high-profile Hollywood red carpet.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Spanish gay war drama La Bola Negra also landed major nods, boosting its international awards profile.",
-          "layout": "full",
-          "videoQuery": "Hollywood movie award ceremony stage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
+              "name": "OpenAI",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
             {
-              "name": "Golden Globe",
-              "role": "Annual awards for film and TV productions",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Anthropic",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Cinematic film screening venue displaying dramatic war movie footage on a grand screen.",
+          "videoQuery": "Anthropic news",
+          "visualPrompt": "Direct news footage showing key figures in OpenAI and Anthropic say their discovery prompted US encryption warning",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2977,6 +3032,132 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_2467dc5b96",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.",
+      "hookHeadline": "VIRAL BILLBOARD WOMAN FINDS LOVE",
+      "viralTitle": "Viral Billboard Romance: Where Is She Now? #shorts",
+      "summary": "American television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.",
+      "sourceName": "The Washington Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTRrV2xWRWNUcmk0VEFCRzJ5SHdPWTFzNTJwTUV5aHpJSmc3YzdKanM0VlhneWpwaXplajVQUG5ZOGhINmd2OTJzc2ZKSlFWWUdqMWllRmxmWjNYbWNZaGxDSDFkbzdJVEdLcVAxb0MzQU9wRGVTTkxEUm1pVy1aWE1xZjJuSkJEUlRMQkZMRzU2VUZlRHFkbDRpMnNFNm5Ja2JJMjhhMk9TX3c?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:05:32 GMT",
+      "createdAt": "2026-12-07T17:16:36.120Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Marry Lisa",
+          "canonicalTitle": "Lisa Joyner",
+          "role": "American television personality",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#MarryLisa",
+        "#ViralNews",
+        "#EntertainmentNews",
+        "#Romance",
+        "#Billboard",
+        "#LoveStory",
+        "#Trending",
+        "#PopCulture",
+        "#NewsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Marry Lisa",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MarryLisa",
+        "fyp",
+        "news",
+        "ViralNews",
+        "EntertainmentNews",
+        "Romance",
+        "Billboard",
+        "LoveStory"
+      ],
+      "youtubeDescription": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.\nAmerican television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.\nReported via The Washington Post.\nFollow @qabid1 for fast daily world news.\n#MarryLisa #ViralNews #EntertainmentNews #Romance #Billboard #LoveStory #Trending #PopCulture #NewsShorts #QAB #shorts #viral",
+      "videoQueries": [
+        "Times Square billboard New York",
+        "celebrity red carpet smiling",
+        "smartphone viral video scroll",
+        "romantic park couple walking",
+        "Marry Lisa interview speech news",
+        "She went viral for Marry news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "American television personality Marry Lisa went viral nationwide after launching massive 'Marry Lisa' billboards.",
+          "layout": "full",
+          "videoQuery": "Times Square billboard New York",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of massive digital billboard in city center.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "One year after the massive public stunt, the famous star confirms she has finally found true love.",
+          "layout": "full",
+          "videoQuery": "celebrity red carpet smiling",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Television personality smiling brightly during a media event.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The unexpected romantic update has captured the attention of millions of fans across social media platforms.",
+          "layout": "full",
+          "videoQuery": "smartphone viral video scroll",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Person scrolling through trending entertainment articles on phone.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_5af2d12e8c",
       "category": "politics",
       "newsStyle": "tabloid-brief",
@@ -3100,6 +3281,131 @@
             }
           ],
           "visualPrompt": "Stunning aerial drone shot showcasing the modern high-rises and growing infrastructure of Hyderabad.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3e2c1666c5",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Warhammer 40,000: December Core Rules updates this week",
+      "hookHeadline": "WARHAMMER 40,000 DECEMBER CORE RULES UPDATES DROPPING THIS W",
+      "viralTitle": "Warhammer 40K December Rules Update Dropping This Week! #shorts",
+      "summary": "Games Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.",
+      "sourceName": "Warhammer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVlNhX1J1b1UtTExWZnRveS1GbzlocGg3NHlfY0p1Z29KOHBJZGJJY2pzek1ZdkFzeFBqR2Z1Vk1xTC1GNlRZTFR3R01nSFFGT21OYkRlTUVjVVVOWGRELXRaMTI0V3FLOTV5eFpzQmFrWDU2X25ON3FoZzNta2F4b21GeVZIR1d5dEE4eEVpMGdoWkVrZnJmejBMdVBkODRkWEQ5Z2RYc0k2SkFTV1JERE1KMkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:56:58 GMT",
+      "createdAt": "2026-12-07T17:16:46.114Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Warhammer",
+          "canonicalTitle": "Warhammer 40,000",
+          "role": "Miniature wargame",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Warhammer40k",
+        "#TabletopGaming",
+        "#Warhammer",
+        "#W40k",
+        "#Tabletop",
+        "#MiniaturePainting",
+        "#GamesWorkshop",
+        "#Wargaming",
+        "#News",
+        "#TechViral",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Warhammer",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "DecemberCore",
+        "Rules",
+        "fyp",
+        "Warhammer40k",
+        "TabletopGaming",
+        "W40k",
+        "Tabletop"
+      ],
+      "youtubeDescription": "Warhammer 40,000: December Core Rules updates this week\nGames Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer40k #TabletopGaming #Warhammer #W40k #Tabletop #MiniaturePainting #GamesWorkshop #Wargaming #News #TechViral #shorts #viral",
+      "videoQueries": [
+        "Warhammer miniatures tabletop gameplay",
+        "Warhammer 40k rulebook pages",
+        "miniature wargaming studio workspace",
+        "Warhammer interview speech news",
+        "Warhammer 000 December Core Rules news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Games Workshop confirmed the Warhammer forty thousand December core rules updates launch this week.",
+          "layout": "full",
+          "videoQuery": "Warhammer miniatures tabletop gameplay",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Warhammer miniatures on a detailed gaming table.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The incoming digital update brings essential balance tweaks and clarification adjustments for competitive play.",
+          "layout": "full",
+          "videoQuery": "Warhammer 40k rulebook pages",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Flipping through pages of the Warhammer rulebook.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Players can download the full document directly from the official Warhammer Community website immediately.",
+          "layout": "full",
+          "videoQuery": "miniature wargaming studio workspace",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A painter working on a detailed Warhammer model.",
           "transition": "none",
           "sfx": "none"
         }
@@ -3430,6 +3736,136 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_5ca1d879d6",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show",
+      "hookHeadline": "USHER SURPRISES YUNG MIAMI WITH LUXURY BAG AND USHER BUCKS",
+      "viralTitle": "Usher makes it rain Usher Bucks on Yung Miami in Miami! #shorts",
+      "summary": "Usher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSkRybmhuSVcwWmRtMER6UmY0bXFUQmZTN25TSU8xVlFybGREQ215ZzFhcTZOeGJLc0FSNmRIMUl4cTc1RVNoUUx0cmhPYWUtZzlOZzZJNm1HNVc4ZGtwTTQ1dGd3U21LZkc5UmNYU1M4azQtNThtNU95bFJyLW01dFZZMkFQTnpYZlBDWXN1TnhIVzdsUjlubXdjX2U0Nk5aTXM1cE53?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:27:22 GMT",
+      "createdAt": "2026-12-07T17:37:54.664Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Usher Gifts Yung",
+          "canonicalTitle": "Zaytoven",
+          "role": "American record producer (born 1980)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Luxury Bag",
+          "canonicalTitle": "Black Bag",
+          "role": "2025 film by Steven Soderbergh",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Black_Bag_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Usher",
+        "#YungMiami",
+        "#MiamiConcert",
+        "#SpendDat",
+        "#UsherBucks",
+        "#HipHopNews",
+        "#LiveMusic",
+        "#Billboard",
+        "#RapUpdates",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "Usher",
+        "YungMiami",
+        "MiamiConcert",
+        "SpendDat",
+        "UsherBucks",
+        "HipHopNews",
+        "LiveMusic",
+        "Billboard",
+        "RapUpdates",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show\n\nUsher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.\n\n#Usher #YungMiami #MiamiConcert #SpendDat #UsherBucks #HipHopNews #LiveMusic #Billboard #RapUpdates #QAB #shorts #viral",
+      "videoQueries": [
+        "Usher gifting luxury bag Miami concert",
+        "Usher making it rain Usher Bucks",
+        "Yung Miami Spend Dat live performance",
+        "Usher Yung Miami Miami concert",
+        "Usher luxury bag gift stage",
+        "Usher Bucks concert performance"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Usher shocked the Miami crowd by gifting Yung Miami a luxury bag on stage.",
+          "layout": "full",
+          "videoQuery": "Usher gifting luxury bag Miami concert",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Usher Gifts Yung",
+              "role": "American record producer (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic footage of Usher handing a luxury designer bag to Yung Miami on a brightly lit concert stage in Miami.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The superstar R and B artist made it rain custom Usher Bucks during their live track.",
+          "layout": "full",
+          "videoQuery": "Usher making it rain Usher Bucks",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Luxury Bag",
+              "role": "2025 film by Steven Soderbergh",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Black_Bag_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Concertgoers cheering as customized paper currency branded as Usher Bucks falls from the venue rafters during the performance.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "The viral moment went down during a high energy performance of their hit song Spend Dat.",
+          "layout": "full",
+          "videoQuery": "Yung Miami Spend Dat live performance",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Usher Gifts Yung",
+              "role": "American record producer (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Zaytoven_at_SXSW_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Action shot of Usher and Yung Miami performing the track Spend Dat together in front of a massive cheering audience.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:58:00.969Z"
+    },
+    {
       "id": "wn_8794410c4f",
       "category": "campus",
       "region": "global",
@@ -3473,440 +3909,323 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_93d0644d56",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Al-Hilal vs Al Ain Prediction, Betting Tips, Lineups & Odds | 07 Dec 2026",
-      "hookHeadline": "AL-HILAL VS AL AIN PREDICTION, BETTING TIPS, LINEUPS & O",
-      "viralTitle": "Al-Hilal vs Al Ain Prediction, Betting Tips, Lineups & Odds | 07 Dec 2026 #shorts",
-      "summary": "Al-Hilal vs Al Ain Prediction, Betting Tips, Lineups & Odds | 07 Dec 2026",
-      "sourceName": "Sportsgambler",
-      "sourceUrl": "https://www.sportsgambler.com/betting-tips/football/al-hilal-vs-al-ain-prediction-lineups-odds-2026-12-07/",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.670Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTI1g8lEzX_nIP_7apB5qbK48lurOorB4mGQ65R3J7odUcHGBTHygew_Ra3IeE",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#BettingTips",
-        "#Hilal",
-        "#Prediction",
-        "#Betting"
-      ],
-      "youtubeDescription": "Al-Hilal vs Al Ain Prediction, Betting Tips, Lineups & Odds | 07 Dec 2026\n\nReported via Sportsgambler.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BettingTips #Hilal #Prediction #Betting",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Al-Hilal vs Al Ain Prediction, Betting Tips, Lineups & Odds | 07 Dec 2026.",
-          "speakerName": "",
-          "speakerRole": "Sportsgambler",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_58d2507c18",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Göztepe go for a 60-year away record at Kasımpaşa",
-      "hookHeadline": "GÖZTEPE GO FOR A 60-YEAR AWAY RECORD AT KASIMPAŞA",
-      "viralTitle": "Göztepe go for a 60-year away record at Kasımpaşa #shorts",
-      "summary": "Göztepe go for a 60-year away record at Kasımpaşa",
-      "sourceName": "Tu Futbolero",
-      "sourceUrl": "https://www.tufutbolero.com/en/news/goztepe-go-for-a-60-year-away-record-at-kasimpasa-98e359",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.454Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRO_A9m5UZf8UZyZcY9I3fM9JBw8OHLRK0Fzxe4e-NaKTQEI795i0HhVmAoG6k",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#fyp"
-      ],
-      "youtubeDescription": "Göztepe go for a 60-year away record at Kasımpaşa\n\nReported via Tu Futbolero.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Göztepe go for a 60-year away record at Kasımpaşa.",
-          "speakerName": "",
-          "speakerRole": "Tu Futbolero",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_555c60620e",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Kasımpaşa vs Göztepe head-to-head: 15 meetings, 6 wins each, 47 goals",
-      "hookHeadline": "KASIMPAŞA VS GÖZTEPE HEAD-TO-HEAD: 15 MEETINGS, 6 WINS E",
-      "viralTitle": "Kasımpaşa vs Göztepe head-to-head: 15 meetings, 6 wins each, 47 goals #shorts",
-      "summary": "Kasımpaşa vs Göztepe head-to-head: 15 meetings, 6 wins each, 47 goals",
-      "sourceName": "懂球帝",
-      "sourceUrl": "https://m.dongqiudi.com/en/news/338967",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.456Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTQEcOOY4PdKAc_sdLzz0ikpjVi1n8MsHnmaj5gdY8nG40usNAvZtgGEHyQrqk",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#fyp"
-      ],
-      "youtubeDescription": "Kasımpaşa vs Göztepe head-to-head: 15 meetings, 6 wins each, 47 goals\n\nReported via 懂球帝.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Kasımpaşa vs Göztepe head-to-head: 15 meetings, 6 wins each, 47 goals.",
-          "speakerName": "",
-          "speakerRole": "懂球帝",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5448c8c7dc",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Le partite di Serie A di oggi, il calendario e gli orari della 14^ giornata",
-      "hookHeadline": "LE PARTITE DI SERIE A DI OGGI, IL CALENDARIO E GLI ORARI",
-      "viralTitle": "Le partite di Serie A di oggi, il calendario e gli orari della 14^ giornata #shorts",
-      "summary": "Le partite di Serie A di oggi, il calendario e gli orari della 14^ giornata",
-      "sourceName": "Sky Sport",
-      "sourceUrl": "https://sport.sky.it/calcio/serie-a/2026/12/07/partite-serie-a-oggi-lunedi",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.456Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr44QzosdYkTUXuXcBsN9tPT4MdrTcQ3kLKrrfS6ipUb8UrWRNiQe4cwtFGXc",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Serie",
-        "#fyp"
-      ],
-      "youtubeDescription": "Le partite di Serie A di oggi, il calendario e gli orari della 14^ giornata\n\nReported via Sky Sport.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Serie #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Le partite di Serie A di oggi, il calendario e gli orari della 14^ giornata.",
-          "speakerName": "",
-          "speakerRole": "Sky Sport",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_77e1b35ea0",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Al-Ittihad hoodoo haunts Vitoria: will the Al-Nassr story repeat itself at Al-Wasl?",
-      "hookHeadline": "AL-ITTIHAD HOODOO HAUNTS VITORIA: WILL THE AL-NASSR STOR",
-      "viralTitle": "Al-Ittihad hoodoo haunts Vitoria: will the Al-Nassr story repeat itself at Al-Wasl #shorts",
-      "summary": "Al-Ittihad hoodoo haunts Vitoria: will the Al-Nassr story repeat itself at Al-Wasl?",
-      "sourceName": "Goal.com",
-      "sourceUrl": "https://www.goal.com/en/news/al-ittihad-hoodoo-haunts-vitoria-will-the-al-nassr-story-repeat-itself-at-al-wasl/bltfa46753e1510e2ad",
-      "pubDate": "Mon, 7 Dec 2026 09:30:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.457Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRzOdwkYAF9_wgU6B9c7qq7fBHQN-y6dolgrIcjuQwgCW4WYlktOtQJbkMqZQ",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Ittihad",
-        "#Vitoria",
-        "#Nassr",
-        "#fyp"
-      ],
-      "youtubeDescription": "Al-Ittihad hoodoo haunts Vitoria: will the Al-Nassr story repeat itself at Al-Wasl?\n\nReported via Goal.com.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Ittihad #Vitoria #Nassr #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Al-Ittihad hoodoo haunts Vitoria: will the Al-Nassr story repeat itself at Al-Wasl?.",
-          "speakerName": "",
-          "speakerRole": "Goal.com",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8651413830",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "By the numbers: history bodes well for Al-Hilal ahead of tough Al-Ain clash",
-      "hookHeadline": "BY THE NUMBERS: HISTORY BODES WELL FOR AL-HILAL AHEAD OF",
-      "viralTitle": "By the numbers: history bodes well for Al-Hilal ahead of tough Al-Ain clash #shorts",
-      "summary": "By the numbers: history bodes well for Al-Hilal ahead of tough Al-Ain clash",
-      "sourceName": "Goal.com",
-      "sourceUrl": "https://www.goal.com/en-za/news/by-the-numbers-history-bodes-well-for-al-hilal-ahead-of-tough-al-ain-clash/blt7850a07b8fecabb1",
-      "pubDate": "Mon, 7 Dec 2026 09:30:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.457Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTLrDYfQDDLrdCce-_z-C5_TPiacQZsfzP1YcjUC7ZXqBXK3tmQlV7iyA3lJSQ",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Hilal",
-        "#fyp"
-      ],
-      "youtubeDescription": "By the numbers: history bodes well for Al-Hilal ahead of tough Al-Ain clash\n\nReported via Goal.com.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Hilal #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "By the numbers: history bodes well for Al-Hilal ahead of tough Al-Ain clash.",
-          "speakerName": "",
-          "speakerRole": "Goal.com",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_bb419d8fdc",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "El Sevilla y el Málaga condenan la batalla campal entre Biris Norte y Frente Bokeron: «Absoluto rechazo»",
-      "hookHeadline": "EL SEVILLA Y EL MÁLAGA CONDENAN LA BATALLA CAMPAL ENTRE ",
-      "viralTitle": "El Sevilla y el Málaga condenan la batalla campal entre Biris Norte y Frente Boker #shorts",
-      "summary": "El Sevilla y el Málaga condenan la batalla campal entre Biris Norte y Frente Bokeron: «Absoluto rechazo»",
-      "sourceName": "OkDiario",
-      "sourceUrl": "https://okdiario.com/deportes/sevilla-malaga-condenan-batalla-campal-biris-norte-frente-bokeron-absoluto-rechazo-21357654",
-      "pubDate": "Mon, 7 Dec 2026 09:30:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.650Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYcVDJdvzH4Qm_kPXh8j0mmr83vLFJlWtiMX3YSm2vivBI2CIvcTcJ1X5va54",
+      "id": "wn_38afb05131",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "deep-brief",
+      "headline": "What did we learn? Our big takeaways and looming questions from every Sunday game",
+      "hookHeadline": "WHAT DID WE LEARN? OUR BIG TAKEAWAYS AND LOOMING QUESTIO",
+      "viralTitle": "What did we learn? Our big takeaways and looming questions from every Sunday game #shorts",
+      "summary": "Our NFL Nation reporters react to all the action, answering the big questions coming out of each Sunday game.",
+      "sourceName": "ESPN Top News",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026",
+      "pubDate": "Mon, 7 Dec 2026 12:30:01 EST",
+      "createdAt": "2026-12-07T17:35:55.564Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/330px-National_Football_League_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "El Sevilla",
-          "role": "Association football club in Spain",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Sevilla_FC_logo.svg/330px-Sevilla_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Our NFL Nation",
+          "role": "Professional American football league",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/330px-National_Football_League_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#OurNFL",
+        "#fyp"
+      ],
+      "youtubeDescription": "What did we learn? Our big takeaways and looming questions from every Sunday game\n\nReported via ESPN Top News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #OurNFL #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "What did we learn? Our big takeaways and looming questions from every Sunday game.",
+          "speakerName": "Our NFL Nation",
+          "speakerRole": "Professional American football league",
+          "subjects": [
+            {
+              "name": "Our NFL Nation",
+              "role": "Professional American football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/330px-National_Football_League_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
         },
         {
-          "name": "Biris Norte",
-          "role": "Association football club in Spain",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Sevilla_FC_logo.svg/330px-Sevilla_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#ElSevilla",
-        "#BirisNorte",
-        "#FrenteBokeron",
-        "#Sevilla"
-      ],
-      "youtubeDescription": "El Sevilla y el Málaga condenan la batalla campal entre Biris Norte y Frente Bokeron: «Absoluto rechazo»\n\nReported via OkDiario.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #ElSevilla #BirisNorte #FrenteBokeron #Sevilla",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "El Sevilla y el Málaga condenan la batalla campal entre Biris Norte y Frente Bokeron: «Absoluto rechazo».",
-          "speakerName": "El Sevilla",
-          "speakerRole": "Association football club in Spain",
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Our NFL Nation reporters react to all the action, answering the big questions coming out of each Sunday game.",
+          "speakerName": "Our NFL Nation",
+          "speakerRole": "Professional American football league",
           "subjects": [
             {
-              "name": "El Sevilla",
-              "role": "Association football club in Spain",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Sevilla_FC_logo.svg/330px-Sevilla_FC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Our NFL Nation",
+              "role": "Professional American football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/330px-National_Football_League_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "none"
         }
       ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_2fa1cd24cf",
-      "category": "entertainment",
-      "region": "africa",
+      "id": "wn_6286aa4c4a",
+      "category": "world",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Ball by Ball Commentary & Live Score - SA vs BAN, 3rd ODI",
-      "hookHeadline": "BALL BY BALL COMMENTARY & LIVE SCORE - SA VS BAN, 3RD OD",
-      "viralTitle": "Ball by Ball Commentary & Live Score - SA vs BAN, 3rd ODI #shorts",
-      "summary": "Ball by Ball Commentary & Live Score - SA vs BAN, 3rd ODI",
-      "sourceName": "Cricinfo",
-      "sourceUrl": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-3rd-odi-1525666/ball-by-ball-commentary",
-      "pubDate": "Mon, 7 Dec 2026 09:20:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.736Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTXsKeUvMclr0kHNErI2zPYm2FcMo0FaAFv_jzAVLwS499hHlatrZ7hORpHM1A",
+      "headline": "Legal weddings will be held at Stonehenge for the first time next year",
+      "hookHeadline": "WEDDINGS AT STONEHENGE",
+      "viralTitle": "First Ever Legal Weddings Coming To Stonehenge #shorts",
+      "summary": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
+      "sourceName": "The Washington Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ1hkRHlsQkpLSVllVmwtM0Q0OUZFWnNaZDZHcjB4VzRGMTNSX0pHaHVCXzJYUkJKajF4N05fVmlqeDFNMFBQZ29CMUJYZmJwN29QM3p5Z01BeGhFb3lkV2h1Q3JEdFQtd0hvVUFqMkM0YXF2MWxSMmwwcGhyLXhwSjQyelFIWlFHa2dLRndsRGZCYWxNOXZRUWZ5Q2hQV2R2NzBPYUlpMWVCdw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:05:56 GMT",
+      "createdAt": "2026-12-07T17:37:11.507Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Ball Commentary",
-          "role": "Cricket cheating scandal",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Steve_Smith_and_David_Warner_fielding_in_the_slips_Ashes_2021.jpg/330px-Steve_Smith_and_David_Warner_fielding_in_the_slips_Ashes_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Legal",
+          "canonicalTitle": "Law",
+          "role": "System of enforceable rules",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Stonehenge",
+          "canonicalTitle": "Stonehenge",
+          "role": "Prehistoric monument in England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
+        "#Stonehenge",
+        "#WorldNews",
+        "#History",
+        "#TravelNews",
+        "#UKNews",
+        "#Weddings",
+        "#Heritage",
+        "#EnglishHeritage",
+        "#NewsShorts",
+        "#QAB",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#BallCommentary",
-        "#Ball",
-        "#Commentary",
-        "#fyp"
+        "#viral"
       ],
-      "youtubeDescription": "Ball by Ball Commentary & Live Score - SA vs BAN, 3rd ODI\n\nReported via Cricinfo.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BallCommentary #Ball #Commentary #fyp",
+      "youtubeTags": [
+        "Stonehenge",
+        "WorldNews",
+        "History",
+        "TravelNews",
+        "UKNews",
+        "Weddings",
+        "Heritage",
+        "EnglishHeritage",
+        "NewsShorts",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Legal weddings will be held at Stonehenge for the first time next year\n\nLegal weddings will be held at the prehistoric monument Stonehenge for the first time next year.\n\n#Stonehenge #WorldNews #History #TravelNews #UKNews #Weddings #Heritage #EnglishHeritage #NewsShorts #QAB #shorts #viral",
+      "videoQueries": [
+        "Stonehenge prehistoric monument England aerial",
+        "English Heritage landmark UK tourism",
+        "Stonehenge historical site visitor center",
+        "Legal interview speech news",
+        "Legal weddings will held Stonehenge news clip",
+        "Stonehenge news interview"
+      ],
       "beats": [
         {
           "id": "beat-1",
+          "text": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
           "layout": "full",
-          "text": "Ball by Ball Commentary & Live Score - SA vs BAN, 3rd ODI.",
-          "speakerName": "Ball Commentary",
-          "speakerRole": "Cricket cheating scandal",
+          "videoQuery": "Stonehenge prehistoric monument England aerial",
+          "speakerName": "News Desk",
+          "speakerRole": "Anchor",
           "subjects": [
             {
-              "name": "Ball Commentary",
-              "role": "Cricket cheating scandal",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Steve_Smith_and_David_Warner_fielding_in_the_slips_Ashes_2021.jpg/330px-Steve_Smith_and_David_Warner_fielding_in_the_slips_Ashes_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Stonehenge",
+              "role": "Prehistoric monument in England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
+          "visualPrompt": "Wide drone shot of the ancient stone circle at Stonehenge.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "English Heritage confirmed couples can officially tie the knot inside the ancient stone circle.",
+          "layout": "full",
+          "videoQuery": "English Heritage landmark UK tourism",
+          "speakerName": "News Desk",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Stonehenge",
+              "role": "Prehistoric monument in England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of the massive weathered sarsen stones.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "The landmark policy opens up the four-thousand-year-old World Heritage site for private marriage ceremonies.",
+          "layout": "full",
+          "videoQuery": "Stonehenge historical site visitor center",
+          "speakerName": "News Desk",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Stonehenge",
+              "role": "Prehistoric monument in England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Tourists walking around the perimeter ropes at the historic monument.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:58:48.172Z"
     },
     {
-      "id": "wn_892982118e",
-      "category": "entertainment",
-      "region": "africa",
+      "id": "wn_61c52dc540",
+      "category": "sports",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Video: Al-Ittihad under pressure as Al-Wasl impose themselves in nine minutes",
-      "hookHeadline": "VIDEO: AL-ITTIHAD UNDER PRESSURE AS AL-WASL IMPOSE THEMS",
-      "viralTitle": "Video: Al-Ittihad under pressure as Al-Wasl impose themselves in nine minutes #shorts",
-      "summary": "Video: Al-Ittihad under pressure as Al-Wasl impose themselves in nine minutes",
-      "sourceName": "Goal.com",
-      "sourceUrl": "https://www.goal.com/en-za/news/video-al-ittihad-under-pressure-as-al-wasl-impose-themselves-in-nine-minutes/bltb74a4b7bec912d8a",
-      "pubDate": "Mon, 7 Dec 2026 09:20:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T17:59:37.457Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpDaf5Y2dwtJoVriqMoEQyUGf9CnogNE4Cfy0orii2ojquEfq2a6jNRWvD5fo",
+      "headline": "'She needs her A-game'",
+      "hookHeadline": "PUNDIT BACKS BEAU GREAVES FOR ALLY PALLY SHOCK",
+      "viralTitle": "Beau Greaves tipped for World Darts Championship upset #shorts",
+      "summary": "Pundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.",
+      "sourceName": "Could Greaves shock Wade in Worlds opener?",
+      "sourceUrl": "https://news.sky.com/story/world-darts-championship-could-beau-greaves-shock-james-wade-in-blockbuster-opener-at-alexandra-palace-13621150",
+      "pubDate": "Mon, 07 Dec 2026 17:30:00 +0000",
+      "createdAt": "2026-12-07T17:37:21.807Z",
+      "heroImageUrl": "https://e3.365dm.com/26/11/1920x1080/skysports-wade-greaves_7420885.jpg?20261130205539",
       "subjects": [],
       "hashtags": [
+        "#BeauGreaves",
+        "#JamesWade",
+        "#WorldDartsChampionship",
+        "#AllyPally",
+        "#Darts",
+        "#LauraTurner",
+        "#PDC",
+        "#DartsNews",
+        "#SportsShorts",
+        "#QAB",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Video",
-        "#Ittihad",
-        "#Wasl",
-        "#fyp"
+        "#viral"
       ],
-      "youtubeDescription": "Video: Al-Ittihad under pressure as Al-Wasl impose themselves in nine minutes\n\nReported via Goal.com.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Video #Ittihad #Wasl #fyp",
+      "youtubeTags": [
+        "BeauGreaves",
+        "JamesWade",
+        "WorldDartsChampionship",
+        "AllyPally",
+        "Darts",
+        "LauraTurner",
+        "PDC",
+        "DartsNews",
+        "SportsShorts",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "'She needs her A-game'\n\nPundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.\n\n#BeauGreaves #JamesWade #WorldDartsChampionship #AllyPally #Darts #LauraTurner #PDC #DartsNews #SportsShorts #QAB #shorts #viral",
+      "videoQueries": [
+        "Laura Turner darts pundit interview",
+        "World Darts Championship Alexandra Palace venue",
+        "Beau Greaves darts match Alexandra Palace",
+        "James Wade World Darts Championship stage",
+        "She needs her A-game news clip"
+      ],
       "beats": [
         {
           "id": "beat-1",
+          "text": "Pundit Laura Turner is backing Beau Greaves to shock four-time semi-finalist James Wade.",
           "layout": "full",
-          "text": "Video: Al-Ittihad under pressure as Al-Wasl impose themselves in nine minutes.",
-          "speakerName": "",
-          "speakerRole": "Goal.com",
+          "videoQuery": "Laura Turner darts pundit interview",
+          "speakerName": "Laura Turner",
+          "speakerRole": "Darts Pundit",
           "subjects": [],
+          "visualPrompt": "Pundit Laura Turner speaking in a broadcast studio setting.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The pair face off in a blockbuster opening match at the World Darts Championship.",
+          "layout": "full",
+          "videoQuery": "World Darts Championship Alexandra Palace venue",
+          "speakerName": "Laura Turner",
+          "speakerRole": "Darts Pundit",
+          "subjects": [],
+          "visualPrompt": "Exterior and signage of Alexandra Palace for the darts tournament.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Turner warns that Greaves will need her absolute A-game against the experienced star.",
+          "layout": "full",
+          "videoQuery": "Beau Greaves darts match Alexandra Palace",
+          "speakerName": "Laura Turner",
+          "speakerRole": "Darts Pundit",
+          "subjects": [],
+          "visualPrompt": "Beau Greaves throwing darts on the main stage.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:57:50.033Z"
     }
   ],
   "history": [
+    {
+      "id": "wn_50994ab185",
+      "headline": "The Odyssey leads Golden Globe nominations as Hollywood awards race kicks off",
+      "category": "entertainment",
+      "newsStyle": "deep-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/VI1nTi3B0js",
+      "finishedAt": "2026-12-07T17:50:02.732Z"
+    },
+    {
+      "id": "wn_395b78be3e",
+      "headline": "A new generation of actors take on the iconic world of Harry Potter",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T17:42:20.654Z"
+    },
     {
       "id": "wn_0be72aa1d7",
       "headline": "Wrexham's Whiteman fears ease after positive scan",
