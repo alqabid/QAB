@@ -10,6 +10,11 @@ import { normalizeThumbDesign, resolvePosterTheme } from "./thumb-styles.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { loadPerformanceInsights } from "./analytics-sync.mjs";
 import { getGeminiTextModels } from "./lib/gemini.mjs";
+import {
+  VIRAL_POWER_WORDS,
+  buildViralHashtagsAndTags,
+  enrichCaptionWordEmphasis,
+} from "./lib/viral-meta.mjs";
 
 async function callGeminiText(ai, prompt) {
   const models = await getGeminiTextModels(process.env.GEMINI_API_KEY?.trim());
@@ -42,34 +47,7 @@ function pickCustomMusicTrack() {
   return `audio/music/${chosen}`;
 }
 
-const POWER_WORDS = new Set([
-  "NO",
-  "BRO",
-  "WHAT",
-  "WAIT",
-  "CRAZY",
-  "INSANE",
-  "WILD",
-  "STOP",
-  "WHOA",
-  "CRASHED",
-  "RAGE",
-  "BROKE",
-  "NEVER",
-  "HELL",
-  "GOD",
-  "DEAD",
-  "CLIP",
-  "CAUGHT",
-  "COOKED",
-  "CHAT",
-  "REAL",
-  "VS",
-  "BREAKING",
-  "NEWS",
-  "BANNED",
-  "SHOCKING",
-]);
+const POWER_WORDS = VIRAL_POWER_WORDS;
 
 export function buildThumbHeadlineWords(text) {
   const words = String(text || "BRO LOST IT")
@@ -273,18 +251,16 @@ export function buildCaptionPages(words, crimsonWordList = []) {
   const flush = () => {
     if (buffer.length === 0) return;
     const pageIndex = pages.length;
-    const styled = buffer.map((w, idx) => {
-      const cleanUpper = w.text.replace(/[^a-zA-Z0-9']/g, "").toUpperCase();
-      let emphasis = "normal";
-      if (crimsonSet.has(cleanUpper) || w.text.includes("!")) {
+    const enriched = enrichCaptionWordEmphasis(buffer, Array.from(crimsonSet));
+    const styled = enriched.map((w, idx) => {
+      let emphasis = w.emphasis || "normal";
+      if (emphasis === "normal" && buffer.length === 1 && pageIndex % 3 === 2) {
         emphasis = "volt";
-      } else if (buffer.length === 1 && pageIndex % 3 === 2) {
-        emphasis = "volt";
-      } else if (buffer.length > 1 && idx === buffer.length - 1 && pageIndex % 2 === 1) {
+      } else if (emphasis === "normal" && buffer.length > 1 && idx === buffer.length - 1 && pageIndex % 2 === 1) {
         emphasis = "volt";
       }
       return {
-        text: w.text.toUpperCase(),
+        text: w.text,
         startMs: w.startMs,
         endMs: w.endMs,
         emphasis,
@@ -460,15 +436,22 @@ function buildFallbackClipDirection(
   const needsMusic = Boolean(audioStats && audioStats.meanVolumeDb < -20);
   const template = effectiveCandidate.templateHint === "irl" ? "irl" : "split";
 
+  const viralMeta = buildViralHashtagsAndTags({
+    category: gameName ? "entertainment" : "entertainment",
+    entities: [effectiveCandidate.streamerName, ...(gameName ? [gameName] : [])],
+    headline: cleanTitle,
+    baseTags: ["streamer clips", "viral moments", effectiveCandidate.platform.toLowerCase(), "QAB"],
+  });
+
   const youtubeTitle = `${cleanTitle} 🤯 #shorts`.slice(0, 98);
   const youtubeDescription = [
-    `${effectiveCandidate.streamerName} caught everyone off guard in this live stream clip.`,
+    `${effectiveCandidate.streamerName} caught everyone off guard — watch until the end!`,
     "",
     `Clip credit: ${effectiveCandidate.streamerHandle} on ${effectiveCandidate.platform}`,
     effectiveCandidate.sourceUrl ? `Source: ${effectiveCandidate.sourceUrl}` : "",
     "",
-    `Subscribe to QAB (@qabid1) for daily viral stream moments.`,
-    `#shorts #streaming #${effectiveCandidate.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #kick #youtube`,
+    `Subscribe to QAB (@qabid1) for daily viral moments & breaking stories.`,
+    viralMeta.hashtagsLine,
   ]
     .filter(Boolean)
     .join("\n");
@@ -496,15 +479,7 @@ function buildFallbackClipDirection(
     }),
     youtubeTitle,
     youtubeDescription,
-    tags: [
-      "shorts",
-      "streamer clips",
-      "viral moments",
-      effectiveCandidate.streamerName,
-      effectiveCandidate.platform.toLowerCase(),
-      ...(gameName ? [gameName] : []),
-      "QAB",
-    ],
+    tags: viralMeta.youtubeTags,
   };
 }
 
@@ -977,6 +952,13 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
       ? brollStreamers.map((s) => `Background footage credit: ${s.streamerHandle} on ${s.platform}`)
       : [];
 
+  const newsViral = buildViralHashtagsAndTags({
+    category: newsItem.category || "entertainment",
+    entities: newsItem.matchedStreamers || [newsItem.streamerName],
+    headline: headlineClean,
+    baseTags: ["breaking news", "trending news", "news update"],
+  });
+
   return {
     hookHeadline: shortWords.toUpperCase() || `${newsItem.streamerName.toUpperCase()} NEWS`,
     newsScript,
@@ -999,12 +981,12 @@ function buildFallbackNewsDirection(newsItem, brollStreamers = []) {
       `News report source: ${newsItem.sourceName || "Google News"}`,
       ...creditLines,
       "",
-      `Subscribe to QAB (@qabid1) for daily streamer news, drama updates, and viral clips.`,
-      `#shorts #streamernews #${newsItem.streamerName.toLowerCase().replace(/[^a-z0-9]/g, "")} #twitch #youtube`,
+      `Subscribe to QAB (@qabid1) for fast, addictive breaking stories every day.`,
+      newsViral.hashtagsLine,
     ]
       .filter(Boolean)
       .join("\n"),
-    tags: ["shorts", "streamer news", newsItem.streamerName, "twitch", "youtube", "QAB"],
+    tags: newsViral.youtubeTags,
   };
 }
 

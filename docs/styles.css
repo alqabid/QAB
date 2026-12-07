@@ -2321,7 +2321,7 @@ button {
     border-radius: 18px 18px 0 0;
     padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 2px;
     box-shadow: 0 -8px 24px rgba(15, 15, 15, 0.08);
     z-index: 50;
@@ -2633,4 +2633,197 @@ button {
   .row-item {
     padding: 9px 10px;
   }
+  .mobile-nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 4px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-nav .nav-btn {
+    flex: 0 0 auto;
+    min-width: 58px;
+    scroll-snap-align: center;
+  }
+}
+
+/* World News Desk Studio */
+.news-alert-banner {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), rgba(250, 204, 21, 0.09));
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  animation: fadeSlideUp 0.22s ease-out both;
+}
+
+.news-hero-media {
+  position: relative;
+  height: 165px;
+  background: linear-gradient(135deg, #111827, #1e293b);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  display: block;
+}
+
+.news-cat-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #ef4444;
+}
+
+.news-cat-sports { background: #10b981; }
+.news-cat-entertainment { background: #ec4899; }
+.news-cat-politics { background: #3b82f6; }
+.news-cat-tech { background: #8b5cf6; }
+
+.news-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.news-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.news-headline {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.news-summary {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.news-people-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.news-person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.news-person-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: #ef4444;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.news-hashtags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.news-hash-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.news-edit-details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--soft);
+  padding: 8px 10px;
+}
+
+.news-edit-details summary {
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+  user-select: none;
+}
+
+.news-edit-inner {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.news-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
 }

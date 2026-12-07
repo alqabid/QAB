@@ -6,6 +6,7 @@ import { WORKSPACE_ROOT } from "./lib/env.mjs";
 
 const TRACKED_FILES = [
   "_queue/proposals.json",
+  "_queue/news.json",
   "_ops/content-calendar.csv",
   "_ops/processed-clips.json",
   "_ops/engine-status.json",
@@ -229,6 +230,19 @@ async function syncStateMain() {
         writeWorkspaceFile(
           "_queue/proposals.json",
           `${JSON.stringify(mergeProposals(baseProposals, localProposals, remoteProposals), null, 2)}\n`
+        );
+
+        const remoteNews = safeJsonParse(readWorkspaceFile("_queue/news.json"), { stories: [] });
+        const baseNews = safeJsonParse(baseSnap["_queue/news.json"], { stories: [] });
+        const localNews = safeJsonParse(localSnap["_queue/news.json"], { stories: [] });
+        const mergedNewsStories = mergeProposals(
+          baseNews?.stories || [],
+          localNews?.stories || [],
+          remoteNews?.stories || []
+        );
+        writeWorkspaceFile(
+          "_queue/news.json",
+          `${JSON.stringify({ updatedAt: new Date().toISOString(), stories: mergedNewsStories.slice(0, 45) }, null, 2)}\n`
         );
 
         const remoteCsv = readWorkspaceFile("_ops/content-calendar.csv");

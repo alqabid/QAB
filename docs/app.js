@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "news", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -113,6 +113,10 @@ const state = {
   isLoadingData: false,
   proposals: [],
   calendarRows: [],
+  newsStories: [],
+  newsCategory: "all",
+  isScanningNews: false,
+  draftingNewsIds: {},
   customCharacters: [],
   storyboards: [],
   storyboard: {
@@ -750,6 +754,9 @@ function renderHomeStats() {
   } else {
     engineVal.textContent = "Ready";
     engineSub.textContent = "View live status";
+  }
+  if (typeof renderNewsBadgeAndAlert === "function") {
+    renderNewsBadgeAndAlert();
   }
 }
 
@@ -1672,6 +1679,7 @@ async function refreshAll() {
     state.isLoadingData = false;
     state.proposals = [];
     state.calendarRows = [];
+    state.newsStories = [];
     state.runs = [];
     state.activeRuns = [];
     state.runStepsById = {};
@@ -1681,6 +1689,7 @@ async function refreshAll() {
     renderStreamerPicker();
     renderCartoonStudio();
     renderStoryboardPage();
+    renderNewsFeed();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -1704,6 +1713,7 @@ async function refreshAll() {
       insightsFile,
       charsFile,
       storyboardsFile,
+      newsFile,
       runsRes,
     ] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
@@ -1713,11 +1723,25 @@ async function refreshAll() {
       readRepoFile("_ops/performance-insights.json").catch(() => ({ text: "null", sha: null })),
       readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null })),
       readRepoFile("_queue/storyboards.json").catch(() => ({ text: "{\"storyboards\":[]}", sha: null })),
+      readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
       })),
     ]);
     state.isLoadingData = false;
+
+    try {
+      const nParsed = JSON.parse(newsFile.text || "{}");
+      const repoStories = Array.isArray(nParsed?.stories) ? nParsed.stories : [];
+      const repoMap = new Map(repoStories.map((s) => [s.id, s]));
+      const mergedNews = [...repoStories];
+      for (const mem of state.newsStories || []) {
+        if (mem?.id && !repoMap.has(mem.id)) mergedNews.push(mem);
+      }
+      state.newsStories = mergedNews;
+    } catch {
+      // keep existing memory stories
+    }
 
     try {
       const cParsed = JSON.parse(charsFile.text || "{}");
@@ -1843,6 +1867,7 @@ async function refreshAll() {
     renderStreamerPicker();
     renderCartoonStudio();
     renderSbCharacters();
+    renderNewsFeed();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -2783,6 +2808,361 @@ async function sendStoryboardChat(promptText) {
   }
 }
 
+function renderNewsBadgeAndAlert() {
+  const pending = (state.newsStories || []).filter((s) => !s.status || s.status === "PENDING");
+  const badge = document.getElementById("navNewsBadge");
+  if (badge) {
+    badge.textContent = String(pending.length);
+    badge.classList.toggle("empty", pending.length === 0);
+  }
+  const alertEl = document.getElementById("homeNewsAlert");
+  const alertText = document.getElementById("homeNewsAlertText");
+  if (alertEl) {
+    const show = state.authenticated && pending.length > 0;
+    alertEl.classList.toggle("hidden", !show);
+    if (show && alertText) {
+      alertText.textContent =
+        pending.length === 1
+          ? `Breaking News: "${pending[0].headline.slice(0, 68)}" awaiting your approval`
+          : `Breaking News: ${pending.length} trending stories ready for your approval`;
+    }
+  }
+}
+
+async function saveNewsDbToRepo(nextStories, commitMsg = "chore(news): update world news queue [skip ci]") {
+  const latest = await readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null }));
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    stories: (nextStories || []).slice(0, 45),
+  };
+  await ghApi(`/contents/_queue/news.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: commitMsg,
+      content: encodeBase64Utf8(`${JSON.stringify(payload, null, 2)}\n`),
+      ...(latest.sha ? { sha: latest.sha } : {}),
+      branch: CONFIG.branch,
+    }),
+  });
+}
+
+function renderNewsFeed() {
+  renderNewsBadgeAndAlert();
+  const container = document.getElementById("newsFeedContainer");
+  if (!container) return;
+
+  if (!state.authenticated) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <div><strong>World News Desk is locked.</strong></div>
+        <div>Unlock to scan live breaking World, Sports, Entertainment &amp; Politics news and approve Shorts.</div>
+        <button type="button" class="pill-btn pill-dark" id="newsUnlockBtn">Unlock</button>
+      </div>
+    `;
+    document.getElementById("newsUnlockBtn")?.addEventListener("click", openAuthModal);
+    return;
+  }
+
+  if (state.isScanningNews) {
+    container.innerHTML = `
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    `;
+    return;
+  }
+
+  const pending = (state.newsStories || []).filter((s) => s.status !== "DISMISSED");
+  const filtered =
+    state.newsCategory === "all"
+      ? pending
+      : pending.filter((s) => (s.category || "world") === state.newsCategory);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <div><strong>No trending stories loaded yet for this filter.</strong></div>
+        <div>Click <strong>Scan Live News</strong> to pull breaking World, Sports, Entertainment &amp; Politics stories with real named portraits.</div>
+        <button type="button" class="pill-btn pill-dark" id="newsEmptyScanBtn">Scan Live News Now</button>
+      </div>
+    `;
+    document.getElementById("newsEmptyScanBtn")?.addEventListener("click", handleScanLiveNews);
+    return;
+  }
+
+  const catLabels = {
+    world: "World",
+    sports: "Sports",
+    entertainment: "Entertainment",
+    politics: "Politics",
+    tech: "Tech & Viral",
+  };
+
+  container.innerHTML = `<div class="news-grid">${filtered
+    .map((s) => {
+      const cat = s.category || "world";
+      const isPublished = s.status === "PUBLISHED";
+      const isApproved = s.status === "APPROVED";
+      const isDrafting = Boolean(state.draftingNewsIds[s.id]);
+      const subjectsHtml =
+        Array.isArray(s.subjects) && s.subjects.length > 0
+          ? `<div class="news-people-row">${s.subjects
+              .map(
+                (p) => `
+              <span class="news-person-chip" title="${escapeHtml(p.role || p.name)}">
+                ${
+                  p.imageUrl
+                    ? `<img class="news-person-avatar" src="${escapeHtml(p.imageUrl)}" alt="" />`
+                    : `<span class="news-person-avatar">${escapeHtml((p.name || "?").slice(0, 1).toUpperCase())}</span>`
+                }
+                <span>${escapeHtml(p.name)}</span>
+              </span>`
+              )
+              .join("")}</div>`
+          : "";
+      const hashHtml =
+        Array.isArray(s.hashtags) && s.hashtags.length > 0
+          ? `<div class="news-hashtags-row">${s.hashtags
+              .slice(0, 8)
+              .map((h) => `<span class="news-hash-pill">${escapeHtml(h)}</span>`)
+              .join("")}</div>`
+          : "";
+      const scriptText = (s.beats || []).map((b) => b.text).join("\n");
+
+      return `
+      <article class="news-card" data-news-id="${escapeHtml(s.id)}">
+        <div class="news-hero-media">
+          ${
+            s.heroImageUrl
+              ? `<img src="${escapeHtml(s.heroImageUrl)}" alt="" loading="lazy" />`
+              : `<div class="prop-fallback">${escapeHtml(catLabels[cat] || "BREAKING")}</div>`
+          }
+          <span class="news-cat-badge news-cat-${escapeHtml(cat)}">${escapeHtml(
+            catLabels[cat] || "WORLD"
+          )}</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta-line">
+            <span>${escapeHtml(s.sourceName || "Global News")}</span>
+            <span>${escapeHtml(
+              s.pubDate ? formatRelativeTime(new Date(s.pubDate).toISOString()) : "Breaking"
+            )}</span>
+          </div>
+          <h3 class="news-headline">${escapeHtml(s.headline)}</h3>
+          <p class="news-summary">${escapeHtml(s.summary || "")}</p>
+          ${subjectsHtml}
+          ${hashHtml}
+
+          <details class="news-edit-details">
+            <summary>Edit Viral Title, Script &amp; Hashtags (${(s.beats || []).length} beats)</summary>
+            <div class="news-edit-inner">
+              <div class="field-wrap">
+                <label>Viral Short Title</label>
+                <input type="text" class="news-title-in" value="${escapeHtml(s.viralTitle || s.headline)}" />
+              </div>
+              <div class="field-wrap">
+                <label>Addictive Narration Script (one beat per line)</label>
+                <textarea class="news-script-in" rows="4">${escapeHtml(scriptText)}</textarea>
+              </div>
+              <div class="field-wrap">
+                <label>Trending Hashtags</label>
+                <input type="text" class="news-tags-in" value="${escapeHtml((s.hashtags || []).join(" "))}" />
+              </div>
+              <button type="button" class="pill-btn pill-soft news-ai-draft-btn" style="padding:7px 12px; font-size:12px" ${
+                isDrafting ? "disabled" : ""
+              }>
+                ${isDrafting ? "Writing Viral Script…" : "✨ AI Write Addictive Script"}
+              </button>
+            </div>
+          </details>
+
+          <div class="news-actions">
+            ${
+              isPublished && s.youtubeUrl
+                ? `<a class="pill-btn pill-connected" href="${escapeHtml(
+                    s.youtubeUrl
+                  )}" target="_blank" rel="noopener noreferrer" style="flex:1">Live on YouTube ↗</a>`
+                : `<button type="button" class="pill-btn pill-dark news-approve-btn" style="flex:1" ${
+                    isApproved ? "disabled" : ""
+                  }>${isApproved ? "Publishing…" : "Approve & Publish Short →"}</button>`
+            }
+            <button type="button" class="pill-btn pill-soft news-dismiss-btn" style="padding:9px 13px; font-size:12px">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      </article>`;
+    })
+    .join("")}</div>`;
+
+  container.querySelectorAll(".news-card").forEach((card) => {
+    const id = card.dataset.newsId;
+    card.querySelector(".news-ai-draft-btn")?.addEventListener("click", () => handleDraftNewsWithAi(id, card));
+    card.querySelector(".news-approve-btn")?.addEventListener("click", () => handleApproveNewsStory(id, card));
+    card.querySelector(".news-dismiss-btn")?.addEventListener("click", () => handleDismissNewsStory(id));
+  });
+}
+
+async function handleScanLiveNews() {
+  if (!requireAuth()) return;
+  state.isScanningNews = true;
+  renderNewsFeed();
+  try {
+    const res = await fetch(`/api/news?category=${encodeURIComponent(state.newsCategory || "all")}`, {
+      credentials: "same-origin",
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    const incoming = Array.isArray(data.stories) ? data.stories : [];
+    const byId = new Map((state.newsStories || []).map((s) => [s.id, s]));
+    let addedCount = 0;
+    for (const st of incoming) {
+      if (!byId.has(st.id)) {
+        byId.set(st.id, st);
+        addedCount++;
+      }
+    }
+    state.newsStories = Array.from(byId.values());
+    if (addedCount > 0) {
+      await saveNewsDbToRepo(state.newsStories, `chore(news): add ${addedCount} trending stories [skip ci]`).catch(() => {});
+    }
+    showToast(
+      incoming.length > 0
+        ? `Loaded ${incoming.length} live breaking stories (${addedCount} new).`
+        : "No new breaking headlines right now.",
+      "success"
+    );
+  } catch (err) {
+    showToast(`News scan failed: ${err.message}`, "error");
+  } finally {
+    state.isScanningNews = false;
+    renderNewsFeed();
+  }
+}
+
+async function handleDraftNewsWithAi(storyId, card) {
+  if (!requireAuth()) return;
+  const idx = (state.newsStories || []).findIndex((s) => s.id === storyId);
+  if (idx < 0) return;
+  state.draftingNewsIds[storyId] = true;
+  renderNewsFeed();
+  try {
+    const res = await fetch("/api/news", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ story: state.newsStories[idx] }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    if (data.story) {
+      state.newsStories[idx] = { ...state.newsStories[idx], ...data.story };
+      showToast(`AI rewrote viral script (${data.story.provider || "ready"})!`, "success");
+    }
+  } catch (err) {
+    showToast(`AI script error: ${err.message}`, "error");
+  } finally {
+    delete state.draftingNewsIds[storyId];
+    renderNewsFeed();
+  }
+}
+
+async function handleApproveNewsStory(storyId, card) {
+  if (!requireAuth()) return;
+  const idx = (state.newsStories || []).findIndex((s) => s.id === storyId);
+  if (idx < 0) return;
+  const btn = card?.querySelector(".news-approve-btn");
+  if (btn) btn.disabled = true;
+
+  try {
+    const current = { ...state.newsStories[idx] };
+    const editedTitle = card?.querySelector(".news-title-in")?.value?.trim();
+    const editedScript = card?.querySelector(".news-script-in")?.value?.trim();
+    const editedTagsRaw = card?.querySelector(".news-tags-in")?.value?.trim();
+
+    if (editedTitle) current.viralTitle = editedTitle;
+    if (editedTagsRaw) {
+      current.hashtags = editedTagsRaw
+        .split(/\s+/)
+        .map((t) => (t.startsWith("#") ? t : `#${t}`))
+        .filter((t) => t.length > 1)
+        .slice(0, 14);
+      current.youtubeTags = current.hashtags.map((h) => h.replace(/^#/, ""));
+      current.youtubeDescription = `${current.headline}\n\n${current.summary || ""}\n\n${current.hashtags.join(" ")}`;
+    }
+    if (editedScript) {
+      const lines = editedScript.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length > 0) {
+        current.beats = lines.map((line, bIdx) => ({
+          ...(current.beats?.[bIdx] || {}),
+          id: `beat-${bIdx + 1}`,
+          text: line,
+          subjects:
+            current.beats?.[bIdx]?.subjects ||
+            (current.subjects?.length ? [current.subjects[bIdx % current.subjects.length]] : []),
+          motion: current.beats?.[bIdx]?.motion || "zoom-in",
+          transition: bIdx === lines.length - 1 ? "none" : current.beats?.[bIdx]?.transition || "slide",
+          sfx: current.beats?.[bIdx]?.sfx || (bIdx === 0 ? "boom" : "whoosh"),
+        }));
+      }
+    }
+
+    current.status = "APPROVED";
+    current.updatedAt = new Date().toISOString();
+    state.newsStories[idx] = current;
+    renderNewsFeed();
+
+    await saveNewsDbToRepo(state.newsStories, `chore(news): approve ${current.id} [skip ci]`);
+    const ok = await triggerWorkflow({
+      action: "publish-news",
+      news_id: current.id,
+      news_category: current.category || "world",
+    });
+
+    if (ok) {
+      addActiveTrack({
+        id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        action: "publish-news",
+        format: "news",
+        title: `News · ${current.headline.slice(0, 52)}`,
+        streamerName: current.sourceName || "World News",
+        proposalId: "",
+        dispatchedAtMs: Date.now(),
+        matchedRunId: null,
+        status: "dispatching",
+        youtubeUrl: "",
+        completedAtMs: null,
+      });
+      navigateTo("tracker");
+      renderTracker();
+      updateLiveClocks();
+      showToast("News approved — producing & publishing Short!", "success");
+      setTimeout(refreshAll, 2500);
+    }
+  } catch (err) {
+    showToast(`Failed to publish news: ${err.message}`, "error");
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleDismissNewsStory(storyId) {
+  if (!requireAuth()) return;
+  const idx = (state.newsStories || []).findIndex((s) => s.id === storyId);
+  if (idx < 0) return;
+  state.newsStories[idx] = { ...state.newsStories[idx], status: "DISMISSED" };
+  renderNewsFeed();
+  try {
+    await saveNewsDbToRepo(state.newsStories, `chore(news): dismiss ${storyId} [skip ci]`);
+    showToast("Story dismissed.", "info");
+  } catch (err) {
+    showToast(`Dismiss notice: ${err.message}`, "error");
+  }
+}
+
 function bindEvents() {
   document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
     applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
@@ -3490,6 +3870,53 @@ async function handleFullReset(triggerBtn) {
     }
   });
 
+  document.getElementById("newsScanLiveBtn")?.addEventListener("click", handleScanLiveNews);
+
+  document.getElementById("newsCloudScoutBtn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const ok = await triggerWorkflow({
+        action: "scout-news",
+        news_category: state.newsCategory || "all",
+      });
+      if (ok) {
+        addActiveTrack({
+          id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          action: "scout-news",
+          format: "news",
+          title: `Cloud News Scout (${(state.newsCategory || "all").toUpperCase()})`,
+          streamerName: "Worldwide RSS + AI",
+          proposalId: "",
+          dispatchedAtMs: Date.now(),
+          matchedRunId: null,
+          status: "dispatching",
+          youtubeUrl: "",
+          completedAtMs: null,
+        });
+        navigateTo("tracker");
+        renderTracker();
+        updateLiveClocks();
+        showToast("Cloud news scout started!", "success");
+        setTimeout(refreshAll, 2500);
+      }
+    } catch (err) {
+      showToast(`Cloud scout failed: ${err.message}`, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.querySelectorAll("#newsCategoryChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.newsCategory = btn.dataset.newscat || "all";
+      document.querySelectorAll("#newsCategoryChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+      renderNewsFeed();
+    });
+  });
+
   document.getElementById("clearQueueBtn")?.addEventListener("click", (e) => {
     handleFullReset(e.currentTarget);
   });
@@ -3508,6 +3935,7 @@ async function init() {
   renderRankingTopicPicker();
   renderCartoonStudio();
   renderStoryboardPage();
+  renderNewsFeed();
   bindEvents();
 
   const rawHash = window.location.hash || "";

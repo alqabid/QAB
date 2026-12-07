@@ -376,3 +376,45 @@ export type StoryboardJobProps = {
   musicBaseVolume?: number;
   seamlessLoop?: boolean;
 };
+
+export type WorldNewsCategory = "world" | "sports" | "entertainment" | "politics" | "tech";
+
+export type NewsSubject = {
+  name: string;
+  role?: string;
+  imageSrc?: string;
+  accentColor?: string;
+};
+
+export type NewsBeat = {
+  id: string;
+  text: string;
+  visualPrompt?: string;
+  bgImageSrc?: string;
+  subjects?: NewsSubject[];
+  highlightStat?: string;
+  lowerThird?: string;
+  motion?: StoryboardMotion;
+  transition?: StoryboardTransition;
+  transitionFrames?: number;
+  sfx?: "whoosh" | "boom" | "pop" | "scratch" | "none";
+  durationInFrames: number;
+  audioSrc?: string;
+  captions?: CaptionPage[];
+};
+
+export type WorldNewsJobProps = {
+  projectId: string;
+  category: WorldNewsCategory;
+  headline: string;
+  kicker?: string;
+  sourceName: string;
+  tickerText?: string;
+  brandName: string;
+  brandHandle: string;
+  fps: number;
+  durationInFrames: number;
+  beats: NewsBeat[];
+  musicSrc?: string;
+  musicBaseVolume?: number;
+};

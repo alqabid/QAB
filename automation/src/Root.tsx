@@ -4,7 +4,14 @@ import { QabShort } from "./QabShort";
 import { QabThumb } from "./QabThumb";
 import { QabCartoonThumb } from "./QabCartoonThumb";
 import { QabStoryboardShort, computeStoryboardTotalFrames } from "./QabStoryboardShort";
-import type { CartoonThumbProps, ShortJobProps, StoryboardJobProps, ThumbJobProps } from "./types";
+import { QabNewsShort, computeNewsTotalFrames } from "./QabNewsShort";
+import type {
+  CartoonThumbProps,
+  ShortJobProps,
+  StoryboardJobProps,
+  ThumbJobProps,
+  WorldNewsJobProps,
+} from "./types";
 
 const defaultProps: ShortJobProps = {
   projectId: "preview-short",
@@ -126,6 +133,38 @@ const defaultStoryboardProps: StoryboardJobProps = {
   ],
 };
 
+const defaultNewsProps: WorldNewsJobProps = {
+  projectId: "preview-news",
+  category: "world",
+  headline: "Global Leaders & Fans React To Historic Breaking Moment",
+  kicker: "BREAKING",
+  sourceName: "QAB World Desk",
+  brandName: "QAB",
+  brandHandle: "@qabid1",
+  fps: 30,
+  durationInFrames: 180,
+  beats: [
+    {
+      id: "beat-1",
+      text: "Nobody saw this shocking announcement coming hours ago.",
+      highlightStat: "BREAKING GLOBAL UPDATE",
+      motion: "zoom-in",
+      transition: "slide",
+      durationInFrames: 96,
+      subjects: [{ name: "World Leaders", role: "Global Summit" }],
+    },
+    {
+      id: "beat-2",
+      text: "Millions reacted online as official details broke worldwide.",
+      highlightStat: "TRENDING WORLDWIDE",
+      motion: "dramatic-push",
+      transition: "none",
+      durationInFrames: 96,
+      subjects: [{ name: "Global Reaction", role: "Breaking Report" }],
+    },
+  ],
+};
+
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
   props,
 }) => {
@@ -143,6 +182,18 @@ const calculateStoryboardMetadata: CalculateMetadataFunction<StoryboardJobProps>
   const computed = computeStoryboardTotalFrames(props.scenes || []);
   return {
     durationInFrames: Math.max(36, Number(props.durationInFrames) || computed),
+    fps: Number(props.fps) || 30,
+    width: 1080,
+    height: 1920,
+  };
+};
+
+const calculateNewsMetadata: CalculateMetadataFunction<WorldNewsJobProps> = ({
+  props,
+}) => {
+  const computed = computeNewsTotalFrames(props.beats || []);
+  return {
+    durationInFrames: Math.max(42, Number(props.durationInFrames) || computed),
     fps: Number(props.fps) || 30,
     width: 1080,
     height: 1920,
@@ -171,6 +222,16 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultStoryboardProps}
         calculateMetadata={calculateStoryboardMetadata}
+      />
+      <Composition
+        id="QabNewsShort"
+        component={QabNewsShort}
+        durationInFrames={defaultNewsProps.durationInFrames}
+        fps={defaultNewsProps.fps}
+        width={1080}
+        height={1920}
+        defaultProps={defaultNewsProps}
+        calculateMetadata={calculateNewsMetadata}
       />
       <Still
         id="QabThumb"

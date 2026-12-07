@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish, render-storyboard = render interactive storyboard)"
+        description: "Action (propose = scout for confirmation, publish-proposal = render+upload approved card, live = immediate auto-publish, render-storyboard = render interactive storyboard, scout-news = scout worldwide breaking news, publish-news = render+upload approved news)"
         required: true
         default: "propose"
         type: choice
@@ -18,8 +18,20 @@ on:
           - publish-proposal
           - live
           - render-storyboard
+          - scout-news
+          - publish-news
           - dry-run
           - demo
+      news_id:
+        description: "News story ID in _queue/news.json (used with publish-news)"
+        required: false
+        default: ""
+        type: string
+      news_category:
+        description: "Worldwide news category filter (all, world, sports, entertainment, politics, tech)"
+        required: false
+        default: "all"
+        type: string
       storyboard_id:
         description: "Storyboard ID in _queue/storyboards.json (used with render-storyboard)"
         required: false
@@ -191,6 +203,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
+          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -219,10 +233,17 @@ jobs:
           echo "Running QAB Engine | action=$ACTION | format=$AUTOPILOT_FORMAT | streamer=$TARGET_STREAMER | proposal_id=$PROPOSAL_ID"
           if [ "$ACTION" = "propose" ]; then
             npm run propose 2>&1 | tee /tmp/qab-engine.log
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              node scripts/world-news.mjs --scout --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
+            fi
           elif [ "$ACTION" = "publish-proposal" ]; then
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "scout-news" ]; then
+            node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "publish-news" ]; then
+            node scripts/world-news.mjs --publish-id="$NEWS_ID" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -267,6 +288,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
+          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -299,6 +322,10 @@ jobs:
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "scout-news" ]; then
+            node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "publish-news" ]; then
+            node scripts/world-news.mjs --publish-id="$NEWS_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "dry-run" ]; then
@@ -342,6 +369,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
+          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -373,6 +402,10 @@ jobs:
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID"
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID"
+          elif [ "$ACTION" = "scout-news" ]; then
+            node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY"
+          elif [ "$ACTION" = "publish-news" ]; then
+            node scripts/world-news.mjs --publish-id="$NEWS_ID"
           elif [ "$ACTION" = "demo" ]; then
             npm run autopilot:demo
           elif [ "$ACTION" = "dry-run" ]; then
