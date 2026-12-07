@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:02:16.955Z",
+  "updatedAt": "2026-12-07T16:20:18.142Z",
   "stories": [
     {
       "id": "wn_151e7d534e",
@@ -119,28 +119,20 @@
         "#trending"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Wrexham Whiteman",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "WrexhamWhiteman",
         "Wrexham",
-        "Whiteman",
-        "fyp",
         "WrexhamAFC",
         "BenWhiteman",
-        "EFL"
+        "EFL",
+        "LeagueOne",
+        "FootballNews",
+        "Soccer",
+        "SportsNews",
+        "InjuryUpdate",
+        "shorts",
+        "viral",
+        "trending"
       ],
-      "youtubeDescription": "Wrexham's Whiteman fears ease after positive scan\nWrexham have received a major fitness boost after scans confirmed midfielder Ben Whiteman did not break his foot.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#Wrexham #WrexhamAFC #BenWhiteman #EFL #LeagueOne #FootballNews #Soccer #SportsNews #InjuryUpdate #shorts #viral #trending",
+      "youtubeDescription": "Wrexham's Whiteman fears ease after positive scan\n\nWrexham have received a major fitness boost after scans confirmed midfielder Ben Whiteman did not break his foot.\n\n#Wrexham #WrexhamAFC #BenWhiteman #EFL #LeagueOne #FootballNews #Soccer #SportsNews #InjuryUpdate #shorts #viral #trending",
       "videoQueries": [
         "Ben Whiteman midfielder action",
         "Wrexham AFC training ground",
@@ -166,7 +158,8 @@
           ],
           "visualPrompt": "Close up of midfielder Ben Whiteman playing football",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -184,7 +177,8 @@
           ],
           "visualPrompt": "Wrexham players training on the pitch",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -202,12 +196,15 @@
           ],
           "visualPrompt": "Aerial view of the Racecourse Ground stadium",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:20:17.647Z"
     },
     {
       "id": "wn_34c0905ae2",
