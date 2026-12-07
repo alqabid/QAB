@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:15:12.925Z",
+  "updatedAt": "2026-12-07T13:15:31.227Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -260,30 +260,22 @@
       ],
       "youtubeTags": [
         "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Trailer Sees Miles",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "TrailerSeesMiles",
-        "Spider",
-        "Beyond",
-        "Verse",
         "spiderman",
         "beyondthespiderverse",
         "milesmorales",
-        "sony"
+        "sony",
+        "movienews",
+        "entertainment",
+        "animation",
+        "marvel",
+        "trending",
+        "viral",
+        "celebritynews"
       ],
-      "youtubeDescription": "‘Spider-Man: Beyond the Spider-Verse’ Trailer Sees Miles Morales In the Wrong Universe Trying to Save His Father\nThe new Spider-Verse trailer pits Miles Morales against himself in a high-stakes race to save his father across dimensions.\nReported via The Hollywood Reporter.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#shorts #spiderman #beyondthespiderverse #milesmorales #sony #movienews #entertainment #animation #marvel #trending #viral #celebritynews",
+      "youtubeDescription": "‘Spider-Man: Beyond the Spider-Verse’ Trailer Sees Miles Morales In the Wrong Universe Trying to Save His Father\n\nThe new Spider-Verse trailer pits Miles Morales against himself in a high-stakes race to save his father across dimensions.\n\n#shorts #spiderman #beyondthespiderverse #milesmorales #sony #movienews #entertainment #animation #marvel #trending #viral #celebritynews",
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "Imagine being trapped in the completely wrong universe while your entire world falls apart.",
           "highlightStat": "Wrong Universe",
           "subjects": [
@@ -299,7 +291,7 @@
           "sfx": "boom"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "The brand new Spider-Verse trailer just dropped, and the stakes have never felt this intensely personal.",
           "highlightStat": "New Trailer",
           "subjects": [
@@ -315,7 +307,7 @@
           "sfx": "whoosh"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "Miles Morales is now facing his ultimate rival: himself, in a desperate race to save his father.",
           "highlightStat": "Vs. Himself",
           "subjects": [
@@ -331,7 +323,7 @@
           "sfx": "pop"
         },
         {
-          "id": 4,
+          "id": "beat-4",
           "text": "Fans have waited so long for this epic conclusion to Sony's groundbreaking trilogy.",
           "highlightStat": "Epic Trilogy",
           "subjects": [
@@ -348,8 +340,10 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T13:15:30.800Z"
     },
     {
       "id": "wn_742e0fdd7c",
