@@ -48,6 +48,14 @@ const FEED_SOURCES = {
   ],
 };
 
+const CATEGORY_HASHTAGS = {
+  world: ["#worldnews", "#breakingnews", "#globalnews", "#newsupdate", "#dailynews"],
+  sports: ["#sportsnews", "#highlights", "#sportsshorts", "#athlete", "#breaking"],
+  entertainment: ["#celebritynews", "#popculture", "#entertainment", "#musicnews", "#celeb"],
+  politics: ["#politics", "#worldpolitics", "#breakingnews", "#government", "#headlines"],
+  tech: ["#technews", "#ainews", "#innovation", "#future", "#trendingnow"],
+};
+
 const STOP_ENTITIES = new Set([
   "The", "This", "That", "After", "Before", "Amid", "Over", "Under", "Inside", "Breaking",
   "World", "Sports", "News", "Politics", "Entertainment", "Watch", "Live", "Why", "How",
