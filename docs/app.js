@@ -32,6 +32,7 @@ const CLIP_TOPICS = [
   { value: "Fashion & Drip", label: "Fashion & Drip" },
   { value: "Sports & Challenges", label: "Sports & Challenges" },
   { value: "Music & Freestyles", label: "Music & Freestyles" },
+  { value: "Movie Scenes", label: "🎬 Movie Scenes" },
   { value: "Gaming Moments", label: "Gaming Moments" },
   { value: "All Kinds", label: "All Kinds (Mixed)" },
 ];
@@ -101,8 +102,9 @@ const state = {
   cartoonCustomStreamer: "",
   cartoonTopic: "No Gaming",
   cartoonCustomTopic: "",
-  createClipCount: "1",
+  createClipCount: "auto",
   cartoonClipCount: "1",
+  youtubeInspectMeta: null,
   seamlessLoop: false,
   cartoonSeamlessLoop: false,
   proposalCartoonOverrides: {},
@@ -885,7 +887,17 @@ function renderProposals() {
             ).padStart(2, "0")}`
           : "";
       const hookReason = p.plan?.hookReason || p.plan?.sliceReason || "";
-      const matchBadge = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px">Video: ${escapeHtml(
+      const partBadge =
+        p.candidate?.partNumber && Number(p.candidate?.totalParts || 0) > 1
+          ? `Part ${p.candidate.partNumber} of ${p.candidate.totalParts}`
+          : "";
+      const matchBadge = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${
+        partBadge
+          ? `<span style="font-size:11.5px;font-weight:800;color:#fff;background:#dc2626;padding:5px 10px;border-radius:10px">${escapeHtml(
+              partBadge
+            )}</span>`
+          : ""
+      }<span style="font-size:11.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px">Video: ${escapeHtml(
         footageList
       )} · Voice: ${escapeHtml(streamerTitle)}</span>${
         viralScore
@@ -3652,6 +3664,24 @@ function extractYouTubeVideoId(rawUrl) {
 
 const ytPreviewTokens = {};
 
+function resolveCreateClipCount() {
+  const raw = String(state.createClipCount || "auto").trim().toLowerCase();
+  if (raw === "auto") {
+    const rec = Number(state.youtubeInspectMeta?.recommendedParts || 0);
+    return rec >= 1 && rec <= 6 ? String(rec) : "auto";
+  }
+  const n = Math.max(1, Math.min(6, Math.round(Number(raw) || 1)));
+  return String(n);
+}
+
+function updateAutoClipCountChipLabel(recommendedParts = 0) {
+  const chip = document.getElementById("autoClipCountChip");
+  if (!chip) return;
+  const n = Number(recommendedParts || 0);
+  chip.textContent =
+    n >= 1 && n <= 6 ? `Auto · ${n} Part${n > 1 ? "s" : ""}` : "Auto · AI Pick";
+}
+
 async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   const card = document.getElementById(cardId);
   if (!card) return;
@@ -3659,13 +3689,21 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
   if (!trimmed) {
     card.classList.add("hidden");
     card.innerHTML = "";
+    if (cardId === "youtubePreviewCard") {
+      state.youtubeInspectMeta = null;
+      updateAutoClipCountChipLabel(0);
+    }
     return;
   }
 
   const videoId = extractYouTubeVideoId(trimmed);
   if (!videoId) {
     card.classList.remove("hidden");
-    card.innerHTML = `<div class="yt-preview-meta"><div class="yt-preview-sub">Paste a valid YouTube video, Shorts, or live link (youtube.com or youtu.be)</div></div>`;
+    card.innerHTML = `<div class="yt-preview-meta"><div class="yt-preview-sub">Paste a valid YouTube video, movie, Shorts, or live link (youtube.com or youtu.be)</div></div>`;
+    if (cardId === "youtubePreviewCard") {
+      state.youtubeInspectMeta = null;
+      updateAutoClipCountChipLabel(0);
+    }
     return;
   }
 
@@ -3678,32 +3716,94 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     <img class="yt-preview-thumb" src="${thumbUrl}" alt="" />
     <div class="yt-preview-meta">
       <div class="yt-preview-title">
-        Loading video info… <span class="typing-dots" style="margin-left:6px"><span></span><span></span><span></span></span>
+        Scanning video &amp; runtime… <span class="typing-dots" style="margin-left:6px"><span></span><span></span><span></span></span>
       </div>
       <div class="yt-preview-sub">
-        <span class="yt-preview-badge">Fetching metadata</span>
+        <span class="yt-preview-badge">Inspecting</span>
         <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Open ↗</a>
       </div>
     </div>
   `;
 
   try {
-    const res = await fetch(
-      `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`
-    );
+    let inspectData = null;
+    if (cardId === "youtubePreviewCard" && state.authenticated) {
+      try {
+        const apiRes = await fetch(
+          `/api/youtube-inspect?url=${encodeURIComponent(watchUrl)}`,
+          { credentials: "same-origin", cache: "no-store" }
+        );
+        if (apiRes.ok) {
+          inspectData = await apiRes.json();
+        }
+      } catch {
+        // Fallback to oembed below
+      }
+    }
+
     if (token !== ytPreviewTokens[cardId]) return;
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+
+    if (!inspectData) {
+      const res = await fetch(
+        `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`
+      );
+      if (token !== ytPreviewTokens[cardId]) return;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const oe = await res.json();
+      if (token !== ytPreviewTokens[cardId]) return;
+      const isMovieTitle =
+        /\b(full\s+movie|nollywood|african\s+movie|yoruba\s+movie|ghana(?:ian)?\s+movie|cinema|feature\s+film|documentary|full\s+film)\b/i.test(
+          String(oe.title || "")
+        );
+      inspectData = {
+        videoId,
+        watchUrl,
+        title: oe.title || "YouTube Video",
+        channelName: oe.author_name || "YouTube",
+        thumbnailUrl: oe.thumbnail_url || thumbUrl,
+        durationSec: 0,
+        durationLabel: "",
+        isMovieOrLongForm: isMovieTitle,
+        recommendedParts: isMovieTitle ? 5 : 3,
+        recommendationText: isMovieTitle
+          ? "🎬 Full Movie detected · AI recommends clipping into 5 interesting parts with Watch Full Movie popup"
+          : "✨ AI can find and clip multiple interesting moments with source credit popup",
+      };
+    }
+
     if (token !== ytPreviewTokens[cardId]) return;
+
+    if (cardId === "youtubePreviewCard") {
+      state.youtubeInspectMeta = inspectData;
+      updateAutoClipCountChipLabel(inspectData.recommendedParts);
+      if (
+        inspectData.isMovieOrLongForm &&
+        !state.customRankingTopic.trim() &&
+        state.selectedRankingTopic === "No Gaming"
+      ) {
+        state.selectedRankingTopic = "Movie Scenes";
+        renderRankingTopicPicker();
+      }
+    }
+
+    const authorLine = inspectData.durationLabel
+      ? `${inspectData.channelName || "YouTube"} · ${inspectData.durationLabel}`
+      : inspectData.channelName || "YouTube";
+
     card.innerHTML = `
-      <img class="yt-preview-thumb" src="${escapeHtml(data.thumbnail_url || thumbUrl)}" alt="" />
+      <img class="yt-preview-thumb" src="${escapeHtml(inspectData.thumbnailUrl || thumbUrl)}" alt="" />
       <div class="yt-preview-meta">
-        <div class="yt-preview-title">${escapeHtml(data.title || "YouTube Video")}</div>
-        <div class="yt-preview-sub">
+        <div class="yt-preview-title" id="ytPreviewTitle">${escapeHtml(inspectData.title || "YouTube Video")}</div>
+        <div class="yt-preview-sub" id="ytPreviewAuthor">
           <span class="yt-preview-badge">${cardId === "cartoonYoutubePreviewCard" ? "Ready for Cartoon" : "Ready to clip"}</span>
-          <span>${escapeHtml(data.author_name || "YouTube")}</span>
+          <span>${escapeHtml(authorLine)}</span>
           <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
         </div>
+        ${
+          cardId === "youtubePreviewCard" && inspectData.recommendationText
+            ? `<div id="ytInspectRecommendation" class="yt-preview-rec">${escapeHtml(inspectData.recommendationText)}</div>`
+            : ""
+        }
       </div>
     `;
   } catch {
@@ -3908,7 +4008,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const btn = document.getElementById("scoutProposeBtn");
     btn.disabled = true;
     const rankingTopic = getSelectedRankingTopic();
-    const clipCount = isLinkMode && state.createClipCount === "3" ? "3" : "1";
+    const clipCount = isLinkMode ? resolveCreateClipCount() : "1";
     const resolvedFmt = youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat;
     try {
       const ok = await triggerWorkflow({
@@ -3964,7 +4064,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const btn = document.getElementById("quickPublishBtn");
     btn.disabled = true;
     const rankingTopic = getSelectedRankingTopic();
-    const clipCount = isLinkMode && state.createClipCount === "3" ? "3" : "1";
+    const clipCount = isLinkMode ? resolveCreateClipCount() : "1";
     const resolvedFmt = youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat;
     try {
       const ok = await triggerWorkflow({
@@ -4023,6 +4123,12 @@ async function handleFullReset(triggerBtn) {
     state.selectedStreamers = [];
     state.customStreamer = "";
     state.youtubeUrl = "";
+    state.youtubeInspectMeta = null;
+    state.createClipCount = "auto";
+    updateAutoClipCountChipLabel(0);
+    document.querySelectorAll("#createClipCountChips .streamer-chip").forEach((b) => {
+      b.classList.toggle("selected", b.dataset.clipcount === "auto");
+    });
     state.cartoonYoutubeUrl = "";
     state.cartoonSelectedStreamer = "";
     state.cartoonCustomStreamer = "";

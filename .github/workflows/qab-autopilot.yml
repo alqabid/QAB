@@ -245,6 +245,7 @@ jobs:
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
+          PROPOSE_COUNT: ${{ inputs.max_posts || '' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
           RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
@@ -350,6 +351,7 @@ jobs:
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
+          PROPOSE_COUNT: ${{ inputs.max_posts || '' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
           RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}
@@ -445,6 +447,7 @@ jobs:
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base.en' }}
           MAX_POSTS_PER_RUN: ${{ inputs.max_posts || vars.MAX_POSTS_PER_RUN || '1' }}
+          PROPOSE_COUNT: ${{ inputs.max_posts || '' }}
           AUTOPILOT_FORMAT: ${{ inputs.format || vars.AUTOPILOT_FORMAT || 'auto' }}
           RANKING_TOPIC: ${{ inputs.ranking_topic || '' }}
           TARGET_STREAMER: ${{ inputs.streamer || '' }}

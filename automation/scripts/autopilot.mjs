@@ -1443,10 +1443,15 @@ async function main() {
       clipCandidates = demo.clipCandidates;
       newsCandidates = demo.newsCandidates;
     } else {
+      const rawMaxPostsEnv = String(process.env.MAX_POSTS_PER_RUN || "1").trim().toLowerCase();
+      const requestedMaxNum =
+        rawMaxPostsEnv === "auto"
+          ? 0
+          : Math.max(1, Math.min(6, Math.round(Number(rawMaxPostsEnv) || 1)));
       const scoutArgs =
         !targetYoutubeUrl && requestedFormat === "comparison" && targetStreamers.length === 1
           ? { preferredTopic }
-          : { targetStreamers, targetYoutubeUrl, preferredTopic };
+          : { targetStreamers, targetYoutubeUrl, preferredTopic, maxPosts: requestedMaxNum };
       const [clipScout, newsScout] = await Promise.all([
         findClipCandidates(scoutArgs),
         targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
@@ -1459,7 +1464,12 @@ async function main() {
         return;
       }
 
-      maxPosts = Math.max(1, Number(process.env.MAX_POSTS_PER_RUN || 1));
+      maxPosts =
+        rawMaxPostsEnv === "auto" && targetYoutubeUrl && clipScout.candidates.length > 0
+          ? Math.max(1, Math.min(6, clipScout.candidates.length))
+          : requestedMaxNum > 0
+            ? requestedMaxNum
+            : 1;
       clipCandidates = clipScout.candidates;
       if (targetStreamers.length > 0) {
         clipCandidates.sort((a, b) => {
@@ -1696,7 +1706,7 @@ async function main() {
             (acc, w) => acc + Math.max(0, w.endSec - w.startSec),
             0
           );
-          if (!isDemo && primarySec < 22) {
+          if (!isDemo && primarySec < 22 && !prep.candidate?.isMovieOrLongForm && !(Number(prep.candidate?.totalParts || 0) > 1)) {
             const compCand = findSameStreamCompanion(prep.candidate, clipCandidates, seenTracker);
             if (compCand) {
               seenTracker.add(compCand);

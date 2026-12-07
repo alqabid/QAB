@@ -75,6 +75,27 @@ export async function renderShortProject({
 
   const primarySeg = segments.find((s) => s.kind === "clip") || segments[0];
 
+  const hasSourceCallout =
+    Boolean(candidate?.isCustomYouTubeUrl) ||
+    (format === "clip" &&
+      String(candidate?.platform || "").toUpperCase() === "YOUTUBE" &&
+      Boolean(candidate?.sourceUrl));
+  const sourceCallout = hasSourceCallout
+    ? {
+        videoTitle: String(candidate.sourceVideoTitle || candidate.title || "Watch Full Video")
+          .trim()
+          .slice(0, 72),
+        channelName: String(candidate.sourceChannelName || candidate.streamerName || "YouTube")
+          .trim()
+          .slice(0, 42),
+        watchUrl: String(candidate.watchUrl || candidate.sourceUrl || "").trim(),
+        partNumber: Number(candidate.partNumber || 0) || undefined,
+        totalParts: Number(candidate.totalParts || 0) || undefined,
+        isMovie: Boolean(candidate.isMovieOrLongForm),
+        ctaText: candidate.isMovieOrLongForm ? "Watch Full Movie on" : "Watch Full Video on",
+      }
+    : undefined;
+
   const inputProps = {
     projectId,
     format,
@@ -102,6 +123,7 @@ export async function renderShortProject({
     rankingTitle,
     rankingItems,
     cartoonScene,
+    sourceCallout,
   };
 
   const composition = await selectComposition({

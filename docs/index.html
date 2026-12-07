@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=18" />
+    <link rel="stylesheet" href="styles.css?v=19" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -327,8 +327,8 @@
 
             <div id="createLinkPane" class="source-pane hidden">
               <div class="streamer-picker-head">
-                <span class="streamer-picker-title">YouTube Video or Shorts URL</span>
-                <span class="streamer-picker-hint">Extracts the highest-retention replay peak from any video or podcast</span>
+                <span class="streamer-picker-title">YouTube Video, Movie or Shorts URL</span>
+                <span class="streamer-picker-hint">Paste any movie, podcast, or video — AI tells you how many interesting parts it can clip &amp; credits the full video on-screen</span>
               </div>
               <input
                 id="youtubeUrlInput"
@@ -340,8 +340,12 @@
               />
               <div id="youtubePreviewCard" class="yt-preview-card hidden"></div>
               <div class="streamer-chips" id="createClipCountChips">
-                <button type="button" class="streamer-chip selected" data-clipcount="1">1 Best Clip</button>
-                <button type="button" class="streamer-chip" data-clipcount="3">1 Link → Top 3 Viral Clips</button>
+                <button type="button" class="streamer-chip selected" data-clipcount="auto" id="autoClipCountChip">Auto · AI Pick</button>
+                <button type="button" class="streamer-chip" data-clipcount="1">1 Clip</button>
+                <button type="button" class="streamer-chip" data-clipcount="3">3 Parts</button>
+                <button type="button" class="streamer-chip" data-clipcount="4">4 Parts</button>
+                <button type="button" class="streamer-chip" data-clipcount="5">5 Parts</button>
+                <button type="button" class="streamer-chip" data-clipcount="6">6 Parts</button>
               </div>
             </div>
 
@@ -813,6 +817,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=26"></script>
+    <script src="app.js?v=27"></script>
   </body>
 </html>

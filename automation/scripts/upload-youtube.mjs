@@ -86,7 +86,7 @@ async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {
   return false;
 }
 
-export function sanitizeYouTubeUploadMeta(direction = {}) {
+export function sanitizeYouTubeUploadMeta(direction = {}, candidate = {}) {
   const title =
     String(direction.youtubeTitle || "")
       .replace(/[<>]/g, "")
@@ -95,10 +95,19 @@ export function sanitizeYouTubeUploadMeta(direction = {}) {
       .slice(0, 100)
       .trim() || "QAB Short #shorts";
 
-  const description = String(direction.youtubeDescription || "")
+  let description = String(direction.youtubeDescription || "")
     .replace(/[<>]/g, "")
-    .trim()
-    .slice(0, 4900);
+    .trim();
+
+  const watchUrl = String(candidate?.watchUrl || candidate?.sourceUrl || "").trim();
+  if (candidate?.isCustomYouTubeUrl && watchUrl && !description.includes(watchUrl)) {
+    const channelName = String(
+      candidate?.sourceChannelName || candidate?.streamerName || "Original Creator"
+    ).trim();
+    const noun = candidate?.isMovieOrLongForm ? "Movie" : "Video";
+    description = `🎬 Watch the Full ${noun} on ${channelName}: ${watchUrl}\n\n${description}`.trim();
+  }
+  description = description.slice(0, 4900);
 
   const rawTags = Array.isArray(direction.tags) ? direction.tags : [];
   const tags = [];
@@ -145,7 +154,7 @@ export async function uploadShortToYouTube({
 
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "public";
   const categoryId = process.env.YOUTUBE_CATEGORY_ID?.trim() || "24";
-  const safeMeta = sanitizeYouTubeUploadMeta(direction);
+  const safeMeta = sanitizeYouTubeUploadMeta(direction, candidate);
 
   console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (requested: ${privacyStatus})...`);
   const res = await youtube.videos.insert({

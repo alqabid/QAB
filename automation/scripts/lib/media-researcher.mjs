@@ -1,0 +1,428 @@
+import fs from "node:fs";
+import { PATHS, runCommand, ytDlpCmd } from "./env.mjs";
+import { generateFreeLlmJson } from "./free-llm.mjs";
+
+const BLOCKED_IMAGE_RE =
+  /(?:J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc|favicon|sprite|\.svg(?:\?|$)|brand[_-]?logo|site[_-]?logo|default[_-]?avatar|blank|spacer|1x1|pixel|tracking|badge|icon[_-]?(?:16|24|32|48))/i;
+
+const BLOCKED_COMMONS_TITLE_RE =
+  /(?:flag|coat[_\s]of[_\s]arms|map|logo|icon|emblem|seal|signature|diagram|chart|stub|placeholder|\.svg$)/i;
+
+const BLOCKED_QUERY_NOISE_RE =
+  /\b(fortnite|minecraft|roblox|gta|music video|lyric video|visualizer|type beat|parody|spoof|concept trailer|reaction)\b/i;
+
+function decodeHtmlAttr(raw = "") {
+  return String(raw || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .trim();
+}
+
+function isUsableEditorialImageUrl(rawUrl = "") {
+  const clean = String(rawUrl || "").trim();
+  if (!/^https?:\/\//i.test(clean)) return false;
+  if (clean.length > 900) return false;
+  if (BLOCKED_IMAGE_RE.test(clean)) return false;
+  return true;
+}
+
+/**
+ * Resolves Google News / publisher redirects where possible and extracts
+ * editorial article photos (og:image, twitter:image, itemprop=image).
+ */
+export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) {
+  const raw = String(sourceUrl || "").trim();
+  if (!/^https?:\/\//i.test(raw)) return [];
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), Math.max(2500, Number(timeoutMs) || 9000));
+  try {
+    const res = await fetch(raw, {
+      redirect: "follow",
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return [];
+    const ctype = String(res.headers.get("content-type") || "").toLowerCase();
+    if (ctype && !ctype.includes("html") && !ctype.includes("xml") && !ctype.includes("text")) {
+      return [];
+    }
+    const html = await res.text();
+    const baseUrl = res.url || raw;
+    const found = [];
+    const seen = new Set();
+
+    const pushUrl = (candidate) => {
+      const decoded = decodeHtmlAttr(candidate);
+      if (!decoded) return;
+      try {
+        const resolved = new URL(decoded, baseUrl).href;
+        if (!isUsableEditorialImageUrl(resolved)) return;
+        const key = resolved.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        found.push(resolved);
+      } catch {
+        // ignore invalid URL
+      }
+    };
+
+    const metaTags = html.match(/<meta\b[^>]{4,600}>/gi) || [];
+    for (const tag of metaTags) {
+      const propMatch = /(?:property|name|itemprop)\s*=\s*["']([^"']+)["']/i.exec(tag);
+      const key = String(propMatch?.[1] || "").toLowerCase().trim();
+      if (
+        key !== "og:image" &&
+        key !== "og:image:url" &&
+        key !== "og:image:secure_url" &&
+        key !== "twitter:image" &&
+        key !== "twitter:image:src" &&
+        key !== "image"
+      ) {
+        continue;
+      }
+      const contentMatch = /content\s*=\s*["']([^"']+)["']/i.exec(tag);
+      if (contentMatch?.[1]) pushUrl(contentMatch[1]);
+    }
+
+    // Check link rel="image_src" if meta tags returned nothing
+    if (found.length === 0) {
+      const linkTags = html.match(/<link\b[^>]{4,400}>/gi) || [];
+      for (const tag of linkTags) {
+        if (!/rel\s*=\s*["']image_src["']/i.test(tag)) continue;
+        const hrefMatch = /href\s*=\s*["']([^"']+)["']/i.exec(tag);
+        if (hrefMatch?.[1]) pushUrl(hrefMatch[1]);
+      }
+    }
+
+    return found.slice(0, 4);
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Searches Wikimedia Commons File namespace for real editorial / public-appearance
+ * photos of a public figure or news subject (helps when Wikipedia summary lacks a lead image).
+ */
+export async function searchWikimediaCommonsImages(query, { limit = 4, timeoutMs = 8000 } = {}) {
+  const cleanQ = String(query || "").replace(/[^\w\s'.-]/g, " ").trim();
+  if (!cleanQ || cleanQ.length < 3) return [];
+
+  const endpoint =
+    `https://commons.wikimedia.org/w/api.php?action=query` +
+    `&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=8` +
+    `&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&format=json&origin=*`;
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), Math.max(2500, Number(timeoutMs) || 8000));
+  try {
+    const res = await fetch(endpoint, {
+      headers: {
+        "User-Agent": "QAB-NewsStudio/1.0 (https://github.com/alqabid/QAB)",
+        Accept: "application/json",
+      },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const pages = Object.values(json?.query?.pages || {});
+    const out = [];
+    for (const p of pages) {
+      const title = String(p?.title || "");
+      if (!title || BLOCKED_COMMONS_TITLE_RE.test(title)) continue;
+      const info = Array.isArray(p?.imageinfo) ? p.imageinfo[0] : null;
+      if (!info) continue;
+      const mime = String(info.mime || "").toLowerCase();
+      if (!mime.startsWith("image/") || mime.includes("svg") || mime.includes("tiff")) continue;
+      const w = Number(info.width || 0);
+      const h = Number(info.height || 0);
+      if (w < 400 || h < 300) continue;
+      const chosenUrl = info.thumburl || info.url || "";
+      if (!isUsableEditorialImageUrl(chosenUrl)) continue;
+      out.push({
+        imageUrl: chosenUrl,
+        credit: "Wikimedia Commons",
+        width: w,
+        height: h,
+      });
+      if (out.length >= limit) break;
+    }
+    return out;
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Generates targeted YouTube & Dailymotion appearance queries for a story's named
+ * public figures so news videos show the real person talking, performing, or at events
+ * even when exact breaking-day footage isn't uploaded yet.
+ */
+export async function buildAiResearchQueries({ story = {}, persons = [], beats = [] } = {}) {
+  const headline = String(story?.headline || "").trim();
+  const region = String(story?.region || "global").toLowerCase();
+  const category = String(story?.category || "world").toLowerCase();
+  const leadPerson = String(persons[0] || story?.subjects?.[0]?.name || "").trim();
+  const secondPerson = String(persons[1] || story?.subjects?.[1]?.name || "").trim();
+
+  const deterministic = [];
+  if (leadPerson) {
+    deterministic.push(`${leadPerson} interview`);
+    deterministic.push(`${leadPerson} speaking`);
+    deterministic.push(`${leadPerson} live appearance`);
+    if (region === "africa") {
+      deterministic.push(`${leadPerson} Channels TV Arise News`);
+      if (category === "entertainment" || category === "genz") {
+        deterministic.push(`${leadPerson} Nigeria Ghana interview`);
+      }
+    } else if (region === "uk") {
+      deterministic.push(`${leadPerson} UK interview`);
+    } else if (region === "middle-east") {
+      deterministic.push(`${leadPerson} Al Jazeera Sky News Arabia`);
+    }
+    deterministic.push(`${leadPerson} press conference`);
+    if (secondPerson) {
+      deterministic.push(`${secondPerson} interview`);
+    }
+  } else {
+    const shortHead = headline
+      .replace(/[^\w\s-]/g, " ")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 5)
+      .join(" ");
+    if (shortHead) {
+      deterministic.push(`${shortHead} interview`);
+      deterministic.push(`${shortHead} news report`);
+    }
+  }
+
+  let llmQueries = [];
+  if (headline && (leadPerson || beats.length > 0)) {
+    try {
+      const llm = await generateFreeLlmJson({
+        systemPrompt: `You are an editorial broadcast researcher locating authentic real-life video appearances (interviews, press conferences, speeches, red carpet, live shows, news clips) of the named people in a news story.
+Return strict JSON ONLY: { "queries": ["string", ...] } with 4 to 6 short YouTube search queries (3 to 7 words each).
+Rules:
+- ALWAYS include the exact person's full name in each query when a person is named.
+- Target interviews, podcasts, press conferences, concerts, rallies, or news coverage — NEVER music videos, lyrics, trailers, gaming/Fortnite, or parodies.`,
+        userPrompt: `Headline: ${headline}
+Region: ${region} | Category: ${category}
+People: ${persons.join(", ") || "none"}
+Summary: ${String(story?.summary || "").slice(0, 220)}`,
+      });
+      if (Array.isArray(llm?.data?.queries)) {
+        llmQueries = llm.data.queries
+          .map((q) => String(q || "").replace(/["']/g, "").trim())
+          .filter((q) => q.length >= 4 && !BLOCKED_QUERY_NOISE_RE.test(q));
+      }
+    } catch {
+      // Deterministic fallback queries below still run cleanly
+    }
+  }
+
+  const seen = new Set();
+  const merged = [];
+  for (const q of [...llmQueries, ...deterministic]) {
+    const clean = String(q || "").replace(/\s+/g, " ").trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(clean);
+    if (merged.length >= 6) break;
+  }
+  return merged;
+}
+
+async function runFallbackYtDlpFlatSearch(target, limit = 8) {
+  const args = [
+    "--ignore-config",
+    "--no-warnings",
+    "--extractor-args",
+    "youtube:player_client=web,-android_sdkless",
+    "--flat-playlist",
+    "--dump-single-json",
+    "--playlist-end",
+    String(limit),
+    target,
+  ];
+  if (PATHS.youtubeCookiesTxt && fsOrNullExists(PATHS.youtubeCookiesTxt)) {
+    args.unshift("--cookies", PATHS.youtubeCookiesTxt);
+  }
+  try {
+    const { stdout } = await runCommand(ytDlpCmd, args, { capture: true });
+    const parsed = JSON.parse(String(stdout || "").replace(/^\uFEFF/, ""));
+    return Array.isArray(parsed?.entries) ? parsed.entries : [];
+  } catch {
+    return [];
+  }
+}
+
+function fsOrNullExists(p) {
+  try {
+    return Boolean(p && fs.existsSync(p));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Searches YouTube across `This Year` (sp=EgQIBRAB) and general person appearances
+ * for verified interviews, speeches, press conferences, and public appearances.
+ */
+export async function searchYouTubePersonAppearances(
+  query,
+  { limit = 8, filterFn = null, queryPlaylist = null } = {}
+) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const runSearch = typeof queryPlaylist === "function" ? queryPlaylist : runFallbackYtDlpFlatSearch;
+
+  const seen = new Set();
+  const combined = [];
+  const pushUnique = (rows, tier) => {
+    for (const r of Array.isArray(rows) ? rows : []) {
+      const id = String(r?.id || r?.webpage_url || r?.url || "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      combined.push({ ...r, recencyTier: tier });
+    }
+  };
+
+  const countValid = () =>
+    typeof filterFn === "function" ? combined.filter((r) => filterFn(r)).length : combined.length;
+
+  // 1. This Year YouTube search (sp=EgQIBRAB)
+  const yearUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIBRAB`;
+  const yearRows = await runSearch(yearUrl, limit).catch(() => []);
+  pushUnique(yearRows, "year");
+
+  // 2. General ytsearch fallback for interviews/appearances of public figures with sparse recent uploads
+  if (countValid() < 2) {
+    const genRows = await runSearch(`ytsearch${limit}:${cleanQ}`, limit).catch(() => []);
+    pushUnique(genRows, "appearance");
+  }
+
+  return combined;
+}
+
+/**
+ * Searches Dailymotion over a broader window (default 365 days) for real interviews
+ * and broadcast appearances of named people.
+ */
+export async function searchDailymotionPersonAppearances(query, { limit = 6, maxDays = 365 } = {}) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const createdAfter = Math.floor(Date.now() / 1000) - Math.max(7, Number(maxDays) || 365) * 86400;
+  const dmUrl =
+    `https://api.dailymotion.com/videos?search=${encodeURIComponent(cleanQ)}` +
+    `&created_after=${createdAfter}&fields=id,title,duration,owner.screenname,url&limit=${limit}&sort=relevance`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(dmUrl, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json?.list) ? json.list : [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Collects open-web editorial photos (article og:image/twitter:image + Wikipedia + Wikimedia Commons)
+ * for named people and story coverage.
+ */
+export async function gatherEditorialVisuals({
+  story = {},
+  persons = [],
+  resolveWikipediaPortrait = null,
+} = {}) {
+  const cleanPersons = (Array.isArray(persons) ? persons : [])
+    .map((p) => String(p || "").trim())
+    .filter(Boolean)
+    .slice(0, 3);
+
+  const [articleImages, personHits] = await Promise.all([
+    story?.sourceUrl ? scrapeArticleImages(story.sourceUrl, { timeoutMs: 8000 }) : Promise.resolve([]),
+    Promise.all(
+      cleanPersons.map(async (name) => {
+        const urls = [];
+        const credits = [];
+        if (typeof resolveWikipediaPortrait === "function") {
+          const wiki = await resolveWikipediaPortrait(name).catch(() => null);
+          if (wiki?.imageUrl && isUsableEditorialImageUrl(wiki.imageUrl)) {
+            urls.push(wiki.imageUrl);
+            credits.push(`${name} · Wikipedia`);
+          }
+        }
+        if (urls.length < 2) {
+          const commons = await searchWikimediaCommonsImages(name, { limit: 2 }).catch(() => []);
+          for (const hit of commons) {
+            if (!urls.includes(hit.imageUrl)) {
+              urls.push(hit.imageUrl);
+              credits.push(`${name} · Wikimedia`);
+            }
+          }
+        }
+        return { name, urls, credits };
+      })
+    ),
+  ]);
+
+  const personImages = new Map();
+  const allEditorialImages = [];
+  const seen = new Set();
+
+  for (const hit of personHits) {
+    if (hit.urls.length > 0) {
+      personImages.set(hit.name.toLowerCase(), hit.urls);
+      hit.urls.forEach((url, idx) => {
+        const key = url.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        allEditorialImages.push({
+          url,
+          credit: hit.credits[idx] || hit.name,
+          person: hit.name,
+        });
+      });
+    }
+  }
+
+  for (const url of articleImages) {
+    const key = url.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    allEditorialImages.push({
+      url,
+      credit: String(story?.sourceName || "Editorial Photo").slice(0, 32),
+      person: cleanPersons[0] || "",
+    });
+  }
+
+  return {
+    articleImages,
+    personImages,
+    allEditorialImages,
+  };
+}

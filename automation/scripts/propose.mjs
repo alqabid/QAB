@@ -112,10 +112,16 @@ const requestedFormat = ["auto", "clip", "comparison", "news", "ranking", "carto
   ? requestedFormatRaw
   : "auto";
 
-const explicitCount = countFlag
-  ? Number(countFlag.split("=")[1])
-  : Number(process.env.PROPOSE_COUNT || 0);
-const targetCount =
+const rawCountArg = (
+  countFlag ? countFlag.split("=")[1] : process.env.PROPOSE_COUNT || process.env.MAX_POSTS_PER_RUN || ""
+)
+  .trim()
+  .toLowerCase();
+const explicitCount =
+  rawCountArg === "auto"
+    ? 0
+    : Math.max(0, Math.min(6, Math.round(Number(rawCountArg) || 0)));
+let targetCount =
   explicitCount > 0 ? explicitCount : requestedFormat === "auto" ? 3 : 1;
 
 async function synthesizeDemoClip(outPath, voTempPath, voice, line, pattern = "testsrc2") {
@@ -241,7 +247,8 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag, onSkip = null) {
       preferredTopic
     );
 
-    if (!isDemo && curation.interestScore < 6) {
+    const minInterest = candidate?.isMovieOrLongForm ? 5 : 6;
+    if (!isDemo && curation.interestScore < minInterest) {
       console.warn(
         `[PROPOSE] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
       );
@@ -404,12 +411,15 @@ async function main() {
       const scoutArgs =
         !targetYoutubeUrl && requestedFormat === "comparison" && targetStreamers.length === 1
           ? { preferredTopic }
-          : { targetStreamers, targetYoutubeUrl, preferredTopic };
+          : { targetStreamers, targetYoutubeUrl, preferredTopic, maxPosts: explicitCount };
       const [clipScout, newsScout] = await Promise.all([
         findClipCandidates(scoutArgs),
         targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
       ]);
       clipCandidates = clipScout.candidates;
+      if (targetYoutubeUrl && explicitCount === 0 && clipCandidates.length > 0) {
+        targetCount = Math.max(1, Math.min(6, clipCandidates.length));
+      }
       if (targetStreamers.length > 0) {
         clipCandidates.sort((a, b) => {
           const aHit = matchesTargetStreamer(a, targetStreamers) ? 0 : 1;
@@ -792,7 +802,7 @@ async function main() {
           );
           let companionCandidates = [];
           let companionHighlightWindows = [];
-          if (fmt === "clip" && !isDemo && primarySec < 22) {
+          if (fmt === "clip" && !isDemo && primarySec < 22 && !v.candidate?.isMovieOrLongForm && !(Number(v.candidate?.totalParts || 0) > 1)) {
             const compCand = findSameStreamCompanion(v.candidate, clipCandidates, seenTracker);
             if (compCand) {
               seenTracker.add(compCand);

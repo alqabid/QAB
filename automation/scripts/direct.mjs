@@ -406,6 +406,62 @@ function extractTranscriptHookPhrase(fullTranscript, fallbackTitle = "") {
   return "CAUGHT ON STREAM";
 }
 
+export function ensureFullVideoCreditDescription(description = "", candidate = {}) {
+  const baseDesc = String(description || "").trim();
+  const watchUrl = String(candidate?.watchUrl || candidate?.sourceUrl || "").trim();
+  if (!watchUrl || (!candidate?.isCustomYouTubeUrl && String(candidate?.platform || "").toUpperCase() !== "YOUTUBE")) {
+    return baseDesc;
+  }
+
+  const channelName = String(
+    candidate?.sourceChannelName || candidate?.streamerName || "Original Creator"
+  ).trim();
+  const videoTitle = String(candidate?.sourceVideoTitle || candidate?.title || "").trim();
+  const channelUrl = String(candidate?.sourceChannelUrl || "").trim();
+  const partNumber = Number(candidate?.partNumber || 0);
+  const totalParts = Number(candidate?.totalParts || 0);
+  const noun = candidate?.isMovieOrLongForm ? "Movie" : "Video";
+
+  const headerLines = [
+    `🎬 Watch the Full ${noun} on ${channelName}: ${watchUrl}`,
+    partNumber > 0 && totalParts > 1 && videoTitle
+      ? `📌 Part ${partNumber} of ${totalParts} · "${videoTitle}"`
+      : partNumber > 0 && totalParts > 1
+        ? `📌 Part ${partNumber} of ${totalParts}`
+        : "",
+    channelUrl ? `📺 Creator Channel: ${channelName} (${channelUrl})` : "",
+  ].filter(Boolean);
+
+  if (baseDesc.includes(watchUrl) && /Watch the Full/i.test(baseDesc)) {
+    return baseDesc;
+  }
+
+  const cleanedBody = baseDesc
+    .split(/\r?\n/)
+    .filter((line) => !line.includes(watchUrl) && !/^Source:\s*https?:\/\//i.test(line.trim()))
+    .join("\n")
+    .trim();
+
+  return [...headerLines, "", cleanedBody].filter((line, i, arr) => !(line === "" && (i === arr.length - 1 || arr[i - 1] === ""))).join("\n");
+}
+
+export function formatPartTitle(title = "", candidate = {}) {
+  const clean = String(title || "").trim();
+  const partNum = Number(candidate?.partNumber || 0);
+  const totalParts = Number(candidate?.totalParts || 0);
+  if (!partNum || totalParts <= 1) return clean.slice(0, 98);
+  if (/part\s*\d+/i.test(clean)) return clean.slice(0, 98);
+
+  const partTag = `(Part ${partNum}/${totalParts})`;
+  if (clean.includes("#shorts")) {
+    const withoutShorts = clean.replace(/\s*#shorts\b/gi, "").trim();
+    const maxMain = Math.max(20, 98 - partTag.length - " #shorts".length - 1);
+    return `${withoutShorts.slice(0, maxMain).trim()} ${partTag} #shorts`.slice(0, 98);
+  }
+  const maxMain = Math.max(20, 98 - partTag.length - 1);
+  return `${clean.slice(0, maxMain).trim()} ${partTag}`.slice(0, 98);
+}
+
 function buildFallbackClipDirection(
   candidate,
   fullTranscript,
@@ -430,24 +486,31 @@ function buildFallbackClipDirection(
       : `${effectiveCandidate.streamerName}: ${transcriptPhrase}`;
 
   const hookHeadline = cleanTitle.slice(0, 48).toUpperCase();
-  const introVoText = gameName
-    ? `Wait till you see what ${effectiveCandidate.streamerName} pulled off in ${gameName}.`
-    : `Wait till you see what ${effectiveCandidate.streamerName} just did live.`;
+  const isMovie = Boolean(effectiveCandidate.isMovieOrLongForm);
+  const introVoText = isMovie
+    ? `Watch what happens right here in ${cleanTitle.slice(0, 32)}.`
+    : gameName
+      ? `Wait till you see what ${effectiveCandidate.streamerName} pulled off in ${gameName}.`
+      : `Wait till you see what ${effectiveCandidate.streamerName} just did live.`;
   const needsMusic = Boolean(audioStats && audioStats.meanVolumeDb < -20);
   const template = effectiveCandidate.templateHint === "irl" ? "irl" : "split";
 
   const viralMeta = buildViralHashtagsAndTags({
-    category: gameName ? "entertainment" : "entertainment",
+    category: "entertainment",
     entities: [effectiveCandidate.streamerName, ...(gameName ? [gameName] : [])],
     headline: cleanTitle,
-    baseTags: ["streamer clips", "viral moments", effectiveCandidate.platform.toLowerCase(), "QAB"],
+    baseTags: isMovie
+      ? ["movie clips", "full movie", "viral scenes", "shorts", "QAB"]
+      : ["streamer clips", "viral moments", effectiveCandidate.platform.toLowerCase(), "QAB"],
   });
 
-  const youtubeTitle = `${cleanTitle} 🤯 #shorts`.slice(0, 98);
-  const youtubeDescription = [
-    `${effectiveCandidate.streamerName} caught everyone off guard — watch until the end!`,
+  const youtubeTitle = formatPartTitle(`${cleanTitle} 🤯 #shorts`, effectiveCandidate);
+  const rawDescription = [
+    isMovie
+      ? `${cleanTitle} — Watch until the end! Tap the full video link above to continue watching on ${effectiveCandidate.sourceChannelName || effectiveCandidate.streamerName}.`
+      : `${effectiveCandidate.streamerName} caught everyone off guard — watch until the end!`,
     "",
-    `Clip credit: ${effectiveCandidate.streamerHandle} on ${effectiveCandidate.platform}`,
+    `Credit: ${effectiveCandidate.streamerHandle} on ${effectiveCandidate.platform}`,
     effectiveCandidate.sourceUrl ? `Source: ${effectiveCandidate.sourceUrl}` : "",
     "",
     `Subscribe to QAB (@qabid1) for daily viral moments & breaking stories.`,
@@ -455,6 +518,7 @@ function buildFallbackClipDirection(
   ]
     .filter(Boolean)
     .join("\n");
+  const youtubeDescription = ensureFullVideoCreditDescription(rawDescription, effectiveCandidate);
 
   const sceneConcept = gameName
     ? `${effectiveCandidate.streamerName} with his exact real face and hyped expression, generated upper body holding a sleek gaming controller/gamepad facing the unmistakable action world of ${gameName}`
@@ -581,12 +645,23 @@ async function generateGeminiClipDirection(
     const cartoonNoToolsRule = forCartoon
       ? `\n- NO TOOL/META MENTIONS RULE: NEVER mention AI, Pixar, DreamWorks, Spider-Verse, Claymation, Remotion, Whisper, Gemini, OpenAI, filters, software, or how the cartoon video was made in the title, description, thumbnail text, or tags. Talk ONLY about the funny moment itself.`
       : "";
+    const movieGuidanceRule = candidate?.isMovieOrLongForm
+      ? `\n- MOVIE / LONG-VIDEO PART RULE: This clip is ${
+          Number(candidate.totalParts || 0) > 1
+            ? `Part ${candidate.partNumber} of ${candidate.totalParts}`
+            : "an exciting scene"
+        } from "${candidate.sourceVideoTitle || candidate.title}" on ${
+          candidate.sourceChannelName || candidate.streamerName
+        }. NEVER say "on stream" or "live". Frame the title & introVoText around the tense/funny movie scene itself so viewers want to tap to watch the full movie on ${
+          candidate.sourceChannelName || candidate.streamerName
+        }.`
+      : "";
     const prompt = `You are the creative director for QAB (@qabid1), a viral YouTube Shorts channel turning the best moments from ${
-      isCustomUrl ? "YouTube videos, podcasts, vlogs, explainers, and creator clips" : "livestreams and creator clips"
+      isCustomUrl ? "YouTube movies, videos, podcasts, vlogs, and creator clips" : "livestreams and creator clips"
     } into high-retention dark-documentary Shorts.
 Strict accuracy rules:
 - Name ONLY the actual creator/speaker in this clip (${candidate.streamerName}). NEVER invent or confuse them with any other creator not present in the transcript.
-- Stay 100% factual to the title and transcript below.${gamingSceneRule}${cartoonNoToolsRule}${channelInsightLine}
+- Stay 100% factual to the title and transcript below.${gamingSceneRule}${cartoonNoToolsRule}${movieGuidanceRule}${channelInsightLine}
 STRICT CONTENT-MATCH RULE FOR THUMBNAIL WRITING:
 - "thumbDesign.topLine" MUST be "${candidate.streamerName.toUpperCase()}".
 - "thumbDesign.mainTitle" (1-3 UPPERCASE words, max 14 chars) and "thumbDesign.bottomLine" (1-3 UPPERCASE words) MUST describe the EXACT moment, quote, or event actually spoken in the transcript below — NEVER invent unrelated scenarios, NEVER copy gibberish clip titles, and NEVER use generic filler ("LIVE NOW", "FULL CLIP", "WATCH THIS", "VIRAL").
@@ -649,8 +724,11 @@ Transcript: ${fullTranscript || "(no dialogue detected)"}`;
       thumbPill: String(parsed.thumbPill || fallback.thumbPill).toUpperCase().slice(0, 24),
       thumbScenePrompt: String(parsed.thumbScenePrompt || fallback.thumbScenePrompt),
       thumbDesign: dedupePosterCopy(parsed.thumbDesign, fallback.thumbDesign),
-      youtubeTitle: String(parsed.youtubeTitle || fallback.youtubeTitle).slice(0, 98),
-      youtubeDescription: String(parsed.youtubeDescription || fallback.youtubeDescription),
+      youtubeTitle: formatPartTitle(parsed.youtubeTitle || fallback.youtubeTitle, candidate),
+      youtubeDescription: ensureFullVideoCreditDescription(
+        parsed.youtubeDescription || fallback.youtubeDescription,
+        candidate
+      ),
       viralScore:
         typeof parsed.viralScore === "number" && Number.isFinite(parsed.viralScore)
           ? Math.max(1, Math.min(10, Number(parsed.viralScore.toFixed(1))))
@@ -697,6 +775,13 @@ export async function directShort(
       );
   if (forCartoon) {
     direction = sanitizeCartoonMetadata(direction, candidate);
+  }
+  if (candidate?.isCustomYouTubeUrl || String(candidate?.platform || "").toUpperCase() === "YOUTUBE") {
+    direction.youtubeTitle = formatPartTitle(direction.youtubeTitle, candidate);
+    direction.youtubeDescription = ensureFullVideoCreditDescription(
+      direction.youtubeDescription,
+      candidate
+    );
   }
   if (planOverrides?.thumbHeadline) {
     direction.thumbHeadlineText = String(planOverrides.thumbHeadline).toUpperCase();

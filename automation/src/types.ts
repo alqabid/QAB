@@ -245,6 +245,16 @@ export type TimelineSegment = {
   rankLabel?: string;
 };
 
+export type SourceVideoCallout = {
+  videoTitle: string;
+  channelName: string;
+  watchUrl?: string;
+  partNumber?: number;
+  totalParts?: number;
+  isMovie?: boolean;
+  ctaText?: string;
+};
+
 export type ShortJobProps = {
   projectId: string;
   format?: ShortFormat;
@@ -274,6 +284,7 @@ export type ShortJobProps = {
   rankingTitle?: string;
   rankingItems?: Array<{ rank: number; label: string }>;
   cartoonScene?: CartoonSceneData;
+  sourceCallout?: SourceVideoCallout;
 };
 
 export type ThumbHeadlineWord = {

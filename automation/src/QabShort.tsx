@@ -467,6 +467,7 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
   hookSublabel = "",
   rankingTitle,
   rankingItems = [],
+  sourceCallout,
 }) => {
   loadBrandFonts();
   const frame = useCurrentFrame();
@@ -815,6 +816,147 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
             {hookHeadline}
           </div>
         </div>
+      ) : null}
+
+      {/* Original YouTube Video / Movie Callout Popup + Ending Watch-Full CTA */}
+      {sourceCallout && (sourceCallout.videoTitle || sourceCallout.channelName) && frame >= 12 ? (
+        (() => {
+          const calloutStart = 12;
+          const localFrame = Math.max(0, frame - calloutStart);
+          const enterPop = spring({
+            frame: localFrame,
+            fps,
+            config: { damping: 15, stiffness: 240, mass: 0.7 },
+          });
+          const endCtaFrames = Math.round(fps * 2.8);
+          const isEndingCta = durationInFrames > endCtaFrames + 20 && frame >= durationInFrames - endCtaFrames;
+          const ctaSpring = isEndingCta
+            ? spring({
+                frame: frame - (durationInFrames - endCtaFrames),
+                fps,
+                config: { damping: 14, stiffness: 260, mass: 0.65 },
+              })
+            : 1;
+          const hasParts = Number(sourceCallout.partNumber || 0) > 0 && Number(sourceCallout.totalParts || 0) > 1;
+          return (
+            <div
+              style={{
+                position: "absolute",
+                bottom: 278,
+                left: 34,
+                maxWidth: 850,
+                zIndex: 41,
+                pointerEvents: "none",
+                opacity: interpolate(localFrame, [0, 8], [0, 1], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                }),
+                transform: `translateY(${interpolate(enterPop, [0, 1], [18, 0]).toFixed(1)}px) scale(${
+                  isEndingCta ? interpolate(ctaSpring, [0, 1], [1.0, 1.04]).toFixed(3) : "1"
+                })`,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  padding: isEndingCta ? "14px 18px" : "10px 16px",
+                  borderRadius: 16,
+                  background: isEndingCta
+                    ? "rgba(17, 12, 16, 0.94)"
+                    : "rgba(10, 12, 18, 0.84)",
+                  border: isEndingCta
+                    ? "2.5px solid #FACC15"
+                    : "1.5px solid rgba(255, 255, 255, 0.22)",
+                  boxShadow: isEndingCta
+                    ? "0 14px 36px rgba(239, 26, 26, 0.35), 0 8px 24px rgba(0, 0, 0, 0.75)"
+                    : "0 10px 28px rgba(0, 0, 0, 0.65)",
+                  backdropFilter: "blur(8px)",
+                }}
+              >
+                <div
+                  style={{
+                    width: 44,
+                    height: 32,
+                    borderRadius: 8,
+                    background: "#FF0000",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    boxShadow: "0 4px 12px rgba(255,0,0,0.45)",
+                  }}
+                >
+                  <span style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 900, marginLeft: 2 }}>
+                    ▶
+                  </span>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    {hasParts ? (
+                      <span
+                        style={{
+                          fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                          fontSize: 17,
+                          fontWeight: 900,
+                          color: "#111827",
+                          backgroundColor: "#FACC15",
+                          padding: "2px 8px",
+                          borderRadius: 6,
+                          letterSpacing: "0.04em",
+                        }}
+                      >
+                        {`PART ${sourceCallout.partNumber}/${sourceCallout.totalParts}`}
+                      </span>
+                    ) : null}
+                    <span
+                      style={{
+                        fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                        fontSize: isEndingCta ? 22 : 19,
+                        fontWeight: 900,
+                        color: isEndingCta ? "#FACC15" : "#FFFFFF",
+                        letterSpacing: "0.01em",
+                        textTransform: isEndingCta ? "uppercase" : "none",
+                      }}
+                    >
+                      {isEndingCta
+                        ? `${sourceCallout.ctaText || "Watch Full Video on"} ${sourceCallout.channelName}`
+                        : `Full Video on ${sourceCallout.channelName}`}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "'Montserrat', 'Inter', sans-serif",
+                      fontSize: 21,
+                      fontWeight: 700,
+                      color: "#E5E7EB",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      maxWidth: 740,
+                    }}
+                  >
+                    {sourceCallout.videoTitle}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "'Montserrat', 'Inter', sans-serif",
+                      fontSize: 17,
+                      fontWeight: 800,
+                      color: isEndingCta ? "#FFFFFF" : "#38BDF8",
+                      letterSpacing: "0.02em",
+                    }}
+                  >
+                    {isEndingCta
+                      ? "Tap link in description / caption below to watch full ↓"
+                      : "Watch full video · link in description ↓"}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()
       ) : null}
     </AbsoluteFill>
   );

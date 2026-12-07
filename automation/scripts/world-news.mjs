@@ -17,6 +17,14 @@ import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
 import { writeEngineStatus } from "./lib/engine-status.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import {
+  buildAiResearchQueries,
+  gatherEditorialVisuals,
+  scrapeArticleImages,
+  searchDailymotionPersonAppearances,
+  searchWikimediaCommonsImages,
+  searchYouTubePersonAppearances,
+} from "./lib/media-researcher.mjs";
+import {
   CATEGORY_META,
   buildViralHashtagsAndTags,
   enrichCaptionWordEmphasis,
@@ -1674,8 +1682,27 @@ export async function scoutWorldwideNews({
       entityNames = extractNamedEntities(cand.summary);
     }
     const portraits = (
-      await Promise.all(entityNames.slice(0, 3).map((name) => resolveWikipediaPortrait(name)))
+      await Promise.all(
+        entityNames.slice(0, 3).map(async (name) => {
+          const wikiHit = await resolveWikipediaPortrait(name);
+          if (wikiHit?.imageUrl) return wikiHit;
+          const commonsHits = await searchWikimediaCommonsImages(name, { limit: 1 });
+          if (commonsHits[0]?.imageUrl) {
+            return {
+              name,
+              role: "Public Figure",
+              imageUrl: commonsHits[0].imageUrl,
+            };
+          }
+          return null;
+        })
+      )
     ).filter(Boolean);
+
+    if (!cand.heroImageUrl && portraits.length === 0 && cand.sourceUrl) {
+      const scraped = await scrapeArticleImages(cand.sourceUrl, { timeoutMs: 5000 }).catch(() => []);
+      if (scraped[0]) cand.heroImageUrl = scraped[0];
+    }
 
     const requestedCandStyle =
       newsStyle && VALID_NEWS_STYLES.has(String(newsStyle).toLowerCase())
@@ -2198,6 +2225,116 @@ export async function fetchBeatMatchedVideoClips({
         }
       }
     }
+
+    // Stage 2: AI Open-Web Person-Appearance Research (recent interviews, press, live stages up to ~12 months)
+    if (clips.length < 2 && (storyPersons.length > 0 || clips.length === 0)) {
+      const researchQueries = await buildAiResearchQueries({
+        story,
+        persons: storyPersons,
+        beats,
+      });
+      console.log(
+        `[WORLD-NEWS] Stage 2 AI Researcher trying ${researchQueries.length} appearance query(s) for [${storyPersons.join(", ") || headClean}]...`
+      );
+
+      for (const rq of researchQueries) {
+        if (clips.length >= 2) break;
+        const targetPerson =
+          storyPersons.find((p) => matchesPersonInTitle(rq, p)) || storyPersons[0] || "";
+        const appearanceFilter = (r) => {
+          if (!(r?.webpage_url || r?.url || r?.id) || r?.is_live) return false;
+          const vidKey = String(r.id || r.webpage_url || "");
+          if (!vidKey || usedVideoIds.has(vidKey)) return false;
+          if (!isModernIncidentTitle(r.title, story.headline, { allowOlderReference })) return false;
+          if (typeof r?.duration === "number" && (r.duration < 12 || r.duration > 2400)) {
+            return false;
+          }
+          if (targetPerson) {
+            return matchesPersonInTitle(r.title, targetPerson);
+          }
+          return scoreCandidateForBeat(r, story, beats[0] || null, rq).qualified;
+        };
+
+        const ytHits = await searchYouTubePersonAppearances(rq, {
+          limit: 8,
+          filterFn: appearanceFilter,
+          queryPlaylist: queryYtDlpPlaylist,
+        });
+        const rankedHits = ytHits
+          .filter(appearanceFilter)
+          .map((r) => {
+            const rel = scoreCandidateForBeat(r, story, beats[0] || null, rq);
+            const ch = `${r.uploader || ""} ${r.channel || ""}`;
+            const ag = topAgencyRe.test(ch) ? 6 : rel.isTrusted ? 4 : 0;
+            const yearBoost = r.recencyTier === "year" ? 5 : 0;
+            const durBoost =
+              typeof r.duration === "number" && r.duration >= 20 && r.duration <= 600 ? 4 : 0;
+            return { r, rankScore: rel.totalScore + ag + yearBoost + durBoost };
+          })
+          .sort((a, bItem) => bItem.rankScore - aItem.rankScore)
+          .map(({ r }) => r);
+
+        for (const pick of rankedHits.slice(0, 2)) {
+          if (clips.length >= 2) break;
+          const vidKey = String(pick.id || pick.webpage_url || "");
+          if (vidKey) usedVideoIds.add(vidKey);
+          const targetUrl =
+            pick.webpage_url || pick.url || (pick.id ? `https://www.youtube.com/watch?v=${pick.id}` : "");
+          const clipObj = await tryDownloadYtOrDm({
+            targetUrl,
+            totalDur: Number(pick.duration || 90),
+            credit: String(pick.uploader || pick.channel || story.sourceName || "Appearance"),
+            maxAgeDays: 0,
+            sourceVideoId: vidKey,
+          });
+          if (clipObj) {
+            clips.push(clipObj);
+            const emptyBi = beatClipMap.findIndex((c) => !c);
+            if (emptyBi >= 0) beatClipMap[emptyBi] = clipObj;
+          }
+        }
+      }
+
+      // Stage 2b: Dailymotion 365d person-appearance fallback if YouTube still yielded 0 clips
+      if (clips.length === 0) {
+        for (const rq of researchQueries.slice(0, 3)) {
+          if (clips.length >= 1) break;
+          const targetPerson =
+            storyPersons.find((p) => matchesPersonInTitle(rq, p)) || storyPersons[0] || "";
+          const dmRows = await searchDailymotionPersonAppearances(rq, { limit: 6, maxDays: 365 });
+          const matchedDm = dmRows.filter((v) => {
+            if (!v?.id || usedVideoIds.has(`dm:${v.id}`)) return false;
+            if (!isModernIncidentTitle(v.title, story.headline, { allowOlderReference })) return false;
+            const dur = Number(v.duration || 0);
+            if (dur < 12 || dur > 2400) return false;
+            if (targetPerson) return matchesPersonInTitle(v.title, targetPerson);
+            return scoreCandidateForBeat(
+              { title: v.title, uploader: v["owner.screenname"] || "" },
+              story,
+              beats[0] || null,
+              rq
+            ).qualified;
+          });
+          for (const v of matchedDm.slice(0, 2)) {
+            const dmKey = `dm:${v.id}`;
+            usedVideoIds.add(dmKey);
+            const clipObj = await tryDownloadYtOrDm({
+              targetUrl: v.url || `https://www.dailymotion.com/video/${v.id}`,
+              totalDur: Number(v.duration || 90),
+              credit: String(v["owner.screenname"] || "Dailymotion"),
+              useImpersonate: true,
+              maxAgeDays: 0,
+              sourceVideoId: dmKey,
+            });
+            if (clipObj) {
+              clips.push(clipObj);
+              if (!beatClipMap[0]) beatClipMap[0] = clipObj;
+              break;
+            }
+          }
+        }
+      }
+    }
   } catch (err) {
     console.warn(`[WORLD-NEWS] Multi-clip video sourcing note: ${err.message}`);
   }
@@ -2616,7 +2753,8 @@ export async function publishWorldNews({
       }
     }
 
-    // Resolve/download real photos for every named subject (fallback portraits only)
+    // Resolve/download real photos & open-web editorial visuals for every named subject
+    const editorialPhotos = [];
     if (isDemo) {
       for (const s of story.subjects || []) {
         const pName = `demo-portrait-${++imgCounter}.jpg`;
@@ -2638,15 +2776,27 @@ export async function publishWorldNews({
         }
       }
     } else {
+      const researchPersons = extractPrimaryPersonNames(story, null);
+      const editorialBundle = await gatherEditorialVisuals({
+        story,
+        persons: researchPersons,
+        resolveWikipediaPortrait,
+      }).catch(() => ({ articleImages: [], personImages: new Map(), allEditorialImages: [] }));
+
       const allSubjects = [];
       for (const s of story.subjects || []) allSubjects.push(s);
       for (const b of story.beats || []) {
         for (const s of b.subjects || []) allSubjects.push(s);
       }
+      for (const pName of researchPersons) {
+        if (!allSubjects.some((s) => String(s?.name || "").toLowerCase() === pName.toLowerCase())) {
+          allSubjects.push({ name: pName, role: "" });
+        }
+      }
       for (const subj of allSubjects) {
         const key = String(subj?.name || "").trim().toLowerCase();
         if (!key || portraitCache.has(key)) continue;
-        let imgUrl = subj.imageUrl || "";
+        let imgUrl = subj.imageUrl || editorialBundle.personImages.get(key)?.[0] || "";
         if (!imgUrl) {
           const wikiHit = await resolveWikipediaPortrait(subj.name);
           if (wikiHit?.imageUrl) imgUrl = wikiHit.imageUrl;
@@ -2656,18 +2806,40 @@ export async function publishWorldNews({
           const abs = path.join(workDir, fname);
           if (await downloadImageSafe(imgUrl, abs)) {
             mediaFiles[fname] = abs;
-            portraitCache.set(key, `work/${projectId}/${fname}`);
+            const rel = `work/${projectId}/${fname}`;
+            portraitCache.set(key, rel);
+            editorialPhotos.push({ rel, credit: `${subj.name} · Photo` });
           }
+        }
+      }
+
+      for (const item of editorialBundle.allEditorialImages || []) {
+        if (editorialPhotos.length >= 4) break;
+        if (!item?.url) continue;
+        const fname = `editorial-${editorialPhotos.length + 1}.jpg`;
+        const abs = path.join(workDir, fname);
+        if (await downloadImageSafe(item.url, abs)) {
+          mediaFiles[fname] = abs;
+          editorialPhotos.push({
+            rel: `work/${projectId}/${fname}`,
+            credit: item.credit || story.sourceName || "Editorial Photo",
+          });
         }
       }
     }
 
-    let sharedHeroBgRel;
+    let sharedHeroBgRel = editorialPhotos[0]?.rel;
     if (!isDemo && story.heroImageUrl) {
       const heroAbs = path.join(workDir, "hero-bg.jpg");
       if (await downloadImageSafe(story.heroImageUrl, heroAbs)) {
         mediaFiles["hero-bg.jpg"] = heroAbs;
         sharedHeroBgRel = `work/${projectId}/hero-bg.jpg`;
+        if (editorialPhotos.length === 0) {
+          editorialPhotos.push({
+            rel: sharedHeroBgRel,
+            credit: story.sourceName || "Editorial Photo",
+          });
+        }
       }
     }
 
@@ -2692,10 +2864,18 @@ export async function publishWorldNews({
     console.log(
       `[WORLD-NEWS] Sourced ${videoClips.length} real moving video clip(s)${
         videoClips.length ? ` (${videoClips.map((c) => `${c.filename}:${c.durationSec.toFixed(1)}s`).join(", ")})` : ""
-      }.`
+      }${editorialPhotos.length ? ` | ${editorialPhotos.length} editorial photo(s)` : ""}.`
     );
 
-    if (requireRealVideo && !isDemo && videoClips.length === 0) {
+    const allowEditorialFallback =
+      videoClips.length === 0 && editorialPhotos.length > 0 && (Boolean(newsId) || !requireRealVideo);
+    if (allowEditorialFallback) {
+      console.log(
+        `[WORLD-NEWS] Compiling AI Editorial Research broadcast Short from ${editorialPhotos.length} verified open-web photo(s).`
+      );
+    }
+
+    if (requireRealVideo && !isDemo && videoClips.length === 0 && !allowEditorialFallback) {
       console.warn(`[WORLD-NEWS] Skipping "${story.headline}" — 0 verified real video clips available.`);
       try {
         fs.rmSync(workDir, { recursive: true, force: true });
@@ -2774,8 +2954,6 @@ export async function publishWorldNews({
       const enrichedWords = enrichCaptionWordEmphasis(words, extraEntityWords);
       const captions = buildCaptionPages(enrichedWords, extraEntityWords);
 
-      const bgRel = sharedHeroBgRel;
-
       const mappedSubjects = (b.subjects || []).map((s) => ({
         name: s.name,
         role: s.role,
@@ -2834,6 +3012,16 @@ export async function publishWorldNews({
         }
       }
 
+      const kenBurnsMotions = ["zoom-in", "pan-right", "zoom-out", "pan-left"];
+      const editorialPick = editorialPhotos.length
+        ? editorialPhotos[i % editorialPhotos.length]
+        : null;
+      const bgRel =
+        !beatClipMap[i] && editorialPick ? editorialPick.rel : sharedHeroBgRel;
+      if (!videoCredit && editorialPick) {
+        videoCredit = editorialPick.credit || story.sourceName || "Editorial Photo";
+      }
+
       const speakerName = String(b.speakerName || "").trim() || mappedSubjects[0]?.name || "";
       const speakerRole = String(b.speakerRole || "").trim() || mappedSubjects[0]?.role || "";
 
@@ -2854,7 +3042,10 @@ export async function publishWorldNews({
         subjects: mappedSubjects,
         highlightStat: b.highlightStat || "",
         lowerThird: b.lowerThird || "",
-        motion: b.motion || "zoom-in",
+        motion:
+          !bgVideoSrc && editorialPick
+            ? kenBurnsMotions[i % kenBurnsMotions.length]
+            : b.motion || "zoom-in",
         transition: "none",
         transitionFrames: 0,
         sfx: b.sfx || (i === 0 ? "boom" : "none"),

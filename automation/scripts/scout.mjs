@@ -17,6 +17,7 @@ import {
 } from "./lib/env.mjs";
 import { buildSeenTracker, normalizeTitleKey } from "./lib/curation.mjs";
 import { getGeminiTextModels } from "./lib/gemini.mjs";
+import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { isSameStreamer, normalizeStreamerKey } from "./authenticity.mjs";
 
 const NON_GAMING_TWITCH_GAME_IDS = new Set([
@@ -595,20 +596,52 @@ async function scoutYouTubeForStreamer(streamerRow, seenTracker, preferredTopic 
   }
 }
 
-function pickSmartYouTubeSlices(meta) {
+const MOVIE_HINT_RE =
+  /\b(full\s+movie|nollywood|african\s+movie|yoruba\s+movie|ghana(?:ian)?\s+movie|cinema|feature\s+film|documentary|full\s+film|episode\s+\d)\b/i;
+
+export function recommendClipParts(durationSec = 0, title = "") {
+  const dur = Math.max(0, Math.round(Number(durationSec) || 0));
+  const isMovieHint = MOVIE_HINT_RE.test(String(title || ""));
+  const isMovieOrLongForm = dur >= 1200 || isMovieHint;
+
+  let recommendedParts = 3;
+  if (dur > 0 && dur < 180) {
+    recommendedParts = 1;
+  } else if (dur >= 180 && dur < 600) {
+    recommendedParts = 3;
+  } else if (dur >= 600 && dur < 1500) {
+    recommendedParts = 4;
+  } else if (dur >= 1500) {
+    recommendedParts = 5;
+  }
+
+  return {
+    recommendedParts,
+    isMovieOrLongForm,
+  };
+}
+
+function pickSmartYouTubeSlices(meta, desiredCount = 3) {
   const duration = Number(meta?.duration || 0);
+  const count = Math.max(1, Math.min(6, Math.round(Number(desiredCount) || 3)));
   if (!duration || duration <= 72) {
     return [{ startSec: null, endSec: null, reason: "full video", heatmapScore: 0.78, peakSec: null }];
   }
 
   const slices = [];
-  const overlaps = (s) => slices.some((w) => Math.abs(w.startSec - s) < 55);
+  const minSep =
+    duration >= 1200
+      ? Math.max(55, Math.min(240, Math.floor(duration / Math.max(count + 2, 4))))
+      : 55;
+  const overlaps = (s) => slices.some((w) => Math.abs(w.startSec - s) < minSep);
+  const { isMovieOrLongForm } = recommendClipParts(duration, meta?.title || "");
 
   if (Array.isArray(meta.heatmap) && meta.heatmap.length > 0) {
     const sortedPeaks = [...meta.heatmap]
       .filter((h) => typeof h?.start_time === "number" && typeof h?.value === "number")
       .sort((a, b) => b.value - a.value);
     for (const peak of sortedPeaks) {
+      if (isMovieOrLongForm && peak.start_time > duration * 0.93) continue;
       const startSec = Math.max(0, Math.min(duration - 50, Math.round(peak.start_time - 8)));
       if (overlaps(startSec)) continue;
       slices.push({
@@ -618,15 +651,16 @@ function pickSmartYouTubeSlices(meta) {
         heatmapScore: Math.max(0, Math.min(1, Number(peak.value) || 0.7)),
         peakSec: Math.round(peak.start_time),
       });
-      if (slices.length >= 3) break;
+      if (slices.length >= count) break;
     }
   }
 
-  if (slices.length === 0 && Array.isArray(meta.chapters) && meta.chapters.length >= 2) {
+  if (slices.length < count && Array.isArray(meta.chapters) && meta.chapters.length >= 2) {
     const goodChapters = meta.chapters.filter(
       (c) =>
         typeof c?.start_time === "number" &&
-        !/^(intro|outro|sponsor|ad|credits)/i.test(String(c.title || "").trim())
+        (!isMovieOrLongForm || c.start_time <= duration * 0.92) &&
+        !/^(intro|outro|sponsor|ad|credits|ending credits)/i.test(String(c.title || "").trim())
     );
     for (const ch of goodChapters) {
       const startSec = Math.max(0, Math.min(duration - 50, Math.round(ch.start_time + 4)));
@@ -638,26 +672,33 @@ function pickSmartYouTubeSlices(meta) {
         heatmapScore: 0.65,
         peakSec: Math.round(ch.start_time),
       });
-      if (slices.length >= 3) break;
+      if (slices.length >= count) break;
     }
   }
 
-  if (slices.length === 0) {
-    for (const pct of [0.18, 0.48, 0.76]) {
+  if (slices.length < count) {
+    const anchors = isMovieOrLongForm
+      ? [0.12, 0.28, 0.46, 0.64, 0.79, 0.88]
+      : count <= 3
+        ? [0.18, 0.48, 0.76]
+        : [0.12, 0.28, 0.45, 0.62, 0.76, 0.88];
+    for (const pct of anchors) {
       const startSec = Math.max(0, Math.min(duration - 50, Math.round(duration * pct)));
       if (overlaps(startSec)) continue;
       slices.push({
         startSec,
         endSec: Math.min(duration, startSec + 52),
-        reason: `highlight @ ${Math.round(pct * 100)}%`,
-        heatmapScore: 0.5,
-        peakSec: startSec + 10,
+        reason: isMovieOrLongForm
+          ? `Gripping scene @ ${Math.round(pct * 100)}%`
+          : `highlight @ ${Math.round(pct * 100)}%`,
+        heatmapScore: 0.55,
+        peakSec: startSec + 12,
       });
-      if (slices.length >= 3) break;
+      if (slices.length >= count) break;
     }
   }
 
-  return slices;
+  return slices.slice(0, count);
 }
 
 function parseVttTimeToSec(ts) {
@@ -758,26 +799,37 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl) {
   }
 }
 
-async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries, preferredTopic = "") {
+async function pickInnovativeYouTubeSlicesWithAI(
+  meta,
+  timelineEntries,
+  preferredTopic = "",
+  desiredCount = 3
+) {
   const duration = Number(meta?.duration || 0);
-  const heuristic = pickSmartYouTubeSlices(meta);
+  const count = Math.max(1, Math.min(6, Math.round(Number(desiredCount) || 3)));
+  const heuristic = pickSmartYouTubeSlices(meta, count);
   if (!duration || duration <= 72) return heuristic;
+  if (timelineEntries.length === 0) return heuristic;
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || timelineEntries.length === 0) return heuristic;
+  const { isMovieOrLongForm } = recommendClipParts(duration, meta?.title || "");
+  const isMovieMode =
+    isMovieOrLongForm ||
+    /movie|film|cinema|nollywood|drama|scene|episode/i.test(
+      `${preferredTopic} ${meta?.title || ""}`
+    );
 
   const peaksText = Array.isArray(meta.heatmap)
     ? [...meta.heatmap]
         .filter((h) => typeof h?.start_time === "number" && typeof h?.value === "number")
         .sort((a, b) => b.value - a.value)
-        .slice(0, 6)
+        .slice(0, 8)
         .map((h) => `[${formatSecClock(h.start_time)}] (${Math.round(h.start_time)}s, replay=${h.value.toFixed(2)})`)
         .join(", ")
     : "none";
 
   const chaptersText = Array.isArray(meta.chapters)
     ? meta.chapters
-        .slice(0, 15)
+        .slice(0, 20)
         .map((c) => `[${formatSecClock(c.start_time)}] ${c.title}`)
         .join(" | ")
     : "none";
@@ -789,76 +841,121 @@ async function pickInnovativeYouTubeSlicesWithAI(meta, timelineEntries, preferre
   const topicHintLine = preferredTopic
     ? `\nRequested Clip Kind / Vibe: "${preferredTopic}". Favor moments matching this vibe (and skip dry gaming filler unless gaming was requested).`
     : "";
-  const prompt = `You are an innovative viral YouTube Shorts producer.
-Without downloading the whole video, examine this full YouTube video's title, viewer Most-Replayed peaks, chapters, and timestamped transcript to find the 3 FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.${topicHintLine}
 
-Video Title: ${meta.title || ""}
-Creator: ${meta.channel || meta.uploader || ""}
+  const systemPrompt = isMovieMode
+    ? `You are an expert Movie & Long-Form YouTube Shorts Director.
+Select ${count} gripping, high-retention 40-52 second scenes spread across this movie/film/long video so viewers get hooked and tap to watch the full video on the original creator's channel.
+Rules:
+- Pick ${count} distinct, non-overlapping scenes spanning from early-story through rising climax (avoid opening logos/credits and avoid spoiling the final 7% ending!).
+- Prioritize dramatic confrontations, shocking reveals, hilarious comedy exchanges, plot twists, or emotional cliffhangers where dialogue is clear.
+- Each slice MUST have endSec - startSec between 38 and 52 seconds.
+- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy hook reason"}] }`
+    : `You are an innovative viral YouTube Shorts producer.
+Pick the ${count} FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.
+Rules:
+- Pick up to ${count} non-overlapping moments ranked best-first anywhere in the timeline.
+- Each slice MUST have endSec - startSec between 38 and 52 seconds.
+- Avoid boring intros, sponsor reads, or dead air. Prioritize comedy, chaos, wild reactions, punchlines, or gripping storytelling.
+- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy reason"}] }`;
+
+  const userPrompt = `Video Title: ${meta.title || ""}
+Creator / Channel: ${meta.channel || meta.uploader || ""}
 Total Duration: ${Math.round(duration)}s (${formatSecClock(duration)})
 Viewer Most-Replayed Peaks: ${peaksText}
-Chapters: ${chaptersText}
+Chapters: ${chaptersText}${topicHintLine}
 
 Timestamped Transcript:
-${transcriptText}
+${transcriptText}`;
 
-Return strict JSON ONLY (no markdown fences):
-{
-  "slices": [
-    {"startSec": number, "endSec": number, "reason": "short punchy reason why this moment is funny/interesting"}
-  ]
-}
-Rules:
-- Pick up to 3 non-overlapping moments anywhere in [0, ${Math.round(duration)}] ranked best-first.
-- Each slice MUST have endSec - startSec between 38 and 52 seconds.
-- Avoid boring intros, sponsor reads, or dead air. Prioritize comedy, chaos, wild reactions, punchlines, or gripping storytelling.`;
+  const minSep =
+    duration >= 1200
+      ? Math.max(45, Math.min(240, Math.floor(duration / Math.max(count + 2, 4))))
+      : 55;
+
+  const parseSlices = (parsed) => {
+    const picked = [];
+    for (const item of parsed?.slices || []) {
+      const rawStart = Number(item?.startSec);
+      if (Number.isNaN(rawStart)) continue;
+      const maxStart = isMovieMode ? Math.max(0, Math.floor(duration * 0.92) - 44) : duration - 38;
+      const s = Math.max(0, Math.min(maxStart, Math.round(rawStart)));
+      const e = Math.min(
+        duration,
+        Math.max(s + 38, Math.min(s + 52, Math.round(Number(item?.endSec) || s + 48)))
+      );
+      if (Number.isNaN(e) || e <= s + 15) continue;
+      if (picked.some((p) => Math.abs(p.startSec - s) < minSep)) continue;
+      const nearbyHeatmap = Array.isArray(meta.heatmap)
+        ? meta.heatmap
+            .filter((h) => h?.start_time >= s && h?.start_time <= e && typeof h?.value === "number")
+            .reduce((max, h) => Math.max(max, h.value), 0)
+        : 0;
+      picked.push({
+        startSec: s,
+        endSec: e,
+        reason: String(item.reason || (isMovieMode ? "Gripping movie scene" : "AI funny/interesting peak")).slice(0, 80),
+        heatmapScore: nearbyHeatmap || 0.72,
+        peakSec: Math.round((s + e) / 2),
+      });
+      if (picked.length >= count) break;
+    }
+    return picked;
+  };
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const models = await getGeminiTextModels(apiKey);
-    for (const model of models) {
-      try {
-        const res = await ai.models.generateContent({ model, contents: prompt });
-        const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
-        const parsed = JSON.parse(raw);
-        const picked = [];
-        for (const item of parsed?.slices || []) {
-          const s = Math.max(0, Math.min(duration - 38, Math.round(Number(item.startSec))));
-          const e = Math.min(duration, Math.max(s + 38, Math.min(s + 52, Math.round(Number(item.endSec) || s + 48))));
-          if (Number.isNaN(s) || Number.isNaN(e)) continue;
-          if (picked.some((p) => Math.abs(p.startSec - s) < 55)) continue;
-          const nearbyHeatmap = Array.isArray(meta.heatmap)
-            ? meta.heatmap
-                .filter((h) => h?.start_time >= s && h?.start_time <= e && typeof h?.value === "number")
-                .reduce((max, h) => Math.max(max, h.value), 0)
-            : 0;
-          picked.push({
-            startSec: s,
-            endSec: e,
-            reason: String(item.reason || "AI funny/interesting peak").slice(0, 80),
-            heatmapScore: nearbyHeatmap || 0.72,
-            peakSec: Math.round((s + e) / 2),
-          });
-          if (picked.length >= 3) break;
+    const llm = await generateFreeLlmJson({ systemPrompt, userPrompt });
+    if (llm?.data) {
+      const picked = parseSlices(llm.data);
+      if (picked.length > 0) {
+        if (picked.length < count) {
+          for (const fb of heuristic) {
+            if (picked.length >= count) break;
+            if (fb.startSec != null && !picked.some((p) => Math.abs(p.startSec - fb.startSec) < minSep)) {
+              picked.push(fb);
+            }
+          }
         }
-        if (picked.length > 0) {
-          console.log(
-            `[SCOUT] AI examined transcript (${timelineEntries.length} segments) & picked ${picked.length} funny/interesting slice(s): ${picked
-              .map((p) => `${formatSecClock(p.startSec)}-${formatSecClock(p.endSec)} (${p.reason})`)
-              .join(" | ")}`
-          );
-          return picked;
-        }
-      } catch {
-        // try next model
+        console.log(
+          `[SCOUT] AI (${llm.provider}) examined transcript (${timelineEntries.length} segments) & picked ${picked.length} ${isMovieMode ? "movie " : ""}slice(s): ${picked
+            .map((p) => `${formatSecClock(p.startSec)}-${formatSecClock(p.endSec)} (${p.reason})`)
+            .join(" | ")}`
+        );
+        return picked;
       }
     }
   } catch {
-    // fallback to heuristic
+    // try direct Gemini SDK fallback below
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const models = await getGeminiTextModels(apiKey);
+      for (const model of models) {
+        try {
+          const res = await ai.models.generateContent({
+            model,
+            contents: `${systemPrompt}\n\n${userPrompt}`,
+          });
+          const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+          const parsed = JSON.parse(raw);
+          const picked = parseSlices(parsed);
+          if (picked.length > 0) {
+            return picked;
+          }
+        } catch {
+          // try next model
+        }
+      }
+    } catch {
+      // fallback to heuristic
+    }
   }
   return heuristic;
 }
 
-export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
+export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", requestedCount = 0) {
   const cleanUrl = String(rawUrl || "").trim();
   if (!cleanUrl || !commandExists(ytDlpCmd)) return [];
 
@@ -894,13 +991,28 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
       throw lastInspectErr || new Error("All yt-dlp profiles failed for YouTube URL.");
     }
     const videoId = meta.id || "";
+    const duration = Number(meta.duration || 0);
     const channelName = String(meta.channel || meta.uploader || "Creator").trim();
+    const channelUrl = String(meta.channel_url || meta.uploader_url || "").trim();
     const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
+    const rec = recommendClipParts(duration, meta.title || "");
+    const reqNum = Number(requestedCount || 0);
+    const effectiveCount =
+      reqNum >= 1 && reqNum <= 6 ? Math.round(reqNum) : rec.recommendedParts;
+
     const timeline =
-      Number(meta.duration || 0) > 72
+      duration > 72
         ? await fetchYouTubeTranscriptTimeline(cleanUrl)
         : [];
-    const slices = await pickInnovativeYouTubeSlicesWithAI(meta, timeline, preferredTopic);
+    let slices = await pickInnovativeYouTubeSlicesWithAI(
+      meta,
+      timeline,
+      preferredTopic,
+      effectiveCount
+    );
+    if (slices.length > 1 && rec.isMovieOrLongForm) {
+      slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
+    }
     const canonicalUrl = videoId
       ? `https://www.youtube.com/watch?v=${videoId}`
       : cleanUrl;
@@ -909,21 +1021,28 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "") {
       clipId: `youtube:${videoId || Date.now()}:slice${idx}_${sl.startSec ?? 0}`,
       sourceType: "url",
       sourceUrl: canonicalUrl,
+      watchUrl: canonicalUrl,
       videoId,
       vodOffset: sl.startSec,
       sectionStartSec: sl.startSec,
       sectionEndSec: sl.endSec,
-      totalDurationSec: Number(meta.duration || 0),
+      totalDurationSec: duration,
       titleKey: normalizeTitleKey(channelName, `${meta.title || ""} ${idx}`),
       streamerName: channelName,
       streamerHandle: cleanHandle,
       platform: "YOUTUBE",
       title: meta.title || "YouTube Video Highlight",
+      sourceVideoTitle: String(meta.title || "").trim(),
+      sourceChannelName: channelName,
+      sourceChannelUrl: channelUrl,
+      partNumber: idx + 1,
+      totalParts: slices.length,
+      isMovieOrLongForm: rec.isMovieOrLongForm,
       viewCount: meta.view_count || 0,
       durationSec:
         sl.startSec != null && sl.endSec != null
           ? sl.endSec - sl.startSec
-          : Number(meta.duration || 45),
+          : duration || 45,
       thumbnailUrl:
         meta.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ""),
       policyStatus: "OPEN_WITH_CREDIT",
@@ -1080,10 +1199,15 @@ export async function findClipCandidates({
   targetStreamers = [],
   targetYoutubeUrl = "",
   preferredTopic = "No Gaming",
+  maxPosts = 0,
 } = {}) {
   const cleanYoutubeUrl = String(targetYoutubeUrl || "").trim();
   if (cleanYoutubeUrl) {
-    const urlCandidates = await inspectYouTubeUrlCandidates(cleanYoutubeUrl, preferredTopic);
+    const urlCandidates = await inspectYouTubeUrlCandidates(
+      cleanYoutubeUrl,
+      preferredTopic,
+      Number(maxPosts || 0) || 0
+    );
     return {
       candidates: urlCandidates,
       clearedCount: urlCandidates.length > 0 ? 1 : 0,

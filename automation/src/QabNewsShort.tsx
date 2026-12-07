@@ -728,6 +728,19 @@ const NewsBeatView: React.FC<{
       ];
 
   const fallbackSubjectImg = resolveMedia(beat.subjects?.[0]?.imageSrc);
+  const bgRelCheck = String(beat.bgImageSrc || "");
+  const kenBurnsMotion = beat.motion || "zoom-in";
+  const kbScale =
+    kenBurnsMotion === "zoom-out"
+      ? interpolate(frame, [0, dur], [1.12, 1.02], { extrapolateRight: "clamp" })
+      : interpolate(frame, [0, dur], [1.02, 1.11], { extrapolateRight: "clamp" });
+  const kbShiftX =
+    kenBurnsMotion === "pan-left"
+      ? interpolate(frame, [0, dur], [18, -18], { extrapolateRight: "clamp" })
+      : kenBurnsMotion === "pan-right"
+        ? interpolate(frame, [0, dur], [-18, 18], { extrapolateRight: "clamp" })
+        : 0;
+  const editorialShowcaseImg = !videoSrc && bgRelCheck ? bgSrc : undefined;
 
   return (
     <AbsoluteFill style={{ backgroundColor: STUDIO_CANVAS, overflow: "hidden" }}>
@@ -808,14 +821,15 @@ const NewsBeatView: React.FC<{
           />
         </AbsoluteFill>
       ) : bgSrc ? (
-        <AbsoluteFill style={{ transform: `scale(${driftScale.toFixed(4)})` }}>
+        <AbsoluteFill>
           <Img
             src={bgSrc}
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              filter: fallbackSubjectImg ? "brightness(0.48) blur(6px)" : "brightness(0.75)",
+              transform: `scale(${Math.max(1.06, driftScale).toFixed(4)})`,
+              filter: "brightness(0.42) blur(14px) saturate(1.1)",
             }}
           />
         </AbsoluteFill>
@@ -823,34 +837,36 @@ const NewsBeatView: React.FC<{
         <AbsoluteFill style={{ background: theme.gradient }} />
       )}
 
-      {/* Fallback Editorial Portrait ONLY when zero moving video clips exist */}
-      {!videoSrc && fallbackSubjectImg ? (
+      {/* Editorial Photo / Portrait Broadcast Showcase when no video clip is active */}
+      {!videoSrc && (fallbackSubjectImg || editorialShowcaseImg) ? (
         <AbsoluteFill
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            paddingBottom: 180,
+            paddingBottom: 170,
             zIndex: 6,
           }}
         >
           <div
             style={{
-              width: 620,
-              height: 760,
-              borderRadius: 6,
+              width: editorialShowcaseImg && !fallbackSubjectImg ? 920 : 660,
+              height: editorialShowcaseImg && !fallbackSubjectImg ? 780 : 780,
+              borderRadius: 12,
               overflow: "hidden",
-              boxShadow: "0 24px 64px rgba(0, 0, 0, 0.72)",
+              border: `3px solid rgba(255, 255, 255, 0.16)`,
+              boxShadow: "0 26px 70px rgba(0, 0, 0, 0.78)",
+              backgroundColor: "#0B0E14",
             }}
           >
             <Img
-              src={fallbackSubjectImg}
+              src={(editorialShowcaseImg && !fallbackSubjectImg ? editorialShowcaseImg : fallbackSubjectImg)!}
               style={{
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "50% 18%",
-                transform: `scale(${driftScale.toFixed(4)})`,
+                objectPosition: "50% 22%",
+                transform: `translateX(${kbShiftX.toFixed(1)}px) scale(${kbScale.toFixed(4)})`,
               }}
             />
           </div>
