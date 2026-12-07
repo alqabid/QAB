@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-07T17:05:32.852Z",
-  "totalVideos": 73,
-  "totalViews": 16416,
-  "avgViews": 225,
+  "updatedAt": "2026-12-07T21:09:43.809Z",
+  "totalVideos": 87,
+  "totalViews": 16882,
+  "avgViews": 194,
   "topFormats": [
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 2309,
-      "avgViews": 770,
-      "avgLikes": 7
+      "totalViews": 1992,
+      "avgViews": 664,
+      "avgLikes": 6
     },
     {
       "name": "clip",
-      "count": 20,
-      "totalViews": 8448,
-      "avgViews": 422,
+      "count": 22,
+      "totalViews": 8680,
+      "avgViews": 395,
       "avgLikes": 5
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1275,
-      "avgViews": 319,
+      "totalViews": 1323,
+      "avgViews": 331,
       "avgLikes": 3
     },
     {
       "name": "comparison",
-      "count": 7,
-      "totalViews": 1362,
-      "avgViews": 195,
-      "avgLikes": 3
+      "count": 8,
+      "totalViews": 1405,
+      "avgViews": 176,
+      "avgLikes": 2
     },
     {
       "name": "news",
-      "count": 39,
-      "totalViews": 3022,
-      "avgViews": 77,
+      "count": 50,
+      "totalViews": 3482,
+      "avgViews": 70,
       "avgLikes": 1
     }
   ],
@@ -44,44 +44,44 @@
     {
       "name": "Kai Cenat vs Tylil",
       "count": 1,
-      "totalViews": 1185,
-      "avgViews": 1185,
+      "totalViews": 1217,
+      "avgViews": 1217,
       "avgLikes": 11
     },
     {
       "name": "Tota",
       "count": 2,
-      "totalViews": 1769,
-      "avgViews": 885,
-      "avgLikes": 10
+      "totalViews": 1834,
+      "avgViews": 917,
+      "avgLikes": 9
     },
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2590,
-      "avgViews": 863,
+      "totalViews": 2691,
+      "avgViews": 897,
       "avgLikes": 15
     },
     {
       "name": "Blueface Mom Says",
       "count": 1,
-      "totalViews": 603,
-      "avgViews": 603,
-      "avgLikes": 5
-    },
-    {
-      "name": "Ray",
-      "count": 3,
-      "totalViews": 1452,
-      "avgViews": 484,
-      "avgLikes": 4
+      "totalViews": 798,
+      "avgViews": 798,
+      "avgLikes": 6
     },
     {
       "name": "Rakai",
-      "count": 6,
-      "totalViews": 2782,
-      "avgViews": 464,
-      "avgLikes": 5
+      "count": 7,
+      "totalViews": 2804,
+      "avgViews": 401,
+      "avgLikes": 4
+    },
+    {
+      "name": "Ray",
+      "count": 4,
+      "totalViews": 1526,
+      "avgViews": 382,
+      "avgLikes": 3
     }
   ],
   "topVideos": [
@@ -91,7 +91,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1445,
+      "views": 1451,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -102,21 +102,10 @@
       "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
       "format": "clip",
       "streamer": "Tota",
-      "views": 1416,
+      "views": 1429,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-06T13:48:34Z"
-    },
-    {
-      "videoId": "RAr3YpozDPk",
-      "title": "Grow the ass man spending 50000 on my 🤯 #shorts",
-      "url": "https://www.youtube.com/shorts/RAr3YpozDPk",
-      "format": "clip",
-      "streamer": "Rakai",
-      "views": 1297,
-      "likes": 14,
-      "comments": 0,
-      "publishedAt": "2026-12-06T14:51:27Z"
     },
     {
       "videoId": "OCtvP3mTuTc",
@@ -124,7 +113,7 @@
       "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1296,
+      "views": 1352,
       "likes": 16,
       "comments": 0,
       "publishedAt": "2026-12-06T14:52:33Z"
@@ -135,11 +124,22 @@
       "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1284,
+      "views": 1327,
       "likes": 29,
       "comments": 0,
       "publishedAt": "2026-12-07T08:13:48Z"
+    },
+    {
+      "videoId": "RAr3YpozDPk",
+      "title": "Grow the ass man spending 50000 on my 🤯 #shorts",
+      "url": "https://www.youtube.com/shorts/RAr3YpozDPk",
+      "format": "clip",
+      "streamer": "Rakai",
+      "views": 1309,
+      "likes": 14,
+      "comments": 0,
+      "publishedAt": "2026-12-06T14:51:27Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (770 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1185 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1445 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (664 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1217 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1451 views)."
 }
