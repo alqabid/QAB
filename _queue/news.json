@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:30:20.475Z",
+  "updatedAt": "2026-12-07T13:30:28.177Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -2159,7 +2159,7 @@
         "#trendingnow",
         "#fyp"
       ],
-      "youtubeDescription": "OpenAI boss says US government wants closer ties with AI firms over security risks\n\nReported via BBC Tech.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
+      "youtubeDescription": "OpenAI boss says US government wants closer ties with AI firms over security risks\n\nThe comments follow a statement by OpenAI and Anthropic that their AI models found flaws in security systems.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -2189,8 +2189,21 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-07T13:30:27.492Z"
     },
     {
       "id": "wn_22bd367ee3",
