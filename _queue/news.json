@@ -1,1294 +1,6 @@
 {
-  "updatedAt": "2026-12-07T17:17:31.276Z",
+  "updatedAt": "2026-12-07T17:24:22.060Z",
   "stories": [
-    {
-      "id": "wn_b7c8e5b96d",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "Former South African football star found murdered in Johannesburg",
-      "hookHeadline": "FOOTBALL STAR FOUND MURDERED IN JOHANNESBURG",
-      "viralTitle": "Former South Africa Football Star Mngomeni Found Murdered #shorts",
-      "summary": "Former South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 17:14:27 GMT",
-      "createdAt": "2026-12-07T17:16:19.644Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d63/live/99961960-f25c-11f1-96a0-edd3735fea89.jpg",
-      "subjects": [
-        {
-          "name": "Former South African",
-          "canonicalTitle": "White South Africans",
-          "role": "South African citizens of European ancestry",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Johannesburg",
-          "canonicalTitle": "Johannesburg",
-          "role": "Largest city in South Africa",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#SouthAfrica",
-        "#Johannesburg",
-        "#FootballNews",
-        "#BreakingNews",
-        "#WorldNews",
-        "#CrimeNews",
-        "#SportsNews",
-        "#Mngomeni",
-        "#SkyNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Former South African",
-        "Johannesburg",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "FormerSouthAfrican",
-        "FormerSouth",
-        "African",
-        "SouthAfrica",
-        "FootballNews",
-        "BreakingNews"
-      ],
-      "youtubeDescription": "Former South African football star found murdered in Johannesburg\nFormer South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#SouthAfrica #Johannesburg #FootballNews #BreakingNews #WorldNews #CrimeNews #SportsNews #Mngomeni #SkyNews #QAB #shorts #viral",
-      "videoQueries": [
-        "Johannesburg police crime scene tape",
-        "South Africa police emergency response",
-        "Forensic investigators searching crime scene",
-        "South African police headquarters Pretoria",
-        "Former South African interview speech news",
-        "Former South African football star news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Former South African football star Mngomeni has been found murdered in Johannesburg.",
-          "layout": "full",
-          "videoQuery": "Johannesburg police crime scene tape",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dramatic tabloid news visual featuring police tape stretched across a Johannesburg street with breaking news graphic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "His wife first raised the alarm after she was suddenly unable to reach him.",
-          "layout": "full",
-          "videoQuery": "South Africa police emergency response",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Flashing lights of emergency vehicles responding along a city road at dusk.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Officers located his body following an urgent search across the city.",
-          "layout": "full",
-          "videoQuery": "Forensic investigators searching crime scene",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Former South African",
-              "role": "South African citizens of European ancestry",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Forensic team inspecting an urban area in South Africa under police lights.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "South African authorities have now launched a full homicide investigation into the killing.",
-          "layout": "full",
-          "videoQuery": "South African police headquarters Pretoria",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Johannesburg",
-              "role": "Largest city in South Africa",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Exterior view of South African law enforcement headquarters with official insignia.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_fdff400546",
-      "category": "sports",
-      "newsStyle": "tabloid-brief",
-      "headline": "Norwich boss Clement to take medical leave from club",
-      "hookHeadline": "NORWICH BOSS CLEMENT TO TAKE MEDICAL LEAVE FROM CLUB",
-      "viralTitle": "Norwich boss Clement to take medical leave from club #shorts",
-      "summary": "Norwich City boss Philippe Clement will take a \"period of medical leave\" from his role as head coach, the Championship club have announced.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c60qj9pdzlqeo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:34:55 GMT",
-      "createdAt": "2026-12-07T17:16:29.993Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/593a/live/e8794b80-f21e-11f1-805c-8fbfca3a3de6.jpg",
-      "subjects": [
-        {
-          "name": "Norwich",
-          "canonicalTitle": "Norwich",
-          "role": "City and non-metropolitan district in Norfolk,",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#Norwich",
-        "#Clement",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Norwich",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "Clement",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Norwich boss Clement to take medical leave from club\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Norwich #Clement #fyp #news",
-      "videoQueries": [
-        "Norwich interview speech news",
-        "Norwich boss Clement take medical news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Norwich boss Clement to take medical leave from club.",
-          "layout": "full",
-          "speakerName": "Norwich",
-          "speakerRole": "City and non-metropolitan district in Norfolk,",
-          "subjects": [
-            {
-              "name": "Norwich",
-              "role": "City and non-metropolitan district in Norfolk,",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Norwich news footage",
-          "visualPrompt": "News broadcast footage for Norwich boss Clement to take medical leave from club",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Norwich City boss Philippe Clement will take a \"period of medical leave\" from his role as head coach, the Championship club have announced.",
-          "layout": "full",
-          "speakerName": "Norwich",
-          "speakerRole": "City and non-metropolitan district in Norfolk,",
-          "subjects": [
-            {
-              "name": "Norwich",
-              "role": "City and non-metropolitan district in Norfolk,",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "norwich boss clement take news",
-          "visualPrompt": "Direct news footage showing key figures in Norwich boss Clement to take medical leave from club",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2467dc5b96",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "headline": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.",
-      "hookHeadline": "VIRAL BILLBOARD WOMAN FINDS LOVE",
-      "viralTitle": "Viral Billboard Romance: Where Is She Now? #shorts",
-      "summary": "American television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.",
-      "sourceName": "The Washington Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTRrV2xWRWNUcmk0VEFCRzJ5SHdPWTFzNTJwTUV5aHpJSmc3YzdKanM0VlhneWpwaXplajVQUG5ZOGhINmd2OTJzc2ZKSlFWWUdqMWllRmxmWjNYbWNZaGxDSDFkbzdJVEdLcVAxb0MzQU9wRGVTTkxEUm1pVy1aWE1xZjJuSkJEUlRMQkZMRzU2VUZlRHFkbDRpMnNFNm5Ja2JJMjhhMk9TX3c?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:05:32 GMT",
-      "createdAt": "2026-12-07T17:16:36.120Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Marry Lisa",
-          "canonicalTitle": "Lisa Joyner",
-          "role": "American television personality",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#MarryLisa",
-        "#ViralNews",
-        "#EntertainmentNews",
-        "#Romance",
-        "#Billboard",
-        "#LoveStory",
-        "#Trending",
-        "#PopCulture",
-        "#NewsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Marry Lisa",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MarryLisa",
-        "fyp",
-        "news",
-        "ViralNews",
-        "EntertainmentNews",
-        "Romance",
-        "Billboard",
-        "LoveStory"
-      ],
-      "youtubeDescription": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.\nAmerican television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.\nReported via The Washington Post.\nFollow @qabid1 for fast daily world news.\n#MarryLisa #ViralNews #EntertainmentNews #Romance #Billboard #LoveStory #Trending #PopCulture #NewsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Times Square billboard New York",
-        "celebrity red carpet smiling",
-        "smartphone viral video scroll",
-        "romantic park couple walking",
-        "Marry Lisa interview speech news",
-        "She went viral for Marry news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "American television personality Marry Lisa went viral nationwide after launching massive 'Marry Lisa' billboards.",
-          "layout": "full",
-          "videoQuery": "Times Square billboard New York",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Marry Lisa",
-              "role": "American television personality",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of massive digital billboard in city center.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "One year after the massive public stunt, the famous star confirms she has finally found true love.",
-          "layout": "full",
-          "videoQuery": "celebrity red carpet smiling",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Marry Lisa",
-              "role": "American television personality",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Television personality smiling brightly during a media event.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "The unexpected romantic update has captured the attention of millions of fans across social media platforms.",
-          "layout": "full",
-          "videoQuery": "smartphone viral video scroll",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Marry Lisa",
-              "role": "American television personality",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Person scrolling through trending entertainment articles on phone.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5af2d12e8c",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Revanth Reddy announces Telangana Global Summit dates for June 2027",
-      "hookHeadline": "TELANGANA GLOBAL SUMMIT SET FOR JUNE 2027",
-      "viralTitle": "Telangana Chief Minister Revanth Reddy Announces 2027 Global Summit Dates #shorts",
-      "summary": "Telangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.",
-      "sourceName": "Telangana Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DbWRTSmZKazhiTG5RLUROb0hXYzBHRHNESGdya1ZFVzFrLW1oek9JazJLbXlTYUVtNXoyd3FJaDYxWU44ako4Yk5uUW4tcXhhYzNXbzFPWmg3TTc4cmJqTHNBTkdEeHE4VXc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:05:31 GMT",
-      "createdAt": "2026-12-07T17:16:43.821Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Revanth Reddy",
-          "canonicalTitle": "Revanth Reddy",
-          "role": "Chief Minister of Telangana (born 1969)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Telangana Global Summit",
-          "canonicalTitle": "C. V. Anand",
-          "role": "Indian police official",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#RevanthReddy",
-        "#GlobalSummit",
-        "#TelanganaNews",
-        "#IndiaNews",
-        "#Politics",
-        "#Policy",
-        "#BusinessSummit",
-        "#Hyderabad",
-        "#2027",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Revanth Reddy",
-        "Telangana Global Summit",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "RevanthReddy",
-        "TelanganaGlobalSummit",
-        "TelanganaGlobal",
-        "Summit",
-        "Telangana",
-        "GlobalSummit",
-        "TelanganaNews"
-      ],
-      "youtubeDescription": "Revanth Reddy announces Telangana Global Summit dates for June 2027\nTelangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #RevanthReddy #GlobalSummit #TelanganaNews #IndiaNews #Politics #Policy #BusinessSummit #Hyderabad #2027 #shorts #viral",
-      "videoQueries": [
-        "Revanth Reddy press conference Hyderabad",
-        "Telangana Secretariat building exterior",
-        "Hyderabad cityscape aerial shot",
-        "Global Summit official logo announcement",
-        "Revanth Reddy interview speech news",
-        "Revanth Reddy announces Telangana Global news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Telangana Chief Minister Revanth Reddy officially announced the dates for the Telangana Global Summit.",
-          "layout": "full",
-          "videoQuery": "Revanth Reddy press conference Hyderabad",
-          "speakerName": "Revanth Reddy",
-          "speakerRole": "Chief Minister of Telangana",
-          "subjects": [
-            {
-              "name": "Revanth Reddy",
-              "role": "Chief Minister of Telangana (born 1969)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Chief Minister Revanth Reddy speaking at a podium during an official press conference in Hyderabad.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The high-profile international business and policy event is officially scheduled to take place in June 2027.",
-          "layout": "full",
-          "videoQuery": "Telangana Secretariat building exterior",
-          "speakerName": "Revanth Reddy",
-          "speakerRole": "Chief Minister of Telangana",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior wide shot of the modern Telangana Secretariat government building in Hyderabad.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "State officials confirmed preparations are already underway to attract major global investors and industry leaders.",
-          "layout": "full",
-          "videoQuery": "Hyderabad cityscape aerial shot",
-          "speakerName": "Telangana Global Summit",
-          "speakerRole": "Indian police official",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Stunning aerial drone shot showcasing the modern high-rises and growing infrastructure of Hyderabad.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3e2c1666c5",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "Warhammer 40,000: December Core Rules updates this week",
-      "hookHeadline": "WARHAMMER 40,000 DECEMBER CORE RULES UPDATES DROPPING THIS W",
-      "viralTitle": "Warhammer 40K December Rules Update Dropping This Week! #shorts",
-      "summary": "Games Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.",
-      "sourceName": "Warhammer Community",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVlNhX1J1b1UtTExWZnRveS1GbzlocGg3NHlfY0p1Z29KOHBJZGJJY2pzek1ZdkFzeFBqR2Z1Vk1xTC1GNlRZTFR3R01nSFFGT21OYkRlTUVjVVVOWGRELXRaMTI0V3FLOTV5eFpzQmFrWDU2X25ON3FoZzNta2F4b21GeVZIR1d5dEE4eEVpMGdoWkVrZnJmejBMdVBkODRkWEQ5Z2RYc0k2SkFTV1JERE1KMkk?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:56:58 GMT",
-      "createdAt": "2026-12-07T17:16:46.114Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Warhammer",
-          "canonicalTitle": "Warhammer 40,000",
-          "role": "Miniature wargame",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Warhammer40k",
-        "#TabletopGaming",
-        "#Warhammer",
-        "#W40k",
-        "#Tabletop",
-        "#MiniaturePainting",
-        "#GamesWorkshop",
-        "#Wargaming",
-        "#News",
-        "#TechViral",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Warhammer",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "DecemberCore",
-        "Rules",
-        "fyp",
-        "Warhammer40k",
-        "TabletopGaming",
-        "W40k",
-        "Tabletop"
-      ],
-      "youtubeDescription": "Warhammer 40,000: December Core Rules updates this week\nGames Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer40k #TabletopGaming #Warhammer #W40k #Tabletop #MiniaturePainting #GamesWorkshop #Wargaming #News #TechViral #shorts #viral",
-      "videoQueries": [
-        "Warhammer miniatures tabletop gameplay",
-        "Warhammer 40k rulebook pages",
-        "miniature wargaming studio workspace",
-        "Warhammer interview speech news",
-        "Warhammer 000 December Core Rules news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Games Workshop confirmed the Warhammer forty thousand December core rules updates launch this week.",
-          "layout": "full",
-          "videoQuery": "Warhammer miniatures tabletop gameplay",
-          "speakerName": "Warhammer Community",
-          "speakerRole": "Official Source",
-          "subjects": [
-            {
-              "name": "Warhammer",
-              "role": "Miniature wargame",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of Warhammer miniatures on a detailed gaming table.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The incoming digital update brings essential balance tweaks and clarification adjustments for competitive play.",
-          "layout": "full",
-          "videoQuery": "Warhammer 40k rulebook pages",
-          "speakerName": "Warhammer Community",
-          "speakerRole": "Official Source",
-          "subjects": [
-            {
-              "name": "Warhammer",
-              "role": "Miniature wargame",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Flipping through pages of the Warhammer rulebook.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Players can download the full document directly from the official Warhammer Community website immediately.",
-          "layout": "full",
-          "videoQuery": "miniature wargaming studio workspace",
-          "speakerName": "Warhammer Community",
-          "speakerRole": "Official Source",
-          "subjects": [
-            {
-              "name": "Warhammer",
-              "role": "Miniature wargame",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "A painter working on a detailed Warhammer model.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_cd5c73b691",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
-      "hookHeadline": "ONLINE PREDATOR DUBBED \"WHITE TIGER\" CONVICTED OF MURDER",
-      "viralTitle": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestre #shorts",
-      "summary": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
-      "sourceName": "CBS News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeUF1UU8zdHhFLXdkTHNPV1VYclFvYlRDTThUWkVQRno1eUdXRXNoeV9OWFZhS0VLSjlfTHRvVXdWVU9ya3NMamVNRXdPb1FaUk1kbUtWdXFNUFI1N0FnenR4N05QQkh2MTVCOUFEVi1fSmFsWjJUM2QzYzRFRVFpdHU4dnlFSFJYQTVtZ1VPUXM0NGI0Q1ZCcUlpeEpvOUF0UjFzLWJIdDhZeU0?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:09:18 GMT",
-      "createdAt": "2026-12-07T17:17:29.098Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "White Tiger",
-          "canonicalTitle": "White tiger",
-          "role": "Tiger morph",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Online",
-          "canonicalTitle": "Online and offline",
-          "role": "Connected or disconnected state for equipment ",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/O2_Wireless_Box_V.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#WhiteTiger",
-        "#Online",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "White Tiger",
-        "Online",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "WhiteTiger",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide\n\nReported via CBS News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #WhiteTiger #Online #fyp #news",
-      "videoQueries": [
-        "White Tiger interview speech news",
-        "Online predator dubbed White Tiger news clip",
-        "Online news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide.",
-          "layout": "full",
-          "speakerName": "White Tiger",
-          "speakerRole": "Tiger morph",
-          "subjects": [
-            {
-              "name": "White Tiger",
-              "role": "Tiger morph",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "White Tiger news footage",
-          "visualPrompt": "News broadcast footage for Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d1a81b1f1b",
-      "category": "sports",
-      "newsStyle": "tabloid-brief",
-      "headline": "Wales memories led Coleman to shock Lithuania role",
-      "hookHeadline": "COLEMAN NAMED LITHUANIA BOSS",
-      "viralTitle": "Chris Coleman's Shock International Return Revealed! #shorts",
-      "summary": "Former Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:04:48.467Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
-      "subjects": [
-        {
-          "name": "Wales",
-          "canonicalTitle": "Wales",
-          "role": "Country within the United Kingdom",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lithuania",
-          "canonicalTitle": "Lithuania",
-          "role": "Country in Northern Europe",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ChrisColeman",
-        "#Wales",
-        "#Lithuania",
-        "#Football",
-        "#Soccer",
-        "#InternationalFootball",
-        "#BBC",
-        "#SportsNews",
-        "#QAB",
-        "#Manager",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Wales",
-        "Lithuania",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "Coleman",
-        "fyp",
-        "ChrisColeman",
-        "Football",
-        "Soccer",
-        "InternationalFootball"
-      ],
-      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\nFormer Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ChrisColeman #Wales #Lithuania #Football #Soccer #InternationalFootball #BBC #SportsNews #QAB #Manager #shorts #viral",
-      "videoQueries": [
-        "Chris Coleman smiling pitchside",
-        "Wales manager dugout celebration",
-        "Lithuania national football team training",
-        "Football stadium floodlights aerial",
-        "Wales interview speech news",
-        "Wales memories led Coleman shock news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Former Wales manager Chris Coleman has sensationally taken charge of the Lithuania national football team.",
-          "layout": "full",
-          "videoQuery": "Chris Coleman smiling pitchside",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up shot of Chris Coleman in a manager jacket looking focused.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Coleman admitted that incredible fond memories from his successful Wales tenure directly spurred his return to management.",
-          "layout": "full",
-          "videoQuery": "Wales manager dugout celebration",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Lithuania",
-              "role": "Country in Northern Europe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Archival footage of Wales football team celebrating on the pitch.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The surprise appointment aims to revitalize Lithuania's international campaign ahead of their upcoming European fixtures.",
-          "layout": "full",
-          "videoQuery": "Lithuania national football team training",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Lithuania",
-              "role": "Country in Northern Europe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of Lithuania players training on a green grass pitch.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_395b78be3e",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "headline": "A new generation of actors take on the iconic world of Harry Potter",
-      "hookHeadline": "A NEW GENERATION OF ACTORS TAKE ON THE ICONIC WORLD OF H",
-      "viralTitle": "A new generation of actors take on the iconic world of Harry Potter #shorts",
-      "summary": "A new generation of actors take on the iconic world of Harry Potter",
-      "sourceName": "AP News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:05:09.971Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Harry Potter",
-          "canonicalTitle": "Harry Potter",
-          "role": "Series of fantasy novels by J. K. Rowling",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#HarryPotter",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Harry Potter",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HarryPotter",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\n\nReported via AP News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HarryPotter #fyp #news",
-      "videoQueries": [
-        "Harry Potter interview speech news",
-        "new generation actors take the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "A new generation of actors take on the iconic world of Harry Potter.",
-          "layout": "full",
-          "speakerName": "Harry Potter",
-          "speakerRole": "Series of fantasy novels by J. K. Rowling",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Harry Potter news footage",
-          "visualPrompt": "News broadcast footage for A new generation of actors take on the iconic world of Harry Potter",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_42543d58d2",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-      "hookHeadline": "POOR ARRANGEMENTS, COORDINATION ISSUES MAR FIRST DAY OF ",
-      "viralTitle": "Poor arrangements, coordination issues mar first day of Telangana Global Summit #shorts",
-      "summary": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-      "sourceName": "Telangana Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:05:23.221Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Telangana Global Summit",
-          "canonicalTitle": "C. V. Anand",
-          "role": "Indian police official",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Poor",
-          "canonicalTitle": "Poverty",
-          "role": "Lack of economic resources",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#TelanganaGlobalSummit",
-        "#Poor",
-        "#TelanganaGlobal",
-        "#Summit"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Telangana Global Summit",
-        "Poor",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "TelanganaGlobalSummit",
-        "TelanganaGlobal",
-        "Summit"
-      ],
-      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\n\nReported via Telangana Today.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #TelanganaGlobalSummit #Poor #TelanganaGlobal #Summit",
-      "videoQueries": [
-        "Telangana Global Summit interview speech news",
-        "Poor arrangements coordination issues mar news clip",
-        "Poor news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Poor arrangements, coordination issues mar first day of Telangana Global Summit.",
-          "layout": "full",
-          "speakerName": "Telangana Global Summit",
-          "speakerRole": "Indian police official",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Telangana Global Summit news footage",
-          "visualPrompt": "News broadcast footage for Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8ae79a31af",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO REVEALS HOLIDAY DEALS ON SWITCH 2 GAMES AND HARDWAR",
-      "viralTitle": "Nintendo Drops Massive Holiday Deals On Switch 2! #shorts",
-      "summary": "Nintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:05:27.615Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Nintendo Reveals Its",
-          "canonicalTitle": "Nintendo Switch 2",
-          "role": "Hybrid video game console",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Holiday Deals On",
-          "canonicalTitle": "The Holiday",
-          "role": "2006 film by Nancy Meyers",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Nintendo",
-        "#Switch2",
-        "#Gaming",
-        "#HolidayDeals",
-        "#TechNews",
-        "#VideoGames",
-        "#NintendoSwitch",
-        "#Gamer",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Nintendo Reveals Its",
-        "Holiday Deals On",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "NintendoRevealsIts",
-        "HolidayDealsOn",
-        "NintendoReveals",
-        "HolidayDeals",
-        "Nintendo",
-        "Switch2"
-      ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\nNintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Nintendo #Switch2 #Gaming #HolidayDeals #TechNews #VideoGames #NintendoSwitch #Gamer #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Nintendo Switch 2 console promotional footage",
-        "Holiday shopping retail store display",
-        "Gamers playing Nintendo Switch hardware",
-        "Nintendo headquarters building exterior",
-        "Nintendo Reveals Its interview speech news",
-        "Nintendo Reveals Its Holiday Deals news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nintendo officially revealed its massive holiday deals covering Switch 2 hardware and newly released games.",
-          "layout": "full",
-          "videoQuery": "Nintendo Switch 2 console promotional footage",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [
-            {
-              "name": "Nintendo Reveals Its",
-              "role": "Hybrid video game console",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up cinematic shot of the Nintendo Switch 2 console displaying a holiday gaming event.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The hybrid video game console maker aims to dominate the festive shopping season with steep discounts.",
-          "layout": "full",
-          "videoQuery": "Holiday shopping retail store display",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [
-            {
-              "name": "Holiday Deals On",
-              "role": "2006 film by Nancy Meyers",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Busy retail store electronics aisle filled with excited holiday shoppers browsing gaming hardware.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Bargain hunters and fans can secure bundle savings across major titles starting immediately this week.",
-          "layout": "full",
-          "videoQuery": "Gamers playing Nintendo Switch hardware",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [
-            {
-              "name": "Nintendo Reveals Its",
-              "role": "Hybrid video game console",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Happy gamers sitting on a living room couch testing new games on handheld console screens.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9cdf99644e",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
-      "hookHeadline": "NEW YORK SUBWAY KILLING OF CHINESE IMMIGRANT LIANG JIE CAI",
-      "viralTitle": "Teens Charged in NY Subway Killing #shorts",
-      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:05:34.535Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
-      "subjects": [
-        {
-          "name": "Liang Jie Cai",
-          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-          "role": "2026 killing in Brooklyn, New York",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "York",
-          "canonicalTitle": "York",
-          "role": "City in North Yorkshire, England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NewYork",
-        "#SubwayAttack",
-        "#CrimeNews",
-        "#NYPD",
-        "#Brooklyn",
-        "#WorldNews",
-        "#Justice",
-        "#BreakingNews",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Liang Jie Cai",
-        "York",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "LiangJieCai",
-        "What",
-        "Liang",
-        "NewYork",
-        "SubwayAttack",
-        "CrimeNews"
-      ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #SubwayAttack #CrimeNews #NYPD #Brooklyn #WorldNews #Justice #BreakingNews #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "New York subway station entrance",
-        "NYPD police tape investigation",
-        "Brooklyn courtroom exterior view",
-        "Liang Jie Cai interview speech news",
-        "What know about New York news clip",
-        "York news interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Two teenagers and a twelve-year-old face charges over the fatal subway platform beating of Liang Jie Cai.",
-          "layout": "full",
-          "videoQuery": "New York subway station entrance",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior shot of a busy New York City subway entrance with police presence.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The Chinese immigrant and working chef was brutally attacked during the horrific incident in Brooklyn, New York.",
-          "layout": "full",
-          "videoQuery": "NYPD police tape investigation",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of police tape and investigators working outside a transit station.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Investigators confirmed the three juveniles are now prosecuted following the deadly violence that shocked the local community.",
-          "layout": "full",
-          "videoQuery": "Brooklyn courtroom exterior view",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Establishing shot of a courthouse building in Brooklyn where suspects face charges.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
     {
       "id": "wn_be78c0fae3",
       "category": "world",
@@ -2426,6 +1138,599 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_d1a81b1f1b",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wales memories led Coleman to shock Lithuania role",
+      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
+      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
+      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
+      "createdAt": "2026-12-07T17:06:37.504Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
+      "subjects": [
+        {
+          "name": "Wales",
+          "canonicalTitle": "Wales",
+          "role": "Country within the United Kingdom",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lithuania",
+          "canonicalTitle": "Lithuania",
+          "role": "Country in Northern Europe",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Wales",
+        "#Lithuania",
+        "#Coleman",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Wales",
+        "Lithuania",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Coleman",
+        "fyp"
+      ],
+      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
+      "videoQueries": [
+        "Wales interview speech news",
+        "Wales memories led Coleman shock news clip",
+        "Lithuania news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wales memories led Coleman to shock Lithuania role.",
+          "layout": "full",
+          "speakerName": "Wales",
+          "speakerRole": "Country within the United Kingdom",
+          "subjects": [
+            {
+              "name": "Wales",
+              "role": "Country within the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Wales news footage",
+          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+          "layout": "full",
+          "speakerName": "Lithuania",
+          "speakerRole": "Country in Northern Europe",
+          "subjects": [
+            {
+              "name": "Wales",
+              "role": "Country within the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Lithuania",
+              "role": "Country in Northern Europe",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Lithuania news",
+          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_395b78be3e",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "A new generation of actors take on the iconic world of Harry Potter",
+      "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
+      "viralTitle": "Fresh Faces Cast in Iconic Harry Potter World #shorts",
+      "summary": "A brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
+      "sourceName": "AP News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
+      "createdAt": "2026-12-07T17:06:42.959Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Harry Potter",
+          "canonicalTitle": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#HarryPotter",
+        "#WizardingWorld",
+        "#CastingNews",
+        "#EntertainmentNews",
+        "#MovieNews",
+        "#PopCulture",
+        "#FilmUpdates",
+        "#GeekCulture",
+        "#BookAdaptation",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Harry Potter",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HarryPotter",
+        "fyp",
+        "news",
+        "WizardingWorld",
+        "CastingNews",
+        "EntertainmentNews",
+        "MovieNews",
+        "PopCulture"
+      ],
+      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #MovieNews #PopCulture #FilmUpdates #GeekCulture #BookAdaptation #QAB #shorts #viral",
+      "videoQueries": [
+        "Harry Potter castle aerial shot",
+        "actor auditioning script reading",
+        "movie set behind the scenes",
+        "red carpet film premiere",
+        "Harry Potter interview speech news",
+        "new generation actors take the news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "A brand new generation of rising actors is officially taking over the iconic wizarding world.",
+          "layout": "full",
+          "videoQuery": "Harry Potter castle aerial shot",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Cinematic aerial view of Hogwarts castle with magical atmosphere.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Fresh faces are stepping into legendary roles for the massive upcoming fantasy screen adaptation project.",
+          "layout": "full",
+          "videoQuery": "actor auditioning script reading",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Young actors reading scripts intensely in a modern casting studio.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Production is gearing up to bring J.K. Rowling's beloved magical universe back to life.",
+          "layout": "full",
+          "videoQuery": "movie set behind the scenes",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Busy film set crew setting up lighting and cameras for a fantasy scene.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_42543d58d2",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
+      "hookHeadline": "TELANGANA GLOBAL SUMMIT PLAGUED BY CHAOS",
+      "viralTitle": "Telangana Global Summit Day One Hit By Chaos! #shorts",
+      "summary": "The first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.",
+      "sourceName": "Telangana Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
+      "createdAt": "2026-12-07T17:06:45.654Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Telangana Global Summit",
+          "canonicalTitle": "C. V. Anand",
+          "role": "Indian police official",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Poor",
+          "canonicalTitle": "Poverty",
+          "role": "Lack of economic resources",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Telangana",
+        "#GlobalSummit",
+        "#TelanganaNews",
+        "#IndiaNews",
+        "#SummitChaos",
+        "#BreakingNews",
+        "#QAB",
+        "#WorldNews",
+        "#EventDisaster",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Telangana Global Summit",
+        "Poor",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "TelanganaGlobalSummit",
+        "TelanganaGlobal",
+        "Summit",
+        "Telangana",
+        "GlobalSummit",
+        "TelanganaNews",
+        "IndiaNews"
+      ],
+      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\nThe first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #GlobalSummit #TelanganaNews #IndiaNews #SummitChaos #BreakingNews #QAB #WorldNews #EventDisaster #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Telangana Global Summit venue crowd",
+        "Indian police official at event",
+        "confused attendees at summit",
+        "empty convention center seats",
+        "Telangana Global Summit interview speech news",
+        "Poor arrangements coordination issues mar news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Poor arrangements and severe coordination issues completely marred the opening day of the Telangana Global Summit.",
+          "layout": "full",
+          "videoQuery": "Telangana Global Summit venue crowd",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of crowded summit entrance with confused attendees.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Local authorities and event organizers struggled to manage the massive crowds arriving at the major economic conference.",
+          "layout": "full",
+          "videoQuery": "Indian police official at event",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of police official trying to manage restless crowds.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Attendees voiced heavy frustration over long delays and complete lack of basic logistical support inside the venue.",
+          "layout": "full",
+          "videoQuery": "confused attendees at summit",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Poor",
+              "role": "Lack of economic resources",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Frustrated delegates waiting in crowded convention center hallways.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ae79a31af",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
+      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
+      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
+      "createdAt": "2026-12-07T17:06:53.177Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nintendo Reveals Its",
+          "canonicalTitle": "Wii",
+          "role": "Home video game console by Nintendo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Holiday Deals On",
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#NintendoRevealsIts",
+        "#HolidayDealsOn",
+        "#NintendoReveals",
+        "#HolidayDeals"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Reveals Its",
+        "Holiday Deals On",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoRevealsIts",
+        "HolidayDealsOn",
+        "NintendoReveals",
+        "HolidayDeals"
+      ],
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "videoQueries": [
+        "Nintendo Reveals Its interview speech news",
+        "Nintendo Reveals Its Holiday Deals news clip",
+        "Holiday Deals On news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "layout": "full",
+          "speakerName": "Nintendo Reveals Its",
+          "speakerRole": "Home video game console by Nintendo",
+          "subjects": [
+            {
+              "name": "Nintendo Reveals Its",
+              "role": "Home video game console by Nintendo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Nintendo Reveals Its news footage",
+          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9cdf99644e",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
+      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
+      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
+      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
+      "createdAt": "2026-12-07T17:06:56.144Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [
+        {
+          "name": "Liang Jie Cai",
+          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+          "role": "2026 killing in Brooklyn, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "York",
+          "canonicalTitle": "York",
+          "role": "City in North Yorkshire, England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NewYork",
+        "#NYCNews",
+        "#SubwayAttack",
+        "#CrimeNews",
+        "#WorldNews",
+        "#USNews",
+        "#Justice",
+        "#BreakingNews",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Liang Jie Cai",
+        "York",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "LiangJieCai",
+        "What",
+        "Liang",
+        "NewYork",
+        "NYCNews",
+        "SubwayAttack"
+      ],
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "New York subway station entrance",
+        "Brooklyn subway platform exterior",
+        "Police tape New York transit",
+        "NYC police department press conference",
+        "Liang Jie Cai interview speech news",
+        "What know about New York news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
+          "layout": "full",
+          "videoQuery": "New York subway station entrance",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
+          "layout": "full",
+          "videoQuery": "Brooklyn subway platform exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
+          "layout": "full",
+          "videoQuery": "Police tape New York transit",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_e2571ace98",
       "category": "tech",
       "newsStyle": "tabloid-brief",
@@ -3082,27 +2387,732 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b7c8e5b96d",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Former South African football star found murdered in Johannesburg",
+      "hookHeadline": "FOOTBALL STAR FOUND MURDERED IN JOHANNESBURG",
+      "viralTitle": "Former South Africa Football Star Mngomeni Found Murdered #shorts",
+      "summary": "Former South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 17:14:27 GMT",
+      "createdAt": "2026-12-07T17:16:19.644Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d63/live/99961960-f25c-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [
+        {
+          "name": "Former South African",
+          "canonicalTitle": "White South Africans",
+          "role": "South African citizens of European ancestry",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Johannesburg",
+          "canonicalTitle": "Johannesburg",
+          "role": "Largest city in South Africa",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#SouthAfrica",
+        "#Johannesburg",
+        "#FootballNews",
+        "#BreakingNews",
+        "#WorldNews",
+        "#CrimeNews",
+        "#SportsNews",
+        "#Mngomeni",
+        "#SkyNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Former South African",
+        "Johannesburg",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "FormerSouthAfrican",
+        "FormerSouth",
+        "African",
+        "SouthAfrica",
+        "FootballNews",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Former South African football star found murdered in Johannesburg\nFormer South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#SouthAfrica #Johannesburg #FootballNews #BreakingNews #WorldNews #CrimeNews #SportsNews #Mngomeni #SkyNews #QAB #shorts #viral",
+      "videoQueries": [
+        "Johannesburg police crime scene tape",
+        "South Africa police emergency response",
+        "Forensic investigators searching crime scene",
+        "South African police headquarters Pretoria",
+        "Former South African interview speech news",
+        "Former South African football star news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Former South African football star Mngomeni has been found murdered in Johannesburg.",
+          "layout": "full",
+          "videoQuery": "Johannesburg police crime scene tape",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Johannesburg",
+              "role": "Largest city in South Africa",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dramatic tabloid news visual featuring police tape stretched across a Johannesburg street with breaking news graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "His wife first raised the alarm after she was suddenly unable to reach him.",
+          "layout": "full",
+          "videoQuery": "South Africa police emergency response",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Johannesburg",
+              "role": "Largest city in South Africa",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Flashing lights of emergency vehicles responding along a city road at dusk.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Officers located his body following an urgent search across the city.",
+          "layout": "full",
+          "videoQuery": "Forensic investigators searching crime scene",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Former South African",
+              "role": "South African citizens of European ancestry",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/South_Africa_2011_White_population_proportion_map.svg/960px-South_Africa_2011_White_population_proportion_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Forensic team inspecting an urban area in South Africa under police lights.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "South African authorities have now launched a full homicide investigation into the killing.",
+          "layout": "full",
+          "videoQuery": "South African police headquarters Pretoria",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Johannesburg",
+              "role": "Largest city in South Africa",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Johannesburg_skyline_2017.jpg/3840px-Johannesburg_skyline_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Exterior view of South African law enforcement headquarters with official insignia.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_fdff400546",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Norwich boss Clement to take medical leave from club",
+      "hookHeadline": "NORWICH BOSS CLEMENT TO TAKE MEDICAL LEAVE FROM CLUB",
+      "viralTitle": "Norwich boss Clement to take medical leave from club #shorts",
+      "summary": "Norwich City boss Philippe Clement will take a \"period of medical leave\" from his role as head coach, the Championship club have announced.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c60qj9pdzlqeo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:34:55 GMT",
+      "createdAt": "2026-12-07T17:16:29.993Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/593a/live/e8794b80-f21e-11f1-805c-8fbfca3a3de6.jpg",
+      "subjects": [
+        {
+          "name": "Norwich",
+          "canonicalTitle": "Norwich",
+          "role": "City and non-metropolitan district in Norfolk,",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Norwich",
+        "#Clement",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Norwich",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Clement",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Norwich boss Clement to take medical leave from club\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Norwich #Clement #fyp #news",
+      "videoQueries": [
+        "Norwich interview speech news",
+        "Norwich boss Clement take medical news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Norwich boss Clement to take medical leave from club.",
+          "layout": "full",
+          "speakerName": "Norwich",
+          "speakerRole": "City and non-metropolitan district in Norfolk,",
+          "subjects": [
+            {
+              "name": "Norwich",
+              "role": "City and non-metropolitan district in Norfolk,",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Norwich news footage",
+          "visualPrompt": "News broadcast footage for Norwich boss Clement to take medical leave from club",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Norwich City boss Philippe Clement will take a \"period of medical leave\" from his role as head coach, the Championship club have announced.",
+          "layout": "full",
+          "speakerName": "Norwich",
+          "speakerRole": "City and non-metropolitan district in Norfolk,",
+          "subjects": [
+            {
+              "name": "Norwich",
+              "role": "City and non-metropolitan district in Norfolk,",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Norwich_Cathedral_-_panoramio_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "norwich boss clement take news",
+          "visualPrompt": "Direct news footage showing key figures in Norwich boss Clement to take medical leave from club",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2467dc5b96",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.",
+      "hookHeadline": "VIRAL BILLBOARD WOMAN FINDS LOVE",
+      "viralTitle": "Viral Billboard Romance: Where Is She Now? #shorts",
+      "summary": "American television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.",
+      "sourceName": "The Washington Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTRrV2xWRWNUcmk0VEFCRzJ5SHdPWTFzNTJwTUV5aHpJSmc3YzdKanM0VlhneWpwaXplajVQUG5ZOGhINmd2OTJzc2ZKSlFWWUdqMWllRmxmWjNYbWNZaGxDSDFkbzdJVEdLcVAxb0MzQU9wRGVTTkxEUm1pVy1aWE1xZjJuSkJEUlRMQkZMRzU2VUZlRHFkbDRpMnNFNm5Ja2JJMjhhMk9TX3c?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:05:32 GMT",
+      "createdAt": "2026-12-07T17:16:36.120Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Marry Lisa",
+          "canonicalTitle": "Lisa Joyner",
+          "role": "American television personality",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#MarryLisa",
+        "#ViralNews",
+        "#EntertainmentNews",
+        "#Romance",
+        "#Billboard",
+        "#LoveStory",
+        "#Trending",
+        "#PopCulture",
+        "#NewsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Marry Lisa",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MarryLisa",
+        "fyp",
+        "news",
+        "ViralNews",
+        "EntertainmentNews",
+        "Romance",
+        "Billboard",
+        "LoveStory"
+      ],
+      "youtubeDescription": "She went viral for ‘Marry Lisa’ billboards. A year later, she’s in love.\nAmerican television personality Marry Lisa, who went viral for 'Marry Lisa' billboards, is now in a loving relationship one year later.\nReported via The Washington Post.\nFollow @qabid1 for fast daily world news.\n#MarryLisa #ViralNews #EntertainmentNews #Romance #Billboard #LoveStory #Trending #PopCulture #NewsShorts #QAB #shorts #viral",
+      "videoQueries": [
+        "Times Square billboard New York",
+        "celebrity red carpet smiling",
+        "smartphone viral video scroll",
+        "romantic park couple walking",
+        "Marry Lisa interview speech news",
+        "She went viral for Marry news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "American television personality Marry Lisa went viral nationwide after launching massive 'Marry Lisa' billboards.",
+          "layout": "full",
+          "videoQuery": "Times Square billboard New York",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of massive digital billboard in city center.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "One year after the massive public stunt, the famous star confirms she has finally found true love.",
+          "layout": "full",
+          "videoQuery": "celebrity red carpet smiling",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Television personality smiling brightly during a media event.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The unexpected romantic update has captured the attention of millions of fans across social media platforms.",
+          "layout": "full",
+          "videoQuery": "smartphone viral video scroll",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Marry Lisa",
+              "role": "American television personality",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LisaJoyner-byPhilipRomano.jpg/3840px-LisaJoyner-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Person scrolling through trending entertainment articles on phone.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5af2d12e8c",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Revanth Reddy announces Telangana Global Summit dates for June 2027",
+      "hookHeadline": "TELANGANA GLOBAL SUMMIT SET FOR JUNE 2027",
+      "viralTitle": "Telangana Chief Minister Revanth Reddy Announces 2027 Global Summit Dates #shorts",
+      "summary": "Telangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.",
+      "sourceName": "Telangana Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DbWRTSmZKazhiTG5RLUROb0hXYzBHRHNESGdya1ZFVzFrLW1oek9JazJLbXlTYUVtNXoyd3FJaDYxWU44ako4Yk5uUW4tcXhhYzNXbzFPWmg3TTc4cmJqTHNBTkdEeHE4VXc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:05:31 GMT",
+      "createdAt": "2026-12-07T17:16:43.821Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Revanth Reddy",
+          "canonicalTitle": "Revanth Reddy",
+          "role": "Chief Minister of Telangana (born 1969)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Telangana Global Summit",
+          "canonicalTitle": "C. V. Anand",
+          "role": "Indian police official",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Telangana",
+        "#RevanthReddy",
+        "#GlobalSummit",
+        "#TelanganaNews",
+        "#IndiaNews",
+        "#Politics",
+        "#Policy",
+        "#BusinessSummit",
+        "#Hyderabad",
+        "#2027",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Revanth Reddy",
+        "Telangana Global Summit",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "RevanthReddy",
+        "TelanganaGlobalSummit",
+        "TelanganaGlobal",
+        "Summit",
+        "Telangana",
+        "GlobalSummit",
+        "TelanganaNews"
+      ],
+      "youtubeDescription": "Revanth Reddy announces Telangana Global Summit dates for June 2027\nTelangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #RevanthReddy #GlobalSummit #TelanganaNews #IndiaNews #Politics #Policy #BusinessSummit #Hyderabad #2027 #shorts #viral",
+      "videoQueries": [
+        "Revanth Reddy press conference Hyderabad",
+        "Telangana Secretariat building exterior",
+        "Hyderabad cityscape aerial shot",
+        "Global Summit official logo announcement",
+        "Revanth Reddy interview speech news",
+        "Revanth Reddy announces Telangana Global news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Telangana Chief Minister Revanth Reddy officially announced the dates for the Telangana Global Summit.",
+          "layout": "full",
+          "videoQuery": "Revanth Reddy press conference Hyderabad",
+          "speakerName": "Revanth Reddy",
+          "speakerRole": "Chief Minister of Telangana",
+          "subjects": [
+            {
+              "name": "Revanth Reddy",
+              "role": "Chief Minister of Telangana (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Chief Minister Revanth Reddy speaking at a podium during an official press conference in Hyderabad.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The high-profile international business and policy event is officially scheduled to take place in June 2027.",
+          "layout": "full",
+          "videoQuery": "Telangana Secretariat building exterior",
+          "speakerName": "Revanth Reddy",
+          "speakerRole": "Chief Minister of Telangana",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior wide shot of the modern Telangana Secretariat government building in Hyderabad.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "State officials confirmed preparations are already underway to attract major global investors and industry leaders.",
+          "layout": "full",
+          "videoQuery": "Hyderabad cityscape aerial shot",
+          "speakerName": "Telangana Global Summit",
+          "speakerRole": "Indian police official",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Stunning aerial drone shot showcasing the modern high-rises and growing infrastructure of Hyderabad.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3e2c1666c5",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Warhammer 40,000: December Core Rules updates this week",
+      "hookHeadline": "WARHAMMER 40,000 DECEMBER CORE RULES UPDATES DROPPING THIS W",
+      "viralTitle": "Warhammer 40K December Rules Update Dropping This Week! #shorts",
+      "summary": "Games Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.",
+      "sourceName": "Warhammer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVlNhX1J1b1UtTExWZnRveS1GbzlocGg3NHlfY0p1Z29KOHBJZGJJY2pzek1ZdkFzeFBqR2Z1Vk1xTC1GNlRZTFR3R01nSFFGT21OYkRlTUVjVVVOWGRELXRaMTI0V3FLOTV5eFpzQmFrWDU2X25ON3FoZzNta2F4b21GeVZIR1d5dEE4eEVpMGdoWkVrZnJmejBMdVBkODRkWEQ5Z2RYc0k2SkFTV1JERE1KMkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:56:58 GMT",
+      "createdAt": "2026-12-07T17:16:46.114Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Warhammer",
+          "canonicalTitle": "Warhammer 40,000",
+          "role": "Miniature wargame",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Warhammer40k",
+        "#TabletopGaming",
+        "#Warhammer",
+        "#W40k",
+        "#Tabletop",
+        "#MiniaturePainting",
+        "#GamesWorkshop",
+        "#Wargaming",
+        "#News",
+        "#TechViral",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Warhammer",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "DecemberCore",
+        "Rules",
+        "fyp",
+        "Warhammer40k",
+        "TabletopGaming",
+        "W40k",
+        "Tabletop"
+      ],
+      "youtubeDescription": "Warhammer 40,000: December Core Rules updates this week\nGames Workshop is releasing crucial December core rules updates for Warhammer 40,000 this week.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer40k #TabletopGaming #Warhammer #W40k #Tabletop #MiniaturePainting #GamesWorkshop #Wargaming #News #TechViral #shorts #viral",
+      "videoQueries": [
+        "Warhammer miniatures tabletop gameplay",
+        "Warhammer 40k rulebook pages",
+        "miniature wargaming studio workspace",
+        "Warhammer interview speech news",
+        "Warhammer 000 December Core Rules news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Games Workshop confirmed the Warhammer forty thousand December core rules updates launch this week.",
+          "layout": "full",
+          "videoQuery": "Warhammer miniatures tabletop gameplay",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Warhammer miniatures on a detailed gaming table.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The incoming digital update brings essential balance tweaks and clarification adjustments for competitive play.",
+          "layout": "full",
+          "videoQuery": "Warhammer 40k rulebook pages",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Flipping through pages of the Warhammer rulebook.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Players can download the full document directly from the official Warhammer Community website immediately.",
+          "layout": "full",
+          "videoQuery": "miniature wargaming studio workspace",
+          "speakerName": "Warhammer Community",
+          "speakerRole": "Official Source",
+          "subjects": [
+            {
+              "name": "Warhammer",
+              "role": "Miniature wargame",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Keno_mini_wargame.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A painter working on a detailed Warhammer model.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_cd5c73b691",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+      "hookHeadline": "ONLINE PREDATOR DUBBED \"WHITE TIGER\" CONVICTED OF MURDER",
+      "viralTitle": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestre #shorts",
+      "summary": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+      "sourceName": "CBS News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeUF1UU8zdHhFLXdkTHNPV1VYclFvYlRDTThUWkVQRno1eUdXRXNoeV9OWFZhS0VLSjlfTHRvVXdWVU9ya3NMamVNRXdPb1FaUk1kbUtWdXFNUFI1N0FnenR4N05QQkh2MTVCOUFEVi1fSmFsWjJUM2QzYzRFRVFpdHU4dnlFSFJYQTVtZ1VPUXM0NGI0Q1ZCcUlpeEpvOUF0UjFzLWJIdDhZeU0?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:09:18 GMT",
+      "createdAt": "2026-12-07T17:17:29.098Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "White Tiger",
+          "canonicalTitle": "White tiger",
+          "role": "Tiger morph",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Online",
+          "canonicalTitle": "Online and offline",
+          "role": "Connected or disconnected state for equipment ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/O2_Wireless_Box_V.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#WhiteTiger",
+        "#Online",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "White Tiger",
+        "Online",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "WhiteTiger",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide\n\nReported via CBS News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #WhiteTiger #Online #fyp #news",
+      "videoQueries": [
+        "White Tiger interview speech news",
+        "Online predator dubbed White Tiger news clip",
+        "Online news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide.",
+          "layout": "full",
+          "speakerName": "White Tiger",
+          "speakerRole": "Tiger morph",
+          "subjects": [
+            {
+              "name": "White Tiger",
+              "role": "Tiger morph",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "White Tiger news footage",
+          "visualPrompt": "News broadcast footage for Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ],
   "history": [
-    {
-      "id": "wn_53c905a804",
-      "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/Ya7eO-Ku8dg",
-      "finishedAt": "2026-12-07T17:16:03.743Z"
-    },
-    {
-      "id": "wn_edba9bd95e",
-      "headline": "How I helped make a documentary about the history of arcades",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/cbrjqqtKZrg",
-      "finishedAt": "2026-12-07T17:04:30.326Z"
-    },
     {
       "id": "wn_0be72aa1d7",
       "headline": "Wrexham's Whiteman fears ease after positive scan",
@@ -3397,6 +3407,33 @@
       "finishedAt": "2026-12-07T16:20:42.912Z"
     },
     {
+      "id": "wn_8cdd5564b7",
+      "headline": "Global Summit: Police urge early start after Day 1 congestion",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/8q89077vVAk",
+      "finishedAt": "2026-12-07T17:05:13.860Z"
+    },
+    {
+      "id": "wn_b77510a796",
+      "headline": "Bath to play final two Prem home games at Reading",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/VFMj8apJ30I",
+      "finishedAt": "2026-12-07T17:05:07.729Z"
+    },
+    {
+      "id": "wn_edba9bd95e",
+      "headline": "How I helped make a documentary about the history of arcades",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/cbrjqqtKZrg",
+      "finishedAt": "2026-12-07T17:04:30.326Z"
+    },
+    {
       "id": "wn_919bf8ec4b",
       "headline": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies",
       "category": "politics",
@@ -3413,15 +3450,6 @@
       "status": "PUBLISHED",
       "youtubeUrl": "https://www.youtube.com/shorts/FIs2k7C9Fhc",
       "finishedAt": "2026-12-07T17:01:56.823Z"
-    },
-    {
-      "id": "wn_b77510a796",
-      "headline": "Bath to play final two Prem home games at Reading",
-      "category": "sports",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/7nWFKec6Yhg",
-      "finishedAt": "2026-12-07T17:02:07.209Z"
     },
     {
       "id": "wn_6c38cccb79",
@@ -3442,13 +3470,13 @@
       "finishedAt": "2026-12-07T17:00:17.580Z"
     },
     {
-      "id": "wn_8cdd5564b7",
-      "headline": "Global Summit: Police urge early start after Day 1 congestion",
-      "category": "politics",
+      "id": "wn_53c905a804",
+      "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
+      "category": "world",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/8q89077vVAk",
-      "finishedAt": "2026-12-07T17:05:13.860Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/Ya7eO-Ku8dg",
+      "finishedAt": "2026-12-07T17:16:03.743Z"
     }
   ]
 }
