@@ -232,5 +232,31 @@
     "title": "a",
     "youtubeUrl": "https://www.youtube.com/shorts/pC4l4PruDME",
     "processedAt": "2026-12-07T17:24:18.473Z"
+  },
+  {
+    "clipId": "twitch:IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "projectId": "2026-12-07_tota-vs-ishowspeed_928f",
+    "status": "PUBLISHED",
+    "streamerName": "Tota vs IShowSpeed",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "videoId": "2940111158",
+    "vodOffset": 7680,
+    "titleKey": "tota::outside",
+    "title": "outside",
+    "youtubeUrl": "https://www.youtube.com/shorts/6ohyDZcLhvU",
+    "processedAt": "2026-12-07T17:26:52.434Z"
+  },
+  {
+    "clipId": "twitch:FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8",
+    "projectId": "2026-12-07_tota-vs-ishowspeed_928f",
+    "status": "PUBLISHED",
+    "streamerName": "IShowSpeed",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8",
+    "videoId": "2916135200",
+    "vodOffset": 2541,
+    "titleKey": "ishowspeed::ishowspeed-joins-dance-battle-with-yn-spider-man-wins-does-backflip-at-end",
+    "title": "Ishowspeed Joins a Dance Battle with YN Spider-Man and Wins!!! (DOES A BACKFLIP AT THE END)",
+    "youtubeUrl": "https://www.youtube.com/shorts/6ohyDZcLhvU",
+    "processedAt": "2026-12-07T17:26:52.434Z"
   }
 ]
