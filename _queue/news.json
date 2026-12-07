@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:05:28.765Z",
+  "updatedAt": "2026-12-07T13:15:12.925Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -29,31 +29,23 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "fyp",
-        "news",
         "ChicagoMed",
         "MarlyneBarrett",
         "TVNews",
         "CelebrityTribute",
         "BehindTheScenes",
-        "WorldNews"
+        "WorldNews",
+        "Inspiring",
+        "TrendingNews",
+        "QAB",
+        "Shorts",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "marlyne barrett chicago med tribute\nChicago Med star Marlyne Barrett is honored in a deeply moving tribute that resonated with co-stars and fans worldwide.\nReported via Google Trends US.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#ChicagoMed #MarlyneBarrett #TVNews #CelebrityTribute #BehindTheScenes #WorldNews #Inspiring #TrendingNews #QAB #Shorts #shorts #viral",
+      "youtubeDescription": "marlyne barrett chicago med tribute\n\nChicago Med star Marlyne Barrett is honored in a deeply moving tribute that resonated with co-stars and fans worldwide.\n\n#ChicagoMed #MarlyneBarrett #TVNews #CelebrityTribute #BehindTheScenes #WorldNews #Inspiring #TrendingNews #QAB #Shorts #shorts #viral",
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "An emotional tribute on set just brought the cast of Chicago Med to tears.",
           "highlightStat": "Emotional Tribute",
           "subjects": [],
@@ -63,7 +55,7 @@
           "sfx": "whoosh"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Beloved star Marlyne Barrett received a powerful wall of love from co-stars and fans alike.",
           "highlightStat": "Marlyne Barrett",
           "subjects": [],
@@ -73,7 +65,7 @@
           "sfx": "pop"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "Her courageous journey on and off screen continues to deeply inspire millions of fans worldwide.",
           "highlightStat": "Deeply Inspiring",
           "subjects": [],
@@ -83,7 +75,7 @@
           "sfx": "whoosh"
         },
         {
-          "id": 4,
+          "id": "beat-4",
           "text": "This unforgettable moment reminds us all of the strength found in real human connection.",
           "highlightStat": "Human Connection",
           "subjects": [],
@@ -94,8 +86,10 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T13:15:12.310Z"
     },
     {
       "id": "wn_5b3452510b",
