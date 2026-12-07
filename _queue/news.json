@@ -1,6 +1,69 @@
 {
-  "updatedAt": "2026-12-07T20:14:28.502Z",
+  "updatedAt": "2026-12-07T20:14:41.417Z",
   "stories": [
+    {
+      "id": "wn_38e7508b0c",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams",
+      "hookHeadline": "REMA’S ‘CALM DOWN’ BECOMES FIRST AFRICAN SONG TO REACH 2",
+      "viralTitle": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams #shorts",
+      "summary": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams",
+      "sourceName": "Blueprint Newspapers",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS09Wb19tWWFnNGtQZlotOTlDLWwtWmdmWVl2bHBrVFRJV2huT0JlaUtDZFB1ZjA1SzA4VW9xazBxVEw1b3dIZWwwMWxZWGxaanZ5bXJRdjA4Nm40aEdwa3d1WFBwdFoyVU5GZ0hURUxmZ2h0VktiZy1XMmwxU2lvTEZuMC0ycEFKaE11OTd3ajJfX3lMSk1oeFhIWHAzUHJf?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 18:43:34 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.603Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#CalmDown",
+        "#Rema",
+        "#Calm",
+        "#Down"
+      ],
+      "youtubeDescription": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams\n\nRema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #CalmDown #Rema #Calm #Down",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams.",
+          "speakerName": "",
+          "speakerRole": "Blueprint Newspapers",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "CalmDown",
+        "Rema",
+        "Calm",
+        "Down"
+      ],
+      "updatedAt": "2026-12-07T20:14:40.677Z"
+    },
     {
       "id": "wn_0621212ba5",
       "category": "genz",
@@ -481,52 +544,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_38e7508b0c",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams",
-      "hookHeadline": "REMA’S ‘CALM DOWN’ BECOMES FIRST AFRICAN SONG TO REACH 2",
-      "viralTitle": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams #shorts",
-      "summary": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams",
-      "sourceName": "Blueprint Newspapers",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS09Wb19tWWFnNGtQZlotOTlDLWwtWmdmWVl2bHBrVFRJV2huT0JlaUtDZFB1ZjA1SzA4VW9xazBxVEw1b3dIZWwwMWxZWGxaanZ5bXJRdjA4Nm40aEdwa3d1WFBwdFoyVU5GZ0hURUxmZ2h0VktiZy1XMmwxU2lvTEZuMC0ycEFKaE11OTd3ajJfX3lMSk1oeFhIWHAzUHJf?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 18:43:34 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.603Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#CalmDown",
-        "#Rema",
-        "#Calm",
-        "#Down"
-      ],
-      "youtubeDescription": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams\n\nReported via Blueprint Newspapers.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #CalmDown #Rema #Calm #Down",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams.",
-          "speakerName": "",
-          "speakerRole": "Blueprint Newspapers",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
