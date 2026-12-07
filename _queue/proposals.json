@@ -120,7 +120,7 @@
   {
     "id": "prop_mxci6jco_8d62",
     "createdAt": "2026-12-06T23:59:19.416Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "news",
     "streamerName": "Kai Cenat",
     "secondaryStreamerName": null,
@@ -229,7 +229,9 @@
       "template": "split",
       "needsMusic": false,
       "youtubeDescription": "Twitch star Kai Cenat teases a massive upcoming announcement that he claims will benefit the entire streaming community and marks his greatest achievement.\n\nSource: The Times of India\nClips: @KAICENAT, @KAICENAT\n\n#KaiCenat #Twitch #Streaming #News #QAB #Shorts"
-    }
+    },
+    "publishedAt": "2026-12-07T00:25:58.027Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/ZgL4R7h5RgY"
   },
   {
     "id": "prop_mxcicsbr_3cee",

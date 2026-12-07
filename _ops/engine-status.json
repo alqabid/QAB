@@ -1,5 +1,5 @@
 {
-  "state": "healed_retrying",
+  "state": "healthy",
   "action": "publish-proposal",
   "proposalId": "prop_mxci6jco_8d62",
   "runNumber": 110,
@@ -7,7 +7,7 @@
   "attempt": 1,
   "maxAttempts": 2,
   "category": "code_bug",
-  "errorSummary": "SymbolicateableError: A delayRender() \"Fetching http://localhost:3000/proxy?src=http%3A%2F%2Flocalhost%3A3000%2Fpublic%2Fwork%2F2026-12-07_kai-cenat_kai-cenat-teases-unheard%2Fsource.mp4&time=0.16666666666666666&transparent=false&toneMapped",
+  "errorSummary": "",
   "diagnosis": "renderShortProject and renderShortThumbnail were executed concurrently via Promise.all, causing renderShortProject to delete the staged public media directory (public/work/<projectId>) upon completion while renderShortThumbnail was still rendering. This resulted in 404 errors fetching source video assets and a Remotion delayRender timeout.",
   "fixSummary": "Execute renderShortProject and renderShortThumbnail sequentially in autopilot.mjs and remove premature publicStageDir deletion inside renderShortProject.",
   "userActionRequired": "",
@@ -15,6 +15,6 @@
     "automation/scripts/render-short.mjs",
     "automation/scripts/autopilot.mjs"
   ],
-  "commitSha": "",
-  "updatedAt": "2026-12-07T00:18:33.379Z"
+  "commitSha": "099adba",
+  "updatedAt": "2026-12-07T00:25:58.030Z"
 }
