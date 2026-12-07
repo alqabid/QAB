@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:16:26.057Z",
+  "updatedAt": "2026-12-07T13:16:29.963Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -1625,7 +1625,7 @@
         "#NewYork",
         "#fyp"
       ],
-      "youtubeDescription": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green\n\nHow CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green New York Post\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HowCyberKnife #NewYork #fyp",
+      "youtubeDescription": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green\n\nReported via New York Post.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HowCyberKnife #NewYork #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -1673,23 +1673,8 @@
           "sfx": "pop"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "HowCyberKnife",
-        "NewYork",
-        "fyp"
-      ],
-      "updatedAt": "2026-12-07T13:16:25.318Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_fcbdd2c29a",
@@ -1818,7 +1803,7 @@
         "#Sources",
         "#Petrino"
       ],
-      "youtubeDescription": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach\n\nReported via ESPN Top News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #BobbyPetrino #ESPNPete #Sources #Petrino",
+      "youtubeDescription": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach\n\nUTEP is targeting Bobby Petrino to be its next football coach, sources told ESPN's Pete Thamel on Sunday night.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #BobbyPetrino #ESPNPete #Sources #Petrino",
       "beats": [
         {
           "id": "beat-1",
@@ -1866,8 +1851,24 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "BobbyPetrino",
+        "ESPNPete",
+        "Sources",
+        "Petrino"
+      ],
+      "updatedAt": "2026-12-07T13:16:29.475Z"
     },
     {
       "id": "wn_e40fa2bb6f",
@@ -1967,7 +1968,7 @@
         "#ManhattanPied",
         "#Bold"
       ],
-      "youtubeDescription": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre\n\nReported via The New York Times.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #BoldColors #LacqueredWalls #ManhattanPied #Bold",
+      "youtubeDescription": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre\n\nBold Colors and Lacquered Walls in a Manhattan Pied-à-Terre The New York Times\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #BoldColors #LacqueredWalls #ManhattanPied #Bold",
       "beats": [
         {
           "id": "beat-1",
@@ -2020,8 +2021,24 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "BoldColors",
+        "LacqueredWalls",
+        "ManhattanPied",
+        "Bold"
+      ],
+      "updatedAt": "2026-12-07T13:16:27.342Z"
     }
   ]
 }
