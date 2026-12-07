@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:00:18.909Z",
+  "updatedAt": "2026-12-07T13:03:29.542Z",
   "stories": [
     {
       "id": "wn_742e0fdd7c",
@@ -972,6 +972,703 @@
         "Fortnite"
       ],
       "updatedAt": "2026-12-07T13:00:16.783Z"
+    },
+    {
+      "id": "wn_5b9fb9d4c1",
+      "category": "sports",
+      "headline": "Man Utd blame Premier League for Yoro injury",
+      "hookHeadline": "MAN UTD BLAME PREMIER LEAGUE FOR YORO INJURY",
+      "viralTitle": "Man Utd blame Premier League for Yoro injury #shorts",
+      "summary": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cw5y1vjy4r52o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 12:55:40 GMT",
+      "createdAt": "2026-12-07T13:03:29.002Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc4c/live/e8495120-f23a-11f1-99a1-253766e7ad8b.jpg",
+      "subjects": [
+        {
+          "name": "Man Utd",
+          "role": "Association football club in England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Premier League",
+          "role": "English association football league",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/330px-Premier_League_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#ManUtd",
+        "#PremierLeague",
+        "#ManchesterUnited",
+        "#Premier"
+      ],
+      "youtubeDescription": "Man Utd blame Premier League for Yoro injury\n\nReported via BBC Sport.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManUtd #PremierLeague #ManchesterUnited #Premier",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Man Utd blame Premier League for Yoro injury.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Man Utd",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
+          "highlightStat": "MAN UTD",
+          "subjects": [
+            {
+              "name": "Man Utd",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Premier League",
+              "role": "English association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/330px-Premier_League_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Man Utd",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f82916849e",
+      "category": "entertainment",
+      "headline": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’",
+      "hookHeadline": "GOLDEN GLOBES NOMINATION 2027 HOPEFULS INCLUDE ‘THE ODYS",
+      "viralTitle": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three #shorts",
+      "summary": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’ NBC News Cara Delevingne and Mike Colter to Present Nominees in All Categories for the 84th Annual Golden Globes Golden Globes See the Golden Globes 2027 nominations (updating live) CNN Final Gold",
+      "sourceName": "NBC News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObURzRTFtTTE0N1RYZl9xUVNhQVNxMVltUzVrMjFoRXdvdFU0dTFENkxOOXdYbExlN1cwMlRzMjJNbVpSejVaejdmY3BfNm5BOTRPNkM5MGxZaUFjSGdzaVBoYXhfc0dFZWl6c0pYMUtEVWhYUFB0emZMcnVaUHRWd0Q3cUhPMXQ1c0Voc21FR1lIeGJpcDNZLVZzbkJGeFVTZWprb1JPb1RYRUZsbnBDVXZZUjVYZw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 11:00:40 GMT",
+      "createdAt": "2026-12-07T13:03:28.766Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Golden Globes",
+          "role": "Annual awards for film and TV productions",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "The Odyssey",
+          "role": "Epic poem attributed to Homer",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/330px-Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GoldenGlobes",
+        "#TheOdyssey",
+        "#PartThree",
+        "#Golden"
+      ],
+      "youtubeDescription": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’\n\nReported via NBC News.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GoldenGlobes #TheOdyssey #PartThree #Golden",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Golden Globes",
+              "role": "Annual awards for film and TV productions",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’ NBC News Cara Delevingne and Mike Colter to Present Nominees in All Categories for the 84th Annual Golden Globes Golden Globes See the Golden Globes 2027 nominations (updating live) CNN Final Gold",
+          "highlightStat": "GOLDEN GLOBES",
+          "subjects": [
+            {
+              "name": "Golden Globes",
+              "role": "Annual awards for film and TV productions",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "The Odyssey",
+              "role": "Epic poem attributed to Homer",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/330px-Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Golden Globes",
+              "role": "Annual awards for film and TV productions",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9337225284",
+      "category": "politics",
+      "headline": "Peer calls for Hillsborough Law's duty of candour to cover MPs and Lords",
+      "hookHeadline": "PEER CALLS FOR HILLSBOROUGH LAW'S DUTY OF CANDOUR TO COV",
+      "viralTitle": "Peer calls for Hillsborough Law's duty of candour to cover MPs and Lords #shorts",
+      "summary": "The Public Office (Accountability) Bill aims to prevent cover-ups after the Hillsborough disaster.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwe854ze5pgmo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 12:58:01 GMT",
+      "createdAt": "2026-12-07T13:03:28.912Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1fe3/live/90e60d20-f22a-11f1-9783-c7064e7ae82a.png",
+      "subjects": [
+        {
+          "name": "Hillsborough Law",
+          "role": "Proposed British legislation for a duty of c",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg/330px-Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lords The Public",
+          "role": "Upper house of the UK Parliament",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg/330px-House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#HillsboroughLaw",
+        "#LordsThe",
+        "#Peer",
+        "#Hillsborough"
+      ],
+      "youtubeDescription": "Peer calls for Hillsborough Law's duty of candour to cover MPs and Lords\n\nReported via BBC Politics.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #HillsboroughLaw #LordsThe #Peer #Hillsborough",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Peer calls for Hillsborough Law's duty of candour to cover MPs and Lords.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Hillsborough Law",
+              "role": "Proposed British legislation for a duty of c",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg/330px-Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The Public Office (Accountability) Bill aims to prevent cover-ups after the Hillsborough disaster.",
+          "highlightStat": "HILLSBOROUGH LAW",
+          "subjects": [
+            {
+              "name": "Hillsborough Law",
+              "role": "Proposed British legislation for a duty of c",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg/330px-Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Lords The Public",
+              "role": "Upper house of the UK Parliament",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg/330px-House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Hillsborough Law",
+              "role": "Proposed British legislation for a duty of c",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg/330px-Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_210ee427da",
+      "category": "tech",
+      "headline": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green",
+      "hookHeadline": "HOW CYBERKNIFE HELPED A PRO GOLFER FIGHT PROSTATE CANCER",
+      "viralTitle": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on  #shorts",
+      "summary": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green New York Post",
+      "sourceName": "New York Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX2tuQzBVUlhCZDk3UkQ4cWt4bUxab2w5S09peFlmczd3dkpVZ3FwZ1JVdndINlM2YkFUVm1ObWQ3aGZzSGM5LUpqaTdpT0tWVjJCNExUYXB0aDR5aWUyNWozaEppcUVWN3VnY1RuYThrN0hkeGhDZHlxYjFicFZPWHFqX2ZLaGJRSEVPa2Rua2NoRUZlY0ZTSzRPczZSV1dqbVNV?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 11:00:00 GMT",
+      "createdAt": "2026-12-07T13:03:28.934Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "New York Post",
+          "role": "American conservative newspaper",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#HowCyberKnife",
+        "#NewYork",
+        "#fyp"
+      ],
+      "youtubeDescription": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green\n\nReported via New York Post.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HowCyberKnife #NewYork #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "New York Post",
+              "role": "American conservative newspaper",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green New York Post",
+          "highlightStat": "NEW YORK POST",
+          "subjects": [
+            {
+              "name": "New York Post",
+              "role": "American conservative newspaper",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "New York Post",
+              "role": "American conservative newspaper",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_fcbdd2c29a",
+      "category": "world",
+      "headline": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+      "hookHeadline": "EISENKOT IN TALKS TO BROADEN COALITION AHEAD OF VOTE THA",
+      "viralTitle": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu a #shorts",
+      "summary": "Gadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 12:48:42 GMT",
+      "createdAt": "2026-12-07T13:03:28.786Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/60fc/live/5bc5e9e0-f23d-11f1-9dd6-fbf6818d6ef3.jpg",
+      "subjects": [
+        {
+          "name": "Israel PM Gadi",
+          "role": "Israeli general and politician (born 1960)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Benjamin Netanyahu",
+          "role": "Prime Minister of Israel (1996–1999; 2009–20",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/330px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#IsraelPM",
+        "#BenjaminNetanyahu",
+        "#Eisenkot",
+        "#Netanyahu"
+      ],
+      "youtubeDescription": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM\n\nReported via BBC World.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelPM #BenjaminNetanyahu #Eisenkot #Netanyahu",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Israel PM Gadi",
+              "role": "Israeli general and politician (born 1960)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Gadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.",
+          "highlightStat": "ISRAEL PM GADI",
+          "subjects": [
+            {
+              "name": "Israel PM Gadi",
+              "role": "Israeli general and politician (born 1960)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Benjamin Netanyahu",
+              "role": "Prime Minister of Israel (1996–1999; 2009–20",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/330px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Israel PM Gadi",
+              "role": "Israeli general and politician (born 1960)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_26190a4412",
+      "category": "sports",
+      "headline": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach",
+      "hookHeadline": "SOURCES: PETRINO NEARING DEAL TO LEAVE UNC, TAKE OVER AS",
+      "viralTitle": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach #shorts",
+      "summary": "UTEP is targeting Bobby Petrino to be its next football coach, sources told ESPN's Pete Thamel on Sunday night.",
+      "sourceName": "ESPN Top News",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50711312/sources-utep-targeting-bobby-petrino-next-coach",
+      "pubDate": "Mon, 7 Dec 2026 07:48:11 EST",
+      "createdAt": "2026-12-07T13:03:28.816Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arkansas_Coach_Bobby_Petrino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Bobby Petrino",
+          "role": "American football player and coach (born 196",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arkansas_Coach_Bobby_Petrino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#BobbyPetrino",
+        "#ESPNPete",
+        "#Sources",
+        "#Petrino"
+      ],
+      "youtubeDescription": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach\n\nReported via ESPN Top News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #BobbyPetrino #ESPNPete #Sources #Petrino",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Bobby Petrino",
+              "role": "American football player and coach (born 196",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arkansas_Coach_Bobby_Petrino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "UTEP is targeting Bobby Petrino to be its next football coach, sources told ESPN's Pete Thamel on Sunday night.",
+          "highlightStat": "BOBBY PETRINO",
+          "subjects": [
+            {
+              "name": "Bobby Petrino",
+              "role": "American football player and coach (born 196",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arkansas_Coach_Bobby_Petrino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Bobby Petrino",
+              "role": "American football player and coach (born 196",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arkansas_Coach_Bobby_Petrino.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e40fa2bb6f",
+      "category": "politics",
+      "headline": "Solomon Financial signs US partnership covering more than 150 Canadian advisors",
+      "hookHeadline": "SOLOMON FINANCIAL SIGNS US PARTNERSHIP COVERING MORE THA",
+      "viralTitle": "Solomon Financial signs US partnership covering more than 150 Canadian advisors #shorts",
+      "summary": "Solomon Financial signs US partnership covering more than 150 Canadian advisors Wealth Professional",
+      "sourceName": "Wealth Professional",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVmUyZWI2SnFwMmJwX0xKVnF3NWk1em1vZ1ZqVXN5dkk5Z1hTV0ZFUUYtNzl4a21aOTJJZXROR1poWjh5R0k0cGNwcGlwRlVadnFpVnFKZVZkeFBxS1cwRlNjYzJQb290MU9HM1I5U01oNGZCZXFHWGdPTHYtU3pZaWxFa2FtYjhLcTkwTHBNYjlNc2k0cTZUZnZ3U3pTUS1WTnlrMmFRN29VOW1ic3lyLXFPakxRTV9yaUY5bURvYTVtdTFpTk5vQm9SMUo0SGJZaHpzMWN3?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:49:22 GMT",
+      "createdAt": "2026-12-07T13:03:28.895Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#SolomonFinancial",
+        "#WealthProfessional",
+        "#Solomon",
+        "#Financial"
+      ],
+      "youtubeDescription": "Solomon Financial signs US partnership covering more than 150 Canadian advisors\n\nReported via Wealth Professional.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #SolomonFinancial #WealthProfessional #Solomon #Financial",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Solomon Financial signs US partnership covering more than 150 Canadian advisors.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Solomon Financial signs US partnership covering more than 150 Canadian advisors Wealth Professional",
+          "highlightStat": "WORLD REACTION",
+          "subjects": [],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8d760462aa",
+      "category": "tech",
+      "headline": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre",
+      "hookHeadline": "BOLD COLORS AND LACQUERED WALLS IN A MANHATTAN PIED-À-TE",
+      "viralTitle": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre #shorts",
+      "summary": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTFExVkNXOW1yWHJ5UmRldlVZVTFLSG9jdGIxampFZW5PZ0tDUUFxRFJ1NXY5QlJYYmFMeXA4VGhpQ1U4ekZFUjNiMWlScnZqUHFTcW9Ed3A1SFBMaXh2T0JmQlVzR1RQYXpXcjRGV3ZyVmdyR1U5NEFzRUhnSUFzOWR5Z1dKQTVXVmJOdXFnelBlSUJ2NWxOa21DLVBmRDN6SWctS1ln?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 10:02:46 GMT",
+      "createdAt": "2026-12-07T13:03:28.747Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg/330px-Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Bold Colors",
+          "role": "Family of pale colors",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg/330px-Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lacquered Walls",
+          "role": "Primary New York City residence of Trump fam",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/President_Donald_J._Trump_and_Japanese_Prime_Minister_Abe_Shinzo_%2844834623812%29.jpg/330px-President_Donald_J._Trump_and_Japanese_Prime_Minister_Abe_Shinzo_%2844834623812%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#BoldColors",
+        "#LacqueredWalls",
+        "#ManhattanPied",
+        "#Bold"
+      ],
+      "youtubeDescription": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre\n\nReported via The New York Times.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #BoldColors #LacqueredWalls #ManhattanPied #Bold",
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre.",
+          "highlightStat": "BREAKING UPDATE",
+          "subjects": [
+            {
+              "name": "Bold Colors",
+              "role": "Family of pale colors",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg/330px-Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Bold Colors and Lacquered Walls in a Manhattan Pied-à-Terre The New York Times",
+          "highlightStat": "BOLD COLORS",
+          "subjects": [
+            {
+              "name": "Bold Colors",
+              "role": "Family of pale colors",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg/330px-Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Lacquered Walls",
+              "role": "Primary New York City residence of Trump fam",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/President_Donald_J._Trump_and_Japanese_Prime_Minister_Abe_Shinzo_%2844834623812%29.jpg/330px-President_Donald_J._Trump_and_Japanese_Prime_Minister_Abe_Shinzo_%2844834623812%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "zoom-in",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "beat-3",
+          "text": "Everyone is watching how this story unfolds next.",
+          "highlightStat": "DEVELOPING STORY",
+          "subjects": [
+            {
+              "name": "Bold Colors",
+              "role": "Family of pale colors",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg/330px-Nursery_Collection_Pastel_Overlays_2013_%289762631613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "motion": "pan-left",
+          "transition": "none",
+          "sfx": "pop"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ]
 }
