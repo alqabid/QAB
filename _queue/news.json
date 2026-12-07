@@ -1,147 +1,6 @@
 {
-  "updatedAt": "2026-12-07T19:10:14.218Z",
+  "updatedAt": "2026-12-07T19:43:50.340Z",
   "stories": [
-    {
-      "id": "wn_761e074d9f",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record",
-      "hookHeadline": "MICHAEL JACKSON'S THRILLER JACKET SELLS FOR RECORD $13.3 MIL",
-      "viralTitle": "Michael Jackson's Thriller Jacket Sells For $13.3 Million! #shorts",
-      "summary": "Michael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.",
-      "sourceName": "CNN",
-      "sourceUrl": "https://www.cnn.com/2026/12/07/style/michael-jackson-thriller-jacket-auction-intl-scli",
-      "pubDate": "Mon, 7 Dec 2026 10:00:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:51:43.926Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTazrNnWqc_eDCEvelI7w0BIzHUCvKWtL-vPFh_WcM8okCRFvkGlJG2MwNYoAM",
-      "subjects": [
-        {
-          "name": "Michael Jackson",
-          "canonicalTitle": "Michael Jackson",
-          "role": "American singer and songwriter (1958–2009)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Thriller",
-          "canonicalTitle": "Thriller (album)",
-          "role": "1982 studio album by Michael Jackson",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#MichaelJackson",
-        "#Thriller",
-        "#MusicHistory",
-        "#AuctionRecord",
-        "#PopMusic",
-        "#CelebrityNews",
-        "#MusicNews",
-        "#IconicStyle",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "MichaelJackson",
-        "Thriller",
-        "MusicHistory",
-        "AuctionRecord",
-        "PopMusic",
-        "CelebrityNews",
-        "MusicNews",
-        "IconicStyle",
-        "QAB",
-        "shorts",
-        "viral",
-        "trending"
-      ],
-      "youtubeDescription": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record\n\nMichael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.\n\n#MichaelJackson #Thriller #MusicHistory #AuctionRecord #PopMusic #CelebrityNews #MusicNews #IconicStyle #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Michael Jackson Thriller jacket auction",
-        "iconic music memorabilia auction sales",
-        "Michael Jackson Thriller album era",
-        "Michael Jackson interview speech news",
-        "Michael Jackson iconic Thriller jacket news clip",
-        "Thriller news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Michael Jackson's iconic Thriller jacket has sold for a staggering thirteen point three million dollars.",
-          "layout": "full",
-          "videoQuery": "Michael Jackson Thriller jacket auction",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Michael Jackson",
-              "role": "American singer and songwriter (1958–2009)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Thriller",
-              "role": "1982 studio album by Michael Jackson",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up shot of iconic red and black leather jacket similar to Michael Jackson Thriller style displayed at auction.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive sale completely smashes previous auction records for the late American singer and songwriter's memorabilia.",
-          "layout": "full",
-          "videoQuery": "iconic music memorabilia auction sales",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Michael Jackson",
-              "role": "American singer and songwriter (1958–2009)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Auction room atmosphere with bidders and high-value memorabilia display screens.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The legendary outerwear piece stems from his landmark nineteen eighty-two studio album release.",
-          "layout": "full",
-          "videoQuery": "Michael Jackson Thriller album era",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Michael Jackson",
-              "role": "American singer and songwriter (1958–2009)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Thriller",
-              "role": "1982 studio album by Michael Jackson",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Vintage footage montage of Michael Jackson performing during the era of his landmark 1982 studio album.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T19:08:49.090Z"
-    },
     {
       "id": "wn_9d15e5fb06",
       "category": "sports",
@@ -1474,130 +1333,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2cdb777e95",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Wahpeton High School ranks in top 10% of state schools",
-      "hookHeadline": "WAHPETON HIGH SCHOOL CRACKS NORTH DAKOTA TOP TEN PERCENT",
-      "viralTitle": "Wahpeton High School Ranks In State Top 10% #shorts",
-      "summary": "Wahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.",
-      "sourceName": "Wahpeton Daily News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQzNWVnJ5b044LXdUQUJfTEpTQzlpZ3U4SEtLalBramZzRjlNYVhPVVQwWVJQcGxYOHJWaWVTSC1scW5MUk1QQ2ZVXzR2RUtKak1ibDQ4bUNkN3NPRTlfWGNpejJtazFNUUxMR1JFMVZpZzVxbjB1Q2h4cXZyRlZXdlV0aFFYZGQyRnZtMEU4dHpUQzFHSTg4NG45bk1pa3M?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:33:57 GMT",
-      "createdAt": "2026-12-07T17:38:04.210Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Wahpeton High School",
-          "canonicalTitle": "Wahpeton, North Dakota",
-          "role": "City in North Dakota, United States",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#WahpetonHighSchool",
-        "#NorthDakota",
-        "#SchoolRanking",
-        "#EducationNews",
-        "#TopSchools",
-        "#Wahpeton",
-        "#HighSchool",
-        "#StudentSuccess",
-        "#NDNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "WahpetonHighSchool",
-        "NorthDakota",
-        "SchoolRanking",
-        "EducationNews",
-        "TopSchools",
-        "Wahpeton",
-        "HighSchool",
-        "StudentSuccess",
-        "NDNews",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Wahpeton High School ranks in top 10% of state schools\n\nWahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.\n\n#WahpetonHighSchool #NorthDakota #SchoolRanking #EducationNews #TopSchools #Wahpeton #HighSchool #StudentSuccess #NDNews #QAB #shorts #viral",
-      "videoQueries": [
-        "Wahpeton High School exterior building North Dakota",
-        "students walking hallways Wahpeton High School",
-        "classroom learning environment Wahpeton North Dakota",
-        "school achievement celebration North Dakota",
-        "Wahpeton High School interview speech news",
-        "Wahpeton High School ranks top news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Wahpeton High School officially ranks in the top ten percent of all schools across North Dakota.",
-          "layout": "full",
-          "videoQuery": "Wahpeton High School exterior building North Dakota",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide exterior shot of Wahpeton High School in North Dakota during daytime.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The latest state data highlights exceptional academic performance and student achievement within the Wahpeton district.",
-          "layout": "full",
-          "videoQuery": "students walking hallways Wahpeton High School",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Students walking through the bright hallways of Wahpeton High School between classes.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Local educators credit this major milestone to the relentless hard work of students, teachers, and staff.",
-          "layout": "full",
-          "videoQuery": "classroom learning environment Wahpeton North Dakota",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Wahpeton High School",
-              "role": "City in North Dakota, United States",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Wahpeton_North_Dakota.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Teacher interacting with attentive students inside a modern Wahpeton classroom.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T18:45:10.262Z"
     },
     {
       "id": "wn_95f3471854",
@@ -3909,247 +3644,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_166cc51f78",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rap: Jahmyr Gibbs will undergo tests on ankle",
-      "hookHeadline": "JAHMYR GIBBS UNDERGOES ANKLE TESTS",
-      "viralTitle": "Jahmyr Gibbs Undergoes Urgent Ankle Medical Tests #shorts",
-      "summary": "Detroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.",
-      "sourceName": "NBC Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVmNSb0h5WXpMT0FfZEl1YXNsNjdyWllEWU1TaDZTc2h0UzVoZ0RVS3N4a3dCR1hWSDFScmIxc01sY2R3M0Z6Q2xPRm52REUzVXlrV09rUk5vVGtodGU2WlQ5SnAyekRCZk9PMi00ZmgzZVF5SnJGQ0p2WnhnNnBib05TR1h5Uy1sWjBRNjZJbVFYQUEtTmdENS1EOWItdjk4OUVhOWlRNjdHME1oeWU4?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:35:51 GMT",
-      "createdAt": "2026-12-07T17:55:44.323Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Jahmyr Gibbs",
-          "canonicalTitle": "Jahmyr Gibbs",
-          "role": "American football player (born 2002)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Rap",
-          "canonicalTitle": "Rapping",
-          "role": "Type of musical delivery involving rhythmic sp",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/50_cent_en_concierto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JahmyrGibbs",
-        "#NFL",
-        "#DetroitLions",
-        "#FootballNews",
-        "#SportsNews",
-        "#InjuryUpdate",
-        "#NFLUpdate",
-        "#NBCSports",
-        "#Football",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "JahmyrGibbs",
-        "NFL",
-        "DetroitLions",
-        "FootballNews",
-        "SportsNews",
-        "InjuryUpdate",
-        "NFLUpdate",
-        "NBCSports",
-        "Football",
-        "shorts",
-        "viral",
-        "trending"
-      ],
-      "youtubeDescription": "Rap: Jahmyr Gibbs will undergo tests on ankle\n\nDetroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.\n\n#JahmyrGibbs #NFL #DetroitLions #FootballNews #SportsNews #InjuryUpdate #NFLUpdate #NBCSports #Football #shorts #viral #trending",
-      "videoQueries": [
-        "Jahmyr Gibbs running back action",
-        "Detroit Lions practice facility",
-        "NFL player medical test",
-        "Jahmyr Gibbs football training field",
-        "Jahmyr Gibbs interview speech news",
-        "Rap Jahmyr Gibbs will undergo news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Detroit Lions running back Jahmyr Gibbs is set to undergo crucial medical tests on his ankle.",
-          "layout": "full",
-          "videoQuery": "Jahmyr Gibbs running back action",
-          "speakerName": "QAB News Desk",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jahmyr Gibbs",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Action shot of Jahmyr Gibbs playing American football on the field.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "According to NBC Sports reports, team medical staff are evaluating the severity of the joint issue.",
-          "layout": "full",
-          "videoQuery": "Detroit Lions practice facility",
-          "speakerName": "QAB News Desk",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jahmyr Gibbs",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Exterior view of the Detroit Lions training facility.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Coaches are awaiting the final scan results before making any decisions on his upcoming game availability.",
-          "layout": "full",
-          "videoQuery": "NFL player medical test",
-          "speakerName": "QAB News Desk",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jahmyr Gibbs",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/JahmyrGibbs_%28cropped%29.jpg/1920px-JahmyrGibbs_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Medical staff reviewing sports injury scans in a training room.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T18:44:25.631Z"
-    },
-    {
-      "id": "wn_cb7e9a3041",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Cardi B Honored With Variety's Global Innovator Award",
-      "hookHeadline": "CARDI B HONORED WITH VARIETY'S GLOBAL INNOVATOR AWARD",
-      "viralTitle": "Cardi B Accepts Variety's Global Innovator Award #shorts",
-      "summary": "Cardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/cardi-b-variety-innovator-award-speech/",
-      "pubDate": "Mon, 07 Dec 2026 17:06:09 GMT",
-      "createdAt": "2026-12-07T18:00:59.612Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-cardi-b-variety.jpg?format=natural",
-      "subjects": [
-        {
-          "name": "Cardi",
-          "canonicalTitle": "Cardi B",
-          "role": "American rapper (born 1992)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg/1920px-Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Innovator",
-          "canonicalTitle": "Innovation",
-          "role": "Practical implementation of improvements",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edison_and_phonograph_edit2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CardiB",
-        "#KellyRowland",
-        "#Variety",
-        "#GlobalInnovator",
-        "#HipHop",
-        "#RapNews",
-        "#MusicNews",
-        "#FemaleRap",
-        "#Trending",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "CardiB",
-        "KellyRowland",
-        "Variety",
-        "GlobalInnovator",
-        "HipHop",
-        "RapNews",
-        "MusicNews",
-        "FemaleRap",
-        "Trending",
-        "Shorts",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Cardi B Honored With Variety's Global Innovator Award\n\nCardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.\n\n#CardiB #KellyRowland #Variety #GlobalInnovator #HipHop #RapNews #MusicNews #FemaleRap #Trending #Shorts #shorts #viral",
-      "videoQueries": [
-        "Cardi B Variety award speech",
-        "Kelly Rowland presenting award",
-        "Cardi B red carpet look",
-        "Variety Global Innovator event",
-        "Cardi interview speech news",
-        "Cardi Honored With Variety Global news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Cardi B just pulled up and secured Variety's prestigious Global Innovator Award.",
-          "layout": "full",
-          "videoQuery": "Cardi B Variety award speech",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
-          "subjects": [
-            {
-              "name": "Cardi",
-              "role": "American rapper (born 1992)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg/1920px-Cardi_B_at_2026_Essence_Festival_of_Culture_02_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Cardi B accepting her award on stage at the Variety event.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "RnB icon Kelly Rowland stepped to the podium to personally present the massive plaque.",
-          "layout": "full",
-          "videoQuery": "Kelly Rowland presenting award",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
-          "subjects": [
-            {
-              "name": "Innovator",
-              "role": "Practical implementation of improvements",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Edison_and_phonograph_edit2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Kelly Rowland handing the award to Cardi B.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T18:45:20.714Z"
-    },
-    {
       "id": "wn_ca59aeda2b",
       "category": "entertainment",
       "region": "africa",
@@ -4248,7 +3742,7 @@
         "#Hunnyboy",
         "#Hunnyverse"
       ],
-      "youtubeDescription": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA\n\nReported via Ghana News Agency.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HunnyverseConcert #AblekumaBySimon #Hunnyboy #Hunnyverse",
+      "youtubeDescription": "Hunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA\n\nHunnyboy brings maiden Hunnyverse Concert to AblekumaBy Simon Asare, GNA\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HunnyverseConcert #AblekumaBySimon #Hunnyboy #Hunnyverse",
       "beats": [
         {
           "id": "beat-1",
@@ -4264,11 +3758,28 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "HunnyverseConcert",
+        "AblekumaBySimon",
+        "Hunnyboy",
+        "Hunnyverse"
+      ],
+      "updatedAt": "2026-12-07T19:43:49.673Z"
     },
     {
       "id": "wn_ee4c58cb39",
@@ -4813,6 +4324,38 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T17:57:50.033Z"
+    },
+    {
+      "id": "wn_761e074d9f",
+      "headline": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record",
+      "category": "world",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T19:08:49.090Z"
+    },
+    {
+      "id": "wn_2cdb777e95",
+      "headline": "Wahpeton High School ranks in top 10% of state schools",
+      "category": "campus",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T18:45:10.262Z"
+    },
+    {
+      "id": "wn_166cc51f78",
+      "headline": "Rap: Jahmyr Gibbs will undergo tests on ankle",
+      "category": "sports",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T18:44:25.631Z"
+    },
+    {
+      "id": "wn_cb7e9a3041",
+      "headline": "Cardi B Honored With Variety's Global Innovator Award",
+      "category": "entertainment",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T18:45:20.714Z"
     }
   ]
 }
