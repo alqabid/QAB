@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:10:14.133Z",
+  "updatedAt": "2026-12-07T18:44:26.469Z",
   "stories": [
     {
       "id": "wn_9ca5b48480",
@@ -732,234 +732,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6286aa4c4a",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Legal weddings will be held at Stonehenge for the first time next year",
-      "hookHeadline": "WEDDINGS AT STONEHENGE",
-      "viralTitle": "First Ever Legal Weddings Coming To Stonehenge #shorts",
-      "summary": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
-      "sourceName": "The Washington Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ1hkRHlsQkpLSVllVmwtM0Q0OUZFWnNaZDZHcjB4VzRGMTNSX0pHaHVCXzJYUkJKajF4N05fVmlqeDFNMFBQZ29CMUJYZmJwN29QM3p5Z01BeGhFb3lkV2h1Q3JEdFQtd0hvVUFqMkM0YXF2MWxSMmwwcGhyLXhwSjQyelFIWlFHa2dLRndsRGZCYWxNOXZRUWZ5Q2hQV2R2NzBPYUlpMWVCdw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:05:56 GMT",
-      "createdAt": "2026-12-07T17:37:11.507Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Legal",
-          "canonicalTitle": "Law",
-          "role": "System of enforceable rules",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Justice_scale_silhouette%2C_medium.svg/960px-Justice_scale_silhouette%2C_medium.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Stonehenge",
-          "canonicalTitle": "Stonehenge",
-          "role": "Prehistoric monument in England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Stonehenge",
-        "#WorldNews",
-        "#History",
-        "#TravelNews",
-        "#UKNews",
-        "#Weddings",
-        "#Heritage",
-        "#EnglishHeritage",
-        "#NewsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Stonehenge",
-        "WorldNews",
-        "History",
-        "TravelNews",
-        "UKNews",
-        "Weddings",
-        "Heritage",
-        "EnglishHeritage",
-        "NewsShorts",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Legal weddings will be held at Stonehenge for the first time next year\n\nLegal weddings will be held at the prehistoric monument Stonehenge for the first time next year.\n\n#Stonehenge #WorldNews #History #TravelNews #UKNews #Weddings #Heritage #EnglishHeritage #NewsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Stonehenge prehistoric monument England aerial",
-        "English Heritage landmark UK tourism",
-        "Stonehenge historical site visitor center",
-        "Legal interview speech news",
-        "Legal weddings will held Stonehenge news clip",
-        "Stonehenge news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Legal weddings will be held at the prehistoric monument Stonehenge for the first time next year.",
-          "layout": "full",
-          "videoQuery": "Stonehenge prehistoric monument England aerial",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide drone shot of the ancient stone circle at Stonehenge.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "English Heritage confirmed couples can officially tie the knot inside the ancient stone circle.",
-          "layout": "full",
-          "videoQuery": "English Heritage landmark UK tourism",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of the massive weathered sarsen stones.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The landmark policy opens up the four-thousand-year-old World Heritage site for private marriage ceremonies.",
-          "layout": "full",
-          "videoQuery": "Stonehenge historical site visitor center",
-          "speakerName": "News Desk",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Stonehenge",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Tourists walking around the perimeter ropes at the historic monument.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:58:48.172Z"
-    },
-    {
-      "id": "wn_61c52dc540",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'She needs her A-game'",
-      "hookHeadline": "PUNDIT BACKS BEAU GREAVES FOR ALLY PALLY SHOCK",
-      "viralTitle": "Beau Greaves tipped for World Darts Championship upset #shorts",
-      "summary": "Pundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.",
-      "sourceName": "Could Greaves shock Wade in Worlds opener?",
-      "sourceUrl": "https://news.sky.com/story/world-darts-championship-could-beau-greaves-shock-james-wade-in-blockbuster-opener-at-alexandra-palace-13621150",
-      "pubDate": "Mon, 07 Dec 2026 17:30:00 +0000",
-      "createdAt": "2026-12-07T17:37:21.807Z",
-      "heroImageUrl": "https://e3.365dm.com/26/11/1920x1080/skysports-wade-greaves_7420885.jpg?20261130205539",
-      "subjects": [],
-      "hashtags": [
-        "#BeauGreaves",
-        "#JamesWade",
-        "#WorldDartsChampionship",
-        "#AllyPally",
-        "#Darts",
-        "#LauraTurner",
-        "#PDC",
-        "#DartsNews",
-        "#SportsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "BeauGreaves",
-        "JamesWade",
-        "WorldDartsChampionship",
-        "AllyPally",
-        "Darts",
-        "LauraTurner",
-        "PDC",
-        "DartsNews",
-        "SportsShorts",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "'She needs her A-game'\n\nPundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.\n\n#BeauGreaves #JamesWade #WorldDartsChampionship #AllyPally #Darts #LauraTurner #PDC #DartsNews #SportsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Laura Turner darts pundit interview",
-        "World Darts Championship Alexandra Palace venue",
-        "Beau Greaves darts match Alexandra Palace",
-        "James Wade World Darts Championship stage",
-        "She needs her A-game news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Pundit Laura Turner is backing Beau Greaves to shock four-time semi-finalist James Wade.",
-          "layout": "full",
-          "videoQuery": "Laura Turner darts pundit interview",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Pundit Laura Turner speaking in a broadcast studio setting.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The pair face off in a blockbuster opening match at the World Darts Championship.",
-          "layout": "full",
-          "videoQuery": "World Darts Championship Alexandra Palace venue",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Exterior and signage of Alexandra Palace for the darts tournament.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Turner warns that Greaves will need her absolute A-game against the experienced star.",
-          "layout": "full",
-          "videoQuery": "Beau Greaves darts match Alexandra Palace",
-          "speakerName": "Laura Turner",
-          "speakerRole": "Darts Pundit",
-          "subjects": [],
-          "visualPrompt": "Beau Greaves throwing darts on the main stage.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:57:50.033Z"
     },
     {
       "id": "wn_a109d020c1",
@@ -3573,28 +3345,20 @@
         "#trending"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Jahmyr Gibbs",
-        "Rap",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
         "JahmyrGibbs",
-        "fyp",
-        "news",
         "NFL",
         "DetroitLions",
-        "FootballNews"
+        "FootballNews",
+        "SportsNews",
+        "InjuryUpdate",
+        "NFLUpdate",
+        "NBCSports",
+        "Football",
+        "shorts",
+        "viral",
+        "trending"
       ],
-      "youtubeDescription": "Rap: Jahmyr Gibbs will undergo tests on ankle\nDetroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.\nReported via NBC Sports.\nFollow @qabid1 for fast daily world news.\n#JahmyrGibbs #NFL #DetroitLions #FootballNews #SportsNews #InjuryUpdate #NFLUpdate #NBCSports #Football #shorts #viral #trending",
+      "youtubeDescription": "Rap: Jahmyr Gibbs will undergo tests on ankle\n\nDetroit Lions running back Jahmyr Gibbs is undergoing medical tests on his ankle following a recent injury concern.\n\n#JahmyrGibbs #NFL #DetroitLions #FootballNews #SportsNews #InjuryUpdate #NFLUpdate #NBCSports #Football #shorts #viral #trending",
       "videoQueries": [
         "Jahmyr Gibbs running back action",
         "Detroit Lions practice facility",
@@ -3620,7 +3384,8 @@
           ],
           "visualPrompt": "Action shot of Jahmyr Gibbs playing American football on the field.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -3638,7 +3403,8 @@
           ],
           "visualPrompt": "Exterior view of the Detroit Lions training facility.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -3656,12 +3422,15 @@
           ],
           "visualPrompt": "Medical staff reviewing sports injury scans in a training room.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T18:44:25.631Z"
     },
     {
       "id": "wn_cb7e9a3041",
@@ -4170,6 +3939,22 @@
       "status": "SKIPPED_NO_VIDEO",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T17:42:20.654Z"
+    },
+    {
+      "id": "wn_6286aa4c4a",
+      "headline": "Legal weddings will be held at Stonehenge for the first time next year",
+      "category": "world",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T17:58:48.172Z"
+    },
+    {
+      "id": "wn_61c52dc540",
+      "headline": "'She needs her A-game'",
+      "category": "sports",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T17:57:50.033Z"
     }
   ]
 }
