@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:20:28.955Z",
+  "updatedAt": "2026-12-07T16:20:43.545Z",
   "stories": [
     {
       "id": "wn_151e7d534e",
@@ -602,22 +602,17 @@
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Israel Eisenkot Faces",
-        "Battle",
         "worldnews",
         "breakingnews",
         "globalnews",
         "newsupdate",
         "dailynews",
         "IsraelEisenkotFaces",
+        "Battle",
         "Israel",
         "EisenkotFaces"
       ],
-      "youtubeDescription": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelEisenkotFaces #Battle #Israel #EisenkotFaces",
+      "youtubeDescription": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu\n\nIsrael’s Eisenkot Faces Battle in Vote to Unseat Netanyahu\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelEisenkotFaces #Battle #Israel #EisenkotFaces",
       "videoQueries": [
         "Israel Eisenkot Faces interview speech news",
         "Israel Eisenkot Faces Battle Vote news clip",
@@ -640,12 +635,15 @@
           "videoQuery": "Israel Eisenkot Faces news footage",
           "visualPrompt": "News broadcast footage for Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:20:42.912Z"
     },
     {
       "id": "wn_919bf8ec4b",
