@@ -128,9 +128,9 @@ const NewsCaptionsOverlay: React.FC<{
     <div
       style={{
         position: "absolute",
-        bottom: 205,
-        left: 80,
-        right: 80,
+        bottom: 220,
+        left: 72,
+        right: 72,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -148,15 +148,17 @@ const NewsCaptionsOverlay: React.FC<{
           gap: "4px 12px",
           maxWidth: 920,
           textAlign: "center",
-          backgroundColor: "rgba(10, 12, 18, 0.72)",
-          padding: "8px 20px",
-          borderRadius: 10,
+          backgroundColor: "rgba(10, 12, 18, 0.78)",
+          padding: "10px 22px",
+          borderRadius: 12,
+          border: "1px solid rgba(255, 255, 255, 0.12)",
+          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
         }}
       >
         {activePage.words.map((w, idx) => {
           const isActive = currentMs >= w.startMs && currentMs <= w.endMs;
           const isEmph = w.emphasis === "volt" || w.emphasis === "crimson";
-          const color = isActive || isEmph ? accentColor : "#FFFFFF";
+          const color = isActive ? "#FACC15" : isEmph ? accentColor : "#FFFFFF";
           return (
             <span
               key={`${w.startMs}-${idx}`}
@@ -169,6 +171,7 @@ const NewsCaptionsOverlay: React.FC<{
                 letterSpacing: "-0.015em",
                 textTransform: "uppercase",
                 color,
+                transform: isActive ? "scale(1.06)" : "scale(1)",
                 WebkitTextStroke: "8px rgba(10, 12, 18, 0.94)",
                 paintOrder: "stroke fill",
                 textShadow: "0 5px 16px rgba(0, 0, 0, 0.85)",
@@ -185,15 +188,23 @@ const NewsCaptionsOverlay: React.FC<{
 
 const TabloidIntroOverlay: React.FC<{
   headline: string;
+  categoryLabel: string;
   frame: number;
-}> = ({ headline, frame }) => {
+  fps: number;
+}> = ({ headline, categoryLabel, frame, fps }) => {
   if (frame >= 66) return null;
 
   const opacity = interpolate(frame, [0, 5, 52, 66], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const scale = interpolate(frame, [0, 66], [0.97, 1.015], {
+  const introSpring = spring({
+    frame,
+    fps,
+    config: { damping: 16, stiffness: 260, mass: 0.6 },
+  });
+  const scale = interpolate(introSpring, [0, 1], [0.92, 1.0]);
+  const barWidth = interpolate(frame, [2, 14], [0, 360], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -201,7 +212,8 @@ const TabloidIntroOverlay: React.FC<{
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "rgba(8, 10, 14, 0.34)",
+        background:
+          "radial-gradient(circle at 50% 50%, rgba(8,10,14,0.58) 0%, rgba(8,10,14,0.22) 70%, rgba(8,10,14,0.45) 100%)",
         opacity,
         zIndex: 28,
         pointerEvents: "none",
@@ -218,10 +230,43 @@ const TabloidIntroOverlay: React.FC<{
           alignItems: "center",
           textAlign: "center",
           maxWidth: 920,
-          gap: 18,
+          gap: 16,
           transform: `scale(${scale.toFixed(4)})`,
         }}
       >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "4px 12px",
+            borderRadius: 99,
+            backgroundColor: "rgba(10, 12, 18, 0.72)",
+            border: "1px solid rgba(255, 255, 255, 0.16)",
+          }}
+        >
+          <span
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              backgroundColor: "#E11D2E",
+            }}
+          />
+          <span
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 15,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "#FFFFFF",
+            }}
+          >
+            BREAKING · {categoryLabel}
+          </span>
+        </div>
+
         <div
           style={{
             display: "inline-flex",
@@ -262,11 +307,11 @@ const TabloidIntroOverlay: React.FC<{
 
         <div
           style={{
-            width: 340,
+            width: Math.round(barWidth),
             height: 7,
             backgroundColor: "#E11D2E",
             borderRadius: 2,
-            boxShadow: "0 4px 16px rgba(225, 29, 46, 0.5)",
+            boxShadow: "0 4px 16px rgba(225, 29, 46, 0.55)",
           }}
         />
 
@@ -449,9 +494,19 @@ const NewsBeatView: React.FC<{
   const keepOriginal = Boolean(beat.keepOriginalAudio);
 
   const isSplit = beat.layout === "split" && Boolean(videoSrc) && Boolean(secondaryVideoSrc);
-  const driftScale = interpolate(frame, [0, dur], [1.0, isSplit ? 1.032 : 1.04], {
-    extrapolateRight: "clamp",
-  });
+  const driftScale = isSplit
+    ? interpolate(frame, [0, dur], [1.0, 1.032], { extrapolateRight: "clamp" })
+    : beatIndex % 2 === 0
+      ? interpolate(frame, [0, dur], [1.02, 1.07], { extrapolateRight: "clamp" })
+      : interpolate(frame, [0, dur], [1.07, 1.02], { extrapolateRight: "clamp" });
+  const cutFlashBrightness =
+    beatIndex > 0 && frame <= 3
+      ? interpolate(frame, [0, 3], [1.12, 1.0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1.0;
+  const videoGradeFilter = `brightness(${cutFlashBrightness.toFixed(3)}) contrast(1.04) saturate(1.06)`;
 
   const displayName = beat.speakerName || beat.subjects?.[0]?.name || "";
   const displayRole = beat.speakerRole || beat.subjects?.[0]?.role || "";
@@ -510,7 +565,13 @@ const NewsBeatView: React.FC<{
                 startFrom={Math.max(0, Math.round(beat.bgVideoStartFrame || 0))}
                 muted={!keepOriginal}
                 volume={keepOriginal ? 1.0 : 0}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "50% 38%",
+                  filter: videoGradeFilter,
+                }}
               />
             </AbsoluteFill>
           </div>
@@ -536,7 +597,13 @@ const NewsBeatView: React.FC<{
                 src={secondaryVideoSrc!}
                 startFrom={Math.max(0, Math.round(beat.secondaryVideoStartFrame || 0))}
                 muted
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "50% 38%",
+                  filter: videoGradeFilter,
+                }}
               />
             </AbsoluteFill>
           </div>
@@ -548,7 +615,13 @@ const NewsBeatView: React.FC<{
             startFrom={Math.max(0, Math.round(beat.bgVideoStartFrame || 0))}
             muted={!keepOriginal}
             volume={keepOriginal ? 1.0 : 0}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "50% 38%",
+              filter: videoGradeFilter,
+            }}
           />
         </AbsoluteFill>
       ) : bgSrc ? (
@@ -614,7 +687,12 @@ const NewsBeatView: React.FC<{
       {/* Opening Card Overlay (Beat 0 only, per newsStyle) */}
       {beatIndex === 0 ? (
         newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (
-          <TabloidIntroOverlay headline={headline} frame={frame} />
+          <TabloidIntroOverlay
+            headline={headline}
+            categoryLabel={theme.label}
+            frame={frame}
+            fps={fps}
+          />
         ) : newsStyle === "direct-clip" ? (
           <DirectClipHeadlineOverlay headline={headline} frame={frame} />
         ) : (
@@ -827,6 +905,28 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
           );
         })}
       </TransitionSeries>
+
+      {/* Sleek 4px Top Broadcast Progress Bar */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          backgroundColor: "rgba(255, 255, 255, 0.18)",
+          zIndex: 50,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            height: "100%",
+            width: `${Math.min(100, Math.max(0, (frame / Math.max(1, totalFrames)) * 100)).toFixed(2)}%`,
+            backgroundColor: "#E11D2E",
+          }}
+        />
+      </div>
 
       {/* Corner Broadcast Bug per News Style */}
       {newsStyle === "tabloid-brief" || newsStyle === "deep-brief" ? (

@@ -1452,7 +1452,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   }
 
   const fmtSelector =
-    "bestvideo[height<=720][vcodec^=avc1]/bestvideo[height<=720][ext=mp4]/best[height<=720][ext=mp4]/bestvideo[height<=720]/best[height<=720]/best";
+    "bestvideo[height<=1920][width<=1920][vcodec^=avc1]/bestvideo[height<=1080][vcodec^=avc1]/bestvideo[height<=1920][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1920]/best[height<=1080]/best";
 
   let lastErr = null;
   for (const profile of profiles) {
@@ -1494,7 +1494,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
           "-preset",
           "veryfast",
           "-crf",
-          "20",
+          "19",
           destMp4Path,
         ]);
         if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);

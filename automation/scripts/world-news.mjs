@@ -13,7 +13,6 @@ import {
   tokens,
 } from "./lib/env.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
-import { generateFreeAiImage } from "./lib/free-image.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import {
   CATEGORY_META,
@@ -476,20 +475,87 @@ export function extractDistinctiveTopicWords(text = "") {
   return Array.from(new Set(tokensList));
 }
 
+const ARCHIVE_OR_FAKE_TITLE_RE =
+  /\b(19\d\d|200\d|201\d|2020|2021|2022|2023|2024|history of|archive|archival|throwback|documentary|compilation|full movie|trailer|gameplay|reaction|podcast|top 10|explained in \d+)\b/i;
+
+export function isModernIncidentTitle(title = "", headline = "") {
+  const t = String(title || "");
+  if (!t.trim()) return false;
+  const match = t.match(ARCHIVE_OR_FAKE_TITLE_RE);
+  if (!match) return true;
+  // Allow the term only if the headline itself explicitly refers to that year/term
+  const h = String(headline || "").toLowerCase();
+  for (const m of t.matchAll(new RegExp(ARCHIVE_OR_FAKE_TITLE_RE.source, "gi"))) {
+    const token = String(m[0] || "").toLowerCase();
+    if (token && !h.includes(token)) return false;
+  }
+  return true;
+}
+
 export function scoreCandidateTitleRelevance(title = "", story = {}, beatQuery = "") {
   const candTitle = String(title || "").toLowerCase();
-  if (!candTitle) return { hits: 0, score: 0 };
-  const subjectNames = (story?.subjects || []).map((s) => s?.name || "").join(" ");
+  if (!candTitle) return { hits: 0, score: 0, entityMatch: false };
+  const subjectNames = (story?.subjects || []).map((s) => s?.name || "").filter(Boolean);
   const keywords = extractDistinctiveTopicWords(
-    `${beatQuery || ""} ${story?.headline || ""} ${subjectNames}`
+    `${beatQuery || ""} ${story?.headline || ""} ${subjectNames.join(" ")}`
   );
-  if (keywords.length === 0) return { hits: 1, score: 1 };
+  if (keywords.length === 0) return { hits: 1, score: 1, entityMatch: false };
 
   let hits = 0;
   for (const kw of keywords) {
     if (candTitle.includes(kw)) hits++;
   }
-  return { hits, score: hits * 4 };
+
+  let entityMatch = false;
+  for (const fullName of subjectNames) {
+    const parts = String(fullName)
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((p) => p.length >= 4);
+    if (parts.some((p) => candTitle.includes(p))) {
+      entityMatch = true;
+      break;
+    }
+  }
+
+  return { hits, score: hits * 6 + (entityMatch ? 5 : 0), entityMatch };
+}
+
+async function searchYouTubeRecentNews(query, limit = 8) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const seen = new Set();
+  const combined = [];
+
+  const pushUnique = (rows, tier) => {
+    for (const r of Array.isArray(rows) ? rows : []) {
+      const id = String(r?.id || r?.webpage_url || r?.url || "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      combined.push({ ...r, recencyTier: tier });
+    }
+  };
+
+  // Tier A: This Week filter on YouTube
+  const weekUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIAxAB`;
+  const weekRows = await queryYtDlpPlaylist(weekUrl, limit).catch(() => []);
+  pushUnique(weekRows, "week");
+
+  // Tier B: This Month filter if fewer than 3 fresh candidates returned
+  if (combined.length < 3) {
+    const monthUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}&sp=EgQIBBAB`;
+    const monthRows = await queryYtDlpPlaylist(monthUrl, limit).catch(() => []);
+    pushUnique(monthRows, "month");
+  }
+
+  // Tier C: Current-year fallback search if still thin
+  if (combined.length < 2) {
+    const year = new Date().getUTCFullYear();
+    const yrRows = await queryYtDlpPlaylist(`ytsearch6:${cleanQ} ${year}`, 6).catch(() => []);
+    pushUnique(yrRows, "year");
+  }
+
+  return combined;
 }
 
 const VALID_NEWS_STYLES = new Set([
@@ -606,7 +672,7 @@ STRICT RULES:
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT right away. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
 2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact, counter-reaction, or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with empty clichés ("only time will tell", "everyone is watching", "reminds us all", "comment below").
 3. Use ${beatRangeHint} tight spoken beats (10-17 words each). Map exact speakerName/speakerRole/subjectNames onto each beat.
-4. For EVERY beat, include a specific 3-6 word "videoQuery" describing real footage for THAT exact beat's visual shot (e.g. "Putin Kremlin statement", "British ambassador Moscow arrival", "MI6 building London aerial"), plus 3-4 overall "videoQueries".
+4. For EVERY beat, include a specific 3-6 word "videoQuery" naming the EXACT CURRENT INCIDENT, key people, and location for THAT beat (e.g. "Vincent Bollore slapped outside court", "Jontay Porter NBA ban testimony") — never generic phrases like "dramatic footage" — plus 3-4 overall "videoQueries".
 5. Return strict JSON ONLY with keys: hookHeadline, viralTitle (<= 90 chars ending with #shorts), summary (1 crisp factual sentence), hashtags (8-12 viral hashtags array), videoQueries (string[]), beats (array of { id, text, layout: "full"|"split", videoQuery: string, speakerName: string, speakerRole: string, subjectNames: string[], visualPrompt }).`;
 
   const userPrompt = `Style: ${resolvedStyle}
@@ -928,13 +994,13 @@ async function normalizeClipForRemotion(inputPath, outPath) {
     inputPath,
     "-an",
     "-vf",
-    "fps=30,scale='min(1280,iw)':-2",
+    "fps=30,scale='if(gt(iw,ih),min(1920,iw),min(1080,iw))':-2,unsharp=5:5:0.4:3:3:0.0",
     "-c:v",
     "libx264",
     "-preset",
     "veryfast",
     "-crf",
-    "22",
+    "19",
     "-g",
     "15",
     "-bf",
@@ -1035,8 +1101,9 @@ async function fetchBeatMatchedVideoClips({
     const idx = nextClipIdx++;
     const rawAbs = path.join(workDir, `clip-${idx}-raw.mp4`);
     const finalAbs = path.join(workDir, `clip-${idx}.mp4`);
-    const startSec = totalDur > 45 ? 6 : 2;
-    const endSec = totalDur > 0 ? Math.min(totalDur, startSec + 20) : startSec + 20;
+    const startSec = totalDur <= 42 ? 0 : totalDur <= 90 ? 2 : 7;
+    const endSec =
+      totalDur > 0 ? Math.min(totalDur, startSec + 22) : startSec + 22;
     try {
       await downloadNewsVideoClip(targetUrl, rawAbs, {
         startSec,
@@ -1051,67 +1118,31 @@ async function fetchBeatMatchedVideoClips({
       } catch {}
       if (!fs.existsSync(finalAbs)) return null;
       const info = await probeMedia(finalAbs);
-      if (!info.videoCodec || (info.durationSec || 0) < 3) return null;
+      if (
+        !info.videoCodec ||
+        (info.durationSec || 0) < 3 ||
+        Math.min(info.width || 0, info.height || 0) < 480
+      ) {
+        console.warn(
+          `[WORLD-NEWS] Rejecting low-res or invalid clip (${info.width || 0}x${info.height || 0}, dur=${info.durationSec || 0}s).`
+        );
+        try {
+          fs.unlinkSync(finalAbs);
+        } catch {}
+        return null;
+      }
       return {
         filePath: finalAbs,
         filename: `clip-${idx}.mp4`,
         relPath: `work/${projectId}/clip-${idx}.mp4`,
         durationSec: info.durationSec || 15,
+        width: info.width || 1280,
+        height: info.height || 720,
+        isVertical: (info.height || 0) > (info.width || 0),
         credit: String(credit || story.sourceName || "News Footage").slice(0, 32),
       };
     } catch (err) {
       console.warn(`[WORLD-NEWS] Clip fetch skipped (${targetUrl.slice(0, 55)}): ${err.message}`);
-      return null;
-    }
-  };
-
-  const tryDirectHttpVideoSlice = async ({ directUrl, credit = "Wikimedia Commons" }) => {
-    if (!directUrl || downloadedUrls.has(directUrl)) return null;
-    downloadedUrls.add(directUrl);
-    const idx = nextClipIdx++;
-    const finalAbs = path.join(workDir, `clip-${idx}.mp4`);
-    try {
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-user_agent",
-        "QAB-NewsStudio/1.0 (https://github.com/alqabid/QAB)",
-        "-ss",
-        "1",
-        "-t",
-        "18",
-        "-i",
-        directUrl,
-        "-an",
-        "-vf",
-        "fps=30,scale='min(1280,iw)':-2",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "22",
-        "-g",
-        "15",
-        "-bf",
-        "0",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
-        finalAbs,
-      ]);
-      if (!fs.existsSync(finalAbs)) return null;
-      const info = await probeMedia(finalAbs);
-      if (!info.videoCodec || (info.durationSec || 0) < 3) return null;
-      return {
-        filePath: finalAbs,
-        filename: `clip-${idx}.mp4`,
-        relPath: `work/${projectId}/clip-${idx}.mp4`,
-        durationSec: info.durationSec || 14,
-        credit: String(credit || "Archive Footage").slice(0, 32),
-      };
-    } catch (err) {
-      console.warn(`[WORLD-NEWS] Wikimedia direct slice failed: ${err.message}`);
       return null;
     }
   };
@@ -1129,6 +1160,9 @@ async function fetchBeatMatchedVideoClips({
       .slice(0, 4)
       .join(" ") || headClean;
   const personA = story.subjects?.[0]?.name || "";
+  const currentYear = new Date().getUTCFullYear();
+  const topAgencyRe =
+    /afp|reuters|associated press|france 24|euronews|sky news|bbc|60 minutes|cbs|nbc|abc|cnn|fox news|the sun|al jazeera|guardian|dw news|espn|itv|channel 4|global news|ctv/i;
   const trustedRe =
     /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|forces news|al jazeera|euronews|afp|france 24|odn|official|sport|news/i;
 
@@ -1147,7 +1181,7 @@ async function fetchBeatMatchedVideoClips({
       }
     }
 
-    // Per-beat dedicated shot matching: Tier 1 YouTube -> Tier 2 Dailymotion
+    // Per-beat dedicated shot matching: Tier 1 Recent YouTube -> Tier 2 Recent 30-day Dailymotion (NO Wikimedia archives)
     for (let bi = 0; bi < beatCount; bi++) {
       if (beatClipMap[bi]) continue;
       const b = beats[bi] || {};
@@ -1157,8 +1191,8 @@ async function fetchBeatMatchedVideoClips({
           [
             b.videoQuery,
             story.videoQueries?.[bi],
-            beatSubj ? `${beatSubj} news clip` : "",
-            personA && bi === 0 ? `${personA} news interview` : "",
+            `${distinctivePhrase} ${currentYear}`,
+            beatSubj ? `${beatSubj} ${distinctivePhrase}` : "",
             `${distinctivePhrase} news`,
           ]
             .map((q) => String(q || "").trim())
@@ -1168,14 +1202,15 @@ async function fetchBeatMatchedVideoClips({
 
       for (const q of beatQueries) {
         if (beatClipMap[bi]) break;
-        const results = await queryYtDlpPlaylist(`ytsearch6:${q}`, 6).catch(() => []);
-        console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 1 YT "${q}" -> ${results.length} candidate(s)`);
+        const results = await searchYouTubeRecentNews(q, 8);
+        console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 1 Recent YT "${q}" -> ${results.length} candidate(s)`);
         const ranked = results
           .filter(
             (r) =>
               (r?.webpage_url || r?.url || r?.id) &&
               !r?.is_live &&
               !usedVideoIds.has(String(r.id || r.webpage_url || "")) &&
+              isModernIncidentTitle(r.title, story.headline) &&
               (typeof r?.duration !== "number" || (r.duration >= 12 && r.duration <= 1200))
           )
           .map((r) => ({
@@ -1184,12 +1219,25 @@ async function fetchBeatMatchedVideoClips({
           }))
           .filter(({ rel }) => rel.hits >= 1)
           .sort((a, bItem) => {
-            const aTrusted = trustedRe.test(`${a.r.uploader || ""} ${a.r.channel || ""}`) ? 2 : 0;
-            const bTrusted = trustedRe.test(`${bItem.r.uploader || ""} ${bItem.r.channel || ""}`) ? 2 : 0;
-            const aIdeal = typeof a.r.duration === "number" && a.r.duration >= 15 && a.r.duration <= 240 ? 1 : 0;
-            const bIdeal =
-              typeof bItem.r.duration === "number" && bItem.r.duration >= 15 && bItem.r.duration <= 240 ? 1 : 0;
-            return bItem.rel.score + bTrusted + bIdeal - (a.rel.score + aTrusted + aIdeal);
+            const chA = `${a.r.uploader || ""} ${a.r.channel || ""}`;
+            const chB = `${bItem.r.uploader || ""} ${bItem.r.channel || ""}`;
+            const recA = a.r.recencyTier === "week" ? 6 : a.r.recencyTier === "month" ? 3 : 0;
+            const recB = bItem.r.recencyTier === "week" ? 6 : bItem.r.recencyTier === "month" ? 3 : 0;
+            const agA = topAgencyRe.test(chA) ? 4 : trustedRe.test(chA) ? 2 : 0;
+            const agB = topAgencyRe.test(chB) ? 4 : trustedRe.test(chB) ? 2 : 0;
+            const durA =
+              typeof a.r.duration === "number" && a.r.duration >= 15 && a.r.duration <= 110
+                ? 3
+                : typeof a.r.duration === "number" && a.r.duration <= 240
+                  ? 1
+                  : 0;
+            const durB =
+              typeof bItem.r.duration === "number" && bItem.r.duration >= 15 && bItem.r.duration <= 110
+                ? 3
+                : typeof bItem.r.duration === "number" && bItem.r.duration <= 240
+                  ? 1
+                  : 0;
+            return bItem.rel.score + recB + agB + durB - (a.rel.score + recA + agA + durA);
           })
           .map(({ r }) => r);
 
@@ -1211,14 +1259,15 @@ async function fetchBeatMatchedVideoClips({
         }
       }
 
-      // Tier 2: Dailymotion fallback for this beat if YouTube missed
+      // Tier 2: Dailymotion Recent 30-day fallback for this beat if YouTube missed
       if (!beatClipMap[bi] && clips.length < 3) {
+        const createdAfter = Math.floor(Date.now() / 1000) - 30 * 86400;
         for (const q of beatQueries.slice(0, 2)) {
           if (beatClipMap[bi]) break;
           try {
             const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(
               q
-            )}&fields=id,title,duration,owner.screenname,url&limit=6&sort=relevance`;
+            )}&created_after=${createdAfter}&fields=id,title,duration,owner.screenname,url&limit=6&sort=relevance`;
             const dmRes = await fetch(dmUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
             if (!dmRes.ok) continue;
             const dmJson = await dmRes.json();
@@ -1227,6 +1276,7 @@ async function fetchBeatMatchedVideoClips({
                 (v) =>
                   v?.id &&
                   !usedVideoIds.has(`dm:${v.id}`) &&
+                  isModernIncidentTitle(v.title, story.headline) &&
                   Number(v.duration || 0) >= 12 &&
                   Number(v.duration || 0) <= 420
               )
@@ -1237,7 +1287,7 @@ async function fetchBeatMatchedVideoClips({
               .filter(({ rel }) => rel.hits >= 1)
               .sort((a, bItem) => bItem.rel.score - a.rel.score)
               .map(({ v }) => v);
-            console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 2 Dailymotion "${q}" -> ${candidates.length} relevant candidate(s)`);
+            console.log(`[WORLD-NEWS] Beat ${bi + 1} Tier 2 Dailymotion (30d) "${q}" -> ${candidates.length} relevant candidate(s)`);
             for (const v of candidates.slice(0, 2)) {
               usedVideoIds.add(`dm:${v.id}`);
               const clipObj = await tryDownloadYtOrDm({
@@ -1255,62 +1305,6 @@ async function fetchBeatMatchedVideoClips({
           } catch (err) {
             console.warn(`[WORLD-NEWS] Dailymotion query skipped: ${err.message}`);
           }
-        }
-      }
-    }
-
-    // Tier 3: Wikimedia Commons Direct Public-Domain Video API (if fewer than 2 clips overall)
-    if (clips.length < 2) {
-      const cat = normalizeNewsCategory(story.category);
-      const categoryBroll = {
-        sports: "football stadium match athletes",
-        politics: "parliament summit press conference",
-        entertainment: "red carpet film festival concert",
-        tech: "technology robotics computer server",
-        world: "world news city press conference",
-      };
-      const wikiQueries = Array.from(
-        new Set([
-          ...(personA ? [personA] : []),
-          headClean,
-          categoryBroll[cat] || categoryBroll.world,
-        ])
-      ).filter(Boolean);
-
-      for (const wq of wikiQueries) {
-        if (clips.length >= 2) break;
-        try {
-          const wUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=filetype:video+${encodeURIComponent(
-            wq
-          )}&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&format=json`;
-          const wRes = await fetch(wUrl, {
-            headers: { "User-Agent": "QAB-NewsStudio/1.0 (https://github.com/alqabid/QAB)" },
-          });
-          if (!wRes.ok) continue;
-          const wJson = await wRes.json();
-          const pages = Object.values(wJson?.query?.pages || {}).filter((p) => {
-            const ii = p?.imageinfo?.[0];
-            return (
-              ii?.url &&
-              String(ii.mime || "").startsWith("video/") &&
-              Number(ii.size || 0) >= 200_000
-            );
-          });
-          console.log(`[WORLD-NEWS] Tier 3 Wikimedia "${wq}" -> ${pages.length} video file(s)`);
-          for (const p of pages.slice(0, 2)) {
-            if (clips.length >= 2) break;
-            const ii = p.imageinfo[0];
-            const clipObj = await tryDirectHttpVideoSlice({
-              directUrl: ii.url,
-              credit: "Wikimedia Commons",
-            });
-            if (clipObj) {
-              clips.push(clipObj);
-              break;
-            }
-          }
-        } catch (err) {
-          console.warn(`[WORLD-NEWS] Wikimedia video search skipped: ${err.message}`);
         }
       }
     }
@@ -1360,12 +1354,13 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
     /sky|bbc|reuters|ap|espn|cnn|nbc|cbs|abc|fox|the sun|c-span|associated press|news/i;
   for (const q of queries) {
     if (candidates.length >= 4) break;
-    const rows = await queryYtDlpPlaylist(`ytsearch6:${q}`, 6).catch(() => []);
+    const rows = await searchYouTubeRecentNews(q, 8);
     const ranked = rows
       .filter(
         (r) =>
           (r?.webpage_url || r?.url || r?.id) &&
           !r?.is_live &&
+          isModernIncidentTitle(r.title, story.headline) &&
           typeof r?.duration === "number" &&
           r.duration >= 20 &&
           r.duration <= 300
@@ -1378,7 +1373,9 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
       .sort((a, bItem) => {
         const at = trustedRe.test(`${a.r.uploader || ""} ${a.r.channel || ""}`) ? 2 : 0;
         const bt = trustedRe.test(`${bItem.r.uploader || ""} ${bItem.r.channel || ""}`) ? 2 : 0;
-        return bItem.rel.score + bt - (a.rel.score + at);
+        const recA = a.r.recencyTier === "week" ? 6 : a.r.recencyTier === "month" ? 3 : 0;
+        const recB = bItem.r.recencyTier === "week" ? 6 : bItem.r.recencyTier === "month" ? 3 : 0;
+        return bItem.rel.score + recB + bt - (a.rel.score + recA + at);
       })
       .map(({ r }) => r);
     for (const r of ranked.slice(0, 2)) {
@@ -1421,13 +1418,13 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
         "-t",
         "36",
         "-vf",
-        "fps=30,scale='min(1280,iw)':-2",
+        "fps=30,scale='if(gt(iw,ih),min(1920,iw),min(1080,iw))':-2",
         "-c:v",
         "libx264",
         "-preset",
         "veryfast",
         "-crf",
-        "22",
+        "19",
         "-g",
         "15",
         "-bf",
@@ -1448,7 +1445,14 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
       if (!fs.existsSync(finalAbs)) continue;
 
       const info = await probeMedia(finalAbs);
-      if (!info.videoCodec || !info.hasAudio || (info.durationSec || 0) < 8) continue;
+      if (
+        !info.videoCodec ||
+        !info.hasAudio ||
+        (info.durationSec || 0) < 8 ||
+        Math.min(info.width || 0, info.height || 0) < 480
+      ) {
+        continue;
+      }
 
       await runCommand(ffmpegPath, [
         "-y",
@@ -1497,7 +1501,7 @@ async function fetchDirectConversationClip({ story, workDir, projectId }) {
 export async function publishWorldNews({
   newsId = "",
   newsStyle = "",
-  requireRealVideo = false,
+  requireRealVideo = true,
   isDemo = false,
   isDry = false,
 } = {}) {
@@ -1782,21 +1786,7 @@ export async function publishWorldNews({
       const enrichedWords = enrichCaptionWordEmphasis(words, extraEntityWords);
       const captions = buildCaptionPages(enrichedWords, extraEntityWords);
 
-      let bgRel = sharedHeroBgRel;
-      if (!isDemo && videoClips.length === 0 && b.visualPrompt) {
-        const aiBgAbs = path.join(workDir, `${beatKey}-bg.png`);
-        const aiHit = await generateFreeAiImage({
-          prompt: `Vertical 9:16 sleek editorial broadcast photograph for ${catMeta.displayName}: ${b.visualPrompt}. Dramatic journalism lighting, clean framing, ZERO text overlays.`,
-          outPath: aiBgAbs,
-          width: 768,
-          height: 1344,
-          seed: 500 + i * 17,
-        });
-        if (aiHit?.path) {
-          mediaFiles[`${beatKey}-bg.png`] = aiBgAbs;
-          bgRel = `work/${projectId}/${beatKey}-bg.png`;
-        }
-      }
+      const bgRel = sharedHeroBgRel;
 
       const mappedSubjects = (b.subjects || []).map((s) => ({
         name: s.name,
