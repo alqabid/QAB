@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:46:36.803Z",
+  "updatedAt": "2026-12-07T17:57:50.673Z",
   "stories": [
     {
       "id": "wn_6286aa4c4a",
@@ -164,28 +164,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "fyp",
-        "news",
         "BeauGreaves",
         "JamesWade",
         "WorldDartsChampionship",
         "AllyPally",
         "Darts",
-        "LauraTurner"
+        "LauraTurner",
+        "PDC",
+        "DartsNews",
+        "SportsShorts",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "'She needs her A-game'\nPundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.\nReported via Could Greaves shock Wade in Worlds opener?.\nFollow @qabid1 for fast daily world news.\n#BeauGreaves #JamesWade #WorldDartsChampionship #AllyPally #Darts #LauraTurner #PDC #DartsNews #SportsShorts #QAB #shorts #viral",
+      "youtubeDescription": "'She needs her A-game'\n\nPundit Laura Turner backs Beau Greaves to shock four-time semi-finalist James Wade in their World Darts Championship opener.\n\n#BeauGreaves #JamesWade #WorldDartsChampionship #AllyPally #Darts #LauraTurner #PDC #DartsNews #SportsShorts #QAB #shorts #viral",
       "videoQueries": [
         "Laura Turner darts pundit interview",
         "World Darts Championship Alexandra Palace venue",
@@ -204,7 +196,8 @@
           "subjects": [],
           "visualPrompt": "Pundit Laura Turner speaking in a broadcast studio setting.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -216,7 +209,8 @@
           "subjects": [],
           "visualPrompt": "Exterior and signage of Alexandra Palace for the darts tournament.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -228,12 +222,15 @@
           "subjects": [],
           "visualPrompt": "Beau Greaves throwing darts on the main stage.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:57:50.033Z"
     },
     {
       "id": "wn_a109d020c1",
