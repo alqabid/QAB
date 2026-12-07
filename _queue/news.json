@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:56:28.857Z",
+  "updatedAt": "2026-12-07T16:56:47.717Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -977,22 +977,17 @@
         "shorts",
         "viral",
         "trending",
-        "breaking news",
         "politics",
-        "daily news",
-        "qab",
-        "Invest Telangana Global",
-        "Deccan Herald",
-        "Summit",
         "worldpolitics",
         "breakingnews",
         "government",
         "headlines",
         "InvestTelanganaGlobal",
         "DeccanHerald",
+        "Summit",
         "InvestTelangana"
       ],
-      "youtubeDescription": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies\n\nReported via Deccan Herald.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #InvestTelanganaGlobal #DeccanHerald #Summit #InvestTelangana",
+      "youtubeDescription": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies\n\nInvest Telangana Global Summit kickstarts as state unveils 13 new industrial policies Deccan Herald\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #InvestTelanganaGlobal #DeccanHerald #Summit #InvestTelangana",
       "videoQueries": [
         "Invest Telangana Global interview speech news",
         "Invest Telangana Global Summit kickstarts news clip",
@@ -1014,12 +1009,15 @@
           ],
           "visualPrompt": "News broadcast footage for Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:56:47.077Z"
     },
     {
       "id": "wn_6e63950af9",
