@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:56:47.717Z",
+  "updatedAt": "2026-12-07T16:57:01.282Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -367,28 +367,20 @@
         "#politics"
       ],
       "youtubeTags": [
+        "PewResearch",
+        "USPolitics",
+        "GlobalCulture",
+        "Americans",
+        "WorldNews",
+        "FoodAndMusic",
+        "International",
+        "CultureVsPolitics",
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Americans Like Other",
-        "Music More Than",
-        "Their Politics",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "AmericansLikeOther",
-        "MusicMoreThan",
-        "TheirPolitics",
-        "AmericansLike",
-        "PewResearch",
-        "USPolitics"
+        "politics"
       ],
-      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\nPew Research data reveals Americans rate foreign food, athletes, and music much higher than international politics.\nReported via Pew Research Center.\nFollow @qabid1 for fast daily world news.\n#PewResearch #USPolitics #GlobalCulture #Americans #WorldNews #FoodAndMusic #International #CultureVsPolitics #shorts #viral #trending #politics",
+      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\n\nPew Research data reveals Americans rate foreign food, athletes, and music much higher than international politics.\n\n#PewResearch #USPolitics #GlobalCulture #Americans #WorldNews #FoodAndMusic #International #CultureVsPolitics #shorts #viral #trending #politics",
       "videoQueries": [
         "Americans eating international food",
         "Global music concert crowd",
@@ -399,7 +391,7 @@
       ],
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "Americans overwhelmingly admire foreign food, elite athletes, and global music far more than international politics.",
           "layout": "full",
           "videoQuery": "Americans eating international food",
@@ -414,10 +406,11 @@
           ],
           "visualPrompt": "People enjoying diverse international cuisines at a busy restaurant.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "The latest Pew Research findings highlight a massive cultural appreciation gap compared to diplomatic relations.",
           "layout": "full",
           "videoQuery": "Global music concert crowd",
@@ -432,10 +425,11 @@
           ],
           "visualPrompt": "Enthusiastic crowd at a massive live music concert event.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "Citizens consistently rank soft power exports like entertainment way ahead of government policies and governance structures.",
           "layout": "full",
           "videoQuery": "US Capitol building Washington DC",
@@ -450,12 +444,15 @@
           ],
           "visualPrompt": "The United States Capitol building under a partly cloudy sky.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:57:00.643Z"
     },
     {
       "id": "wn_1e9db7bda7",
