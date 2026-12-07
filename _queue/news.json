@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:57:50.673Z",
+  "updatedAt": "2026-12-07T17:58:01.680Z",
   "stories": [
     {
       "id": "wn_6286aa4c4a",
@@ -408,28 +408,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Usher Gifts Yung",
-        "Luxury Bag",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "UsherGiftsYung",
-        "LuxuryBag",
-        "UsherGifts",
-        "YungMiami",
         "Usher",
-        "MiamiConcert"
+        "YungMiami",
+        "MiamiConcert",
+        "SpendDat",
+        "UsherBucks",
+        "HipHopNews",
+        "LiveMusic",
+        "Billboard",
+        "RapUpdates",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show\nUsher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.\nReported via Billboard.\nFollow @qabid1 for fast daily world news.\n#Usher #YungMiami #MiamiConcert #SpendDat #UsherBucks #HipHopNews #LiveMusic #Billboard #RapUpdates #QAB #shorts #viral",
+      "youtubeDescription": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show\n\nUsher surprised Yung Miami with a luxury bag and made it rain custom Usher Bucks during a live performance of 'Spend Dat' in Miami.\n\n#Usher #YungMiami #MiamiConcert #SpendDat #UsherBucks #HipHopNews #LiveMusic #Billboard #RapUpdates #QAB #shorts #viral",
       "videoQueries": [
         "Usher gifting luxury bag Miami concert",
         "Usher making it rain Usher Bucks",
@@ -455,7 +447,8 @@
           ],
           "visualPrompt": "Dynamic footage of Usher handing a luxury designer bag to Yung Miami on a brightly lit concert stage in Miami.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -473,7 +466,8 @@
           ],
           "visualPrompt": "Concertgoers cheering as customized paper currency branded as Usher Bucks falls from the venue rafters during the performance.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -491,12 +485,15 @@
           ],
           "visualPrompt": "Action shot of Usher and Yung Miami performing the track Spend Dat together in front of a massive cheering audience.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:58:00.969Z"
     },
     {
       "id": "wn_2cdb777e95",
