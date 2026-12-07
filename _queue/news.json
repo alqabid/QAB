@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:45:39.800Z",
+  "updatedAt": "2026-12-07T14:46:19.810Z",
   "stories": [
     {
       "id": "wn_68c13db561",
@@ -845,28 +845,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "District Collectors",
-        "Invest Telangana Global",
-        "ANI News",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "DistrictCollectors",
-        "InvestTelanganaGlobal",
-        "ANINews",
-        "Tribal",
         "Telangana",
-        "InvestTelangana"
+        "InvestTelangana",
+        "TribalArtisans",
+        "IndiaTrade",
+        "GlobalMarkets",
+        "DistrictCollectors",
+        "IndianInnovation",
+        "LocalToGlobal",
+        "EconomyNews",
+        "RuralDevelopment",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Tribal talent goes global: District Collectors discuss importance of innovation in marketing local products at Invest Telangana Global Summit 2026\nDistrict Collectors at the Invest Telangana Global Summit 2026 outlined innovative marketing strategies to take local tribal products to international buyers.\nReported via ANI News.\nFollow @qabid1 for fast daily world news.\n#Telangana #InvestTelangana #TribalArtisans #IndiaTrade #GlobalMarkets #DistrictCollectors #IndianInnovation #LocalToGlobal #EconomyNews #RuralDevelopment #shorts #viral",
+      "youtubeDescription": "Tribal talent goes global: District Collectors discuss importance of innovation in marketing local products at Invest Telangana Global Summit 2026\n\nDistrict Collectors at the Invest Telangana Global Summit 2026 outlined innovative marketing strategies to take local tribal products to international buyers.\n\n#Telangana #InvestTelangana #TribalArtisans #IndiaTrade #GlobalMarkets #DistrictCollectors #IndianInnovation #LocalToGlobal #EconomyNews #RuralDevelopment #shorts #viral",
       "videoQueries": [
         "Invest Telangana Global Summit 2026",
         "Telangana tribal products exhibition",
@@ -874,7 +866,7 @@
       ],
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "District Collectors at the Invest Telangana Summit 2026 unveiled plans to launch indigenous tribal products into global markets.",
           "layout": "full",
           "speakerName": "QAB Reporter",
@@ -893,10 +885,11 @@
           ],
           "visualPrompt": "District Collectors addressing delegates at the Invest Telangana Global Summit stage surrounded by branding banners",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Officials emphasized digital branding and innovative supply chains to connect remote artisans directly with international buyers.",
           "layout": "split",
           "speakerName": "District Collector",
@@ -910,10 +903,11 @@
           ],
           "visualPrompt": "Close up of traditional Indian tribal handicrafts and handcrafted products displayed at a high-end trade summit booth",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "The scheme aims to drive sustainable revenue for rural communities while expanding Telangana's export economy.",
           "layout": "full",
           "speakerName": "QAB Reporter",
@@ -927,12 +921,15 @@
           ],
           "visualPrompt": "Wide shot of international delegates interacting with local artisans at a modern business summit exhibition hall",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T14:46:19.285Z"
     },
     {
       "id": "wn_6812ef7d26",
