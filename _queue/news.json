@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:34:49.603Z",
+  "updatedAt": "2026-12-07T13:36:50.137Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -2668,8 +2668,8 @@
           "sfx": "pop"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/KpXhVKGnQx4",
       "videoRefUrl": "",
       "youtubeTags": [
         "shorts",
@@ -2685,7 +2685,7 @@
         "WithNo",
         "Apache"
       ],
-      "updatedAt": "2026-12-07T13:30:44.913Z"
+      "updatedAt": "2026-12-07T13:36:48.050Z"
     }
   ]
 }
