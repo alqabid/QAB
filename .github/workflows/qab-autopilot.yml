@@ -150,6 +150,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 25
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -296,8 +298,17 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ACTION: ${{ inputs.action || 'propose' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
+          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
+          NEWS_REGION: ${{ inputs.news_region || 'global' }}
+          NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           QAB_ENGINE_LOG: /tmp/qab-engine.log
           SELF_HEAL_ATTEMPT: "1"
         run: |
@@ -305,7 +316,7 @@ jobs:
 
       - name: Resume QAB Engine after Self-Heal
         id: engine_resume
-        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true'
+        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true' && steps.heal.outputs.recovery_mode != 'already_done'
         continue-on-error: true
         working-directory: automation
         env:
@@ -324,7 +335,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
-          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_ID: ${{ steps.heal.outputs.override_news_id || inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
@@ -354,7 +365,7 @@ jobs:
         run: |
           set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
-          echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID"
+          echo "Resuming QAB Engine after Self-Heal | action=$ACTION | proposal_id=$PROPOSAL_ID | news_id=$NEWS_ID"
           if [ "$ACTION" = "propose" ]; then
             npm run propose 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "publish-proposal" ]; then
@@ -377,14 +388,23 @@ jobs:
 
       - name: Auto-Diagnose & Self-Heal Backend (Attempt 2)
         id: heal_2
-        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true' && steps.engine_resume.outcome == 'failure'
+        if: steps.engine.outcome == 'failure' && steps.heal.outputs.healed == 'true' && steps.heal.outputs.recovery_mode != 'already_done' && steps.engine_resume.outcome == 'failure'
         continue-on-error: true
         working-directory: automation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ACTION: ${{ inputs.action || 'propose' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
+          NEWS_ID: ${{ steps.heal.outputs.override_news_id || inputs.news_id || '' }}
+          NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
+          NEWS_REGION: ${{ inputs.news_region || 'global' }}
+          NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           QAB_ENGINE_LOG: /tmp/qab-engine-retry1.log
           SELF_HEAL_ATTEMPT: "2"
         run: |
@@ -392,7 +412,7 @@ jobs:
 
       - name: Resume QAB Engine after Self-Heal (Attempt 2)
         id: engine_resume_2
-        if: steps.engine_resume.outcome == 'failure' && steps.heal_2.outputs.healed == 'true'
+        if: steps.engine_resume.outcome == 'failure' && steps.heal_2.outputs.healed == 'true' && steps.heal_2.outputs.recovery_mode != 'already_done'
         working-directory: automation
         env:
           SELF_HEAL_RETRY: "true"
@@ -410,7 +430,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
-          NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_ID: ${{ steps.heal_2.outputs.override_news_id || steps.heal.outputs.override_news_id || inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
@@ -438,30 +458,37 @@ jobs:
           OVERRIDE_THUMB_STYLE: ${{ inputs.override_thumb_style || '' }}
           SEAMLESS_LOOP: ${{ inputs.seamless_loop || 'false' }}
         run: |
+          set -o pipefail
           ACTION="${{ inputs.action || 'propose' }}"
-          echo "Resuming QAB Engine after Self-Heal (Attempt 2) | action=$ACTION | proposal_id=$PROPOSAL_ID"
+          echo "Resuming QAB Engine after Self-Heal (Attempt 2) | action=$ACTION | proposal_id=$PROPOSAL_ID | news_id=$NEWS_ID"
           if [ "$ACTION" = "propose" ]; then
-            npm run propose
+            npm run propose 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "publish-proposal" ]; then
-            node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID"
+            node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "render-storyboard" ]; then
-            node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID"
+            node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "scout-news" ]; then
-            node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY"
+            node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" --region="$NEWS_REGION" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "publish-news" ]; then
-            node scripts/world-news.mjs --publish-id="$NEWS_ID"
+            node scripts/world-news.mjs --publish-id="$NEWS_ID" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry2.log
+          elif [ "$ACTION" = "autopilot-news" ]; then
+            node scripts/world-news.mjs --autopilot --category="$NEWS_CATEGORY" --region="$NEWS_REGION" --max-posts=1 --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "demo" ]; then
-            npm run autopilot:demo
+            npm run autopilot:demo 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "dry-run" ]; then
-            npm run autopilot:dry
+            npm run autopilot:dry 2>&1 | tee /tmp/qab-engine-retry2.log
           else
-            npm run autopilot
+            npm run autopilot 2>&1 | tee /tmp/qab-engine-retry2.log
           fi
 
       - name: Fail if Self-Heal could not recover
         if: (steps.engine.outcome == 'failure' && steps.heal.outputs.healed != 'true') || (steps.engine_resume.outcome == 'failure' && steps.heal_2.outputs.healed != 'true')
         run: |
-          echo "Engine failed and self-heal did not produce a verified code patch."
+          if [ -f _ops/engine-status.json ]; then
+            echo "=== Self-Heal Engine Status ==="
+            cat _ops/engine-status.json
+          fi
+          echo "Engine failed and self-heal did not produce a verified recovery."
           exit 1
 
       - name: Upload rendered Shorts & thumbnails as workflow artifact

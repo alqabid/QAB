@@ -2955,37 +2955,71 @@ async function saveNewsDbToRepo(
   commitMsg = "chore(news): update world news queue [skip ci]",
   nextHistory = null
 ) {
-  const latest = await readRepoFile("_queue/news.json").catch(() => ({
-    text: '{"stories":[],"history":[]}',
-    sha: null,
-  }));
-  let latestHistory = [];
-  try {
-    const parsed = JSON.parse(latest.text || "{}");
-    latestHistory = Array.isArray(parsed?.history) ? parsed.history : [];
-  } catch {}
-  const histMap = new Map();
-  for (const h of [...(nextHistory || state.newsHistory || []), ...latestHistory]) {
-    if (h?.id && !histMap.has(h.id)) histMap.set(h.id, h);
+  const nowMs = Date.now();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const latest = await readRepoFile("_queue/news.json").catch(() => ({
+      text: '{"stories":[],"history":[]}',
+      sha: null,
+    }));
+    let latestStories = [];
+    let latestHistory = [];
+    try {
+      const parsed = JSON.parse(latest.text || "{}");
+      latestStories = Array.isArray(parsed?.stories) ? parsed.stories : [];
+      latestHistory = Array.isArray(parsed?.history) ? parsed.history : [];
+    } catch {}
+    const histMap = new Map();
+    for (const h of [...(nextHistory || state.newsHistory || []), ...latestHistory]) {
+      if (h?.id && !histMap.has(h.id)) histMap.set(h.id, h);
+    }
+    const activeMap = new Map();
+    for (const s of nextStories || []) {
+      const stUpper = String(s?.status || "PENDING").toUpperCase();
+      if (!s?.id || ARCHIVED_NEWS_STATUSES.has(stUpper) || histMap.has(s.id)) continue;
+      activeMap.set(s.id, s);
+    }
+    // Preserve concurrent in-flight APPROVED stories saved by earlier approvals on GitHub
+    for (const rem of latestStories) {
+      if (!rem?.id || activeMap.has(rem.id) || histMap.has(rem.id)) continue;
+      const remUpper = String(rem.status || "").toUpperCase();
+      if (remUpper !== "APPROVED") continue;
+      const appTs = Date.parse(rem.updatedAt || rem.createdAt || "");
+      const stale = !Number.isNaN(appTs) && nowMs - appTs > STALE_APPROVED_NEWS_MS;
+      if (!stale) activeMap.set(rem.id, rem);
+    }
+    const activeOnly = Array.from(activeMap.values()).sort((a, b) => {
+      const aApp = String(a?.status || "").toUpperCase() === "APPROVED" ? 1 : 0;
+      const bApp = String(b?.status || "").toUpperCase() === "APPROVED" ? 1 : 0;
+      if (bApp !== aApp) return bApp - aApp;
+      const aTr = a?.isTrending ? 1 : 0;
+      const bTr = b?.isTrending ? 1 : 0;
+      if (bTr !== aTr) return bTr - aTr;
+      return (Date.parse(b?.pubDate || b?.createdAt || "") || 0) - (Date.parse(a?.pubDate || a?.createdAt || "") || 0);
+    });
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      stories: activeOnly.slice(0, 80),
+      history: Array.from(histMap.values()).slice(0, 500),
+    };
+    try {
+      await ghApi(`/contents/_queue/news.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: encodeBase64Utf8(`${JSON.stringify(payload, null, 2)}\n`),
+          ...(latest.sha ? { sha: latest.sha } : {}),
+          branch: CONFIG.branch,
+        }),
+      });
+      return;
+    } catch (err) {
+      if (attempt === 0 && /409|does not match|expected/i.test(err?.message || "")) {
+        continue;
+      }
+      throw err;
+    }
   }
-  const activeOnly = (nextStories || []).filter(
-    (s) => !ARCHIVED_NEWS_STATUSES.has(String(s?.status || "PENDING").toUpperCase())
-  );
-  const payload = {
-    updatedAt: new Date().toISOString(),
-    stories: activeOnly.slice(0, 45),
-    history: Array.from(histMap.values()).slice(0, 500),
-  };
-  await ghApi(`/contents/_queue/news.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message: commitMsg,
-      content: encodeBase64Utf8(`${JSON.stringify(payload, null, 2)}\n`),
-      ...(latest.sha ? { sha: latest.sha } : {}),
-      branch: CONFIG.branch,
-    }),
-  });
 }
 
 function renderNewsFeed() {

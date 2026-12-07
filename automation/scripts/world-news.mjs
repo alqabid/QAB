@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import {
@@ -2330,6 +2331,32 @@ async function fetchDirectConversationClip({
   return null;
 }
 
+export function recoverNewsStoryFromGitHistory(newsId, maxCommits = 20) {
+  const cleanId = String(newsId || "").trim();
+  if (!cleanId) return null;
+  const repoRoot = PATHS.root || PATHS.workspace;
+  const logRes = spawnSync(
+    "git",
+    ["log", "-n", String(maxCommits), "--format=%H", "--", "_queue/news.json"],
+    { cwd: repoRoot, encoding: "utf8", windowsHide: true }
+  );
+  if (logRes.status !== 0 || !logRes.stdout) return null;
+  for (const sha of logRes.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)) {
+    const showRes = spawnSync("git", ["show", `${sha}:_queue/news.json`], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      windowsHide: true,
+    });
+    if (showRes.status !== 0 || !showRes.stdout) continue;
+    try {
+      const parsed = JSON.parse(showRes.stdout);
+      const hit = (parsed?.stories || []).find((s) => s?.id === cleanId);
+      if (hit) return { ...hit, status: "APPROVED" };
+    } catch {}
+  }
+  return null;
+}
+
 export async function publishWorldNews({
   newsId = "",
   newsStyle = "",
@@ -2343,6 +2370,25 @@ export async function publishWorldNews({
     story = buildDemoNewsStory();
   } else if (newsId) {
     story = (db.stories || []).find((s) => s.id === newsId) || null;
+    if (!story) {
+      const histHit = (db.history || []).find((h) => h?.id === newsId);
+      if (histHit && (histHit.status === "PUBLISHED" || histHit.status === "RENDERED")) {
+        console.log(
+          `[WORLD-NEWS] Story "${newsId}" already archived (${histHit.status}) — skipping duplicate run.`
+        );
+        return {
+          alreadyPublished: true,
+          storyId: newsId,
+          youtubeUrl: histHit.youtubeUrl || "",
+          newsStyle: histHit.newsStyle || newsStyle || "tabloid-brief",
+        };
+      }
+      const recovered = recoverNewsStoryFromGitHistory(newsId, 20);
+      if (recovered) {
+        story = recovered;
+        console.log(`[WORLD-NEWS] Recovered "${newsId}" from git history.`);
+      }
+    }
   } else {
     story =
       (db.stories || []).find((s) => s.status === "APPROVED") ||

@@ -24,6 +24,10 @@ export function redactSecrets(text) {
   return String(text || "")
     .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[REDACTED_GEMINI_KEY]")
     .replace(/gh[pousr]_[0-9A-Za-z_]{20,}/g, "[REDACTED_GH_TOKEN]")
+    .replace(/hf_[0-9A-Za-z]{16,}/g, "[REDACTED_HF_TOKEN]")
+    .replace(/gsk_[0-9A-Za-z]{16,}/g, "[REDACTED_GROQ_KEY]")
+    .replace(/sk-ant-[0-9A-Za-z_-]{16,}/g, "[REDACTED_ANTHROPIC_KEY]")
+    .replace(/sk-or-[0-9A-Za-z_-]{16,}/g, "[REDACTED_OPENROUTER_KEY]")
     .replace(/sk-[0-9A-Za-z_-]{20,}/g, "[REDACTED_OPENAI_KEY]")
     .replace(/Bearer\s+[0-9A-Za-z._-]+/gi, "Bearer [REDACTED]");
 }

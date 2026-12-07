@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -44,23 +45,22 @@ const KNOWN_USER_ISSUES = [
     userActionRequired:
       "Twitch API credentials were rejected. Check `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` in GitHub Secrets.",
   },
-  {
-    pattern: /Proposal ".*" not found in _queue\/proposals\.json/i,
-    category: "queue_state",
-    userActionRequired:
-      "The selected proposal ID was not found in `_queue/proposals.json`. Scout a fresh proposal from the Create tab.",
-  },
 ];
 
 const LOG_TAG_FILE_MAP = [
+  { tag: /\[WORLD-NEWS\]|publishWorldNews|scoutWorldwideNews|fetchBeatMatchedVideoClips/i, file: "automation/scripts/world-news.mjs" },
   { tag: /\[AUTH\]|Authenticity gate|assertJobAuthentic|normalizeStreamerKey|isSameStreamer/i, file: "automation/scripts/authenticity.mjs" },
   { tag: /\[CURATE\]|buildSeenTracker|isAlreadyProcessed|normalizeSourceUrl/i, file: "automation/scripts/lib/curation.mjs" },
   { tag: /\[LAYOUT\]|detectClipLayout/i, file: "automation/scripts/lib/layout.mjs" },
   { tag: /\[UPLOAD\]|videos\.insert|thumbnails\.set|uploadShortToYouTube/i, file: "automation/scripts/upload-youtube.mjs" },
   { tag: /\[CUTOUT\]|removeBackground/i, file: "automation/scripts/lib/cutout.mjs" },
   { tag: /\[TRANSCRIBE\]|\[VIDEO\]|whisper|ensureWhisperReady/i, file: "automation/scripts/transcribe.mjs" },
+  { tag: /\[TTS\]|edge-tts|kokoro|synthesizeSpeechToMp3/i, file: "automation/scripts/lib/tts.mjs" },
+  { tag: /free-llm|generateFreeLlmJson/i, file: "automation/scripts/lib/free-llm.mjs" },
+  { tag: /viral-meta|buildViralHashtagsAndTags/i, file: "automation/scripts/lib/viral-meta.mjs" },
   { tag: /\[GEMINI\]|getGeminiTextModels|getGeminiImageModels/i, file: "automation/scripts/lib/gemini.mjs" },
   { tag: /\[SYNC\]|sync-state/i, file: "automation/scripts/sync-state.mjs" },
+  { tag: /\[STORYBOARD\]/i, file: "automation/scripts/storyboard.mjs" },
   { tag: /\[CARTOON\]/i, file: "automation/scripts/cartoon.mjs" },
   { tag: /\[THUMB\]/i, file: "automation/scripts/thumbnail.mjs" },
   {
@@ -73,6 +73,7 @@ const LOG_TAG_FILE_MAP = [
   { tag: /\[ANALYTICS\]/i, file: "automation/scripts/analytics-sync.mjs" },
   { tag: /\[AUTOPILOT\]/i, file: "automation/scripts/autopilot.mjs" },
   { tag: /\[PROPOSE\]/i, file: "automation/scripts/propose.mjs" },
+  { tag: /QabNewsShort/i, file: "automation/src/QabNewsShort.tsx" },
   { tag: /QabCartoonShort/i, file: "automation/src/QabCartoonShort.tsx" },
   { tag: /QabShort/i, file: "automation/src/QabShort.tsx" },
   { tag: /QabThumb/i, file: "automation/src/QabThumb.tsx" },
@@ -81,6 +82,8 @@ const LOG_TAG_FILE_MAP = [
 const SAFE_SMOKE_IMPORT_FILES = new Set([
   "automation/scripts/lib/env.mjs",
   "automation/scripts/lib/gemini.mjs",
+  "automation/scripts/lib/free-llm.mjs",
+  "automation/scripts/lib/viral-meta.mjs",
   "automation/scripts/lib/curation.mjs",
   "automation/scripts/lib/layout.mjs",
   "automation/scripts/lib/cutout.mjs",
@@ -227,7 +230,15 @@ export function extractErrorContext(logText) {
 
   if (fileRefs.size === 0) {
     const action = (process.env.ACTION || "").trim();
-    addRef(action === "propose" ? "automation/scripts/propose.mjs" : "automation/scripts/autopilot.mjs");
+    if (/^(publish-news|scout-news|autopilot-news)$/.test(action)) {
+      addRef("automation/scripts/world-news.mjs");
+    } else if (action === "render-storyboard") {
+      addRef("automation/scripts/storyboard.mjs");
+    } else if (action === "propose") {
+      addRef("automation/scripts/propose.mjs");
+    } else {
+      addRef("automation/scripts/autopilot.mjs");
+    }
   }
 
   if (/ranking/i.test(logText) && fs.existsSync(path.join(WORKSPACE_ROOT, "automation/scripts/autopilot.mjs"))) {
@@ -543,16 +554,219 @@ export function verifyModifiedFiles(relFiles = []) {
   return { ok: true };
 }
 
-export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = "", dryRun = false }) {
-  const combined = `${errorSummary}\n${focal}`;
+function findItemInGitHistory(relFile, matcherFn, maxCommits = 20) {
+  const logRes = runGit(["log", "-n", String(maxCommits), "--format=%H", "--", relFile]);
+  if (!logRes.ok || !logRes.stdout) return null;
+  for (const sha of logRes.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)) {
+    const showRes = runGit(["show", `${sha}:${relFile}`]);
+    if (!showRes.ok || !showRes.stdout) continue;
+    try {
+      const parsed = JSON.parse(showRes.stdout);
+      const found = matcherFn(parsed);
+      if (found) return found;
+    } catch {}
+  }
+  return null;
+}
+
+function purgeTempBuildDirs({ includeWork = false } = {}) {
+  for (const entry of fs.readdirSync(AUTOMATION_ROOT, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name.startsWith(".tmp-autopilot")) {
+      fs.rmSync(path.join(AUTOMATION_ROOT, entry.name), { recursive: true, force: true });
+    }
+  }
+  try {
+    const tmpDir = os.tmpdir();
+    for (const entry of fs.readdirSync(tmpDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && /^(?:remotion-|chromium-)/.test(entry.name)) {
+        fs.rmSync(path.join(tmpDir, entry.name), { recursive: true, force: true });
+      }
+    }
+  } catch {}
+  if (includeWork && PATHS.shortsDir && fs.existsSync(PATHS.shortsDir)) {
+    try {
+      for (const sDir of fs.readdirSync(PATHS.shortsDir, { withFileTypes: true })) {
+        if (!sDir.isDirectory()) continue;
+        const workSub = path.join(PATHS.shortsDir, sDir.name, "02_work");
+        if (fs.existsSync(workSub)) fs.rmSync(workSub, { recursive: true, force: true });
+      }
+    } catch {}
+  }
+}
+
+function sleepSyncMs(ms) {
+  if (!ms || ms <= 0) return;
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+export function tryDeterministicHeal({
+  logText = "",
+  errorSummary = "",
+  focal = "",
+  attempt = 1,
+  dryRun = false,
+}) {
+  const combined = `${errorSummary}\n${focal}\n${logText.slice(-4000)}`;
   const isJsRuntimeError =
-    /\b(?:ReferenceError|TypeError|RangeError|URIError|EvalError)\b/.test(combined) &&
+    /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError)\b/.test(combined) &&
     !/JSON/i.test(combined);
 
-  // 1. Auto-repair corrupted JSON state files
-  if (/SyntaxError.*JSON|Unexpected end of JSON|Unexpected token.*JSON/i.test(combined)) {
+  // Playbook 1: Missing or concurrently-clobbered News Story in _queue/news.json
+  const newsMissingMatch = combined.match(/News story "([^"]+)" not found in _queue\/news\.json/i);
+  if (newsMissingMatch) {
+    const targetId = newsMissingMatch[1] || process.env.NEWS_ID || "";
+    if (dryRun) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `News story "${targetId}" was missing or overwritten in _queue/news.json during concurrent updates.`,
+        fixSummary: `Recovering "${targetId}" via git pull, git history, or next approved news story.`,
+        fixedFiles: ["_queue/news.json"],
+      };
+    }
+    runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+    const newsAbs = path.join(WORKSPACE_ROOT, "_queue/news.json");
+    let db = { stories: [], history: [] };
+    try {
+      if (fs.existsSync(newsAbs)) db = JSON.parse(fs.readFileSync(newsAbs, "utf8")) || db;
+    } catch {}
+    const stories = Array.isArray(db.stories) ? db.stories : [];
+    const history = Array.isArray(db.history) ? db.history : [];
+
+    if (targetId && targetId !== "APPROVED" && stories.some((s) => s?.id === targetId)) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `News story "${targetId}" was already present on remote origin/main after git rebase.`,
+        fixSummary: `Synced remote _queue/news.json containing "${targetId}" and retrying publish.`,
+        fixedFiles: [],
+      };
+    }
+
+    const histHit = targetId && history.find((h) => h?.id === targetId && (h.status === "PUBLISHED" || h.status === "RENDERED"));
+    if (histHit) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "already_done",
+        diagnosis: `News story "${targetId}" was already ${histHit.status} (${histHit.youtubeUrl || "completed"}).`,
+        fixSummary: `Verified "${targetId}" already finished in queue history; no duplicate publish needed.`,
+        fixedFiles: [],
+      };
+    }
+
+    if (targetId && targetId !== "APPROVED") {
+      const restored = findItemInGitHistory(
+        "_queue/news.json",
+        (parsed) => (parsed?.stories || []).find((s) => s?.id === targetId),
+        20
+      );
+      if (restored) {
+        const nextDb = {
+          ...db,
+          updatedAt: new Date().toISOString(),
+          stories: [{ ...restored, status: "APPROVED" }, ...stories.filter((s) => s?.id !== targetId)],
+          history,
+        };
+        fs.writeFileSync(newsAbs, JSON.stringify(nextDb, null, 2) + "\n", "utf8");
+        return {
+          healed: true,
+          category: "queue_recovery",
+          recoveryMode: "retry",
+          diagnosis: `News story "${targetId}" was clobbered in _queue/news.json by a concurrent update.`,
+          fixSummary: `Restored "${targetId}" from git commit history back into _queue/news.json as APPROVED.`,
+          fixedFiles: ["_queue/news.json"],
+        };
+      }
+    }
+
+    const nextApproved = stories.find((s) => String(s?.status || "").toUpperCase() === "APPROVED");
+    if (nextApproved?.id) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        overrideNewsId: nextApproved.id,
+        diagnosis: `Requested story "${targetId}" is gone; switching retry to queued APPROVED story "${nextApproved.id}".`,
+        fixSummary: `Redirected retry to next approved story "${nextApproved.id}".`,
+        fixedFiles: [],
+      };
+    }
+
+    spawnSync(process.execPath, ["scripts/world-news.mjs", "--scout", "--category=all"], {
+      cwd: AUTOMATION_ROOT,
+      encoding: "utf8",
+      windowsHide: true,
+    });
+    return {
+      healed: true,
+      category: "queue_recovery",
+      recoveryMode: "already_done",
+      diagnosis: `Requested story "${targetId}" no longer exists; replenished _queue/news.json with fresh stories.`,
+      fixSummary: "Synced and replenished _queue/news.json with fresh breaking news stories.",
+      fixedFiles: ["_queue/news.json"],
+    };
+  }
+
+  // Playbook 2: Missing or concurrently-clobbered Proposal in _queue/proposals.json
+  const propMissingMatch = combined.match(/Proposal "([^"]+)" not found in _queue\/proposals\.json/i);
+  if (propMissingMatch) {
+    const propId = propMissingMatch[1] || process.env.PROPOSAL_ID || "";
+    if (dryRun) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `Proposal "${propId}" was missing in _queue/proposals.json.`,
+        fixSummary: `Recovering proposal "${propId}" via git sync or history.`,
+        fixedFiles: ["_queue/proposals.json"],
+      };
+    }
+    runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+    const propAbs = path.join(WORKSPACE_ROOT, "_queue/proposals.json");
+    let props = [];
+    try {
+      if (fs.existsSync(propAbs)) props = JSON.parse(fs.readFileSync(propAbs, "utf8")) || [];
+    } catch {}
+    if (Array.isArray(props) && props.some((p) => p?.id === propId)) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `Proposal "${propId}" recovered from remote origin/main after git rebase.`,
+        fixSummary: `Synced remote _queue/proposals.json containing "${propId}".`,
+        fixedFiles: [],
+      };
+    }
+    const restoredProp = findItemInGitHistory(
+      "_queue/proposals.json",
+      (arr) => (Array.isArray(arr) ? arr.find((p) => p?.id === propId) : null),
+      20
+    );
+    if (restoredProp) {
+      const nextProps = [{ ...restoredProp, status: "APPROVED" }, ...(Array.isArray(props) ? props : [])];
+      fs.writeFileSync(propAbs, JSON.stringify(nextProps, null, 2) + "\n", "utf8");
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `Proposal "${propId}" was overwritten in _queue/proposals.json by a concurrent commit.`,
+        fixSummary: `Restored "${propId}" from git history into _queue/proposals.json.`,
+        fixedFiles: ["_queue/proposals.json"],
+      };
+    }
+    return { healed: false };
+  }
+
+  // Playbook 3: Auto-repair corrupted JSON state files across all 7 queue/ops files
+  if (/SyntaxError.*JSON|Unexpected end of JSON|Unexpected token.*JSON|JSON\.parse/i.test(combined)) {
     const stateSpecs = [
+      { rel: "_queue/news.json", fallback: '{"stories":[],"history":[]}\n' },
       { rel: "_queue/proposals.json", fallback: "[]\n" },
+      { rel: "_queue/storyboards.json", fallback: "[]\n" },
+      { rel: "_queue/jobs.json", fallback: "[]\n" },
       { rel: "_ops/processed-clips.json", fallback: "[]\n" },
       { rel: "_ops/engine-status.json", fallback: "{}\n" },
       { rel: "_ops/performance-insights.json", fallback: "{}\n" },
@@ -574,6 +788,7 @@ export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = 
       return {
         healed: true,
         category: "state_repair",
+        recoveryMode: "retry",
         diagnosis: `Corrupted JSON state file detected (${repaired.join(", ")}).`,
         fixSummary: `Reset malformed JSON state file(s) ${repaired.join(", ")} to valid baseline.`,
         fixedFiles: repaired,
@@ -581,24 +796,68 @@ export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = 
     }
   }
 
-  // 2. Clean corrupted Whisper.cpp binary or model cache so retry rebuilds cleanly
-  if (
-    !isJsRuntimeError &&
-    /whisper\.cpp|failed to initialize whisper|ggml-.*\.bin|ENOENT.*whisper/i.test(combined)
-  ) {
-    if (!dryRun && fs.existsSync(PATHS.whisperDir)) {
-      fs.rmSync(PATHS.whisperDir, { recursive: true, force: true });
+  // Playbook 4: Git lock, non-fast-forward push, or rebase conflict recovery
+  if (!isJsRuntimeError && /index\.lock|non-fast-forward|failed to push some refs|cannot lock ref|CONFLICT \(content\)|rebase in progress/i.test(combined)) {
+    if (!dryRun) {
+      const lockAbs = path.join(WORKSPACE_ROOT, ".git", "index.lock");
+      if (fs.existsSync(lockAbs)) {
+        try { fs.unlinkSync(lockAbs); } catch {}
+      }
+      runGit(["rebase", "--abort"]);
+      runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
     }
     return {
       healed: true,
-      category: "env_repair",
-      diagnosis: "Whisper.cpp binary or model cache appeared corrupted or incomplete.",
-      fixSummary: "Cleared automation/.whisper-cpp cache so the retry installs a clean Whisper model.",
+      category: "git_repair",
+      recoveryMode: "retry",
+      diagnosis: "Git lock or remote ref contention blocked repository sync.",
+      fixSummary: "Cleared stale .git/index.lock, aborted partial rebase, and rebased cleanly on origin/main.",
       fixedFiles: [],
     };
   }
 
-  // 3. Upgrade stale yt-dlp on extractor/signature errors (skip explicit bot-cookie blocks)
+  // Playbook 5: Remotion / Headless Chromium / Bundle Crash Recovery
+  if (
+    !isJsRuntimeError &&
+    /Target closed|Protocol error|Navigation failed|Browser has been closed|Timeout.*remotion|Timed out.*waiting|ECONNREFUSED.*(?:127\.0\.0\.1|localhost)|Could not find Chrome|webpack.*bundle/i.test(
+      combined
+    )
+  ) {
+    if (!dryRun) {
+      purgeTempBuildDirs({ includeWork: false });
+      sleepSyncMs(3000);
+    }
+    return {
+      healed: true,
+      category: "remotion_repair",
+      recoveryMode: "retry",
+      diagnosis: "Remotion headless browser or bundle server crashed during render.",
+      fixSummary: "Purged temporary Remotion/Chromium caches and prepared clean render retry.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 6: FFmpeg / Corrupt Temp Clip / Media Decode Recovery
+  if (
+    !isJsRuntimeError &&
+    /Invalid data found when processing input|moov atom not found|Error while decoding stream|Output file does not contain any stream|ffmpeg.*exited with code/i.test(
+      combined
+    )
+  ) {
+    if (!dryRun) {
+      purgeTempBuildDirs({ includeWork: false });
+    }
+    return {
+      healed: true,
+      category: "media_repair",
+      recoveryMode: "retry",
+      diagnosis: "Corrupted partial video download or invalid FFmpeg media stream halted processing.",
+      fixSummary: "Cleared corrupted temporary media files so retry fetches fresh clean streams.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 7: Upgrade stale yt-dlp & flush extractor cache on player/signature errors
   const hasExplicitBotCookieWall =
     /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES/i.test(
       combined
@@ -606,18 +865,19 @@ export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = 
   if (
     !isJsRuntimeError &&
     !hasExplicitBotCookieWall &&
-    /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden/i.test(
+    /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden|SABR|JS challenge/i.test(
       combined
     )
   ) {
     if (!dryRun) {
+      spawnSync(PATHS.ytDlpExe, ["--rm-cache-dir"], { cwd: AUTOMATION_ROOT, encoding: "utf8", windowsHide: true });
       const pipBin =
         process.platform === "win32"
           ? path.join(AUTOMATION_ROOT, ".venv", "Scripts", "pip.exe")
           : path.join(AUTOMATION_ROOT, ".venv", "bin", "pip");
       let upgraded = false;
       if (fs.existsSync(pipBin)) {
-        const up = spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp"], {
+        const up = spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp", "curl_cffi"], {
           cwd: AUTOMATION_ROOT,
           encoding: "utf8",
           windowsHide: true,
@@ -631,34 +891,123 @@ export function tryDeterministicHeal({ logText = "", errorSummary = "", focal = 
         });
         upgraded = up.status === 0;
       }
-      if (!upgraded) {
-        return { healed: false };
-      }
+      if (!upgraded) return { healed: false };
     }
     return {
       healed: true,
       category: "env_repair",
+      recoveryMode: "retry",
       diagnosis: "yt-dlp extractor failed due to an outdated YouTube player/signature parser.",
-      fixSummary: "Upgraded yt-dlp to the latest release before retrying the clip download.",
+      fixSummary: "Cleared yt-dlp cache and upgraded yt-dlp + curl_cffi before retrying download.",
       fixedFiles: [],
     };
   }
 
-  // 4. Clean stale .tmp-autopilot scratch directories on temp I/O / space errors
-  if (/\.tmp-autopilot.*(?:ENOENT|EBUSY|EPERM)|ENOSPC/i.test(combined)) {
+  // Playbook 8: Missing third-party node_modules package recovery
+  if (/Cannot find module '(?!\.\/|\.\.\/)[^']+'|ERR_MODULE_NOT_FOUND.*node_modules/i.test(combined)) {
     if (!dryRun) {
-      for (const entry of fs.readdirSync(AUTOMATION_ROOT, { withFileTypes: true })) {
-        if (entry.isDirectory() && entry.name.startsWith(".tmp-autopilot")) {
-          fs.rmSync(path.join(AUTOMATION_ROOT, entry.name), { recursive: true, force: true });
-        }
+      const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
+      const install = spawnSync(npmBin, ["ci"], {
+        cwd: AUTOMATION_ROOT,
+        env: { ...process.env, npm_config_onnxruntime_node_install_cuda: "skip" },
+        encoding: "utf8",
+        windowsHide: true,
+        shell: process.platform === "win32",
+      });
+      if (install.status !== 0) return { healed: false };
+    }
+    return {
+      healed: true,
+      category: "deps_repair",
+      recoveryMode: "retry",
+      diagnosis: "Missing or incomplete npm dependency detected inside automation/node_modules.",
+      fixSummary: "Restored npm dependencies with `npm ci` prior to retry.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 9: Whisper.cpp / Kokoro-TTS / Edge-TTS cache & transient voice synthesis recovery
+  if (
+    !isJsRuntimeError &&
+    /whisper\.cpp|failed to initialize whisper|ggml-.*\.bin|ENOENT.*whisper|kokoro|NoAudioReceived|edge-tts/i.test(
+      combined
+    )
+  ) {
+    if (!dryRun) {
+      if (/whisper/i.test(combined) && fs.existsSync(PATHS.whisperDir)) {
+        fs.rmSync(PATHS.whisperDir, { recursive: true, force: true });
+      }
+      const kokoroDir = path.join(AUTOMATION_ROOT, ".kokoro-tts");
+      if (/kokoro/i.test(combined) && fs.existsSync(kokoroDir)) {
+        fs.rmSync(kokoroDir, { recursive: true, force: true });
+      }
+      if (/NoAudioReceived|edge-tts/i.test(combined)) {
+        sleepSyncMs(4000);
       }
     }
     return {
       healed: true,
-      category: "env_repair",
-      diagnosis: "Temporary autopilot workspace state was locked or exhausted disk space.",
-      fixSummary: "Purged stale automation/.tmp-autopilot* temporary directories prior to retry.",
+      category: "tts_whisper_repair",
+      recoveryMode: "retry",
+      diagnosis: "TTS or Whisper model cache/connection failed during voice or caption generation.",
+      fixSummary: "Cleared corrupt TTS/Whisper caches and paused cleanly before retrying synthesis.",
       fixedFiles: [],
+    };
+  }
+
+  // Playbook 10a: Clean stale scratch & work directories on disk/lock errors
+  if (/\.tmp-autopilot.*(?:ENOENT|EBUSY|EPERM)|ENOSPC/i.test(combined)) {
+    if (!dryRun) {
+      purgeTempBuildDirs({ includeWork: true });
+    }
+    return {
+      healed: true,
+      category: "env_repair",
+      recoveryMode: "retry",
+      diagnosis: "Temporary autopilot workspace state was locked or exhausted disk space.",
+      fixSummary: "Purged stale temporary and work directories prior to retry.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 10b: Transient network / API rate limit (429 / 5xx / ETIMEDOUT) backoff
+  const hasPermanentAuthErr = /API_KEY_INVALID|invalid_grant|401 Unauthorized|PERMISSION_DENIED/i.test(combined);
+  if (
+    !isJsRuntimeError &&
+    !hasPermanentAuthErr &&
+    /HTTP (?:429|500|502|503|504)|ETIMEDOUT|ECONNRESET|EAI_AGAIN|ENOTFOUND|fetch failed|socket hang up|rateLimitExceeded|Too Many Requests/i.test(
+      combined
+    )
+  ) {
+    if (!dryRun) {
+      sleepSyncMs(Number(attempt) <= 1 ? 12000 : 25000);
+    }
+    return {
+      healed: true,
+      category: "transient_retry",
+      recoveryMode: "retry",
+      diagnosis: "Transient upstream network timeout or API rate limit (429/5xx) interrupted the job.",
+      fixSummary: "Backed off cleanly after transient API/network error before retrying.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 11: Empty or unclippable news queue replenishment
+  if (!isJsRuntimeError && /0 verified real video clips|skippedNoVideo|No stories available/i.test(combined)) {
+    if (!dryRun) {
+      spawnSync(process.execPath, ["scripts/world-news.mjs", "--scout", "--category=all"], {
+        cwd: AUTOMATION_ROOT,
+        encoding: "utf8",
+        windowsHide: true,
+      });
+    }
+    return {
+      healed: true,
+      category: "queue_recovery",
+      recoveryMode: "retry",
+      diagnosis: "Active news queue had no verified matching video clips remaining.",
+      fixSummary: "Scouted fresh trending breaking stories with current footage into _queue/news.json.",
+      fixedFiles: ["_queue/news.json"],
     };
   }
 
@@ -678,10 +1027,45 @@ function parseAiJsonResponse(rawText) {
   return JSON.parse(jsonMatch[0]);
 }
 
+async function callOpenAiCompatibleDoctor({ url, apiKey, model, prompt, providerLabel, errors }) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.1,
+        max_tokens: 2800,
+        messages: [{ role: "user", content: prompt }],
+      }),
+    });
+    if (!res.ok) {
+      errors.push(`${providerLabel}:${model}: HTTP ${res.status}`);
+      return null;
+    }
+    const data = await res.json();
+    const rawText = data?.choices?.[0]?.message?.content || "";
+    if (!rawText) {
+      errors.push(`${providerLabel}:${model}: empty response`);
+      return null;
+    }
+    const parsed = parseAiJsonResponse(rawText);
+    console.log(`[SELF-HEAL] Doctor model responded via ${providerLabel}:${model}.`);
+    return parsed;
+  } catch (err) {
+    errors.push(`${providerLabel}:${model}: ${summarizeError(err)}`);
+    return null;
+  }
+}
+
 async function callDoctorModel(prompt) {
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const errors = [];
 
+  // 1. Gemini
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
     const ai = new GoogleGenAI({ apiKey: geminiKey });
     const models = await getGeminiTextModels(geminiKey, { preferPro: true });
@@ -690,44 +1074,112 @@ async function callDoctorModel(prompt) {
         const response = await ai.models.generateContent({ model, contents: prompt });
         const rawText = (response?.text || "").trim();
         if (!rawText) {
-          errors.push(`${model}: empty response`);
+          errors.push(`gemini:${model}: empty response`);
           continue;
         }
-        return parseAiJsonResponse(rawText);
+        const parsed = parseAiJsonResponse(rawText);
+        console.log(`[SELF-HEAL] Doctor model responded via gemini:${model}.`);
+        return parsed;
       } catch (err) {
         const msg = summarizeError(err);
         console.warn(`[SELF-HEAL] Model ${model} failed:`, msg);
-        errors.push(`${model}: ${msg}`);
+        errors.push(`gemini:${model}: ${msg}`);
       }
     }
   }
 
+  // 2. OpenAI
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
   if (openaiKey) {
     for (const model of ["gpt-4o", "gpt-4o-mini"]) {
+      const hit = await callOpenAiCompatibleDoctor({
+        url: "https://api.openai.com/v1/chat/completions",
+        apiKey: openaiKey,
+        model,
+        prompt,
+        providerLabel: "openai",
+        errors,
+      });
+      if (hit) return hit;
+    }
+  }
+
+  // 3. Anthropic Claude
+  const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (anthropicKey) {
+    for (const model of ["claude-3-5-sonnet-latest", "claude-3-5-haiku-latest"]) {
       try {
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        const res = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
           headers: {
+            "x-api-key": anthropicKey,
+            "anthropic-version": "2023-06-01",
             "Content-Type": "application/json",
-            Authorization: `Bearer ${openaiKey}`,
           },
           body: JSON.stringify({
             model,
-            temperature: 0.1,
+            max_tokens: 2800,
             messages: [{ role: "user", content: prompt }],
           }),
         });
         if (!res.ok) {
-          errors.push(`${model}: HTTP ${res.status}`);
+          errors.push(`anthropic:${model}: HTTP ${res.status}`);
           continue;
         }
         const data = await res.json();
-        const rawText = data?.choices?.[0]?.message?.content || "";
-        return parseAiJsonResponse(rawText);
+        const rawText = data?.content?.[0]?.text || "";
+        const parsed = parseAiJsonResponse(rawText);
+        console.log(`[SELF-HEAL] Doctor model responded via anthropic:${model}.`);
+        return parsed;
       } catch (err) {
-        errors.push(`${model}: ${summarizeError(err)}`);
+        errors.push(`anthropic:${model}: ${summarizeError(err)}`);
       }
+    }
+  }
+
+  // 4. Groq (Llama 3.3 70B)
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (groqKey) {
+    const hit = await callOpenAiCompatibleDoctor({
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      apiKey: groqKey,
+      model: "llama-3.3-70b-versatile",
+      prompt,
+      providerLabel: "groq",
+      errors,
+    });
+    if (hit) return hit;
+  }
+
+  // 5. Hugging Face Router
+  const hfToken = process.env.HF_TOKEN?.trim();
+  if (hfToken) {
+    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
+      const hit = await callOpenAiCompatibleDoctor({
+        url: "https://router.huggingface.co/v1/chat/completions",
+        apiKey: hfToken,
+        model,
+        prompt,
+        providerLabel: "huggingface",
+        errors,
+      });
+      if (hit) return hit;
+    }
+  }
+
+  // 6. OpenRouter Free Fallback
+  const orKey = process.env.OPENROUTER_API_KEY?.trim();
+  if (orKey) {
+    for (const model of ["meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen-2.5-72b-instruct:free"]) {
+      const hit = await callOpenAiCompatibleDoctor({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        apiKey: orKey,
+        model,
+        prompt,
+        providerLabel: "openrouter",
+        errors,
+      });
+      if (hit) return hit;
     }
   }
 
@@ -810,8 +1262,33 @@ async function main() {
   };
 
   // Fast-path deterministic recovery before classifying credentials or spending AI quota
-  const fastHeal = tryDeterministicHeal({ logText, errorSummary, focal, dryRun: false });
+  const fastHeal = tryDeterministicHeal({ logText, errorSummary, focal, attempt, dryRun: false });
   if (fastHeal.healed) {
+    if (fastHeal.recoveryMode === "already_done") {
+      writeEngineStatus({
+        ...baseMeta,
+        state: "healthy",
+        category: fastHeal.category,
+        diagnosis: fastHeal.diagnosis,
+        fixSummary: fastHeal.fixSummary,
+        userActionRequired: "",
+        fixedFiles: fastHeal.fixedFiles || [],
+      });
+      if (fastHeal.fixedFiles?.length > 0) {
+        const pushed = pushCodeFix(
+          fastHeal.fixedFiles,
+          `chore(self-heal): ${fastHeal.fixSummary.slice(0, 72)}`
+        );
+        if (pushed.sha) writeEngineStatus({ commitSha: pushed.sha });
+      } else {
+        pushEngineStatus("chore(self-heal): duplicate or completed job resolved");
+      }
+      writeGhOutput("healed", "true");
+      writeGhOutput("recovery_mode", "already_done");
+      console.log(`[SELF-HEAL] Completed state verified (${fastHeal.category}): ${fastHeal.fixSummary}`);
+      process.exit(0);
+    }
+
     writeEngineStatus({
       ...baseMeta,
       state: "healed_retrying",
@@ -831,6 +1308,10 @@ async function main() {
       pushEngineStatus("chore(self-heal): applied deterministic recovery");
     }
     writeGhOutput("healed", "true");
+    writeGhOutput("recovery_mode", "retry");
+    if (fastHeal.overrideNewsId) {
+      writeGhOutput("override_news_id", fastHeal.overrideNewsId);
+    }
     console.log(`[SELF-HEAL] Deterministic fix applied (${fastHeal.category}): ${fastHeal.fixSummary}`);
     process.exit(0);
   }
@@ -970,6 +1451,7 @@ async function main() {
       if (pushed.sha) writeEngineStatus({ commitSha: pushed.sha });
 
       writeGhOutput("healed", "true");
+      writeGhOutput("recovery_mode", "retry");
       console.log(
         `[SELF-HEAL] Applied & verified fix on attempt ${attempt} pass ${pass} (${modifiedFiles.join(", ")}). Resuming engine...`
       );
@@ -990,6 +1472,7 @@ async function main() {
         });
         pushEngineStatus("chore(self-heal): patch verification failed");
         writeGhOutput("healed", "false");
+        writeGhOutput("recovery_mode", "failed");
         process.exit(1);
       }
     }
