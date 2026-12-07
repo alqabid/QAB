@@ -1,87 +1,87 @@
 {
-  "updatedAt": "2026-12-07T07:00:18.631Z",
-  "totalVideos": 38,
-  "totalViews": 1878,
-  "avgViews": 49,
+  "updatedAt": "2026-12-07T17:01:45.696Z",
+  "totalVideos": 73,
+  "totalViews": 16340,
+  "avgViews": 224,
   "topFormats": [
     {
-      "name": "clip",
-      "count": 19,
-      "totalViews": 1590,
-      "avgViews": 84,
-      "avgLikes": 1
+      "name": "ranking",
+      "count": 3,
+      "totalViews": 2286,
+      "avgViews": 762,
+      "avgLikes": 6
     },
     {
-      "name": "comparison",
-      "count": 6,
-      "totalViews": 175,
-      "avgViews": 29,
-      "avgLikes": 1
+      "name": "clip",
+      "count": 20,
+      "totalViews": 8428,
+      "avgViews": 421,
+      "avgLikes": 5
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 45,
-      "avgViews": 11,
-      "avgLikes": 0
+      "totalViews": 1264,
+      "avgViews": 316,
+      "avgLikes": 2
+    },
+    {
+      "name": "comparison",
+      "count": 7,
+      "totalViews": 1357,
+      "avgViews": 194,
+      "avgLikes": 3
     },
     {
       "name": "news",
-      "count": 6,
-      "totalViews": 59,
-      "avgViews": 10,
+      "count": 39,
+      "totalViews": 3005,
+      "avgViews": 77,
       "avgLikes": 1
-    },
-    {
-      "name": "ranking",
-      "count": 3,
-      "totalViews": 9,
-      "avgViews": 3,
-      "avgLikes": 0
     }
   ],
   "topStreamers": [
     {
-      "name": "Rakai",
-      "count": 6,
-      "totalViews": 1473,
-      "avgViews": 246,
-      "avgLikes": 2
-    },
-    {
-      "name": "Rakai vs Kai Cenat",
-      "count": 2,
-      "totalViews": 135,
-      "avgViews": 68,
-      "avgLikes": 2
-    },
-    {
-      "name": "Rakai vs IShowSpeed",
+      "name": "Kai Cenat vs Tylil",
       "count": 1,
-      "totalViews": 18,
-      "avgViews": 18,
-      "avgLikes": 1
+      "totalViews": 1180,
+      "avgViews": 1180,
+      "avgLikes": 11
     },
     {
-      "name": "Kai Cenat Live",
+      "name": "Tota",
       "count": 2,
-      "totalViews": 36,
-      "avgViews": 18,
-      "avgLikes": 0
+      "totalViews": 1762,
+      "avgViews": 881,
+      "avgLikes": 9
     },
     {
       "name": "Duke Dennis",
-      "count": 2,
-      "totalViews": 28,
-      "avgViews": 14,
-      "avgLikes": 1
+      "count": 3,
+      "totalViews": 2581,
+      "avgViews": 860,
+      "avgLikes": 15
+    },
+    {
+      "name": "Blueface Mom Says",
+      "count": 1,
+      "totalViews": 594,
+      "avgViews": 594,
+      "avgLikes": 5
     },
     {
       "name": "Ray",
-      "count": 2,
-      "totalViews": 26,
-      "avgViews": 13,
-      "avgLikes": 0
+      "count": 3,
+      "totalViews": 1451,
+      "avgViews": 484,
+      "avgLikes": 3
+    },
+    {
+      "name": "Rakai",
+      "count": 6,
+      "totalViews": 2780,
+      "avgViews": 463,
+      "avgLikes": 4
     }
   ],
   "topVideos": [
@@ -91,55 +91,55 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1434,
+      "views": 1445,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
     },
     {
-      "videoId": "Or2OaI5135k",
-      "title": "Rakai vs Kai Cenat: Ultimate Streamer Showdown! #shorts",
-      "url": "https://www.youtube.com/shorts/Or2OaI5135k",
-      "format": "comparison",
-      "streamer": "Rakai vs Kai Cenat",
-      "views": 122,
-      "likes": 2,
+      "videoId": "XLlfIxPGeRA",
+      "title": "Tota Was Losing It 🤯 #shorts",
+      "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
+      "format": "clip",
+      "streamer": "Tota",
+      "views": 1415,
+      "likes": 8,
       "comments": 0,
-      "publishedAt": "2026-12-05T00:54:34Z"
+      "publishedAt": "2026-12-06T13:48:34Z"
     },
     {
-      "videoId": "PFYFN196cBo",
-      "title": "Rakai gets cursed out by an AI on stream! #shorts",
-      "url": "https://www.youtube.com/shorts/PFYFN196cBo",
+      "videoId": "RAr3YpozDPk",
+      "title": "Grow the ass man spending 50000 on my 🤯 #shorts",
+      "url": "https://www.youtube.com/shorts/RAr3YpozDPk",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 36,
-      "likes": 1,
+      "views": 1296,
+      "likes": 13,
       "comments": 0,
-      "publishedAt": "2026-12-04T17:11:38Z"
+      "publishedAt": "2026-12-06T14:51:27Z"
     },
     {
-      "videoId": "-RC8LgSSQfw",
-      "title": "When Will The Hunger Games: Sunrise on The Reaping Come to Streaming, VOD and  #shorts",
-      "url": "https://www.youtube.com/shorts/-RC8LgSSQfw",
-      "format": "news",
-      "streamer": "Ray",
-      "views": 23,
-      "likes": 0,
+      "videoId": "OCtvP3mTuTc",
+      "title": "Duke Dennis Was Losing It 🤯 #shorts",
+      "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
+      "format": "clip",
+      "streamer": "Duke Dennis",
+      "views": 1292,
+      "likes": 15,
       "comments": 0,
-      "publishedAt": "2026-12-06T08:25:55Z"
+      "publishedAt": "2026-12-06T14:52:33Z"
     },
     {
-      "videoId": "PagfQnGWprY",
-      "title": "Kai Cenat confronts Ice Spice live on stream #shorts",
-      "url": "https://www.youtube.com/shorts/PagfQnGWprY",
-      "format": "cartoon",
-      "streamer": "Kai Cenat Live",
-      "views": 20,
-      "likes": 0,
+      "videoId": "7wAYg7g_wuM",
+      "title": "Duke Dennis loses it on stream #shorts",
+      "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
+      "format": "clip",
+      "streamer": "Duke Dennis",
+      "views": 1279,
+      "likes": 29,
       "comments": 0,
-      "publishedAt": "2026-12-06T22:29:26Z"
+      "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (84 avg views across 19 Short(s)). Top-performing creator is Rakai (246 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1434 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (762 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1180 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1445 views)."
 }

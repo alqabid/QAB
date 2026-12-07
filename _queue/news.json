@@ -1,722 +1,6 @@
 {
-  "updatedAt": "2026-12-07T17:06:59.354Z",
+  "updatedAt": "2026-12-07T17:09:29.306Z",
   "stories": [
-    {
-      "id": "wn_53c905a804",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
-      "hookHeadline": "NVIDIA SHARES PLUNGE OVER HUANG AFFAIR",
-      "viralTitle": "Nvidia Shares Crash After CEO Affair Scandal #shorts",
-      "summary": "Nvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:46:39 GMT",
-      "createdAt": "2026-12-07T17:04:41.433Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cc9e/live/fcdb04b0-f255-11f1-a7b6-7f8dac36caa4.jpg",
-      "subjects": [
-        {
-          "name": "Nvidia",
-          "canonicalTitle": "Nvidia",
-          "role": "American multinational technology company",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Nvidia",
-        "#JensenHuang",
-        "#StockMarket",
-        "#TechNews",
-        "#WorldNews",
-        "#BusinessNews",
-        "#Financials",
-        "#QAB",
-        "#BreakingNews",
-        "#WallStreet",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Nvidia",
-        "JensenHuang",
-        "StockMarket",
-        "TechNews",
-        "WorldNews",
-        "BusinessNews",
-        "Financials",
-        "QAB",
-        "BreakingNews",
-        "WallStreet",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\n\nNvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.\n\n#Nvidia #JensenHuang #StockMarket #TechNews #WorldNews #BusinessNews #Financials #QAB #BreakingNews #WallStreet #shorts #viral",
-      "videoQueries": [
-        "Nvidia corporate headquarters building exterior",
-        "Stock market red trading screen numbers",
-        "Jensen Huang tech conference keynote stage",
-        "Financial documents paperwork close up",
-        "Nvidia interview speech news",
-        "Nvidia shares fall further Huang news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nvidia shares plunged further today after CEO Jensen Huang's personal affair delayed crucial financial filings.",
-          "layout": "full",
-          "videoQuery": "Nvidia corporate headquarters building exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Nvidia",
-              "role": "American multinational technology company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Exterior shot of Nvidia headquarters in California with red downward stock charts superimposed.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The American tech giant admitted the reporting delays stem directly from Huang violating company policy.",
-          "layout": "full",
-          "videoQuery": "Stock market red trading screen numbers",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Nvidia",
-              "role": "American multinational technology company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of electronic stock ticker flashing falling tech share prices.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Investors dumped the stock as regulators investigate the severity of the internal policy breaches.",
-          "layout": "full",
-          "videoQuery": "Jensen Huang tech conference keynote stage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Nvidia",
-              "role": "American multinational technology company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Archival footage of Jensen Huang speaking on a technology conference stage.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T17:06:43.389Z"
-    },
-    {
-      "id": "wn_d1a81b1f1b",
-      "category": "sports",
-      "newsStyle": "tabloid-brief",
-      "headline": "Wales memories led Coleman to shock Lithuania role",
-      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
-      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
-      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:06:37.504Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
-      "subjects": [
-        {
-          "name": "Wales",
-          "canonicalTitle": "Wales",
-          "role": "Country within the United Kingdom",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lithuania",
-          "canonicalTitle": "Lithuania",
-          "role": "Country in Northern Europe",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#Wales",
-        "#Lithuania",
-        "#Coleman",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Wales",
-        "Lithuania",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "Coleman",
-        "fyp"
-      ],
-      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
-      "videoQueries": [
-        "Wales interview speech news",
-        "Wales memories led Coleman shock news clip",
-        "Lithuania news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Wales memories led Coleman to shock Lithuania role.",
-          "layout": "full",
-          "speakerName": "Wales",
-          "speakerRole": "Country within the United Kingdom",
-          "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Wales news footage",
-          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
-          "layout": "full",
-          "speakerName": "Lithuania",
-          "speakerRole": "Country in Northern Europe",
-          "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Lithuania",
-              "role": "Country in Northern Europe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Lithuania news",
-          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_395b78be3e",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "headline": "A new generation of actors take on the iconic world of Harry Potter",
-      "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
-      "viralTitle": "Fresh Faces Cast in Iconic Harry Potter World #shorts",
-      "summary": "A brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
-      "sourceName": "AP News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:06:42.959Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Harry Potter",
-          "canonicalTitle": "Harry Potter",
-          "role": "Series of fantasy novels by J. K. Rowling",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#HarryPotter",
-        "#WizardingWorld",
-        "#CastingNews",
-        "#EntertainmentNews",
-        "#MovieNews",
-        "#PopCulture",
-        "#FilmUpdates",
-        "#GeekCulture",
-        "#BookAdaptation",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Harry Potter",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HarryPotter",
-        "fyp",
-        "news",
-        "WizardingWorld",
-        "CastingNews",
-        "EntertainmentNews",
-        "MovieNews",
-        "PopCulture"
-      ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #MovieNews #PopCulture #FilmUpdates #GeekCulture #BookAdaptation #QAB #shorts #viral",
-      "videoQueries": [
-        "Harry Potter castle aerial shot",
-        "actor auditioning script reading",
-        "movie set behind the scenes",
-        "red carpet film premiere",
-        "Harry Potter interview speech news",
-        "new generation actors take the news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "A brand new generation of rising actors is officially taking over the iconic wizarding world.",
-          "layout": "full",
-          "videoQuery": "Harry Potter castle aerial shot",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Cinematic aerial view of Hogwarts castle with magical atmosphere.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fresh faces are stepping into legendary roles for the massive upcoming fantasy screen adaptation project.",
-          "layout": "full",
-          "videoQuery": "actor auditioning script reading",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Young actors reading scripts intensely in a modern casting studio.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Production is gearing up to bring J.K. Rowling's beloved magical universe back to life.",
-          "layout": "full",
-          "videoQuery": "movie set behind the scenes",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Busy film set crew setting up lighting and cameras for a fantasy scene.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_42543d58d2",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-      "hookHeadline": "TELANGANA GLOBAL SUMMIT PLAGUED BY CHAOS",
-      "viralTitle": "Telangana Global Summit Day One Hit By Chaos! #shorts",
-      "summary": "The first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.",
-      "sourceName": "Telangana Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:06:45.654Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Telangana Global Summit",
-          "canonicalTitle": "C. V. Anand",
-          "role": "Indian police official",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Poor",
-          "canonicalTitle": "Poverty",
-          "role": "Lack of economic resources",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#GlobalSummit",
-        "#TelanganaNews",
-        "#IndiaNews",
-        "#SummitChaos",
-        "#BreakingNews",
-        "#QAB",
-        "#WorldNews",
-        "#EventDisaster",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Telangana Global Summit",
-        "Poor",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "TelanganaGlobalSummit",
-        "TelanganaGlobal",
-        "Summit",
-        "Telangana",
-        "GlobalSummit",
-        "TelanganaNews",
-        "IndiaNews"
-      ],
-      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\nThe first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #GlobalSummit #TelanganaNews #IndiaNews #SummitChaos #BreakingNews #QAB #WorldNews #EventDisaster #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "Telangana Global Summit venue crowd",
-        "Indian police official at event",
-        "confused attendees at summit",
-        "empty convention center seats",
-        "Telangana Global Summit interview speech news",
-        "Poor arrangements coordination issues mar news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Poor arrangements and severe coordination issues completely marred the opening day of the Telangana Global Summit.",
-          "layout": "full",
-          "videoQuery": "Telangana Global Summit venue crowd",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide shot of crowded summit entrance with confused attendees.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Local authorities and event organizers struggled to manage the massive crowds arriving at the major economic conference.",
-          "layout": "full",
-          "videoQuery": "Indian police official at event",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of police official trying to manage restless crowds.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Attendees voiced heavy frustration over long delays and complete lack of basic logistical support inside the venue.",
-          "layout": "full",
-          "videoQuery": "confused attendees at summit",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Poor",
-              "role": "Lack of economic resources",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Frustrated delegates waiting in crowded convention center hallways.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8ae79a31af",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
-      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
-      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:06:53.177Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Nintendo Reveals Its",
-          "canonicalTitle": "Wii",
-          "role": "Home video game console by Nintendo",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Holiday Deals On",
-          "canonicalTitle": "The Holiday",
-          "role": "2006 film by Nancy Meyers",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#NintendoRevealsIts",
-        "#HolidayDealsOn",
-        "#NintendoReveals",
-        "#HolidayDeals"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Nintendo Reveals Its",
-        "Holiday Deals On",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "NintendoRevealsIts",
-        "HolidayDealsOn",
-        "NintendoReveals",
-        "HolidayDeals"
-      ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
-      "videoQueries": [
-        "Nintendo Reveals Its interview speech news",
-        "Nintendo Reveals Its Holiday Deals news clip",
-        "Holiday Deals On news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
-          "layout": "full",
-          "speakerName": "Nintendo Reveals Its",
-          "speakerRole": "Home video game console by Nintendo",
-          "subjects": [
-            {
-              "name": "Nintendo Reveals Its",
-              "role": "Home video game console by Nintendo",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Nintendo Reveals Its news footage",
-          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9cdf99644e",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
-      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
-      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
-      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:06:56.144Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
-      "subjects": [
-        {
-          "name": "Liang Jie Cai",
-          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-          "role": "2026 killing in Brooklyn, New York",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "York",
-          "canonicalTitle": "York",
-          "role": "City in North Yorkshire, England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NewYork",
-        "#NYCNews",
-        "#SubwayAttack",
-        "#CrimeNews",
-        "#WorldNews",
-        "#USNews",
-        "#Justice",
-        "#BreakingNews",
-        "#QAB",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Liang Jie Cai",
-        "York",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "LiangJieCai",
-        "What",
-        "Liang",
-        "NewYork",
-        "NYCNews",
-        "SubwayAttack"
-      ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "New York subway station entrance",
-        "Brooklyn subway platform exterior",
-        "Police tape New York transit",
-        "NYC police department press conference",
-        "Liang Jie Cai interview speech news",
-        "What know about New York news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
-          "layout": "full",
-          "videoQuery": "New York subway station entrance",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
-          "layout": "full",
-          "videoQuery": "Brooklyn subway platform exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
-          "layout": "full",
-          "videoQuery": "Police tape New York transit",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Liang Jie Cai",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
     {
       "id": "wn_be78c0fae3",
       "category": "world",
@@ -1854,6 +1138,722 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_53c905a804",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
+      "hookHeadline": "NVIDIA SHARES PLUNGE OVER HUANG AFFAIR",
+      "viralTitle": "Nvidia Shares Crash After CEO Affair Scandal #shorts",
+      "summary": "Nvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:46:39 GMT",
+      "createdAt": "2026-12-07T17:04:41.433Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cc9e/live/fcdb04b0-f255-11f1-a7b6-7f8dac36caa4.jpg",
+      "subjects": [
+        {
+          "name": "Nvidia",
+          "canonicalTitle": "Nvidia",
+          "role": "American multinational technology company",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Nvidia",
+        "#JensenHuang",
+        "#StockMarket",
+        "#TechNews",
+        "#WorldNews",
+        "#BusinessNews",
+        "#Financials",
+        "#QAB",
+        "#BreakingNews",
+        "#WallStreet",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "Nvidia",
+        "JensenHuang",
+        "StockMarket",
+        "TechNews",
+        "WorldNews",
+        "BusinessNews",
+        "Financials",
+        "QAB",
+        "BreakingNews",
+        "WallStreet",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\n\nNvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.\n\n#Nvidia #JensenHuang #StockMarket #TechNews #WorldNews #BusinessNews #Financials #QAB #BreakingNews #WallStreet #shorts #viral",
+      "videoQueries": [
+        "Nvidia corporate headquarters building exterior",
+        "Stock market red trading screen numbers",
+        "Jensen Huang tech conference keynote stage",
+        "Financial documents paperwork close up",
+        "Nvidia interview speech news",
+        "Nvidia shares fall further Huang news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nvidia shares plunged further today after CEO Jensen Huang's personal affair delayed crucial financial filings.",
+          "layout": "full",
+          "videoQuery": "Nvidia corporate headquarters building exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Nvidia",
+              "role": "American multinational technology company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Exterior shot of Nvidia headquarters in California with red downward stock charts superimposed.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The American tech giant admitted the reporting delays stem directly from Huang violating company policy.",
+          "layout": "full",
+          "videoQuery": "Stock market red trading screen numbers",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Nvidia",
+              "role": "American multinational technology company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of electronic stock ticker flashing falling tech share prices.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Investors dumped the stock as regulators investigate the severity of the internal policy breaches.",
+          "layout": "full",
+          "videoQuery": "Jensen Huang tech conference keynote stage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Nvidia",
+              "role": "American multinational technology company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Archival footage of Jensen Huang speaking on a technology conference stage.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:06:43.389Z"
+    },
+    {
+      "id": "wn_d1a81b1f1b",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wales memories led Coleman to shock Lithuania role",
+      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
+      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
+      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
+      "createdAt": "2026-12-07T17:06:37.504Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
+      "subjects": [
+        {
+          "name": "Wales",
+          "canonicalTitle": "Wales",
+          "role": "Country within the United Kingdom",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lithuania",
+          "canonicalTitle": "Lithuania",
+          "role": "Country in Northern Europe",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Wales",
+        "#Lithuania",
+        "#Coleman",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Wales",
+        "Lithuania",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Coleman",
+        "fyp"
+      ],
+      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
+      "videoQueries": [
+        "Wales interview speech news",
+        "Wales memories led Coleman shock news clip",
+        "Lithuania news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wales memories led Coleman to shock Lithuania role.",
+          "layout": "full",
+          "speakerName": "Wales",
+          "speakerRole": "Country within the United Kingdom",
+          "subjects": [
+            {
+              "name": "Wales",
+              "role": "Country within the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Wales news footage",
+          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+          "layout": "full",
+          "speakerName": "Lithuania",
+          "speakerRole": "Country in Northern Europe",
+          "subjects": [
+            {
+              "name": "Wales",
+              "role": "Country within the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Lithuania",
+              "role": "Country in Northern Europe",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Lithuania news",
+          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_395b78be3e",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "A new generation of actors take on the iconic world of Harry Potter",
+      "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
+      "viralTitle": "Fresh Faces Cast in Iconic Harry Potter World #shorts",
+      "summary": "A brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
+      "sourceName": "AP News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
+      "createdAt": "2026-12-07T17:06:42.959Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Harry Potter",
+          "canonicalTitle": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#HarryPotter",
+        "#WizardingWorld",
+        "#CastingNews",
+        "#EntertainmentNews",
+        "#MovieNews",
+        "#PopCulture",
+        "#FilmUpdates",
+        "#GeekCulture",
+        "#BookAdaptation",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Harry Potter",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HarryPotter",
+        "fyp",
+        "news",
+        "WizardingWorld",
+        "CastingNews",
+        "EntertainmentNews",
+        "MovieNews",
+        "PopCulture"
+      ],
+      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #MovieNews #PopCulture #FilmUpdates #GeekCulture #BookAdaptation #QAB #shorts #viral",
+      "videoQueries": [
+        "Harry Potter castle aerial shot",
+        "actor auditioning script reading",
+        "movie set behind the scenes",
+        "red carpet film premiere",
+        "Harry Potter interview speech news",
+        "new generation actors take the news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "A brand new generation of rising actors is officially taking over the iconic wizarding world.",
+          "layout": "full",
+          "videoQuery": "Harry Potter castle aerial shot",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Cinematic aerial view of Hogwarts castle with magical atmosphere.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Fresh faces are stepping into legendary roles for the massive upcoming fantasy screen adaptation project.",
+          "layout": "full",
+          "videoQuery": "actor auditioning script reading",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Young actors reading scripts intensely in a modern casting studio.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Production is gearing up to bring J.K. Rowling's beloved magical universe back to life.",
+          "layout": "full",
+          "videoQuery": "movie set behind the scenes",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Busy film set crew setting up lighting and cameras for a fantasy scene.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_42543d58d2",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
+      "hookHeadline": "TELANGANA GLOBAL SUMMIT PLAGUED BY CHAOS",
+      "viralTitle": "Telangana Global Summit Day One Hit By Chaos! #shorts",
+      "summary": "The first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.",
+      "sourceName": "Telangana Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
+      "createdAt": "2026-12-07T17:06:45.654Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Telangana Global Summit",
+          "canonicalTitle": "C. V. Anand",
+          "role": "Indian police official",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Poor",
+          "canonicalTitle": "Poverty",
+          "role": "Lack of economic resources",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Telangana",
+        "#GlobalSummit",
+        "#TelanganaNews",
+        "#IndiaNews",
+        "#SummitChaos",
+        "#BreakingNews",
+        "#QAB",
+        "#WorldNews",
+        "#EventDisaster",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Telangana Global Summit",
+        "Poor",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "TelanganaGlobalSummit",
+        "TelanganaGlobal",
+        "Summit",
+        "Telangana",
+        "GlobalSummit",
+        "TelanganaNews",
+        "IndiaNews"
+      ],
+      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\nThe first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #GlobalSummit #TelanganaNews #IndiaNews #SummitChaos #BreakingNews #QAB #WorldNews #EventDisaster #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Telangana Global Summit venue crowd",
+        "Indian police official at event",
+        "confused attendees at summit",
+        "empty convention center seats",
+        "Telangana Global Summit interview speech news",
+        "Poor arrangements coordination issues mar news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Poor arrangements and severe coordination issues completely marred the opening day of the Telangana Global Summit.",
+          "layout": "full",
+          "videoQuery": "Telangana Global Summit venue crowd",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of crowded summit entrance with confused attendees.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Local authorities and event organizers struggled to manage the massive crowds arriving at the major economic conference.",
+          "layout": "full",
+          "videoQuery": "Indian police official at event",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Telangana Global Summit",
+              "role": "Indian police official",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of police official trying to manage restless crowds.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Attendees voiced heavy frustration over long delays and complete lack of basic logistical support inside the venue.",
+          "layout": "full",
+          "videoQuery": "confused attendees at summit",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcast Host",
+          "subjects": [
+            {
+              "name": "Poor",
+              "role": "Lack of economic resources",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Frustrated delegates waiting in crowded convention center hallways.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ae79a31af",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
+      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
+      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
+      "createdAt": "2026-12-07T17:06:53.177Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nintendo Reveals Its",
+          "canonicalTitle": "Wii",
+          "role": "Home video game console by Nintendo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Holiday Deals On",
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#NintendoRevealsIts",
+        "#HolidayDealsOn",
+        "#NintendoReveals",
+        "#HolidayDeals"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Reveals Its",
+        "Holiday Deals On",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoRevealsIts",
+        "HolidayDealsOn",
+        "NintendoReveals",
+        "HolidayDeals"
+      ],
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "videoQueries": [
+        "Nintendo Reveals Its interview speech news",
+        "Nintendo Reveals Its Holiday Deals news clip",
+        "Holiday Deals On news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "layout": "full",
+          "speakerName": "Nintendo Reveals Its",
+          "speakerRole": "Home video game console by Nintendo",
+          "subjects": [
+            {
+              "name": "Nintendo Reveals Its",
+              "role": "Home video game console by Nintendo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Nintendo Reveals Its news footage",
+          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9cdf99644e",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
+      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
+      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
+      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
+      "createdAt": "2026-12-07T17:06:56.144Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [
+        {
+          "name": "Liang Jie Cai",
+          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+          "role": "2026 killing in Brooklyn, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "York",
+          "canonicalTitle": "York",
+          "role": "City in North Yorkshire, England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NewYork",
+        "#NYCNews",
+        "#SubwayAttack",
+        "#CrimeNews",
+        "#WorldNews",
+        "#USNews",
+        "#Justice",
+        "#BreakingNews",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Liang Jie Cai",
+        "York",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "LiangJieCai",
+        "What",
+        "Liang",
+        "NewYork",
+        "NYCNews",
+        "SubwayAttack"
+      ],
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "New York subway station entrance",
+        "Brooklyn subway platform exterior",
+        "Police tape New York transit",
+        "NYC police department press conference",
+        "Liang Jie Cai interview speech news",
+        "What know about New York news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
+          "layout": "full",
+          "videoQuery": "New York subway station entrance",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
+          "layout": "full",
+          "videoQuery": "Brooklyn subway platform exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
+          "layout": "full",
+          "videoQuery": "Police tape New York transit",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_e2571ace98",
       "category": "tech",
       "newsStyle": "tabloid-brief",
@@ -2219,15 +2219,6 @@
   ],
   "history": [
     {
-      "id": "wn_8cdd5564b7",
-      "headline": "Global Summit: Police urge early start after Day 1 congestion",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/8q89077vVAk",
-      "finishedAt": "2026-12-07T17:05:13.860Z"
-    },
-    {
       "id": "wn_0be72aa1d7",
       "headline": "Wrexham's Whiteman fears ease after positive scan",
       "category": "sports",
@@ -2519,6 +2510,15 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T16:20:42.912Z"
+    },
+    {
+      "id": "wn_8cdd5564b7",
+      "headline": "Global Summit: Police urge early start after Day 1 congestion",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/8q89077vVAk",
+      "finishedAt": "2026-12-07T17:05:13.860Z"
     },
     {
       "id": "wn_b77510a796",
