@@ -21,7 +21,7 @@ import {
   enrichCaptionWordEmphasis,
   normalizeNewsCategory,
 } from "./lib/viral-meta.mjs";
-import { ensureH264Compatible, transcribeClip } from "./transcribe.mjs";
+import { transcribeClip } from "./transcribe.mjs";
 import { downloadClipToPath, queryYtDlpPlaylist } from "./scout.mjs";
 import { buildCaptionPages } from "./direct.mjs";
 import { getBundleUrl } from "./render-short.mjs";
@@ -654,14 +654,22 @@ async function fetchNewsReferenceVideo({ story, workDir, projectId, isDemo }) {
       "-vf",
       "eq=brightness=-0.10:saturation=0.85,gblur=sigma=1.2",
       "-an",
+      "-r",
+      "30",
       "-c:v",
       "libx264",
       "-preset",
       "veryfast",
       "-crf",
       "22",
+      "-g",
+      "15",
+      "-bf",
+      "0",
       "-pix_fmt",
       "yuv420p",
+      "-movflags",
+      "+faststart",
       refFinal,
     ]);
     if (fs.existsSync(refFinal)) {
@@ -723,11 +731,34 @@ async function fetchNewsReferenceVideo({ story, workDir, projectId, isDemo }) {
       refRaw
     );
     if (!fs.existsSync(refRaw)) return null;
-    const compatPath = await ensureH264Compatible(refRaw, refFinal);
-    const info = await probeMedia(compatPath);
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-i",
+      refRaw,
+      "-an",
+      "-vf",
+      "fps=30,scale='min(1280,iw)':-2",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "22",
+      "-g",
+      "15",
+      "-bf",
+      "0",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      refFinal,
+    ]);
+    if (!fs.existsSync(refFinal)) return null;
+    const info = await probeMedia(refFinal);
     if (!info.hasVideo || (info.durationSec || 0) < 3) return null;
     return {
-      filePath: compatPath,
+      filePath: refFinal,
       filename: "ref-footage.mp4",
       relPath: `work/${projectId}/ref-footage.mp4`,
       durationSec: info.durationSec || 18,
@@ -916,8 +947,8 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
     if (refVideo?.relPath) {
       bgVideoSrc = refVideo.relPath;
       videoCredit = refVideo.credit || "";
-      const refTotalFrames = Math.max(beatDurationFrames + 15, Math.floor((refVideo.durationSec || 15) * FPS));
-      const maxStart = Math.max(0, refTotalFrames - beatDurationFrames - 6);
+      const refTotalFrames = Math.floor((refVideo.durationSec || 15) * FPS);
+      const maxStart = Math.max(0, refTotalFrames - beatDurationFrames - 10);
       bgVideoStartFrame = maxStart > 0 ? Math.min(maxStart, Math.round(i * 4.2 * FPS) % maxStart) : 0;
     }
 

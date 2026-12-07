@@ -39,41 +39,71 @@ const SFX_FILE_MAP = {
   scratch: "audio/record-scratch.mp3",
 } as const;
 
+const EDITORIAL_PAPER = "#F6F3EC";
+const EDITORIAL_CALLOUT_PAPER = "#FAF7F0";
+const EDITORIAL_INK = "#111318";
+const STUDIO_CANVAS = "#0B0D12";
+
 const CATEGORY_THEME: Record<
   WorldNewsCategory,
-  { label: string; primary: string; accent: string; gradient: string }
+  {
+    label: string;
+    primary: string;
+    accent: string;
+    paperTint: string;
+    gradient: string;
+  }
 > = {
   world: {
     label: "WORLD",
-    primary: "#EF4444",
-    accent: "#FACC15",
-    gradient: "radial-gradient(circle at 50% 30%, #3b1320 0%, #111827 56%, #070a12 100%)",
+    primary: "#D93829",
+    accent: "#F5C842",
+    paperTint: EDITORIAL_PAPER,
+    gradient:
+      "radial-gradient(circle at 50% 28%, #2E1316 0%, #12151E 56%, #0B0D12 100%)",
   },
   sports: {
     label: "SPORTS",
-    primary: "#10B981",
-    accent: "#FACC15",
-    gradient: "radial-gradient(circle at 50% 30%, #093528 0%, #0b1623 58%, #060911 100%)",
+    primary: "#0D9468",
+    accent: "#F5C842",
+    paperTint: EDITORIAL_PAPER,
+    gradient:
+      "radial-gradient(circle at 50% 28%, #0C2A21 0%, #101720 58%, #0B0D12 100%)",
   },
   entertainment: {
     label: "ENTERTAINMENT",
-    primary: "#EC4899",
-    accent: "#FACC15",
-    gradient: "radial-gradient(circle at 50% 30%, #3b1236 0%, #16142a 58%, #070812 100%)",
+    primary: "#C8347A",
+    accent: "#F5C842",
+    paperTint: EDITORIAL_PAPER,
+    gradient:
+      "radial-gradient(circle at 50% 28%, #2E1328 0%, #141422 58%, #0B0D12 100%)",
   },
   politics: {
     label: "POLITICS",
-    primary: "#3B82F6",
-    accent: "#FACC15",
-    gradient: "radial-gradient(circle at 50% 30%, #102a54 0%, #0d1626 58%, #060911 100%)",
+    primary: "#1D56B8",
+    accent: "#F5C842",
+    paperTint: EDITORIAL_PAPER,
+    gradient:
+      "radial-gradient(circle at 50% 28%, #122444 0%, #111622 58%, #0B0D12 100%)",
   },
   tech: {
     label: "TECH & VIRAL",
-    primary: "#8B5CF6",
+    primary: "#6D42D8",
     accent: "#38BDF8",
-    gradient: "radial-gradient(circle at 50% 30%, #2b1954 0%, #101528 58%, #070912 100%)",
+    paperTint: EDITORIAL_PAPER,
+    gradient:
+      "radial-gradient(circle at 50% 28%, #221742 0%, #121622 58%, #0B0D12 100%)",
   },
 };
+
+function isBrightColor(hex?: string): boolean {
+  const clean = String(hex || "").replace("#", "").trim();
+  if (!/^[0-9a-f]{6}$/i.test(clean)) return false;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 155;
+}
 
 function resolveMedia(src?: string): string | undefined {
   if (!src) return undefined;
@@ -132,8 +162,9 @@ const NewsCaptionsOverlay: React.FC<{
   pages: CaptionPage[];
   frame: number;
   fps: number;
+  primaryColor: string;
   accentColor: string;
-}> = ({ pages, frame, fps, accentColor }) => {
+}> = ({ pages, frame, fps, primaryColor, accentColor }) => {
   const currentMs = (frame / fps) * 1000;
   const activePage = pages.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
   if (!activePage) return null;
@@ -149,9 +180,9 @@ const NewsCaptionsOverlay: React.FC<{
     <div
       style={{
         position: "absolute",
-        top: 1320,
-        left: 64,
-        right: 64,
+        top: 1265,
+        left: 60,
+        right: 60,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -166,33 +197,61 @@ const NewsCaptionsOverlay: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: "4px 12px",
+          gap: "8px 14px",
           maxWidth: 940,
-          padding: "14px 28px",
-          borderRadius: 18,
-          backgroundColor: "rgba(9, 11, 16, 0.88)",
-          border: `2px solid rgba(255,255,255,0.14)`,
-          boxShadow: "0 12px 30px rgba(0, 0, 0, 0.45)",
+          textAlign: "center",
         }}
       >
         {activePage.words.map((w, idx) => {
           const isActive = currentMs >= w.startMs && currentMs <= w.endMs;
-          let color = "#FFFFFF";
-          if (w.emphasis === "crimson") {
-            color = accentColor;
-          } else if (w.emphasis === "volt" || isActive) {
-            color = "#FDE047";
+          const isCrimson = w.emphasis === "crimson";
+          const isVolt = w.emphasis === "volt";
+          const isHighlighted = isActive || isCrimson || isVolt;
+
+          if (isHighlighted) {
+            const bgColor = isCrimson ? primaryColor : accentColor;
+            const fgColor = isCrimson ? "#FFFFFF" : "#0D0F14";
+            return (
+              <span
+                key={`${w.startMs}-${idx}`}
+                style={{
+                  display: "inline-block",
+                  fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
+                  fontWeight: 900,
+                  fontSize: 54,
+                  lineHeight: 1.08,
+                  letterSpacing: "-0.015em",
+                  textTransform: "uppercase",
+                  padding: "4px 14px 5px",
+                  borderRadius: 4,
+                  backgroundColor: bgColor,
+                  color: fgColor,
+                  transform: isActive
+                    ? "skewX(-5deg) scale(1.06)"
+                    : "skewX(-4deg) scale(1.0)",
+                  boxShadow: "0 8px 22px rgba(0, 0, 0, 0.55)",
+                }}
+              >
+                {w.text}
+              </span>
+            );
           }
+
           return (
             <span
               key={`${w.startMs}-${idx}`}
               style={{
+                display: "inline-block",
                 fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
                 fontWeight: 900,
-                fontSize: 48,
-                lineHeight: 1.18,
-                letterSpacing: "-0.01em",
-                color,
+                fontSize: 54,
+                lineHeight: 1.12,
+                letterSpacing: "-0.015em",
+                textTransform: "uppercase",
+                color: "#FAF8F3",
+                WebkitTextStroke: "10px rgba(10, 12, 18, 0.96)",
+                paintOrder: "stroke fill",
+                textShadow: "0 6px 18px rgba(0, 0, 0, 0.85)",
               }}
             >
               {w.text}
@@ -210,8 +269,19 @@ const SubjectPortraitCard: React.FC<{
   height: number;
   accent: string;
   delayFrames: number;
+  tiltDeg?: number;
+  indexLabel?: string;
   compact?: boolean;
-}> = ({ subject, width, height, accent, delayFrames, compact = false }) => {
+}> = ({
+  subject,
+  width,
+  height,
+  accent,
+  delayFrames,
+  tiltDeg = 0,
+  indexLabel = "IN FOCUS",
+  compact = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({
@@ -221,133 +291,173 @@ const SubjectPortraitCard: React.FC<{
   });
   const src = resolveMedia(subject.imageSrc);
   const rim = subject.accentColor || accent;
-  const floatY = compact ? 0 : Math.sin(frame * 0.06 + delayFrames) * 4;
+  const floatY = compact ? 0 : Math.sin(frame * 0.05 + delayFrames) * 3.5;
   const initials = String(subject.name || "?")
     .split(/\s+/)
     .slice(0, 2)
     .map((x) => x.charAt(0).toUpperCase())
     .join("");
 
+  const framePad = compact ? 8 : 12;
+  const nameplateHeight = compact ? 82 : width > 480 ? 112 : 98;
+
   return (
     <div
       style={{
         width,
         height,
-        borderRadius: compact ? 16 : 22,
-        overflow: "hidden",
-        position: "relative",
-        border: `${compact ? 2.5 : 3.5}px solid ${rim}`,
-        boxShadow: `0 18px 42px rgba(0, 0, 0, 0.62)`,
-        backgroundColor: "#141927",
-        transform: `translateY(${(
-          interpolate(enter, [0, 1], [24, 0]) + floatY
+        borderRadius: 4,
+        padding: `${framePad}px ${framePad}px 0 ${framePad}px`,
+        backgroundColor: EDITORIAL_PAPER,
+        boxShadow: "0 24px 54px rgba(0, 0, 0, 0.72), 0 2px 0 rgba(255,255,255,0.4) inset",
+        display: "flex",
+        flexDirection: "column",
+        boxSizing: "border-box",
+        transform: `rotate(${tiltDeg}deg) translateY(${(
+          interpolate(enter, [0, 1], [26, 0]) + floatY
         ).toFixed(1)}px) scale(${interpolate(enter, [0, 1], [0.92, 1]).toFixed(4)})`,
         opacity: interpolate(enter, [0, 1], [0, 1]),
       }}
     >
-      {src ? (
-        <Img
-          src={src}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "50% 18%",
-            transform: `scale(${interpolate(frame, [0, 180], [1.0, 1.05], {
-              extrapolateRight: "clamp",
-            }).toFixed(4)})`,
-          }}
-        />
-      ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            background: `linear-gradient(145deg, ${rim}33, #0f172a 75%)`,
-          }}
-        >
-          <div
-            style={{
-              width: compact ? 92 : 140,
-              height: compact ? 92 : 140,
-              borderRadius: "50%",
-              backgroundColor: rim,
-              color: "#090b10",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontWeight: 900,
-              fontSize: compact ? 36 : 54,
-            }}
-          >
-            {initials || "?"}
-          </div>
-        </div>
-      )}
-
-      {/* Lower-third Nameplate inside portrait card */}
+      {/* Archival Photo Inset */}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          padding: compact ? "28px 14px 12px" : "36px 20px 18px",
-          background:
-            "linear-gradient(180deg, rgba(6,8,14,0) 0%, rgba(6,8,14,0.88) 42%, rgba(6,8,14,0.98) 100%)",
+          flex: 1,
+          minHeight: 0,
+          position: "relative",
+          overflow: "hidden",
+          borderRadius: 2,
+          backgroundColor: "#141821",
+        }}
+      >
+        {src ? (
+          <Img
+            src={src}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "50% 18%",
+              filter: "contrast(1.04) saturate(1.03)",
+              transform: `scale(${interpolate(frame, [0, 180], [1.0, 1.05], {
+                extrapolateRight: "clamp",
+              }).toFixed(4)})`,
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              background: `linear-gradient(155deg, ${rim}30 0%, #151922 72%)`,
+            }}
+          >
+            <div
+              style={{
+                width: compact ? 88 : 132,
+                height: compact ? 88 : 132,
+                borderRadius: "50%",
+                backgroundColor: rim,
+                color: "#FFFFFF",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "'Anton', 'Archivo Black', sans-serif",
+                fontSize: compact ? 40 : 58,
+                letterSpacing: "0.04em",
+              }}
+            >
+              {initials || "?"}
+            </div>
+          </div>
+        )}
+
+        {/* Flush Top-Left Editorial Index Tab */}
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            backgroundColor: rim,
+            color: isBrightColor(rim) ? EDITORIAL_INK : "#FFFFFF",
+            padding: compact ? "4px 10px" : "5px 12px",
+            fontFamily: "'JetBrains Mono', monospace",
+            fontWeight: 700,
+            fontSize: compact ? 11 : 13,
+            letterSpacing: "0.10em",
+            textTransform: "uppercase",
+          }}
+        >
+          {indexLabel}
+        </div>
+      </div>
+
+      {/* Archival Paper Nameplate */}
+      <div
+        style={{
+          height: nameplateHeight,
+          padding: compact ? "8px 4px 10px" : "10px 6px 12px",
           display: "flex",
-          flexDirection: "column",
-          gap: 3,
+          alignItems: "center",
+          gap: compact ? 10 : 12,
+          boxSizing: "border-box",
         }}
       >
         <div
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 7,
+            width: compact ? 5 : 6,
+            height: "78%",
+            backgroundColor: rim,
+            flexShrink: 0,
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            minWidth: 0,
+            gap: 2,
           }}
         >
-          <span
+          <div
             style={{
-              width: compact ? 8 : 10,
-              height: compact ? 8 : 10,
-              borderRadius: 2,
-              backgroundColor: rim,
-              flexShrink: 0,
-            }}
-          />
-          <span
-            style={{
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontWeight: 900,
-              fontSize: compact ? 22 : width > 480 ? 32 : 25,
-              color: "#FFFFFF",
+              fontFamily: "'Anton', 'Archivo Black', sans-serif",
+              fontSize: compact ? 25 : width > 480 ? 37 : 30,
+              color: EDITORIAL_INK,
               letterSpacing: "0.02em",
               textTransform: "uppercase",
-              lineHeight: 1.08,
+              lineHeight: 1.0,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             {subject.name}
-          </span>
-        </div>
-        {subject.role ? (
-          <div
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontWeight: 700,
-              fontSize: compact ? 13 : width > 480 ? 18 : 15,
-              color: "#CBD5E1",
-              paddingLeft: compact ? 15 : 18,
-            }}
-          >
-            {subject.role}
           </div>
-        ) : null}
+          {subject.role ? (
+            <div
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 700,
+                fontSize: compact ? 12 : width > 480 ? 16 : 14,
+                color: "#4B5563",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                lineHeight: 1.15,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {subject.role}
+            </div>
+          ) : null}
+        </div>
       </div>
     </div>
   );
@@ -370,9 +480,9 @@ const NewsBeatView: React.FC<{
   const bgTransform = computeCameraTransform(beat.motion, frame, dur);
 
   const statSpring = spring({
-    frame: Math.max(0, frame - 6),
+    frame: Math.max(0, frame - 5),
     fps,
-    config: { damping: 16, stiffness: 220, mass: 0.7 },
+    config: { damping: 16, stiffness: 230, mass: 0.7 },
   });
 
   const subjects = (beat.subjects || []).slice(0, 2);
@@ -402,8 +512,8 @@ const NewsBeatView: React.FC<{
       ];
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#070910", overflow: "hidden" }}>
-      {/* Full-Bleed Animated Footage OR Editorial Backdrop */}
+    <AbsoluteFill style={{ backgroundColor: STUDIO_CANVAS, overflow: "hidden" }}>
+      {/* Full-Bleed Animated Footage OR Editorial Studio Backdrop */}
       <AbsoluteFill style={{ transform: bgTransform }}>
         {videoSrc ? (
           <OffthreadVideo
@@ -423,7 +533,10 @@ const NewsBeatView: React.FC<{
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              filter: subjects.length > 0 ? "brightness(0.48) saturate(1.12)" : "brightness(0.62)",
+              filter:
+                subjects.length > 0
+                  ? "brightness(0.46) contrast(1.06) saturate(1.05)"
+                  : "brightness(0.56) contrast(1.05)",
             }}
           />
         ) : (
@@ -431,77 +544,81 @@ const NewsBeatView: React.FC<{
             <AbsoluteFill
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-                backgroundSize: "64px 64px",
+                  "linear-gradient(rgba(246,243,236,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(246,243,236,0.03) 1px, transparent 1px)",
+                backgroundSize: "68px 68px",
               }}
             />
           </AbsoluteFill>
         )}
       </AbsoluteFill>
 
-      {/* Atmospheric Broadcast Scrim keeping footage crisp in the middle & legible top/bottom */}
+      {/* Atmospheric Broadcast Scrim & Edge Vignette */}
       <AbsoluteFill
         style={{
           background: hasVideo
-            ? "linear-gradient(180deg, rgba(7,9,16,0.82) 0%, rgba(7,9,16,0.10) 24%, rgba(7,9,16,0.12) 60%, rgba(7,9,16,0.94) 100%)"
-            : "linear-gradient(180deg, rgba(7,9,16,0.72) 0%, rgba(7,9,16,0.12) 28%, rgba(7,9,16,0.22) 64%, rgba(7,9,16,0.92) 100%)",
+            ? "linear-gradient(180deg, rgba(11,13,18,0.84) 0%, rgba(11,13,18,0.08) 23%, rgba(11,13,18,0.08) 59%, rgba(11,13,18,0.94) 100%)"
+            : "linear-gradient(180deg, rgba(11,13,18,0.78) 0%, rgba(11,13,18,0.12) 26%, rgba(11,13,18,0.22) 62%, rgba(11,13,18,0.94) 100%)",
+          boxShadow: "inset 0 0 110px rgba(0, 0, 0, 0.55)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Video Reference Credit Watermark */}
+      {/* Minimal Editorial Footage Credit Slate */}
       {hasVideo && beat.videoCredit ? (
         <div
           style={{
             position: "absolute",
-            top: 194,
-            left: 52,
+            top: 170,
+            left: 48,
             zIndex: 25,
-            padding: "5px 12px",
-            borderRadius: 6,
-            backgroundColor: "rgba(9, 12, 18, 0.78)",
-            border: "1px solid rgba(255,255,255,0.16)",
+            borderLeft: `3px solid ${theme.accent}`,
+            paddingLeft: 10,
             fontFamily: "'JetBrains Mono', monospace",
             fontWeight: 700,
-            fontSize: 16,
-            letterSpacing: "0.05em",
+            fontSize: 15,
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "#CBD5E1",
+            color: "rgba(246, 243, 236, 0.86)",
+            textShadow: "0 2px 10px rgba(0, 0, 0, 0.85)",
           }}
         >
           FOOTAGE · {beat.videoCredit}
         </div>
       ) : null}
 
-      {/* Named Subject Portrait Layer: PiP inset strip when live footage plays, center hero otherwise */}
+      {/* Named Subject Portrait Layer: Archival Newsprint Photo-Print Cutouts */}
       {hasVideo ? (
         subjects.length >= 2 ? (
           <div
             style={{
               position: "absolute",
-              top: 245,
-              left: 52,
-              right: 52,
+              top: 224,
+              left: 48,
+              right: 48,
               display: "flex",
               justifyContent: "center",
-              gap: 20,
+              gap: 24,
               zIndex: 18,
             }}
           >
             <SubjectPortraitCard
               subject={subjects[0]}
-              width={320}
-              height={375}
+              width={318}
+              height={386}
               accent={theme.primary}
               delayFrames={0}
+              tiltDeg={-1.8}
+              indexLabel="01 · KEY FIGURE"
               compact
             />
             <SubjectPortraitCard
               subject={subjects[1]}
-              width={320}
-              height={375}
-              accent={theme.accent}
+              width={318}
+              height={386}
+              accent={theme.primary}
               delayFrames={4}
+              tiltDeg={1.6}
+              indexLabel="02 · KEY FIGURE"
               compact
             />
           </div>
@@ -509,17 +626,19 @@ const NewsBeatView: React.FC<{
           <div
             style={{
               position: "absolute",
-              top: 245,
+              top: 224,
               right: 52,
               zIndex: 18,
             }}
           >
             <SubjectPortraitCard
               subject={subjects[0]}
-              width={340}
-              height={405}
+              width={344}
+              height={418}
               accent={theme.primary}
               delayFrames={0}
+              tiltDeg={-1.3}
+              indexLabel="IN FOCUS"
               compact
             />
           </div>
@@ -528,10 +647,10 @@ const NewsBeatView: React.FC<{
         <div
           style={{
             position: "absolute",
-            top: 255,
-            left: 56,
-            right: 56,
-            height: 810,
+            top: 235,
+            left: 52,
+            right: 52,
+            height: 790,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -543,59 +662,73 @@ const NewsBeatView: React.FC<{
             <>
               <SubjectPortraitCard
                 subject={subjects[0]}
-                width={450}
-                height={580}
+                width={444}
+                height={590}
                 accent={theme.primary}
                 delayFrames={0}
+                tiltDeg={-1.8}
+                indexLabel="01 · FEATURED"
               />
               <SubjectPortraitCard
                 subject={subjects[1]}
-                width={450}
-                height={580}
-                accent={theme.accent}
+                width={444}
+                height={590}
+                accent={theme.primary}
                 delayFrames={5}
+                tiltDeg={1.6}
+                indexLabel="02 · FEATURED"
               />
             </>
           ) : subjects.length === 1 ? (
             <SubjectPortraitCard
               subject={subjects[0]}
-              width={580}
-              height={690}
+              width={576}
+              height={700}
               accent={theme.primary}
               delayFrames={0}
+              tiltDeg={-1.1}
+              indexLabel="LEAD SUBJECT"
             />
           ) : (
             <div
               style={{
                 width: "100%",
-                maxWidth: 920,
-                padding: "44px 38px",
-                borderRadius: 18,
-                backgroundColor: "rgba(10, 14, 24, 0.86)",
-                border: `2.5px solid ${theme.primary}`,
-                boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
+                maxWidth: 910,
+                padding: "36px 40px 44px",
+                borderRadius: 4,
+                backgroundColor: EDITORIAL_PAPER,
+                boxShadow: "0 28px 66px rgba(0, 0, 0, 0.68)",
               }}
             >
               <div
                 style={{
+                  borderTop: `6px solid ${EDITORIAL_INK}`,
+                  borderBottom: `1px solid ${EDITORIAL_INK}`,
+                  height: 5,
+                  marginBottom: 22,
+                }}
+              />
+              <div
+                style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontWeight: 700,
-                  fontSize: 20,
-                  color: theme.accent,
+                  fontSize: 18,
+                  color: theme.primary,
                   textTransform: "uppercase",
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.10em",
                   marginBottom: 14,
                 }}
               >
-                {beat.lowerThird || `${theme.label} · ${sourceName || "BREAKING"}`}
+                {beat.lowerThird || `${theme.label} · ${sourceName || "DISPATCH"}`}
               </div>
               <div
                 style={{
-                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-                  fontWeight: 900,
-                  fontSize: 46,
-                  lineHeight: 1.18,
-                  color: "#FFFFFF",
+                  fontFamily: "'DM Serif Display', Georgia, serif",
+                  fontWeight: 400,
+                  fontSize: 56,
+                  lineHeight: 1.1,
+                  color: EDITORIAL_INK,
+                  letterSpacing: "-0.01em",
                 }}
               >
                 {headline}
@@ -605,50 +738,78 @@ const NewsBeatView: React.FC<{
         </div>
       )}
 
-      {/* Key Fact / Highlight Stat Pill */}
+      {/* Editorial Paper-Strip Key Fact Callout */}
       {beat.highlightStat || beat.lowerThird ? (
         <div
           style={{
             position: "absolute",
-            top: 1125,
-            left: 64,
-            right: 64,
+            top: 1095,
+            left: 56,
+            right: 56,
             display: "flex",
             justifyContent: "center",
             zIndex: 24,
-            transform: `scale(${interpolate(statSpring, [0, 1], [0.9, 1]).toFixed(4)})`,
+            transform: `translateY(${interpolate(statSpring, [0, 1], [14, 0]).toFixed(1)}px) scale(${interpolate(statSpring, [0, 1], [0.94, 1]).toFixed(4)})`,
             opacity: interpolate(statSpring, [0, 1], [0, 1]),
           }}
         >
           <div
             style={{
-              padding: "12px 26px",
-              borderRadius: 14,
-              backgroundColor: "rgba(10, 13, 22, 0.88)",
-              borderLeft: `6px solid ${theme.accent}`,
-              borderTop: "1px solid rgba(255,255,255,0.14)",
-              borderRight: "1px solid rgba(255,255,255,0.14)",
-              borderBottom: "1px solid rgba(255,255,255,0.14)",
-              boxShadow: "0 10px 26px rgba(0,0,0,0.45)",
-              fontFamily: "'Montserrat', 'Inter', sans-serif",
-              fontWeight: 800,
-              fontSize: 27,
-              color: "#FFFFFF",
-              textAlign: "center",
-              maxWidth: 920,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 16,
+              padding: "13px 26px",
+              borderRadius: 3,
+              backgroundColor: EDITORIAL_CALLOUT_PAPER,
+              borderLeft: `8px solid ${theme.primary}`,
+              boxShadow: "0 16px 38px rgba(0, 0, 0, 0.58)",
+              maxWidth: 930,
             }}
           >
-            {beat.highlightStat || beat.lowerThird}
+            <span
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 700,
+                fontSize: 14,
+                color: theme.primary,
+                letterSpacing: "0.10em",
+                textTransform: "uppercase",
+                flexShrink: 0,
+              }}
+            >
+              KEY FACT
+            </span>
+            <span
+              style={{
+                width: 1,
+                height: 22,
+                backgroundColor: "rgba(17, 19, 24, 0.22)",
+                flexShrink: 0,
+              }}
+            />
+            <span
+              style={{
+                fontFamily: "'Montserrat', 'Inter', sans-serif",
+                fontWeight: 900,
+                fontSize: 26,
+                lineHeight: 1.18,
+                color: EDITORIAL_INK,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {beat.highlightStat || beat.lowerThird}
+            </span>
           </div>
         </div>
       ) : null}
 
-      {/* Addictive Kinetic Captions */}
+      {/* Human-Edited Kinetic Highlighter Captions */}
       <NewsCaptionsOverlay
         pages={fallbackCaptions}
         frame={frame}
         fps={fps}
-        accentColor={theme.primary}
+        primaryColor={theme.primary}
+        accentColor={theme.accent}
       />
 
       {/* Synchronized Anchor Narration Audio */}
@@ -734,16 +895,16 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   const resolvedMusicSrc = resolveMedia(musicSrc);
   const totalFrames = durationInFrames || computeNewsTotalFrames(beats);
   const progressPct = Math.min(100, Math.max(2, (frame / Math.max(1, totalFrames)) * 100));
-  const dotOpacity = 0.45 + 0.55 * Math.abs(Math.sin(frame * 0.18));
+  const dotOpacity = 0.4 + 0.6 * Math.abs(Math.sin(frame * 0.18));
 
   const scrollLine =
     tickerText ||
-    `${kicker} • ${headline.toUpperCase()} • ${sourceName.toUpperCase()} • ${brandHandle} • `;
-  const tickerLoop = `${scrollLine}   ★   ${scrollLine}   ★   ${scrollLine}`;
+    `${kicker} · ${headline.toUpperCase()} · ${sourceName.toUpperCase()} · ${brandHandle} · `;
+  const tickerLoop = `${scrollLine}   //   ${scrollLine}   //   ${scrollLine}`;
   const tickerX = -(frame * 3.8) % 1400;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#070910" }}>
+    <AbsoluteFill style={{ backgroundColor: STUDIO_CANVAS }}>
       <TransitionSeries>
         {beats.map((beat, idx) => {
           const nextBeat = beats[idx + 1];
@@ -770,119 +931,124 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
         })}
       </TransitionSeries>
 
-      {/* Persistent Broadcast Header Bar */}
+      {/* Razor-Sharp Top Broadcast Masthead */}
       <div
         style={{
           position: "absolute",
-          top: 96,
-          left: 52,
-          right: 52,
+          top: 86,
+          left: 48,
+          right: 48,
           zIndex: 40,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
+          borderTop: "1.5px solid rgba(246, 243, 236, 0.34)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "8px 16px",
-              borderRadius: 6,
-              backgroundColor: "#E03A22",
-              color: "#FFFFFF",
-              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
-              fontWeight: 900,
-              fontSize: 21,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              boxShadow: `0 6px 20px rgba(224, 58, 34, 0.45)`,
-            }}
-          >
-            <span
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: "50%",
-                backgroundColor: "#FFFFFF",
-                opacity: dotOpacity,
-              }}
-            />
-            {kicker || "BREAKING"}
-          </div>
-
-          <div
-            style={{
-              padding: "8px 16px",
-              borderRadius: 6,
-              backgroundColor: "rgba(9, 12, 20, 0.86)",
-              border: `2px solid ${theme.accent}`,
-              color: theme.accent,
-              fontFamily: "'JetBrains Mono', monospace",
-              fontWeight: 700,
-              fontSize: 20,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-            }}
-          >
-            {theme.label}
-          </div>
-        </div>
-
         <div
           style={{
-            padding: "8px 14px",
-            borderRadius: 6,
-            backgroundColor: "rgba(9, 12, 20, 0.82)",
-            border: "1px solid rgba(255,255,255,0.18)",
-            color: "#E2E8F0",
-            fontFamily: "'JetBrains Mono', monospace",
-            fontWeight: 700,
-            fontSize: 17,
+            padding: "11px 0 11px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
           }}
         >
-          {sourceName}
+          <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "5px 12px",
+                borderRadius: 2,
+                backgroundColor: theme.primary,
+                color: "#FFFFFF",
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 700,
+                fontSize: 18,
+                letterSpacing: "0.10em",
+                textTransform: "uppercase",
+              }}
+            >
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  backgroundColor: "#FFFFFF",
+                  opacity: dotOpacity,
+                }}
+              />
+              {kicker || "BREAKING"}
+            </div>
+
+            <span
+              style={{
+                width: 1,
+                height: 22,
+                backgroundColor: "rgba(246, 243, 236, 0.36)",
+              }}
+            />
+
+            <span
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 700,
+                fontSize: 18,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                color: EDITORIAL_PAPER,
+                textShadow: "0 2px 8px rgba(0, 0, 0, 0.8)",
+              }}
+            >
+              {theme.label}
+            </span>
+          </div>
+
+          <div
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 16,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "rgba(246, 243, 236, 0.88)",
+              textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
+            {sourceName} <span style={{ opacity: 0.45 }}>//</span> QAB DESK
+          </div>
+        </div>
+
+        {/* Integrated Story Retention Progress Rail */}
+        <div
+          style={{
+            width: "100%",
+            height: 3,
+            backgroundColor: "rgba(246, 243, 236, 0.20)",
+          }}
+        >
+          <div
+            style={{
+              height: "100%",
+              width: `${progressPct.toFixed(2)}%`,
+              backgroundColor: theme.accent,
+            }}
+          />
         </div>
       </div>
 
-      {/* Top Story Retention Progress Bar */}
+      {/* Edge-to-Edge Broadcast Chyron Ticker */}
       <div
         style={{
           position: "absolute",
-          top: 170,
-          left: 52,
-          right: 52,
-          height: 6,
-          borderRadius: 999,
-          backgroundColor: "rgba(255,255,255,0.18)",
-          overflow: "hidden",
-          zIndex: 40,
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            width: `${progressPct.toFixed(2)}%`,
-            backgroundColor: theme.accent,
-            borderRadius: 999,
-          }}
-        />
-      </div>
-
-      {/* Live Scrolling Broadcast News Ticker */}
-      <div
-        style={{
-          position: "absolute",
-          left: 44,
-          right: 44,
-          bottom: 112,
-          height: 54,
-          borderRadius: 14,
-          backgroundColor: "rgba(9, 11, 16, 0.90)",
-          border: `1.5px solid rgba(255,255,255,0.16)`,
+          left: 0,
+          right: 0,
+          bottom: 108,
+          height: 52,
+          backgroundColor: "rgba(11, 13, 18, 0.95)",
+          borderTop: `2.5px solid ${theme.primary}`,
+          borderBottom: "1px solid rgba(246, 243, 236, 0.14)",
           overflow: "hidden",
           display: "flex",
           alignItems: "center",
@@ -894,29 +1060,40 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
             backgroundColor: theme.primary,
             color: "#FFFFFF",
             height: "100%",
-            padding: "0 18px",
-            display: "flex",
+            padding: "0 20px 0 48px",
+            display: "inline-flex",
             alignItems: "center",
-            fontFamily: "'Montserrat', sans-serif",
-            fontWeight: 900,
-            fontSize: 20,
-            letterSpacing: "0.08em",
+            gap: 8,
+            fontFamily: "'JetBrains Mono', monospace",
+            fontWeight: 700,
+            fontSize: 19,
+            letterSpacing: "0.10em",
+            textTransform: "uppercase",
             flexShrink: 0,
             zIndex: 2,
           }}
         >
+          <span
+            style={{
+              width: 8,
+              height: 8,
+              backgroundColor: "#FFFFFF",
+              opacity: dotOpacity,
+            }}
+          />
           LIVE
         </div>
-        <div style={{ flex: 1, overflow: "hidden", whiteSpace: "nowrap", paddingLeft: 18 }}>
+        <div style={{ flex: 1, overflow: "hidden", whiteSpace: "nowrap", paddingLeft: 20 }}>
           <span
             style={{
               display: "inline-block",
               transform: `translateX(${tickerX.toFixed(1)}px)`,
-              fontFamily: "'Montserrat', 'Inter', sans-serif",
-              fontWeight: 800,
-              fontSize: 21,
-              color: "#F8FAFC",
-              letterSpacing: "0.03em",
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 19,
+              color: EDITORIAL_PAPER,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
             }}
           >
             {tickerLoop}

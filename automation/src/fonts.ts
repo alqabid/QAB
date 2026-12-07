@@ -15,6 +15,7 @@ export const loadBrandFonts = (): void => {
     weight: string;
     style: "normal" | "italic";
   }> = [
+    { family: "DM Serif Display", file: "fonts/DMSerifDisplay-Regular.ttf", weight: "400", style: "normal" },
     { family: "Anton", file: "fonts/Anton-Regular.ttf", weight: "400", style: "normal" },
     { family: "Archivo Black", file: "fonts/ArchivoBlack-Regular.ttf", weight: "400", style: "normal" },
     { family: "Montserrat", file: "fonts/Montserrat-Black.ttf", weight: "900", style: "normal" },

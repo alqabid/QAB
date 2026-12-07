@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=IBM+Plex+Mono:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/png" href="logo.png?v=12" />
@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -113,54 +113,66 @@
         <!-- PAGE 1: HOME -->
         <main id="page-home" class="page active">
           <div class="hero-wrap">
-            <div class="hero-eyebrow mono">
-              <span class="eyebrow-dot"></span>
-              BROADCAST STUDIO · @QABID1
-            </div>
             <h1 class="hero-headline">
-              Breaking stories, clips &amp; cartoons — <em>ready in minutes.</em>
+              <span class="hero-line">
+                <span>bring</span>
+                <span class="toy-circle-green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span class="toy-pill-gradient">
+                  <span class="toy-knob">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                    </svg>
+                  </span>
+                  <span class="toy-accent-circle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M6 12v-1M10 15V9M14 17V7M18 13v-2"></path>
+                    </svg>
+                  </span>
+                </span>
+              </span>
+              <span class="hero-line">
+                <span class="toy-circle-yellow">
+                  <span style="width: 9px; height: 9px; border-radius: 50%; background: #ffffff"></span>
+                </span>
+                <span>viral clips</span>
+                <span class="toy-slider-track">
+                  <span class="toy-slider-dot"></span>
+                </span>
+              </span>
+              <span class="hero-line">
+                <span class="toy-violet-pill">
+                  <span class="toy-violet-chip">@qabid1</span>
+                </span>
+                <span>together</span>
+              </span>
             </h1>
-            <p class="hero-sub">
-              An editorial Shorts newsroom and production desk built for crisp pacing, real footage, and high retention.
-            </p>
-            <div style="display:flex; justify-content:center; margin-bottom:22px">
-              <button type="button" class="text-link-cta" data-nav="approvals">
-                Review approval queue →
-              </button>
-            </div>
 
-            <div class="studio-grid">
-              <button type="button" class="studio-tile" data-nav="news">
-                <div class="studio-tile-top">
-                  <span class="studio-num mono">01</span>
-                  <span class="studio-arrow">↗</span>
-                </div>
-                <div class="studio-tile-title">World News Desk</div>
-                <div class="studio-tile-sub">Breaking global, sports, politics &amp; entertainment with live video footage &amp; portraits.</div>
-              </button>
-              <button type="button" class="studio-tile" data-nav="create">
-                <div class="studio-tile-top">
-                  <span class="studio-num mono">02</span>
-                  <span class="studio-arrow">↗</span>
-                </div>
-                <div class="studio-tile-title">Live Shorts</div>
-                <div class="studio-tile-sub">Auto face-tracked clips, Top-3 countdown rankings &amp; 1v1 comparisons.</div>
-              </button>
-              <button type="button" class="studio-tile" data-nav="cartoon">
-                <div class="studio-tile-top">
-                  <span class="studio-num mono">03</span>
-                  <span class="studio-arrow">↗</span>
-                </div>
-                <div class="studio-tile-title">2D Cartoon Studio</div>
-                <div class="studio-tile-sub">Illustrated remakes synced tightly to audio with expressive 2D sprites.</div>
-              </button>
-              <button type="button" class="studio-tile" data-nav="storyboard">
-                <div class="studio-tile-top">
-                  <span class="studio-num mono">04</span>
-                  <span class="studio-arrow">↗</span>
-                </div>
-                <div class="studio-tile-title">Storyboard Chat</div>
-                <div class="studio-tile-sub">Paste any script or write a story prompt to assemble scenes &amp; transitions.</div>
+            <p class="hero-sub">
+              Turn streamer clips or any YouTube link into viral Shorts or 2D animated cartoons — with auto face-tracking, neural voiceover, and live lip-sync.
+            </p>
+
+            <div class="hero-cta-stack">
+              <div class="hero-cta-row">
+                <button type="button" class="pill-btn pill-dark" data-nav="create">
+                  Create Live Short
+                </button>
+                <button type="button" class="pill-btn pill-cartoon" data-nav="cartoon">
+                  2D Cartoon Studio
+                </button>
+                <button type="button" class="pill-btn pill-outline" data-nav="storyboard">
+                  Script &amp; Storyboard
+                </button>
+                <button type="button" class="pill-btn pill-outline" data-nav="news">
+                  World News Desk ★
+                </button>
+              </div>
+              <button type="button" class="text-link-cta" data-nav="approvals">
+                Review queue
               </button>
             </div>
           </div>
@@ -181,6 +193,13 @@
               <div id="homeEngineVal" class="mini-stat-val">Ready</div>
               <div id="homeEngineSub" class="mini-stat-sub">View build timing</div>
             </div>
+          </div>
+
+          <div class="home-caps">
+            <span class="home-cap-pill">Hugging Face FLUX + EchoMimic</span>
+            <span class="home-cap-pill">AI Script &amp; Storyboard Chat</span>
+            <span class="home-cap-pill">Custom Character Roster</span>
+            <span class="home-cap-pill">@remotion/transitions Engine</span>
           </div>
         </main>
 
@@ -773,6 +792,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=17"></script>
+    <script src="app.js?v=18"></script>
   </body>
 </html>
