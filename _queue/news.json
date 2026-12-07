@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:26:56.418Z",
+  "updatedAt": "2026-12-07T17:34:42.447Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -3108,6 +3108,121 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_11c9080921",
+      "category": "entertainment",
+      "headline": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’",
+      "hookHeadline": "GOLDEN GLOBES SNUBS AND SURPRISES FROM TOM CRUISE TO ‘YO",
+      "viralTitle": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’ #shorts",
+      "summary": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’",
+      "sourceName": "AP News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNM2xpaVRTcHZoMXVHUjJGdEVOUWh2aUozMXJuN3VILTdCejJVLU0tNm5PdUk0Vzh0MS1vOE5FSDBaVmg0dngyQ1cxcWk1QUQ3QkYzQjJod0ZpcGhPX3QzSG4xT1Z4U1BXYzZOX19ka0FRT2poa1RHYVd1T2J5dWRRQVUwQmhZeWczNXQ0bmZ3b0UwOWV1ZlEtVWtR?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:11:00 GMT",
+      "createdAt": "2026-12-07T17:34:41.579Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Golden Globes",
+          "role": "Annual awards for film and TV productions",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Tom Cruise",
+          "role": "American actor and film producer (born 1962)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GoldenGlobes",
+        "#TomCruise",
+        "#Golden",
+        "#Globes"
+      ],
+      "youtubeDescription": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’\n\nReported via AP News.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GoldenGlobes #TomCruise #Golden #Globes",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’.",
+          "speakerName": "Golden Globes",
+          "speakerRole": "Annual awards for film and TV productions",
+          "subjects": [
+            {
+              "name": "Golden Globes",
+              "role": "Annual awards for film and TV productions",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_776ab68545",
+      "category": "entertainment",
+      "headline": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort",
+      "hookHeadline": "‘HARRY POTTER’ SHOWRUNNER ON WHETHER A MARAUDERS ADAPTAT",
+      "viralTitle": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’ #shorts",
+      "summary": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort",
+      "sourceName": "The Hollywood Reporter",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRHFiYVR2N3Vvb2liOEI5eEhZS25iZ0JpWGhhdkpxaXR6N2tYajRjeGhIY0hmbXh0R2hPUjRDMThCaU1XOWtPLWpaZlJzUzZXZlh2M1BLLWlqMy1nTlEyNS16TV90dkRCX0dKV05BWVZDV3pUYUYyc3NpT2Y5NUdJdzJZT0RWajJDeEpKM2xSdDNhZ1ByWUVRUGpXajR5bWIxakcyRl81azJDcy1Nb3ZleDh0U0E?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:03:15 GMT",
+      "createdAt": "2026-12-07T17:34:41.753Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#HarryPotter",
+        "#MaraudersAdaptation",
+        "#Harry",
+        "#Potter"
+      ],
+      "youtubeDescription": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort\n\nReported via The Hollywood Reporter.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HarryPotter #MaraudersAdaptation #Harry #Potter",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort.",
+          "speakerName": "Harry Potter",
+          "speakerRole": "Series of fantasy novels by J. K. Rowling",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
       "status": "PENDING",
       "youtubeUrl": ""
     }
