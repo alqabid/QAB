@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:58:01.680Z",
+  "updatedAt": "2026-12-07T17:58:29.103Z",
   "stories": [
     {
       "id": "wn_6286aa4c4a",
@@ -275,28 +275,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Early Addition",
-        "Jesse Eisenberg",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "EarlyAddition",
         "JesseEisenberg",
-        "fyp",
-        "news",
         "Hollywood",
         "ActorLife",
-        "Gothamist"
+        "Gothamist",
+        "EntertainmentNews",
+        "FilmIndustry",
+        "CelebrityNews",
+        "PopCulture",
+        "MovieStars",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse\nActor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.\nReported via Gothamist.\nFollow @qabid1 for fast daily world news.\n#JesseEisenberg #Hollywood #ActorLife #Gothamist #EntertainmentNews #FilmIndustry #CelebrityNews #PopCulture #MovieStars #QAB #shorts #viral",
+      "youtubeDescription": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse\n\nActor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.\n\n#JesseEisenberg #Hollywood #ActorLife #Gothamist #EntertainmentNews #FilmIndustry #CelebrityNews #PopCulture #MovieStars #QAB #shorts #viral",
       "videoQueries": [
         "Jesse Eisenberg interview red carpet",
         "Actor Jesse Eisenberg film premiere",
@@ -322,7 +314,8 @@
           ],
           "visualPrompt": "Dynamic cut to Jesse Eisenberg speaking at a press event.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -340,7 +333,8 @@
           ],
           "visualPrompt": "Close up on Jesse Eisenberg gesturing during an interview.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -358,12 +352,15 @@
           ],
           "visualPrompt": "Graphic overlay displaying the Gothamist article headline.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:58:28.407Z"
     },
     {
       "id": "wn_5ca1d879d6",
