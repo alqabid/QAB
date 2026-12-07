@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:25:08.247Z",
+  "updatedAt": "2026-12-07T13:25:12.386Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -1777,7 +1777,7 @@
         "#Eisenkot",
         "#Netanyahu"
       ],
-      "youtubeDescription": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM\n\nReported via BBC World.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelPM #BenjaminNetanyahu #Eisenkot #Netanyahu",
+      "youtubeDescription": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM\n\nGadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelPM #BenjaminNetanyahu #Eisenkot #Netanyahu",
       "beats": [
         {
           "id": "beat-1",
@@ -1830,8 +1830,24 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "IsraelPM",
+        "BenjaminNetanyahu",
+        "Eisenkot",
+        "Netanyahu"
+      ],
+      "updatedAt": "2026-12-07T13:25:11.797Z"
     },
     {
       "id": "wn_26190a4412",
@@ -1960,7 +1976,7 @@
         "#Solomon",
         "#Financial"
       ],
-      "youtubeDescription": "Solomon Financial signs US partnership covering more than 150 Canadian advisors\n\nSolomon Financial signs US partnership covering more than 150 Canadian advisors Wealth Professional\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #SolomonFinancial #WealthProfessional #Solomon #Financial",
+      "youtubeDescription": "Solomon Financial signs US partnership covering more than 150 Canadian advisors\n\nReported via Wealth Professional.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #SolomonFinancial #WealthProfessional #Solomon #Financial",
       "beats": [
         {
           "id": "beat-1",
@@ -1990,24 +2006,8 @@
           "sfx": "pop"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "politics",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "SolomonFinancial",
-        "WealthProfessional",
-        "Solomon",
-        "Financial"
-      ],
-      "updatedAt": "2026-12-07T13:25:07.672Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_8d760462aa",
