@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:44:52.666Z",
+  "updatedAt": "2026-12-07T18:45:10.936Z",
   "stories": [
     {
       "id": "wn_9ca5b48480",
@@ -900,28 +900,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "Wahpeton High School",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
         "WahpetonHighSchool",
-        "WahpetonHigh",
-        "School",
-        "fyp",
         "NorthDakota",
         "SchoolRanking",
-        "EducationNews"
+        "EducationNews",
+        "TopSchools",
+        "Wahpeton",
+        "HighSchool",
+        "StudentSuccess",
+        "NDNews",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Wahpeton High School ranks in top 10% of state schools\nWahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.\nReported via Wahpeton Daily News.\nFollow @qabid1 for fast daily world news.\n#WahpetonHighSchool #NorthDakota #SchoolRanking #EducationNews #TopSchools #Wahpeton #HighSchool #StudentSuccess #NDNews #QAB #shorts #viral",
+      "youtubeDescription": "Wahpeton High School ranks in top 10% of state schools\n\nWahpeton High School has earned a prestigious spot in the top 10% of schools across North Dakota.\n\n#WahpetonHighSchool #NorthDakota #SchoolRanking #EducationNews #TopSchools #Wahpeton #HighSchool #StudentSuccess #NDNews #QAB #shorts #viral",
       "videoQueries": [
         "Wahpeton High School exterior building North Dakota",
         "students walking hallways Wahpeton High School",
@@ -947,7 +939,8 @@
           ],
           "visualPrompt": "Wide exterior shot of Wahpeton High School in North Dakota during daytime.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -965,7 +958,8 @@
           ],
           "visualPrompt": "Students walking through the bright hallways of Wahpeton High School between classes.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -983,12 +977,15 @@
           ],
           "visualPrompt": "Teacher interacting with attentive students inside a modern Wahpeton classroom.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T18:45:10.262Z"
     },
     {
       "id": "wn_95f3471854",
