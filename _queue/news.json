@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-07T16:27:04.932Z",
+  "updatedAt": "2026-12-07T16:28:09.896Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "French billionaire Vincent Bolloré slapped inside courthouse",
-      "hookHeadline": "FRENCH BILLIONAIRE VINCENT BOLLORÉ SLAPPED INSIDE COURTHOUSE",
-      "viralTitle": "French Billionaire Vincent Bolloré Slapped Inside Paris Courthouse #shorts",
-      "summary": "French billionaire Vincent Bolloré was physically assaulted inside a Paris courthouse during a high-profile legal proceeding.",
+      "hookHeadline": "BILLIONAIRE SLAPPED IN COURT",
+      "viralTitle": "French Billionaire Vincent Bolloré Slapped Inside Courthouse #shorts",
+      "summary": "French billionaire Vincent Bolloré was slapped inside a courthouse, according to the Financial Times.",
       "sourceName": "Financial Times",
       "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPalgxNzRQQnJmX25MOHZySEFXRHRYY1dSWFpJRnRtTVJFY0gyUGpZMkdjLUdnVTB0cXJHM29HX0N1VmxoSUl0aDZFSi01WjVSME1ERUpweWtoUmxsUElhOG42U3NGUTdjNFJRU0NIUFZpejVkVTY0OERyX1pEeDlSUEZob3M?oc=5",
       "pubDate": "Mon, 07 Dec 2026 14:48:34 GMT",
-      "createdAt": "2026-12-07T16:25:59.785Z",
+      "createdAt": "2026-12-07T16:27:31.848Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -24,17 +24,17 @@
       ],
       "hashtags": [
         "#VincentBollore",
-        "#FranceNews",
-        "#ParisCourthouse",
-        "#Bollore",
+        "#France",
         "#WorldNews",
-        "#NewsShorts",
+        "#Courthouse",
+        "#Billionaire",
+        "#FinancialTimes",
         "#BreakingNews",
-        "#FrenchBillionaire",
-        "#CourtroomDrama",
-        "#QAB",
+        "#FranceNews",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#worldnews"
       ],
       "youtubeTags": [
         "shorts",
@@ -55,25 +55,26 @@
         "fyp",
         "news",
         "VincentBollore",
-        "FranceNews",
-        "ParisCourthouse"
+        "France",
+        "WorldNews"
       ],
-      "youtubeDescription": "French billionaire Vincent Bolloré slapped inside courthouse\nFrench billionaire Vincent Bolloré was physically assaulted inside a Paris courthouse during a high-profile legal proceeding.\nReported via Financial Times.\nFollow @qabid1 for fast daily world news.\n#VincentBollore #FranceNews #ParisCourthouse #Bollore #WorldNews #NewsShorts #BreakingNews #FrenchBillionaire #CourtroomDrama #QAB #shorts #viral",
+      "youtubeDescription": "French billionaire Vincent Bolloré slapped inside courthouse\nFrench billionaire Vincent Bolloré was slapped inside a courthouse, according to the Financial Times.\nReported via Financial Times.\nFollow @qabid1 for fast daily world news.\n#VincentBollore #France #WorldNews #Courthouse #Billionaire #FinancialTimes #BreakingNews #FranceNews #shorts #viral #trending #worldnews",
       "videoQueries": [
-        "Paris courthouse exterior wide shot",
-        "Vincent Bollore arrival press conference",
-        "French police security patrol corridor",
-        "Vincent Bollor interview speech news",
-        "French billionaire Vincent Bollor slapped news clip"
+        "Vincent Bollore arrival court",
+        "Financial Times newspaper headquarters",
+        "French police security officers",
+        "Vincent Bollore media tycoon",
+        "French courthouse exterior Paris",
+        "Financial Times building London"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "French billionaire Vincent Bolloré was physically slapped by an individual inside a Paris courthouse.",
+          "id": 1,
+          "text": "French billionaire Vincent Bolloré was slapped inside a courthouse during legal proceedings.",
           "layout": "full",
-          "videoQuery": "Paris courthouse exterior wide shot",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "videoQuery": "Vincent Bollore arrival court",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "Vincent Bollor",
@@ -81,17 +82,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Exterior shot of Paris courthouse with media vans parked outside.",
+          "visualPrompt": "Close-up shot of French media tycoon Vincent Bolloré walking into a judicial building.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The shocking courtroom altercation immediately triggered heavy security intervention and widespread media attention across France.",
+          "id": 2,
+          "text": "Financial Times confirmed the unexpected physical assault took place directly in front of onlookers.",
           "layout": "full",
-          "videoQuery": "Vincent Bollore arrival press conference",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "videoQuery": "Financial Times newspaper headquarters",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "Vincent Bollor",
@@ -99,17 +100,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Archival footage of Vincent Bolloré walking past cameras.",
+          "visualPrompt": "Split screen showing Financial Times branding and busy courthouse corridor footage.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "3",
-          "text": "Authorities are investigating the security breach to determine how the assailant breached courtroom access.",
+          "id": 3,
+          "text": "Court security immediately detained the attacker as law enforcement opened a formal investigation.",
           "layout": "full",
-          "videoQuery": "French police security patrol corridor",
-          "speakerName": "Anchor",
-          "speakerRole": "News Presenter",
+          "videoQuery": "French police security officers",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "Vincent Bollor",
@@ -117,12 +118,12 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "French law enforcement officers patrolling inside a government building.",
+          "visualPrompt": "Security officers maintaining order outside a high-profile French court building.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -131,13 +132,13 @@
       "category": "sports",
       "newsStyle": "tabloid-brief",
       "headline": "Bath to play final two Prem home games at Reading",
-      "hookHeadline": "BATH RUGBY MOVE FINAL TWO HOME GAMES TO READING",
-      "viralTitle": "Bath Rugby Shock Move To Reading Stadium! #shorts",
-      "summary": "Bath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's stadium.",
+      "hookHeadline": "BATH TO PLAY FINAL TWO PREM HOME GAMES AT READING",
+      "viralTitle": "Bath to play final two Prem home games at Reading #shorts",
+      "summary": "Bath Rugby will play their final two Prem fixtures of the 2026-27 season at Reading FC's Select Car Leasing Stadium.",
       "sourceName": "BBC Sport",
       "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/articles/c6wy4jx70zd3o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:02:56 GMT",
-      "createdAt": "2026-12-07T16:26:05.951Z",
+      "createdAt": "2026-12-07T16:27:39.970Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/58a2/live/34821130-f254-11f1-ab47-41c52e61b6df.jpg",
       "subjects": [
         {
@@ -148,18 +149,18 @@
         }
       ],
       "hashtags": [
-        "#BathRugby",
-        "#PremiershipRugby",
-        "#ReadingFC",
-        "#RugbyNews",
-        "#PremRugby",
-        "#RugbyUnion",
-        "#SportsNews",
-        "#QAB",
         "#shorts",
         "#viral",
         "#trending",
-        "#sportsnews"
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Reading",
+        "#Bath",
+        "#Prem",
+        "#fyp"
       ],
       "youtubeTags": [
         "shorts",
@@ -177,29 +178,20 @@
         "breaking",
         "Bath",
         "Prem",
-        "fyp",
-        "BathRugby",
-        "PremiershipRugby",
-        "ReadingFC",
-        "RugbyNews"
+        "fyp"
       ],
-      "youtubeDescription": "Bath to play final two Prem home games at Reading\nBath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's stadium.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#BathRugby #PremiershipRugby #ReadingFC #RugbyNews #PremRugby #RugbyUnion #SportsNews #QAB #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "Bath to play final two Prem home games at Reading\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Reading #Bath #Prem #fyp",
       "videoQueries": [
-        "Bath Rugby stadium action",
-        "Reading FC stadium aerial",
-        "Premiership Rugby match",
-        "Rugby players running pitch",
         "Reading interview speech news",
         "Bath play final two Prem news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Bath Rugby will play their final two Premiership home fixtures at Reading Football Club.",
+          "text": "Bath to play final two Prem home games at Reading.",
           "layout": "full",
-          "videoQuery": "Bath Rugby stadium action",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerName": "Reading",
+          "speakerRole": "Taking in the meaning of letters or symbols",
           "subjects": [
             {
               "name": "Reading",
@@ -207,17 +199,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Muse_reading_Louvre_CA2220_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Wide shot of Bath Rugby team training session.",
+          "videoQuery": "Reading news footage",
+          "visualPrompt": "News broadcast footage for Bath to play final two Prem home games at Reading",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The crucial matches for the 2026-27 season are moving to the Select Car Leasing Stadium.",
+          "text": "Bath Rugby will play their final two Prem fixtures of the 2026-27 season at Reading FC's Select Car Leasing Stadium.",
           "layout": "full",
-          "videoQuery": "Reading FC stadium aerial",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerName": "Reading",
+          "speakerRole": "Taking in the meaning of letters or symbols",
           "subjects": [
             {
               "name": "Reading",
@@ -225,12 +217,13 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Muse_reading_Louvre_CA2220_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Aerial drone shot of Reading FC stadium.",
+          "videoQuery": "bath play final prem news",
+          "visualPrompt": "Direct news footage showing key figures in Bath to play final two Prem home games at Reading",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -239,13 +232,13 @@
       "category": "entertainment",
       "newsStyle": "tabloid-brief",
       "headline": "Banksy tribute to Michael Caine appears in London",
-      "hookHeadline": "BANKSY TRIBUTE TO MICHAEL CAINE APPEARS IN LONDON",
-      "viralTitle": "Banksy tribute to Michael Caine appears in London #shorts",
-      "summary": "The art work is a tribute to the British actor Michael Caine who died last week.",
+      "hookHeadline": "BANKSY UNVEILS MICHAEL CAINE TRIBUTE",
+      "viralTitle": "Banksy Drops Secret Michael Caine Mural in London #shorts",
+      "summary": "Anonymous street artist Banksy has unveiled a striking new London mural dedicated to legendary British actor Michael Caine following his death.",
       "sourceName": "BBC Entertainment",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cqy7r1j3xxrro?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:16:16 GMT",
-      "createdAt": "2026-12-07T16:26:32.563Z",
+      "createdAt": "2026-12-07T16:27:42.608Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb14/live/b99f1020-f254-11f1-ab47-41c52e61b6df.jpg",
       "subjects": [
         {
@@ -262,18 +255,18 @@
         }
       ],
       "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#MichaelCaine",
         "#Banksy",
-        "#London",
-        "#fyp"
+        "#MichaelCaine",
+        "#LondonArt",
+        "#StreetArt",
+        "#BreakingNews",
+        "#EntertainmentNews",
+        "#QAB",
+        "#ArtNews",
+        "#BritishCinema",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -291,105 +284,119 @@
         "celeb",
         "MichaelCaine",
         "London",
-        "fyp"
+        "fyp",
+        "LondonArt",
+        "StreetArt",
+        "BreakingNews",
+        "EntertainmentNews"
       ],
-      "youtubeDescription": "Banksy tribute to Michael Caine appears in London\n\nReported via BBC Entertainment.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MichaelCaine #Banksy #London #fyp",
+      "youtubeDescription": "Banksy tribute to Michael Caine appears in London\nAnonymous street artist Banksy has unveiled a striking new London mural dedicated to legendary British actor Michael Caine following his death.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#Banksy #MichaelCaine #LondonArt #StreetArt #BreakingNews #EntertainmentNews #QAB #ArtNews #BritishCinema #NewsShorts #shorts #viral",
       "videoQueries": [
+        "Banksy mural London street",
+        "Michael Caine classic film portrait",
+        "London crowds looking at art",
+        "spray paint stencil wall",
         "Michael Caine interview speech news",
-        "Banksy tribute Michael Caine appears news clip",
-        "Banksy news interview"
+        "Banksy tribute Michael Caine appears news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Banksy tribute to Michael Caine appears in London.",
+          "id": "1",
+          "text": "Street artist Banksy has unveiled a powerful new mural in London.",
           "layout": "full",
-          "speakerName": "Michael Caine",
-          "speakerRole": "English actor (1933–2026)",
+          "videoQuery": "Banksy mural London street",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
           "subjects": [
-            {
-              "name": "Michael Caine",
-              "role": "English actor (1933–2026)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Michael Caine news footage",
-          "visualPrompt": "News broadcast footage for Banksy tribute to Michael Caine appears in London",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The art work is a tribute to the British actor Michael Caine who died last week.",
-          "layout": "full",
-          "speakerName": "Banksy",
-          "speakerRole": "Graffiti artist, political activist and painte",
-          "subjects": [
-            {
-              "name": "Michael Caine",
-              "role": "English actor (1933–2026)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
             {
               "name": "Banksy",
               "role": "Graffiti artist, political activist and painte",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "Banksy news",
-          "visualPrompt": "Direct news footage showing key figures in Banksy tribute to Michael Caine appears in London",
+          "visualPrompt": "A wide shot of a fresh street art mural on a brick wall in London.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The striking artwork is a direct tribute to legendary British actor Michael Caine.",
+          "layout": "full",
+          "videoQuery": "Michael Caine classic film portrait",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Archival footage of British actor Michael Caine smiling in a classic film role.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "The cinematic icon passed away last week, sparking nationwide tributes across the UK.",
+          "layout": "full",
+          "videoQuery": "London crowds looking at art",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "London pedestrians stopping to photograph and view the new street art installation.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_09e0b0c49c",
+      "id": "wn_8cdd5564b7",
       "category": "politics",
       "newsStyle": "tabloid-brief",
-      "headline": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics",
-      "hookHeadline": "AMERICANS PREFER FOREIGN CULTURE OVER US POLITICS",
-      "viralTitle": "Americans Love Foreign Food & Music More Than US Politics! #shorts",
-      "summary": "Pew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.",
-      "sourceName": "Pew Research Center",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUFtd3lnR25YRF96SndpZklKUVJJWHdnZDk3alFLOTFBeUxfdkUyTnVUeHdxOVVQTEozckFEN1VIN25QQmFZUjhxTnpKbzRsUFFFNnltVGstMFVqRDdTMTJGRFQwWEQzenFWMVJTdnR0LVJyYnZxUk1NcGJFdEJybzNKX3plVUlnUFR6ZEpqbTBEdUhubTVfU216cjluazZ0SW1pMGJRT1VVaUROa0E4enUyMnNDVXMzc2lsYktBQ0REQVBU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:52:34 GMT",
-      "createdAt": "2026-12-07T16:26:41.172Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "headline": "Global Summit: Police urge early start after Day 1 congestion",
+      "hookHeadline": "POLICE ISSUE SUMMIT TRAFFIC ALERT",
+      "viralTitle": "Police urge early start after Day 1 Global Summit traffic chaos #shorts",
+      "summary": "Police have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.",
+      "sourceName": "The Siasat Daily",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMEZLTU12RHNPYzRYR3ZiME5ZVFlYLU9yMXFUNHY5SkdHT2pxWFo1aldwYWNsN0ctQTg1RkU0ZWF1dFg2Mjl4aUdYZkFVZFNxWVJzNVBrNjN0X1dpRzJSMkp5b19MMGRCb0ZyVU1JYnVGaVF2RlJnWVRoZks4WTRZTnc3dGMwQ21SUUpOTVBrclVvNld4MWZV0gGcAUFVX3lxTFBHWFJYUkhyc0xVYzQ1b2pqaFc2QjZSSmlfbS1BbDFwZmEtR2VDRG1lS1dHQ2lkajA0VV92MFE3YUJNblRCcDF5c1M2eThVaGhuTFRDbTI3WFdnLXRSSl85UmZFbjhOVHlyMkI1QnZROUx1ZEtsM0JQTWJRR2NodGhZb1FGbzBpVXpWUWYwWUJLbkh6dDVoLWZaWXp3cA?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:16:54 GMT",
+      "createdAt": "2026-12-07T16:27:51.512Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Americans Like Other",
-          "canonicalTitle": "Be Like Others",
-          "role": "2008 Canada, United Kingdom, United States, Fr",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Summit",
+          "canonicalTitle": "Summit",
+          "role": "Point on a surface with a higher elevation tha",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Music More Than",
-          "canonicalTitle": "More than This (Roxy Music song)",
-          "role": "1982 single by Roxy Music",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Their Politics",
-          "canonicalTitle": "Politics",
-          "role": "Activities associated with group decisions",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Police",
+          "canonicalTitle": "Police",
+          "role": "Law-enforcement body",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
+        "#GlobalSummit",
+        "#TrafficAlert",
+        "#News",
+        "#BreakingNews",
+        "#PoliceNotice",
+        "#SummitNews",
+        "#TrafficCongestion",
+        "#TravelDelay",
+        "#WorldNews",
         "#shorts",
-        "#pewresearch",
-        "#news",
-        "#politics",
-        "#culture",
-        "#food",
-        "#music",
-        "#america",
-        "#worldnews",
-        "#trends",
         "#viral",
         "#trending"
       ],
@@ -401,114 +408,138 @@
         "politics",
         "daily news",
         "qab",
-        "Americans Like Other",
-        "Music More Than",
-        "Their Politics",
+        "Summit",
+        "Police",
         "worldpolitics",
         "breakingnews",
         "government",
         "headlines",
-        "AmericansLikeOther",
-        "MusicMoreThan",
-        "TheirPolitics",
-        "AmericansLike",
-        "pewresearch",
-        "news"
+        "GlobalSummit",
+        "fyp",
+        "TrafficAlert",
+        "News",
+        "BreakingNews",
+        "PoliceNotice",
+        "SummitNews"
       ],
-      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\nPew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.\nReported via Pew Research Center.\nFollow @qabid1 for fast daily world news.\n#shorts #pewresearch #news #politics #culture #food #music #america #worldnews #trends #viral #trending",
+      "youtubeDescription": "Global Summit: Police urge early start after Day 1 congestion\nPolice have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.\nReported via The Siasat Daily.\nFollow @qabid1 for fast daily world news.\n#GlobalSummit #TrafficAlert #News #BreakingNews #PoliceNotice #SummitNews #TrafficCongestion #TravelDelay #WorldNews #shorts #viral #trending",
       "videoQueries": [
-        "Americans eating international food",
-        "global music concert crowd",
-        "US Capitol building exterior",
-        "international athletes competing",
-        "Americans Like Other interview speech news",
-        "Americans Like Other Countries Food news clip"
+        "Police directing summit venue traffic",
+        "Global summit traffic gridlock",
+        "Police advisory signage venue",
+        "Summit venue aerial view roads",
+        "Summit interview speech news",
+        "Global Summit Police urge early news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Americans overwhelmingly prefer foreign food, athletes, and music over international politics, new Pew data shows.",
+          "id": 1,
+          "text": "Police urged Global Summit attendees to leave early following severe traffic congestion on Day 1.",
           "layout": "full",
-          "videoQuery": "Americans eating international food",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Police directing summit venue traffic",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Americans Like Other",
-              "role": "2008 Canada, United Kingdom, United States, Fr",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Police",
+              "role": "Law-enforcement body",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Summit",
+              "role": "Point on a surface with a higher elevation tha",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Diverse people enjoying global cuisine in a restaurant.",
+          "visualPrompt": "Police officers managing heavy traffic outside a large international summit conference hall.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Cultural exports from nations like Canada and the United Kingdom scored massive approval ratings from citizens.",
+          "id": 2,
+          "text": "Major roads around the venue suffered massive gridlock, trapping delegates and local commuters in heavy delays.",
           "layout": "full",
-          "videoQuery": "global music concert crowd",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Global summit traffic gridlock",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Music More Than",
-              "role": "1982 single by Roxy Music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Police",
+              "role": "Law-enforcement body",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Summit",
+              "role": "Point on a surface with a higher elevation tha",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Excited crowd at a live music concert with stage lights.",
+          "visualPrompt": "Aerial shot of long lines of cars gridlocked near a modern international summit building.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Meanwhile, public perception of government activities and group decision-making structures lagged significantly behind cultural appeal.",
+          "id": 3,
+          "text": "Officers released urgent travel advice instructing all attendees to adjust schedules before tomorrow's opening sessions.",
           "layout": "full",
-          "videoQuery": "US Capitol building exterior",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Police advisory signage venue",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Their Politics",
-              "role": "Activities associated with group decisions",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Police",
+              "role": "Law-enforcement body",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HH_Polizeihauptmeister_MZ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Summit",
+              "role": "Point on a surface with a higher elevation tha",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Summitting_Island_Peak.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Low-angle shot of the US Capitol dome against a cloudy sky.",
+          "visualPrompt": "Digital road sign displaying travel advisories near a summit security checkpoint.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_edba9bd95e",
+      "id": "wn_1e9db7bda7",
       "category": "tech",
       "newsStyle": "tabloid-brief",
-      "headline": "How I helped make a documentary about the history of arcades",
-      "hookHeadline": "HOW I HELPED MAKE A DOCUMENTARY ABOUT THE HISTORY OF ARC",
-      "viralTitle": "How I helped make a documentary about the history of arcades #shorts",
-      "summary": "How I helped make a documentary about the history of arcades",
-      "sourceName": "Ars Technica",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUNuWm9iUVpIaFplT21qQWl2dXJvVUVnUE1fLVhqUnEtX25PcFo1MTQyY3M5djJGWk8tXzh2bU9tZWYzeUc3bXhxdWt6dUlJVFlNUERjQXdZc0IzeDBCa21zRUtaY2J6SXlDX04xVFlnYzBkMlZJbGx0dlFiaTFLclRKLWVHY05Zc3VwQ1JRQXhaUDBsbk82SklNTmM2bllvYnc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:37:31 GMT",
-      "createdAt": "2026-12-07T16:26:51.431Z",
-      "heroImageUrl": "",
-      "subjects": [],
+      "headline": "Android Auto redesign nears release: supports up to six widgets, quick settings, more [Gallery]",
+      "hookHeadline": "ANDROID AUTO REDESIGN NEARS RELEASE",
+      "viralTitle": "Android Auto Major Redesign Nears Public Launch! #shorts",
+      "summary": "Google is rolling out a massive Android Auto redesign featuring support for up to six widgets and quick settings.",
+      "sourceName": "9to5Google",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNDRUTDlpdTZGelVVNk5hU3Q5UzhLUUZ2bjk1UC1kWGw2ZElqaTJQZ19SaFd5amkzTzFZNW83SDh1NkFYZzRDU2o5bHFtTVhRZ19iNUF1Tkp5TXhTUFRGRURnd1hKVVNjWmlZd0puc0Y2eHhoZDZWcXNuTjY5TG1HcFJUTG1oRy1qeWxZ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:20:00 GMT",
+      "createdAt": "2026-12-07T16:27:57.238Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Android Auto",
+          "canonicalTitle": "Android Auto",
+          "role": "Mobile app providing a vehicle-optimized user ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
       "hashtags": [
+        "#AndroidAuto",
+        "#Google",
+        "#TechNews",
+        "#Android",
+        "#CarTech",
+        "#Gadgets",
+        "#TechTrends",
+        "#SmartCar",
+        "#Update",
+        "#QAB",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#fyp",
-        "#news"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -518,33 +549,86 @@
         "tech & viral",
         "daily news",
         "qab",
+        "Android Auto",
         "technews",
         "ainews",
         "innovation",
         "future",
         "trendingnow",
+        "AndroidAuto",
+        "Gallery",
         "fyp",
-        "news"
+        "news",
+        "Google",
+        "TechNews",
+        "Android"
       ],
-      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nReported via Ars Technica.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
+      "youtubeDescription": "Android Auto redesign nears release: supports up to six widgets, quick settings, more [Gallery]\nGoogle is rolling out a massive Android Auto redesign featuring support for up to six widgets and quick settings.\nReported via 9to5Google.\nFollow @qabid1 for fast daily world news.\n#AndroidAuto #Google #TechNews #Android #CarTech #Gadgets #TechTrends #SmartCar #Update #QAB #shorts #viral",
       "videoQueries": [
-        "How helped make documentary about news clip"
+        "Android Auto dashboard interface",
+        "Car dashboard screen display",
+        "Smartphone connecting to car",
+        "Google Maps car screen",
+        "Android Auto interview speech news",
+        "Android Auto redesign nears release news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "How I helped make a documentary about the history of arcades.",
+          "text": "Android Auto is rolling out a major dashboard redesign supporting up to six active widgets.",
           "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Ars Technica",
-          "subjects": [],
-          "videoQuery": "helped make documentary history news footage",
-          "visualPrompt": "News broadcast footage for How I helped make a documentary about the history of arcades",
+          "videoQuery": "Android Auto dashboard interface",
+          "speakerName": "Android Auto",
+          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
+          "subjects": [
+            {
+              "name": "Android Auto",
+              "role": "Mobile app providing a vehicle-optimized user ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of modern car dashboard displaying the Android Auto interface.",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive interface overhaul also introduces new quick settings controls for drivers.",
+          "layout": "full",
+          "videoQuery": "Car dashboard screen display",
+          "speakerName": "Android Auto",
+          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
+          "subjects": [
+            {
+              "name": "Android Auto",
+              "role": "Mobile app providing a vehicle-optimized user ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Driver interacting with touch screen controls on a vehicle dashboard.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Code analysis confirms the feature-packed update is now nearing its official public release.",
+          "layout": "full",
+          "videoQuery": "Smartphone connecting to car",
+          "speakerName": "Android Auto",
+          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
+          "subjects": [
+            {
+              "name": "Android Auto",
+              "role": "Mobile app providing a vehicle-optimized user ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Smartphone syncing wirelessly with a modern vehicle infotainment system.",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -553,13 +637,13 @@
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News",
-      "hookHeadline": "CROCODILE ATTACK SURVIVOR RECALLS MEXICO HORROR",
-      "viralTitle": "Man Survives Vicious Mexico Crocodile Attack! #shorts",
-      "summary": "A man attacked by a crocodile in Mexico has spoken out about the reptile's terrifying lightning speed.",
+      "hookHeadline": "CROCODILE ATTACK SURVIVOR RECALLS LIGHTNING SPEED",
+      "viralTitle": "Man Survives Vicious Crocodile Attack in Mexico! #shorts",
+      "summary": "A man attacked by a crocodile in Mexico recounts the reptile's terrifying lightning-fast ambush.",
       "sourceName": "ABC News - Breaking News, Latest News and Videos",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU3A1MDFIb0thMm1QdjVad0MydG9objBSWHI3eEtDYUEtYkRvaVdlOGtDR0tPZjkxcWExRnJrVFpHWDlxZldybzk0ZnF6X18zVVdGai0wLWJVeVZGZXhQcF82QnRISnZEWWZ0R1lYQXA0LW9CLVNFV3lIV3FJMjBybEN5WlJNUlBmaC1KN21FTFo4cXVRZkFobWJWWWU3WGUzbm9sSjYwTWM2YUhObU5j0gG0AUFVX3lxTE5GU1VxbU5mRHp6VTY0bFI1V1FKX3Fvd3p1dzBzNk9pSWE3RjRHUGdpNTlYdDZEeFZYWkJoX2ZDNXdGb25IRERaWjNkRDhsRVB0b1NmNmFKUTMtZWJocVFPc202WmxGdUQ1b2Jqb000VTExQkdsSzVOZ1JCSGIxMlp0T25tRWRIdW5YcVNlTGxpVUd6V1ZmWWo5Y0RhbUdXeUtFcHE0bHdIRUN3N2RNV0dyT0xPOA?oc=5",
       "pubDate": "Mon, 07 Dec 2026 14:45:57 GMT",
-      "createdAt": "2026-12-07T16:27:02.174Z",
+      "createdAt": "2026-12-07T16:28:07.642Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -577,15 +661,15 @@
       ],
       "hashtags": [
         "#CrocodileAttack",
-        "#MexicoNews",
-        "#WildlifeAttack",
-        "#SurvivalStory",
+        "#Mexico",
+        "#Wildlife",
+        "#Survival",
         "#AnimalAttack",
         "#WorldNews",
         "#BreakingNews",
+        "#Nature",
         "#NewsShorts",
-        "#Mexico",
-        "#WildAnimals",
+        "#QAB",
         "#shorts",
         "#viral"
       ],
@@ -607,25 +691,25 @@
         "News",
         "fyp",
         "CrocodileAttack",
-        "MexicoNews",
-        "WildlifeAttack",
-        "SurvivalStory"
+        "Wildlife",
+        "Survival",
+        "AnimalAttack"
       ],
-      "youtubeDescription": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News\nA man attacked by a crocodile in Mexico has spoken out about the reptile's terrifying lightning speed.\nReported via ABC News - Breaking News, Latest News and Videos.\nFollow @qabid1 for fast daily world news.\n#CrocodileAttack #MexicoNews #WildlifeAttack #SurvivalStory #AnimalAttack #WorldNews #BreakingNews #NewsShorts #Mexico #WildAnimals #shorts #viral",
+      "youtubeDescription": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News\nA man attacked by a crocodile in Mexico recounts the reptile's terrifying lightning-fast ambush.\nReported via ABC News - Breaking News, Latest News and Videos.\nFollow @qabid1 for fast daily world news.\n#CrocodileAttack #Mexico #Wildlife #Survival #AnimalAttack #WorldNews #BreakingNews #Nature #NewsShorts #QAB #shorts #viral",
       "videoQueries": [
-        "crocodile in mexican river water",
-        "man recounting attack interview setup",
-        "hospital recovery room medical bed",
-        "wild crocodile striking fast motion",
-        "Man interview speech news",
-        "Man who was attacked crocodile news clip"
+        "dangerous crocodile swimming river",
+        "Mexican coastal beach view",
+        "hospital medical recovery room",
+        "crocodile in murky water",
+        "hospital recovery room",
+        "Mexican coastal beach"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "A man in Mexico has survived a terrifying sudden attack by a massive wild crocodile.",
+          "id": "beat-1",
+          "text": "A man attacked by a crocodile in Mexico has recalled the reptile's sudden lightning speed.",
           "layout": "full",
-          "videoQuery": "crocodile in mexican river water",
+          "videoQuery": "dangerous crocodile swimming river",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Presenter",
           "subjects": [
@@ -640,15 +724,15 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close up of a wild crocodile moving through murky water.",
+          "visualPrompt": "Close up of a menacing crocodile lurking in water.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The victim recalled the exact moment of the strike, describing the reptile's unbelievable lightning speed.",
+          "id": "beat-2",
+          "text": "The survivor narrowly escaped the vicious jaws during the unexpected waterfront encounter in the country.",
           "layout": "full",
-          "videoQuery": "man recounting attack interview setup",
+          "videoQuery": "Mexican coastal beach view",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Presenter",
           "subjects": [
@@ -658,15 +742,15 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "A male survivor speaking from a seated interview position.",
+          "visualPrompt": "Scenic shot of a Mexican beach where wildlife encounters occur.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "3",
-          "text": "Medical professionals confirmed he is now recovering from severe injuries following the shocking river encounter.",
+          "id": "beat-3",
+          "text": "Medical experts are treating his severe bite wounds as local authorities issue new wildlife warnings.",
           "layout": "full",
-          "videoQuery": "hospital recovery room medical bed",
+          "videoQuery": "hospital medical recovery room",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Presenter",
           "subjects": [
@@ -676,7 +760,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Outdoors-man-portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Medical equipment and hospital room environment representing recovery.",
+          "visualPrompt": "Medical equipment and hospital setting representing recovery.",
           "transition": "none",
           "sfx": "none"
         }
@@ -684,87 +768,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_151e7d534e",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News",
-      "hookHeadline": "COUNTERTERRORISM POLICE INVESTIGATE SUSPICIOUS PACKAGE S",
-      "viralTitle": "Counterterrorism police investigate suspicious package sent to UK military barrack #shorts",
-      "summary": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News",
-      "sourceName": "ABC News - Breaking News, Latest News and Videos",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTVhyLWYyMFE2Mk95WGt3bFk4R3lQS1FIOFd4anFmWDVjMjJfUUJySm1SQlk3eGVuVDhuenVpOWtvTUlKcHNfVWtqejVNN0pQOFN6djFzSjNVRDdRaWprTWRSVkpGZ2Q0Y3ZNQTB0aEVFOFlPUDllcjZsWXd5STJrRUlYdXRabXJmQ19GVU9rMUpNNEZpNGt2RUd0VWpES0xnejFlRUR0VHBvRXJVZXU2ZzZ2Q0owNmlEQzVN0gHAAUFVX3lxTE9lU3NoQ0szWklpTWVNSGlkTTBxSm42c1AxenM2T0xjTG9RN0p5MFRBUThxZGEzOXRkcURYZ0VFNDVULUtGV1ROTGdEWXBhWFh5bTRLMUp2RnFEOGE2SXllelAwMFNGMXFWNkVnRTFDZVo5UlRVQmNneHNTVVJ2aTJfUmYyR3hVX1RfdnotNkU4YTAtMDZXeHZydXVRelk4bDZGQzlnb3pZWUFUelRLdXZfZUpJQjVkWkt0RllNZWduYg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:40:29 GMT",
-      "createdAt": "2026-12-07T16:01:34.860Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/PI2G_2F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Counterterrorism",
-          "canonicalTitle": "Counterterrorism",
-          "role": "Activity to defend against or prevent terroris",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/PI2G_2F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#Counterterrorism",
-        "#News",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Counterterrorism",
-        "News",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News\n\nCounterterrorism police investigate suspicious package sent to UK military barracks - ABC News\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Counterterrorism #News #fyp #news",
-      "videoQueries": [
-        "Counterterrorism interview speech news",
-        "Counterterrorism police investigate suspicious package news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News.",
-          "layout": "full",
-          "speakerName": "Counterterrorism",
-          "speakerRole": "Activity to defend against or prevent terroris",
-          "subjects": [
-            {
-              "name": "Counterterrorism",
-              "role": "Activity to defend against or prevent terroris",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/PI2G_2F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Counterterrorism news footage",
-          "visualPrompt": "News broadcast footage for Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:20:59.372Z"
     },
     {
       "id": "wn_0be72aa1d7",
@@ -1998,17 +2001,219 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_09e0b0c49c",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics",
+      "hookHeadline": "AMERICANS PREFER FOREIGN CULTURE OVER US POLITICS",
+      "viralTitle": "Americans Love Foreign Food & Music More Than US Politics! #shorts",
+      "summary": "Pew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.",
+      "sourceName": "Pew Research Center",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUFtd3lnR25YRF96SndpZklKUVJJWHdnZDk3alFLOTFBeUxfdkUyTnVUeHdxOVVQTEozckFEN1VIN25QQmFZUjhxTnpKbzRsUFFFNnltVGstMFVqRDdTMTJGRFQwWEQzenFWMVJTdnR0LVJyYnZxUk1NcGJFdEJybzNKX3plVUlnUFR6ZEpqbTBEdUhubTVfU216cjluazZ0SW1pMGJRT1VVaUROa0E4enUyMnNDVXMzc2lsYktBQ0REQVBU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:52:34 GMT",
+      "createdAt": "2026-12-07T16:26:41.172Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Americans Like Other",
+          "canonicalTitle": "Be Like Others",
+          "role": "2008 Canada, United Kingdom, United States, Fr",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music More Than",
+          "canonicalTitle": "More than This (Roxy Music song)",
+          "role": "1982 single by Roxy Music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Their Politics",
+          "canonicalTitle": "Politics",
+          "role": "Activities associated with group decisions",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#pewresearch",
+        "#news",
+        "#politics",
+        "#culture",
+        "#food",
+        "#music",
+        "#america",
+        "#worldnews",
+        "#trends",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Americans Like Other",
+        "Music More Than",
+        "Their Politics",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "AmericansLikeOther",
+        "MusicMoreThan",
+        "TheirPolitics",
+        "AmericansLike",
+        "pewresearch",
+        "news"
+      ],
+      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\nPew Research data reveals Americans rate other countries' food, athletes, and music far higher than their political systems.\nReported via Pew Research Center.\nFollow @qabid1 for fast daily world news.\n#shorts #pewresearch #news #politics #culture #food #music #america #worldnews #trends #viral #trending",
+      "videoQueries": [
+        "Americans eating international food",
+        "global music concert crowd",
+        "US Capitol building exterior",
+        "international athletes competing",
+        "Americans Like Other interview speech news",
+        "Americans Like Other Countries Food news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Americans overwhelmingly prefer foreign food, athletes, and music over international politics, new Pew data shows.",
+          "layout": "full",
+          "videoQuery": "Americans eating international food",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Americans Like Other",
+              "role": "2008 Canada, United Kingdom, United States, Fr",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Diverse people enjoying global cuisine in a restaurant.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Cultural exports from nations like Canada and the United Kingdom scored massive approval ratings from citizens.",
+          "layout": "full",
+          "videoQuery": "global music concert crowd",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music More Than",
+              "role": "1982 single by Roxy Music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Excited crowd at a live music concert with stage lights.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Meanwhile, public perception of government activities and group decision-making structures lagged significantly behind cultural appeal.",
+          "layout": "full",
+          "videoQuery": "US Capitol building exterior",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Their Politics",
+              "role": "Activities associated with group decisions",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Low-angle shot of the US Capitol dome against a cloudy sky.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_edba9bd95e",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "How I helped make a documentary about the history of arcades",
+      "hookHeadline": "HOW I HELPED MAKE A DOCUMENTARY ABOUT THE HISTORY OF ARC",
+      "viralTitle": "How I helped make a documentary about the history of arcades #shorts",
+      "summary": "How I helped make a documentary about the history of arcades",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUNuWm9iUVpIaFplT21qQWl2dXJvVUVnUE1fLVhqUnEtX25PcFo1MTQyY3M5djJGWk8tXzh2bU9tZWYzeUc3bXhxdWt6dUlJVFlNUERjQXdZc0IzeDBCa21zRUtaY2J6SXlDX04xVFlnYzBkMlZJbGx0dlFiaTFLclRKLWVHY05Zc3VwQ1JRQXhaUDBsbk82SklNTmM2bllvYnc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:37:31 GMT",
+      "createdAt": "2026-12-07T16:26:51.431Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nReported via Ars Technica.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
+      "videoQueries": [
+        "How helped make documentary about news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "How I helped make a documentary about the history of arcades.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Ars Technica",
+          "subjects": [],
+          "videoQuery": "helped make documentary history news footage",
+          "visualPrompt": "News broadcast footage for How I helped make a documentary about the history of arcades",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_ee7be6f265",
-      "headline": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
-      "category": "politics",
+      "id": "wn_151e7d534e",
+      "headline": "Counterterrorism police investigate suspicious package sent to UK military barracks - ABC News",
+      "category": "world",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/-ChN9vD3bdA",
-      "finishedAt": "2026-12-07T16:25:50.793Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/nfscR6wA17Y",
+      "finishedAt": "2026-12-07T16:27:13.167Z"
     },
     {
       "id": "wn_787fd72161",
@@ -2267,6 +2472,15 @@
       "status": "PUBLISHED",
       "youtubeUrl": "https://www.youtube.com/shorts/Ou_4UZrk8ZY",
       "finishedAt": "2026-12-07T16:00:07.885Z"
+    },
+    {
+      "id": "wn_ee7be6f265",
+      "headline": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/-ChN9vD3bdA",
+      "finishedAt": "2026-12-07T16:25:50.793Z"
     }
   ]
 }
