@@ -1,5 +1,395 @@
 [
   {
+    "id": "prop_mxcxf3ol_780e",
+    "createdAt": "2026-12-07T07:05:53.253Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c61f2d82-85b4-4976-b683-429975b71054/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/DarkCaringCurryKlappa-fR2NqkVAVnuzpRAV",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DarkCaringCurryKlappa-fR2NqkVAVnuzpRAV",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/DarkCaringCurryKlappa-fR2NqkVAVnuzpRAV",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-04T02:50:46Z",
+      "gameId": "509658",
+      "titleKey": "duke-dennis::calling-fanum",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "calling Fanum",
+      "viewCount": 108,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c61f2d82-85b4-4976-b683-429975b71054/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:ExpensiveWimpyTireOhMyDog-8sk3QyX5R3SHArAM",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/ExpensiveWimpyTireOhMyDog-8sk3QyX5R3SHArAM",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-04T03:01:24Z",
+        "gameId": "509658",
+        "titleKey": "duke-dennis::udhdhdj",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "udhdhdj",
+        "viewCount": 306,
+        "durationSec": 19.1,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d8feef60-4fc2-4d71-b51b-7eeb68d13799/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis loses it on stream #shorts",
+      "hookHeadline": "CALLING FANUM WENT WRONG",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "CALLING FANUM",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting, Duke Dennis looking intensely at his phone while calling Fanum, wearing a stylish hoodie, dramatic shadows and moody contrast.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "CALLING FANUM",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Cinematic dark documentary studio lighting, Duke Dennis looking intensely at his phone while calling Fanum, wearing a stylish hoodie, dramatic shadows and moody contrast."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0.1,
+          "endSec": 15,
+          "reason": "wild rant about american dad and steven smith"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 7.5,
+          "endSec": 18.7,
+          "reason": "duke dennis gets heated and yells at chat"
+        }
+      ],
+      "introVoText": "Duke Dennis lost his mind on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "CALLING FANUM"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CALLING FANUM"
+        }
+      ],
+      "hookReason": "Viewers stay curious to see how Duke Dennis's chaotic phone call and rant unfold to the punchline.",
+      "youtubeDescription": "Duke Dennis goes off during a wild call on stream. Original stream by @DUKE on Twitch. #DukeDennis #Fanum #StreamMoments #shorts"
+    }
+  },
+  {
+    "id": "prop_mxcxf4vf_37e9",
+    "createdAt": "2026-12-07T07:05:54.795Z",
+    "status": "PENDING",
+    "format": "news",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray",
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4c9f8c60-12cc-40be-9e91-e32664f1f46d/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRTZmWHRWV2M0VVptQndhM3lTcmZjeE1rR09UV1gxd2pDY2hKN1Faem5vbEZjNjVQT1VUYkV5VHdlU2JMVkZtaFNMMFhEc1hGZEZrcHZzMFlqV3ZKTHVoMlNRT0ZCcVJTeFJGUHF4NGVpd0hTZEl5VDlSX2pabDVEMUtBYVd6Y3pCdldIaUZ3?oc=5",
+    "secondarySourceUrl": "https://www.twitch.tv/rayasianboy/clip/AntediluvianDeterminedCurryWTRuck-UtLRSO7SpX6ko9Y2",
+    "candidate": {
+      "clipId": "news:1a34f6982b95",
+      "format": "news",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAY",
+      "matchedStreamers": [
+        "Ray"
+      ],
+      "platform": "NEWS",
+      "headline": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD?",
+      "title": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD?",
+      "sourceName": "Polygon.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRTZmWHRWV2M0VVptQndhM3lTcmZjeE1rR09UV1gxd2pDY2hKN1Faem5vbEZjNjVQT1VUYkV5VHdlU2JMVkZtaFNMMFhEc1hGZEZrcHZzMFlqV3ZKTHVoMlNRT0ZCcVJTeFJGUHF4NGVpd0hTZEl5VDlSX2pabDVEMUtBYVd6Y3pCdldIaUZ3?oc=5",
+      "pubDate": "Sun, 06 Dec 2026 09:00:18 GMT",
+      "pubTimestamp": 1796547618000,
+      "summary": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? Polygon.com",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "researchContext": "- [Google News] “Godzilla Minus Zero” Stands Just as Tall as Its Predecessor: Director Takashi Yamazaki continues the story of \"Godzilla Minus One\", expanding political commentary beyond Japan and takes shots at the country that truly started it all, America.\n- [Google News] The ‘Godzilla Minus Zero’ Team on Crafting the Sequel’s Human Drama: Director Takashi Yamazaki and stars Minabi Hamabe and Ryunosuke Kamiki tell all about the Shikishimas' latest bout against Godzilla.\n- [Google News] INTERVIEW/ Takashi Yamazaki: New ‘Godzilla’ film interweaves stories of people, monsters: The director of “Godzilla Minus Zero,” the latest installment in the monster film franchise, said he found himself facing the challenge of improving upon the previous Godzilla film, which garnered ...\n- [Google News] Godzilla: Minus Zero's secret villain has been confirmed, and it changes everything: Since its announcement in 2025, it’s been known that Godzilla Minus Zero was going to differ from its predecessor. The first Japanese production to be filmed for IMAX, Godzilla Minus One ' ssequel ..."
+    },
+    "secondaryCandidate": null,
+    "brollCandidates": [
+      {
+        "clipId": "twitch:AntediluvianDeterminedCurryWTRuck-UtLRSO7SpX6ko9Y2",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/AntediluvianDeterminedCurryWTRuck-UtLRSO7SpX6ko9Y2",
+        "videoId": "2914616528",
+        "vodOffset": 9444,
+        "createdAt": "2026-12-05T07:59:56Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Ray",
+        "streamerHandle": "@RAYASIANBOY",
+        "platform": "TWITCH",
+        "title": "1",
+        "viewCount": 49,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4c9f8c60-12cc-40be-9e91-e32664f1f46d/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      },
+      {
+        "clipId": "twitch:SuccessfulSquareKoupreyMoreCowbell-geO5PicJu6WgX1_o",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SuccessfulSquareKoupreyMoreCowbell-geO5PicJu6WgX1_o",
+        "videoId": "2950428392",
+        "vodOffset": 2449,
+        "createdAt": "2026-12-05T22:59:37Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Ray",
+        "streamerHandle": "@RAYASIANBOY",
+        "platform": "TWITCH",
+        "title": "a",
+        "viewCount": 46,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/08795be2-301c-495b-9541-e549f0fd20dd/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "plan": {
+      "youtubeTitle": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? #shorts",
+      "hookHeadline": "WHEN WILL 'GODZILLA MINUS ZERO'",
+      "thumbKicker": "BREAKING",
+      "thumbHeadline": "WHEN WILL 'GODZILLA MINUS ZERO'",
+      "thumbPill": "FULL STORY",
+      "thumbScenePrompt": "Dramatic action movie poster featuring Ray in bespoke hero attire matching the news headline",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "BREAKING",
+        "mainTitle": "WHEN WILL",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray in a bespoke editorial portrait pose with warm rim lighting matching \"When Will 'Godzilla Minus Zero'\""
+      },
+      "newsScript": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD?. According to Polygon.com, the whole situation blew up within hours and caught Ray's community completely off guard. Now everyone is watching what Ray does next.",
+      "introVoText": "",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "template": "split",
+      "needsMusic": false,
+      "youtubeDescription": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD?\nNews report source: Polygon.com\nBackground footage credit: @RAYASIANBOY on TWITCH\nBackground footage credit: @RAYASIANBOY on TWITCH\nSubscribe to QAB (@qabid1) for daily streamer news, drama updates, and viral clips.\n#shorts #streamernews #ray #twitch #youtube"
+    }
+  },
+  {
+    "id": "prop_mxcy21qw_117f",
+    "createdAt": "2026-12-07T07:23:43.832Z",
+    "status": "PENDING",
+    "format": "comparison",
+    "sharedCategory": "comedy",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": "Tylil",
+    "footageStreamers": [
+      "Kai Cenat",
+      "Tylil"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cb2b4dfd-f61c-494d-840a-2f29504ae8b7/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2d6ee1d4-930c-4800-b1fa-6d3b73364596/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/ColdbloodedTransparentDragonFutureMan-dLie_hbyU3n52HJr",
+    "secondarySourceUrl": "https://www.twitch.tv/tylil/clip/BoxyDeliciousGrasshopperTakeNRG-KccDiTBGGYp8yKIr",
+    "candidate": {
+      "clipId": "twitch:ColdbloodedTransparentDragonFutureMan-dLie_hbyU3n52HJr",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/ColdbloodedTransparentDragonFutureMan-dLie_hbyU3n52HJr",
+      "videoId": "2945762113",
+      "vodOffset": 13054,
+      "createdAt": "2026-12-01T04:39:42Z",
+      "gameId": "509658",
+      "titleKey": "kai-cenat::lmaooooooooo",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "lmaooooooooo",
+      "viewCount": 1646,
+      "durationSec": 15.7,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cb2b4dfd-f61c-494d-840a-2f29504ae8b7/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": {
+      "clipId": "twitch:BoxyDeliciousGrasshopperTakeNRG-KccDiTBGGYp8yKIr",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/tylil/clip/BoxyDeliciousGrasshopperTakeNRG-KccDiTBGGYp8yKIr",
+      "videoId": "2924697378",
+      "vodOffset": 500,
+      "createdAt": "2026-11-10T05:19:03Z",
+      "gameId": "509658",
+      "titleKey": "",
+      "streamerName": "Tylil",
+      "streamerHandle": "@THETYLILSHOW",
+      "platform": "TWITCH",
+      "title": "LMAOO",
+      "viewCount": 240,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2d6ee1d4-930c-4800-b1fa-6d3b73364596/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/a79daeaf-0dd3-41bf-a4ee-9a3bbb34cf4c-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat vs Tylil: Ultimate 1V1 Comedy Showdown #shorts",
+      "hookHeadline": "PEAK COMEDY 1V1",
+      "thumbKicker": "1V1 COMEDY BATTLE",
+      "thumbHeadline": "KAI CENAT VS TYLIL",
+      "thumbPill": "1V1 CLASH",
+      "thumbScenePrompt": "Kai Cenat and Tylil standing shoulder-to-shoulder seamlessly inside a dramatic sunset cityscape poster world tied to this comedy showdown",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#0F0F0F",
+        "secondaryColor": "#E50914",
+        "accentColor": "#FFFFFF",
+        "topLine": "1V1 COMEDY BATTLE",
+        "mainTitle": "KAI X TYLIL",
+        "bottomLine": "WHO WON?",
+        "fighterA": "KAI CENAT",
+        "fighterB": "TYLIL",
+        "categoryBadge": "1V1 COMEDY BATTLE",
+        "sceneConcept": "Kai Cenat and Tylil standing shoulder-to-shoulder seamlessly inside a dramatic sunset cityscape poster world tied to this comedy showdown"
+      },
+      "highlightWindowsA": [
+        {
+          "startSec": 2.5,
+          "endSec": 13.6,
+          "reason": "chaotic laugh and reaction"
+        }
+      ],
+      "highlightWindowsB": [
+        {
+          "startSec": 28.5,
+          "endSec": 40,
+          "reason": "funny age joke argument"
+        }
+      ],
+      "introVoText": "Absolute peak comedy showdown as Kai Cenat faces off against Tylil right now!",
+      "bridgeVoText": "Now switch it over to Tylil!",
+      "outroVoText": "Kai Cenat and Tylil brought unmatched comedy energy to the screen.",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "22s · Quick 1v1",
+          "totalSec": 22,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "32s · Balanced 1v1",
+          "totalSec": 32,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "44s · Full 1v1",
+          "totalSec": 44,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 32,
+      "youtubeDescription": "Ultimate 1V1 comedy comparison featuring @KAICENAT (https://www.twitch.tv/kaicenat/clip/ColdbloodedTransparentDragonFutureMan-dLie_hbyU3n52HJr) and @THETYLILSHOW (https://www.twitch.tv/tylil/clip/BoxyDeliciousGrasshopperTakeNRG-KccDiTBGGYp8yKIr). #KaiCenat #Tylil #Comedy #Shorts #QAB"
+    }
+  },
+  {
     "id": "prop_mxci6ccq_6276",
     "createdAt": "2026-12-06T23:59:10.346Z",
     "status": "PENDING",

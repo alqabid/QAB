@@ -453,5 +453,31 @@
     "title": "a",
     "youtubeUrl": "https://www.youtube.com/shorts/AYP1kUd9GAg",
     "processedAt": "2026-12-07T06:47:35.379Z"
+  },
+  {
+    "clipId": "twitch:ScrumptiousCarelessRaisinCmonBruh-2d3lqaMNuHtVQ1Fi",
+    "projectId": "propose-skip-c-0",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Tota",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/ScrumptiousCarelessRaisinCmonBruh-2d3lqaMNuHtVQ1Fi",
+    "videoId": "2940111158",
+    "vodOffset": 11891,
+    "titleKey": "",
+    "title": "tota",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-07T07:04:20.562Z"
+  },
+  {
+    "clipId": "twitch:TangibleCrepuscularSproutAMPTropPunch-DymBZwbt5wy29c6E",
+    "projectId": "propose-skip-c-4",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Rakai",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TangibleCrepuscularSproutAMPTropPunch-DymBZwbt5wy29c6E",
+    "videoId": "2949407048",
+    "vodOffset": 10285,
+    "titleKey": "rakai::u-heard-me",
+    "title": "u heard me",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-07T07:10:15.122Z"
   }
 ]

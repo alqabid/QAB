@@ -1,36 +1,36 @@
 {
-  "updatedAt": "2026-12-06T23:58:02.940Z",
-  "totalVideos": 36,
-  "totalViews": 1829,
-  "avgViews": 51,
+  "updatedAt": "2026-12-07T07:00:18.631Z",
+  "totalVideos": 38,
+  "totalViews": 1878,
+  "avgViews": 49,
   "topFormats": [
     {
       "name": "clip",
       "count": 19,
-      "totalViews": 1580,
-      "avgViews": 83,
+      "totalViews": 1590,
+      "avgViews": 84,
       "avgLikes": 1
     },
     {
       "name": "comparison",
       "count": 6,
-      "totalViews": 172,
+      "totalViews": 175,
       "avgViews": 29,
       "avgLikes": 1
     },
     {
-      "name": "news",
-      "count": 5,
-      "totalViews": 52,
-      "avgViews": 10,
-      "avgLikes": 1
+      "name": "cartoon",
+      "count": 4,
+      "totalViews": 45,
+      "avgViews": 11,
+      "avgLikes": 0
     },
     {
-      "name": "cartoon",
-      "count": 3,
-      "totalViews": 16,
-      "avgViews": 5,
-      "avgLikes": 0
+      "name": "news",
+      "count": 6,
+      "totalViews": 59,
+      "avgViews": 10,
+      "avgLikes": 1
     },
     {
       "name": "ranking",
@@ -44,8 +44,8 @@
     {
       "name": "Rakai",
       "count": 6,
-      "totalViews": 1470,
-      "avgViews": 245,
+      "totalViews": 1473,
+      "avgViews": 246,
       "avgLikes": 2
     },
     {
@@ -63,25 +63,25 @@
       "avgLikes": 1
     },
     {
+      "name": "Kai Cenat Live",
+      "count": 2,
+      "totalViews": 36,
+      "avgViews": 18,
+      "avgLikes": 0
+    },
+    {
       "name": "Duke Dennis",
       "count": 2,
-      "totalViews": 24,
-      "avgViews": 12,
+      "totalViews": 28,
+      "avgViews": 14,
       "avgLikes": 1
     },
     {
       "name": "Ray",
       "count": 2,
-      "totalViews": 22,
-      "avgViews": 11,
+      "totalViews": 26,
+      "avgViews": 13,
       "avgLikes": 0
-    },
-    {
-      "name": "IShowSpeed",
-      "count": 3,
-      "totalViews": 30,
-      "avgViews": 10,
-      "avgLikes": 1
     }
   ],
   "topVideos": [
@@ -91,7 +91,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1431,
+      "views": 1434,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -124,22 +124,22 @@
       "url": "https://www.youtube.com/shorts/-RC8LgSSQfw",
       "format": "news",
       "streamer": "Ray",
-      "views": 20,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "publishedAt": "2026-12-06T08:25:55Z"
     },
     {
-      "videoId": "8i5bTvTbU0g",
-      "title": "Rakai vs IShowSpeed Ultimate Showdown #shorts",
-      "url": "https://www.youtube.com/shorts/8i5bTvTbU0g",
-      "format": "comparison",
-      "streamer": "Rakai vs IShowSpeed",
-      "views": 18,
-      "likes": 1,
+      "videoId": "PagfQnGWprY",
+      "title": "Kai Cenat confronts Ice Spice live on stream #shorts",
+      "url": "https://www.youtube.com/shorts/PagfQnGWprY",
+      "format": "cartoon",
+      "streamer": "Kai Cenat Live",
+      "views": 20,
+      "likes": 0,
       "comments": 0,
-      "publishedAt": "2026-12-05T08:59:55Z"
+      "publishedAt": "2026-12-06T22:29:26Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (83 avg views across 19 Short(s)). Top-performing creator is Rakai (245 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1431 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is CLIP (84 avg views across 19 Short(s)). Top-performing creator is Rakai (246 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1434 views)."
 }
