@@ -1,6 +1,362 @@
 {
-  "updatedAt": "2026-12-07T13:03:29.542Z",
+  "updatedAt": "2026-12-07T13:05:28.765Z",
   "stories": [
+    {
+      "id": "wn_e84dd1def7",
+      "category": "world",
+      "headline": "marlyne barrett chicago med tribute",
+      "hookHeadline": "EMOTIONAL TRIBUTE FOR MARLYNE BARRETT",
+      "viralTitle": "The Emotional Chicago Med Tribute Everyone Is Talking About #shorts",
+      "summary": "Chicago Med star Marlyne Barrett is honored in a deeply moving tribute that resonated with co-stars and fans worldwide.",
+      "sourceName": "Google Trends US",
+      "sourceUrl": "https://trends.google.com/trending/rss?geo=US",
+      "pubDate": "Mon, 7 Dec 2026 04:40:00 -0800",
+      "createdAt": "2026-12-07T13:05:14.823Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQWSpjmRE3H4UYVUDC_jn0gFZ--xA1HQBgKQrZ6qsxdqZYWnsM0S3d0pliLeaY",
+      "subjects": [],
+      "hashtags": [
+        "#ChicagoMed",
+        "#MarlyneBarrett",
+        "#TVNews",
+        "#CelebrityTribute",
+        "#BehindTheScenes",
+        "#WorldNews",
+        "#Inspiring",
+        "#TrendingNews",
+        "#QAB",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "fyp",
+        "news",
+        "ChicagoMed",
+        "MarlyneBarrett",
+        "TVNews",
+        "CelebrityTribute",
+        "BehindTheScenes",
+        "WorldNews"
+      ],
+      "youtubeDescription": "marlyne barrett chicago med tribute\nChicago Med star Marlyne Barrett is honored in a deeply moving tribute that resonated with co-stars and fans worldwide.\nReported via Google Trends US.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#ChicagoMed #MarlyneBarrett #TVNews #CelebrityTribute #BehindTheScenes #WorldNews #Inspiring #TrendingNews #QAB #Shorts #shorts #viral",
+      "beats": [
+        {
+          "id": 1,
+          "text": "An emotional tribute on set just brought the cast of Chicago Med to tears.",
+          "highlightStat": "Emotional Tribute",
+          "subjects": [],
+          "visualPrompt": "Dramatic cinematic shot of a TV drama studio set with warm lighting illuminating emotional cast members gathering together",
+          "motion": "zoom-in",
+          "transition": "fade",
+          "sfx": "whoosh"
+        },
+        {
+          "id": 2,
+          "text": "Beloved star Marlyne Barrett received a powerful wall of love from co-stars and fans alike.",
+          "highlightStat": "Marlyne Barrett",
+          "subjects": [],
+          "visualPrompt": "Warm portrait photograph of actress Marlyne Barrett smiling warmly, high resolution photo setup with soft background lighting",
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "pop"
+        },
+        {
+          "id": 3,
+          "text": "Her courageous journey on and off screen continues to deeply inspire millions of fans worldwide.",
+          "highlightStat": "Deeply Inspiring",
+          "subjects": [],
+          "visualPrompt": "Close-up portrait of Marlyne Barrett looking resilient and hopeful, cinematic lighting, warm drama tone",
+          "motion": "pan-right",
+          "transition": "wipe",
+          "sfx": "whoosh"
+        },
+        {
+          "id": 4,
+          "text": "This unforgettable moment reminds us all of the strength found in real human connection.",
+          "highlightStat": "Human Connection",
+          "subjects": [],
+          "visualPrompt": "Heartwarming shot of a television film production set crew showing unity under soft glowing lights",
+          "motion": "zoom-out",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5b3452510b",
+      "category": "sports",
+      "headline": "NI and Republic of Ireland learn Euro 2028 qualifying dates",
+      "hookHeadline": "EURO 2028 FIXTURE DATES CONFIRMED!",
+      "viralTitle": "Euro 2028 Qualifying Dates Revealed For Ireland & NI! #shorts",
+      "summary": "Northern Ireland and the Republic of Ireland have officially received their fixture dates for the upcoming Euro 2028 qualifying matches.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm4gnje4w7v8o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 12:46:59 GMT",
+      "createdAt": "2026-12-07T13:05:25.076Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9588/live/03dfe7b0-f235-11f1-a094-5fdc692f3e33.png",
+      "subjects": [
+        {
+          "name": "Northern Ireland",
+          "canonicalTitle": "Northern Ireland",
+          "role": "Part of the United Kingdom",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Northern_Ireland_in_the_UK_and_Europe.svg/3840px-Northern_Ireland_in_the_UK_and_Europe.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Euro",
+          "canonicalTitle": "Euro",
+          "role": "Currency of the European Union",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Euro_Series_Banknotes_%282019%29_-_centered.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Euro2028",
+        "#NorthernIreland",
+        "#RepublicOfIreland",
+        "#FootballNews",
+        "#SportsNews",
+        "#EuroQualifiers",
+        "#UEFA",
+        "#QAB",
+        "#ShortsNews",
+        "#Football",
+        "#BreakingNews",
+        "#shorts"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Northern Ireland",
+        "Euro",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NorthernIreland",
+        "Republic",
+        "Ireland",
+        "Euro2028",
+        "RepublicOfIreland",
+        "FootballNews"
+      ],
+      "youtubeDescription": "NI and Republic of Ireland learn Euro 2028 qualifying dates\nNorthern Ireland and the Republic of Ireland have officially received their fixture dates for the upcoming Euro 2028 qualifying matches.\nReported via BBC Sport.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#Euro2028 #NorthernIreland #RepublicOfIreland #FootballNews #SportsNews #EuroQualifiers #UEFA #QAB #ShortsNews #Football #BreakingNews #shorts",
+      "beats": [
+        {
+          "id": 1,
+          "text": "The road to the massive Euro 2028 tournament just officially unlocked for two legendary football nations!",
+          "highlightStat": "Euro 2028",
+          "subjects": [
+            {
+              "name": "Northern Ireland",
+              "role": "Part of the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Northern_Ireland_in_the_UK_and_Europe.svg/3840px-Northern_Ireland_in_the_UK_and_Europe.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic cinematic montage of Euro tournament branding illuminated inside a giant packed football stadium.",
+          "motion": "dramatic-push",
+          "transition": "wipe",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Official fixture dates are now locked in for Northern Ireland as their qualification journey begins.",
+          "highlightStat": "Dates Locked",
+          "subjects": [
+            {
+              "name": "Euro",
+              "role": "Currency of the European Union",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Euro_Series_Banknotes_%282019%29_-_centered.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic graphic showing Northern Ireland football imagery alongside a digital calendar highlighting match dates.",
+          "motion": "zoom-in",
+          "transition": "slide",
+          "sfx": "whoosh"
+        },
+        {
+          "id": 3,
+          "text": "The Republic of Ireland also confirmed their schedule, setting up a thrilling fight for glory.",
+          "highlightStat": "Schedule Set",
+          "subjects": [
+            {
+              "name": "Northern Ireland",
+              "role": "Part of the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Northern_Ireland_in_the_UK_and_Europe.svg/3840px-Northern_Ireland_in_the_UK_and_Europe.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Republic of Ireland green football flags waving passionately with upcoming match schedules floating on screen.",
+          "motion": "pan-right",
+          "transition": "clock-wipe",
+          "sfx": "pop"
+        },
+        {
+          "id": 4,
+          "text": "Both teams now know their exact path as anticipation builds across the entire region!",
+          "highlightStat": "Path Set",
+          "subjects": [
+            {
+              "name": "Euro",
+              "role": "Currency of the European Union",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Euro_Series_Banknotes_%282019%29_-_centered.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide atmospheric shot of a roaring stadium night sky with fans cheering as Euro 2028 logos flash.",
+          "motion": "zoom-out",
+          "transition": "none",
+          "sfx": "whoosh"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_17f21e8f20",
+      "category": "entertainment",
+      "headline": "‘Spider-Man: Beyond the Spider-Verse’ Trailer Sees Miles Morales In the Wrong Universe Trying to Save His Father",
+      "hookHeadline": "MILES MORALES TRAPPED IN THE WRONG UNIVERSE?!",
+      "viralTitle": "Spider-Man: Beyond the Spider-Verse Trailer Finally Drops! #shorts",
+      "summary": "The new Spider-Verse trailer pits Miles Morales against himself in a high-stakes race to save his father across dimensions.",
+      "sourceName": "The Hollywood Reporter",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSXdrLVlianNaWnhTa1pJUVd1d0FlNTJaaVdMTE1OaG90WVZTRk1VX3FIQ3d0RXU2aGNaY1RKQUg2aFBZdWxUOFNjNUZ4QU10WkQtdkd0Wm03dGF0cEJKZ0RrTVJVd3EwQ3lOVEdnbWxSaUVvRGo3UnFIRVFFSGFiSjBydnRudC1VZDAzbFA3R3Y0Smd3YW03X0hUNkV3anZYNnFzTzhySQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 08:49:35 GMT",
+      "createdAt": "2026-12-07T13:05:28.012Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trailer Sees Miles",
+          "canonicalTitle": "Semi-trailer truck",
+          "role": "Combination of a tractor unit and one or more ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#spiderman",
+        "#beyondthespiderverse",
+        "#milesmorales",
+        "#sony",
+        "#movienews",
+        "#entertainment",
+        "#animation",
+        "#marvel",
+        "#trending",
+        "#viral",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Trailer Sees Miles",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "TrailerSeesMiles",
+        "Spider",
+        "Beyond",
+        "Verse",
+        "spiderman",
+        "beyondthespiderverse",
+        "milesmorales",
+        "sony"
+      ],
+      "youtubeDescription": "‘Spider-Man: Beyond the Spider-Verse’ Trailer Sees Miles Morales In the Wrong Universe Trying to Save His Father\nThe new Spider-Verse trailer pits Miles Morales against himself in a high-stakes race to save his father across dimensions.\nReported via The Hollywood Reporter.\nFollow @qabid1 for fast, gripping daily stories from around the world.\n#shorts #spiderman #beyondthespiderverse #milesmorales #sony #movienews #entertainment #animation #marvel #trending #viral #celebritynews",
+      "beats": [
+        {
+          "id": 1,
+          "text": "Imagine being trapped in the completely wrong universe while your entire world falls apart.",
+          "highlightStat": "Wrong Universe",
+          "subjects": [
+            {
+              "name": "Trailer Sees Miles",
+              "role": "Combination of a tractor unit and one or more ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic close-up of Miles Morales looking shocked and disoriented in a neon-lit alternate dimension.",
+          "motion": "dramatic-push",
+          "transition": "slide",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The brand new Spider-Verse trailer just dropped, and the stakes have never felt this intensely personal.",
+          "highlightStat": "New Trailer",
+          "subjects": [
+            {
+              "name": "Trailer Sees Miles",
+              "role": "Combination of a tractor unit and one or more ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of dimensional portals tearing open across the New York City skyline.",
+          "motion": "zoom-in",
+          "transition": "fade",
+          "sfx": "whoosh"
+        },
+        {
+          "id": 3,
+          "text": "Miles Morales is now facing his ultimate rival: himself, in a desperate race to save his father.",
+          "highlightStat": "Vs. Himself",
+          "subjects": [
+            {
+              "name": "Trailer Sees Miles",
+              "role": "Combination of a tractor unit and one or more ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Two versions of Spider-Man facing off intensely on a futuristic rooftop at twilight.",
+          "motion": "pan-left",
+          "transition": "wipe",
+          "sfx": "pop"
+        },
+        {
+          "id": 4,
+          "text": "Fans have waited so long for this epic conclusion to Sony's groundbreaking trilogy.",
+          "highlightStat": "Epic Trilogy",
+          "subjects": [
+            {
+              "name": "Trailer Sees Miles",
+              "role": "Combination of a tractor unit and one or more ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A stunning, artistic shot of Spider-Man leaping heroically through a fractured multi-colored portal.",
+          "motion": "zoom-out",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_742e0fdd7c",
       "category": "world",
