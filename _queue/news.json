@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:20:25.615Z",
+  "updatedAt": "2026-12-07T13:21:30.746Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -213,10 +213,10 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "APPROVED",
-      "youtubeUrl": "",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/jTp-qPl7X-4",
       "videoRefUrl": "",
-      "updatedAt": "2026-12-07T13:16:06.195Z"
+      "updatedAt": "2026-12-07T13:21:27.284Z"
     },
     {
       "id": "wn_17f21e8f20",
