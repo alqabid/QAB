@@ -1,20 +1,17 @@
 {
   "state": "healthy",
   "action": "publish-proposal",
-  "proposalId": "prop_mxci6jco_8d62",
-  "runNumber": 110,
-  "runId": 47720356739,
-  "attempt": 1,
+  "proposalId": "prop_mxcicsbr_3cee",
+  "runNumber": 111,
+  "runId": 47765108682,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "code_bug",
+  "category": "",
   "errorSummary": "",
-  "diagnosis": "renderShortProject and renderShortThumbnail were executed concurrently via Promise.all, causing renderShortProject to delete the staged public media directory (public/work/<projectId>) upon completion while renderShortThumbnail was still rendering. This resulted in 404 errors fetching source video assets and a Remotion delayRender timeout.",
-  "fixSummary": "Execute renderShortProject and renderShortThumbnail sequentially in autopilot.mjs and remove premature publicStageDir deletion inside renderShortProject.",
+  "diagnosis": "",
+  "fixSummary": "",
   "userActionRequired": "",
-  "fixedFiles": [
-    "automation/scripts/render-short.mjs",
-    "automation/scripts/autopilot.mjs"
-  ],
-  "commitSha": "099adba",
-  "updatedAt": "2026-12-07T00:25:58.030Z"
+  "fixedFiles": [],
+  "commitSha": "",
+  "updatedAt": "2026-12-07T06:47:35.383Z"
 }
