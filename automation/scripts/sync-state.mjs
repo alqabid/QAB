@@ -67,7 +67,20 @@ export function isSimilarNewsHeadline(a = "", b = "") {
 
 export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, processedClips = []) {
   const historyMap = new Map();
-  const archiveStatuses = new Set(["PUBLISHED", "RENDERED", "DISMISSED"]);
+  const archiveStatuses = new Set([
+    "PUBLISHED",
+    "RENDERED",
+    "DISMISSED",
+    "SKIPPED_NO_VIDEO",
+    "FAILED",
+    "CLEARED",
+  ]);
+  const staleApprovedMs = 35 * 60 * 1000;
+  const isStaleApproved = (s) => {
+    if (String(s?.status || "").toUpperCase() !== "APPROVED") return false;
+    const ts = Date.parse(s?.updatedAt || s?.createdAt || "");
+    return !Number.isNaN(ts) && Date.now() - ts > staleApprovedMs;
+  };
 
   for (const src of [localNews, remoteNews, baseNews]) {
     for (const h of Array.isArray(src?.history) ? src.history : []) {
@@ -76,13 +89,15 @@ export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, proc
       }
     }
     for (const s of Array.isArray(src?.stories) ? src.stories : []) {
-      if (s?.id && archiveStatuses.has(String(s.status || "").toUpperCase())) {
+      const stUpper = String(s?.status || "").toUpperCase();
+      const stale = isStaleApproved(s);
+      if (s?.id && (archiveStatuses.has(stUpper) || stale)) {
         if (!historyMap.has(s.id)) {
           historyMap.set(s.id, {
             id: s.id,
             headline: s.headline || "",
             category: s.category || "world",
-            status: s.status,
+            status: stale ? "CLEARED" : stUpper,
             youtubeUrl: s.youtubeUrl || "",
             finishedAt: s.updatedAt || new Date().toISOString(),
           });
@@ -149,7 +164,7 @@ export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, proc
   const seenIds = new Set();
   for (const st of candidates) {
     if (!st?.id || seenIds.has(st.id) || historyMap.has(st.id)) continue;
-    if (archiveStatuses.has(String(st.status || "").toUpperCase())) continue;
+    if (archiveStatuses.has(String(st.status || "").toUpperCase()) || isStaleApproved(st)) continue;
     if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, st.headline))) continue;
     if (activeStories.some((kept) => isSimilarNewsHeadline(kept.headline, st.headline))) continue;
     seenIds.add(st.id);

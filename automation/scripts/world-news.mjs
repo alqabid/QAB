@@ -199,7 +199,17 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
-function readNewsDb() {
+const ARCHIVED_NEWS_STATUSES = new Set([
+  "PUBLISHED",
+  "DISMISSED",
+  "RENDERED",
+  "SKIPPED_NO_VIDEO",
+  "FAILED",
+  "CLEARED",
+]);
+const STALE_APPROVED_NEWS_MS = 30 * 60 * 1000;
+
+function readNewsDb({ activePublishId = "" } = {}) {
   const raw = readJsonSafe(NEWS_QUEUE_PATH, { updatedAt: "", stories: [], history: [] });
   const historyMap = new Map();
   for (const h of Array.isArray(raw.history) ? raw.history : []) {
@@ -208,18 +218,25 @@ function readNewsDb() {
   const activeStories = [];
   for (const s of Array.isArray(raw.stories) ? raw.stories : []) {
     if (!s?.id) continue;
-    if (s.status === "PUBLISHED" || s.status === "DISMISSED" || s.status === "RENDERED") {
+    const stUpper = String(s.status || "PENDING").toUpperCase();
+    const approvedTs = Date.parse(s.updatedAt || s.createdAt || "");
+    const isStaleApproved =
+      stUpper === "APPROVED" &&
+      s.id !== activePublishId &&
+      !Number.isNaN(approvedTs) &&
+      Date.now() - approvedTs > STALE_APPROVED_NEWS_MS;
+    if (ARCHIVED_NEWS_STATUSES.has(stUpper) || isStaleApproved) {
       if (!historyMap.has(s.id)) {
         historyMap.set(s.id, {
           id: s.id,
           headline: s.headline,
           category: s.category || "world",
-          status: s.status,
+          status: isStaleApproved ? "CLEARED" : stUpper,
           youtubeUrl: s.youtubeUrl || "",
           finishedAt: s.updatedAt || new Date().toISOString(),
         });
       }
-    } else {
+    } else if (!historyMap.has(s.id)) {
       activeStories.push(s);
     }
   }
@@ -1484,7 +1501,7 @@ export async function publishWorldNews({
   isDemo = false,
   isDry = false,
 } = {}) {
-  const db = readNewsDb();
+  const db = readNewsDb({ activePublishId: newsId });
   let story = null;
   if (isDemo) {
     story = buildDemoNewsStory();
@@ -1500,6 +1517,8 @@ export async function publishWorldNews({
   if (!story) {
     throw new Error(`News story "${newsId || "APPROVED"}" not found in _queue/news.json.`);
   }
+
+  try {
 
   const category = normalizeNewsCategory(story.category);
   const catMeta = CATEGORY_META[category] || CATEGORY_META.world;
@@ -2014,6 +2033,28 @@ export async function publishWorldNews({
   }
 
   return { projectId, finalMp4, thumbJpg, youtubeUrl, newsStyle: resolvedStyle };
+  } catch (err) {
+    if (!isDemo && !isDry && story?.id) {
+      try {
+        const curDb = readNewsDb({ activePublishId: story.id });
+        const remaining = (curDb.stories || []).filter((s) => s.id !== story.id);
+        const nextHistory = [
+          {
+            id: story.id,
+            headline: story.headline || "",
+            category: normalizeNewsCategory(story.category),
+            status: "FAILED",
+            youtubeUrl: "",
+            finishedAt: new Date().toISOString(),
+          },
+          ...(curDb.history || []).filter((h) => h?.id && h.id !== story.id),
+        ];
+        writeNewsDb({ ...curDb, stories: remaining, history: nextHistory });
+        console.warn(`[WORLD-NEWS] Marked failed story "${story.headline}" as FAILED in history.`);
+      } catch {}
+    }
+    throw err;
+  }
 }
 
 export function scoreStoryForAutopilot(story) {

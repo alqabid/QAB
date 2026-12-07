@@ -114,6 +114,7 @@ const state = {
   proposals: [],
   calendarRows: [],
   newsStories: [],
+  newsHistory: [],
   newsStyle: "tabloid-brief",
   newsHistory: [],
   newsCategory: "all",
@@ -1717,6 +1718,7 @@ async function refreshAll() {
       charsFile,
       storyboardsFile,
       newsFile,
+      processedClipsFile,
       runsRes,
     ] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
@@ -1727,6 +1729,7 @@ async function refreshAll() {
       readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null })),
       readRepoFile("_queue/storyboards.json").catch(() => ({ text: "{\"storyboards\":[]}", sha: null })),
       readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
+      readRepoFile("_ops/processed-clips.json").catch(() => ({ text: "[]", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
       })),
@@ -1738,34 +1741,66 @@ async function refreshAll() {
       const rawRepoStories = Array.isArray(nParsed?.stories) ? nParsed.stories : [];
       const repoHistory = Array.isArray(nParsed?.history) ? nParsed.history : [];
       const historyMap = new Map(repoHistory.filter((h) => h?.id).map((h) => [h.id, h]));
-      const activeRepoStories = [];
+      const processedList = JSON.parse(processedClipsFile?.text || "[]");
+      if (Array.isArray(processedList)) {
+        for (const pc of processedList) {
+          const cid = String(pc?.clipId || "");
+          if (!cid.startsWith("worldnews:")) continue;
+          const wnId = cid.slice("worldnews:".length);
+          if (wnId && !historyMap.has(wnId)) {
+            historyMap.set(wnId, {
+              id: wnId,
+              headline: pc.title || "",
+              category: "world",
+              status: "PUBLISHED",
+              youtubeUrl: pc.youtubeUrl || "",
+              finishedAt: pc.processedAt || new Date().toISOString(),
+            });
+          }
+        }
+      }
+
+      const activeCandidates = [];
       for (const s of rawRepoStories) {
         if (!s?.id) continue;
-        if (s.status === "PUBLISHED" || s.status === "DISMISSED" || s.status === "RENDERED") {
+        const stUpper = String(s.status || "PENDING").toUpperCase();
+        const approvedTs = Date.parse(s.updatedAt || s.createdAt || "");
+        const isStaleApproved =
+          stUpper === "APPROVED" &&
+          !Number.isNaN(approvedTs) &&
+          Date.now() - approvedTs > STALE_APPROVED_NEWS_MS;
+        if (ARCHIVED_NEWS_STATUSES.has(stUpper) || isStaleApproved) {
           if (!historyMap.has(s.id)) {
             historyMap.set(s.id, {
               id: s.id,
               headline: s.headline,
               category: s.category || "world",
-              status: s.status,
+              status: isStaleApproved ? "CLEARED" : stUpper,
               youtubeUrl: s.youtubeUrl || "",
               finishedAt: s.updatedAt || new Date().toISOString(),
             });
           }
         } else if (!historyMap.has(s.id)) {
-          activeRepoStories.push(s);
+          activeCandidates.push(s);
         }
       }
+      const historyHeadlines = Array.from(historyMap.values())
+        .map((h) => h?.headline)
+        .filter(Boolean);
+      const activeRepoStories = activeCandidates.filter(
+        (s) => !historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s.headline))
+      );
       const repoMap = new Map(activeRepoStories.map((s) => [s.id, s]));
       const mergedNews = [...activeRepoStories];
       for (const mem of state.newsStories || []) {
+        const memUpper = String(mem?.status || "PENDING").toUpperCase();
         if (
           mem?.id &&
           !repoMap.has(mem.id) &&
           !historyMap.has(mem.id) &&
-          mem.status !== "PUBLISHED" &&
-          mem.status !== "DISMISSED" &&
-          mem.status !== "RENDERED"
+          !ARCHIVED_NEWS_STATUSES.has(memUpper) &&
+          memUpper !== "APPROVED" &&
+          !historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, mem.headline))
         ) {
           mergedNews.push(mem);
         }
@@ -2841,6 +2876,16 @@ async function sendStoryboardChat(promptText) {
   }
 }
 
+const ARCHIVED_NEWS_STATUSES = new Set([
+  "PUBLISHED",
+  "DISMISSED",
+  "RENDERED",
+  "SKIPPED_NO_VIDEO",
+  "FAILED",
+  "CLEARED",
+]);
+const STALE_APPROVED_NEWS_MS = 30 * 60 * 1000;
+
 function renderNewsBadgeAndAlert() {
   const pending = (state.newsStories || []).filter((s) => !s.status || s.status === "PENDING");
   const badge = document.getElementById("navNewsBadge");
@@ -2913,7 +2958,7 @@ async function saveNewsDbToRepo(
     if (h?.id && !histMap.has(h.id)) histMap.set(h.id, h);
   }
   const activeOnly = (nextStories || []).filter(
-    (s) => s?.status !== "PUBLISHED" && s?.status !== "DISMISSED" && s?.status !== "RENDERED"
+    (s) => !ARCHIVED_NEWS_STATUSES.has(String(s?.status || "PENDING").toUpperCase())
   );
   const payload = {
     updatedAt: new Date().toISOString(),
@@ -2961,9 +3006,15 @@ function renderNewsFeed() {
     return;
   }
 
-  const pending = (state.newsStories || []).filter(
-    (s) => s.status !== "DISMISSED" && s.status !== "PUBLISHED" && s.status !== "RENDERED"
-  );
+  const historyIds = new Set((state.newsHistory || []).map((h) => h?.id).filter(Boolean));
+  const historyHeadlines = (state.newsHistory || []).map((h) => h?.headline).filter(Boolean);
+  const pending = (state.newsStories || []).filter((s) => {
+    const stUpper = String(s?.status || "PENDING").toUpperCase();
+    if (stUpper !== "PENDING") return false;
+    if (historyIds.has(s?.id)) return false;
+    if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
+    return true;
+  });
   const filtered =
     state.newsCategory === "all"
       ? pending
@@ -3175,6 +3226,7 @@ async function handleApproveNewsStory(storyId, card) {
   const btn = card?.querySelector(".news-approve-btn");
   if (btn) btn.disabled = true;
 
+  let removedStory = null;
   try {
     const current = { ...state.newsStories[idx] };
     const editedTitle = card?.querySelector(".news-title-in")?.value?.trim();
@@ -3212,16 +3264,26 @@ async function handleApproveNewsStory(storyId, card) {
 
     current.status = "APPROVED";
     current.updatedAt = new Date().toISOString();
-    state.newsStories[idx] = current;
+    removedStory = current;
+    const repoStoriesPayload = (state.newsStories || []).map((s) => (s.id === storyId ? current : s));
+    state.newsStories = (state.newsStories || []).filter((s) => s.id !== storyId);
     renderNewsFeed();
 
-    await saveNewsDbToRepo(state.newsStories, `chore(news): approve ${current.id} [skip ci]`);
+    await saveNewsDbToRepo(repoStoriesPayload, `chore(news): approve ${current.id} [skip ci]`);
     const ok = await triggerWorkflow({
       action: "publish-news",
       news_id: current.id,
       news_category: current.category || "world",
       news_style: state.newsStyle || "tabloid-brief",
     });
+
+    if (!ok) {
+      current.status = "PENDING";
+      state.newsStories = [current, ...(state.newsStories || []).filter((s) => s.id !== current.id)];
+      renderNewsFeed();
+      if (btn) btn.disabled = false;
+      return;
+    }
 
     if (ok) {
       addActiveTrack({
@@ -3244,6 +3306,14 @@ async function handleApproveNewsStory(storyId, card) {
       setTimeout(refreshAll, 2500);
     }
   } catch (err) {
+    if (removedStory) {
+      removedStory.status = "PENDING";
+      state.newsStories = [
+        removedStory,
+        ...(state.newsStories || []).filter((s) => s.id !== removedStory.id),
+      ];
+      renderNewsFeed();
+    }
     showToast(`Failed to publish news: ${err.message}`, "error");
     if (btn) btn.disabled = false;
   }
