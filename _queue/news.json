@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:56:12.561Z",
+  "updatedAt": "2026-12-07T16:56:25.762Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -626,27 +626,19 @@
       ],
       "youtubeTags": [
         "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Man",
-        "Mexico",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "News",
-        "fyp",
         "news",
         "mexico",
         "crocodile",
-        "wildlife"
+        "wildlife",
+        "attack",
+        "survivor",
+        "nature",
+        "worldnews",
+        "shocking",
+        "viral",
+        "trending"
       ],
-      "youtubeDescription": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News\nA man attacked by a crocodile in Mexico recounts the reptile's terrifying lightning-fast ambush.\nReported via ABC News - Breaking News, Latest News and Videos.\nFollow @qabid1 for fast daily world news.\n#shorts #news #mexico #crocodile #wildlife #attack #survivor #nature #worldnews #shocking #viral #trending",
+      "youtubeDescription": "Man who was attacked by crocodile in Mexico recalls reptile's 'lightning speed' - ABC News\n\nA man attacked by a crocodile in Mexico recounts the reptile's terrifying lightning-fast ambush.\n\n#shorts #news #mexico #crocodile #wildlife #attack #survivor #nature #worldnews #shocking #viral #trending",
       "videoQueries": [
         "crocodile in mexican river",
         "man recounting attack interview",
@@ -677,7 +669,8 @@
           ],
           "visualPrompt": "Close-up of a crocodile lurking in murky water",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -695,7 +688,8 @@
           ],
           "visualPrompt": "Survivor speaking from a hospital bed about the attack",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -713,12 +707,15 @@
           ],
           "visualPrompt": "Medical equipment and hospital setting establishing shot",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:56:25.154Z"
     },
     {
       "id": "wn_34c0905ae2",
