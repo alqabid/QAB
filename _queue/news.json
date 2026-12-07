@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:05:37.541Z",
+  "updatedAt": "2026-12-07T17:06:44.053Z",
   "stories": [
     {
       "id": "wn_53c905a804",
@@ -37,28 +37,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
         "Nvidia",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Huang",
-        "fyp",
-        "news",
         "JensenHuang",
         "StockMarket",
         "TechNews",
-        "WorldNews"
+        "WorldNews",
+        "BusinessNews",
+        "Financials",
+        "QAB",
+        "BreakingNews",
+        "WallStreet",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\nNvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#Nvidia #JensenHuang #StockMarket #TechNews #WorldNews #BusinessNews #Financials #QAB #BreakingNews #WallStreet #shorts #viral",
+      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\n\nNvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.\n\n#Nvidia #JensenHuang #StockMarket #TechNews #WorldNews #BusinessNews #Financials #QAB #BreakingNews #WallStreet #shorts #viral",
       "videoQueries": [
         "Nvidia corporate headquarters building exterior",
         "Stock market red trading screen numbers",
@@ -84,7 +76,8 @@
           ],
           "visualPrompt": "Exterior shot of Nvidia headquarters in California with red downward stock charts superimposed.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -102,7 +95,8 @@
           ],
           "visualPrompt": "Close up of electronic stock ticker flashing falling tech share prices.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -120,12 +114,15 @@
           ],
           "visualPrompt": "Archival footage of Jensen Huang speaking on a technology conference stage.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:06:43.389Z"
     },
     {
       "id": "wn_d1a81b1f1b",
