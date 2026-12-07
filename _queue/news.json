@@ -1,6 +1,752 @@
 {
-  "updatedAt": "2026-12-07T18:45:21.396Z",
+  "updatedAt": "2026-12-07T18:52:10.174Z",
   "stories": [
+    {
+      "id": "wn_761e074d9f",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record",
+      "hookHeadline": "MICHAEL JACKSON'S THRILLER JACKET SELLS FOR RECORD $13.3 MIL",
+      "viralTitle": "Michael Jackson's Thriller Jacket Sells For $13.3 Million! #shorts",
+      "summary": "Michael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.",
+      "sourceName": "CNN",
+      "sourceUrl": "https://www.cnn.com/2026/12/07/style/michael-jackson-thriller-jacket-auction-intl-scli",
+      "pubDate": "Mon, 7 Dec 2026 10:00:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:51:43.926Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTazrNnWqc_eDCEvelI7w0BIzHUCvKWtL-vPFh_WcM8okCRFvkGlJG2MwNYoAM",
+      "subjects": [
+        {
+          "name": "Michael Jackson",
+          "canonicalTitle": "Michael Jackson",
+          "role": "American singer and songwriter (1958–2009)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Thriller",
+          "canonicalTitle": "Thriller (album)",
+          "role": "1982 studio album by Michael Jackson",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#MichaelJackson",
+        "#Thriller",
+        "#MusicHistory",
+        "#AuctionRecord",
+        "#PopMusic",
+        "#CelebrityNews",
+        "#MusicNews",
+        "#IconicStyle",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Michael Jackson",
+        "Thriller",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "MichaelJackson",
+        "fyp",
+        "news",
+        "MusicHistory",
+        "AuctionRecord",
+        "PopMusic"
+      ],
+      "youtubeDescription": "Michael Jackson’s iconic ‘Thriller’ jacket sells for $13.3 million, smashing auction record\nMichael Jackson's iconic Thriller jacket has sold at auction for a record-breaking $13.3 million.\nReported via CNN.\nFollow @qabid1 for fast daily world news.\n#MichaelJackson #Thriller #MusicHistory #AuctionRecord #PopMusic #CelebrityNews #MusicNews #IconicStyle #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Michael Jackson Thriller jacket auction",
+        "iconic music memorabilia auction sales",
+        "Michael Jackson Thriller album era",
+        "Michael Jackson interview speech news",
+        "Michael Jackson iconic Thriller jacket news clip",
+        "Thriller news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Michael Jackson's iconic Thriller jacket has sold for a staggering thirteen point three million dollars.",
+          "layout": "full",
+          "videoQuery": "Michael Jackson Thriller jacket auction",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Michael Jackson",
+              "role": "American singer and songwriter (1958–2009)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Thriller",
+              "role": "1982 studio album by Michael Jackson",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of iconic red and black leather jacket similar to Michael Jackson Thriller style displayed at auction.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The massive sale completely smashes previous auction records for the late American singer and songwriter's memorabilia.",
+          "layout": "full",
+          "videoQuery": "iconic music memorabilia auction sales",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Michael Jackson",
+              "role": "American singer and songwriter (1958–2009)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Auction room atmosphere with bidders and high-value memorabilia display screens.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "The legendary outerwear piece stems from his landmark nineteen eighty-two studio album release.",
+          "layout": "full",
+          "videoQuery": "Michael Jackson Thriller album era",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Michael Jackson",
+              "role": "American singer and songwriter (1958–2009)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Thriller",
+              "role": "1982 studio album by Michael Jackson",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Vintage footage montage of Michael Jackson performing during the era of his landmark 1982 studio album.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9d15e5fb06",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
+      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
+      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
+      "sourceName": "The Denver Post",
+      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
+      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:51:46.062Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
+      "subjects": [
+        {
+          "name": "Avalanche",
+          "canonicalTitle": "Avalanche",
+          "role": "Rapid flow of a mass of snow down a slope",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "NHL",
+          "canonicalTitle": "National Hockey League",
+          "role": "Professional ice hockey league in the US and C",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/05_NHL_Shield.svg/330px-05_NHL_Shield.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ColoradoAvalanche",
+        "#ILYA",
+        "#NHLDebut",
+        "#NHL",
+        "#NewYorkIslanders",
+        "#Hockey",
+        "#SportsNews",
+        "#QAB",
+        "#IceHockey",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Avalanche",
+        "NHL",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "IlyaNabokov",
+        "Islanders",
+        "ColoradoAvalanche",
+        "ILYA",
+        "NHLDebut",
+        "NewYorkIslanders"
+      ],
+      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
+      "videoQueries": [
+        "Ilya Nabokov Avalanche practice ice",
+        "Colorado Avalanche NHL game action",
+        "New York Islanders stadium arena",
+        "NHL hockey match gameplay",
+        "Avalanche interview speech news",
+        "Avalanche top prospect Ilya Nabokov news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
+          "layout": "full",
+          "videoQuery": "Ilya Nabokov Avalanche practice ice",
+          "speakerName": "Broadcast Anchor",
+          "speakerRole": "News Host",
+          "subjects": [
+            {
+              "name": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
+          "layout": "full",
+          "videoQuery": "Colorado Avalanche NHL game action",
+          "speakerName": "Broadcast Anchor",
+          "speakerRole": "News Host",
+          "subjects": [
+            {
+              "name": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "NHL",
+              "role": "Professional ice hockey league in the US and C",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/05_NHL_Shield.svg/330px-05_NHL_Shield.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_79827e26db",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Dame Prue Leith says Welsh cakes dish was the worst thing she has judged on TV",
+      "hookHeadline": "PRUE LEITH SLAMS TV PUDDING",
+      "viralTitle": "Prue Leith Names Worst TV Dish Ever #shorts",
+      "summary": "Great British Bake Off judge Dame Prue Leith revealed a Welsh cakes pudding was the worst thing she has ever judged on television.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/crgj30z11l51o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 18:18:45 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:51:54.862Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8645/live/ed9183a0-f253-11f1-ab47-41c52e61b6df.jpg",
+      "subjects": [
+        {
+          "name": "Dame Prue Leith",
+          "canonicalTitle": "Prue Leith",
+          "role": "South African-British chef, broadcaster, and w",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PrueLeith",
+        "#GBBO",
+        "#GreatBritishBakeOff",
+        "#WelshCakes",
+        "#BBCEntertainment",
+        "#TVNews",
+        "#BakingShow",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Dame Prue Leith",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DamePrueLeith",
+        "DamePrue",
+        "Leith",
+        "Welsh",
+        "PrueLeith",
+        "GBBO",
+        "GreatBritishBakeOff",
+        "WelshCakes"
+      ],
+      "youtubeDescription": "Dame Prue Leith says Welsh cakes dish was the worst thing she has judged on TV\nGreat British Bake Off judge Dame Prue Leith revealed a Welsh cakes pudding was the worst thing she has ever judged on television.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#PrueLeith #GBBO #GreatBritishBakeOff #WelshCakes #BBCEntertainment #TVNews #BakingShow #NewsShorts #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Dame Prue Leith television interview",
+        "traditional Welsh cakes baking",
+        "Angela Hartnett chef interview",
+        "The Great British Bake Off judges set",
+        "Dame Prue Leith interview speech news",
+        "Dame Prue Leith says Welsh news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Great British Bake Off judge Dame Prue Leith exposed the absolute worst dish on TV.",
+          "layout": "full",
+          "videoQuery": "Dame Prue Leith television interview",
+          "speakerName": "Narrator",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold text overlay of the headline with footage of Dame Prue Leith.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "She revealed a disastrous Welsh cakes pudding was the worst thing she has ever judged.",
+          "layout": "full",
+          "videoQuery": "traditional Welsh cakes baking",
+          "speakerName": "Narrator",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of Welsh cakes being prepared in a kitchen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Fellow chef Angela Hartnett immediately agreed that the failed dessert was a truly dreadful idea.",
+          "layout": "full",
+          "videoQuery": "Angela Hartnett chef interview",
+          "speakerName": "Narrator",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Show a picture of chef Angela Hartnett alongside the Bake Off logo.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1734a107db",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
+      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
+      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
+      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
+      "sourceName": "MLive.com",
+      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
+      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:52:01.925Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
+      "subjects": [
+        {
+          "name": "Michigan",
+          "canonicalTitle": "Michigan",
+          "role": "U.S. state",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Michigan",
+        "#MusicFestival",
+        "#2027Lineup",
+        "#LiveMusic",
+        "#FestivalSeason",
+        "#ConcertLife",
+        "#MichiganEvents",
+        "#MusicNews",
+        "#QAB",
+        "#FestivalLineup",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Michigan",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "MusicFestival",
+        "2027Lineup",
+        "LiveMusic",
+        "FestivalSeason",
+        "ConcertLife",
+        "MichiganEvents"
+      ],
+      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
+      "videoQueries": [
+        "Michigan music festival stage crowd",
+        "concert festival lineup announcement screen",
+        "live music festival performance Michigan",
+        "Michigan interview speech news",
+        "Michigan biggest music festival just news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
+          "layout": "full",
+          "videoQuery": "Michigan music festival stage crowd",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michigan",
+              "role": "U.S. state",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
+          "layout": "full",
+          "videoQuery": "concert festival lineup announcement screen",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michigan",
+              "role": "U.S. state",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
+          "layout": "full",
+          "videoQuery": "live music festival performance Michigan",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michigan",
+              "role": "U.S. state",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Michigan.svg/960px-Flag_of_Michigan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1dcd27127b",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing",
+      "hookHeadline": "CRUSADER KINGS 3 DIRECTOR ADMITS UNDISCLOSED AI WRITING",
+      "viralTitle": "Crusader Kings 3 Director Admits Secret AI Use! #shorts",
+      "summary": "The Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMkMtUkNqOVJrQ2tCd01tS19OcXdMZmRtNUdTSTMzLWNVdy0wQnl4OUtNakhtWmc0MDI0Mm1vN0xZQWd0UGhybWlLTFJ3Ym9GQ29HZWhjdU84R25kSm4xVklLWVdXNFlBSmxZUHRtVlNBZUdoN3Zjc0Z1QmFXRlItbXBJQ1ROTFVOMFprME42WTlncUV4SXNqMjRfT29pZHlBVXl2SXhoQjJSbjB4NE41enJQOFg?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:52:54 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:52:04.308Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Crusader Kings",
+          "canonicalTitle": "Crusader Kings",
+          "role": "2004 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CrusaderKings3",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#VideoGames",
+        "#GameDev",
+        "#TechNews",
+        "#AIWriting",
+        "#ParadoxInteractive",
+        "#GamingCommunity",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Crusader Kings",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "CrusaderKings",
+        "fyp",
+        "news",
+        "CrusaderKings3",
+        "GamingNews",
+        "ArtificialIntelligence",
+        "VideoGames"
+      ],
+      "youtubeDescription": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing\nThe Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.\nReported via Ars Technica.\nFollow @qabid1 for fast daily world news.\n#CrusaderKings3 #GamingNews #ArtificialIntelligence #VideoGames #GameDev #TechNews #AIWriting #ParadoxInteractive #GamingCommunity #QAB #shorts #viral",
+      "videoQueries": [
+        "Crusader Kings 3 gameplay screen",
+        "Crusader Kings video game interface",
+        "Crusader Kings 3 director statement",
+        "Video game AI writing controversy",
+        "Crusader Kings interview speech news",
+        "Crusader Kings director admits undisclosed news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings 3 gameplay screen",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Crusader Kings 3 game interface on a computer screen.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings video game interface",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Displaying historical strategy video game menus and text dialogue windows.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0621212ba5",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Drake Performs Record-Setting Concert in Fortnite",
+      "hookHeadline": "DRAKE PERFORMS RECORD-SETTING CONCERT IN FORTNITE",
+      "viralTitle": "Drake Just Shatter Records With A Massive Fortnite Concert #shorts",
+      "summary": "Canadian rapper Drake delivered a record-setting virtual concert in Fortnite, performing five of his biggest hit tracks.",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/drake-fortnite-concert-record/",
+      "pubDate": "Mon, 07 Dec 2026 16:09:52 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:52:07.609Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-drake-fortnite.jpg?format=natural",
+      "subjects": [
+        {
+          "name": "Drake Performs Record-Setting",
+          "canonicalTitle": "Drake (musician)",
+          "role": "Canadian rapper and singer (born 1986)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Concert",
+          "canonicalTitle": "Concert",
+          "role": "Live performance of music in front of an audie",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/ACL2009SBH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Drake",
+        "#Fortnite",
+        "#Gaming",
+        "#LiveMusic",
+        "#RapTV",
+        "#HipHop",
+        "#VirtualConcert",
+        "#Trending",
+        "#MusicNews",
+        "#FortniteLive",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Drake Performs Record-Setting",
+        "Concert",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "DrakePerformsRecord",
+        "DrakePerforms",
+        "Record",
+        "Drake",
+        "Fortnite",
+        "Gaming"
+      ],
+      "youtubeDescription": "Drake Performs Record-Setting Concert in Fortnite\nCanadian rapper Drake delivered a record-setting virtual concert in Fortnite, performing five of his biggest hit tracks.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#Drake #Fortnite #Gaming #LiveMusic #RapTV #HipHop #VirtualConcert #Trending #MusicNews #FortniteLive #shorts #viral",
+      "videoQueries": [
+        "Drake Fortnite concert gameplay setup",
+        "Drake performing Gods Plan in Fortnite",
+        "Drake Fortnite concert gameplay",
+        "Drake virtual performance stage",
+        "Fortnite live event concert",
+        "Drake performing Gods Plan"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Canadian rapper Drake just pulled up and performed a record-setting live concert right inside Fortnite.",
+          "layout": "full",
+          "videoQuery": "Drake Fortnite concert gameplay setup",
+          "speakerName": "Desk Anchor",
+          "speakerRole": "Culture Desk Host",
+          "subjects": [
+            {
+              "name": "Drake Performs Record-Setting",
+              "role": "Canadian rapper and singer (born 1986)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Drake_at_The_Carter_Effect_2017_%2836818935200%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of the Fortnite virtual concert environment featuring digital avatars and massive stage lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The massive virtual setlist featured five of his biggest career hits, including 'God's Plan' and 'Hotline Bling.'",
+          "layout": "full",
+          "videoQuery": "Drake performing Gods Plan in Fortnite",
+          "speakerName": "Desk Anchor",
+          "speakerRole": "Culture Desk Host",
+          "subjects": [
+            {
+              "name": "Concert",
+              "role": "Live performance of music in front of an audie",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/ACL2009SBH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "In-game footage showing the virtual crowd reacting as the opening chords of Gods Plan drop.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_9ca5b48480",
       "category": "world",
@@ -598,137 +1344,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6c80dd777c",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'",
-      "hookHeadline": "TRAVIS SCOTT LANDS FIRST EVER GOLDEN GLOBE NOD FOR THE ODYSS",
-      "viralTitle": "Travis Scott Secures First Golden Globe Nomination! #shorts",
-      "summary": "Travis Scott earned his first career Golden Globe nomination for his work on the film project The Odyssey.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOcWw4dkpSeGVidUZvY2NsS1hEejJfOWdtRkZ1aGQzVkFaMjJrY2VCbVNhQWhlZ2xkcFNwN1E4bkI3VE5xR3VWbGZXUFd3MmJtNnZfN3FiSlpOakVNcGxRa3c2dURpLXdHSFFZWGdpcU9pUlJmS2h0bm83VGpBZmY4REdZYnlxb1F1bGRJ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:31:16 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T18:06:01.692Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott Scores",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "First Golden Globe",
-          "canonicalTitle": "83rd Golden Globe Awards",
-          "role": "Film and television award ceremony in 2026",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/83rd_Golden_Globe_Awards.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TravisScott",
-        "#GoldenGlobes",
-        "#TheOdyssey",
-        "#RapTV",
-        "#Complex",
-        "#HipHop",
-        "#MusicNews",
-        "#AwardSeason",
-        "#Culture",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "TravisScott",
-        "GoldenGlobes",
-        "TheOdyssey",
-        "RapTV",
-        "Complex",
-        "HipHop",
-        "MusicNews",
-        "AwardSeason",
-        "Culture",
-        "shorts",
-        "viral",
-        "trending"
-      ],
-      "youtubeDescription": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'\n\nTravis Scott earned his first career Golden Globe nomination for his work on the film project The Odyssey.\n\n#TravisScott #GoldenGlobes #TheOdyssey #RapTV #Complex #HipHop #MusicNews #AwardSeason #Culture #shorts #viral #trending",
-      "videoQueries": [
-        "Travis Scott Golden Globe nomination announcement",
-        "Travis Scott red carpet fashion",
-        "Travis Scott award show reaction",
-        "The Odyssey film visual project",
-        "Travis Scott Scores interview speech news",
-        "Travis Scott Scores First Golden news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott officially just secured his very first Golden Globe nomination for the project The Odyssey.",
-          "layout": "full",
-          "videoQuery": "Travis Scott Golden Globe nomination announcement",
-          "speakerName": "Desk Anchor",
-          "speakerRole": "Culture Desk Host",
-          "subjects": [
-            {
-              "name": "Travis Scott Scores",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic text graphic showing Travis Scott and the Golden Globe nomination announcement for The Odyssey.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive nod marks a major milestone for the rapper as he crosses over into elite film territory.",
-          "layout": "full",
-          "videoQuery": "Travis Scott red carpet fashion",
-          "speakerName": "Desk Anchor",
-          "speakerRole": "Culture Desk Host",
-          "subjects": [
-            {
-              "name": "First Golden Globe",
-              "role": "Film and television award ceremony in 2026",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/83rd_Golden_Globe_Awards.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Montage of Travis Scott performing live and stepping out in high fashion looks.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans and industry heavyweights are already flooding social media to celebrate the historic career achievement.",
-          "layout": "full",
-          "videoQuery": "Travis Scott award show reaction",
-          "speakerName": "Desk Anchor",
-          "speakerRole": "Culture Desk Host",
-          "subjects": [
-            {
-              "name": "Travis Scott Scores",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Trending social media posts and fan reactions reacting to the Golden Globe nomination news.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T18:44:51.910Z"
     },
     {
       "id": "wn_a109d020c1",
@@ -3539,6 +4154,15 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_6c80dd777c",
+      "headline": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'",
+      "category": "genz",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/HOIkVO8oJqA",
+      "finishedAt": "2026-12-07T18:51:38.885Z"
+    },
     {
       "id": "wn_5ca1d879d6",
       "headline": "Usher Gifts Yung Miami a Luxury Bag & Makes It Rain ‘Usher Bucks’ During ‘Spend Dat’ at Miami Show",
