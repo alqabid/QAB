@@ -1,6 +1,670 @@
 {
-  "updatedAt": "2026-12-07T15:55:46.033Z",
+  "updatedAt": "2026-12-07T16:01:50.592Z",
   "stories": [
+    {
+      "id": "wn_ec1d2c19b7",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Residents evacuated after a suspicious package was sent to a UK military barracks - ABC News",
+      "hookHeadline": "RESIDENTS EVACUATED AFTER A SUSPICIOUS PACKAGE WAS SENT ",
+      "viralTitle": "Residents evacuated after a suspicious package was sent to a UK military barracks  #shorts",
+      "summary": "Residents evacuated after a suspicious package was sent to a UK military barracks - ABC News",
+      "sourceName": "ABC News - Breaking News, Latest News and Videos",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTVhyLWYyMFE2Mk95WGt3bFk4R3lQS1FIOFd4anFmWDVjMjJfUUJySm1SQlk3eGVuVDhuenVpOWtvTUlKcHNfVWtqejVNN0pQOFN6djFzSjNVRDdRaWprTWRSVkpGZ2Q0Y3ZNQTB0aEVFOFlPUDllcjZsWXd5STJrRUlYdXRabXJmQ19GVU9rMUpNNEZpNGt2RUd0VWpES0xnejFlRUR0VHBvRXJVZXU2ZzZ2Q0owNmlEQzVN?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:40:29 GMT",
+      "createdAt": "2026-12-07T16:00:37.029Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Residents_Eye_-_EMP_-_Sarah_Stierch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Residents",
+          "canonicalTitle": "The Residents",
+          "role": "American avant-garde art and music collective",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Residents_Eye_-_EMP_-_Sarah_Stierch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#Residents",
+        "#News",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Residents",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "News",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Residents evacuated after a suspicious package was sent to a UK military barracks - ABC News\n\nReported via ABC News - Breaking News, Latest News and Videos.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Residents #News #fyp #news",
+      "videoQueries": [
+        "Residents interview speech news",
+        "Residents evacuated after suspicious package news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Residents evacuated after a suspicious package was sent to a UK military barracks - ABC News.",
+          "layout": "full",
+          "speakerName": "Residents",
+          "speakerRole": "American avant-garde art and music collective",
+          "subjects": [
+            {
+              "name": "Residents",
+              "role": "American avant-garde art and music collective",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Residents_Eye_-_EMP_-_Sarah_Stierch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Residents news footage",
+          "visualPrompt": "News broadcast footage for Residents evacuated after a suspicious package was sent to a UK military barracks - ABC News",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0be72aa1d7",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wrexham's Whiteman fears ease after positive scan",
+      "hookHeadline": "WREXHAM STAR AVOIDS BROKEN FOOT",
+      "viralTitle": "Major Injury Relief for Wrexham as Whiteman Scan Clears Broken Foot #shorts",
+      "summary": "Wrexham midfielder Ben Whiteman has avoided a broken foot after scan results confirmed no fracture.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c3ly7xkyn8v0o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 15:52:24 GMT",
+      "createdAt": "2026-12-07T16:00:50.630Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/88fc/live/111cf2c0-f23e-11f1-9dd6-fbf6818d6ef3.jpg",
+      "subjects": [
+        {
+          "name": "Wrexham Whiteman",
+          "canonicalTitle": "Ben Whiteman (footballer)",
+          "role": "English footballer",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Ben_Whiteman-.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Wrexham",
+        "#WrexhamAFC",
+        "#BenWhiteman",
+        "#EFL",
+        "#Football",
+        "#Soccer",
+        "#SportsNews",
+        "#BBCSport",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Wrexham Whiteman",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "WrexhamWhiteman",
+        "Wrexham",
+        "Whiteman",
+        "fyp",
+        "WrexhamAFC",
+        "BenWhiteman",
+        "EFL"
+      ],
+      "youtubeDescription": "Wrexham's Whiteman fears ease after positive scan\nWrexham midfielder Ben Whiteman has avoided a broken foot after scan results confirmed no fracture.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#Wrexham #WrexhamAFC #BenWhiteman #EFL #Football #Soccer #SportsNews #BBCSport #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Ben Whiteman football action shot",
+        "Wrexham AFC player injury doctor",
+        "Medical foot scan hospital close up",
+        "Wrexham players training ground session",
+        "Wrexham AFC football stadium match",
+        "Wrexham Whiteman interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Wrexham midfielder Ben Whiteman has avoided a broken foot following encouraging hospital scan results.",
+          "layout": "full",
+          "videoQuery": "Ben Whiteman football action shot",
+          "speakerName": "Narrator",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "Wrexham Whiteman",
+              "role": "English footballer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Ben_Whiteman-.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic camera tracking shot of Ben Whiteman playing football on a grass pitch.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Initial fears pointed to a severe fracture after the English midfielder suffered an ankle blow.",
+          "layout": "full",
+          "videoQuery": "Wrexham AFC player injury doctor",
+          "speakerName": "Narrator",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "Wrexham Whiteman",
+              "role": "English footballer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Ben_Whiteman-.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Medical staff inspecting a player's ankle on the sideline during a match.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Detailed medical checks confirmed zero structural bone damage, delivering a major boost for Wrexham.",
+          "layout": "full",
+          "videoQuery": "Medical foot scan hospital close up",
+          "speakerName": "Narrator",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "Wrexham Whiteman",
+              "role": "English footballer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Ben_Whiteman-.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-tech medical scan visual showing a clear digital image of a foot bone structure.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "The key playmaker will now focus on immediate rehab ahead of upcoming league fixtures.",
+          "layout": "full",
+          "videoQuery": "Wrexham players training ground session",
+          "speakerName": "Narrator",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "Wrexham Whiteman",
+              "role": "English footballer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Ben_Whiteman-.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wrexham football players running drills on a bright morning training pitch.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_34c0905ae2",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+      "hookHeadline": "AFTER FIVE DECADES, GRAM PARSONS’S LOST TAPES FOUND THEI",
+      "viralTitle": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home #shorts",
+      "summary": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeDN6R21ydUNEOWpJVEVxY0xMX093RTNzM3UwS2ZnY0toa0stYXhvVU1SM1ZVcU81UVhwTVRaaXlOc0VNZ1A1cHFYWWJkU29DeS0yeS1zVmV5UHdoRmk5VnpKRzFldWp1Njh3YTVmZDVMeDhRWFljckV4bTJBUGNhY1JlUnBlbnZBNHhacm0zZHdmdkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:09:08 GMT",
+      "createdAt": "2026-12-07T16:00:58.333Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Gram Parsons Lost",
+          "canonicalTitle": "Gram Parsons",
+          "role": "American singer-songwriter (1946–1973)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Tapes Found Their",
+          "canonicalTitle": "The Creep Tapes",
+          "role": "2024 American horror television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Way Home",
+          "canonicalTitle": "Spider-Man: No Way Home",
+          "role": "2021 Marvel Studios film",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GramParsonsLost",
+        "#TapesFoundTheir",
+        "#WayHome",
+        "#AfterFive"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Gram Parsons Lost",
+        "Tapes Found Their",
+        "Way Home",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "GramParsonsLost",
+        "TapesFoundTheir",
+        "WayHome",
+        "AfterFive"
+      ],
+      "youtubeDescription": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GramParsonsLost #TapesFoundTheir #WayHome #AfterFive",
+      "videoQueries": [
+        "Gram Parsons Lost interview speech news",
+        "After Five Decades Gram Parsons news clip",
+        "Tapes Found Their news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home.",
+          "layout": "full",
+          "speakerName": "Gram Parsons Lost",
+          "speakerRole": "American singer-songwriter (1946–1973)",
+          "subjects": [
+            {
+              "name": "Gram Parsons Lost",
+              "role": "American singer-songwriter (1946–1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Gram Parsons Lost news footage",
+          "visualPrompt": "News broadcast footage for After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ee7be6f265",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "headline": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
+      "hookHeadline": "CULTURE SUMMIT ABU DHABI 2026 OPENS TOMORROW WITH 280 PA",
+      "viralTitle": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 c #shorts",
+      "summary": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
+      "sourceName": "www.wam.ae",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY1dNTkUtMXMwcVJqcWduUlVBVGFENTVrQklLZFhWOTVkQ1IzUDBqR1ZsOGVoLVNmbUdiWFBFRC1pczc1bk5Ub0Y0YVhHb0JycnRlTkhTVi1UT3E2SzZGdXNPWC1BY2ZCT2k3WXpDVkI0X0h4S0t4eWJBdENxLVIwb2Z5Q0hYbzVkT0ZzYVJlM1Y?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:53:31 GMT",
+      "createdAt": "2026-12-07T16:01:21.773Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Culture Summit Abu",
+          "canonicalTitle": "Culture Summit Abu Dhabi",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Dhabi",
+          "canonicalTitle": "Abu Dhabi",
+          "role": "Capital city of the United Arab Emirates",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/3840px-Abu_dhabi_skylines_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#CultureSummitAbu",
+        "#Dhabi",
+        "#CultureSummit",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Culture Summit Abu",
+        "Dhabi",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "CultureSummitAbu",
+        "CultureSummit",
+        "fyp"
+      ],
+      "youtubeDescription": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries\n\nReported via www.wam.ae.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #CultureSummitAbu #Dhabi #CultureSummit #fyp",
+      "videoQueries": [
+        "Culture Summit Abu interview speech news",
+        "Culture Summit Abu Dhabi 2026 news clip",
+        "Dhabi news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries.",
+          "layout": "full",
+          "speakerName": "Culture Summit Abu",
+          "speakerRole": "www.wam.ae",
+          "subjects": [
+            {
+              "name": "Culture Summit Abu",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CultureSummit2017.jpg/3840px-CultureSummit2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Culture Summit Abu news footage",
+          "visualPrompt": "News broadcast footage for Culture Summit Abu Dhabi 2026 opens tomorrow with 280 participants from over 100 countries",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6c38cccb79",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "REVEALED – New Officio Assassinorum agents sighted",
+      "hookHeadline": "NEW OFFICIO ASSASSINORUM AGENTS REVEALED",
+      "viralTitle": "NEW Officio Assassinorum Agents Revealed by Warhammer! #shorts",
+      "summary": "Warhammer Community has officially unveiled new miniature agents for the Officio Assassinorum faction.",
+      "sourceName": "Warhammer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRXBpbU9QSHp3WmpkWFdlcFE2a19LS3Zrd1ExVGJmY2dNaGVaX2hpeWMyNHl2VVBfVVpoWEhKZXFIR2Y5dDhVRmdkUU5lcE51aG84Vnl0bnVzd2hmWVVDcGxrRWtnbHZHdG1qTDdNZHJOT1h5UUJRdTFZbWsxUVhoYkg0SmRCemdTaHlxcUFtaUVBMzlFVjZHYll3dnBXSG15UjU3QXVOb3NwZXNCUFE?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:57:06 GMT",
+      "createdAt": "2026-12-07T16:01:35.739Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Games_Workshop_headquarters_-_geograph.org.uk_-_618081.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Assassinorum",
+          "canonicalTitle": "Games Workshop",
+          "role": "British maker of miniature wargames",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Games_Workshop_headquarters_-_geograph.org.uk_-_618081.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Warhammer",
+        "#Warhammer40k",
+        "#OfficioAssassinorum",
+        "#TabletopGaming",
+        "#Miniatures",
+        "#GamingNews",
+        "#Wargaming",
+        "#QAB",
+        "#TechNews",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Assassinorum",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "OfficioAssassinorum",
+        "fyp",
+        "news",
+        "Warhammer",
+        "Warhammer40k",
+        "TabletopGaming",
+        "Miniatures"
+      ],
+      "youtubeDescription": "REVEALED – New Officio Assassinorum agents sighted\nWarhammer Community has officially unveiled new miniature agents for the Officio Assassinorum faction.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer #Warhammer40k #OfficioAssassinorum #TabletopGaming #Miniatures #GamingNews #Wargaming #QAB #TechNews #Shorts #shorts #viral",
+      "videoQueries": [
+        "Warhammer miniature reveal trailer high quality",
+        "Sci fi miniature figurine close up",
+        "Tabletop wargaming miniatures battle map",
+        "Games Workshop studio reveal footage",
+        "Assassinorum interview speech news",
+        "REVEALED New Officio Assassinorum agents news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Warhammer Community officially revealed new miniature agents for the lethal Officio Assassinorum faction.",
+          "layout": "full",
+          "videoQuery": "Warhammer miniature reveal trailer high quality",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Assassinorum",
+              "role": "British maker of miniature wargames",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Games_Workshop_headquarters_-_geograph.org.uk_-_618081.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic cinematic close-up shot of detailed sci-fi tabletop miniatures illuminated by dramatic studio neon lights.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The fresh models feature updated futuristic armor designs and specialized weaponry for tabletop battles.",
+          "layout": "full",
+          "videoQuery": "Sci fi miniature figurine close up",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Assassinorum",
+              "role": "British maker of miniature wargames",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Games_Workshop_headquarters_-_geograph.org.uk_-_618081.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Macro camera pan highlighting the fine sculpted details and weaponry of a futuristic assassin miniature.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Tabletop players and collectors can expect release dates and rules profiles in upcoming previews.",
+          "layout": "full",
+          "videoQuery": "Tabletop wargaming miniatures battle map",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Broadcast Host",
+          "subjects": [
+            {
+              "name": "Assassinorum",
+              "role": "British maker of miniature wargames",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Games_Workshop_headquarters_-_geograph.org.uk_-_618081.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Overhead wide shot of a painted wargaming battlefield terrain set up for a competitive tabletop match.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_09527a38a6",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "German parties hunt for consensus candidate to block AfD's Siegmund becoming state leader",
+      "hookHeadline": "GERMAN PARTIES UNITE TO BLOCK AFD STATE LEADER",
+      "viralTitle": "Germany's Desperate Bid To Block AfD! #shorts",
+      "summary": "Mainstream German political parties are urgently hunting for a consensus candidate to prevent AfD politician Siegmund from taking power as a state leader.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQODBxelNiN3V2VlRnSkVHNWdHZWNZNFAyQkl6aFI4VUtwT0pQdVRIeXlPNFpHVmR5VkI5c2hqUy0zdFBEbC1LbDEycURKTDVINER0ZGc2eDNUTGJCU1d0NFpSMXJyVGI3QzFBQXhFYm9uNWd6cjNIcEZnanY3dlpCdHVfLUF0MjE3UVR3YnFzSU9BQzc3Mmo4OEdiY0o1QlU0bnN4VnlKQXcyTl8t?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:39:14 GMT",
+      "createdAt": "2026-12-07T16:01:47.898Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "AfD Siegmund",
+          "canonicalTitle": "Ulrich Siegmund",
+          "role": "German politician (born 1990)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Germany",
+        "#AfD",
+        "#WorldNews",
+        "#GermanPolitics",
+        "#Europe",
+        "#BreakingNews",
+        "#NewsShorts",
+        "#GlobalPolitics",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "AfD Siegmund",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AfDSiegmund",
+        "German",
+        "Siegmund",
+        "fyp",
+        "Germany",
+        "AfD",
+        "WorldNews"
+      ],
+      "youtubeDescription": "German parties hunt for consensus candidate to block AfD's Siegmund becoming state leader\nMainstream German political parties are urgently hunting for a consensus candidate to prevent AfD politician Siegmund from taking power as a state leader.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Germany #AfD #WorldNews #GermanPolitics #Europe #BreakingNews #NewsShorts #GlobalPolitics #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "German parliament building Berlin",
+        "AfD politician Siegmund speaking",
+        "Berlin political protest street",
+        "German flag waving government",
+        "AfD Siegmund interview speech news",
+        "German parties hunt for consensus news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "German political parties are scrambling to find a consensus candidate to block AfD's Siegmund.",
+          "layout": "full",
+          "videoQuery": "German parliament building Berlin",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide establishing shot of the Reichstag building in Berlin under overcast skies.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Mainstream lawmakers are uniting across party lines to stop the far-right politician from securing the regional leadership.",
+          "layout": "full",
+          "videoQuery": "AfD politician Siegmund speaking",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up footage of AfD politician Siegmund addressing a crowded political rally.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The high-stakes parliamentary maneuver aims to neutralize the surging influence of the Alternative for Germany party.",
+          "layout": "full",
+          "videoQuery": "Berlin political protest street",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Demonstrators holding protest banners on a busy street outside the German state legislature.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_787fd72161",
       "category": "tech",
@@ -736,78 +1400,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_e088b6bc05",
-      "category": "entertainment",
-      "headline": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party",
-      "hookHeadline": "BROOKLYN ARTS FEST 'PRESS PLAY' CANCELED AFTER FALLOUT F",
-      "viralTitle": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palanti #shorts",
-      "summary": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party Gothamist Palantir security guard charged with assaulting journalist at company holiday party in Brooklyn The Guardian A Statement from Pioneer Works Leadership Pioneer Works Artists Withdra",
-      "sourceName": "Gothamist",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ0F5QmszS1YxZ3BnLUJtN21iWGN4N3ZHRFN2N0I3YjJBS2JGUGVaSVFYRXhqN2FDOTMtaTI3UkJzWjFsVkdpRGpsTk8xN3VyVUtmYUNWTy1mWm9YUnMyZWVDMUttd1BKdF9MZGNWaHhMSU1obW9FbTRLLVJNQXpuVEVjajNJN00zMXJnZzF5VGZtbl8xNVBUQnhtUkZiWG5NSDdiVUJLY2dRd3Z2cVFTT0UyNA?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:59:00 GMT",
-      "createdAt": "2026-12-07T14:12:25.733Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Lisa_-_Press_Play.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Pioneer Works",
-          "role": "Cultural arts center in New York City",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/The_Intercourse_interior%2C_Exquisite_Corpse_2012.jpg/330px-The_Intercourse_interior%2C_Exquisite_Corpse_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#PressPlay",
-        "#PioneerWorks",
-        "#GothamistPalantir",
-        "#Brooklyn"
-      ],
-      "youtubeDescription": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party\n\nBrooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party Gothamist Palantir security guard charged with assaulting journalist at company holiday party in Brooklyn The Guardian A Statement from Pioneer Works Leadership Pioneer Works Artists Withdra\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #PressPlay #PioneerWorks #GothamistPalantir #Brooklyn",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party.",
-          "speakerName": "Pioneer Works",
-          "speakerRole": "Cultural arts center in New York City",
-          "subjects": [
-            {
-              "name": "Press Play",
-              "role": "2026 EP by Lisa",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Lisa_-_Press_Play.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "PressPlay",
-        "PioneerWorks",
-        "GothamistPalantir",
-        "Brooklyn"
-      ],
-      "updatedAt": "2026-12-07T15:55:34.327Z"
-    },
-    {
       "id": "wn_2e4a32402a",
       "category": "tech",
       "headline": "Why Your Next Set Of Tires Might Have Bluetooth",
@@ -858,6 +1450,15 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_e088b6bc05",
+      "headline": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/Ou_4UZrk8ZY",
+      "finishedAt": "2026-12-07T16:00:07.885Z"
+    },
     {
       "id": "wn_9337225284",
       "headline": "Peer calls for Hillsborough Law's duty of candour to cover MPs and Lords",
