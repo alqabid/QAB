@@ -1,6 +1,784 @@
 {
-  "updatedAt": "2026-12-07T14:46:19.810Z",
+  "updatedAt": "2026-12-07T14:50:27.242Z",
   "stories": [
+    {
+      "id": "wn_591d65a43d",
+      "category": "world",
+      "headline": "The Ultimate Timeless Wedding? Couples Can Marry at Stonehenge Next Year",
+      "hookHeadline": "STONEHENGE TO HOST FIRST WEDDINGS IN 5,000 YEARS",
+      "viralTitle": "Couples Can Now Get Married Inside Stonehenge #shorts",
+      "summary": "Couples will be allowed to hold wedding ceremonies inside the prehistoric Stonehenge stone circle starting in 2027.",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdGlrTU0yWlUtVXZONG1WSTNTWmRaOHpvRDRWV1RRUy1CRnJxWU5HNHllRTRtYjgtRnhkb09LVnZpQ0ZlcTRFM2ZNMFFFa1ZGOWFVcmFHUHhleS1jMFgxa2ZVdTZQOTBMVG1HZXA1bkFoeU5mc3BmNXY4Wm51SEo3cg?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 12:14:32 GMT",
+      "createdAt": "2026-12-07T14:49:29.612Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "The Ultimate Timeless",
+          "canonicalTitle": "Timeless (Prince album)",
+          "role": "2026 posthumous compilation album by Prince",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Couples Can Marry",
+          "canonicalTitle": "LGBTQ rights in Alaska",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_USA_AK.svg/330px-Map_of_USA_AK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Stonehenge Next Year",
+          "canonicalTitle": "Stonehenge",
+          "role": "Prehistoric monument in England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Stonehenge",
+        "#Weddings",
+        "#UKNews",
+        "#WorldNews",
+        "#History",
+        "#Archaeology",
+        "#EnglishHeritage",
+        "#WeddingVenues",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "The Ultimate Timeless",
+        "Couples Can Marry",
+        "Stonehenge Next Year",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "TheUltimateTimeless",
+        "CouplesCanMarry",
+        "StonehengeNextYear",
+        "UltimateTimeless",
+        "Stonehenge"
+      ],
+      "youtubeDescription": "The Ultimate Timeless Wedding? Couples Can Marry at Stonehenge Next Year\nCouples will be allowed to hold wedding ceremonies inside the prehistoric Stonehenge stone circle starting in 2027.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#Stonehenge #Weddings #UKNews #WorldNews #History #Archaeology #EnglishHeritage #WeddingVenues #BreakingNews #shorts #viral #trending",
+      "videoQueries": [
+        "Stonehenge drone footage high quality",
+        "Stonehenge stone circle English Heritage",
+        "Stonehenge tourist monument England"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Couples will soon be permitted to marry directly inside the prehistoric stone circle at Stonehenge.",
+          "layout": "full",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "The Ultimate Timeless",
+              "role": "2026 posthumous compilation album by Prince",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic aerial drone shot of the iconic Stonehenge stone circle in Wiltshire, England under bright daylight.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Custodians of the ancient monument announced official wedding ceremonies will begin in 2027.",
+          "layout": "split",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Couples Can Marry",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_USA_AK.svg/330px-Map_of_USA_AK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up cinematic detail shot of the massive ancient megaliths and stone arches at Stonehenge.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The decision marks the first time in 5,000 years that couples can wed among the monoliths.",
+          "layout": "full",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Stonehenge Next Year",
+              "role": "Prehistoric monument in England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide landscape shot of Stonehenge at golden hour sunrise with sunlight streaming between the standing stones.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Reservations will open next year with strict limits on guest capacity to protect the historic site.",
+          "layout": "split",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "The Ultimate Timeless",
+              "role": "2026 posthumous compilation album by Prince",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Ground-level slow panning shot looking up at the ancient stones against a dramatic sky.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_66949faa75",
+      "category": "sports",
+      "headline": "England to host Nations League finals if they beat Norway",
+      "hookHeadline": "ENGLAND TO HOST NATIONS LEAGUE FINALS?",
+      "viralTitle": "England set to host Nations League finals if they beat Norway in March #shorts",
+      "summary": "England will host next summer's Nations League finals if they defeat Norway in their March quarter-final.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c6y801rvn7l1o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 14:26:13 GMT",
+      "createdAt": "2026-12-07T14:49:57.123Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c4be/live/78830210-f216-11f1-aa37-a9310bdd8731.jpg",
+      "subjects": [
+        {
+          "name": "Nations League",
+          "canonicalTitle": "UEFA Nations League",
+          "role": "European football competition",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Norway England",
+          "canonicalTitle": "Norway national football team",
+          "role": "Men's association football team",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/Norway_national_football_team_logo.svg/330px-Norway_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#England",
+        "#NationsLeague",
+        "#ThreeLions",
+        "#Norway",
+        "#Football",
+        "#UEFANationsLeague",
+        "#SportsNews",
+        "#BBCSport",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Nations League",
+        "Norway England",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NationsLeague",
+        "NorwayEngland",
+        "England",
+        "Norway",
+        "ThreeLions",
+        "Football"
+      ],
+      "youtubeDescription": "England to host Nations League finals if they beat Norway\nEngland will host next summer's Nations League finals if they defeat Norway in their March quarter-final.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#England #NationsLeague #ThreeLions #Norway #Football #UEFANationsLeague #SportsNews #BBCSport #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "England football team training",
+        "Norway national football team",
+        "UEFA Nations League trophy"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "England has been selected to host next summer's Nations League finals.",
+          "layout": "full",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Nations League",
+              "role": "European football competition",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Broadcast footage of the England national football team training on the pitch with tournament graphics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "However, hosting rights hinge entirely on defeating Norway in their quarter-final.",
+          "layout": "split",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Norway England",
+              "role": "Men's association football team",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/Norway_national_football_team_logo.svg/330px-Norway_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split-screen visual featuring action shots of England and Norway players during international fixtures.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The decisive quarter-final fixture against Norway will take place in March.",
+          "layout": "full",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Nations League",
+              "role": "European football competition",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide dynamic shot of a packed English stadium with tournament match date graphics overlay.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_34c0905ae2",
+      "category": "entertainment",
+      "headline": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
+      "hookHeadline": "LOST GRAM PARSONS TAPES FOUND AFTER FIFTY YEARS",
+      "viralTitle": "Long-Lost Gram Parsons Tapes Discovered After 50 Years! #shorts",
+      "summary": "Long-lost audio tapes belonging to pioneering singer-songwriter Gram Parsons have been recovered after five decades.",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeDN6R21ydUNEOWpJVEVxY0xMX093RTNzM3UwS2ZnY0toa0stYXhvVU1SM1ZVcU81UVhwTVRaaXlOc0VNZ1A1cHFYWWJkU29DeS0yeS1zVmV5UHdoRmk5VnpKRzFldWp1Njh3YTVmZDVMeDhRWFljckV4bTJBUGNhY1JlUnBlbnZBNHhacm0zZHdmdkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 14:09:08 GMT",
+      "createdAt": "2026-12-07T14:50:03.964Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "After Five Decades",
+          "canonicalTitle": "Joe Bonsall",
+          "role": "American singer (1948–2024)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Gram Parsons Lost",
+          "canonicalTitle": "Gram Parsons",
+          "role": "American singer-songwriter (1946–1973)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Tapes Found Their",
+          "canonicalTitle": "The Creep Tapes",
+          "role": "2024 American horror television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GramParsons",
+        "#MusicHistory",
+        "#ClassicCountry",
+        "#LostTapes",
+        "#MusicNews",
+        "#RockHistory",
+        "#Vinyl",
+        "#NewYorkTimes",
+        "#EntertainmentNews",
+        "#Acoustic",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "After Five Decades",
+        "Gram Parsons Lost",
+        "Tapes Found Their",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "AfterFiveDecades",
+        "GramParsonsLost",
+        "TapesFoundTheir",
+        "AfterFive",
+        "GramParsons",
+        "MusicHistory"
+      ],
+      "youtubeDescription": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home\nLong-lost audio tapes belonging to pioneering singer-songwriter Gram Parsons have been recovered after five decades.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#GramParsons #MusicHistory #ClassicCountry #LostTapes #MusicNews #RockHistory #Vinyl #NewYorkTimes #EntertainmentNews #Acoustic #shorts #viral",
+      "videoQueries": [
+        "Gram Parsons archive footage performance",
+        "Gram Parsons documentary interview vintage",
+        "After Five Decades interview speech news"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Long-lost recordings by late singer-songwriter Gram Parsons have finally been recovered after five decades.",
+          "layout": "full",
+          "speakerName": "Gram Parsons",
+          "speakerRole": "American singer-songwriter",
+          "subjects": [
+            {
+              "name": "After Five Decades",
+              "role": "American singer (1948–2024)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival photo of Gram Parsons performing live in the early 1970s.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The New York Times confirmed the incredible discovery of the historic audio reels missing for fifty years.",
+          "layout": "split",
+          "speakerName": "The New York Times",
+          "speakerRole": "News Publication",
+          "subjects": [
+            {
+              "name": "Gram Parsons Lost",
+              "role": "American singer-songwriter (1946–1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "New York Times digital article headline showcasing the lost tapes discovery.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Music historians are now working to preserve the legendary artist's newly found sonic pieces.",
+          "layout": "full",
+          "speakerName": "Music Historians",
+          "speakerRole": "Archival Specialists",
+          "subjects": [
+            {
+              "name": "Tapes Found Their",
+              "role": "2024 American horror television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Vintage audio reel-to-reel tape machine spinning in a studio setting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d4e403bff0",
+      "category": "politics",
+      "headline": "Coke Studio Pak's Tajdar-e-Haram at Telangana govt summit triggers Muslims, Hindu outfits",
+      "hookHeadline": "COKE STUDIO ANTHEM TRIGGERS OUTRAGE",
+      "viralTitle": "Coke Studio Anthem Sparks Outrage at Telangana Summit #shorts",
+      "summary": "The playing of Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit has triggered backlash from both Muslim and Hindu groups.",
+      "sourceName": "India Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNYlo2M3BXNENBWncweFJmZ3JxbzJrVFNGaXlTR2ltUE5TeDB0Z1pXZGZqVkpWTlRzWVlmT0stM1VwS3hkRVdYMVQ0QVdjTXBwWkdYTjlyNDlhbFludUlEd3pHSFpfWUY3bFBGVVB4SlVGbTNpWmRQaXZsRkstRm1lNG44b1IyUk43WEdlcktDdUg1alFFd01DdnFWUXM1cjB5cWVPa3NhNTVaVzJ1OE5OSFVUVE9wR0VJRUpiVGlVRUh1OS1udk1yaDI5cVdoN0IyRk1GSl9PRERzUjA0eGlhRWFFend4UjF6cWN4d3BURXFhYjZfSmdVdDVJcUpZcGFOZmpxWjNmM2hTQmowdXZGR1g2MNIBmAJBVV95cUxNTVFUbFUtZWp3S29VWXNDQ3U1cS1IdkpFbV9ubFJ2dXJhSzFNNmxVd2E0OTg1VXZ5OVVld1ZlRTBsRURNU2JxQ01pWnBxcnlwTDRCSEoxTTBaVElvdWlnUTJhWXZtemFLV3U4NkFlRXRUaWVrUVhPTUNzWmtJLXo4bF9fb3d4Z3N1M1ZmZVN2cDZYYWtOT2FsdnREUVJrQnF3SmpzbkZYQXpKOWMzZEQtWFo5M3RnNFJpUXZXUEdFUmRMNldMRHpYYnZmSVgxU1JTSVlJQUg2REVocHBBelBGMnFSLTQtVG9qODFVZl84OGJaS0YxVFUwVkZLbHFBWUV4YllqQkJRdUJIcUlrR29aTGxmQkJhdElW?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 13:41:14 GMT",
+      "createdAt": "2026-12-07T14:50:12.122Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Coke Studio Pak",
+          "canonicalTitle": "Faisal Kapadia",
+          "role": "Pakistani musician",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "India Today",
+          "canonicalTitle": "India Today",
+          "role": "Indian news magazine",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d0/India_Today_January_2026_edition.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Telangana",
+        "#CokeStudio",
+        "#TajdareHaram",
+        "#IndiaNews",
+        "#Politics",
+        "#Controversy",
+        "#NewsShorts",
+        "#QAB",
+        "#IndiaToday",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Coke Studio Pak",
+        "India Today",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "CokeStudioPak",
+        "IndiaToday",
+        "CokeStudio",
+        "Tajdar",
+        "Telangana",
+        "TajdareHaram",
+        "IndiaNews"
+      ],
+      "youtubeDescription": "Coke Studio Pak's Tajdar-e-Haram at Telangana govt summit triggers Muslims, Hindu outfits\nThe playing of Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit has triggered backlash from both Muslim and Hindu groups.\nReported via India Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #CokeStudio #TajdareHaram #IndiaNews #Politics #Controversy #NewsShorts #QAB #IndiaToday #shorts #viral #trending",
+      "videoQueries": [
+        "Telangana government summit event hall",
+        "Coke Studio Pakistan Tajdar e Haram live",
+        "India Today news studio broadcast"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Playing Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit sparked immediate outrage from religious outfits.",
+          "layout": "full",
+          "speakerName": "News Desk",
+          "speakerRole": "QAB Anchor",
+          "subjects": [
+            {
+              "name": "Coke Studio Pak",
+              "role": "Pakistani musician",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News broadcast graphic showing the Telangana government summit venue with text overlay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Both Muslim organizations and Hindu groups condemned the selection of the Pakistani musical track at the official state event.",
+          "layout": "split",
+          "speakerName": "News Desk",
+          "speakerRole": "QAB Anchor",
+          "subjects": [
+            {
+              "name": "Coke Studio Pak",
+              "role": "Pakistani musician",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "India Today news report screen grab detailing the protest reactions.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The controversy has intensified political pressure on the state administration to issue a formal explanation for the programming choice.",
+          "layout": "full",
+          "speakerName": "News Desk",
+          "speakerRole": "QAB Anchor",
+          "subjects": [
+            {
+              "name": "Coke Studio Pak",
+              "role": "Pakistani musician",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen graphic showing political symbols and reaction headlines.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_35934fc517",
+      "category": "tech",
+      "headline": "As New Fortnite Skins Slammed With AI Accusations, Tim Sweeney Says Tough Sh*t",
+      "hookHeadline": "FORTNITE SKINS HIT WITH AI ACCUSATIONS",
+      "viralTitle": "Fortnite CEO Tim Sweeney Responds To AI Skin Backlash #shorts",
+      "summary": "Epic Games CEO Tim Sweeney dismissed player backlash after new Fortnite skins were heavily accused of using generative AI.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ0lDYXpDbUdkWXNQYmc5Yk1CZURjR1hvOGNYOG43bDBLeTFCckloNzF5ZXNKbVQ0ZnpXU19SWEtsWXhVOXp2RGFrbW16bWw1T0Y4VjFkdVI0dWEtUDVpU2NhbE9oWklhRlBrMEdDNTZBT0hHNUpEd1pMRFVfczhQRkVmN1VJellmT1RjcFFsczQ3ZFQ4UjVFazdqYw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 13:33:05 GMT",
+      "createdAt": "2026-12-07T14:50:14.779Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Skins Slammed With",
+          "canonicalTitle": "Skins (British TV series)",
+          "role": "British teen drama series (2007–2013)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Fortnite",
+        "#TimSweeney",
+        "#EpicGames",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#TechNews",
+        "#GamerBacklash",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Skins Slammed With",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "SkinsSlammedWith",
+        "FortniteSkins",
+        "SlammedWith",
+        "Accusations",
+        "Fortnite",
+        "TimSweeney",
+        "EpicGames"
+      ],
+      "youtubeDescription": "As New Fortnite Skins Slammed With AI Accusations, Tim Sweeney Says Tough Sh*t\nEpic Games CEO Tim Sweeney dismissed player backlash after new Fortnite skins were heavily accused of using generative AI.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Fortnite #TimSweeney #EpicGames #GamingNews #ArtificialIntelligence #TechNews #GamerBacklash #QAB #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Tim Sweeney Epic Games interview",
+        "Fortnite new skins gameplay",
+        "Epic Games headquarters press conference"
+      ],
+      "beats": [
+        {
+          "id": "beat_1",
+          "text": "Epic Games CEO Tim Sweeney dismissed fierce player backlash after new Fortnite skins faced heavy AI accusations.",
+          "layout": "full",
+          "speakerName": "Tim Sweeney",
+          "speakerRole": "CEO, Epic Games",
+          "subjects": [
+            {
+              "name": "Skins Slammed With",
+              "role": "British teen drama series (2007–2013)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of Tim Sweeney speaking at a gaming conference with Epic Games branding.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat_2",
+          "text": "Outraged gamers roasted the designs online, claiming the artwork looks straight out of tools like Gemini and Claude.",
+          "layout": "split",
+          "speakerName": "Skins Slammed With",
+          "speakerRole": "British teen drama series (2007–2013)",
+          "subjects": [
+            {
+              "name": "Skins Slammed With",
+              "role": "British teen drama series (2007–2013)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Screen recording of social media posts and side-by-side comparisons of the disputed Fortnite skins.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat_3",
+          "text": "Sweeney doubled down on the controversy with a blunt response, ignoring community demands to pull the content.",
+          "layout": "full",
+          "speakerName": "Tim Sweeney",
+          "speakerRole": "CEO, Epic Games",
+          "subjects": [
+            {
+              "name": "Skins Slammed With",
+              "role": "British teen drama series (2007–2013)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Epic Games developer workspace showing 3D character models and game design software.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f921731c33",
+      "category": "world",
+      "headline": "New 23-hour-a-day Wall Street trading kicks off",
+      "hookHeadline": "WALL STREET LAUNCHES 23-HOUR TRADING",
+      "viralTitle": "Wall Street Launches 23-Hour Trading Day #shorts",
+      "summary": "Investors in key Asian financial hubs can now trade US shares during their own working day following the launch of 23-hour Wall Street trading.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 11:56:44 GMT",
+      "createdAt": "2026-12-07T14:50:24.706Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7dff/live/17848fb0-f1ee-11f1-8a6a-99a06e0f920d.png",
+      "subjects": [
+        {
+          "name": "Wall Street",
+          "canonicalTitle": "Wall Street",
+          "role": "Street in Manhattan, New York",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Investors",
+          "canonicalTitle": "Investor",
+          "role": "Person who allocates capital with the expectat",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#WallStreet",
+        "#StockMarket",
+        "#Trading",
+        "#Finance",
+        "#WorldNews",
+        "#USStocks",
+        "#AsiaFinance",
+        "#BusinessNews",
+        "#Economy",
+        "#Investment",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Wall Street",
+        "Investors",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "WallStreet",
+        "fyp",
+        "news",
+        "StockMarket",
+        "Trading",
+        "Finance"
+      ],
+      "youtubeDescription": "New 23-hour-a-day Wall Street trading kicks off\nInvestors in key Asian financial hubs can now trade US shares during their own working day following the launch of 23-hour Wall Street trading.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#WallStreet #StockMarket #Trading #Finance #WorldNews #USStocks #AsiaFinance #BusinessNews #Economy #Investment #shorts #viral",
+      "videoQueries": [
+        "Wall Street trading floor New York stock exchange",
+        "New York Stock Exchange bell ringing",
+        "Asian financial hub trading floor Hong Kong Tokyo"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wall Street has officially launched a new twenty-three-hour trading day for investors.",
+          "layout": "full",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Anchor",
+          "subjects": [
+            {
+              "name": "Wall Street",
+              "role": "Street in Manhattan, New York",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Exterior shot of the New York Stock Exchange building with bustling financial district traffic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Investors in key Asian financial hubs can now more easily trade US shares.",
+          "layout": "split",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Anchor",
+          "subjects": [
+            {
+              "name": "Investors",
+              "role": "Person who allocates capital with the expectat",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Traders working at computer terminals in a modern Asian financial market office.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The major shift allows market participants to execute trades during their own local working day.",
+          "layout": "full",
+          "speakerName": "News Desk",
+          "speakerRole": "Broadcast Anchor",
+          "subjects": [
+            {
+              "name": "Wall Street",
+              "role": "Street in Manhattan, New York",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Investors",
+              "role": "Person who allocates capital with the expectat",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of stock market charts and digital trading data moving rapidly on screen.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_68c13db561",
       "category": "entertainment",
@@ -2009,6 +2787,5 @@
       "status": "PENDING",
       "youtubeUrl": ""
     }
-  ],
-  "history": []
+  ]
 }
