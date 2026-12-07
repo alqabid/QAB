@@ -1134,7 +1134,8 @@ STRICT RULES:
 0. STRICT FACTUAL ACCURACY: Every person, country, score, quote, number, and claim MUST come strictly from the Headline, Details, and Source below — NEVER invent statistics, quotes, outcomes, or unverified background facts.
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT immediately. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
 2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with clichés ("only time will tell", "everyone is watching", "comment below").
-3. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "videoQuery": string, "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
+3. VIDEO QUERY PER BEAT: For EVERY beat, set "videoQuery" to a 3-6 word query naming the EXACT PERSON in that beat's "text" plus the news event/interview (e.g., "Travis Scott Odyssey Golden Globe interview", NEVER just a movie or award name without the person). Keep narration focused on what is happening to that person/topic.
+4. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "videoQuery": string, "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
 
     const userPrompt = `Category: ${category}
 Headline: ${headline}
