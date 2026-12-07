@@ -1,3 +1,63 @@
 {
-  "storyboards": []
+  "storyboards": [
+    {
+      "id": "sb_1796627037070_anc9",
+      "title": "A basketball rookie claims he has all the answer",
+      "style": "saturday-2d",
+      "useHfMotion": false,
+      "scenes": [
+        {
+          "id": "scene-1",
+          "speakerName": "Alex",
+          "dialogue": "A basketball rookie claims he has all the answers while his veteran teammate stares in disbelief",
+          "visualPrompt": "bright stylish animated studio loft with warm lighting and clean depth, context: A basketball rookie claims he has all the answers while his veteran teammate sta",
+          "emotion": "talking",
+          "gesture": "point",
+          "motion": "zoom-in",
+          "transition": "slide",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "scene-2",
+          "speakerName": "Sam",
+          "dialogue": "Wait seriously? Tell me everything right now!",
+          "visualPrompt": "dramatic moody city rooftop at sunset with glowing neon signs, context: Wait seriously? Tell me everything right now!",
+          "emotion": "shocked",
+          "gesture": "peace",
+          "motion": "pan-left",
+          "transition": "wipe",
+          "sfx": "pop"
+        },
+        {
+          "id": "scene-3",
+          "speakerName": "Alex",
+          "dialogue": "I hit the button and the whole studio came alive on autopilot.",
+          "visualPrompt": "futuristic creator desk room glowing cyan and purple in perspective, context: I hit the button and the whole studio came alive on autopilot.",
+          "emotion": "smug",
+          "gesture": "point",
+          "motion": "dramatic-push",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-1",
+          "name": "Alex",
+          "visualPrompt": "expressive young hero in purple hoodie",
+          "voice": "am_michael",
+          "accentColor": "#FACC15"
+        },
+        {
+          "id": "char-2",
+          "name": "Sam",
+          "visualPrompt": "funny co-host in bomber jacket",
+          "voice": "am_adam",
+          "accentColor": "#38BDF8"
+        }
+      ],
+      "status": "queued",
+      "updatedAt": "2026-12-07T07:03:57.070Z"
+    }
+  ]
 }
