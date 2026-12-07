@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-07T17:03:12.043Z",
+  "updatedAt": "2026-12-07T17:03:25.313Z",
   "stories": [
     {
       "id": "wn_53c905a804",
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
-      "hookHeadline": "NVIDIA SHARES PLUNGE AFTER CEO AFFAIR DELAYS FINANCIAL FILIN",
-      "viralTitle": "Nvidia Plummets As CEO Affair Delays Filing! #shorts",
-      "summary": "Nvidia shares dropped further after internal weaknesses linked to CEO Jensen Huang's affair delayed their crucial financial filing.",
+      "hookHeadline": "NVIDIA SHARES PLUNGE AFTER CEO AFFAIR DISCLOSES FINANCIAL RE",
+      "viralTitle": "Nvidia Shares Crash As CEO Affair Halts Filing #shorts",
+      "summary": "Nvidia shares dropped further as the tech giant delayed its financial filing due to internal control weaknesses linked to CEO Jensen Huang's affair.",
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:46:39 GMT",
-      "createdAt": "2026-12-07T17:02:15.578Z",
+      "createdAt": "2026-12-07T17:02:39.840Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cc9e/live/fcdb04b0-f255-11f1-a7b6-7f8dac36caa4.jpg",
       "subjects": [
         {
@@ -25,14 +25,14 @@
       "hashtags": [
         "#Nvidia",
         "#JensenHuang",
-        "#StockMarket",
         "#TechNews",
+        "#StockMarket",
         "#BusinessNews",
-        "#WallStreet",
         "#WorldNews",
         "#QAB",
-        "#BreakingNews",
         "#Finance",
+        "#BreakingNews",
+        "#Chipmaker",
         "#shorts",
         "#viral"
       ],
@@ -54,26 +54,26 @@
         "fyp",
         "news",
         "JensenHuang",
-        "StockMarket",
         "TechNews",
+        "StockMarket",
         "BusinessNews"
       ],
-      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\nNvidia shares dropped further after internal weaknesses linked to CEO Jensen Huang's affair delayed their crucial financial filing.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#Nvidia #JensenHuang #StockMarket #TechNews #BusinessNews #WallStreet #WorldNews #QAB #BreakingNews #Finance #shorts #viral",
+      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\nNvidia shares dropped further as the tech giant delayed its financial filing due to internal control weaknesses linked to CEO Jensen Huang's affair.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#Nvidia #JensenHuang #TechNews #StockMarket #BusinessNews #WorldNews #QAB #Finance #BreakingNews #Chipmaker #shorts #viral",
       "videoQueries": [
-        "Nvidia headquarters building exterior",
-        "Corporate finance documents office",
+        "Nvidia corporate headquarters exterior",
+        "Jensen Huang tech conference keynote",
+        "Financial charts dropping down",
         "Stock market trading floor screens",
-        "Technology sector stock graph",
         "Nvidia interview speech news",
         "Nvidia shares fall further Huang news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Nvidia shares plummeted further today after the tech giant delayed its critical financial filing.",
+          "text": "Nvidia shares tumbled further after the tech giant delayed its crucial financial filing today.",
           "layout": "full",
-          "videoQuery": "Nvidia headquarters building exterior",
-          "speakerName": "News Anchor",
+          "videoQuery": "Nvidia corporate headquarters exterior",
+          "speakerName": "Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
@@ -82,16 +82,16 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Exterior shot of Nvidia headquarters in California with dramatic lighting.",
+          "visualPrompt": "Exterior shot of Nvidia headquarters with a red stock market chart overlay.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The chipmaker revealed the delay stems directly from internal policy violations involving CEO Jensen Huang.",
+          "text": "The chipmaker admitted internal control weaknesses directly tied to CEO Jensen Huang's affair.",
           "layout": "full",
-          "videoQuery": "Corporate finance documents office",
-          "speakerName": "News Anchor",
+          "videoQuery": "Jensen Huang tech conference keynote",
+          "speakerName": "Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
@@ -100,16 +100,16 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up of financial compliance paperwork on a modern corporate desk.",
+          "visualPrompt": "Close-up of Jensen Huang speaking at a major technology keynote event.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": "beat-3",
-          "text": "Investigators confirmed the reporting weaknesses were tied specifically to an affair conducted by Huang.",
+          "text": "Investigators confirmed the reporting delays stem from policy violations regarding the personal relationship.",
           "layout": "full",
-          "videoQuery": "Stock market trading floor screens",
-          "speakerName": "News Anchor",
+          "videoQuery": "Financial charts dropping down",
+          "speakerName": "Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
@@ -118,7 +118,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Red downward trending stock market numbers flashing on large monitors.",
+          "visualPrompt": "Red financial graphs plunging rapidly on a digital trading terminal.",
           "transition": "none",
           "sfx": "none"
         }
@@ -138,7 +138,7 @@
       "sourceName": "BBC Sport",
       "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:02:22.865Z",
+      "createdAt": "2026-12-07T17:02:44.401Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
       "subjects": [
         {
@@ -246,11 +246,11 @@
       "headline": "A new generation of actors take on the iconic world of Harry Potter",
       "hookHeadline": "NEW GEN TAKES OVER HARRY POTTER",
       "viralTitle": "New Generation Of Actors Cast In Iconic Harry Potter Universe #shorts",
-      "summary": "A brand new generation of actors is officially taking on the iconic wizarding world of Harry Potter.",
+      "summary": "A brand new generation of actors is officially stepping into the iconic magical world of Harry Potter.",
       "sourceName": "AP News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:02:25.176Z",
+      "createdAt": "2026-12-07T17:02:47.583Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -262,17 +262,17 @@
       ],
       "hashtags": [
         "#HarryPotter",
-        "#WizardingWorld",
         "#CastingNews",
+        "#WizardingWorld",
         "#EntertainmentNews",
-        "#PopCulture",
         "#MovieNews",
-        "#TVNews",
-        "#FanCommunity",
-        "#TrendingNow",
+        "#PopCulture",
+        "#FilmUpdate",
+        "#BreakingNews",
         "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -290,25 +290,25 @@
         "HarryPotter",
         "fyp",
         "news",
-        "WizardingWorld",
         "CastingNews",
+        "WizardingWorld",
         "EntertainmentNews",
-        "PopCulture",
-        "MovieNews"
+        "MovieNews",
+        "PopCulture"
       ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is officially taking on the iconic wizarding world of Harry Potter.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #WizardingWorld #CastingNews #EntertainmentNews #PopCulture #MovieNews #TVNews #FanCommunity #TrendingNow #QAB #shorts #viral",
+      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA brand new generation of actors is officially stepping into the iconic magical world of Harry Potter.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #CastingNews #WizardingWorld #EntertainmentNews #MovieNews #PopCulture #FilmUpdate #BreakingNews #QAB #shorts #viral #trending",
       "videoQueries": [
         "Harry Potter castle aerial shot",
-        "actors reading script studio",
-        "magical wand prop close up",
-        "red carpet film premiere lights",
+        "audition casting room Hollywood",
+        "magic wand prop closeup",
+        "Warner Bros studio lot London",
         "Harry Potter interview speech news",
         "new generation actors take the news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "A brand new generation of actors is officially stepping into the iconic wizarding world.",
+          "text": "A fresh generation of actors is officially taking over the iconic wizarding world of Harry Potter.",
           "layout": "full",
           "videoQuery": "Harry Potter castle aerial shot",
           "speakerName": "News Anchor",
@@ -320,15 +320,15 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Aerial shot of a grand magical castle under cloudy skies.",
+          "visualPrompt": "Cinematic aerial view of Hogwarts castle with dramatic lighting.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Fresh faces will tackle the beloved fantasy franchise in a massive upcoming production.",
+          "text": "Fresh faces are stepping into the legendary roles for a massive brand new screen adaptation.",
           "layout": "full",
-          "videoQuery": "actors reading script studio",
+          "videoQuery": "audition casting room Hollywood",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
@@ -338,15 +338,15 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Young actors sitting in a studio reviewing scripts together.",
+          "visualPrompt": "Young actors rehearsing lines in a professional studio casting room.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": "beat-3",
-          "text": "Producers confirm the search brings a totally different dynamic to the magic.",
+          "text": "The massive project promises to bring J.K. Rowling's beloved fantasy universe back to life.",
           "layout": "full",
-          "videoQuery": "magical wand prop close up",
+          "videoQuery": "magic wand prop closeup",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
@@ -356,7 +356,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close up of an ornate magical wand resting on a wooden table.",
+          "visualPrompt": "Close-up shot of a magical prop wand resting on a dark wooden table.",
           "transition": "none",
           "sfx": "none"
         }
@@ -376,7 +376,7 @@
       "sourceName": "Telangana Today",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:03:04.276Z",
+      "createdAt": "2026-12-07T17:03:09.548Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -455,30 +455,30 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_8ae79a31af",
+      "id": "wn_e2571ace98",
       "category": "tech",
       "newsStyle": "tabloid-brief",
-      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
-      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
-      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:03:07.059Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "headline": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+      "hookHeadline": "OPENAI AND ANTHROPIC SAY THEIR DISCOVERY PROMPTED US ENC",
+      "viralTitle": "OpenAI and Anthropic say their discovery prompted US encryption warning #shorts",
+      "summary": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Sat, 05 Dec 2026 20:56:26 GMT",
+      "createdAt": "2026-12-07T17:03:13.003Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/645a/live/f52494d0-f0dd-11f1-9e7a-2f3e6e7f1688.jpg",
       "subjects": [
         {
-          "name": "Nintendo Reveals Its",
-          "canonicalTitle": "Nintendo Switch 2",
-          "role": "Hybrid video game console",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "OpenAI",
+          "canonicalTitle": "OpenAI",
+          "role": "American artificial intelligence company",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Holiday Deals On",
-          "canonicalTitle": "The Holiday",
-          "role": "2006 film by Nancy Meyers",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Anthropic",
+          "canonicalTitle": "Anthropic",
+          "role": "American artificial intelligence company",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
@@ -490,10 +490,10 @@
         "#innovation",
         "#future",
         "#trendingnow",
-        "#NintendoRevealsIts",
-        "#HolidayDealsOn",
-        "#NintendoReveals",
-        "#HolidayDeals"
+        "#OpenAI",
+        "#Anthropic",
+        "#fyp",
+        "#news"
       ],
       "youtubeTags": [
         "shorts",
@@ -503,42 +503,63 @@
         "tech & viral",
         "daily news",
         "qab",
-        "Nintendo Reveals Its",
-        "Holiday Deals On",
+        "OpenAI",
+        "Anthropic",
         "technews",
         "ainews",
         "innovation",
         "future",
         "trendingnow",
-        "NintendoRevealsIts",
-        "HolidayDealsOn",
-        "NintendoReveals",
-        "HolidayDeals"
+        "fyp",
+        "news"
       ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "youtubeDescription": "OpenAI and Anthropic say their discovery prompted US encryption warning\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #OpenAI #Anthropic #fyp #news",
       "videoQueries": [
-        "Nintendo Reveals Its interview speech news",
-        "Nintendo Reveals Its Holiday Deals news clip",
-        "Holiday Deals On news interview"
+        "OpenAI interview speech news",
+        "OpenAI and Anthropic say their news clip",
+        "Anthropic news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "text": "OpenAI and Anthropic say their discovery prompted US encryption warning.",
           "layout": "full",
-          "speakerName": "Nintendo Reveals Its",
-          "speakerRole": "Hybrid video game console",
+          "speakerName": "OpenAI",
+          "speakerRole": "American artificial intelligence company",
           "subjects": [
             {
-              "name": "Nintendo Reveals Its",
-              "role": "Hybrid video game console",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "OpenAI",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Nintendo Reveals Its news footage",
-          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "videoQuery": "OpenAI news footage",
+          "visualPrompt": "News broadcast footage for OpenAI and Anthropic say their discovery prompted US encryption warning",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
+          "layout": "full",
+          "speakerName": "Anthropic",
+          "speakerRole": "American artificial intelligence company",
+          "subjects": [
+            {
+              "name": "OpenAI",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Anthropic",
+              "role": "American artificial intelligence company",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Anthropic news",
+          "visualPrompt": "Direct news footage showing key figures in OpenAI and Anthropic say their discovery prompted US encryption warning",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
       "llmProvider": "deterministic-fallback",
@@ -556,7 +577,7 @@
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:03:09.181Z",
+      "createdAt": "2026-12-07T17:03:22.560Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
@@ -852,141 +873,6 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_09e0b0c49c",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics",
-      "hookHeadline": "AMERICANS PREFER FOREIGN CULTURE OVER POLITICS",
-      "viralTitle": "Americans Rank Foreign Food Above US Politics #shorts",
-      "summary": "Pew Research data reveals Americans rate foreign food, athletes, and music much higher than international politics.",
-      "sourceName": "Pew Research Center",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdUFtd3lnR25YRF96SndpZklKUVJJWHdnZDk3alFLOTFBeUxfdkUyTnVUeHdxOVVQTEozckFEN1VIN25QQmFZUjhxTnpKbzRsUFFFNnltVGstMFVqRDdTMTJGRFQwWEQzenFWMVJTdnR0LVJyYnZxUk1NcGJFdEJybzNKX3plVUlnUFR6ZEpqbTBEdUhubTVfU216cjluazZ0SW1pMGJRT1VVaUROa0E4enUyMnNDVXMzc2lsYktBQ0REQVBU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:52:34 GMT",
-      "createdAt": "2026-12-07T16:43:14.375Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Americans Like Other",
-          "canonicalTitle": "Be Like Others",
-          "role": "2008 Canada, United Kingdom, United States, Fr",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Music More Than",
-          "canonicalTitle": "More than This (Roxy Music song)",
-          "role": "1982 single by Roxy Music",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Their Politics",
-          "canonicalTitle": "Politics",
-          "role": "Activities associated with group decisions",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#PewResearch",
-        "#USPolitics",
-        "#GlobalCulture",
-        "#Americans",
-        "#WorldNews",
-        "#FoodAndMusic",
-        "#International",
-        "#CultureVsPolitics",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "PewResearch",
-        "USPolitics",
-        "GlobalCulture",
-        "Americans",
-        "WorldNews",
-        "FoodAndMusic",
-        "International",
-        "CultureVsPolitics",
-        "shorts",
-        "viral",
-        "trending",
-        "politics"
-      ],
-      "youtubeDescription": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics\n\nPew Research data reveals Americans rate foreign food, athletes, and music much higher than international politics.\n\n#PewResearch #USPolitics #GlobalCulture #Americans #WorldNews #FoodAndMusic #International #CultureVsPolitics #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Americans eating international food",
-        "Global music concert crowd",
-        "US Capitol building Washington DC",
-        "International athletes competing",
-        "Americans Like Other interview speech news",
-        "Americans Like Other Countries Food news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Americans overwhelmingly admire foreign food, elite athletes, and global music far more than international politics.",
-          "layout": "full",
-          "videoQuery": "Americans eating international food",
-          "speakerName": "Pew Research Center",
-          "speakerRole": "Pollster",
-          "subjects": [
-            {
-              "name": "Americans Like Other",
-              "role": "2008 Canada, United Kingdom, United States, Fr",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Be_Like_Others_Amazon_Prime_US_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "People enjoying diverse international cuisines at a busy restaurant.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The latest Pew Research findings highlight a massive cultural appreciation gap compared to diplomatic relations.",
-          "layout": "full",
-          "videoQuery": "Global music concert crowd",
-          "speakerName": "Research Analyst",
-          "speakerRole": "Data Expert",
-          "subjects": [
-            {
-              "name": "Music More Than",
-              "role": "1982 single by Roxy Music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/More_Than_This.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Enthusiastic crowd at a massive live music concert event.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Citizens consistently rank soft power exports like entertainment way ahead of government policies and governance structures.",
-          "layout": "full",
-          "videoQuery": "US Capitol building Washington DC",
-          "speakerName": "Policy Commentator",
-          "speakerRole": "Political Analyst",
-          "subjects": [
-            {
-              "name": "Their Politics",
-              "role": "Activities associated with group decisions",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg/3840px-24.09.2024_-_Abertura_do_Debate_Geral_da_79%C2%AA_Sess%C3%A3o_da_Assembleia_Geral_das_Na%C3%A7%C3%B5es_Unidas_%2854018866744%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "The United States Capitol building under a partly cloudy sky.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:57:00.643Z"
     },
     {
       "id": "wn_1e9db7bda7",
@@ -2220,6 +2106,97 @@
       "updatedAt": "2026-12-07T16:59:05.308Z"
     },
     {
+      "id": "wn_8ae79a31af",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
+      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
+      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
+      "createdAt": "2026-12-07T17:03:07.059Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Nintendo Reveals Its",
+          "canonicalTitle": "Nintendo Switch 2",
+          "role": "Hybrid video game console",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Holiday Deals On",
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#NintendoRevealsIts",
+        "#HolidayDealsOn",
+        "#NintendoReveals",
+        "#HolidayDeals"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Reveals Its",
+        "Holiday Deals On",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoRevealsIts",
+        "HolidayDealsOn",
+        "NintendoReveals",
+        "HolidayDeals"
+      ],
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "videoQueries": [
+        "Nintendo Reveals Its interview speech news",
+        "Nintendo Reveals Its Holiday Deals news clip",
+        "Holiday Deals On news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "layout": "full",
+          "speakerName": "Nintendo Reveals Its",
+          "speakerRole": "Hybrid video game console",
+          "subjects": [
+            {
+              "name": "Nintendo Reveals Its",
+              "role": "Hybrid video game console",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Nintendo Reveals Its news footage",
+          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_50994ab185",
       "category": "entertainment",
       "newsStyle": "tabloid-brief",
@@ -2469,154 +2446,17 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e2571ace98",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "OpenAI and Anthropic say their discovery prompted US encryption warning",
-      "hookHeadline": "OPENAI AND ANTHROPIC PROMPT US ENCRYPTION WARNING",
-      "viralTitle": "AI Giants Trigger US Security Warning #shorts",
-      "summary": "OpenAI and Anthropic disclosed critical security weaknesses to the NSA, prompting a direct US encryption warning.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Sat, 05 Dec 2026 20:56:26 GMT",
-      "createdAt": "2026-12-07T17:02:52.560Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/645a/live/f52494d0-f0dd-11f1-9e7a-2f3e6e7f1688.jpg",
-      "subjects": [
-        {
-          "name": "OpenAI",
-          "canonicalTitle": "OpenAI",
-          "role": "American artificial intelligence company",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Anthropic",
-          "canonicalTitle": "Anthropic",
-          "role": "American artificial intelligence company",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#OpenAI",
-        "#Anthropic",
-        "#NSA",
-        "#Encryption",
-        "#CyberSecurity",
-        "#TechNews",
-        "#ArtificialIntelligence",
-        "#USGovernment",
-        "#Tech",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "OpenAI",
-        "Anthropic",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "fyp",
-        "news",
-        "NSA",
-        "Encryption",
-        "CyberSecurity",
-        "TechNews"
-      ],
-      "youtubeDescription": "OpenAI and Anthropic say their discovery prompted US encryption warning\nOpenAI and Anthropic disclosed critical security weaknesses to the NSA, prompting a direct US encryption warning.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#OpenAI #Anthropic #NSA #Encryption #CyberSecurity #TechNews #ArtificialIntelligence #USGovernment #Tech #shorts #viral #trending",
-      "videoQueries": [
-        "OpenAI headquarters exterior San Francisco",
-        "Anthropic AI office building shot",
-        "National Security Agency headquarters sign",
-        "cybersecurity digital code warning screen",
-        "OpenAI interview speech news",
-        "OpenAI and Anthropic say their news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "OpenAI and Anthropic discovered critical security weaknesses in major systems and alerted the US government.",
-          "layout": "full",
-          "videoQuery": "OpenAI headquarters exterior San Francisco",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "OpenAI",
-              "role": "American artificial intelligence company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Anthropic",
-              "role": "American artificial intelligence company",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Establishing shot of OpenAI headquarters with breaking news graphic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The two artificial intelligence giants directly disclosed the system flaws to the National Security Agency.",
-          "layout": "full",
-          "videoQuery": "Anthropic AI office building shot",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Anthropic",
-              "role": "American artificial intelligence company",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Anthropic office exterior transitioning to data center footage.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "That direct disclosure from the private firms triggered an urgent official United States encryption warning.",
-          "layout": "full",
-          "videoQuery": "National Security Agency headquarters sign",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "OpenAI",
-              "role": "American artificial intelligence company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/3840px-1515_Third_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of NSA sign with digital code overlay representing security warning.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_b77510a796",
-      "headline": "Bath to play final two Prem home games at Reading",
-      "category": "sports",
+      "id": "wn_09e0b0c49c",
+      "headline": "Americans Like Other Countries’ Food, Athletes and Music More Than Their Politics",
+      "category": "politics",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/7nWFKec6Yhg",
-      "finishedAt": "2026-12-07T17:02:07.209Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/FIs2k7C9Fhc",
+      "finishedAt": "2026-12-07T17:01:56.823Z"
     },
     {
       "id": "wn_0be72aa1d7",
@@ -2910,6 +2750,15 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T16:20:42.912Z"
+    },
+    {
+      "id": "wn_b77510a796",
+      "headline": "Bath to play final two Prem home games at Reading",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/7nWFKec6Yhg",
+      "finishedAt": "2026-12-07T17:02:07.209Z"
     },
     {
       "id": "wn_6c38cccb79",
