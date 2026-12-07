@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-07T17:03:42.099Z",
+  "updatedAt": "2026-12-07T17:05:37.541Z",
   "stories": [
     {
       "id": "wn_53c905a804",
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "Nvidia shares fall further as Huang's affair delays financial filing",
-      "hookHeadline": "NVIDIA SHARES PLUNGE AFTER CEO AFFAIR DISCLOSES FINANCIAL FI",
-      "viralTitle": "Nvidia Shares Crash As CEO Affair Delays Financial Filing! #shorts",
-      "summary": "Nvidia shares dropped further after the chipmaker revealed financial filing delays linked to CEO Jensen Huang's affair and policy violations.",
+      "hookHeadline": "NVIDIA SHARES PLUNGE OVER HUANG AFFAIR",
+      "viralTitle": "Nvidia Shares Crash After CEO Affair Scandal #shorts",
+      "summary": "Nvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.",
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:46:39 GMT",
-      "createdAt": "2026-12-07T17:03:04.804Z",
+      "createdAt": "2026-12-07T17:04:41.433Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cc9e/live/fcdb04b0-f255-11f1-a7b6-7f8dac36caa4.jpg",
       "subjects": [
         {
@@ -27,14 +27,14 @@
         "#JensenHuang",
         "#StockMarket",
         "#TechNews",
-        "#BusinessNews",
-        "#WallStreet",
         "#WorldNews",
+        "#BusinessNews",
+        "#Financials",
         "#QAB",
+        "#BreakingNews",
+        "#WallStreet",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -56,25 +56,25 @@
         "JensenHuang",
         "StockMarket",
         "TechNews",
-        "BusinessNews"
+        "WorldNews"
       ],
-      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\nNvidia shares dropped further after the chipmaker revealed financial filing delays linked to CEO Jensen Huang's affair and policy violations.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#Nvidia #JensenHuang #StockMarket #TechNews #BusinessNews #WallStreet #WorldNews #QAB #shorts #viral #trending #worldnews",
+      "youtubeDescription": "Nvidia shares fall further as Huang's affair delays financial filing\nNvidia shares fall further as CEO Jensen Huang's personal affair triggers internal policy violations and delays financial filings.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#Nvidia #JensenHuang #StockMarket #TechNews #WorldNews #BusinessNews #Financials #QAB #BreakingNews #WallStreet #shorts #viral",
       "videoQueries": [
-        "Nvidia corporate headquarters exterior",
-        "Jensen Huang public appearance speech",
+        "Nvidia corporate headquarters building exterior",
+        "Stock market red trading screen numbers",
+        "Jensen Huang tech conference keynote stage",
         "Financial documents paperwork close up",
-        "Stock market trading floor down arrows",
         "Nvidia interview speech news",
         "Nvidia shares fall further Huang news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Nvidia shares fell further after the chipmaker delayed its vital financial filing due to internal issues.",
+          "text": "Nvidia shares plunged further today after CEO Jensen Huang's personal affair delayed crucial financial filings.",
           "layout": "full",
-          "videoQuery": "Nvidia corporate headquarters exterior",
+          "videoQuery": "Nvidia corporate headquarters building exterior",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Nvidia",
@@ -82,17 +82,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Exterior shot of Nvidia headquarters with corporate branding visible.",
+          "visualPrompt": "Exterior shot of Nvidia headquarters in California with red downward stock charts superimposed.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The technology giant confirmed the reporting weaknesses directly related to CEO Jensen Huang's personal affair.",
+          "text": "The American tech giant admitted the reporting delays stem directly from Huang violating company policy.",
           "layout": "full",
-          "videoQuery": "Jensen Huang public appearance speech",
+          "videoQuery": "Stock market red trading screen numbers",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Nvidia",
@@ -100,17 +100,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close up of CEO Jensen Huang speaking at a tech conference.",
+          "visualPrompt": "Close up of electronic stock ticker flashing falling tech share prices.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": "beat-3",
-          "text": "Investigators uncovered multiple company policy violations tied directly to the executive's undisclosed relationship.",
+          "text": "Investors dumped the stock as regulators investigate the severity of the internal policy breaches.",
           "layout": "full",
-          "videoQuery": "Financial documents paperwork close up",
+          "videoQuery": "Jensen Huang tech conference keynote stage",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
               "name": "Nvidia",
@@ -118,25 +118,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Detailed view of financial documents and compliance paperwork on a desk.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-4",
-          "text": "Investors dumped the stock immediately, wiping billions off the American tech giant's massive market value.",
-          "layout": "full",
-          "videoQuery": "Stock market trading floor down arrows",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Nvidia",
-              "role": "American multinational technology company",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/3840px-2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Trading floor monitors showing red downward trending stock charts.",
+          "visualPrompt": "Archival footage of Jensen Huang speaking on a technology conference stage.",
           "transition": "none",
           "sfx": "none"
         }
@@ -150,13 +132,13 @@
       "category": "sports",
       "newsStyle": "tabloid-brief",
       "headline": "Wales memories led Coleman to shock Lithuania role",
-      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
-      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
-      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+      "hookHeadline": "COLEMAN NAMED LITHUANIA BOSS",
+      "viralTitle": "Chris Coleman's Shock International Return Revealed! #shorts",
+      "summary": "Former Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.",
       "sourceName": "BBC Sport",
       "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:03:11.195Z",
+      "createdAt": "2026-12-07T17:04:48.467Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
       "subjects": [
         {
@@ -173,18 +155,18 @@
         }
       ],
       "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
+        "#ChrisColeman",
         "#Wales",
         "#Lithuania",
-        "#Coleman",
-        "#fyp"
+        "#Football",
+        "#Soccer",
+        "#InternationalFootball",
+        "#BBC",
+        "#SportsNews",
+        "#QAB",
+        "#Manager",
+        "#shorts",
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -202,21 +184,29 @@
         "athlete",
         "breaking",
         "Coleman",
-        "fyp"
+        "fyp",
+        "ChrisColeman",
+        "Football",
+        "Soccer",
+        "InternationalFootball"
       ],
-      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
+      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\nFormer Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ChrisColeman #Wales #Lithuania #Football #Soccer #InternationalFootball #BBC #SportsNews #QAB #Manager #shorts #viral",
       "videoQueries": [
+        "Chris Coleman smiling pitchside",
+        "Wales manager dugout celebration",
+        "Lithuania national football team training",
+        "Football stadium floodlights aerial",
         "Wales interview speech news",
-        "Wales memories led Coleman shock news clip",
-        "Lithuania news interview"
+        "Wales memories led Coleman shock news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Wales memories led Coleman to shock Lithuania role.",
+          "id": 1,
+          "text": "Former Wales manager Chris Coleman has sensationally taken charge of the Lithuania national football team.",
           "layout": "full",
-          "speakerName": "Wales",
-          "speakerRole": "Country within the United Kingdom",
+          "videoQuery": "Chris Coleman smiling pitchside",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Broadcaster",
           "subjects": [
             {
               "name": "Wales",
@@ -224,36 +214,48 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Wales news footage",
-          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
+          "visualPrompt": "Close-up shot of Chris Coleman in a manager jacket looking focused.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+          "id": 2,
+          "text": "Coleman admitted that incredible fond memories from his successful Wales tenure directly spurred his return to management.",
           "layout": "full",
-          "speakerName": "Lithuania",
-          "speakerRole": "Country in Northern Europe",
+          "videoQuery": "Wales manager dugout celebration",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Broadcaster",
           "subjects": [
-            {
-              "name": "Wales",
-              "role": "Country within the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
             {
               "name": "Lithuania",
               "role": "Country in Northern Europe",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Lithuania news",
-          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
+          "visualPrompt": "Archival footage of Wales football team celebrating on the pitch.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The surprise appointment aims to revitalize Lithuania's international campaign ahead of their upcoming European fixtures.",
+          "layout": "full",
+          "videoQuery": "Lithuania national football team training",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Broadcaster",
+          "subjects": [
+            {
+              "name": "Lithuania",
+              "role": "Country in Northern Europe",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Lithuania players training on a green grass pitch.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -268,7 +270,7 @@
       "sourceName": "AP News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:03:14.592Z",
+      "createdAt": "2026-12-07T17:05:09.971Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -348,7 +350,7 @@
       "sourceName": "Telangana Today",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:03:25.379Z",
+      "createdAt": "2026-12-07T17:05:23.221Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -431,13 +433,13 @@
       "category": "tech",
       "newsStyle": "tabloid-brief",
       "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO REVEALS ITS HOLIDAY DEALS ON SWITCH 2 GAMES AND",
-      "viralTitle": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware #shorts",
-      "summary": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+      "hookHeadline": "NINTENDO REVEALS HOLIDAY DEALS ON SWITCH 2 GAMES AND HARDWAR",
+      "viralTitle": "Nintendo Drops Massive Holiday Deals On Switch 2! #shorts",
+      "summary": "Nintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.",
       "sourceName": "Kotaku",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:03:28.944Z",
+      "createdAt": "2026-12-07T17:05:27.615Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -448,24 +450,24 @@
         },
         {
           "name": "Holiday Deals On",
-          "canonicalTitle": "Black Friday (shopping)",
-          "role": "Friday following Thanksgiving in the US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Black_Friday_by_Powhusku.jpg/3840px-Black_Friday_by_Powhusku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "canonicalTitle": "The Holiday",
+          "role": "2006 film by Nancy Meyers",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
+        "#Nintendo",
+        "#Switch2",
+        "#Gaming",
+        "#HolidayDeals",
+        "#TechNews",
+        "#VideoGames",
+        "#NintendoSwitch",
+        "#Gamer",
+        "#QAB",
         "#shorts",
         "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#NintendoRevealsIts",
-        "#HolidayDealsOn",
-        "#NintendoReveals",
-        "#HolidayDeals"
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -485,21 +487,27 @@
         "NintendoRevealsIts",
         "HolidayDealsOn",
         "NintendoReveals",
-        "HolidayDeals"
+        "HolidayDeals",
+        "Nintendo",
+        "Switch2"
       ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #NintendoRevealsIts #HolidayDealsOn #NintendoReveals #HolidayDeals",
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\nNintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Nintendo #Switch2 #Gaming #HolidayDeals #TechNews #VideoGames #NintendoSwitch #Gamer #QAB #shorts #viral #trending",
       "videoQueries": [
+        "Nintendo Switch 2 console promotional footage",
+        "Holiday shopping retail store display",
+        "Gamers playing Nintendo Switch hardware",
+        "Nintendo headquarters building exterior",
         "Nintendo Reveals Its interview speech news",
-        "Nintendo Reveals Its Holiday Deals news clip",
-        "Holiday Deals On news interview"
+        "Nintendo Reveals Its Holiday Deals news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware.",
+          "text": "Nintendo officially revealed its massive holiday deals covering Switch 2 hardware and newly released games.",
           "layout": "full",
-          "speakerName": "Nintendo Reveals Its",
-          "speakerRole": "Hybrid video game console",
+          "videoQuery": "Nintendo Switch 2 console promotional footage",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Producer",
           "subjects": [
             {
               "name": "Nintendo Reveals Its",
@@ -507,13 +515,48 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Nintendo Reveals Its news footage",
-          "visualPrompt": "News broadcast footage for Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
+          "visualPrompt": "Close-up cinematic shot of the Nintendo Switch 2 console displaying a holiday gaming event.",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The hybrid video game console maker aims to dominate the festive shopping season with steep discounts.",
+          "layout": "full",
+          "videoQuery": "Holiday shopping retail store display",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [
+            {
+              "name": "Holiday Deals On",
+              "role": "2006 film by Nancy Meyers",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Busy retail store electronics aisle filled with excited holiday shoppers browsing gaming hardware.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Bargain hunters and fans can secure bundle savings across major titles starting immediately this week.",
+          "layout": "full",
+          "videoQuery": "Gamers playing Nintendo Switch hardware",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [
+            {
+              "name": "Nintendo Reveals Its",
+              "role": "Hybrid video game console",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Happy gamers sitting on a living room couch testing new games on handheld console screens.",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -522,13 +565,13 @@
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "What we know about New York subway killing of chef Liang Jie Cai",
-      "hookHeadline": "WHAT WE KNOW ABOUT NEW YORK SUBWAY KILLING OF CHEF LIANG",
-      "viralTitle": "What we know about New York subway killing of chef Liang Jie Cai #shorts",
-      "summary": "Two teenagers and a 12-year-old have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
+      "hookHeadline": "NEW YORK SUBWAY KILLING OF CHINESE IMMIGRANT LIANG JIE CAI",
+      "viralTitle": "Teens Charged in NY Subway Killing #shorts",
+      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.",
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:03:39.283Z",
+      "createdAt": "2026-12-07T17:05:34.535Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
@@ -545,18 +588,18 @@
         }
       ],
       "hashtags": [
+        "#NewYork",
+        "#SubwayAttack",
+        "#CrimeNews",
+        "#NYPD",
+        "#Brooklyn",
+        "#WorldNews",
+        "#Justice",
+        "#BreakingNews",
+        "#QAB",
         "#shorts",
         "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#LiangJieCai",
-        "#York",
-        "#What",
-        "#Liang"
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -575,21 +618,28 @@
         "dailynews",
         "LiangJieCai",
         "What",
-        "Liang"
+        "Liang",
+        "NewYork",
+        "SubwayAttack",
+        "CrimeNews"
       ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\n\nReported via BBC World.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LiangJieCai #York #What #Liang",
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #SubwayAttack #CrimeNews #NYPD #Brooklyn #WorldNews #Justice #BreakingNews #QAB #shorts #viral #trending",
       "videoQueries": [
+        "New York subway station entrance",
+        "NYPD police tape investigation",
+        "Brooklyn courtroom exterior view",
         "Liang Jie Cai interview speech news",
         "What know about New York news clip",
         "York news interview"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "What we know about New York subway killing of chef Liang Jie Cai.",
+          "id": 1,
+          "text": "Two teenagers and a twelve-year-old face charges over the fatal subway platform beating of Liang Jie Cai.",
           "layout": "full",
-          "speakerName": "Liang Jie Cai",
-          "speakerRole": "2026 killing in Brooklyn, New York",
+          "videoQuery": "New York subway station entrance",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -597,36 +647,48 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "Liang Jie Cai news footage",
-          "visualPrompt": "News broadcast footage for What we know about New York subway killing of chef Liang Jie Cai",
+          "visualPrompt": "Exterior shot of a busy New York City subway entrance with police presence.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Two teenagers and a 12-year-old have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
+          "id": 2,
+          "text": "The Chinese immigrant and working chef was brutally attacked during the horrific incident in Brooklyn, New York.",
           "layout": "full",
-          "speakerName": "York",
-          "speakerRole": "City in North Yorkshire, England",
+          "videoQuery": "NYPD police tape investigation",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Liang Jie Cai",
               "role": "2026 killing in Brooklyn, New York",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "York",
-              "role": "City in North Yorkshire, England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/York_Minster_%282797690%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "York news",
-          "visualPrompt": "Direct news footage showing key figures in What we know about New York subway killing of chef Liang Jie Cai",
+          "visualPrompt": "Close-up of police tape and investigators working outside a transit station.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Investigators confirmed the three juveniles are now prosecuted following the deadly violence that shocked the local community.",
+          "layout": "full",
+          "videoQuery": "Brooklyn courtroom exterior view",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Establishing shot of a courthouse building in Brooklyn where suspects face charges.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1914,69 +1976,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_edba9bd95e",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "How I helped make a documentary about the history of arcades",
-      "hookHeadline": "HOW I HELPED MAKE A DOCUMENTARY ABOUT THE HISTORY OF ARC",
-      "viralTitle": "How I helped make a documentary about the history of arcades #shorts",
-      "summary": "How I helped make a documentary about the history of arcades",
-      "sourceName": "Ars Technica",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUNuWm9iUVpIaFplT21qQWl2dXJvVUVnUE1fLVhqUnEtX25PcFo1MTQyY3M5djJGWk8tXzh2bU9tZWYzeUc3bXhxdWt6dUlJVFlNUERjQXdZc0IzeDBCa21zRUtaY2J6SXlDX04xVFlnYzBkMlZJbGx0dlFiaTFLclRKLWVHY05Zc3VwQ1JRQXhaUDBsbk82SklNTmM2bllvYnc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:37:31 GMT",
-      "createdAt": "2026-12-07T16:26:51.431Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "How I helped make a documentary about the history of arcades\n\nHow I helped make a documentary about the history of arcades\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp #news",
-      "videoQueries": [
-        "How helped make documentary about news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "How I helped make a documentary about the history of arcades.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Ars Technica",
-          "subjects": [],
-          "videoQuery": "helped make documentary history news footage",
-          "visualPrompt": "News broadcast footage for How I helped make a documentary about the history of arcades",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:59:05.308Z"
-    },
-    {
       "id": "wn_e2571ace98",
       "category": "tech",
       "newsStyle": "tabloid-brief",
@@ -2342,13 +2341,13 @@
   ],
   "history": [
     {
-      "id": "wn_919bf8ec4b",
-      "headline": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies",
-      "category": "politics",
+      "id": "wn_edba9bd95e",
+      "headline": "How I helped make a documentary about the history of arcades",
+      "category": "tech",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/xkIzM_0e5DA",
-      "finishedAt": "2026-12-07T17:02:55.142Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/cbrjqqtKZrg",
+      "finishedAt": "2026-12-07T17:04:30.326Z"
     },
     {
       "id": "wn_0be72aa1d7",
@@ -2642,6 +2641,15 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T16:20:42.912Z"
+    },
+    {
+      "id": "wn_919bf8ec4b",
+      "headline": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies",
+      "category": "politics",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/xkIzM_0e5DA",
+      "finishedAt": "2026-12-07T17:02:55.142Z"
     },
     {
       "id": "wn_09e0b0c49c",
