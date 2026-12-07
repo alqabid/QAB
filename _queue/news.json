@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:16:58.563Z",
+  "updatedAt": "2026-12-07T20:17:03.901Z",
   "stories": [
     {
       "id": "wn_9d15e5fb06",
@@ -1575,6 +1575,52 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_da23c44327",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert",
+      "hookHeadline": "GYAKIE CONNECTS WITH FANS AT ACCRA MALL AHEAD OF GYAKIE ",
+      "viralTitle": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert #shorts",
+      "summary": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert",
+      "sourceName": "Ghana Music",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdWxBRmJma1V4RmNuSEhwTFdiRUtXc0lpQzFEVG93X0JrMjVXRTEyTVUwa2tFWmp2M0o1RTVkaDFaZHhsY2RBZTNSMmdrei1hWl9OVWZkU3EwUEJLX055VGo5RndweU44UHNxTm9tVWpPQTBaZ0dZLTExWlhJamd2d3A5ZXRSSEF6eXdQNnozcFdhWW1UOU54RzFmZEVBX1RCQzAzSV9PcTdnaG44?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:38:52 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.317Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Gyakie",
+        "#Accra",
+        "#Mall",
+        "#fyp"
+      ],
+      "youtubeDescription": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert\n\nReported via Ghana Music.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Gyakie #Accra #Mall #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert.",
+          "speakerName": "",
+          "speakerRole": "Ghana Music",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_fdff400546",
       "category": "sports",
       "newsStyle": "tabloid-brief",
@@ -1655,6 +1701,64 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "uk"
+    },
+    {
+      "id": "wn_ccafc7289d",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Reinna releases new single, ‘Turn My Back’",
+      "hookHeadline": "REINNA RELEASES NEW SINGLE, ‘TURN MY BACK’",
+      "viralTitle": "Reinna releases new single, ‘Turn My Back’ #shorts",
+      "summary": "Reinna releases new single, ‘Turn My Back’",
+      "sourceName": "Ghana Music",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOU050bV9YVlZMTTc5Z0kxa3RkZ3prcTU1ZU0wa3g2NWZNcFFSTUhhREl4OElneWoxTDM5YzQxRUx0U2kxd25rR2Z2UDlxNUxMNFVzUnRHNFJ0N01ocW9RdjA1ZkhadXJJMm1xXzFoNzVTTWtoLXNXY3JuN09iMjFVUzZqdExmaWs?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:33:33 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.639Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Turn My Back",
+          "role": "2023 studio album by NF",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#TurnMy",
+        "#Reinna",
+        "#Turn",
+        "#Back"
+      ],
+      "youtubeDescription": "Reinna releases new single, ‘Turn My Back’\n\nReported via Ghana Music.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #TurnMy #Reinna #Turn #Back",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Reinna releases new single, ‘Turn My Back’.",
+          "speakerName": "Turn My Back",
+          "speakerRole": "2023 studio album by NF",
+          "subjects": [
+            {
+              "name": "Turn My Back",
+              "role": "2023 studio album by NF",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_2fda820e32",
@@ -2001,6 +2105,347 @@
             {
               "name": "Kunle Afod",
               "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6713620641",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
+      "hookHeadline": "YUL EDOCHIE SAYS NOT ALL MARRIAGES WILL LAST, CLAIMS SOM",
+      "viralTitle": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move  #shorts",
+      "summary": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbDVPTl9JN0dOUU9XWFFFZTBQMkltOG5QNDVfT2w3NmtVX1A0S01oUTBZMTJDSmFXVGdRNnlQQ3NGM0xSRV9kTmxpVmNYU0RlQUhhSTJmVU43ZjI0azdSUTNnWGtlTGFFS1llUnZTNWdDS1VUOGY2N0RsNjdOT2ZiNjZnOGRLbGJMX1RRTHJacEMyOEs5ZzR5MEVjdHY2NHPSAZ4BQVVfeXFMUFE2dk5JdUowMVNiZ2tjUDZ5eGdRelMtU2NrNDlSR1hYcnh2MXFNNmpzbFV5LXdtdlRDSEtTQWdrWm5yUGMyZzFwSjNabG1Eek9WYVV0NGR2TGdBSVMxX3QtQ29McWxmQVlNbU9wR2VudDVQSVVSZmtYTXN4Z3NpS2lybVg1SlJDLURWVWxPTXJ6MmZTaXYwa2NwZDI5NHc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.962Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Yul Edochie",
+          "role": "Nigerian actor (born 1982)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#YulEdochie",
+        "#NotAll",
+        "#ClaimsSome",
+        "#Edochie"
+      ],
+      "youtubeDescription": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YulEdochie #NotAll #ClaimsSome #Edochie",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward.",
+          "speakerName": "Yul Edochie",
+          "speakerRole": "Nigerian actor (born 1982)",
+          "subjects": [
+            {
+              "name": "Yul Edochie",
+              "role": "Nigerian actor (born 1982)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_15185f80d9",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
+      "hookHeadline": "JOHNNY DRILLE CLEARS AIR ON WRITING AYRA STARR'S 'HEAVEN",
+      "viralTitle": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby #shorts",
+      "summary": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQd0JnclBmcEFmWEtLODJZRG5oRHl3N3p1UHVkTk1EMkpFeER2QVJQYXE1cVJqOVYwUHA1N0ZSR2tWMERZUGJCREp4b1M2YXlVUWNPRWhpb2s0SG5Uc1dwUVpNOG04bFM4OERhNlBHVzJaM3JrbDJiRjI1NnhFN0N1NnVubFYtLWFXY0JQT0I3WHh5SUFHbDh3clBOV3DSAZsBQVVfeXFMTThzOWtBMm1OQnVEYWNlZ2hXQ2daSmNVSXRfY3Q4V1VUb2ZaZFViLUxaRmZxZFl2VTdVb0dXYnlqZUZwNDZtZVg3VkwyY1NzbUNTeUU4QVJaZzVrUlFwSDQ0M3M1YW16eVlHeldxdWFaS0J6U041SU9pLTZuTEhTaUg0cWU5RDJLYnZCREgwVHplQVMxTHd0N3lyWHM?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.652Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Johnny Drille",
+          "role": "Nigerian musician (born 1990)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Air On Writing",
+          "role": "Claimed psychic ability",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Leonora_Piper_automatic_writing.png/330px-Leonora_Piper_automatic_writing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#JohnnyDrille",
+        "#AirOn",
+        "#AyraStarr",
+        "#Johnny"
+      ],
+      "youtubeDescription": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #JohnnyDrille #AirOn #AyraStarr #Johnny",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby.",
+          "speakerName": "Johnny Drille",
+          "speakerRole": "Nigerian musician (born 1990)",
+          "subjects": [
+            {
+              "name": "Johnny Drille",
+              "role": "Nigerian musician (born 1990)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d57a2cf0d8",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
+      "hookHeadline": "\"THEY ARE HARD WORKERS\" — INI EDO LAUDS NIGERIAN YOUTHS",
+      "viralTitle": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths #shorts",
+      "summary": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSWh2V183eTloTFJYV0hZczJtREZodzM0VER4SWRyUjhsMi1iQkxhOWJTaXpQd090Y0tqWGxYaXJRRUFvUjFDYkh5QnVBTktOMEFDNlZNZlY0cUFub09KYXdaRlNDakJIVDNnN2hZYmZiMVhrUU1UQmlyYzg1UVNLLTVmS20wV2xLdFMtNk9McWtMaGNKZnNGNQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.512Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Ini Edo",
+          "role": "Nigerian actress (born 1982)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#IniEdo",
+        "#They",
+        "#Hard",
+        "#Workers"
+      ],
+      "youtubeDescription": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IniEdo #They #Hard #Workers",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths.",
+          "speakerName": "Ini Edo",
+          "speakerRole": "Nigerian actress (born 1982)",
+          "subjects": [
+            {
+              "name": "Ini Edo",
+              "role": "Nigerian actress (born 1982)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2ddc0b0167",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
+      "hookHeadline": "YEMI BLAQ ADMONISHES WOMEN AGAINST ENDURING VIOLENCE IN ",
+      "viralTitle": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships #shorts",
+      "summary": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWUFka2FkTjAtaVJPRUVfUU5NRWNwcTlIN1g0d1RhOE9qMGRHWTFkR19pVS14aFcySjFsOFJUa29XRG1jTlVKQVhUME9MM2xzNXNYSlQ1cFp6NjA5cVk0eE9QeU9YWXQ2Z0VGb1FKS1Z1OFM2UUhrQmZxcVBrWGM1TWtYc1owejhNZzA1RGxZd2tPRGJBSWx0enRqc3JFTjR40gGfAUFVX3lxTE5yQzFkNVE2eFNseUxTN2RCR0F2MUZaaFlnSzZqa0VFN24ybjdpeDRiV2VNNVVoQU83bndEQUpxTzFFc2l4SmJaVU43MDFJaHNlRExUOGdKYVc2ck13RGgwZUFMZGVGckxQNnZiWW1TUVRQWEZIQXh0YkhoY1BpYVIwMVM2Wm5Rd2RPcUdybnpJY1Qyem5YZm1lWFJELVJDQQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.616Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Women Against Enduring",
+          "role": "Official name for the US's war on terror",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#YemiBlaq",
+        "#WomenAgainst",
+        "#ViolenceIn",
+        "#Yemi"
+      ],
+      "youtubeDescription": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YemiBlaq #WomenAgainst #ViolenceIn #Yemi",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships.",
+          "speakerName": "Women Against Enduring",
+          "speakerRole": "Official name for the US's war on terror",
+          "subjects": [
+            {
+              "name": "Women Against Enduring",
+              "role": "Official name for the US's war on terror",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c5b31b1ed4",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase",
+      "hookHeadline": "FRANCIS ODEGA LAMENTS LOSING MONEY TO UNTRADEMARKED 'GER",
+      "viralTitle": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase #shorts",
+      "summary": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMTJDTnR4NEN0NXNTaEExVm1CbVhVZDJhcndtVm9TREk5eTBIRzB3UlJ5ald0SDlMeWpyYm9JUl9MalpsVEdiRmlPQkN2RU9sejBual9EbW9FYUhwcFNLS3JEb0QtdWZYTGR3dlVqWHFTREwzRHlKdS1KWlJoelFUZ2JUTWVodVlMeXNtM3pJSmRoVkl1YkNJRktlSHo4Z1BQ0gGfAUFVX3lxTE5aLWtINGNOZzJVVHRocUh4ZGhLZWpIY3ZjNjNMaFFobDZJTWZDOExSMnd5dGpSM3pYNE10aWR1YjdyQWkzamJTRlhlUEFwb3VQc0ZWc0xGdXpXRGhicW5VSlJOSnRzc3hYZHNBN0NzZURrNGVHcFMzaU85b09jbEk1WFpKWlk4OU9iWHZHeVAzN01PR1JPbHZzdXJkVFJ4Zw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.598Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#FrancisOdega",
+        "#LosingMoney",
+        "#Francis",
+        "#Odega"
+      ],
+      "youtubeDescription": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #FrancisOdega #LosingMoney #Francis #Odega",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase.",
+          "speakerName": "",
+          "speakerRole": "Modern Ghana",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b52130e3bd",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos",
+      "hookHeadline": "TIWA SAVAGE SET TO HEADLINE 46TH MISS NIGERIA CORONATION",
+      "viralTitle": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos #shorts",
+      "summary": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOXhnbFV4aU1CVHhxZTlUdFJUb1c3RWtNRkxvVF9Gb25VSDQ5RHVfNV9CUnNKcERiR0k1ZlpVV0xqMlloanlrajM0UnFKWXRkbmY0MmpkWGpleGl5aFU2dnV4Mjh4djczNUNoeWJ1SWx4ZEVZS3hiMFJ3MmdhU045NHZnMTZYOGlmWVhvM2V2T1dpWENHal9YaG9vNFF3LVRU0gGfAUFVX3lxTE96emExVjlwLUZsMUtXb01sWFMyTVlzMFVETEl5UUpMQXBWTGk0eGZWM1laUVl5MUc0NGNlMzV5d2dodzBrWml2MnVKN0xYVWdVVjlBeUhVbkRma0ZZdVZXT2tldFdnQXpTSzRmbGtEcXZTYWRnMHA3OFN0THM3bms0dGJaSzI4U2g5NE5hVTRIcm0zSkJiODhKVFYtcDl1UQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.625Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Tiwa Savage Set",
+          "role": "Nigerian singer and songwriter (born 1980)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#TiwaSavage",
+        "#MissNigeria",
+        "#Tiwa",
+        "#Savage"
+      ],
+      "youtubeDescription": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #TiwaSavage #MissNigeria #Tiwa #Savage",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos.",
+          "speakerName": "Tiwa Savage Set",
+          "speakerRole": "Nigerian singer and songwriter (born 1980)",
+          "subjects": [
+            {
+              "name": "Tiwa Savage Set",
+              "role": "Nigerian singer and songwriter (born 1980)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -3387,650 +3832,18 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "europe"
-    },
-    {
-      "id": "wn_9bebd38a5a",
-      "category": "entertainment",
-      "headline": "Prince Harry and Meghan Markle's kids showcase their American accents in rare audio",
-      "hookHeadline": "PRINCE HARRY AND MEGHAN MARKLE'S KIDS SHOWCASE THEIR AME",
-      "viralTitle": "Prince Harry and Meghan Markle's kids showcase their American accents in rare audi #shorts",
-      "summary": "Prince Harry and Meghan Markle's kids showcase their American accents in rare audio",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNY0loVi01SFVNUlNrTW1iUVJpNVFkSktqUVo1LVYxcmFaTHJLaHpjNEItRU9tNGpPbzExbnFqTjdHcDBjb2hTWXZoX25iNXhoOGJ2M0Y0ZjVMMWtyUWIxREhLR0k2YVp4Nm9CMDBtNjZPOE1handhZHd6QmxodG1uNTI0aXI4M3pfU2RZZzdiRVNUajhMQ2FKc0c0TkgxbEQtZ3RCb0x6YjhnTXVXR1NWMUhiUFNIR1dBaDFIeUs4WXUtbDNCaHRJMzNYT2lBOFdwZTdidWZZTUM4U3l0aFBvV2Q3Q3Rrdw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:27:03 GMT",
-      "createdAt": "2026-12-07T17:13:33.271Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg/330px-Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Prince Harry",
-          "role": "British prince (born 1984)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg/330px-Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Meghan Markle",
-          "role": "American member of the British royal family ",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg/330px-SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#PrinceHarry",
-        "#MeghanMarkle",
-        "#Prince",
-        "#Harry"
-      ],
-      "youtubeDescription": "Prince Harry and Meghan Markle's kids showcase their American accents in rare audio\n\nReported via Yahoo.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #PrinceHarry #MeghanMarkle #Prince #Harry",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Prince Harry and Meghan Markle's kids showcase their American accents in rare audio.",
-          "speakerName": "Prince Harry",
-          "speakerRole": "British prince (born 1984)",
-          "subjects": [
-            {
-              "name": "Prince Harry",
-              "role": "British prince (born 1984)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg/330px-Prince_Harry_Visits_Arlington_National_Cemetery_%2855476826080%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Meghan Markle",
-              "role": "American member of the British royal family ",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg/330px-SXSW-2024-OB7A9986-alih-Meghan%2C_Duchess_of_Sussex_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
-    },
-    {
-      "id": "wn_57cd9a6d26",
-      "category": "sports",
-      "headline": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling",
-      "hookHeadline": "JONTAY PORTER SAYS HE WAGERED $500M OVER 3 YEARS, NBA KN",
-      "viralTitle": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling #shorts",
-      "summary": "Former NBA player Jontay Porter, in an interview that aired Sunday, told \"60 Minutes\" he wagered roughly $500 million over three years and that the league knew about his prolific gambling before he signed with the Raptors during the 2023-24 season.",
-      "sourceName": "ESPN Top News",
-      "sourceUrl": "https://www.espn.com/espn/betting/story/_/id/50711112/jontay-porter-says-wagered-500-million-nba-knew-gambling-prior-raptors-signing",
-      "pubDate": "Mon, 7 Dec 2026 08:49:19 EST",
-      "createdAt": "2026-12-07T14:12:25.534Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Jontay Porter",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#JontayPorter",
-        "#FormerNBA",
-        "#Jontay",
-        "#Porter"
-      ],
-      "youtubeDescription": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling\n\nReported via ESPN Top News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #JontayPorter #FormerNBA #Jontay #Porter",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling.",
-          "speakerName": "Jontay Porter",
-          "speakerRole": "ESPN Top News",
-          "subjects": [
-            {
-              "name": "Jontay Porter",
-              "role": ""
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "Former NBA player Jontay Porter, in an interview that aired Sunday, told \"60 Minutes\" he wagered roughly $500 million over three years and that the league knew about his prolific gambli",
-          "speakerName": "Jontay Porter",
-          "speakerRole": "ESPN Top News",
-          "subjects": [
-            {
-              "name": "Jontay Porter",
-              "role": ""
-            }
-          ],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
-    },
-    {
-      "id": "wn_29e1e2844d",
-      "category": "world",
-      "headline": "Murderer swaps places with teen daughter in daring escape from prison",
-      "hookHeadline": "MURDERER ESCAPES BELGIAN PRISON BY SWAPPING PLACES WITH TEEN",
-      "viralTitle": "Murderer Swaps Clothes With Daughter to Escape Belgian Prison #shorts",
-      "summary": "A convicted murderer successfully escaped a Belgian prison after swapping clothes and places with her 15-year-old daughter.",
-      "sourceName": "New York Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYnhBVFU1Z0VfSjltTjVFZU1wWWNBOHVxRUg0NW8wcW44MG5PYktCV0M4TGlBVml4Mk5iNHc0b1JocU1vWWlOVGdQX1Z4c2FXdk9YUmVrdjZTajBBeWh1LWRVQW03MHBJWDN4eVFmUExXa3lJZjdKV3d3NFd0d0JsR2J0cVlDeTBOWDdkUlNaSGdXSGlzN2I1enliZkNzR0c5bXRyTkR2VzFNN3JSN2tQbEZraw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:26:00 GMT",
-      "createdAt": "2026-12-07T14:17:09.325Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [],
-      "hashtags": [
-        "#WorldNews",
-        "#BreakingNews",
-        "#Belgium",
-        "#PrisonEscape",
-        "#CrimeNews",
-        "#TrueCrime",
-        "#NewsUpdate",
-        "#PoliceSearch",
-        "#SkyNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "New York Post",
-        "Newsday Mother",
-        "TradingView Woman",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "NewYorkPost",
-        "NewsdayMother",
-        "TradingViewWoman",
-        "Murderer",
-        "WorldNews"
-      ],
-      "youtubeDescription": "Murderer swaps places with teen daughter in daring escape from prison\nA convicted murderer successfully escaped a Belgian prison after swapping clothes and places with her 15-year-old daughter.\nReported via New York Post.\nFollow @qabid1 for fast daily world news.\n#WorldNews #BreakingNews #Belgium #PrisonEscape #CrimeNews #TrueCrime #NewsUpdate #PoliceSearch #SkyNews #shorts #viral #trending",
-      "videoQueries": [
-        "Belgium prison exterior news footage",
-        "Belgian police search operation",
-        "Prison escape news report Belgium"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "A convicted murderer escaped a Belgian prison after swapping clothes with her fifteen-year-old daughter during a visit.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "New York Post",
-          "subjects": [],
-          "visualPrompt": "Graphic overlay of Belgian correctional facility with breaking news banner",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Prison staff discovered the swap after finding the teenage daughter remaining inside the inmate's cell.",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "New York Post",
-          "subjects": [],
-          "visualPrompt": "B-roll of prison visitation area corridors and cell blocks",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Law enforcement authorities launched an immediate search operation across Belgium to locate the escaped mother.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "New York Post",
-          "subjects": [],
-          "visualPrompt": "Police patrol vehicles outside Belgian correctional facility with flashing emergency lights",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "global"
-    },
-    {
-      "id": "wn_652069a91c",
-      "category": "tech",
-      "headline": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effect on international culture’",
-      "hookHeadline": "VISA-PROCESSING SLOWDOWN UNDER TRUMP FRUSTRATES FOREIGN ",
-      "viralTitle": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effec #shorts",
-      "summary": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effect on international culture’ The Guardian",
-      "sourceName": "The Guardian",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNUZETnY5NFpmbGpiVFAtUDllRmlUOFE5SENzeXpzN01CYm51OVNQaXNnc3JIN0hEdUVqU25oRGE0Ukc0dWY3VHJvSkFxZHhaNmN2ejdLSEpEWnoteF9GYjZUNUxjZVV5NllnVjgtd1c4Y3NXSHNSbFRYM08ybkVYVm1jNUFydTRneWRvT0JKT25QUkMyOGFKOGl3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:02:00 GMT",
-      "createdAt": "2026-12-07T14:12:25.226Z",
-      "heroImageUrl": "",
-      "subjects": [
-        {
-          "name": "Visa",
-          "role": ""
-        },
-        {
-          "name": "Trump",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Visa",
-        "#Trump",
-        "#fyp"
-      ],
-      "youtubeDescription": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effect on international culture’\n\nReported via The Guardian.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Visa #Trump #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Visa-processing slowdown under Trump frustrates foreign artists: ‘a chilling effect on international culture’.",
-          "speakerName": "Visa",
-          "speakerRole": "The Guardian",
-          "subjects": [
-            {
-              "name": "Visa",
-              "role": ""
-            },
-            {
-              "name": "Trump",
-              "role": ""
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
-    },
-    {
-      "id": "wn_da23c44327",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert",
-      "hookHeadline": "GYAKIE CONNECTS WITH FANS AT ACCRA MALL AHEAD OF GYAKIE ",
-      "viralTitle": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert #shorts",
-      "summary": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert",
-      "sourceName": "Ghana Music",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdWxBRmJma1V4RmNuSEhwTFdiRUtXc0lpQzFEVG93X0JrMjVXRTEyTVUwa2tFWmp2M0o1RTVkaDFaZHhsY2RBZTNSMmdrei1hWl9OVWZkU3EwUEJLX055VGo5RndweU44UHNxTm9tVWpPQTBaZ0dZLTExWlhJamd2d3A5ZXRSSEF6eXdQNnozcFdhWW1UOU54RzFmZEVBX1RCQzAzSV9PcTdnaG44?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:38:52 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.317Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Gyakie",
-        "#Accra",
-        "#Mall",
-        "#fyp"
-      ],
-      "youtubeDescription": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert\n\nReported via Ghana Music.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Gyakie #Accra #Mall #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Gyakie connects with fans at Accra Mall ahead of Gyakie Live Concert.",
-          "speakerName": "",
-          "speakerRole": "Ghana Music",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ccafc7289d",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Reinna releases new single, ‘Turn My Back’",
-      "hookHeadline": "REINNA RELEASES NEW SINGLE, ‘TURN MY BACK’",
-      "viralTitle": "Reinna releases new single, ‘Turn My Back’ #shorts",
-      "summary": "Reinna releases new single, ‘Turn My Back’",
-      "sourceName": "Ghana Music",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOU050bV9YVlZMTTc5Z0kxa3RkZ3prcTU1ZU0wa3g2NWZNcFFSTUhhREl4OElneWoxTDM5YzQxRUx0U2kxd25rR2Z2UDlxNUxMNFVzUnRHNFJ0N01ocW9RdjA1ZkhadXJJMm1xXzFoNzVTTWtoLXNXY3JuN09iMjFVUzZqdExmaWs?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:33:33 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.639Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Turn My Back",
-          "role": "2023 studio album by NF",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#TurnMy",
-        "#Reinna",
-        "#Turn",
-        "#Back"
-      ],
-      "youtubeDescription": "Reinna releases new single, ‘Turn My Back’\n\nReported via Ghana Music.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #TurnMy #Reinna #Turn #Back",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Reinna releases new single, ‘Turn My Back’.",
-          "speakerName": "Turn My Back",
-          "speakerRole": "2023 studio album by NF",
-          "subjects": [
-            {
-              "name": "Turn My Back",
-              "role": "2023 studio album by NF",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/NF_-_Hope.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6713620641",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
-      "hookHeadline": "YUL EDOCHIE SAYS NOT ALL MARRIAGES WILL LAST, CLAIMS SOM",
-      "viralTitle": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move  #shorts",
-      "summary": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
-      "sourceName": "Modern Ghana",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbDVPTl9JN0dOUU9XWFFFZTBQMkltOG5QNDVfT2w3NmtVX1A0S01oUTBZMTJDSmFXVGdRNnlQQ3NGM0xSRV9kTmxpVmNYU0RlQUhhSTJmVU43ZjI0azdSUTNnWGtlTGFFS1llUnZTNWdDS1VUOGY2N0RsNjdOT2ZiNjZnOGRLbGJMX1RRTHJacEMyOEs5ZzR5MEVjdHY2NHPSAZ4BQVVfeXFMUFE2dk5JdUowMVNiZ2tjUDZ5eGdRelMtU2NrNDlSR1hYcnh2MXFNNmpzbFV5LXdtdlRDSEtTQWdrWm5yUGMyZzFwSjNabG1Eek9WYVV0NGR2TGdBSVMxX3QtQ29McWxmQVlNbU9wR2VudDVQSVVSZmtYTXN4Z3NpS2lybVg1SlJDLURWVWxPTXJ6MmZTaXYwa2NwZDI5NHc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.962Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Yul Edochie",
-          "role": "Nigerian actor (born 1982)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#YulEdochie",
-        "#NotAll",
-        "#ClaimsSome",
-        "#Edochie"
-      ],
-      "youtubeDescription": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YulEdochie #NotAll #ClaimsSome #Edochie",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward.",
-          "speakerName": "Yul Edochie",
-          "speakerRole": "Nigerian actor (born 1982)",
-          "subjects": [
-            {
-              "name": "Yul Edochie",
-              "role": "Nigerian actor (born 1982)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_15185f80d9",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
-      "hookHeadline": "JOHNNY DRILLE CLEARS AIR ON WRITING AYRA STARR'S 'HEAVEN",
-      "viralTitle": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby #shorts",
-      "summary": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
-      "sourceName": "Modern Ghana",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQd0JnclBmcEFmWEtLODJZRG5oRHl3N3p1UHVkTk1EMkpFeER2QVJQYXE1cVJqOVYwUHA1N0ZSR2tWMERZUGJCREp4b1M2YXlVUWNPRWhpb2s0SG5Uc1dwUVpNOG04bFM4OERhNlBHVzJaM3JrbDJiRjI1NnhFN0N1NnVubFYtLWFXY0JQT0I3WHh5SUFHbDh3clBOV3DSAZsBQVVfeXFMTThzOWtBMm1OQnVEYWNlZ2hXQ2daSmNVSXRfY3Q4V1VUb2ZaZFViLUxaRmZxZFl2VTdVb0dXYnlqZUZwNDZtZVg3VkwyY1NzbUNTeUU4QVJaZzVrUlFwSDQ0M3M1YW16eVlHeldxdWFaS0J6U041SU9pLTZuTEhTaUg0cWU5RDJLYnZCREgwVHplQVMxTHd0N3lyWHM?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.652Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Johnny Drille",
-          "role": "Nigerian musician (born 1990)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Air On Writing",
-          "role": "Claimed psychic ability",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Leonora_Piper_automatic_writing.png/330px-Leonora_Piper_automatic_writing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#JohnnyDrille",
-        "#AirOn",
-        "#AyraStarr",
-        "#Johnny"
-      ],
-      "youtubeDescription": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #JohnnyDrille #AirOn #AyraStarr #Johnny",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby.",
-          "speakerName": "Johnny Drille",
-          "speakerRole": "Nigerian musician (born 1990)",
-          "subjects": [
-            {
-              "name": "Johnny Drille",
-              "role": "Nigerian musician (born 1990)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d57a2cf0d8",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
-      "hookHeadline": "\"THEY ARE HARD WORKERS\" — INI EDO LAUDS NIGERIAN YOUTHS",
-      "viralTitle": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths #shorts",
-      "summary": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
-      "sourceName": "Modern Ghana",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSWh2V183eTloTFJYV0hZczJtREZodzM0VER4SWRyUjhsMi1iQkxhOWJTaXpQd090Y0tqWGxYaXJRRUFvUjFDYkh5QnVBTktOMEFDNlZNZlY0cUFub09KYXdaRlNDakJIVDNnN2hZYmZiMVhrUU1UQmlyYzg1UVNLLTVmS20wV2xLdFMtNk9McWtMaGNKZnNGNQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.512Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Ini Edo",
-          "role": "Nigerian actress (born 1982)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#IniEdo",
-        "#They",
-        "#Hard",
-        "#Workers"
-      ],
-      "youtubeDescription": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IniEdo #They #Hard #Workers",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths.",
-          "speakerName": "Ini Edo",
-          "speakerRole": "Nigerian actress (born 1982)",
-          "subjects": [
-            {
-              "name": "Ini Edo",
-              "role": "Nigerian actress (born 1982)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2ddc0b0167",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
-      "hookHeadline": "YEMI BLAQ ADMONISHES WOMEN AGAINST ENDURING VIOLENCE IN ",
-      "viralTitle": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships #shorts",
-      "summary": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
-      "sourceName": "Modern Ghana",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWUFka2FkTjAtaVJPRUVfUU5NRWNwcTlIN1g0d1RhOE9qMGRHWTFkR19pVS14aFcySjFsOFJUa29XRG1jTlVKQVhUME9MM2xzNXNYSlQ1cFp6NjA5cVk0eE9QeU9YWXQ2Z0VGb1FKS1Z1OFM2UUhrQmZxcVBrWGM1TWtYc1owejhNZzA1RGxZd2tPRGJBSWx0enRqc3JFTjR40gGfAUFVX3lxTE5yQzFkNVE2eFNseUxTN2RCR0F2MUZaaFlnSzZqa0VFN24ybjdpeDRiV2VNNVVoQU83bndEQUpxTzFFc2l4SmJaVU43MDFJaHNlRExUOGdKYVc2ck13RGgwZUFMZGVGckxQNnZiWW1TUVRQWEZIQXh0YkhoY1BpYVIwMVM2Wm5Rd2RPcUdybnpJY1Qyem5YZm1lWFJELVJDQQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T20:14:28.616Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Women Against Enduring",
-          "role": "Official name for the US's war on terror",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#YemiBlaq",
-        "#WomenAgainst",
-        "#ViolenceIn",
-        "#Yemi"
-      ],
-      "youtubeDescription": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YemiBlaq #WomenAgainst #ViolenceIn #Yemi",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships.",
-          "speakerName": "Women Against Enduring",
-          "speakerRole": "Official name for the US's war on terror",
-          "subjects": [
-            {
-              "name": "Women Against Enduring",
-              "role": "Official name for the US's war on terror",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_0621212ba5",
-      "headline": "Drake Performs Record-Setting Concert in Fortnite",
-      "category": "genz",
+      "id": "wn_2451792f86",
+      "headline": "Ruth Kadiri Sparks Debate On Feminism, Says Women Must Protect Themselves",
+      "category": "entertainment",
       "newsStyle": "tabloid-brief",
       "status": "SKIPPED_NO_VIDEO",
       "reason": "No verified current video footage found on YouTube/Dailymotion.",
       "youtubeUrl": "",
-      "finishedAt": "2026-12-07T20:16:57.718Z"
+      "finishedAt": "2026-12-07T20:17:03.105Z"
     },
     {
       "id": "wn_d7773ea5ce",
@@ -4488,6 +4301,16 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T18:45:20.714Z"
+    },
+    {
+      "id": "wn_0621212ba5",
+      "headline": "Drake Performs Record-Setting Concert in Fortnite",
+      "category": "genz",
+      "newsStyle": "tabloid-brief",
+      "status": "SKIPPED_NO_VIDEO",
+      "reason": "No verified current video footage found on YouTube/Dailymotion.",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T20:16:57.718Z"
     },
     {
       "id": "wn_38e7508b0c",
