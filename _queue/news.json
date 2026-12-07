@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:45:10.936Z",
+  "updatedAt": "2026-12-07T18:45:21.396Z",
   "stories": [
     {
       "id": "wn_9ca5b48480",
@@ -3469,28 +3469,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Cardi",
-        "Innovator",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "HonoredWith",
-        "Variety",
         "CardiB",
         "KellyRowland",
+        "Variety",
         "GlobalInnovator",
-        "HipHop"
+        "HipHop",
+        "RapNews",
+        "MusicNews",
+        "FemaleRap",
+        "Trending",
+        "Shorts",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Cardi B Honored With Variety's Global Innovator Award\nCardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#CardiB #KellyRowland #Variety #GlobalInnovator #HipHop #RapNews #MusicNews #FemaleRap #Trending #Shorts #shorts #viral",
+      "youtubeDescription": "Cardi B Honored With Variety's Global Innovator Award\n\nCardi B received Variety's Global Innovator Award, presented on stage by Kelly Rowland.\n\n#CardiB #KellyRowland #Variety #GlobalInnovator #HipHop #RapNews #MusicNews #FemaleRap #Trending #Shorts #shorts #viral",
       "videoQueries": [
         "Cardi B Variety award speech",
         "Kelly Rowland presenting award",
@@ -3516,7 +3508,8 @@
           ],
           "visualPrompt": "Cardi B accepting her award on stage at the Variety event.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -3534,12 +3527,15 @@
           ],
           "visualPrompt": "Kelly Rowland handing the award to Cardi B.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T18:45:20.714Z"
     }
   ],
   "history": [
