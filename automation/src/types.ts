@@ -389,11 +389,16 @@ export type NewsSubject = {
 export type NewsBeat = {
   id: string;
   text: string;
+  layout?: "full" | "split";
   visualPrompt?: string;
   bgImageSrc?: string;
   bgVideoSrc?: string;
   bgVideoStartFrame?: number;
+  secondaryVideoSrc?: string;
+  secondaryVideoStartFrame?: number;
   videoCredit?: string;
+  speakerName?: string;
+  speakerRole?: string;
   subjects?: NewsSubject[];
   highlightStat?: string;
   lowerThird?: string;

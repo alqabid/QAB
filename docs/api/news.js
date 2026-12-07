@@ -3,53 +3,49 @@ import { jsonResponse, verifySessionRequest } from "./_session.js";
 
 const FEED_SOURCES = {
   world: [
+    { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
+    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
     {
       name: "Google News World",
       url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
     },
-    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
-    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
   ],
   sports: [
+    { name: "Sky News Sports", url: "https://feeds.skynews.com/feeds/rss/sports.xml" },
+    { name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml" },
+    { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
     {
       name: "Google News Sports",
       url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
     },
-    { name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml" },
-    { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
   ],
   entertainment: [
-    {
-      name: "Google News Entertainment",
-      url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
-    },
+    { name: "Sky News Entertainment", url: "https://feeds.skynews.com/feeds/rss/entertainment.xml" },
     {
       name: "BBC Entertainment",
       url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
     },
+    {
+      name: "Google News Entertainment",
+      url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
+    },
   ],
   politics: [
+    { name: "Sky News Politics", url: "https://feeds.skynews.com/feeds/rss/politics.xml" },
+    { name: "BBC Politics", url: "https://feeds.bbci.co.uk/news/politics/rss.xml" },
     {
       name: "Google News Politics",
       url: "https://news.google.com/rss/search?q=global+politics+OR+election+OR+summit+when:2d&hl=en-US&gl=US&ceid=US:en",
     },
-    { name: "BBC Politics", url: "https://feeds.bbci.co.uk/news/politics/rss.xml" },
   ],
   tech: [
+    { name: "Sky News Tech", url: "https://feeds.skynews.com/feeds/rss/technology.xml" },
+    { name: "BBC Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
     {
       name: "Google News Tech",
       url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
     },
-    { name: "BBC Tech", url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
   ],
-};
-
-const CATEGORY_HASHTAGS = {
-  world: ["#worldnews", "#breakingnews", "#globalnews", "#newsupdate", "#dailynews"],
-  sports: ["#sportsnews", "#highlights", "#sportsshorts", "#athlete", "#breaking"],
-  entertainment: ["#celebritynews", "#popculture", "#entertainment", "#musicnews", "#celeb"],
-  politics: ["#politics", "#worldpolitics", "#breakingnews", "#government", "#headlines"],
-  tech: ["#technews", "#ainews", "#innovation", "#future", "#trendingnow"],
 };
 
 const STOP_ENTITIES = new Set([
@@ -58,8 +54,81 @@ const STOP_ENTITIES = new Set([
   "What", "When", "Where", "Could", "Would", "Should", "First", "New", "Report", "Reports",
   "Reveals", "Says", "Said", "Gets", "Make", "Makes", "Monday", "Tuesday", "Wednesday",
   "Thursday", "Friday", "Saturday", "Sunday", "Google News", "BBC News", "BBC Sport",
-  "Reuters", "Associated Press", "ESPN", "CNN",
+  "Reuters", "Associated Press", "ESPN", "CNN", "Euro", "Dollar", "Pound", "Champions",
+  "Premier", "League", "World Cup", "United States", "United Kingdom", "Breaking News",
+  "Sky News", "Fox News", "The Guardian", "Daily Mail", "New York",
 ]);
+
+const TOPIC_STOPWORDS = new Set([
+  "says", "said", "after", "over", "with", "from", "into", "that", "this", "will", "have",
+  "been", "amid", "news", "report", "reports", "update", "live", "watch", "breaking",
+  "could", "would", "should", "about", "their", "there", "they", "what", "when", "where",
+  "which", "while", "more", "than", "then", "also", "just", "most", "some", "against",
+  "during", "first", "latest", "story", "video",
+]);
+
+const BANNED_OPENING_RE =
+  /^(?:here(?:'s| is)\s+what\s+(?:just\s+)?happened|everyone\s+is\s+talking\s+about|you\s+won(?:'|o)?t\s+believe|breaking\s+news(?:\s+today)?|today\s+we(?:'re|\s+are)\s+(?:talking|looking)\s+(?:about|at)|in\s+shocking\s+news|let(?:'s| us)\s+(?:take\s+a\s+look|dive\s+in)|in\s+a\s+(?:stunning|shocking)\s+turn)[,:.\s-]+/i;
+
+const CLICHE_FILLER_RE =
+  /\b(?:only\s+time\s+will\s+tell|everyone\s+is\s+(?:now\s+)?watching\s+(?:closely\s+)?(?:to\s+see\s+)?how\s+this|reminds\s+us\s+all\s+of|comment\s+below|what\s+do\s+you\s+think|stay\s+tuned\s+for\s+more)\b/i;
+
+function extractTopicTokens(headline = "") {
+  return String(headline || "")
+    .toLowerCase()
+    .replace(/['’]s\b/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 4 && !TOPIC_STOPWORDS.has(w));
+}
+
+function isSimilarHeadline(a = "", b = "") {
+  const normA = String(a || "").toLowerCase().trim();
+  const normB = String(b || "").toLowerCase().trim();
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+  const setA = new Set(extractTopicTokens(normA));
+  const setB = new Set(extractTopicTokens(normB));
+  if (setA.size === 0 || setB.size === 0) return false;
+  let shared = 0;
+  for (const tok of setA) if (setB.has(tok)) shared++;
+  const jaccard = shared / Math.max(1, setA.size + setB.size - shared);
+  const minSize = Math.min(setA.size, setB.size);
+  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+}
+
+function sanitizeNewsBeats(rawBeats = [], headline = "") {
+  const kept = [];
+  const prevSets = [];
+  for (const raw of Array.isArray(rawBeats) ? rawBeats : []) {
+    let txt = String(raw?.text || "").replace(/\s+/g, " ").trim();
+    txt = txt.replace(BANNED_OPENING_RE, "").trim();
+    if (!txt) continue;
+    txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+    const tokSet = new Set(extractTopicTokens(txt));
+    const dup = prevSets.some((prev) => {
+      if (tokSet.size === 0 || prev.size === 0) return false;
+      let shared = 0;
+      for (const tok of tokSet) if (prev.has(tok)) shared++;
+      return shared / Math.max(1, tokSet.size + prev.size - shared) >= 0.52;
+    });
+    if (dup) continue;
+    prevSets.push(tokSet);
+    kept.push({ ...raw, text: txt });
+  }
+  const nonFiller = kept.filter((b) => !CLICHE_FILLER_RE.test(b.text));
+  const finalBeats = nonFiller.length >= 2 ? nonFiller : kept;
+  if (finalBeats.length === 0 && headline) {
+    finalBeats.push({ id: "beat-1", text: String(headline).trim() });
+  }
+  return finalBeats.map((b, idx) => ({
+    ...b,
+    id: b.id || `beat-${idx + 1}`,
+    layout: b.layout || (idx % 2 === 1 ? "split" : "full"),
+    transition: "none",
+    sfx: b.sfx || (idx === 0 ? "boom" : "none"),
+  }));
+}
 
 function decodeHtml(str) {
   return String(str || "")
@@ -171,11 +240,19 @@ async function resolveWikiPortrait(name) {
     clearTimeout(t2);
     if (!pRes.ok) return null;
     const sum = await pRes.json();
+    const desc = String(sum.description || "");
+    if (
+      /\b(currency|banknote|calendar year|day of the week|disambiguation|month of the year|unit of)\b/i.test(
+        desc
+      )
+    ) {
+      return null;
+    }
     const imageUrl = sum?.thumbnail?.source || sum?.originalimage?.source || "";
     if (!imageUrl) return null;
     return {
       name,
-      role: String(sum.description || "").slice(0, 44),
+      role: desc.slice(0, 44),
       imageUrl,
     };
   } catch {
@@ -340,9 +417,9 @@ export async function GET(request) {
     const deduped = [];
     for (const item of all) {
       const k = item.headline.toLowerCase().trim();
-      if (seen.has(k)) continue;
-      seen.add(k);
       const id = `wn_${crypto.createHash("sha1").update(k).digest("hex").slice(0, 10)}`;
+      if (seen.has(k) || deduped.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
+      seen.add(k);
       deduped.push({ ...item, id });
     }
 
@@ -375,13 +452,41 @@ export async function GET(request) {
         );
         const hashtags = buildViralHashtags(item.category, entities, item.headline);
         const cleanHead = item.headline;
+        const cleanSum = String(item.summary || "").trim();
+        const useSum = cleanSum.length > 24 && !isSimilarHeadline(cleanHead, cleanSum);
+        const rawBeats = [
+          {
+            id: "beat-1",
+            layout: "full",
+            text: `${cleanHead}.`,
+            speakerName: portraits[0]?.name || "",
+            speakerRole: portraits[0]?.role || item.sourceName || "",
+            subjects: portraits.slice(0, 1),
+            transition: "none",
+            sfx: "boom",
+          },
+          ...(useSum
+            ? [
+                {
+                  id: "beat-2",
+                  layout: "split",
+                  text: cleanSum.slice(0, 185),
+                  speakerName: portraits[1]?.name || portraits[0]?.name || "",
+                  speakerRole: portraits[1]?.role || portraits[0]?.role || item.sourceName || "",
+                  subjects: portraits.slice(0, 2),
+                  transition: "none",
+                  sfx: "none",
+                },
+              ]
+            : []),
+        ];
         return {
           id: item.id,
           category: item.category,
           headline: cleanHead,
           hookHeadline: cleanHead.toUpperCase().slice(0, 56),
           viralTitle: `${cleanHead.slice(0, 82)} #shorts`,
-          summary: item.summary,
+          summary: cleanSum || cleanHead,
           sourceName: item.sourceName,
           sourceUrl: item.sourceUrl,
           pubDate: item.pubDate,
@@ -390,38 +495,7 @@ export async function GET(request) {
           subjects: portraits,
           hashtags,
           youtubeDescription: `${cleanHead}\n\nReported via ${item.sourceName}.\n\n${hashtags.join(" ")}`,
-          beats: [
-            {
-              id: "beat-1",
-              text: `${cleanHead}.`,
-              highlightStat: "BREAKING UPDATE",
-              subjects: portraits.slice(0, 1),
-              motion: "dramatic-push",
-              transition: "slide",
-              sfx: "boom",
-            },
-            {
-              id: "beat-2",
-              text:
-                item.summary && item.summary.toLowerCase() !== cleanHead.toLowerCase()
-                  ? item.summary
-                  : `Multiple outlets including ${item.sourceName} confirmed major developments hours ago.`,
-              highlightStat: portraits[0] ? portraits[0].name.toUpperCase() : "WORLD REACTION",
-              subjects: portraits.slice(0, 2),
-              motion: "zoom-in",
-              transition: "wipe",
-              sfx: "whoosh",
-            },
-            {
-              id: "beat-3",
-              text: "Everyone is watching how this story unfolds next.",
-              highlightStat: "DEVELOPING STORY",
-              subjects: portraits.slice(0, 1),
-              motion: "pan-left",
-              transition: "none",
-              sfx: "pop",
-            },
-          ],
+          beats: sanitizeNewsBeats(rawBeats, cleanHead),
           status: "PENDING",
           youtubeUrl: "",
         };
@@ -454,17 +528,18 @@ export async function POST(request) {
       headline
     );
 
-    const systemPrompt = `You are a viral YouTube Shorts news storyteller & editor for QAB (@qabid1).
-Rewrite this trending ${category} news item into an addictive, warm, high-retention 4-beat Short script (25-35s total).
-Never open with boring phrases ("Today we look at", "Breaking news guys") and never end with "comment below".
-Use ONLY verified facts and named entities provided.
-Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "beats": [{ "id": string, "text": string, "highlightStat": string, "subjectNames": string[], "visualPrompt": string, "motion": "zoom-in"|"zoom-out"|"pan-left"|"pan-right"|"dramatic-push", "transition": "slide"|"wipe"|"fade"|"clock-wipe"|"none", "sfx": "whoosh"|"boom"|"pop"|"none" }] }`;
+    const systemPrompt = `You are a concise, high-impact broadcast news producer (Sky News / BBC Reels Shorts style) for QAB (@qabid1).
+Write a straightforward, punchy 18-30 second news Short based ONLY on verified facts provided.
+STRICT RULES:
+1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT immediately. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
+2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3 = concrete impact or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with clichés ("only time will tell", "everyone is watching", "comment below").
+3. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
 
     const userPrompt = `Category: ${category}
 Headline: ${headline}
 Source: ${story.sourceName || "Global News"}
 Details: ${story.summary || headline}
-Named People For Portraits: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.role})` : ""}`).join(", ") || "None"}`;
+Named People In Story: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.role})` : ""}`).join(", ") || "None"}`;
 
     const llm = await callFreeLlmServerless({ systemPrompt, userPrompt });
     if (!llm?.data || !Array.isArray(llm.data.beats)) {
@@ -481,7 +556,7 @@ Named People For Portraits: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.ro
     }
 
     const d = llm.data;
-    const mappedBeats = d.beats.slice(0, 5).map((b, i, arr) => {
+    const rawBeats = d.beats.slice(0, 4).map((b, i) => {
       const names = Array.isArray(b.subjectNames) ? b.subjectNames : [];
       const matched = [];
       for (const n of names) {
@@ -493,15 +568,20 @@ Named People For Portraits: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.ro
       }
       return {
         id: b.id || `beat-${i + 1}`,
+        layout: b.layout === "split" || i % 2 === 1 ? "split" : "full",
         text: String(b.text || "").trim() || headline,
-        highlightStat: String(b.highlightStat || "").trim().slice(0, 42),
+        speakerName: String(b.speakerName || matched[0]?.name || "").trim(),
+        speakerRole: String(b.speakerRole || matched[0]?.role || "").trim(),
         subjects: matched.slice(0, 2),
         visualPrompt: String(b.visualPrompt || headline).trim(),
-        motion: b.motion || "zoom-in",
-        transition: i === arr.length - 1 ? "none" : b.transition || "slide",
-        sfx: b.sfx || (i === 0 ? "boom" : "whoosh"),
+        transition: "none",
+        sfx: i === 0 ? "boom" : "none",
       };
     });
+    const mappedBeats = sanitizeNewsBeats(rawBeats, headline);
+    const videoQueries = Array.isArray(d.videoQueries)
+      ? d.videoQueries.map((q) => String(q || "").trim()).filter(Boolean).slice(0, 3)
+      : [];
 
     const hashtags = Array.from(
       new Set([
@@ -520,6 +600,7 @@ Named People For Portraits: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.ro
           viralTitle: String(d.viralTitle || story.viralTitle || `${headline.slice(0, 80)} #shorts`).slice(0, 95),
           summary: String(d.summary || story.summary || headline).slice(0, 240),
           hashtags,
+          videoQueries,
           youtubeDescription: `${headline}\n\n${d.summary || story.summary || ""}\n\n${hashtags.join(" ")}`,
           beats: mappedBeats,
           provider: llm.provider,
