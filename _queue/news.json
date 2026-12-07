@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:16:06.768Z",
+  "updatedAt": "2026-12-07T13:16:26.057Z",
   "stories": [
     {
       "id": "wn_e84dd1def7",
@@ -1625,7 +1625,7 @@
         "#NewYork",
         "#fyp"
       ],
-      "youtubeDescription": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green\n\nReported via New York Post.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HowCyberKnife #NewYork #fyp",
+      "youtubeDescription": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green\n\nHow CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green New York Post\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HowCyberKnife #NewYork #fyp",
       "beats": [
         {
           "id": "beat-1",
@@ -1673,8 +1673,23 @@
           "sfx": "pop"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "HowCyberKnife",
+        "NewYork",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-07T13:16:25.318Z"
     },
     {
       "id": "wn_fcbdd2c29a",
