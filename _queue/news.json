@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:44:30.249Z",
+  "updatedAt": "2026-12-07T15:55:34.860Z",
   "stories": [
     {
       "id": "wn_787fd72161",
@@ -771,7 +771,7 @@
         "#GothamistPalantir",
         "#Brooklyn"
       ],
-      "youtubeDescription": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party\n\nReported via Gothamist.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #PressPlay #PioneerWorks #GothamistPalantir #Brooklyn",
+      "youtubeDescription": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party\n\nBrooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party Gothamist Palantir security guard charged with assaulting journalist at company holiday party in Brooklyn The Guardian A Statement from Pioneer Works Leadership Pioneer Works Artists Withdra\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #PressPlay #PioneerWorks #GothamistPalantir #Brooklyn",
       "beats": [
         {
           "id": "beat-1",
@@ -787,11 +787,28 @@
             }
           ],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "PressPlay",
+        "PioneerWorks",
+        "GothamistPalantir",
+        "Brooklyn"
+      ],
+      "updatedAt": "2026-12-07T15:55:34.327Z"
     },
     {
       "id": "wn_2e4a32402a",
