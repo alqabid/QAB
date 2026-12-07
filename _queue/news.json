@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:06:44.053Z",
+  "updatedAt": "2026-12-07T17:06:47.729Z",
   "stories": [
     {
       "id": "wn_53c905a804",
@@ -129,13 +129,13 @@
       "category": "sports",
       "newsStyle": "tabloid-brief",
       "headline": "Wales memories led Coleman to shock Lithuania role",
-      "hookHeadline": "COLEMAN NAMED LITHUANIA BOSS",
-      "viralTitle": "Chris Coleman's Shock International Return Revealed! #shorts",
-      "summary": "Former Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.",
+      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
+      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
+      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
       "sourceName": "BBC Sport",
       "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
-      "createdAt": "2026-12-07T17:04:48.467Z",
+      "createdAt": "2026-12-07T17:05:37.147Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
       "subjects": [
         {
@@ -152,18 +152,18 @@
         }
       ],
       "hashtags": [
-        "#ChrisColeman",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
         "#Wales",
         "#Lithuania",
-        "#Football",
-        "#Soccer",
-        "#InternationalFootball",
-        "#BBC",
-        "#SportsNews",
-        "#QAB",
-        "#Manager",
-        "#shorts",
-        "#viral"
+        "#Coleman",
+        "#fyp"
       ],
       "youtubeTags": [
         "shorts",
@@ -181,29 +181,21 @@
         "athlete",
         "breaking",
         "Coleman",
-        "fyp",
-        "ChrisColeman",
-        "Football",
-        "Soccer",
-        "InternationalFootball"
+        "fyp"
       ],
-      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\nFormer Wales manager Chris Coleman reveals fond memories of his international tenure drove him to take the shock Lithuania job.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ChrisColeman #Wales #Lithuania #Football #Soccer #InternationalFootball #BBC #SportsNews #QAB #Manager #shorts #viral",
+      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
       "videoQueries": [
-        "Chris Coleman smiling pitchside",
-        "Wales manager dugout celebration",
-        "Lithuania national football team training",
-        "Football stadium floodlights aerial",
         "Wales interview speech news",
-        "Wales memories led Coleman shock news clip"
+        "Wales memories led Coleman shock news clip",
+        "Lithuania news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "Former Wales manager Chris Coleman has sensationally taken charge of the Lithuania national football team.",
+          "id": "beat-1",
+          "text": "Wales memories led Coleman to shock Lithuania role.",
           "layout": "full",
-          "videoQuery": "Chris Coleman smiling pitchside",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
+          "speakerName": "Wales",
+          "speakerRole": "Country within the United Kingdom",
           "subjects": [
             {
               "name": "Wales",
@@ -211,48 +203,36 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up shot of Chris Coleman in a manager jacket looking focused.",
+          "videoQuery": "Wales news footage",
+          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "Coleman admitted that incredible fond memories from his successful Wales tenure directly spurred his return to management.",
+          "id": "beat-2",
+          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
           "layout": "full",
-          "videoQuery": "Wales manager dugout celebration",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
+          "speakerName": "Lithuania",
+          "speakerRole": "Country in Northern Europe",
           "subjects": [
+            {
+              "name": "Wales",
+              "role": "Country within the United Kingdom",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/960px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
             {
               "name": "Lithuania",
               "role": "Country in Northern Europe",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Archival footage of Wales football team celebrating on the pitch.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The surprise appointment aims to revitalize Lithuania's international campaign ahead of their upcoming European fixtures.",
-          "layout": "full",
-          "videoQuery": "Lithuania national football team training",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Broadcaster",
-          "subjects": [
-            {
-              "name": "Lithuania",
-              "role": "Country in Northern Europe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lithuania.svg/1280px-Flag_of_Lithuania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of Lithuania players training on a green grass pitch.",
+          "videoQuery": "Lithuania news",
+          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -261,13 +241,13 @@
       "category": "entertainment",
       "newsStyle": "tabloid-brief",
       "headline": "A new generation of actors take on the iconic world of Harry Potter",
-      "hookHeadline": "A NEW GENERATION OF ACTORS TAKE ON THE ICONIC WORLD OF H",
-      "viralTitle": "A new generation of actors take on the iconic world of Harry Potter #shorts",
-      "summary": "A new generation of actors take on the iconic world of Harry Potter",
+      "hookHeadline": "NEW GENERATION OF ACTORS TAKE ON HARRY POTTER WORLD",
+      "viralTitle": "New Cast Steps Into The Magical World Of Harry Potter! #shorts",
+      "summary": "A fresh generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.",
       "sourceName": "AP News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNS2dqQVJqeDRGU3JkMGdUR1NMbERVQ2FnaW9uT3oyUHFOS1VjQ2FyUHBHa3hvYlhNTkNPVnlKdjdTczR2dWpfTTM2MFRzckNQb3BTN3Z5eWFYU2lSWC1hT3kxYV9OdC0zVERWVEF3dGN4YnhUVzN4dWc1Tm83YUM5cnlGR0ZoN0xENWJwcmxWb3h3YkhkX0hSYk1B?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:07:00 GMT",
-      "createdAt": "2026-12-07T17:05:09.971Z",
+      "createdAt": "2026-12-07T17:05:42.184Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -278,17 +258,18 @@
         }
       ],
       "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
         "#HarryPotter",
-        "#fyp",
-        "#news"
+        "#CastingNews",
+        "#Magic",
+        "#Movies",
+        "#Entertainment",
+        "#PopCulture",
+        "#Film",
+        "#GeekCulture",
+        "#QAB",
+        "#News",
+        "#shorts",
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -305,20 +286,30 @@
         "celeb",
         "HarryPotter",
         "fyp",
-        "news"
+        "news",
+        "CastingNews",
+        "Magic",
+        "Movies",
+        "Entertainment",
+        "PopCulture"
       ],
-      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\n\nReported via AP News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HarryPotter #fyp #news",
+      "youtubeDescription": "A new generation of actors take on the iconic world of Harry Potter\nA fresh generation of actors is stepping up to take on the iconic roles in the legendary Harry Potter universe.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #CastingNews #Magic #Movies #Entertainment #PopCulture #Film #GeekCulture #QAB #News #shorts #viral",
       "videoQueries": [
+        "Harry Potter magical castle exterior",
+        "actors auditioning on stage",
+        "wizarding world set production",
+        "red carpet premiere lights",
         "Harry Potter interview speech news",
         "new generation actors take the news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "A new generation of actors take on the iconic world of Harry Potter.",
+          "text": "A brand new generation of young actors is officially stepping into the iconic magical world of Harry Potter.",
           "layout": "full",
-          "speakerName": "Harry Potter",
-          "speakerRole": "Series of fantasy novels by J. K. Rowling",
+          "videoQuery": "Harry Potter magical castle exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
           "subjects": [
             {
               "name": "Harry Potter",
@@ -326,13 +317,48 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Harry Potter news footage",
-          "visualPrompt": "News broadcast footage for A new generation of actors take on the iconic world of Harry Potter",
+          "visualPrompt": "Cinematic shot of magical castle exterior.",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Fresh faces are being chosen to breathe life back into the legendary characters created by J.K. Rowling.",
+          "layout": "full",
+          "videoQuery": "actors auditioning on stage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Actors preparing scripts on a production stage.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Production teams promise a faithful yet modern retelling of the fantasy series that defined an entire generation.",
+          "layout": "full",
+          "videoQuery": "wizarding world set production",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Behind-the-scenes look at magical set design.",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -347,7 +373,7 @@
       "sourceName": "Telangana Today",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:05:23.221Z",
+      "createdAt": "2026-12-07T17:06:26.552Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -430,13 +456,13 @@
       "category": "tech",
       "newsStyle": "tabloid-brief",
       "headline": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware",
-      "hookHeadline": "NINTENDO REVEALS HOLIDAY DEALS ON SWITCH 2 GAMES AND HARDWAR",
-      "viralTitle": "Nintendo Drops Massive Holiday Deals On Switch 2! #shorts",
-      "summary": "Nintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.",
+      "hookHeadline": "NINTENDO DROPS HOLIDAY DEALS",
+      "viralTitle": "Nintendo Drops Massive Holiday Deals On Switch Gear! #shorts",
+      "summary": "Nintendo announces its official holiday deals covering Switch hardware and games ahead of the shopping season.",
       "sourceName": "Kotaku",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQejAyMTluamhqNG95V1B1WnAtazJVQklQRXZ1YnUxU2JUSDJwaWtYVWo0TlI2dktGTE1Gdi02VHk1dDVxVENXVURaZHlUbVJRQTZWWGdPVkx3c2NDc1cyWDNralNhaWdvblRFa0pDZXNiQWJOYWhqMm1tNUdhVTc0empLVU43clpQVlJtLUJXVnpZOFo3U3dkYQ?oc=5",
       "pubDate": "Mon, 07 Dec 2026 16:00:50 GMT",
-      "createdAt": "2026-12-07T17:05:27.615Z",
+      "createdAt": "2026-12-07T17:06:30.773Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -447,21 +473,21 @@
         },
         {
           "name": "Holiday Deals On",
-          "canonicalTitle": "The Holiday",
-          "role": "2006 film by Nancy Meyers",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "canonicalTitle": "Black Friday (shopping)",
+          "role": "Friday following Thanksgiving in the US",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Black_Friday_by_Powhusku.jpg/3840px-Black_Friday_by_Powhusku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
         "#Nintendo",
-        "#Switch2",
+        "#Switch",
         "#Gaming",
         "#HolidayDeals",
         "#TechNews",
+        "#BlackFriday",
         "#VideoGames",
-        "#NintendoSwitch",
-        "#Gamer",
         "#QAB",
+        "#News",
         "#shorts",
         "#viral",
         "#trending"
@@ -486,25 +512,25 @@
         "NintendoReveals",
         "HolidayDeals",
         "Nintendo",
-        "Switch2"
+        "Switch"
       ],
-      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\nNintendo reveals its official holiday deals spanning Switch 2 hardware and upcoming games.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Nintendo #Switch2 #Gaming #HolidayDeals #TechNews #VideoGames #NintendoSwitch #Gamer #QAB #shorts #viral #trending",
+      "youtubeDescription": "Nintendo Reveals Its Holiday Deals On Switch 2 Games And Hardware\nNintendo announces its official holiday deals covering Switch hardware and games ahead of the shopping season.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Nintendo #Switch #Gaming #HolidayDeals #TechNews #BlackFriday #VideoGames #QAB #News #shorts #viral #trending",
       "videoQueries": [
-        "Nintendo Switch 2 console promotional footage",
-        "Holiday shopping retail store display",
-        "Gamers playing Nintendo Switch hardware",
-        "Nintendo headquarters building exterior",
+        "Nintendo Switch console closeup",
+        "Holiday shopping retail store",
+        "Video game shelves display",
+        "Nintendo gaming controller action",
         "Nintendo Reveals Its interview speech news",
         "Nintendo Reveals Its Holiday Deals news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Nintendo officially revealed its massive holiday deals covering Switch 2 hardware and newly released games.",
+          "id": 1,
+          "text": "Nintendo has officially revealed its major holiday deals covering Switch hardware and game titles.",
           "layout": "full",
-          "videoQuery": "Nintendo Switch 2 console promotional footage",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
+          "videoQuery": "Nintendo Switch console closeup",
+          "speakerName": "News Anchor",
+          "speakerRole": "Host",
           "subjects": [
             {
               "name": "Nintendo Reveals Its",
@@ -512,35 +538,35 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up cinematic shot of the Nintendo Switch 2 console displaying a holiday gaming event.",
+          "visualPrompt": "Close up shot of a Nintendo Switch console on a sleek studio desk.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The hybrid video game console maker aims to dominate the festive shopping season with steep discounts.",
+          "id": 2,
+          "text": "The massive seasonal discounts roll out just ahead of the busy Black Friday shopping weekend.",
           "layout": "full",
-          "videoQuery": "Holiday shopping retail store display",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
+          "videoQuery": "Holiday shopping retail store",
+          "speakerName": "News Anchor",
+          "speakerRole": "Host",
           "subjects": [
             {
               "name": "Holiday Deals On",
-              "role": "2006 film by Nancy Meyers",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "role": "Friday following Thanksgiving in the US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Black_Friday_by_Powhusku.jpg/3840px-Black_Friday_by_Powhusku.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Busy retail store electronics aisle filled with excited holiday shoppers browsing gaming hardware.",
+          "visualPrompt": "Split screen showing busy shoppers browsing holiday displays in a bright retail store.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Bargain hunters and fans can secure bundle savings across major titles starting immediately this week.",
+          "id": 3,
+          "text": "Gamers can expect reduced prices on select hybrid consoles and popular software across major retailers.",
           "layout": "full",
-          "videoQuery": "Gamers playing Nintendo Switch hardware",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Producer",
+          "videoQuery": "Video game shelves display",
+          "speakerName": "News Anchor",
+          "speakerRole": "Host",
           "subjects": [
             {
               "name": "Nintendo Reveals Its",
@@ -548,7 +574,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Nintendo_Switch_2_logo.svg/960px-Nintendo_Switch_2_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Happy gamers sitting on a living room couch testing new games on handheld console screens.",
+          "visualPrompt": "Wide shot of video game shelves stacked with popular Switch game titles.",
           "transition": "none",
           "sfx": "none"
         }
@@ -562,13 +588,13 @@
       "category": "world",
       "newsStyle": "tabloid-brief",
       "headline": "What we know about New York subway killing of chef Liang Jie Cai",
-      "hookHeadline": "NEW YORK SUBWAY KILLING OF CHINESE IMMIGRANT LIANG JIE CAI",
-      "viralTitle": "Teens Charged in NY Subway Killing #shorts",
-      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.",
+      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
+      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
+      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
       "sourceName": "BBC World",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
       "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:05:34.535Z",
+      "createdAt": "2026-12-07T17:06:44.128Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
       "subjects": [
         {
@@ -585,15 +611,15 @@
         }
       ],
       "hashtags": [
+        "#NYC",
         "#NewYork",
-        "#SubwayAttack",
-        "#CrimeNews",
-        "#NYPD",
-        "#Brooklyn",
+        "#SubwayCrime",
         "#WorldNews",
+        "#CrimeNews",
         "#Justice",
-        "#BreakingNews",
         "#QAB",
+        "#NewsShorts",
+        "#BreakingNews",
         "#shorts",
         "#viral",
         "#trending"
@@ -616,27 +642,27 @@
         "LiangJieCai",
         "What",
         "Liang",
+        "NYC",
         "NewYork",
-        "SubwayAttack",
-        "CrimeNews"
+        "SubwayCrime"
       ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of immigrant chef Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #SubwayAttack #CrimeNews #NYPD #Brooklyn #WorldNews #Justice #BreakingNews #QAB #shorts #viral #trending",
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NYC #NewYork #SubwayCrime #WorldNews #CrimeNews #Justice #QAB #NewsShorts #BreakingNews #shorts #viral #trending",
       "videoQueries": [
         "New York subway station entrance",
-        "NYPD police tape investigation",
-        "Brooklyn courtroom exterior view",
+        "Police tape Brooklyn subway",
+        "NYC police press conference",
+        "Subway platform security camera",
         "Liang Jie Cai interview speech news",
-        "What know about New York news clip",
-        "York news interview"
+        "What know about New York news clip"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "Two teenagers and a twelve-year-old face charges over the fatal subway platform beating of Liang Jie Cai.",
+          "id": "beat-1",
+          "text": "Two teenagers and a twelve-year-old are charged over the fatal subway beating of Liang Jie Cai.",
           "layout": "full",
           "videoQuery": "New York subway station entrance",
           "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -644,17 +670,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Exterior shot of a busy New York City subway entrance with police presence.",
+          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "The Chinese immigrant and working chef was brutally attacked during the horrific incident in Brooklyn, New York.",
+          "id": "beat-2",
+          "text": "The Chinese immigrant was attacked on a Brooklyn platform, sparking outrage across the city.",
           "layout": "full",
-          "videoQuery": "NYPD police tape investigation",
+          "videoQuery": "Police tape Brooklyn subway",
           "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -662,17 +688,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close-up of police tape and investigators working outside a transit station.",
+          "visualPrompt": "Police crime scene tape cordoning off a Brooklyn subway station platform.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": 3,
-          "text": "Investigators confirmed the three juveniles are now prosecuted following the deadly violence that shocked the local community.",
+          "id": "beat-3",
+          "text": "Investigators confirmed the three young suspects now face serious charges for the brutal homicide.",
           "layout": "full",
-          "videoQuery": "Brooklyn courtroom exterior view",
+          "videoQuery": "NYC police press conference",
           "speakerName": "Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "News Presenter",
           "subjects": [
             {
               "name": "Liang Jie Cai",
@@ -680,7 +706,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Establishing shot of a courthouse building in Brooklyn where suspects face charges.",
+          "visualPrompt": "New York City police department microphones at a press briefing podium.",
           "transition": "none",
           "sfx": "none"
         }
@@ -2338,13 +2364,13 @@
   ],
   "history": [
     {
-      "id": "wn_edba9bd95e",
-      "headline": "How I helped make a documentary about the history of arcades",
-      "category": "tech",
+      "id": "wn_b77510a796",
+      "headline": "Bath to play final two Prem home games at Reading",
+      "category": "sports",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/cbrjqqtKZrg",
-      "finishedAt": "2026-12-07T17:04:30.326Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/VFMj8apJ30I",
+      "finishedAt": "2026-12-07T17:05:07.729Z"
     },
     {
       "id": "wn_0be72aa1d7",
@@ -2640,6 +2666,15 @@
       "finishedAt": "2026-12-07T16:20:42.912Z"
     },
     {
+      "id": "wn_edba9bd95e",
+      "headline": "How I helped make a documentary about the history of arcades",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/cbrjqqtKZrg",
+      "finishedAt": "2026-12-07T17:04:30.326Z"
+    },
+    {
       "id": "wn_919bf8ec4b",
       "headline": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies",
       "category": "politics",
@@ -2656,15 +2691,6 @@
       "status": "PUBLISHED",
       "youtubeUrl": "https://www.youtube.com/shorts/FIs2k7C9Fhc",
       "finishedAt": "2026-12-07T17:01:56.823Z"
-    },
-    {
-      "id": "wn_b77510a796",
-      "headline": "Bath to play final two Prem home games at Reading",
-      "category": "sports",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/7nWFKec6Yhg",
-      "finishedAt": "2026-12-07T17:02:07.209Z"
     },
     {
       "id": "wn_6c38cccb79",
