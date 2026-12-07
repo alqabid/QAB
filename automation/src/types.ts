@@ -391,6 +391,9 @@ export type NewsBeat = {
   text: string;
   visualPrompt?: string;
   bgImageSrc?: string;
+  bgVideoSrc?: string;
+  bgVideoStartFrame?: number;
+  videoCredit?: string;
   subjects?: NewsSubject[];
   highlightStat?: string;
   lowerThird?: string;

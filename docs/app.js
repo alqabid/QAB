@@ -2969,13 +2969,17 @@ function renderNewsFeed() {
                 <textarea class="news-script-in" rows="4">${escapeHtml(scriptText)}</textarea>
               </div>
               <div class="field-wrap">
+                <label>Video Reference URL (optional — auto-finds news clip if blank)</label>
+                <input type="url" class="news-video-in" value="${escapeHtml(s.videoRefUrl || "")}" placeholder="https://www.youtube.com/watch?v=... (optional)" />
+              </div>
+              <div class="field-wrap">
                 <label>Trending Hashtags</label>
                 <input type="text" class="news-tags-in" value="${escapeHtml((s.hashtags || []).join(" "))}" />
               </div>
               <button type="button" class="pill-btn pill-soft news-ai-draft-btn" style="padding:7px 12px; font-size:12px" ${
                 isDrafting ? "disabled" : ""
               }>
-                ${isDrafting ? "Writing Viral Script…" : "✨ AI Write Addictive Script"}
+                ${isDrafting ? "Writing Viral Script…" : "Write Viral Script"}
               </button>
             </div>
           </details>
@@ -3082,9 +3086,11 @@ async function handleApproveNewsStory(storyId, card) {
     const current = { ...state.newsStories[idx] };
     const editedTitle = card?.querySelector(".news-title-in")?.value?.trim();
     const editedScript = card?.querySelector(".news-script-in")?.value?.trim();
+    const editedVideoRef = card?.querySelector(".news-video-in")?.value?.trim();
     const editedTagsRaw = card?.querySelector(".news-tags-in")?.value?.trim();
 
     if (editedTitle) current.viralTitle = editedTitle;
+    if (editedVideoRef !== undefined) current.videoRefUrl = editedVideoRef;
     if (editedTagsRaw) {
       current.hashtags = editedTagsRaw
         .split(/\s+/)

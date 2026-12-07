@@ -407,7 +407,7 @@ function getYtDlpClientProfiles(targetUrl = "") {
   return profiles;
 }
 
-async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
+export async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
   try {
     const { stdout } = await runCommand(
       ytDlpCmd,

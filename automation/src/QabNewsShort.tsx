@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -209,17 +210,18 @@ const SubjectPortraitCard: React.FC<{
   height: number;
   accent: string;
   delayFrames: number;
-}> = ({ subject, width, height, accent, delayFrames }) => {
+  compact?: boolean;
+}> = ({ subject, width, height, accent, delayFrames, compact = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({
     frame: Math.max(0, frame - delayFrames),
     fps,
-    config: { damping: 15, stiffness: 200, mass: 0.75 },
+    config: { damping: 16, stiffness: 220, mass: 0.72 },
   });
   const src = resolveMedia(subject.imageSrc);
   const rim = subject.accentColor || accent;
-  const floatY = Math.sin(frame * 0.06 + delayFrames) * 5;
+  const floatY = compact ? 0 : Math.sin(frame * 0.06 + delayFrames) * 4;
   const initials = String(subject.name || "?")
     .split(/\s+/)
     .slice(0, 2)
@@ -231,15 +233,15 @@ const SubjectPortraitCard: React.FC<{
       style={{
         width,
         height,
-        borderRadius: 28,
+        borderRadius: compact ? 16 : 22,
         overflow: "hidden",
         position: "relative",
-        border: `4px solid ${rim}`,
-        boxShadow: `0 22px 50px rgba(0, 0, 0, 0.58), 0 0 36px ${rim}44`,
+        border: `${compact ? 2.5 : 3.5}px solid ${rim}`,
+        boxShadow: `0 18px 42px rgba(0, 0, 0, 0.62)`,
         backgroundColor: "#141927",
         transform: `translateY(${(
-          interpolate(enter, [0, 1], [36, 0]) + floatY
-        ).toFixed(1)}px) scale(${interpolate(enter, [0, 1], [0.9, 1]).toFixed(4)})`,
+          interpolate(enter, [0, 1], [24, 0]) + floatY
+        ).toFixed(1)}px) scale(${interpolate(enter, [0, 1], [0.92, 1]).toFixed(4)})`,
         opacity: interpolate(enter, [0, 1], [0, 1]),
       }}
     >
@@ -251,7 +253,7 @@ const SubjectPortraitCard: React.FC<{
             height: "100%",
             objectFit: "cover",
             objectPosition: "50% 18%",
-            transform: `scale(${interpolate(frame, [0, 180], [1.0, 1.06], {
+            transform: `scale(${interpolate(frame, [0, 180], [1.0, 1.05], {
               extrapolateRight: "clamp",
             }).toFixed(4)})`,
           }}
@@ -270,17 +272,17 @@ const SubjectPortraitCard: React.FC<{
         >
           <div
             style={{
-              width: 140,
-              height: 140,
+              width: compact ? 92 : 140,
+              height: compact ? 92 : 140,
               borderRadius: "50%",
               backgroundColor: rim,
               color: "#090b10",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 54,
+              fontSize: compact ? 36 : 54,
             }}
           >
             {initials || "?"}
@@ -295,39 +297,39 @@ const SubjectPortraitCard: React.FC<{
           left: 0,
           right: 0,
           bottom: 0,
-          padding: "36px 20px 18px",
+          padding: compact ? "28px 14px 12px" : "36px 20px 18px",
           background:
             "linear-gradient(180deg, rgba(6,8,14,0) 0%, rgba(6,8,14,0.88) 42%, rgba(6,8,14,0.98) 100%)",
           display: "flex",
           flexDirection: "column",
-          gap: 4,
+          gap: 3,
         }}
       >
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: 8,
+            gap: 7,
           }}
         >
           <span
             style={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
+              width: compact ? 8 : 10,
+              height: compact ? 8 : 10,
+              borderRadius: 2,
               backgroundColor: rim,
               flexShrink: 0,
             }}
           />
           <span
             style={{
-              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: width > 480 ? 32 : 25,
+              fontSize: compact ? 22 : width > 480 ? 32 : 25,
               color: "#FFFFFF",
               letterSpacing: "0.02em",
               textTransform: "uppercase",
-              lineHeight: 1.1,
+              lineHeight: 1.08,
             }}
           >
             {subject.name}
@@ -336,11 +338,11 @@ const SubjectPortraitCard: React.FC<{
         {subject.role ? (
           <div
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "'JetBrains Mono', monospace",
               fontWeight: 700,
-              fontSize: width > 480 ? 20 : 16,
+              fontSize: compact ? 13 : width > 480 ? 18 : 15,
               color: "#CBD5E1",
-              paddingLeft: 18,
+              paddingLeft: compact ? 15 : 18,
             }}
           >
             {subject.role}
@@ -363,6 +365,7 @@ const NewsBeatView: React.FC<{
   const dur = Math.max(42, Math.round(beat.durationInFrames || 90));
   const theme = CATEGORY_THEME[category] || CATEGORY_THEME.world;
   const bgSrc = resolveMedia(beat.bgImageSrc);
+  const videoSrc = resolveMedia(beat.bgVideoSrc);
   const audioSrc = resolveMedia(beat.audioSrc);
   const bgTransform = computeCameraTransform(beat.motion, frame, dur);
 
@@ -373,6 +376,7 @@ const NewsBeatView: React.FC<{
   });
 
   const subjects = (beat.subjects || []).slice(0, 2);
+  const hasVideo = Boolean(videoSrc);
   const fallbackCaptions: CaptionPage[] = beat.captions?.length
     ? beat.captions
     : [
@@ -399,9 +403,20 @@ const NewsBeatView: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#070910", overflow: "hidden" }}>
-      {/* Full-Bleed Animated Editorial Backdrop */}
+      {/* Full-Bleed Animated Footage OR Editorial Backdrop */}
       <AbsoluteFill style={{ transform: bgTransform }}>
-        {bgSrc ? (
+        {videoSrc ? (
+          <OffthreadVideo
+            src={videoSrc}
+            startFrom={Math.max(0, Math.round(beat.bgVideoStartFrame || 0))}
+            muted
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        ) : bgSrc ? (
           <Img
             src={bgSrc}
             style={{
@@ -413,7 +428,6 @@ const NewsBeatView: React.FC<{
           />
         ) : (
           <AbsoluteFill style={{ background: theme.gradient }}>
-            {/* Broadcast grid texture */}
             <AbsoluteFill
               style={{
                 backgroundImage:
@@ -425,94 +439,171 @@ const NewsBeatView: React.FC<{
         )}
       </AbsoluteFill>
 
-      {/* Atmospheric Broadcast Vignette */}
+      {/* Atmospheric Broadcast Scrim keeping footage crisp in the middle & legible top/bottom */}
       <AbsoluteFill
         style={{
-          background:
-            "linear-gradient(180deg, rgba(7,9,16,0.72) 0%, rgba(7,9,16,0.12) 28%, rgba(7,9,16,0.22) 64%, rgba(7,9,16,0.92) 100%)",
+          background: hasVideo
+            ? "linear-gradient(180deg, rgba(7,9,16,0.82) 0%, rgba(7,9,16,0.10) 24%, rgba(7,9,16,0.12) 60%, rgba(7,9,16,0.94) 100%)"
+            : "linear-gradient(180deg, rgba(7,9,16,0.72) 0%, rgba(7,9,16,0.12) 28%, rgba(7,9,16,0.22) 64%, rgba(7,9,16,0.92) 100%)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Named Subject Spotlight Area */}
-      <div
-        style={{
-          position: "absolute",
-          top: 255,
-          left: 56,
-          right: 56,
-          height: 810,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 28,
-          zIndex: 15,
-        }}
-      >
-        {subjects.length >= 2 ? (
-          <>
+      {/* Video Reference Credit Watermark */}
+      {hasVideo && beat.videoCredit ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 194,
+            left: 52,
+            zIndex: 25,
+            padding: "5px 12px",
+            borderRadius: 6,
+            backgroundColor: "rgba(9, 12, 18, 0.78)",
+            border: "1px solid rgba(255,255,255,0.16)",
+            fontFamily: "'JetBrains Mono', monospace",
+            fontWeight: 700,
+            fontSize: 16,
+            letterSpacing: "0.05em",
+            textTransform: "uppercase",
+            color: "#CBD5E1",
+          }}
+        >
+          FOOTAGE · {beat.videoCredit}
+        </div>
+      ) : null}
+
+      {/* Named Subject Portrait Layer: PiP inset strip when live footage plays, center hero otherwise */}
+      {hasVideo ? (
+        subjects.length >= 2 ? (
+          <div
+            style={{
+              position: "absolute",
+              top: 245,
+              left: 52,
+              right: 52,
+              display: "flex",
+              justifyContent: "center",
+              gap: 20,
+              zIndex: 18,
+            }}
+          >
             <SubjectPortraitCard
               subject={subjects[0]}
-              width={450}
-              height={580}
+              width={320}
+              height={375}
               accent={theme.primary}
               delayFrames={0}
+              compact
             />
             <SubjectPortraitCard
               subject={subjects[1]}
-              width={450}
-              height={580}
+              width={320}
+              height={375}
               accent={theme.accent}
-              delayFrames={5}
+              delayFrames={4}
+              compact
             />
-          </>
+          </div>
         ) : subjects.length === 1 ? (
-          <SubjectPortraitCard
-            subject={subjects[0]}
-            width={580}
-            height={690}
-            accent={theme.primary}
-            delayFrames={0}
-          />
-        ) : (
           <div
             style={{
-              width: "100%",
-              maxWidth: 920,
-              padding: "44px 38px",
-              borderRadius: 28,
-              backgroundColor: "rgba(10, 14, 24, 0.84)",
-              border: `3px solid ${theme.primary}`,
-              boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
+              position: "absolute",
+              top: 245,
+              right: 52,
+              zIndex: 18,
             }}
           >
-            <div
-              style={{
-                fontFamily: "'Montserrat', sans-serif",
-                fontWeight: 900,
-                fontSize: 22,
-                color: theme.accent,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: 14,
-              }}
-            >
-              {beat.lowerThird || `${theme.label} · ${sourceName || "BREAKING"}`}
-            </div>
-            <div
-              style={{
-                fontFamily: "'Montserrat', 'Inter', sans-serif",
-                fontWeight: 900,
-                fontSize: 48,
-                lineHeight: 1.18,
-                color: "#FFFFFF",
-              }}
-            >
-              {headline}
-            </div>
+            <SubjectPortraitCard
+              subject={subjects[0]}
+              width={340}
+              height={405}
+              accent={theme.primary}
+              delayFrames={0}
+              compact
+            />
           </div>
-        )}
-      </div>
+        ) : null
+      ) : (
+        <div
+          style={{
+            position: "absolute",
+            top: 255,
+            left: 56,
+            right: 56,
+            height: 810,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 28,
+            zIndex: 15,
+          }}
+        >
+          {subjects.length >= 2 ? (
+            <>
+              <SubjectPortraitCard
+                subject={subjects[0]}
+                width={450}
+                height={580}
+                accent={theme.primary}
+                delayFrames={0}
+              />
+              <SubjectPortraitCard
+                subject={subjects[1]}
+                width={450}
+                height={580}
+                accent={theme.accent}
+                delayFrames={5}
+              />
+            </>
+          ) : subjects.length === 1 ? (
+            <SubjectPortraitCard
+              subject={subjects[0]}
+              width={580}
+              height={690}
+              accent={theme.primary}
+              delayFrames={0}
+            />
+          ) : (
+            <div
+              style={{
+                width: "100%",
+                maxWidth: 920,
+                padding: "44px 38px",
+                borderRadius: 18,
+                backgroundColor: "rgba(10, 14, 24, 0.86)",
+                border: `2.5px solid ${theme.primary}`,
+                boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontWeight: 700,
+                  fontSize: 20,
+                  color: theme.accent,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  marginBottom: 14,
+                }}
+              >
+                {beat.lowerThird || `${theme.label} · ${sourceName || "BREAKING"}`}
+              </div>
+              <div
+                style={{
+                  fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+                  fontWeight: 900,
+                  fontSize: 46,
+                  lineHeight: 1.18,
+                  color: "#FFFFFF",
+                }}
+              >
+                {headline}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Key Fact / Highlight Stat Pill */}
       {beat.highlightStat || beat.lowerThird ? (
@@ -699,22 +790,22 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              padding: "9px 18px",
-              borderRadius: 999,
-              backgroundColor: theme.primary,
+              padding: "8px 16px",
+              borderRadius: 6,
+              backgroundColor: "#E03A22",
               color: "#FFFFFF",
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 22,
+              fontSize: 21,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
-              boxShadow: `0 6px 20px ${theme.primary}66`,
+              boxShadow: `0 6px 20px rgba(224, 58, 34, 0.45)`,
             }}
           >
             <span
               style={{
-                width: 10,
-                height: 10,
+                width: 9,
+                height: 9,
                 borderRadius: "50%",
                 backgroundColor: "#FFFFFF",
                 opacity: dotOpacity,
@@ -725,14 +816,14 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
 
           <div
             style={{
-              padding: "9px 18px",
-              borderRadius: 999,
-              backgroundColor: "rgba(9, 12, 20, 0.82)",
+              padding: "8px 16px",
+              borderRadius: 6,
+              backgroundColor: "rgba(9, 12, 20, 0.86)",
               border: `2px solid ${theme.accent}`,
               color: theme.accent,
-              fontFamily: "'Montserrat', sans-serif",
-              fontWeight: 900,
-              fontSize: 21,
+              fontFamily: "'JetBrains Mono', monospace",
+              fontWeight: 700,
+              fontSize: 20,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
             }}
@@ -743,14 +834,14 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
 
         <div
           style={{
-            padding: "8px 16px",
-            borderRadius: 999,
-            backgroundColor: "rgba(9, 12, 20, 0.78)",
-            border: "1px solid rgba(255,255,255,0.2)",
+            padding: "8px 14px",
+            borderRadius: 6,
+            backgroundColor: "rgba(9, 12, 20, 0.82)",
+            border: "1px solid rgba(255,255,255,0.18)",
             color: "#E2E8F0",
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'JetBrains Mono', monospace",
             fontWeight: 700,
-            fontSize: 19,
+            fontSize: 17,
           }}
         >
           {sourceName}

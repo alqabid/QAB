@@ -21,7 +21,8 @@ import {
   enrichCaptionWordEmphasis,
   normalizeNewsCategory,
 } from "./lib/viral-meta.mjs";
-import { transcribeClip } from "./transcribe.mjs";
+import { ensureH264Compatible, transcribeClip } from "./transcribe.mjs";
+import { downloadClipToPath, queryYtDlpPlaylist } from "./scout.mjs";
 import { buildCaptionPages } from "./direct.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
@@ -638,6 +639,106 @@ function buildDemoNewsStory() {
   };
 }
 
+async function fetchNewsReferenceVideo({ story, workDir, projectId, isDemo }) {
+  const refRaw = path.join(workDir, "ref-raw.mp4");
+  const refFinal = path.join(workDir, "ref-footage.mp4");
+
+  if (isDemo) {
+    // Synthesize a genuine 18s 30fps moving testsrc2 graded reference video for local demo testing
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-f",
+      "lavfi",
+      "-i",
+      "testsrc2=size=1280x720:rate=30:duration=18",
+      "-vf",
+      "eq=brightness=-0.10:saturation=0.85,gblur=sigma=1.2",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "22",
+      "-pix_fmt",
+      "yuv420p",
+      refFinal,
+    ]);
+    if (fs.existsSync(refFinal)) {
+      const info = await probeMedia(refFinal);
+      return {
+        filePath: refFinal,
+        filename: "ref-footage.mp4",
+        relPath: `work/${projectId}/ref-footage.mp4`,
+        durationSec: info.durationSec || 18,
+        credit: "Global Sports Feed",
+      };
+    }
+    return null;
+  }
+
+  try {
+    let targetUrl = String(story.videoRefUrl || "").trim();
+    let totalDur = 0;
+    let credit = story.sourceName || "News Footage";
+
+    if (!targetUrl) {
+      const primaryEnt = story.subjects?.[0]?.name || "";
+      const headWords = String(story.headline || "")
+        .replace(/[^\w\s-]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 6)
+        .join(" ");
+      const searchQ = `ytsearch5:${primaryEnt ? `${primaryEnt} ` : ""}${headWords} news clip`.trim();
+      const results = await queryYtDlpPlaylist(searchQ, 5);
+      const best = results.find(
+        (r) =>
+          (r?.webpage_url || r?.url || r?.id) &&
+          !r?.is_live &&
+          (typeof r?.duration !== "number" || (r.duration >= 14 && r.duration <= 900))
+      );
+      if (best) {
+        targetUrl =
+          best.webpage_url ||
+          best.url ||
+          (best.id ? `https://www.youtube.com/watch?v=${best.id}` : "");
+        totalDur = Number(best.duration || 0);
+        credit = String(best.uploader || best.channel || credit).slice(0, 34);
+      }
+    }
+
+    if (!targetUrl) return null;
+
+    const startSec = totalDur > 40 ? 6 : 2;
+    const endSec = totalDur > 0 ? Math.min(totalDur, startSec + 26) : startSec + 26;
+    await downloadClipToPath(
+      {
+        sourceType: "url",
+        sourceUrl: targetUrl,
+        sectionStartSec: startSec,
+        sectionEndSec: endSec,
+        totalDurationSec: totalDur || 60,
+      },
+      refRaw
+    );
+    if (!fs.existsSync(refRaw)) return null;
+    const compatPath = await ensureH264Compatible(refRaw, refFinal);
+    const info = await probeMedia(compatPath);
+    if (!info.hasVideo || (info.durationSec || 0) < 3) return null;
+    return {
+      filePath: compatPath,
+      filename: "ref-footage.mp4",
+      relPath: `work/${projectId}/ref-footage.mp4`,
+      durationSec: info.durationSec || 18,
+      credit,
+    };
+  } catch (err) {
+    console.warn(`[WORLD-NEWS] Optional reference video fetch skipped: ${err.message}`);
+    return null;
+  }
+}
+
 export async function publishWorldNews({ newsId = "", isDemo = false, isDry = false } = {}) {
   const db = readJsonSafe(NEWS_QUEUE_PATH, { updatedAt: "", stories: [] });
   let story = null;
@@ -724,6 +825,15 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
     }
   }
 
+  // Fetch or synthesize real moving news reference video footage so beats aren't static slides
+  const refVideo = await fetchNewsReferenceVideo({ story, workDir, projectId, isDemo });
+  if (refVideo?.filePath) {
+    mediaFiles[refVideo.filename] = refVideo.filePath;
+    console.log(
+      `[WORLD-NEWS] Reference video ready (${refVideo.durationSec.toFixed(1)}s, credit="${refVideo.credit}").`
+    );
+  }
+
   const extraEntityWords = [
     ...(story.subjects || []).map((s) => s.name),
     ...(story.headline || "").split(/\s+/).filter((w) => w.length >= 5),
@@ -799,11 +909,26 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
       accentColor: i % 2 === 0 ? catMeta.primary : catMeta.accent,
     }));
 
+    const beatDurationFrames = Math.max(48, Math.round(durSec * FPS));
+    let bgVideoSrc;
+    let bgVideoStartFrame = 0;
+    let videoCredit = "";
+    if (refVideo?.relPath) {
+      bgVideoSrc = refVideo.relPath;
+      videoCredit = refVideo.credit || "";
+      const refTotalFrames = Math.max(beatDurationFrames + 15, Math.floor((refVideo.durationSec || 15) * FPS));
+      const maxStart = Math.max(0, refTotalFrames - beatDurationFrames - 6);
+      bgVideoStartFrame = maxStart > 0 ? Math.min(maxStart, Math.round(i * 4.2 * FPS) % maxStart) : 0;
+    }
+
     renderedBeats.push({
       id: b.id || beatKey,
       text,
       visualPrompt: b.visualPrompt,
       bgImageSrc: bgRel,
+      bgVideoSrc,
+      bgVideoStartFrame,
+      videoCredit,
       subjects: mappedSubjects,
       highlightStat: b.highlightStat || "",
       lowerThird: b.lowerThird || "",
@@ -811,7 +936,7 @@ export async function publishWorldNews({ newsId = "", isDemo = false, isDry = fa
       transition: i === rawBeats.length - 1 ? "none" : b.transition || "slide",
       transitionFrames: 10,
       sfx: b.sfx || (i === 0 ? "boom" : "whoosh"),
-      durationInFrames: Math.max(48, Math.round(durSec * FPS)),
+      durationInFrames: beatDurationFrames,
       audioSrc: audioRel,
       captions,
     });
