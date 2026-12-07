@@ -1,17 +1,17 @@
 {
-  "state": "healing",
+  "state": "needs_user_action",
   "action": "publish-news",
   "proposalId": "prop_mxdizber_65bc",
   "runNumber": 181,
   "runId": 47899132922,
   "attempt": 1,
   "maxAttempts": 2,
-  "category": "diagnosing",
+  "category": "external_api",
   "errorSummary": "Error: News story \"wn_f50fc50912\" not found in _queue/news.json.",
-  "diagnosis": "Attempt 1/2: Inspecting stack trace and preparing an automatic fix…",
+  "diagnosis": "The publishing pipeline failed because the specific news story ID 'wn_f50fc50912' could not be located in the active queue database (`_queue/news.json`), indicating the story was either already processed, expired, or cleaned up by a concurrent task.",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "Ensure the news queue is populated with active stories and avoid running concurrent publish jobs against the same `news.json` queue state.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-07T19:11:15.874Z"
+  "updatedAt": "2026-12-07T19:11:24.971Z"
 }
