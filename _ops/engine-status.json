@@ -1,9 +1,9 @@
 {
   "state": "healthy",
   "action": "publish-proposal",
-  "proposalId": "prop_mxcxf4vf_37e9",
-  "runNumber": 116,
-  "runId": 47776448482,
+  "proposalId": "prop_mxcxf3ol_780e",
+  "runNumber": 115,
+  "runId": 47776428268,
   "attempt": 0,
   "maxAttempts": 2,
   "category": "",
@@ -13,5 +13,5 @@
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-07T08:10:50.696Z"
+  "updatedAt": "2026-12-07T08:13:52.414Z"
 }
