@@ -408,33 +408,55 @@ function getYtDlpClientProfiles(targetUrl = "") {
 }
 
 export async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
-  try {
-    const { stdout } = await runCommand(
-      ytDlpCmd,
-      [
-        ...getYtDlpBaseArgs(targetQueryOrUrl),
-        "--flat-playlist",
-        "--dump-json",
-        "--playlist-end",
-        String(limit),
-        targetQueryOrUrl,
-      ],
-      { capture: true }
-    );
-    return stdout
-      .split(/\r?\n/)
-      .filter(Boolean)
-      .map((line) => {
-        try {
-          return JSON.parse(line);
-        } catch {
-          return null;
-        }
-      })
-      .filter(Boolean);
-  } catch {
-    return [];
+  const target = String(targetQueryOrUrl || "").trim();
+  if (!target || !commandExists(ytDlpCmd)) return [];
+
+  const isYtSearchOrUrl = /^ytsearch\d*:/i.test(target) || /youtube\.com|youtu\.be/i.test(target);
+  const profiles = [];
+  if (isYtSearchOrUrl) {
+    profiles.push({ label: "cookieless", args: getYtDlpCommonArgs() });
+    for (const p of getYtDlpClientProfiles(target)) {
+      if (p.label !== "default-cookieless") profiles.push(p);
+    }
+  } else {
+    profiles.push({ label: "default", args: getYtDlpBaseArgs(target) });
   }
+
+  let lastErr = null;
+  for (const profile of profiles) {
+    try {
+      const { stdout } = await runCommand(
+        ytDlpCmd,
+        [
+          ...profile.args,
+          "--flat-playlist",
+          "--dump-json",
+          "--playlist-end",
+          String(limit),
+          target,
+        ],
+        { capture: true }
+      );
+      const parsed = stdout
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((line) => {
+          try {
+            return JSON.parse(line);
+          } catch {
+            return null;
+          }
+        })
+        .filter(Boolean);
+      if (parsed.length > 0) return parsed;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (lastErr) {
+    console.warn(`[SCOUT] queryYtDlpPlaylist failed for "${target.slice(0, 60)}": ${lastErr.message}`);
+  }
+  return [];
 }
 
 async function scoutKickForStreamer(streamerRow, seenTracker) {
@@ -1395,6 +1417,106 @@ export async function downloadClipToPath(candidate, destMp4Path) {
   }
 
   throw lastErr || new Error(`yt-dlp download failed for ${candidate.sourceUrl}`);
+}
+
+export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
+  if (!commandExists(ytDlpCmd)) {
+    throw new Error(`yt-dlp not found (${ytDlpCmd})`);
+  }
+
+  const url = String(sourceUrl || "").trim();
+  if (!url) throw new Error("Missing sourceUrl");
+
+  const startSec = Math.max(0, Math.floor(Number(opts.startSec ?? 2)));
+  const endSec = Math.max(startSec + 4, Math.ceil(Number(opts.endSec ?? startSec + 20)));
+  const totalDurationSec = Number(opts.totalDurationSec ?? 60);
+  const useImpersonate = Boolean(opts.useImpersonate);
+
+  const isYt = /youtube\.com|youtu\.be/i.test(url);
+  const profiles = [];
+  if (isYt) {
+    const ytProfiles = getYtDlpClientProfiles(url);
+    const cookielessFirst = ytProfiles.find((p) => p.label === "default-cookieless");
+    if (cookielessFirst) profiles.push(cookielessFirst);
+    for (const p of ytProfiles) {
+      if (p.label !== "default-cookieless") profiles.push(p);
+    }
+  } else {
+    if (useImpersonate) {
+      profiles.push({
+        label: "impersonate-chrome",
+        args: [...getYtDlpCommonArgs(), "--impersonate", "chrome"],
+      });
+    }
+    profiles.push({ label: "default", args: getYtDlpBaseArgs(url) });
+  }
+
+  const fmtSelector =
+    "bestvideo[height<=720][vcodec^=avc1]/bestvideo[height<=720][ext=mp4]/best[height<=720][ext=mp4]/bestvideo[height<=720]/best[height<=720]/best";
+
+  let lastErr = null;
+  for (const profile of profiles) {
+    const baseArgs = [...profile.args, "-f", fmtSelector, "--no-playlist"];
+    const fullTemp = `${destMp4Path}.full.mp4`;
+    try {
+      try {
+        await runCommand(ytDlpCmd, [
+          ...baseArgs,
+          "--download-sections",
+          `*${startSec}-${endSec}`,
+          "-o",
+          destMp4Path,
+          url,
+        ]);
+        if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 25_000) {
+          return destMp4Path;
+        }
+      } catch (secErr) {
+        if (totalDurationSec > 360) {
+          throw new Error(`section download failed (${totalDurationSec}s): ${secErr.message}`);
+        }
+        console.warn(`[NEWS-VID] Section fallback (${profile.label}): trimming locally...`);
+      }
+
+      if (totalDurationSec <= 360) {
+        await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, url]);
+        await runCommand(ffmpegPath, [
+          "-y",
+          "-ss",
+          String(startSec),
+          "-t",
+          String(Math.max(8, endSec - startSec)),
+          "-i",
+          fullTemp,
+          "-an",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "20",
+          destMp4Path,
+        ]);
+        if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
+        if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 25_000) {
+          return destMp4Path;
+        }
+      }
+      throw new Error("Downloaded clip missing or too small");
+    } catch (err) {
+      lastErr = err;
+      for (const p of [destMp4Path, fullTemp]) {
+        if (fs.existsSync(p)) {
+          try {
+            fs.unlinkSync(p);
+          } catch {}
+        }
+      }
+      console.warn(`[NEWS-VID] Profile "${profile.label}" failed: ${err.message}`);
+    }
+  }
+
+  throw lastErr || new Error(`yt-dlp news video download failed for ${url}`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

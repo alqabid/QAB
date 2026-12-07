@@ -33,6 +33,137 @@ function normalizeCsvProjectId(line) {
   return (idx === -1 ? trimmed : trimmed.slice(0, idx)).trim();
 }
 
+const NEWS_STOPWORDS = new Set([
+  "says", "said", "after", "over", "with", "from", "into", "that", "this", "will", "have",
+  "been", "amid", "news", "report", "reports", "update", "live", "watch", "breaking",
+  "could", "would", "should", "about", "their", "there", "they", "what", "when", "where",
+  "which", "while", "more", "than", "then", "also", "just", "most", "some", "against",
+  "during", "first", "latest", "story", "video",
+]);
+
+export function extractNewsTokens(headline = "") {
+  return String(headline || "")
+    .toLowerCase()
+    .replace(/['’]s\b/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 4 && !NEWS_STOPWORDS.has(w));
+}
+
+export function isSimilarNewsHeadline(a = "", b = "") {
+  const normA = String(a || "").toLowerCase().trim();
+  const normB = String(b || "").toLowerCase().trim();
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+  const setA = new Set(extractNewsTokens(normA));
+  const setB = new Set(extractNewsTokens(normB));
+  if (setA.size === 0 || setB.size === 0) return false;
+  let shared = 0;
+  for (const tok of setA) if (setB.has(tok)) shared++;
+  const jaccard = shared / Math.max(1, setA.size + setB.size - shared);
+  const minSize = Math.min(setA.size, setB.size);
+  return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
+}
+
+export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, processedClips = []) {
+  const historyMap = new Map();
+  const archiveStatuses = new Set(["PUBLISHED", "RENDERED", "DISMISSED"]);
+
+  for (const src of [localNews, remoteNews, baseNews]) {
+    for (const h of Array.isArray(src?.history) ? src.history : []) {
+      if (h?.id && !historyMap.has(h.id)) {
+        historyMap.set(h.id, h);
+      }
+    }
+    for (const s of Array.isArray(src?.stories) ? src.stories : []) {
+      if (s?.id && archiveStatuses.has(String(s.status || "").toUpperCase())) {
+        if (!historyMap.has(s.id)) {
+          historyMap.set(s.id, {
+            id: s.id,
+            headline: s.headline || "",
+            category: s.category || "world",
+            status: s.status,
+            youtubeUrl: s.youtubeUrl || "",
+            finishedAt: s.updatedAt || new Date().toISOString(),
+          });
+        }
+      }
+    }
+  }
+
+  for (const pc of Array.isArray(processedClips) ? processedClips : []) {
+    const cid = String(pc?.clipId || "");
+    if (!cid.startsWith("worldnews:")) continue;
+    const wnId = cid.slice("worldnews:".length);
+    if (wnId && !historyMap.has(wnId)) {
+      historyMap.set(wnId, {
+        id: wnId,
+        headline: pc.title || "",
+        category: "world",
+        status: "PUBLISHED",
+        youtubeUrl: pc.youtubeUrl || "",
+        finishedAt: pc.processedAt || new Date().toISOString(),
+      });
+    }
+  }
+
+  const baseStories = Array.isArray(baseNews?.stories) ? baseNews.stories : [];
+  const localStories = Array.isArray(localNews?.stories) ? localNews.stories : [];
+  const remoteStories = Array.isArray(remoteNews?.stories) ? remoteNews.stories : [];
+
+  const baseMap = new Map(baseStories.filter((s) => s?.id).map((s) => [s.id, s]));
+  const localMap = new Map(localStories.filter((s) => s?.id).map((s) => [s.id, s]));
+  const remoteMap = new Map(remoteStories.filter((s) => s?.id).map((s) => [s.id, s]));
+
+  // Detect stories intentionally removed locally during this run
+  const removedLocallyIds = new Set();
+  for (const [id, bItem] of baseMap.entries()) {
+    if (!localMap.has(id) && String(bItem?.status || "PENDING").toUpperCase() === "PENDING") {
+      removedLocallyIds.add(id);
+    }
+  }
+
+  const historyHeadlines = Array.from(historyMap.values())
+    .map((h) => h.headline)
+    .filter(Boolean);
+
+  const candidates = [];
+  for (const s of localStories) {
+    if (!s?.id || historyMap.has(s.id)) continue;
+    const rem = remoteMap.get(s.id);
+    if (rem && String(rem.status || "").toUpperCase() === "APPROVED" && String(s.status || "").toUpperCase() === "PENDING") {
+      candidates.push(rem);
+    } else {
+      candidates.push(s);
+    }
+  }
+  for (const r of remoteStories) {
+    if (!r?.id || historyMap.has(r.id) || localMap.has(r.id)) continue;
+    if (removedLocallyIds.has(r.id) && String(r.status || "PENDING").toUpperCase() === "PENDING") {
+      continue;
+    }
+    candidates.push(r);
+  }
+
+  const activeStories = [];
+  const seenIds = new Set();
+  for (const st of candidates) {
+    if (!st?.id || seenIds.has(st.id) || historyMap.has(st.id)) continue;
+    if (archiveStatuses.has(String(st.status || "").toUpperCase())) continue;
+    if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, st.headline))) continue;
+    if (activeStories.some((kept) => isSimilarNewsHeadline(kept.headline, st.headline))) continue;
+    seenIds.add(st.id);
+    activeStories.push(st);
+    if (activeStories.length >= 45) break;
+  }
+
+  return {
+    updatedAt: new Date().toISOString(),
+    stories: activeStories,
+    history: Array.from(historyMap.values()).slice(0, 500),
+  };
+}
+
 export function mergeProposals(base = [], local = [], remote = []) {
   const baseArr = Array.isArray(base) ? base : [];
   const localArr = Array.isArray(local) ? local : [];
@@ -232,30 +363,27 @@ async function syncStateMain() {
           `${JSON.stringify(mergeProposals(baseProposals, localProposals, remoteProposals), null, 2)}\n`
         );
 
-        const remoteNews = safeJsonParse(readWorkspaceFile("_queue/news.json"), { stories: [] });
-        const baseNews = safeJsonParse(baseSnap["_queue/news.json"], { stories: [] });
-        const localNews = safeJsonParse(localSnap["_queue/news.json"], { stories: [] });
-        const mergedNewsStories = mergeProposals(
-          baseNews?.stories || [],
-          localNews?.stories || [],
-          remoteNews?.stories || []
+        const remoteClips = safeJsonParse(readWorkspaceFile("_ops/processed-clips.json"), []);
+        const localClips = safeJsonParse(localSnap["_ops/processed-clips.json"], []);
+        const mergedProcessedClips = mergeProcessedClips(localClips, remoteClips);
+        writeWorkspaceFile(
+          "_ops/processed-clips.json",
+          `${JSON.stringify(mergedProcessedClips, null, 2)}\n`
         );
+
+        const remoteNews = safeJsonParse(readWorkspaceFile("_queue/news.json"), { stories: [], history: [] });
+        const baseNews = safeJsonParse(baseSnap["_queue/news.json"], { stories: [], history: [] });
+        const localNews = safeJsonParse(localSnap["_queue/news.json"], { stories: [], history: [] });
+        const mergedNewsDb = mergeNewsDb(baseNews, localNews, remoteNews, mergedProcessedClips);
         writeWorkspaceFile(
           "_queue/news.json",
-          `${JSON.stringify({ updatedAt: new Date().toISOString(), stories: mergedNewsStories.slice(0, 45) }, null, 2)}\n`
+          `${JSON.stringify(mergedNewsDb, null, 2)}\n`
         );
 
         const remoteCsv = readWorkspaceFile("_ops/content-calendar.csv");
         writeWorkspaceFile(
           "_ops/content-calendar.csv",
           mergeCalendarCsv(localSnap["_ops/content-calendar.csv"], remoteCsv)
-        );
-
-        const remoteClips = safeJsonParse(readWorkspaceFile("_ops/processed-clips.json"), []);
-        const localClips = safeJsonParse(localSnap["_ops/processed-clips.json"], []);
-        writeWorkspaceFile(
-          "_ops/processed-clips.json",
-          `${JSON.stringify(mergeProcessedClips(localClips, remoteClips), null, 2)}\n`
         );
 
         const remoteStatus = safeJsonParse(readWorkspaceFile("_ops/engine-status.json"), null);

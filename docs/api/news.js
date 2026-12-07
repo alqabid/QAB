@@ -64,7 +64,19 @@ const STOP_ENTITIES = new Set([
   "Thursday", "Friday", "Saturday", "Sunday", "Google News", "BBC News", "BBC Sport",
   "Reuters", "Associated Press", "ESPN", "CNN", "Euro", "Dollar", "Pound", "Champions",
   "Premier", "League", "World Cup", "United States", "United Kingdom", "Breaking News",
-  "Sky News", "Fox News", "The Guardian", "Daily Mail", "New York",
+  "Sky News", "Fox News", "The Guardian", "Daily Mail", "New York", "Behind", "Page Six",
+  "Al Jazeera", "ANI News", "NBC News", "Ars Technica", "TrueAchievements", "TradingView",
+  "Newsday", "Deccan Herald",
+]);
+
+const EDGE_ENTITY_STOPWORDS = new Set([
+  "the", "see", "can", "for", "right", "you", "how", "why", "behind", "after", "before",
+  "amid", "over", "under", "new", "news", "post", "herald", "times", "journal", "six",
+  "sport", "sports", "ap", "bbc", "reuters", "al", "jazeera", "ani", "nbc", "cnn", "espn",
+  "sky", "ars", "technica", "trueachievements", "tradingview", "newsday", "press", "play",
+  "watch", "live", "read", "more", "here", "what", "who", "where", "when", "will", "says",
+  "said", "tells", "with", "from", "into", "about", "tries", "save", "his", "her", "free",
+  "mother", "woman", "london", "deccan", "global", "invest", "page",
 ]);
 
 const TOPIC_STOPWORDS = new Set([
@@ -105,13 +117,17 @@ function isSimilarHeadline(a = "", b = "") {
   return jaccard >= 0.5 || (minSize <= 5 && shared >= 3);
 }
 
-function sanitizeNewsBeats(rawBeats = [], headline = "") {
+function sanitizeNewsBeats(rawBeats = [], headline = "", sourceName = "") {
   const kept = [];
   const prevSets = [];
+  const cleanSrc = String(sourceName || "").toLowerCase().trim();
   for (const raw of Array.isArray(rawBeats) ? rawBeats : []) {
     let txt = String(raw?.text || "").replace(/\s+/g, " ").trim();
     txt = txt.replace(BANNED_OPENING_RE, "").trim();
     if (!txt) continue;
+    const normTxt = txt.toLowerCase().replace(/[.!?]+$/, "").trim();
+    if (cleanSrc && normTxt === cleanSrc) continue;
+    if (txt.split(/\s+/).filter(Boolean).length < 4) continue;
     txt = txt.charAt(0).toUpperCase() + txt.slice(1);
     const tokSet = new Set(extractTopicTokens(txt));
     const dup = prevSets.some((prev) => {
@@ -182,7 +198,7 @@ function parseRssXml(xml, feedName, category) {
     if (!rawTitle || rawTitle.length < 14) continue;
     const link = decodeHtml(extractXmlTag(block, "link"));
     const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
-    const summary = decodeHtml(extractXmlTag(block, "description")).slice(0, 280);
+    const rawDesc = extractXmlTag(block, "description");
     const explicitSource = decodeHtml(extractXmlTag(block, "source"));
     const heroImageUrl = extractRssImage(block);
 
@@ -193,6 +209,18 @@ function parseRssXml(xml, feedName, category) {
       headline = rawTitle.slice(0, dashIdx).trim();
       if (!explicitSource) sourceName = rawTitle.slice(dashIdx + 3).trim();
     }
+
+    const isGoogleLinkSoup =
+      /<ol|<li|news\.google\.com\/rss\/articles|&nbsp;<font/i.test(rawDesc);
+    const decodedDesc = isGoogleLinkSoup ? "" : decodeHtml(rawDesc).slice(0, 280);
+    const cleanSummary =
+      !decodedDesc ||
+      decodedDesc.length < 28 ||
+      decodedDesc.toLowerCase() === sourceName.toLowerCase() ||
+      decodedDesc.toLowerCase() === `${sourceName.toLowerCase()} see`
+        ? ""
+        : decodedDesc;
+
     const ts = pubDate ? Date.parse(pubDate) : NaN;
     items.push({
       category,
@@ -201,7 +229,7 @@ function parseRssXml(xml, feedName, category) {
       sourceUrl: link,
       pubDate,
       pubTimestamp: Number.isNaN(ts) ? Date.now() : ts,
-      summary: summary || headline,
+      summary: cleanSummary,
       heroImageUrl,
     });
   }
@@ -215,6 +243,10 @@ function extractEntities(text = "") {
   for (const m of clean.matchAll(/\b([A-Z][a-zA-Z0-9-]{1,16}(?:\s+(?:de|van|von|al-|El|Mc|O')?[A-Z][a-zA-Z0-9-]{1,16}){1,2})\b/g)) {
     const name = m[1].trim();
     if (STOP_ENTITIES.has(name) || seen.has(name.toLowerCase())) continue;
+    const words = name.split(/\s+/);
+    const first = words[0]?.toLowerCase() || "";
+    const last = words[words.length - 1]?.toLowerCase() || "";
+    if (EDGE_ENTITY_STOPWORDS.has(first) || EDGE_ENTITY_STOPWORDS.has(last)) continue;
     seen.add(name.toLowerCase());
     out.push(name);
   }
@@ -250,7 +282,7 @@ async function resolveWikiPortrait(name) {
     const sum = await pRes.json();
     const desc = String(sum.description || "");
     if (
-      /\b(currency|banknote|calendar year|day of the week|disambiguation|month of the year|unit of)\b/i.test(
+      /\b(newspaper|news agency|television network|website|magazine|publication|broadcasting|currency|banknote|calendar year|day of the week|disambiguation|month of the year|unit of)\b/i.test(
         desc
       )
     ) {
@@ -454,7 +486,10 @@ export async function GET(request) {
     // Resolve Wikipedia portraits cleanly in parallel for named entities across picks
     const stories = await Promise.all(
       picks.map(async (item) => {
-        const entities = extractEntities(`${item.headline} ${item.summary}`);
+        let entities = extractEntities(item.headline);
+        if (entities.length === 0 && item.summary) {
+          entities = extractEntities(item.summary);
+        }
         const portraits = (await Promise.all(entities.slice(0, 2).map((n) => resolveWikiPortrait(n)))).filter(
           Boolean
         );
@@ -503,7 +538,7 @@ export async function GET(request) {
           subjects: portraits,
           hashtags,
           youtubeDescription: `${cleanHead}\n\nReported via ${item.sourceName}.\n\n${hashtags.join(" ")}`,
-          beats: sanitizeNewsBeats(rawBeats, cleanHead),
+          beats: sanitizeNewsBeats(rawBeats, cleanHead, item.sourceName),
           status: "PENDING",
           youtubeUrl: "",
         };
@@ -586,7 +621,7 @@ Named People In Story: ${subjects.map((s) => `${s.name}${s.role ? ` (${s.role})`
         sfx: i === 0 ? "boom" : "none",
       };
     });
-    const mappedBeats = sanitizeNewsBeats(rawBeats, headline);
+    const mappedBeats = sanitizeNewsBeats(rawBeats, headline, story.sourceName);
     const videoQueries = Array.isArray(d.videoQueries)
       ? d.videoQueries.map((q) => String(q || "").trim()).filter(Boolean).slice(0, 3)
       : [];

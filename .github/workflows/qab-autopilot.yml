@@ -148,18 +148,18 @@ jobs:
         uses: actions/cache@v4
         with:
           path: automation/.venv
-          key: venv-py312-ytdlp-edgetts-ai-v4-${{ runner.os }}
+          key: venv-py312-ytdlp-edgetts-ai-v5-${{ runner.os }}
 
       - name: Setup Python venv (yt-dlp + edge-tts + open-source AI)
         if: steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip
-          automation/.venv/bin/pip install yt-dlp edge-tts
+          automation/.venv/bin/pip install yt-dlp edge-tts curl_cffi
           automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow huggingface_hub gradio_client || true
 
       - name: Refresh yt-dlp to latest version
-        run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp || true
+        run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp curl_cffi || true
 
       - name: Cache whisper.cpp & model
         uses: actions/cache@v4

@@ -1,876 +1,6 @@
 {
-  "updatedAt": "2026-12-07T14:51:39.383Z",
+  "updatedAt": "2026-12-07T14:52:57.376Z",
   "stories": [
-    {
-      "id": "wn_591d65a43d",
-      "category": "world",
-      "headline": "The Ultimate Timeless Wedding? Couples Can Marry at Stonehenge Next Year",
-      "hookHeadline": "STONEHENGE TO HOST FIRST WEDDINGS IN 5,000 YEARS",
-      "viralTitle": "Couples Can Now Get Married Inside Stonehenge #shorts",
-      "summary": "Couples will be allowed to hold wedding ceremonies inside the prehistoric Stonehenge stone circle starting in 2027.",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdGlrTU0yWlUtVXZONG1WSTNTWmRaOHpvRDRWV1RRUy1CRnJxWU5HNHllRTRtYjgtRnhkb09LVnZpQ0ZlcTRFM2ZNMFFFa1ZGOWFVcmFHUHhleS1jMFgxa2ZVdTZQOTBMVG1HZXA1bkFoeU5mc3BmNXY4Wm51SEo3cg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:14:32 GMT",
-      "createdAt": "2026-12-07T14:49:29.612Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "The Ultimate Timeless",
-          "canonicalTitle": "Timeless (Prince album)",
-          "role": "2026 posthumous compilation album by Prince",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Couples Can Marry",
-          "canonicalTitle": "LGBTQ rights in Alaska",
-          "role": "",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_USA_AK.svg/330px-Map_of_USA_AK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Stonehenge Next Year",
-          "canonicalTitle": "Stonehenge",
-          "role": "Prehistoric monument in England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Stonehenge",
-        "#Weddings",
-        "#UKNews",
-        "#WorldNews",
-        "#History",
-        "#Archaeology",
-        "#EnglishHeritage",
-        "#WeddingVenues",
-        "#BreakingNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "The Ultimate Timeless",
-        "Couples Can Marry",
-        "Stonehenge Next Year",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "TheUltimateTimeless",
-        "CouplesCanMarry",
-        "StonehengeNextYear",
-        "UltimateTimeless",
-        "Stonehenge"
-      ],
-      "youtubeDescription": "The Ultimate Timeless Wedding? Couples Can Marry at Stonehenge Next Year\nCouples will be allowed to hold wedding ceremonies inside the prehistoric Stonehenge stone circle starting in 2027.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#Stonehenge #Weddings #UKNews #WorldNews #History #Archaeology #EnglishHeritage #WeddingVenues #BreakingNews #shorts #viral #trending",
-      "videoQueries": [
-        "Stonehenge drone footage high quality",
-        "Stonehenge stone circle English Heritage",
-        "Stonehenge tourist monument England"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Couples will soon be permitted to marry directly inside the prehistoric stone circle at Stonehenge.",
-          "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "The Ultimate Timeless",
-              "role": "2026 posthumous compilation album by Prince",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Cinematic aerial drone shot of the iconic Stonehenge stone circle in Wiltshire, England under bright daylight.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Custodians of the ancient monument announced official wedding ceremonies will begin in 2027.",
-          "layout": "split",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Couples Can Marry",
-              "role": "",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_USA_AK.svg/330px-Map_of_USA_AK.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up cinematic detail shot of the massive ancient megaliths and stone arches at Stonehenge.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The decision marks the first time in 5,000 years that couples can wed among the monoliths.",
-          "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Stonehenge Next Year",
-              "role": "Prehistoric monument in England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide landscape shot of Stonehenge at golden hour sunrise with sunlight streaming between the standing stones.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Reservations will open next year with strict limits on guest capacity to protect the historic site.",
-          "layout": "split",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "The Ultimate Timeless",
-              "role": "2026 posthumous compilation album by Prince",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Princetimeless.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Ground-level slow panning shot looking up at the ancient stones against a dramatic sky.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_66949faa75",
-      "category": "sports",
-      "headline": "England to host Nations League finals if they beat Norway",
-      "hookHeadline": "ENGLAND TO HOST NATIONS LEAGUE FINALS?",
-      "viralTitle": "England set to host Nations League finals if they beat Norway in March #shorts",
-      "summary": "England will host next summer's Nations League finals if they defeat Norway in their March quarter-final.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c6y801rvn7l1o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 14:26:13 GMT",
-      "createdAt": "2026-12-07T14:49:57.123Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c4be/live/78830210-f216-11f1-aa37-a9310bdd8731.jpg",
-      "subjects": [
-        {
-          "name": "Nations League",
-          "canonicalTitle": "UEFA Nations League",
-          "role": "European football competition",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Norway England",
-          "canonicalTitle": "Norway national football team",
-          "role": "Men's association football team",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/Norway_national_football_team_logo.svg/330px-Norway_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#England",
-        "#NationsLeague",
-        "#ThreeLions",
-        "#Norway",
-        "#Football",
-        "#UEFANationsLeague",
-        "#SportsNews",
-        "#BBCSport",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Nations League",
-        "Norway England",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NationsLeague",
-        "NorwayEngland",
-        "England",
-        "Norway",
-        "ThreeLions",
-        "Football"
-      ],
-      "youtubeDescription": "England to host Nations League finals if they beat Norway\nEngland will host next summer's Nations League finals if they defeat Norway in their March quarter-final.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#England #NationsLeague #ThreeLions #Norway #Football #UEFANationsLeague #SportsNews #BBCSport #shorts #viral #trending #sportsnews",
-      "videoQueries": [
-        "England football team training",
-        "Norway national football team",
-        "UEFA Nations League trophy"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "England has been selected to host next summer's Nations League finals.",
-          "layout": "full",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Nations League",
-              "role": "European football competition",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Broadcast footage of the England national football team training on the pitch with tournament graphics.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "However, hosting rights hinge entirely on defeating Norway in their quarter-final.",
-          "layout": "split",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Norway England",
-              "role": "Men's association football team",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6c/Norway_national_football_team_logo.svg/330px-Norway_national_football_team_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split-screen visual featuring action shots of England and Norway players during international fixtures.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The decisive quarter-final fixture against Norway will take place in March.",
-          "layout": "full",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Nations League",
-              "role": "European football competition",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/330px-UEFA_Nations_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide dynamic shot of a packed English stadium with tournament match date graphics overlay.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_34c0905ae2",
-      "category": "entertainment",
-      "headline": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
-      "hookHeadline": "LOST GRAM PARSONS TAPES FOUND AFTER FIFTY YEARS",
-      "viralTitle": "Long-Lost Gram Parsons Tapes Discovered After 50 Years! #shorts",
-      "summary": "Long-lost audio tapes belonging to pioneering singer-songwriter Gram Parsons have been recovered after five decades.",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeDN6R21ydUNEOWpJVEVxY0xMX093RTNzM3UwS2ZnY0toa0stYXhvVU1SM1ZVcU81UVhwTVRaaXlOc0VNZ1A1cHFYWWJkU29DeS0yeS1zVmV5UHdoRmk5VnpKRzFldWp1Njh3YTVmZDVMeDhRWFljckV4bTJBUGNhY1JlUnBlbnZBNHhacm0zZHdmdkk?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:09:08 GMT",
-      "createdAt": "2026-12-07T14:50:03.964Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "After Five Decades",
-          "canonicalTitle": "Joe Bonsall",
-          "role": "American singer (1948–2024)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Gram Parsons Lost",
-          "canonicalTitle": "Gram Parsons",
-          "role": "American singer-songwriter (1946–1973)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Tapes Found Their",
-          "canonicalTitle": "The Creep Tapes",
-          "role": "2024 American horror television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GramParsons",
-        "#MusicHistory",
-        "#ClassicCountry",
-        "#LostTapes",
-        "#MusicNews",
-        "#RockHistory",
-        "#Vinyl",
-        "#NewYorkTimes",
-        "#EntertainmentNews",
-        "#Acoustic",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "After Five Decades",
-        "Gram Parsons Lost",
-        "Tapes Found Their",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "AfterFiveDecades",
-        "GramParsonsLost",
-        "TapesFoundTheir",
-        "AfterFive",
-        "GramParsons",
-        "MusicHistory"
-      ],
-      "youtubeDescription": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home\nLong-lost audio tapes belonging to pioneering singer-songwriter Gram Parsons have been recovered after five decades.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#GramParsons #MusicHistory #ClassicCountry #LostTapes #MusicNews #RockHistory #Vinyl #NewYorkTimes #EntertainmentNews #Acoustic #shorts #viral",
-      "videoQueries": [
-        "Gram Parsons archive footage performance",
-        "Gram Parsons documentary interview vintage",
-        "After Five Decades interview speech news"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Long-lost recordings by late singer-songwriter Gram Parsons have finally been recovered after five decades.",
-          "layout": "full",
-          "speakerName": "Gram Parsons",
-          "speakerRole": "American singer-songwriter",
-          "subjects": [
-            {
-              "name": "After Five Decades",
-              "role": "American singer (1948–2024)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Joe_Bonsall_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Archival photo of Gram Parsons performing live in the early 1970s.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The New York Times confirmed the incredible discovery of the historic audio reels missing for fifty years.",
-          "layout": "split",
-          "speakerName": "The New York Times",
-          "speakerRole": "News Publication",
-          "subjects": [
-            {
-              "name": "Gram Parsons Lost",
-              "role": "American singer-songwriter (1946–1973)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "New York Times digital article headline showcasing the lost tapes discovery.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Music historians are now working to preserve the legendary artist's newly found sonic pieces.",
-          "layout": "full",
-          "speakerName": "Music Historians",
-          "speakerRole": "Archival Specialists",
-          "subjects": [
-            {
-              "name": "Tapes Found Their",
-              "role": "2024 American horror television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Vintage audio reel-to-reel tape machine spinning in a studio setting.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d4e403bff0",
-      "category": "politics",
-      "headline": "Coke Studio Pak's Tajdar-e-Haram at Telangana govt summit triggers Muslims, Hindu outfits",
-      "hookHeadline": "COKE STUDIO ANTHEM TRIGGERS OUTRAGE",
-      "viralTitle": "Coke Studio Anthem Sparks Outrage at Telangana Summit #shorts",
-      "summary": "The playing of Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit has triggered backlash from both Muslim and Hindu groups.",
-      "sourceName": "India Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNYlo2M3BXNENBWncweFJmZ3JxbzJrVFNGaXlTR2ltUE5TeDB0Z1pXZGZqVkpWTlRzWVlmT0stM1VwS3hkRVdYMVQ0QVdjTXBwWkdYTjlyNDlhbFludUlEd3pHSFpfWUY3bFBGVVB4SlVGbTNpWmRQaXZsRkstRm1lNG44b1IyUk43WEdlcktDdUg1alFFd01DdnFWUXM1cjB5cWVPa3NhNTVaVzJ1OE5OSFVUVE9wR0VJRUpiVGlVRUh1OS1udk1yaDI5cVdoN0IyRk1GSl9PRERzUjA0eGlhRWFFend4UjF6cWN4d3BURXFhYjZfSmdVdDVJcUpZcGFOZmpxWjNmM2hTQmowdXZGR1g2MNIBmAJBVV95cUxNTVFUbFUtZWp3S29VWXNDQ3U1cS1IdkpFbV9ubFJ2dXJhSzFNNmxVd2E0OTg1VXZ5OVVld1ZlRTBsRURNU2JxQ01pWnBxcnlwTDRCSEoxTTBaVElvdWlnUTJhWXZtemFLV3U4NkFlRXRUaWVrUVhPTUNzWmtJLXo4bF9fb3d4Z3N1M1ZmZVN2cDZYYWtOT2FsdnREUVJrQnF3SmpzbkZYQXpKOWMzZEQtWFo5M3RnNFJpUXZXUEdFUmRMNldMRHpYYnZmSVgxU1JTSVlJQUg2REVocHBBelBGMnFSLTQtVG9qODFVZl84OGJaS0YxVFUwVkZLbHFBWUV4YllqQkJRdUJIcUlrR29aTGxmQkJhdElW?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:41:14 GMT",
-      "createdAt": "2026-12-07T14:50:12.122Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Coke Studio Pak",
-          "canonicalTitle": "Faisal Kapadia",
-          "role": "Pakistani musician",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "India Today",
-          "canonicalTitle": "India Today",
-          "role": "Indian news magazine",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d0/India_Today_January_2026_edition.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#CokeStudio",
-        "#TajdareHaram",
-        "#IndiaNews",
-        "#Politics",
-        "#Controversy",
-        "#NewsShorts",
-        "#QAB",
-        "#IndiaToday",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Coke Studio Pak",
-        "India Today",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "CokeStudioPak",
-        "IndiaToday",
-        "CokeStudio",
-        "Tajdar",
-        "Telangana",
-        "TajdareHaram",
-        "IndiaNews"
-      ],
-      "youtubeDescription": "Coke Studio Pak's Tajdar-e-Haram at Telangana govt summit triggers Muslims, Hindu outfits\nThe playing of Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit has triggered backlash from both Muslim and Hindu groups.\nReported via India Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #CokeStudio #TajdareHaram #IndiaNews #Politics #Controversy #NewsShorts #QAB #IndiaToday #shorts #viral #trending",
-      "videoQueries": [
-        "Telangana government summit event hall",
-        "Coke Studio Pakistan Tajdar e Haram live",
-        "India Today news studio broadcast"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Playing Coke Studio Pakistan's Tajdar-e-Haram at a Telangana government summit sparked immediate outrage from religious outfits.",
-          "layout": "full",
-          "speakerName": "News Desk",
-          "speakerRole": "QAB Anchor",
-          "subjects": [
-            {
-              "name": "Coke Studio Pak",
-              "role": "Pakistani musician",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News broadcast graphic showing the Telangana government summit venue with text overlay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Both Muslim organizations and Hindu groups condemned the selection of the Pakistani musical track at the official state event.",
-          "layout": "split",
-          "speakerName": "News Desk",
-          "speakerRole": "QAB Anchor",
-          "subjects": [
-            {
-              "name": "Coke Studio Pak",
-              "role": "Pakistani musician",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "India Today news report screen grab detailing the protest reactions.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "The controversy has intensified political pressure on the state administration to issue a formal explanation for the programming choice.",
-          "layout": "full",
-          "speakerName": "News Desk",
-          "speakerRole": "QAB Anchor",
-          "subjects": [
-            {
-              "name": "Coke Studio Pak",
-              "role": "Pakistani musician",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Faisal_Kapadia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen graphic showing political symbols and reaction headlines.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_35934fc517",
-      "category": "tech",
-      "headline": "As New Fortnite Skins Slammed With AI Accusations, Tim Sweeney Says Tough Sh*t",
-      "hookHeadline": "FORTNITE SKINS HIT WITH AI ACCUSATIONS",
-      "viralTitle": "Fortnite CEO Tim Sweeney Responds To AI Skin Backlash #shorts",
-      "summary": "Epic Games CEO Tim Sweeney dismissed player backlash after new Fortnite skins were heavily accused of using generative AI.",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ0lDYXpDbUdkWXNQYmc5Yk1CZURjR1hvOGNYOG43bDBLeTFCckloNzF5ZXNKbVQ0ZnpXU19SWEtsWXhVOXp2RGFrbW16bWw1T0Y4VjFkdVI0dWEtUDVpU2NhbE9oWklhRlBrMEdDNTZBT0hHNUpEd1pMRFVfczhQRkVmN1VJellmT1RjcFFsczQ3ZFQ4UjVFazdqYw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:33:05 GMT",
-      "createdAt": "2026-12-07T14:50:14.779Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Skins Slammed With",
-          "canonicalTitle": "Skins (British TV series)",
-          "role": "British teen drama series (2007–2013)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Fortnite",
-        "#TimSweeney",
-        "#EpicGames",
-        "#GamingNews",
-        "#ArtificialIntelligence",
-        "#TechNews",
-        "#GamerBacklash",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Skins Slammed With",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "SkinsSlammedWith",
-        "FortniteSkins",
-        "SlammedWith",
-        "Accusations",
-        "Fortnite",
-        "TimSweeney",
-        "EpicGames"
-      ],
-      "youtubeDescription": "As New Fortnite Skins Slammed With AI Accusations, Tim Sweeney Says Tough Sh*t\nEpic Games CEO Tim Sweeney dismissed player backlash after new Fortnite skins were heavily accused of using generative AI.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Fortnite #TimSweeney #EpicGames #GamingNews #ArtificialIntelligence #TechNews #GamerBacklash #QAB #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Tim Sweeney Epic Games interview",
-        "Fortnite new skins gameplay",
-        "Epic Games headquarters press conference"
-      ],
-      "beats": [
-        {
-          "id": "beat_1",
-          "text": "Epic Games CEO Tim Sweeney dismissed fierce player backlash after new Fortnite skins faced heavy AI accusations.",
-          "layout": "full",
-          "speakerName": "Tim Sweeney",
-          "speakerRole": "CEO, Epic Games",
-          "subjects": [
-            {
-              "name": "Skins Slammed With",
-              "role": "British teen drama series (2007–2013)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of Tim Sweeney speaking at a gaming conference with Epic Games branding.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat_2",
-          "text": "Outraged gamers roasted the designs online, claiming the artwork looks straight out of tools like Gemini and Claude.",
-          "layout": "split",
-          "speakerName": "Skins Slammed With",
-          "speakerRole": "British teen drama series (2007–2013)",
-          "subjects": [
-            {
-              "name": "Skins Slammed With",
-              "role": "British teen drama series (2007–2013)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Screen recording of social media posts and side-by-side comparisons of the disputed Fortnite skins.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat_3",
-          "text": "Sweeney doubled down on the controversy with a blunt response, ignoring community demands to pull the content.",
-          "layout": "full",
-          "speakerName": "Tim Sweeney",
-          "speakerRole": "CEO, Epic Games",
-          "subjects": [
-            {
-              "name": "Skins Slammed With",
-              "role": "British teen drama series (2007–2013)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Skins.svg/500px-Skins.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Epic Games developer workspace showing 3D character models and game design software.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f921731c33",
-      "category": "world",
-      "headline": "New 23-hour-a-day Wall Street trading kicks off",
-      "hookHeadline": "WALL STREET LAUNCHES 23-HOUR TRADING",
-      "viralTitle": "Wall Street Launches 23-Hour Trading Day #shorts",
-      "summary": "Investors in key Asian financial hubs can now trade US shares during their own working day following the launch of 23-hour Wall Street trading.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 11:56:44 GMT",
-      "createdAt": "2026-12-07T14:50:24.706Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7dff/live/17848fb0-f1ee-11f1-8a6a-99a06e0f920d.png",
-      "subjects": [
-        {
-          "name": "Wall Street",
-          "canonicalTitle": "Wall Street",
-          "role": "Street in Manhattan, New York",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Investors",
-          "canonicalTitle": "Investor",
-          "role": "Person who allocates capital with the expectat",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#WallStreet",
-        "#StockMarket",
-        "#Trading",
-        "#Finance",
-        "#WorldNews",
-        "#USStocks",
-        "#AsiaFinance",
-        "#BusinessNews",
-        "#Economy",
-        "#Investment",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Wall Street",
-        "Investors",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "WallStreet",
-        "fyp",
-        "news",
-        "StockMarket",
-        "Trading",
-        "Finance"
-      ],
-      "youtubeDescription": "New 23-hour-a-day Wall Street trading kicks off\nInvestors in key Asian financial hubs can now trade US shares during their own working day following the launch of 23-hour Wall Street trading.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#WallStreet #StockMarket #Trading #Finance #WorldNews #USStocks #AsiaFinance #BusinessNews #Economy #Investment #shorts #viral",
-      "videoQueries": [
-        "Wall Street trading floor New York stock exchange",
-        "New York Stock Exchange bell ringing",
-        "Asian financial hub trading floor Hong Kong Tokyo"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Wall Street has officially launched a new twenty-three-hour trading day for investors.",
-          "layout": "full",
-          "speakerName": "News Desk",
-          "speakerRole": "Broadcast Anchor",
-          "subjects": [
-            {
-              "name": "Wall Street",
-              "role": "Street in Manhattan, New York",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Exterior shot of the New York Stock Exchange building with bustling financial district traffic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Investors in key Asian financial hubs can now more easily trade US shares.",
-          "layout": "split",
-          "speakerName": "News Desk",
-          "speakerRole": "Broadcast Anchor",
-          "subjects": [
-            {
-              "name": "Investors",
-              "role": "Person who allocates capital with the expectat",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Traders working at computer terminals in a modern Asian financial market office.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "The major shift allows market participants to execute trades during their own local working day.",
-          "layout": "full",
-          "speakerName": "News Desk",
-          "speakerRole": "Broadcast Anchor",
-          "subjects": [
-            {
-              "name": "Wall Street",
-              "role": "Street in Manhattan, New York",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/3840px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Investors",
-              "role": "Person who allocates capital with the expectat",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Assorted_United_States_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of stock market charts and digital trading data moving rapidly on screen.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_68c13db561",
-      "category": "entertainment",
-      "headline": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation",
-      "hookHeadline": "RUBY ROSE REACTS AFTER MAJOR UPDATE IN KATY PERRY SEXUAL",
-      "viralTitle": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation #shorts",
-      "summary": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation Page Six See more headlines & perspectives on Google News",
-      "sourceName": "Page Six",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMEtUMHUtRTlQNFNEcHJITmhoQWNNU1JMS1JkcjhKUG5hZ2FyTXdFTEdmN1d3cmhIWFdTdUxPSGpOUl9hVV9rdFlJamVhNUFGQXdvOEFMTGs5cVRhWnpBR3dnT2pFWW9WbHdnOWV2azFBYzNKeGRTMnhtcFVtX0NSNW12RlE3Y0c2NXlodUhzTEhlMjg1UHhsUGRVbk1hd0lRbEpOQ0sxcG1zUE5KZERva1JUWWFXclNjN3JFUUxTeUtmN28?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:35:00 GMT",
-      "createdAt": "2026-12-07T14:20:47.346Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ruby_Rose_at_the_GQ_Men_Of_The_Year_Awards_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Ruby Rose",
-          "canonicalTitle": "Ruby Rose",
-          "role": "Australian actress and model (born 1986)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ruby_Rose_at_the_GQ_Men_Of_The_Year_Awards_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Katy Perry",
-          "canonicalTitle": "Katy Perry",
-          "role": "American singer (born 1984)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Katy_Perry_2026_Tribeca_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Page Six See",
-          "canonicalTitle": "Page Six",
-          "role": "Gossip column of the New York Post",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/Page_Six_2024_issue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#RubyRose",
-        "#KatyPerry",
-        "#PageSixSee",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "RubyRose",
-        "KatyPerry",
-        "PageSixSee",
-        "fyp"
-      ],
-      "youtubeDescription": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation\n\nRuby Rose reacts after major update in Katy Perry sexual assault investigation Page Six See more headlines & perspectives on Google News\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #RubyRose #KatyPerry #PageSixSee #fyp",
-      "videoQueries": [
-        "Ruby Rose interview speech news",
-        "Ruby Rose reacts after major news clip",
-        "Katy Perry news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation.",
-          "layout": "full",
-          "speakerName": "Ruby Rose",
-          "speakerRole": "Australian actress and model (born 1986)",
-          "subjects": [
-            {
-              "name": "Ruby Rose",
-              "role": "Australian actress and model (born 1986)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ruby_Rose_at_the_GQ_Men_Of_The_Year_Awards_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News broadcast footage for Ruby Rose reacts after major update in Katy Perry sexual assault investigation",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T14:45:39.243Z"
-    },
     {
       "id": "wn_787fd72161",
       "category": "tech",
@@ -883,20 +13,7 @@
       "pubDate": "Mon, 07 Dec 2026 11:53:45 GMT",
       "createdAt": "2026-12-07T14:21:38.758Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1d/Can_This_Love_Be_Translated%3F_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "TrueAchievements You Can",
-          "canonicalTitle": "Can This Love Be Translated?",
-          "role": "2026 South Korean television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1d/Can_This_Love_Be_Translated%3F_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "For Free Right",
-          "canonicalTitle": "Freedom of speech",
-          "role": "Right to communicate one's opinions and ideas",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Eleanor_Roosevelt_UDHR_%2827758131387%29.jpg/3840px-Eleanor_Roosevelt_UDHR_%2827758131387%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#AttackOnTitan",
         "#AOT3",
@@ -944,8 +61,8 @@
           "id": 1,
           "text": "Xbox achievements for Attack on Titan 3 have officially surfaced online featuring unusual Gamerscore point values.",
           "layout": "full",
-          "speakerName": "QAB Newsroom",
-          "speakerRole": "Tech & Gaming Desk",
+          "speakerName": "",
+          "speakerRole": "TrueAchievements",
           "subjects": [
             {
               "name": "TrueAchievements You Can",
@@ -961,8 +78,8 @@
           "id": 2,
           "text": "Gaming outlet TrueAchievements confirmed the list, clarifying this December return is a video game, not Season 5.",
           "layout": "split",
-          "speakerName": "QAB Newsroom",
-          "speakerRole": "Tech & Gaming Desk",
+          "speakerName": "",
+          "speakerRole": "TrueAchievements",
           "subjects": [
             {
               "name": "For Free Right",
@@ -978,8 +95,8 @@
           "id": 3,
           "text": "A free playable trial is currently available for fans ahead of the official launch date countdown.",
           "layout": "full",
-          "speakerName": "QAB Newsroom",
-          "speakerRole": "Tech & Gaming Desk",
+          "speakerName": "",
+          "speakerRole": "TrueAchievements",
           "subjects": [
             {
               "name": "TrueAchievements You Can",
@@ -1009,18 +126,6 @@
       "createdAt": "2026-12-07T14:20:30.466Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kalvakuntla_Taraka_Rama_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
-        {
-          "name": "Invest Telangana Global",
-          "canonicalTitle": "K. T. Rama Rao",
-          "role": "Indian politician",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kalvakuntla_Taraka_Rama_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Deccan Herald",
-          "canonicalTitle": "Deccan Herald",
-          "role": "Indian English-language daily newspaper",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d7/Deccan_Herald_logo.svg/500px-Deccan_Herald_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
         {
           "name": "Summit",
           "canonicalTitle": "Summit",
@@ -1072,8 +177,8 @@
           "id": "beat-1",
           "text": "Invest Telangana Global Summit kickstarts as state unveils 13 new industrial policies.",
           "layout": "full",
-          "speakerName": "Invest Telangana Global",
-          "speakerRole": "Indian politician",
+          "speakerName": "Summit",
+          "speakerRole": "Point on a surface with a higher elevation tha",
           "subjects": [
             {
               "name": "Invest Telangana Global",
@@ -1103,12 +208,6 @@
       "createdAt": "2026-12-07T14:20:36.186Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_of_5_Canada_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
-        {
-          "name": "Reuters See",
-          "canonicalTitle": "Reuters",
-          "role": "International news agency",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_of_5_Canada_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
         {
           "name": "Bollore",
           "canonicalTitle": "Bolloré",
@@ -1160,15 +259,9 @@
           "id": "beat-1",
           "text": "French billionaire Bollore slapped as he arrives at corruption trial.",
           "layout": "full",
-          "speakerName": "Reuters See",
-          "speakerRole": "International news agency",
-          "subjects": [
-            {
-              "name": "Reuters See",
-              "role": "International news agency",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_of_5_Canada_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "speakerName": "Bollore",
+          "speakerRole": "French conglomerate",
+          "subjects": [],
           "visualPrompt": "News broadcast footage for French billionaire Bollore slapped as he arrives at corruption trial",
           "transition": "none",
           "sfx": "boom"
@@ -1190,26 +283,7 @@
       "pubDate": "Mon, 07 Dec 2026 13:26:00 GMT",
       "createdAt": "2026-12-07T14:17:09.325Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "New York Post",
-          "canonicalTitle": "New York Post",
-          "role": "American conservative newspaper",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Newsday Mother",
-          "canonicalTitle": "Tina Dupuy",
-          "role": "American political journalist",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Tina_Dupuy_Zucotti.JPG/1920px-Tina_Dupuy_Zucotti.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "TradingView Woman",
-          "canonicalTitle": "Women in Christianity",
-          "role": "",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Albrecht_D%C3%BCrer%2C_Adam_and_Eve%2C_1504%2C_Engraving.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#WorldNews",
         "#BreakingNews",
@@ -1257,15 +331,9 @@
           "id": 1,
           "text": "A convicted murderer escaped a Belgian prison after swapping clothes with her fifteen-year-old daughter during a visit.",
           "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "World News Presenter",
-          "subjects": [
-            {
-              "name": "New York Post",
-              "role": "American conservative newspaper",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/New_York_Post_Cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
+          "speakerName": "",
+          "speakerRole": "New York Post",
+          "subjects": [],
           "visualPrompt": "Graphic overlay of Belgian correctional facility with breaking news banner",
           "transition": "none",
           "sfx": "boom"
@@ -1274,8 +342,8 @@
           "id": 2,
           "text": "Prison staff discovered the swap after finding the teenage daughter remaining inside the inmate's cell.",
           "layout": "split",
-          "speakerName": "News Anchor",
-          "speakerRole": "World News Presenter",
+          "speakerName": "",
+          "speakerRole": "New York Post",
           "subjects": [
             {
               "name": "Newsday Mother",
@@ -1291,8 +359,8 @@
           "id": 3,
           "text": "Law enforcement authorities launched an immediate search operation across Belgium to locate the escaped mother.",
           "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "World News Presenter",
+          "speakerName": "",
+          "speakerRole": "New York Post",
           "subjects": [
             {
               "name": "TradingView Woman",
@@ -1321,26 +389,7 @@
       "pubDate": "Mon, 07 Dec 2026 14:10:48 GMT",
       "createdAt": "2026-12-07T14:17:20.583Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79c2/live/d7496520-f246-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [
-        {
-          "name": "Moses Jolly",
-          "canonicalTitle": "Guido Vianello",
-          "role": "Italian boxer (born 1994)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Vianello.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Tyson Fury",
-          "canonicalTitle": "Tyson Fury",
-          "role": "British boxer (born 1988)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Tyson_Fury_at_Place_Bell%2C_Laval_Quebec%2C_Canada_-_Dec_16_2017_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Anthony Joshua",
-          "canonicalTitle": "Anthony Joshua",
-          "role": "British boxer (born 1989)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#MosesJolly",
         "#Boxing",
@@ -1388,8 +437,8 @@
           "id": 1,
           "text": "Welsh heavyweight Moses Jolly lands the biggest fight of his career on the Fury versus Joshua card.",
           "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Correspondent",
+          "speakerName": "",
+          "speakerRole": "BBC Sport",
           "subjects": [
             {
               "name": "Moses Jolly",
@@ -1410,8 +459,8 @@
           "id": 2,
           "text": "The heavyweight contender is driving to become the first-ever world heavyweight champion from Wales.",
           "layout": "split",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Correspondent",
+          "speakerName": "",
+          "speakerRole": "BBC Sport",
           "subjects": [
             {
               "name": "Moses Jolly",
@@ -1427,8 +476,8 @@
           "id": 3,
           "text": "A high-stakes performance on this blockbuster bill brings him directly into global title conversation.",
           "layout": "full",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Correspondent",
+          "speakerName": "",
+          "speakerRole": "BBC Sport",
           "subjects": [
             {
               "name": "Moses Jolly",
@@ -1444,270 +493,6 @@
       "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2a42a6ec7c",
-      "category": "entertainment",
-      "headline": "It's been a long wait, but here's the Beyond the Spider-Verse trailer",
-      "hookHeadline": "BEYOND THE SPIDER-VERSE TRAILER RELEASED",
-      "viralTitle": "Beyond the Spider-Verse Trailer Teases Final Chapter #shorts",
-      "summary": "The first trailer for Spider-Man: Beyond the Spider-Verse has been released, teasing an emotional conclusion as Miles Morales attempts to save his father.",
-      "sourceName": "Ars Technica",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbzZHNF91MGRtZlZVcFpJalNSRHdZOE5TaEZSSExDUS1QYWQtbUVyeHpFT0l2ZVVSQ1Nqb3paWWZOUkd6Y2t4T3N0WVBMTWpYVl9aZWg0NWxIYm5LZ2cyOG1UUWVja3ZUNU9aTG5hUXQtMW1oVWFxczVqaXl5MXIxOGRJeTIxcFRiN0tLTHJna1Fta1Ywc2c2bHU3QnJyb1VPZDZjY09wTldsQlU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:18:49 GMT",
-      "createdAt": "2026-12-07T14:17:59.434Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8f/Ars_Technica_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Ars Technica",
-          "canonicalTitle": "Ars Technica",
-          "role": "Technology news website owned by Condé Nast",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8f/Ars_Technica_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Miles Morales Tries",
-          "canonicalTitle": "Miles Morales",
-          "role": "Marvel Comics superhero",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8e/Spider-Man_%28Miles_Morales%29_character_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Save His Father",
-          "canonicalTitle": "Inigo Montoya",
-          "role": "Fictional character",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/49/Inigo_Montoya.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#SpiderMan",
-        "#BeyondTheSpiderVerse",
-        "#MilesMorales",
-        "#SpiderVerse",
-        "#MovieNews",
-        "#Trailer",
-        "#Marvel",
-        "#Animation",
-        "#EntertainmentNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Ars Technica",
-        "Miles Morales Tries",
-        "Save His Father",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "ArsTechnica",
-        "MilesMoralesTries",
-        "SaveHisFather",
-        "Beyond",
-        "SpiderMan",
-        "BeyondTheSpiderVerse"
-      ],
-      "youtubeDescription": "It's been a long wait, but here's the Beyond the Spider-Verse trailer\nThe first trailer for Spider-Man: Beyond the Spider-Verse has been released, teasing an emotional conclusion as Miles Morales attempts to save his father.\nReported via Ars Technica.\nFollow @qabid1 for fast daily world news.\n#SpiderMan #BeyondTheSpiderVerse #MilesMorales #SpiderVerse #MovieNews #Trailer #Marvel #Animation #EntertainmentNews #shorts #viral #trending",
-      "videoQueries": [
-        "Spider-Man Beyond the Spider-Verse trailer",
-        "Miles Morales Spider-Verse trailer",
-        "Ars Technica interview speech news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The first official trailer for Spider-Man: Beyond the Spider-Verse has finally been released.",
-          "layout": "full",
-          "speakerName": "QAB News",
-          "speakerRole": "Entertainment Desk",
-          "subjects": [
-            {
-              "name": "Ars Technica",
-              "role": "Technology news website owned by Condé Nast",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8f/Ars_Technica_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Full-screen high-energy graphic showing the title card and official branding for Beyond the Spider-Verse.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The preview showcases Miles Morales attempting to save his father in the animated trilogy's final chapter.",
-          "layout": "split",
-          "speakerName": "QAB News",
-          "speakerRole": "Entertainment Desk",
-          "subjects": [
-            {
-              "name": "Miles Morales Tries",
-              "role": "Marvel Comics superhero",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8e/Spider-Man_%28Miles_Morales%29_character_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split-screen featuring superhero action footage of Miles Morales alongside dramatic narrative text.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Reports highlight an emotional climax concluding the saga after a long wait for fans worldwide.",
-          "layout": "full",
-          "speakerName": "QAB News",
-          "speakerRole": "Entertainment Desk",
-          "subjects": [
-            {
-              "name": "Save His Father",
-              "role": "Fictional character",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/49/Inigo_Montoya.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Cinematic animated montage showcasing emotional character close-ups and dramatic scenes from the franchise.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2ec848c88e",
-      "category": "politics",
-      "headline": "Tribal talent goes global: District Collectors discuss importance of innovation in marketing local products at Invest Telangana Global Summit 2026",
-      "hookHeadline": "TRIBAL PRODUCTS GO GLOBAL",
-      "viralTitle": "Telangana Pushes Tribal Artisans to Global Markets at 2026 Summit #shorts",
-      "summary": "District Collectors at the Invest Telangana Global Summit 2026 outlined innovative marketing strategies to take local tribal products to international buyers.",
-      "sourceName": "ANI News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswJBVV95cUxONHJkSm9IakU2clNXeTE3NF9KMlRDMTlWWm5MRXprR0JCaHJVRVJ2U01OR3drX2RhT3paNFhndnpiZ0JrTV90RTlJdF8yTkZfTmtmWG5MY2J1UnNsNXUwV0lyaXVyMWtDeUszMTEzS244U3J2SHZCUFNHZURNdjl2M0xLb0duUW1RdnZPTGNMSW1zaE44S1FvZ3o4SUNSTHFzWDlwS1ZVNXJiM09Ec3NwUTcwbS1YNXJBNXVnTWxZcmhOQUNMbGIzWHlUZ0FOc1E0TTBfWTFxNFlabnRwclkzV2NmakR2MldIa0ZPeFAydUJreG8tVVRRZmhGaURzWmVCVGQ5LVNXdFYtdHRSZVo0OC1YcE1ORHJKNUxYX2swalhvanRXemxIRzZyVWZhVHFBM1o4?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:59:00 GMT",
-      "createdAt": "2026-12-07T14:18:22.391Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "District Collectors",
-          "canonicalTitle": "District magistrate",
-          "role": "Executive head of an Indian district",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Invest Telangana Global",
-          "canonicalTitle": "K. T. Rama Rao",
-          "role": "Indian politician",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kalvakuntla_Taraka_Rama_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "ANI News",
-          "canonicalTitle": "Asian News International",
-          "role": "Indian news agency",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Logo_Asian_News_International.svg/500px-Logo_Asian_News_International.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#InvestTelangana",
-        "#TribalArtisans",
-        "#IndiaTrade",
-        "#GlobalMarkets",
-        "#DistrictCollectors",
-        "#IndianInnovation",
-        "#LocalToGlobal",
-        "#EconomyNews",
-        "#RuralDevelopment",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Telangana",
-        "InvestTelangana",
-        "TribalArtisans",
-        "IndiaTrade",
-        "GlobalMarkets",
-        "DistrictCollectors",
-        "IndianInnovation",
-        "LocalToGlobal",
-        "EconomyNews",
-        "RuralDevelopment",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Tribal talent goes global: District Collectors discuss importance of innovation in marketing local products at Invest Telangana Global Summit 2026\n\nDistrict Collectors at the Invest Telangana Global Summit 2026 outlined innovative marketing strategies to take local tribal products to international buyers.\n\n#Telangana #InvestTelangana #TribalArtisans #IndiaTrade #GlobalMarkets #DistrictCollectors #IndianInnovation #LocalToGlobal #EconomyNews #RuralDevelopment #shorts #viral",
-      "videoQueries": [
-        "Invest Telangana Global Summit 2026",
-        "Telangana tribal products exhibition",
-        "District Collectors Telangana conference"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "District Collectors at the Invest Telangana Summit 2026 unveiled plans to launch indigenous tribal products into global markets.",
-          "layout": "full",
-          "speakerName": "QAB Reporter",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "District Collectors",
-              "role": "Executive head of an Indian district",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Invest Telangana Global",
-              "role": "Indian politician",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kalvakuntla_Taraka_Rama_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "District Collectors addressing delegates at the Invest Telangana Global Summit stage surrounded by branding banners",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "Officials emphasized digital branding and innovative supply chains to connect remote artisans directly with international buyers.",
-          "layout": "split",
-          "speakerName": "District Collector",
-          "speakerRole": "Executive Head",
-          "subjects": [
-            {
-              "name": "District Collectors",
-              "role": "Executive head of an Indian district",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of traditional Indian tribal handicrafts and handcrafted products displayed at a high-end trade summit booth",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The scheme aims to drive sustainable revenue for rural communities while expanding Telangana's export economy.",
-          "layout": "full",
-          "speakerName": "QAB Reporter",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Invest Telangana Global",
-              "role": "Indian politician",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kalvakuntla_Taraka_Rama_Rao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide shot of international delegates interacting with local artisans at a modern business summit exhibition hall",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T14:46:19.285Z"
     },
     {
       "id": "wn_6812ef7d26",
@@ -1769,8 +554,8 @@
           "id": 1,
           "text": "Warhammer Community officially unveiled a new edition of Legions Imperialis today.",
           "layout": "full",
-          "speakerName": "Narrator",
-          "speakerRole": "QAB Anchor",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
           "subjects": [],
           "visualPrompt": "Broadcast news style visual showing Warhammer logo and Legions Imperialis title graphic.",
           "transition": "none",
@@ -1780,8 +565,8 @@
           "id": 2,
           "text": "This updated release focuses directly on expanding the scope of epic-scale miniature warfare.",
           "layout": "split",
-          "speakerName": "Narrator",
-          "speakerRole": "QAB Anchor",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
           "subjects": [],
           "visualPrompt": "Cinematic close-up of epic-scale tabletop miniatures deployed on a futuristic battlefield terrain.",
           "transition": "none",
@@ -1791,8 +576,8 @@
           "id": 3,
           "text": "Tabletop coverage highlights that the new system makes massive battlefield engagements even more epic.",
           "layout": "full",
-          "speakerName": "Narrator",
-          "speakerRole": "QAB Anchor",
+          "speakerName": "",
+          "speakerRole": "Warhammer Community",
           "subjects": [],
           "visualPrompt": "High-impact graphics detailing tabletop game layout and Warhammer Community announcement text.",
           "transition": "none",
@@ -1802,192 +587,6 @@
       "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6bbc703744",
-      "category": "world",
-      "headline": "French billionaire Vincent Bollore slapped as he enters court for trial",
-      "hookHeadline": "FRENCH BILLIONAIRE VINCENT BOLLORE SLAPPED AS HE ENTERS ",
-      "viralTitle": "French billionaire Vincent Bollore slapped as he enters court for trial #shorts",
-      "summary": "French billionaire Vincent Bollore slapped as he enters court for trial Reuters See more headlines & perspectives on Google News",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSEFXVV9VWllmYXZDT0t0ZTF1V3RiekxyTkVyNHRhdXg3VFdObGctZkduVTBURFRNQ2VWU3JIaHJVWm96R0JMVnF1V2kxTmgwTmNveEFQeEZwNDJDNGtvbHBGVlRha0tvVVBPRjhuS3V0WkgxaFYyNEEzc2R1SkNualZrelIzOUNxSTF2cG5SNWRqcDhaZUphUU9SLW5MM0xOQ1pNTUV2SW5iYU5tSnNONmZhVQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:45:56 GMT",
-      "createdAt": "2026-12-07T14:19:18.013Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Festival_automobile_international_2014_-_Photocall_-_103.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Vincent Bollore",
-          "canonicalTitle": "Vincent Bolloré",
-          "role": "French businessman (born 1952)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Festival_automobile_international_2014_-_Photocall_-_103.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Reuters See",
-          "canonicalTitle": "Reuters",
-          "role": "International news agency",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_of_5_Canada_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#VincentBollore",
-        "#ReutersSee",
-        "#French",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Vincent Bollore",
-        "Reuters See",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "VincentBollore",
-        "ReutersSee",
-        "French",
-        "fyp"
-      ],
-      "youtubeDescription": "French billionaire Vincent Bollore slapped as he enters court for trial\n\nReported via Reuters.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #VincentBollore #ReutersSee #French #fyp",
-      "videoQueries": [
-        "Vincent Bollore interview speech news",
-        "French billionaire Vincent Bollore slapped news clip",
-        "Reuters See news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "French billionaire Vincent Bollore slapped as he enters court for trial.",
-          "layout": "full",
-          "speakerName": "Vincent Bollore",
-          "speakerRole": "French businessman (born 1952)",
-          "subjects": [
-            {
-              "name": "Vincent Bollore",
-              "role": "French businessman (born 1952)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Festival_automobile_international_2014_-_Photocall_-_103.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News broadcast footage for French billionaire Vincent Bollore slapped as he enters court for trial",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f82916849e",
-      "category": "entertainment",
-      "headline": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’",
-      "hookHeadline": "GOLDEN GLOBES NOMINATION 2027 HOPEFULS INCLUDE ‘THE ODYS",
-      "viralTitle": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three #shorts",
-      "summary": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’ NBC News Cara Delevingne and Mike Colter to Present Nominees in All Categories for the 84th Annual Golden Globes Golden Globes See the Golden Globes 2027 nominations (updating live) CNN Final Gold",
-      "sourceName": "NBC News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObURzRTFtTTE0N1RYZl9xUVNhQVNxMVltUzVrMjFoRXdvdFU0dTFENkxOOXdYbExlN1cwMlRzMjJNbVpSejVaejdmY3BfNm5BOTRPNkM5MGxZaUFjSGdzaVBoYXhfc0dFZWl6c0pYMUtEVWhYUFB0emZMcnVaUHRWd0Q3cUhPMXQ1c0Voc21FR1lIeGJpcDNZLVZzbkJGeFVTZWprb1JPb1RYRUZsbnBDVXZZUjVYZw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 11:00:40 GMT",
-      "createdAt": "2026-12-07T13:03:28.766Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Golden Globes",
-          "role": "Annual awards for film and TV productions",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "The Odyssey",
-          "role": "Epic poem attributed to Homer",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/330px-Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#GoldenGlobes",
-        "#TheOdyssey",
-        "#PartThree",
-        "#Golden"
-      ],
-      "youtubeDescription": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’\n\nGolden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’ NBC News Cara Delevingne and Mike Colter to Present Nominees in All Categories for the 84th Annual Golden Globes Golden Globes See the Golden Globes 2027 nominations (updating live) CNN Final Gold\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GoldenGlobes #TheOdyssey #PartThree #Golden",
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’.",
-          "highlightStat": "BREAKING UPDATE",
-          "subjects": [
-            {
-              "name": "Golden Globes",
-              "role": "Annual awards for film and TV productions",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "motion": "dramatic-push",
-          "transition": "none",
-          "sfx": "boom",
-          "layout": "full"
-        },
-        {
-          "id": "beat-2",
-          "text": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’ NBC News Cara Delevingne and Mike Colter to Present Nominees in All Categories for the 84th Annual Golden Globes Golden Globes See the Golden Globes 2027 nominations (updating live) CNN Final Gold",
-          "highlightStat": "GOLDEN GLOBES",
-          "subjects": [
-            {
-              "name": "Golden Globes",
-              "role": "Annual awards for film and TV productions",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "The Odyssey",
-              "role": "Epic poem attributed to Homer",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fragment_Odyssee_2245_2.jpg/330px-Fragment_Odyssee_2245_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "motion": "zoom-in",
-          "transition": "none",
-          "sfx": "whoosh",
-          "layout": "split"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "GoldenGlobes",
-        "TheOdyssey",
-        "PartThree",
-        "Golden"
-      ],
-      "updatedAt": "2026-12-07T13:24:35.140Z"
     },
     {
       "id": "wn_9337225284",
@@ -2006,11 +605,6 @@
           "name": "Hillsborough Law",
           "role": "Proposed British legislation for a duty of c",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg/330px-Coat_of_arms_of_the_United_Kingdom_%282022%2C_variant_1%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lords The Public",
-          "role": "Upper house of the UK Parliament",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg/330px-House_of_Lords_debates_situation_in_Ukraine_%2851902242817%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
@@ -2043,7 +637,9 @@
           "motion": "dramatic-push",
           "transition": "none",
           "sfx": "boom",
-          "layout": "full"
+          "layout": "full",
+          "speakerName": "Hillsborough Law",
+          "speakerRole": "Proposed British legislation for a duty of c"
         },
         {
           "id": "beat-2",
@@ -2064,7 +660,9 @@
           "motion": "zoom-in",
           "transition": "none",
           "sfx": "whoosh",
-          "layout": "split"
+          "layout": "split",
+          "speakerName": "Hillsborough Law",
+          "speakerRole": "Proposed British legislation for a duty of c"
         }
       ],
       "status": "APPROVED",
@@ -2140,7 +738,9 @@
           "motion": "dramatic-push",
           "transition": "none",
           "sfx": "boom",
-          "layout": "full"
+          "layout": "full",
+          "speakerName": "Bold Colors",
+          "speakerRole": "Family of pale colors"
         },
         {
           "id": "beat-3",
@@ -2156,7 +756,9 @@
           "motion": "pan-left",
           "transition": "none",
           "sfx": "pop",
-          "layout": "split"
+          "layout": "split",
+          "speakerName": "Bold Colors",
+          "speakerRole": "Family of pale colors"
         }
       ],
       "status": "APPROVED",
@@ -2177,168 +779,6 @@
         "Bold"
       ],
       "updatedAt": "2026-12-07T13:16:27.342Z"
-    },
-    {
-      "id": "wn_39d9795989",
-      "category": "world",
-      "headline": "Behind Eisenkot: The men on whom Israel’s next government depends",
-      "hookHeadline": "BEHIND EISENKOT: THE MEN ON WHOM ISRAEL’S NEXT GOVERNMEN",
-      "viralTitle": "Behind Eisenkot: The men on whom Israel’s next government depends #shorts",
-      "summary": "Behind Eisenkot: The men on whom Israel’s next government depends Al Jazeera Gadi Eisenkot set to become Israel's next prime minister: Here's what to know NPR When Will Israel’s New Government Take Office? It’s Complicated. The New York Times Israel’s Eisenkot says he has formed",
-      "sourceName": "Al Jazeera",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWlZRUpCZVNqaDNpVVRMbmljc2c3NnJtQ1JZUFllTGIwZXRXU3JpaTVTc2hHNkhQWUpFXzlSWU50TnJ1d3AtQlllSm5HS0I2UFlzYjNOcUJfcU1oWFcybVNwbUtBMmk2cmpIM1lnOTQ1SUw5cDdTbGdTYVBvTjZ0YndxMjBDUnNjUjhlbmRkUmhzamdkZ2hRRjRuYTZfM202dHk2bE9QU1hBWUxrZmJHQXMtYnDSAboBQVVfeXFMT3FMemEzai01RFFhQ0Y5WE5MU1EyaHhobHREZFRWNV93QU1MV1pkeDdWZ0JwczNseVptY3BkNEZ4S0lTTHdQb2pJWFg4N2xfTTRKWW5ESXhOaG1OV052M1ZINFpfZ3lzNVFOU2them9JTllXNk5UZVF2bHVueHNieEhWVTR0TjY1SGx0bWJBUXZDbzNpNWNJRnJfZi04YWZEczE1RXBLbUgyWWpEMXhPUW0zQ2cxTk1XQ01R?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:40:51 GMT",
-      "createdAt": "2026-12-07T14:12:25.511Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Behind Eisenkot",
-          "role": "Israeli general and politician (born 1960)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Al Jazeera Gadi",
-          "role": "Israeli general and politician (born 1960)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#BehindEisenkot",
-        "#AlJazeera",
-        "#NPRWhen",
-        "#Behind"
-      ],
-      "youtubeDescription": "Behind Eisenkot: The men on whom Israel’s next government depends\n\nReported via Al Jazeera.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #BehindEisenkot #AlJazeera #NPRWhen #Behind",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Behind Eisenkot: The men on whom Israel’s next government depends.",
-          "speakerName": "Behind Eisenkot",
-          "speakerRole": "Israeli general and politician (born 1960)",
-          "subjects": [
-            {
-              "name": "Behind Eisenkot",
-              "role": "Israeli general and politician (born 1960)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "Behind Eisenkot: The men on whom Israel’s next government depends Al Jazeera Gadi Eisenkot set to become Israel's next prime minister: Here's what to know NPR When Will Israel’s New Gov",
-          "speakerName": "Al Jazeera Gadi",
-          "speakerRole": "Israeli general and politician (born 1960)",
-          "subjects": [
-            {
-              "name": "Behind Eisenkot",
-              "role": "Israeli general and politician (born 1960)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Al Jazeera Gadi",
-              "role": "Israeli general and politician (born 1960)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/330px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f1ef6ecef7",
-      "category": "sports",
-      "headline": "As regulator investigates, who's in the Man City 'circle of trust'?",
-      "hookHeadline": "AS REGULATOR INVESTIGATES, WHO'S IN THE MAN CITY 'CIRCLE",
-      "viralTitle": "As regulator investigates, who's in the Man City 'circle of trust'? #shorts",
-      "summary": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/c6pv9x1yzwlzo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 13:57:30 GMT",
-      "createdAt": "2026-12-07T14:12:25.649Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3184/live/752dbdc0-f230-11f1-9783-c7064e7ae82a.jpg",
-      "subjects": [
-        {
-          "name": "Man City",
-          "role": "Association football club in England",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/330px-Manchester_City_FC_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Manchester City",
-          "role": "Association football club in England",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/330px-Manchester_City_FC_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#ManCity",
-        "#ManchesterCity",
-        "#City",
-        "#fyp"
-      ],
-      "youtubeDescription": "As regulator investigates, who's in the Man City 'circle of trust'?\n\nReported via BBC Sport.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManCity #ManchesterCity #City #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "As regulator investigates, who's in the Man City 'circle of trust'?.",
-          "speakerName": "Man City",
-          "speakerRole": "Association football club in England",
-          "subjects": [
-            {
-              "name": "Man City",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/330px-Manchester_City_FC_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
-          "speakerName": "Manchester City",
-          "speakerRole": "Association football club in England",
-          "subjects": [
-            {
-              "name": "Man City",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/330px-Manchester_City_FC_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Manchester City",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/330px-Manchester_City_FC_badge.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
     },
     {
       "id": "wn_ce37f2f4f0",
@@ -2426,83 +866,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_d231621c26",
-      "category": "world",
-      "headline": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy",
-      "hookHeadline": "BRITAIN TO SUPPLY UKRAINE WITH MORE LONG-RANGE MISSILES,",
-      "viralTitle": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy #shorts",
-      "summary": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy AP News Russia plans to increase hybrid attacks against Europe, Zelenskyy says on UK visit ABC News - Breaking News, Latest News and Videos Zelensky interview: Putin hates Britain The Telegraph Ukrai",
-      "sourceName": "AP News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRF9HRjIzN283ZDBySW1vQUVVcm9OUUd1SVIyaTNhTGxCR2haQnliQmhBb01OTlpKaXBfN3VTMTlqcENZTF8zS1EwQVNZLUxWYVBlaWJ3V1hBTDJ4LWprVWYxeHBXa2sxM3hQeEhQYXJNNHNUTFVQVEI0ZUNpSWF6U3g2ZWNtdDFhODQtYjAwWVhWSmFPWFVqNklwZHhyazg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:30:00 GMT",
-      "createdAt": "2026-12-07T14:12:25.542Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg/330px-Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Zelenskyy Britain",
-          "role": "President of Ukraine since 2019",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg/330px-Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Zelenskyy AP News",
-          "role": "Meeting between the presidents of Ukraine an",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/President_Trump_and_Ukrainian_President_Zelenskyy_Clash_During_Meeting_in_Oval_Office%2C_Feb._28%2C_2025.jpg/330px-President_Trump_and_Ukrainian_President_Zelenskyy_Clash_During_Meeting_in_Oval_Office%2C_Feb._28%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#ZelenskyyBritain",
-        "#ZelenskyyAP",
-        "#ABCNews",
-        "#Britain"
-      ],
-      "youtubeDescription": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy\n\nBritain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy AP News Russia plans to increase hybrid attacks against Europe, Zelenskyy says on UK visit ABC News - Breaking News, Latest News and Videos Zelensky interview: Putin hates Britain The Telegraph Ukrai\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #ZelenskyyBritain #ZelenskyyAP #ABCNews #Britain",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy.",
-          "speakerName": "Zelenskyy Britain",
-          "speakerRole": "President of Ukraine since 2019",
-          "subjects": [
-            {
-              "name": "Zelenskyy Britain",
-              "role": "President of Ukraine since 2019",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg/330px-Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ZelenskyyBritain",
-        "ZelenskyyAP",
-        "ABCNews",
-        "Britain"
-      ],
-      "updatedAt": "2026-12-07T14:13:12.581Z"
-    },
-    {
       "id": "wn_57cd9a6d26",
       "category": "sports",
       "headline": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling",
@@ -2514,13 +877,7 @@
       "pubDate": "Mon, 7 Dec 2026 08:49:19 EST",
       "createdAt": "2026-12-07T14:12:25.534Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Former NBA",
-          "role": "Postgame show for NBA on ESPN broadcasts",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Inside_the_NBA_on_ESPN_logo.svg/330px-Inside_the_NBA_on_ESPN_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -2541,8 +898,8 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Jontay Porter says he wagered $500M over 3 years, NBA knew about his gambling.",
-          "speakerName": "Former NBA",
-          "speakerRole": "Postgame show for NBA on ESPN broadcasts",
+          "speakerName": "",
+          "speakerRole": "ESPN Top News",
           "subjects": [
             {
               "name": "Former NBA",
@@ -2557,8 +914,8 @@
           "id": "beat-2",
           "layout": "split",
           "text": "Former NBA player Jontay Porter, in an interview that aired Sunday, told \"60 Minutes\" he wagered roughly $500 million over three years and that the league knew about his prolific gambli",
-          "speakerName": "Former NBA",
-          "speakerRole": "Postgame show for NBA on ESPN broadcasts",
+          "speakerName": "",
+          "speakerRole": "ESPN Top News",
           "subjects": [
             {
               "name": "Former NBA",
@@ -2587,11 +944,6 @@
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Lisa_-_Press_Play.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Press Play",
-          "role": "2026 EP by Lisa",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Lisa_-_Press_Play.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
           "name": "Pioneer Works",
           "role": "Cultural arts center in New York City",
           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/The_Intercourse_interior%2C_Exquisite_Corpse_2012.jpg/330px-The_Intercourse_interior%2C_Exquisite_Corpse_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -2617,8 +969,8 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Brooklyn arts fest 'Press Play' canceled after fallout from Pioneer Works’ Palantir party.",
-          "speakerName": "Press Play",
-          "speakerRole": "2026 EP by Lisa",
+          "speakerName": "Pioneer Works",
+          "speakerRole": "Cultural arts center in New York City",
           "subjects": [
             {
               "name": "Press Play",
@@ -2634,105 +986,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_1e28ce9356",
-      "category": "politics",
-      "headline": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London",
-      "hookHeadline": "UK WILL CONTINUE TO 'STAND WITH UKRAINE', PM SAYS AS HE ",
-      "viralTitle": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London #shorts",
-      "summary": "The prime minister also confirmed details of a new package of Storm Shadow long-range missiles for Ukraine.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 13:53:23 GMT",
-      "createdAt": "2026-12-07T14:12:25.845Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ce64/live/30c04180-f244-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [
-        {
-          "name": "London The",
-          "role": "Capital of England and the United Kingdom",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/330px-London_Skyline_%28125508655%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Storm Shadow",
-          "role": "Franco-British cruise missile",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG/330px-RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#LondonThe",
-        "#StormShadow",
-        "#Ukraine",
-        "#Zelensky"
-      ],
-      "youtubeDescription": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London\n\nThe prime minister also confirmed details of a new package of Storm Shadow long-range missiles for Ukraine.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #LondonThe #StormShadow #Ukraine #Zelensky",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London.",
-          "speakerName": "London The",
-          "speakerRole": "Capital of England and the United Kingdom",
-          "subjects": [
-            {
-              "name": "London The",
-              "role": "Capital of England and the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/330px-London_Skyline_%28125508655%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "The prime minister also confirmed details of a new package of Storm Shadow long-range missiles for Ukraine.",
-          "speakerName": "Storm Shadow",
-          "speakerRole": "Franco-British cruise missile",
-          "subjects": [
-            {
-              "name": "London The",
-              "role": "Capital of England and the United Kingdom",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/330px-London_Skyline_%28125508655%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Storm Shadow",
-              "role": "Franco-British cruise missile",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG/330px-RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "politics",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "LondonThe",
-        "StormShadow",
-        "Ukraine",
-        "Zelensky"
-      ],
-      "updatedAt": "2026-12-07T14:12:42.762Z"
-    },
-    {
       "id": "wn_2e4a32402a",
       "category": "tech",
       "headline": "Why Your Next Set Of Tires Might Have Bluetooth",
@@ -2744,13 +997,7 @@
       "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT",
       "createdAt": "2026-12-07T14:12:25.638Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Why Your Next",
-          "role": "Open HDR standard",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -2771,8 +1018,8 @@
           "id": "beat-1",
           "layout": "full",
           "text": "Why Your Next Set Of Tires Might Have Bluetooth.",
-          "speakerName": "Why Your Next",
-          "speakerRole": "Open HDR standard",
+          "speakerName": "",
+          "speakerRole": "Engadget",
           "subjects": [
             {
               "name": "Why Your Next",
@@ -2786,6 +1033,232 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    }
+  ],
+  "history": [
+    {
+      "id": "wn_742e0fdd7c",
+      "headline": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/LSr96L7GwII",
+      "finishedAt": "2026-12-07T12:45:08.319Z"
+    },
+    {
+      "id": "wn_977868d79e",
+      "headline": "PM calls for end to 'brutal' Ukraine war ahead of meeting Zelensky in London",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/UKePYS4NYpY",
+      "finishedAt": "2026-12-07T12:49:11.067Z"
+    },
+    {
+      "id": "wn_174ba9b3a2",
+      "headline": "Blueface's Mom Says Chrisean Rock Is 'Selfish' to Have Another Pregnancy",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/wDv7rU-GhFE",
+      "finishedAt": "2026-12-07T12:49:53.077Z"
+    },
+    {
+      "id": "wn_36c9d79baa",
+      "headline": "Genge's rampage, Steward's solace and Englefield's excellence",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/j0lPhbBV5mE",
+      "finishedAt": "2026-12-07T12:55:33.140Z"
+    },
+    {
+      "id": "wn_2de0529ca5",
+      "headline": "julian sayin ohio state future",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/DCGBABoatdQ",
+      "finishedAt": "2026-12-07T12:55:39.378Z"
+    },
+    {
+      "id": "wn_d57455c9b9",
+      "headline": "Golden Globes Nominations 2027 (Updating Live)",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/3vwURlrTdtg",
+      "finishedAt": "2026-12-07T12:57:29.270Z"
+    },
+    {
+      "id": "wn_a8403eaaac",
+      "headline": "Azerbaijan's IRS heritage app selected for World Summit Awards 2026",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/ClzJoyvyGdg",
+      "finishedAt": "2026-12-07T12:58:56.985Z"
+    },
+    {
+      "id": "wn_fbee7d943c",
+      "headline": "Wordle today: The answer and hints for December 6, 2026",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/3EIzGlxJ3Ys",
+      "finishedAt": "2026-12-07T12:59:14.931Z"
+    },
+    {
+      "id": "wn_71684b0175",
+      "headline": "Strengths, faults and early best bets for the CFP: Breaking down all 12 teams",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/hm_9W_ncUnc",
+      "finishedAt": "2026-12-07T12:59:48.680Z"
+    },
+    {
+      "id": "wn_952f82d9a7",
+      "headline": "Fortnite Performance Evaluation in NA East: Event 1 Event 1 Round 1",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/skwujzLbaWU",
+      "finishedAt": "2026-12-07T13:00:16.783Z"
+    },
+    {
+      "id": "wn_17f21e8f20",
+      "headline": "‘Spider-Man: Beyond the Spider-Verse’ Trailer Sees Miles Morales In the Wrong Universe Trying to Save His Father",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/CsEROlNuQ6E",
+      "finishedAt": "2026-12-07T13:19:40.306Z"
+    },
+    {
+      "id": "wn_210ee427da",
+      "headline": "How CyberKnife helped a pro golfer fight prostate cancer without missing a day on the green",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/WG5wx_XXxV0",
+      "finishedAt": "2026-12-07T13:20:05.800Z"
+    },
+    {
+      "id": "wn_26190a4412",
+      "headline": "Sources: Petrino nearing deal to leave UNC, take over as UTEP coach",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/MSeDwGPATSM",
+      "finishedAt": "2026-12-07T13:20:23.656Z"
+    },
+    {
+      "id": "wn_5b3452510b",
+      "headline": "NI and Republic of Ireland learn Euro 2028 qualifying dates",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/jTp-qPl7X-4",
+      "finishedAt": "2026-12-07T13:21:27.284Z"
+    },
+    {
+      "id": "wn_5b9fb9d4c1",
+      "headline": "Man Utd blame Premier League for Yoro injury",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/Q0_mUyhyaPU",
+      "finishedAt": "2026-12-07T13:28:16.347Z"
+    },
+    {
+      "id": "wn_fcbdd2c29a",
+      "headline": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/dsLCXpfg_Dc",
+      "finishedAt": "2026-12-07T13:28:49.926Z"
+    },
+    {
+      "id": "wn_e40fa2bb6f",
+      "headline": "Solomon Financial signs US partnership covering more than 150 Canadian advisors",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/QyX1h_XtK5M",
+      "finishedAt": "2026-12-07T13:28:54.407Z"
+    },
+    {
+      "id": "wn_f82916849e",
+      "headline": "Golden Globes nomination 2027 hopefuls include ‘The Odyssey’ and ‘Dune: Part Three’",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/aksZz1xokWI",
+      "finishedAt": "2026-12-07T13:30:09.031Z"
+    },
+    {
+      "id": "wn_7c5745ca86",
+      "headline": "OpenAI boss says US government wants closer ties with AI firms over security risks",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/CGib8GLbaw0",
+      "finishedAt": "2026-12-07T13:34:46.718Z"
+    },
+    {
+      "id": "wn_3b6f60dcff",
+      "headline": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/KpXhVKGnQx4",
+      "finishedAt": "2026-12-07T13:36:48.049Z"
+    },
+    {
+      "id": "wn_564e90a59e",
+      "headline": "How Jason and Lucia’s GTA Romance Is Affecting Real Relationships",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/XPrdzLkE2dY",
+      "finishedAt": "2026-12-07T13:36:54.599Z"
+    },
+    {
+      "id": "wn_d231621c26",
+      "headline": "Britain to supply Ukraine with more long-range missiles, Burnham tells Zelenskyy",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/HEdt6x0dbaE",
+      "finishedAt": "2026-12-07T14:16:19.988Z"
+    },
+    {
+      "id": "wn_f1ef6ecef7",
+      "headline": "As regulator investigates, who's in the Man City 'circle of trust'?",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/uTdRLiArKlU",
+      "finishedAt": "2026-12-07T14:17:13.807Z"
+    },
+    {
+      "id": "wn_2a42a6ec7c",
+      "headline": "It's been a long wait, but here's the Beyond the Spider-Verse trailer",
+      "category": "entertainment",
+      "status": "PUBLISHED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T14:38:57.232Z"
+    },
+    {
+      "id": "wn_39d9795989",
+      "headline": "Behind Eisenkot: The men on whom Israel’s next government depends",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T14:38:57.234Z"
+    },
+    {
+      "id": "wn_1e28ce9356",
+      "headline": "UK will continue to 'stand with Ukraine', PM says as he meets Zelensky in London",
+      "category": "politics",
+      "status": "PUBLISHED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T14:38:57.237Z"
+    },
+    {
+      "id": "wn_68c13db561",
+      "headline": "Ruby Rose reacts after major update in Katy Perry sexual assault investigation",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/Xcaka_8cB_I",
+      "finishedAt": "2026-12-07T14:49:15.783Z"
+    },
+    {
+      "id": "wn_2ec848c88e",
+      "headline": "Tribal talent goes global: District Collectors discuss importance of innovation in marketing local products at Invest Telangana Global Summit 2026",
+      "category": "world",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/vhE9wrwvbCU",
+      "finishedAt": "2026-12-07T14:50:18.812Z"
     }
   ]
 }
