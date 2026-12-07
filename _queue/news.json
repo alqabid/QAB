@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:06:04.407Z",
+  "updatedAt": "2026-12-07T18:10:14.133Z",
   "stories": [
     {
       "id": "wn_9ca5b48480",
@@ -143,7 +143,7 @@
     {
       "id": "wn_5862e0e8e2",
       "category": "sports",
-      "region": "global",
+      "region": "uk",
       "newsStyle": "tabloid-brief",
       "headline": "WRU deny using contract clauses to stop criticism",
       "hookHeadline": "WRU DENIES GAGGING CONTRACTS",
@@ -245,7 +245,7 @@
     {
       "id": "wn_da8928a080",
       "category": "entertainment",
-      "region": "global",
+      "region": "uk",
       "newsStyle": "tabloid-brief",
       "headline": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’",
       "hookHeadline": "PHIL COLLINS MAKES SHOCKING HEALTH ADMISSION",
@@ -602,7 +602,7 @@
     {
       "id": "wn_6c80dd777c",
       "category": "genz",
-      "region": "global",
+      "region": "us",
       "newsStyle": "genz-culture",
       "headline": "Travis Scott Scores First Golden Globe Nomination for 'The Odyssey'",
       "hookHeadline": "TRAVIS SCOTT LANDS FIRST EVER GOLDEN GLOBE NOD FOR THE ODYSS",
@@ -1097,7 +1097,7 @@
     {
       "id": "wn_2cdb777e95",
       "category": "campus",
-      "region": "global",
+      "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "Wahpeton High School ranks in top 10% of state schools",
       "hookHeadline": "WAHPETON HIGH SCHOOL CRACKS NORTH DAKOTA TOP TEN PERCENT",
@@ -1322,7 +1322,7 @@
     {
       "id": "wn_d71c888145",
       "category": "sports",
-      "region": "global",
+      "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "Chargers fire OC Mike McDaniel after failed pairing with Jim Harbaugh, Justin Herbert",
       "hookHeadline": "CHARGERS FIRE OC MIKE MCDANIEL",
@@ -1544,7 +1544,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "europe"
     },
     {
       "id": "wn_67818c46f9",
@@ -1656,7 +1657,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "uk"
     },
     {
       "id": "wn_1e9db7bda7",
@@ -1782,7 +1784,8 @@
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_29e1e2844d",
@@ -1888,167 +1891,8 @@
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_373336734c",
-      "category": "sports",
-      "headline": "Jolly by name and nature but Welshman means business",
-      "hookHeadline": "MOSES JOLLY SECURES MAJOR UNDERCARD SPOT",
-      "viralTitle": "Moses Jolly targets history on Fury vs Joshua bill #shorts",
-      "summary": "Welsh boxer Moses Jolly secures a career-defining fight on the Tyson Fury versus Anthony Joshua card as he pursues Wales' first heavyweight world title.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/boxing/articles/c6742vxvkpg7o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 14:10:48 GMT",
-      "createdAt": "2026-12-07T14:17:20.583Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79c2/live/d7496520-f246-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#MosesJolly",
-        "#Boxing",
-        "#TysonFury",
-        "#AnthonyJoshua",
-        "#HeavyweightBoxing",
-        "#WelshBoxing",
-        "#FuryJoshua",
-        "#SportsNews",
-        "#BoxingWorld",
-        "#BBCSport",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Moses Jolly",
-        "Tyson Fury",
-        "Anthony Joshua",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "MosesJolly",
-        "TysonFury",
-        "AnthonyJoshua",
-        "Jolly",
-        "Boxing"
-      ],
-      "youtubeDescription": "Jolly by name and nature but Welshman means business\nWelsh boxer Moses Jolly secures a career-defining fight on the Tyson Fury versus Anthony Joshua card as he pursues Wales' first heavyweight world title.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#MosesJolly #Boxing #TysonFury #AnthonyJoshua #HeavyweightBoxing #WelshBoxing #FuryJoshua #SportsNews #BoxingWorld #BBCSport #shorts #viral",
-      "videoQueries": [
-        "Moses Jolly boxing interview",
-        "Tyson Fury Anthony Joshua fight announcement",
-        "Moses Jolly heavyweight highlights"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Welsh heavyweight Moses Jolly lands the biggest fight of his career on the Fury versus Joshua card.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "BBC Sport",
-          "subjects": [
-            {
-              "name": "Moses Jolly",
-              "role": "Italian boxer (born 1994)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Vianello.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Tyson Fury",
-              "role": "British boxer (born 1988)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Tyson_Fury_at_Place_Bell%2C_Laval_Quebec%2C_Canada_-_Dec_16_2017_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Moses Jolly training in boxing gym with cinematic lighting, cut to fight promo graphics featuring Fury and Joshua.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The heavyweight contender is driving to become the first-ever world heavyweight champion from Wales.",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "BBC Sport",
-          "subjects": [
-            {
-              "name": "Moses Jolly",
-              "role": "Italian boxer (born 1994)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Vianello.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing Moses Jolly wrapping hands alongside a graphic highlighting Wales.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "A high-stakes performance on this blockbuster bill brings him directly into global title conversation.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "BBC Sport",
-          "subjects": [
-            {
-              "name": "Moses Jolly",
-              "role": "Italian boxer (born 1994)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Vianello.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic stadium arena camera pan with boxing championship belt displayed under spot lights.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ce37f2f4f0",
-      "category": "politics",
-      "headline": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day",
-      "hookHeadline": "INVESTORS GLOBAL SUMMIT: RS 1.35 LAKH CRORE IN INVESTMEN",
-      "viralTitle": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day #shorts",
-      "summary": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day Telugu Times",
-      "sourceName": "Telugu Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRlowT2JHVjI1bFExYXAyYTVjRzZKU1hvaktuWVVGMUF4aXdCemUwVC0zOHZ2V3E0TmFWYUVGSVk2eGEwRGFlRmdlT1k5bW9reGRXSEVFQ2xTMkg4d3NlMDZkanJZd3VPaXBSUDgzaTBmcE1CbUhCTHpIa2R3akpMVUdWSE4yLVdONkJJV19TOGxhbHNPdEFrNUloUXVRaGFDTzR1Q0FWd0lvWXFoRld3Tl9MTFA1RFYzOFl3TXJ2eDhkNEN4eDNxRmFQWHlFT2RGM3dvS2xoY1Y?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:54:01 GMT",
-      "createdAt": "2026-12-07T14:12:25.657Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#InvestorsGlobal",
-        "#TeluguTimes",
-        "#Investors",
-        "#Global"
-      ],
-      "youtubeDescription": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day\n\nReported via Telugu Times.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #InvestorsGlobal #TeluguTimes #Investors #Global",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Investors Global Summit: Rs 1.35 lakh crore in investments on the very first day.",
-          "speakerName": "",
-          "speakerRole": "Telugu Times",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_652069a91c",
@@ -2090,7 +1934,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_57cd9a6d26",
@@ -2155,7 +2000,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_09527a38a6",
@@ -2281,7 +2127,8 @@
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "europe"
     },
     {
       "id": "wn_d1a81b1f1b",
@@ -2393,139 +2240,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_42543d58d2",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Poor arrangements, coordination issues mar first day of Telangana Global Summit",
-      "hookHeadline": "TELANGANA GLOBAL SUMMIT PLAGUED BY CHAOS",
-      "viralTitle": "Telangana Global Summit Day One Hit By Chaos! #shorts",
-      "summary": "The first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.",
-      "sourceName": "Telangana Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpU21WUE5VT2dCSURTdzh5WVRCNWR5Tk5Bb19WdG1LQTRZZkwyVnJNczZKdXc2RjEwLVg3Y2R4M1BOWlFkbnNZRUE2WTFxMzR3ckZDXzV4cUd4bkxZc1I5MVdvSHdUbFBMeVpJTDFzUlU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:47:00 GMT",
-      "createdAt": "2026-12-07T17:06:45.654Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Telangana Global Summit",
-          "canonicalTitle": "C. V. Anand",
-          "role": "Indian police official",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Poor",
-          "canonicalTitle": "Poverty",
-          "role": "Lack of economic resources",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#GlobalSummit",
-        "#TelanganaNews",
-        "#IndiaNews",
-        "#SummitChaos",
-        "#BreakingNews",
-        "#QAB",
-        "#WorldNews",
-        "#EventDisaster",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Telangana Global Summit",
-        "Poor",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "TelanganaGlobalSummit",
-        "TelanganaGlobal",
-        "Summit",
-        "Telangana",
-        "GlobalSummit",
-        "TelanganaNews",
-        "IndiaNews"
-      ],
-      "youtubeDescription": "Poor arrangements, coordination issues mar first day of Telangana Global Summit\nThe first day of the Telangana Global Summit faced severe disruptions due to poor arrangements and coordination issues.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #GlobalSummit #TelanganaNews #IndiaNews #SummitChaos #BreakingNews #QAB #WorldNews #EventDisaster #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "Telangana Global Summit venue crowd",
-        "Indian police official at event",
-        "confused attendees at summit",
-        "empty convention center seats",
-        "Telangana Global Summit interview speech news",
-        "Poor arrangements coordination issues mar news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Poor arrangements and severe coordination issues completely marred the opening day of the Telangana Global Summit.",
-          "layout": "full",
-          "videoQuery": "Telangana Global Summit venue crowd",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide shot of crowded summit entrance with confused attendees.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Local authorities and event organizers struggled to manage the massive crowds arriving at the major economic conference.",
-          "layout": "full",
-          "videoQuery": "Indian police official at event",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of police official trying to manage restless crowds.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Attendees voiced heavy frustration over long delays and complete lack of basic logistical support inside the venue.",
-          "layout": "full",
-          "videoQuery": "confused attendees at summit",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcast Host",
-          "subjects": [
-            {
-              "name": "Poor",
-              "role": "Lack of economic resources",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Homeless_man_in_Toronto_across_from_old_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Frustrated delegates waiting in crowded convention center hallways.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "uk"
     },
     {
       "id": "wn_9cdf99644e",
@@ -2657,7 +2373,8 @@
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_8a00518941",
@@ -2776,7 +2493,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_02ea8cd27b",
@@ -2836,7 +2554,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_b4abfa9919",
@@ -2896,7 +2615,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_3bcf7e232d",
@@ -2951,7 +2671,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_76edbfdc7c",
@@ -3011,7 +2732,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_9bebd38a5a",
@@ -3071,7 +2793,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_b7c8e5b96d",
@@ -3221,7 +2944,8 @@
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "africa"
     },
     {
       "id": "wn_fdff400546",
@@ -3321,139 +3045,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5af2d12e8c",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "Revanth Reddy announces Telangana Global Summit dates for June 2027",
-      "hookHeadline": "TELANGANA GLOBAL SUMMIT SET FOR JUNE 2027",
-      "viralTitle": "Telangana Chief Minister Revanth Reddy Announces 2027 Global Summit Dates #shorts",
-      "summary": "Telangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.",
-      "sourceName": "Telangana Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DbWRTSmZKazhiTG5RLUROb0hXYzBHRHNESGdya1ZFVzFrLW1oek9JazJLbXlTYUVtNXoyd3FJaDYxWU44ako4Yk5uUW4tcXhhYzNXbzFPWmg3TTc4cmJqTHNBTkdEeHE4VXc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:05:31 GMT",
-      "createdAt": "2026-12-07T17:16:43.821Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Revanth Reddy",
-          "canonicalTitle": "Revanth Reddy",
-          "role": "Chief Minister of Telangana (born 1969)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Telangana Global Summit",
-          "canonicalTitle": "C. V. Anand",
-          "role": "Indian police official",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#RevanthReddy",
-        "#GlobalSummit",
-        "#TelanganaNews",
-        "#IndiaNews",
-        "#Politics",
-        "#Policy",
-        "#BusinessSummit",
-        "#Hyderabad",
-        "#2027",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Revanth Reddy",
-        "Telangana Global Summit",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "RevanthReddy",
-        "TelanganaGlobalSummit",
-        "TelanganaGlobal",
-        "Summit",
-        "Telangana",
-        "GlobalSummit",
-        "TelanganaNews"
-      ],
-      "youtubeDescription": "Revanth Reddy announces Telangana Global Summit dates for June 2027\nTelangana Chief Minister Revanth Reddy has officially announced the dates for the upcoming Telangana Global Summit, scheduled for June 2027.\nReported via Telangana Today.\nFollow @qabid1 for fast daily world news.\n#Telangana #RevanthReddy #GlobalSummit #TelanganaNews #IndiaNews #Politics #Policy #BusinessSummit #Hyderabad #2027 #shorts #viral",
-      "videoQueries": [
-        "Revanth Reddy press conference Hyderabad",
-        "Telangana Secretariat building exterior",
-        "Hyderabad cityscape aerial shot",
-        "Global Summit official logo announcement",
-        "Revanth Reddy interview speech news",
-        "Revanth Reddy announces Telangana Global news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Telangana Chief Minister Revanth Reddy officially announced the dates for the Telangana Global Summit.",
-          "layout": "full",
-          "videoQuery": "Revanth Reddy press conference Hyderabad",
-          "speakerName": "Revanth Reddy",
-          "speakerRole": "Chief Minister of Telangana",
-          "subjects": [
-            {
-              "name": "Revanth Reddy",
-              "role": "Chief Minister of Telangana (born 1969)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Chief Minister Revanth Reddy speaking at a podium during an official press conference in Hyderabad.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The high-profile international business and policy event is officially scheduled to take place in June 2027.",
-          "layout": "full",
-          "videoQuery": "Telangana Secretariat building exterior",
-          "speakerName": "Revanth Reddy",
-          "speakerRole": "Chief Minister of Telangana",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior wide shot of the modern Telangana Secretariat government building in Hyderabad.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "State officials confirmed preparations are already underway to attract major global investors and industry leaders.",
-          "layout": "full",
-          "videoQuery": "Hyderabad cityscape aerial shot",
-          "speakerName": "Telangana Global Summit",
-          "speakerRole": "Indian police official",
-          "subjects": [
-            {
-              "name": "Telangana Global Summit",
-              "role": "Indian police official",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CV_Anand.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Stunning aerial drone shot showcasing the modern high-rises and growing infrastructure of Hyderabad.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "uk"
     },
     {
       "id": "wn_cd5c73b691",
@@ -3543,7 +3136,8 @@
       ],
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_11c9080921",
@@ -3603,7 +3197,8 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "us"
     },
     {
       "id": "wn_776ab68545",
@@ -3658,12 +3253,13 @@
         }
       ],
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "global"
     },
     {
       "id": "wn_0158930758",
       "category": "sports",
-      "region": "global",
+      "region": "us",
       "newsStyle": "deep-brief",
       "headline": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Bengals?",
       "hookHeadline": "3 LOSSES SHOOK UP THE AFC 1-SEED RACE: WHAT WENT WRONG F",
@@ -3716,8 +3312,8 @@
     },
     {
       "id": "wn_a1f3c501f0",
-      "category": "tech",
-      "region": "global",
+      "category": "entertainment",
+      "region": "us",
       "newsStyle": "deep-brief",
       "headline": "Justin Bieber Fans Roasted for Fighting Over SKYLRK Earbuds at Target",
       "hookHeadline": "JUSTIN BIEBER FANS ROASTED FOR FIGHTING OVER SKYLRK EARB",
@@ -3822,7 +3418,7 @@
     {
       "id": "wn_268be94de3",
       "category": "world",
-      "region": "global",
+      "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
       "hookHeadline": "WHITE HOUSE USES $300M IN SETTLEMENT FUNDS FOR TRUMP'S D",
@@ -4069,8 +3665,8 @@
     },
     {
       "id": "wn_cb7e9a3041",
-      "category": "genz",
-      "region": "global",
+      "category": "entertainment",
+      "region": "us",
       "newsStyle": "genz-culture",
       "headline": "Cardi B Honored With Variety's Global Innovator Award",
       "hookHeadline": "CARDI B HONORED WITH VARIETY'S GLOBAL INNOVATOR AWARD",
@@ -4179,246 +3775,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_34c0905ae2",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "headline": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
-      "hookHeadline": "AFTER FIVE DECADES, GRAM PARSONS’S LOST TAPES FOUND THEI",
-      "viralTitle": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home #shorts",
-      "summary": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeDN6R21ydUNEOWpJVEVxY0xMX093RTNzM3UwS2ZnY0toa0stYXhvVU1SM1ZVcU81UVhwTVRaaXlOc0VNZ1A1cHFYWWJkU29DeS0yeS1zVmV5UHdoRmk5VnpKRzFldWp1Njh3YTVmZDVMeDhRWFljckV4bTJBUGNhY1JlUnBlbnZBNHhacm0zZHdmdkk?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:09:08 GMT",
-      "createdAt": "2026-12-07T16:01:46.443Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Gram Parsons Lost",
-          "canonicalTitle": "Gram Parsons",
-          "role": "American singer-songwriter (1946–1973)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Tapes Found Their",
-          "canonicalTitle": "The Creep Tapes",
-          "role": "2024 American horror television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/The_Creep_Tapes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Way Home",
-          "canonicalTitle": "Spider-Man: No Way Home",
-          "role": "2021 Marvel Studios film",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#GramParsonsLost",
-        "#TapesFoundTheir",
-        "#WayHome",
-        "#AfterFive"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Gram Parsons Lost",
-        "Tapes Found Their",
-        "Way Home",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "GramParsonsLost",
-        "TapesFoundTheir",
-        "WayHome",
-        "AfterFive"
-      ],
-      "youtubeDescription": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GramParsonsLost #TapesFoundTheir #WayHome #AfterFive",
-      "videoQueries": [
-        "Gram Parsons Lost interview speech news",
-        "After Five Decades Gram Parsons news clip",
-        "Tapes Found Their news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home.",
-          "layout": "full",
-          "speakerName": "Gram Parsons Lost",
-          "speakerRole": "American singer-songwriter (1946–1973)",
-          "subjects": [
-            {
-              "name": "Gram Parsons Lost",
-              "role": "American singer-songwriter (1946–1973)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gram_Parsons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Gram Parsons Lost news footage",
-          "visualPrompt": "News broadcast footage for After Five Decades, Gram Parsons’s Lost Tapes Found Their Way Home",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6812ef7d26",
-      "category": "tech",
-      "headline": "New edition of Legions Imperialis makes epic-scale warfare even more epic",
-      "hookHeadline": "NEW LEGIONS IMPERIALIS EDITION UNVEILED",
-      "viralTitle": "New Legions Imperialis Edition Makes Warfare Epic #shorts",
-      "summary": "Warhammer Community has announced a new edition of Legions Imperialis designed to expand epic-scale warfare.",
-      "sourceName": "Warhammer Community",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTkVyT0lfTFZpR1hRcmN6eWg5RnhWbHZhRVJ6NlRabEFtcnczVm40UW1fRjZLN1d5M3JtWDRCcVc2ekQwekFjOWlOSjJmTEFEOFdDdHg5b3pCMmNhSjl2NHBRZnEwV0pfVTV0TVoteHZpYlNveXA2UjRpNnF0dWIyTU9NeDdhRk1FYkI2al82OW4wMDVseFh2OC0wdEVhUkJfTHpmdDlqT2l2aG1pbkc1UVNXVmVESU1JQVpXN2hJTEt3ZjlkZFpmRUkycnJHNVU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:56:53 GMT",
-      "createdAt": "2026-12-07T14:18:54.653Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Warhammer",
-        "#LegionsImperialis",
-        "#TabletopGaming",
-        "#WarhammerCommunity",
-        "#GamingNews",
-        "#Wargaming",
-        "#MiniatureWargaming",
-        "#TechNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "LegionsImperialis",
-        "fyp",
-        "news",
-        "Warhammer",
-        "TabletopGaming",
-        "WarhammerCommunity",
-        "GamingNews",
-        "Wargaming"
-      ],
-      "youtubeDescription": "New edition of Legions Imperialis makes epic-scale warfare even more epic\nWarhammer Community has announced a new edition of Legions Imperialis designed to expand epic-scale warfare.\nReported via Warhammer Community.\nFollow @qabid1 for fast daily world news.\n#Warhammer #LegionsImperialis #TabletopGaming #WarhammerCommunity #GamingNews #Wargaming #MiniatureWargaming #TechNews #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Legions Imperialis Warhammer Community",
-        "Legions Imperialis trailer reveal",
-        "Warhammer epic scale warfare gameplay"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Warhammer Community officially unveiled a new edition of Legions Imperialis today.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Warhammer Community",
-          "subjects": [],
-          "visualPrompt": "Broadcast news style visual showing Warhammer logo and Legions Imperialis title graphic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "This updated release focuses directly on expanding the scope of epic-scale miniature warfare.",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "Warhammer Community",
-          "subjects": [],
-          "visualPrompt": "Cinematic close-up of epic-scale tabletop miniatures deployed on a futuristic battlefield terrain.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Tabletop coverage highlights that the new system makes massive battlefield engagements even more epic.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Warhammer Community",
-          "subjects": [],
-          "visualPrompt": "High-impact graphics detailing tabletop game layout and Warhammer Community announcement text.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2e4a32402a",
-      "category": "tech",
-      "headline": "Why Your Next Set Of Tires Might Have Bluetooth",
-      "hookHeadline": "WHY YOUR NEXT SET OF TIRES MIGHT HAVE BLUETOOTH",
-      "viralTitle": "Why Your Next Set Of Tires Might Have Bluetooth #shorts",
-      "summary": "Why Your Next Set Of Tires Might Have Bluetooth Engadget Introducing the Pirelli Cyber Tyre: The Smart Tires That Talk to Us A Girls Guide to Cars",
-      "sourceName": "Engadget",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4c3JrSXEzZkhDdERrdkhEUzl3X2haa2dCV25SRDQzN05mcXNJVm9vXy13bWI3b0FoUTZTS0FyYW9TRDJRdXhfQjFfZUZoZDlCakw0U1RMb0YwZzlIQUNoSi1SQ3Z1NEVvRXhrMlFhQl9sUQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:30:00 GMT",
-      "createdAt": "2026-12-07T14:12:25.638Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#WhyYour",
-        "#SetOf",
-        "#MightHave",
-        "#Your"
-      ],
-      "youtubeDescription": "Why Your Next Set Of Tires Might Have Bluetooth\n\nReported via Engadget.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #WhyYour #SetOf #MightHave #Your",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Why Your Next Set Of Tires Might Have Bluetooth.",
-          "speakerName": "",
-          "speakerRole": "Engadget",
-          "subjects": [
-            {
-              "name": "Why Your Next",
-              "role": "Open HDR standard",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/HDR_10_logo_%28black%29.svg/330px-HDR_10_logo_%28black%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
       "status": "PENDING",
       "youtubeUrl": ""
     }

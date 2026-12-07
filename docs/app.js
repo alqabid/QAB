@@ -3050,7 +3050,7 @@ function renderNewsFeed() {
     container.innerHTML = `
       <div class="empty-box">
         <div><strong>No trending stories loaded yet for this filter.</strong></div>
-        <div>Click <strong>Scan Live News</strong> to pull fresh World, Gen Z, Campus &amp; Regional stories (&lt;48h).</div>
+        <div>Click <strong>Scan Live News</strong> to pull fresh World, Gen Z, Campus &amp; Regional stories (&lt;36h).</div>
         <button type="button" class="pill-btn pill-dark" id="newsEmptyScanBtn">Scan Live News Now</button>
       </div>
     `;
@@ -3210,21 +3210,66 @@ async function handleScanLiveNews() {
       ...(state.newsHistory || []).map((h) => h.headline),
     ].filter(Boolean);
     let addedCount = 0;
+    let updatedCount = 0;
     for (const st of incoming) {
-      if (!st?.id || byId.has(st.id) || historyIds.has(st.id)) continue;
+      if (!st?.id || historyIds.has(st.id)) continue;
+      const existing = byId.get(st.id);
+      if (existing) {
+        if (String(existing.status || "PENDING").toUpperCase() === "PENDING") {
+          const changed =
+            (st.category && st.category !== existing.category) ||
+            (st.region && st.region !== existing.region) ||
+            Boolean(st.isTrending) !== Boolean(existing.isTrending) ||
+            (st.pubDate && st.pubDate !== existing.pubDate);
+          if (changed) {
+            byId.set(st.id, {
+              ...existing,
+              category: st.category || existing.category,
+              region: st.region || existing.region,
+              isTrending: Boolean(st.isTrending),
+              pubDate: st.pubDate || existing.pubDate,
+            });
+            updatedCount++;
+          }
+        }
+        continue;
+      }
       if (knownHeadlines.some((prev) => isSimilarNewsHeadline(prev, st.headline))) continue;
       byId.set(st.id, st);
       knownHeadlines.push(st.headline);
       addedCount++;
     }
     state.newsStories = Array.from(byId.values());
-    if (addedCount > 0) {
-      await saveNewsDbToRepo(state.newsStories, `chore(news): add ${addedCount} trending stories [skip ci]`).catch(() => {});
+    if (addedCount > 0 || updatedCount > 0) {
+      await saveNewsDbToRepo(
+        state.newsStories,
+        `chore(news): add ${addedCount} & refresh ${updatedCount} verified stories [skip ci]`
+      ).catch(() => {});
     }
+    const regionLabelMap = {
+      global: "Worldwide",
+      us: "USA",
+      uk: "UK",
+      europe: "Europe",
+      africa: "Africa",
+      "middle-east": "Middle East",
+    };
+    const catLabelMap = {
+      all: "All Breaking",
+      world: "World",
+      sports: "Sports",
+      entertainment: "Entertainment",
+      politics: "Politics",
+      tech: "Tech & Viral",
+      genz: "Gen Z & Hip-Hop",
+      campus: "Schools & Campus",
+    };
+    const regName = regionLabelMap[state.newsRegion || "global"] || "Worldwide";
+    const catName = catLabelMap[state.newsCategory || "all"] || "Breaking";
     showToast(
       incoming.length > 0
-        ? `Loaded ${incoming.length} live breaking stories (${addedCount} new).`
-        : "No new breaking headlines right now.",
+        ? `Loaded ${incoming.length} verified ${regName} • ${catName} stories (${addedCount} new).`
+        : `No new verified ${regName} • ${catName} headlines right now.`,
       "success"
     );
   } catch (err) {

@@ -3,7 +3,6 @@ import { jsonResponse, verifySessionRequest } from "./_session.js";
 
 const FEED_SOURCES = {
   world: [
-    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
     {
@@ -70,57 +69,462 @@ const FEED_SOURCES = {
   ],
 };
 
-const REGION_FEEDS = {
-  us: [
-    { name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" },
-    {
-      name: "Google News US",
-      url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
-    },
-    { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
-    {
-      name: "Google News US Culture",
-      url: "https://news.google.com/rss/search?q=(US+rapper+OR+NBA+OR+NFL+OR+college+campus+OR+musician)+when:2d&hl=en-US&gl=US&ceid=US:en",
-    },
-  ],
-  uk: [
-    { name: "Google Trends UK", url: "https://trends.google.com/trending/rss?geo=GB" },
-    { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
-    { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
-    {
-      name: "Google News UK",
-      url: "https://news.google.com/rss/search?q=UK+OR+London+OR+Manchester+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
-    },
-  ],
-  europe: [
-    { name: "BBC Europe", url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
-    {
-      name: "Google News Europe",
-      url: "https://news.google.com/rss/search?q=(Europe+OR+EU+OR+France+OR+Germany+OR+Spain)+news+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
-    },
-  ],
+// Google Trends feeds are uncategorized; only used in "all" scans and strictly auto-classified by content.
+const TRENDS_FEEDS = {
+  global: [{ name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" }],
+  us: [{ name: "Google Trends US", url: "https://trends.google.com/trending/rss?geo=US" }],
+  uk: [{ name: "Google Trends UK", url: "https://trends.google.com/trending/rss?geo=GB" }],
   africa: [
     { name: "Google Trends Nigeria", url: "https://trends.google.com/trending/rss?geo=NG" },
     { name: "Google Trends South Africa", url: "https://trends.google.com/trending/rss?geo=ZA" },
-    { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
-    {
-      name: "Google News Africa",
-      url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+South+Africa+OR+Kenya+OR+Afrobeats)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
-    },
   ],
-  "middle-east": [
-    { name: "Google Trends UAE", url: "https://trends.google.com/trending/rss?geo=AE" },
-    { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
-    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
-    {
-      name: "Google News Middle East",
-      url: "https://news.google.com/rss/search?q=(Middle+East+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt)+when:2d&hl=en-US&gl=US&ceid=US:en",
-    },
-  ],
+  "middle-east": [{ name: "Google Trends UAE", url: "https://trends.google.com/trending/rss?geo=AE" }],
 };
+
+const REGION_CATEGORY_FEEDS = {
+  us: {
+    world: [
+      {
+        name: "Google News US",
+        url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+      },
+      {
+        name: "Google News US News",
+        url: "https://news.google.com/rss/search?q=(United+States+OR+America+OR+Washington+OR+New+York+OR+California)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    sports: [
+      { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
+      {
+        name: "Google News US Sports",
+        url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    entertainment: [
+      {
+        name: "Google News US Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
+      },
+      {
+        name: "Google News US Celebrity",
+        url: "https://news.google.com/rss/search?q=(Hollywood+OR+Billboard+OR+Grammy+OR+Netflix+OR+actor+OR+singer+OR+movie)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    politics: [
+      {
+        name: "Google News US Politics",
+        url: "https://news.google.com/rss/search?q=(White+House+OR+Congress+OR+Senate+OR+Supreme+Court+OR+Trump)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    tech: [
+      {
+        name: "Google News US Tech",
+        url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    genz: [
+      {
+        name: "Google News US Rap & Culture",
+        url: "https://news.google.com/rss/search?q=(US+rapper+OR+Drake+OR+Kendrick+OR+Travis+Scott+OR+NBA+OR+NFL+OR+musician)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+      { name: "XXL Mag", url: "https://www.xxlmag.com/feed/" },
+    ],
+    campus: [
+      {
+        name: "Google News Campus US",
+        url: "https://news.google.com/rss/search?q=(university+OR+college+OR+high+school+OR+students+OR+campus+OR+NCAA)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+  },
+  uk: {
+    world: [
+      { name: "BBC UK", url: "https://feeds.bbci.co.uk/news/uk/rss.xml" },
+      { name: "Sky News UK", url: "https://feeds.skynews.com/feeds/rss/uk.xml" },
+      {
+        name: "Google News UK",
+        url: "https://news.google.com/rss/search?q=(UK+OR+Britain+OR+London+OR+Manchester)+news+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    sports: [
+      { name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml" },
+      { name: "Sky News Sports", url: "https://feeds.skynews.com/feeds/rss/sports.xml" },
+      {
+        name: "Google News UK Sports",
+        url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    entertainment: [
+      {
+        name: "BBC Entertainment",
+        url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      },
+      { name: "Sky News Entertainment", url: "https://feeds.skynews.com/feeds/rss/entertainment.xml" },
+      {
+        name: "Google News UK Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    politics: [
+      { name: "BBC Politics", url: "https://feeds.bbci.co.uk/news/politics/rss.xml" },
+      { name: "Sky News Politics", url: "https://feeds.skynews.com/feeds/rss/politics.xml" },
+    ],
+    tech: [
+      {
+        name: "Google News UK Tech",
+        url: "https://news.google.com/rss/search?q=(UK+OR+Britain+OR+London)+(tech+OR+AI+OR+startup+OR+Ofcom+OR+cyber)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    genz: [
+      {
+        name: "Google News UK Culture",
+        url: "https://news.google.com/rss/search?q=(Central+Cee+OR+Stormzy+OR+Skepta+OR+Dave+OR+Raye+OR+UK+rap+OR+grime+OR+Glastonbury)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    campus: [
+      {
+        name: "Google News UK Campus",
+        url: "https://news.google.com/rss/search?q=(UK+university+OR+Oxford+OR+Cambridge+OR+GCSE+OR+A-level+OR+students)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+  },
+  europe: {
+    world: [
+      { name: "BBC Europe", url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
+      {
+        name: "Google News Europe",
+        url: "https://news.google.com/rss/search?q=(Europe+OR+EU+OR+France+OR+Germany+OR+Spain+OR+Italy)+news+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    sports: [
+      {
+        name: "Google News Europe Sports",
+        url: "https://news.google.com/rss/search?q=(Champions+League+OR+La+Liga+OR+Bundesliga+OR+Serie+A+OR+Ligue+1+OR+Euro+football)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    entertainment: [
+      {
+        name: "Google News Europe Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IE&gl=IE&ceid=IE:en",
+      },
+      {
+        name: "Google News Europe Film & Music",
+        url: "https://news.google.com/rss/search?q=(Cannes+OR+Eurovision+OR+Berlinale+OR+Venice+film+OR+Paris+concert+OR+European+singer)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    politics: [
+      {
+        name: "Google News Europe Politics",
+        url: "https://news.google.com/rss/search?q=(European+Union+OR+Brussels+OR+Macron+OR+Germany+OR+Poland+OR+Ukraine+OR+NATO)+politics+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    tech: [
+      {
+        name: "Google News Europe Tech",
+        url: "https://news.google.com/rss/search?q=(EU+OR+Europe+OR+Germany+OR+France)+(AI+Act+OR+startup+OR+tech+OR+GDPR+OR+space)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    genz: [
+      {
+        name: "Google News Europe Culture",
+        url: "https://news.google.com/rss/search?q=(European+rapper+OR+Eurovision+OR+Rosalia+OR+Aya+Nakamura+OR+football+star)+Europe+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+    campus: [
+      {
+        name: "Google News Europe Campus",
+        url: "https://news.google.com/rss/search?q=(university+OR+students+OR+campus)+(France+OR+Germany+OR+Spain+OR+Italy+OR+Europe)+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      },
+    ],
+  },
+  africa: {
+    world: [
+      { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+      {
+        name: "Google News Africa",
+        url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Ethiopia+OR+Morocco)+news+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+    sports: [
+      {
+        name: "Google News South Africa Sports",
+        url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-ZA&gl=ZA&ceid=ZA:en",
+      },
+      {
+        name: "Google News Africa Sports",
+        url: "https://news.google.com/rss/search?q=(Africa+OR+AFCON+OR+CAF+OR+%22Super+Eagles%22+OR+%22Bafana+Bafana%22+OR+%22Black+Stars%22+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Morocco)+(football+OR+soccer+OR+athletics+OR+basketball+OR+cricket+OR+rugby+OR+boxing)+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+    entertainment: [
+      {
+        name: "Google News Nigeria Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-NG&gl=NG&ceid=NG:en",
+      },
+      {
+        name: "Google News Ghana Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-GH&gl=GH&ceid=GH:en",
+      },
+      {
+        name: "Google News Kenya Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-KE&gl=KE&ceid=KE:en",
+      },
+      {
+        name: "Google News South Africa Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-ZA&gl=ZA&ceid=ZA:en",
+      },
+      {
+        name: "Google News Africa Entertainment",
+        url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Afrobeats+OR+Nollywood+OR+Amapiano)+(music+OR+celebrity+OR+movie+OR+actor+OR+singer+OR+album+OR+concert)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    politics: [
+      { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+      {
+        name: "Google News Africa Politics",
+        url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Ethiopia+OR+Sudan+OR+%22African+Union%22+OR+ECOWAS)+(president+OR+election+OR+parliament+OR+government+OR+minister+OR+court)+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+    tech: [
+      {
+        name: "Google News Africa Tech",
+        url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Lagos+OR+Kenya+OR+Nairobi+OR+%22South+Africa%22+OR+Ghana)+(tech+OR+startup+OR+fintech+OR+AI+OR+telecom+OR+cybersecurity)+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+    genz: [
+      {
+        name: "Google News Africa Gen Z & Afrobeats",
+        url: "https://news.google.com/rss/search?q=(Afrobeats+OR+Amapiano+OR+%22Burna+Boy%22+OR+Wizkid+OR+Davido+OR+Rema+OR+Asake+OR+Tyla+OR+Tems+OR+%22Ayra+Starr%22+OR+Stonebwoy+OR+%22Shatta+Wale%22+OR+%22Black+Sherif%22)+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+      {
+        name: "Google News Nigeria Entertainment",
+        url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+    campus: [
+      {
+        name: "Google News Africa Campus",
+        url: "https://news.google.com/rss/search?q=(university+OR+students+OR+campus+OR+school+OR+WAEC+OR+JAMB+OR+NSFAS+OR+UNILAG+OR+OAU+OR+KNUST)+(Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Africa)+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
+      },
+    ],
+  },
+  "middle-east": {
+    world: [
+      { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
+      { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+      {
+        name: "Google News Middle East",
+        url: "https://news.google.com/rss/search?q=(%22Middle+East%22+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt+OR+Lebanon)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    sports: [
+      {
+        name: "Google News Middle East Sports",
+        url: "https://news.google.com/rss/search?q=(%22Saudi+Pro+League%22+OR+%22Al-Hilal%22+OR+%22Al-Nassr%22+OR+%22Abu+Dhabi+GP%22+OR+Qatar+OR+Dubai+OR+UAE+OR+Saudi+OR+Egypt)+(football+OR+soccer+OR+F1+OR+boxing+OR+UFC+OR+tennis+OR+golf+OR+sport)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    entertainment: [
+      {
+        name: "Google News Middle East Entertainment",
+        url: "https://news.google.com/rss/search?q=(%22Middle+East%22+OR+Dubai+OR+%22Abu+Dhabi%22+OR+Saudi+OR+Riyadh+OR+Egypt+OR+Cairo+OR+Lebanon+OR+Beirut+OR+Arab)+(film+OR+cinema+OR+music+OR+singer+OR+concert+OR+festival+OR+actor+OR+celebrity)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    politics: [
+      { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
+      { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    ],
+    tech: [
+      {
+        name: "Google News Middle East Tech",
+        url: "https://news.google.com/rss/search?q=(Dubai+OR+UAE+OR+Saudi+OR+Riyadh+OR+Qatar+OR+Israel)+(AI+OR+tech+OR+startup+OR+fintech+OR+cyber)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    genz: [
+      {
+        name: "Google News Middle East Culture",
+        url: "https://news.google.com/rss/search?q=(Dubai+OR+Saudi+OR+Egypt+OR+Lebanon+OR+%22Abu+Dhabi%22)+(music+OR+concert+OR+creator+OR+streamer+OR+gaming+OR+rapper)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+    campus: [
+      {
+        name: "Google News Middle East Campus",
+        url: "https://news.google.com/rss/search?q=(university+OR+students+OR+campus)+(Dubai+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      },
+    ],
+  },
+};
+
+const ALL_CATEGORIES = ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"];
 
 const FLUFF_HEADLINE_RE =
   /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
+
+const BETTING_OR_SPAM_HEADLINE_RE =
+  /\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint)\b/i;
+
+const NON_ENGLISH_MARKER_RE =
+  /\b(le partite|di oggi|il calendario|gli orari|giornata|en vivo|última hora|actualité|nachrichten|futebol|partido de hoy)\b/i;
+
+const SPORTS_TOPIC_RE =
+  /(?:\b(?:fc|cf|sc|afc|united|city|rovers|athletic)\b[^\n]{0,30}\bvs\.?\b|\bvs\.?\b[^\n]{0,30}\b(?:fc|cf|sc|afc|united|city|rovers|athletic|clash|derby|highlights|recap|game\s+\d)\b)|\b(premier league|champions league|europa league|nations league|serie a|la liga|bundesliga|super lig|saudi pro league|al-hilal|al-nassr|al ain|kasimpasa|kasımpaşa|göztepe|goztepe|sassuolo|afcon|\bcaf\b|\bfifa\b|\buefa\b|\bnba\b|\bnfl\b|\bmlb\b|\bnhl\b|\bufc\b|\bf1\b|formula 1|grand prix|bafana bafana|super eagles|black stars|kaizer chiefs|orlando pirates|mamelodi sundowns|arsenal|chelsea|liverpool|man utd|manchester united|man city|barcelona|real madrid|quarterback|midfielder|striker|goalkeeper|playoffs|touchdown|wicket|cricket|tennis|boxing|relegation|hat-trick|penalty shootout|ballon d'or|globe soccer|footballer|soccer|goal\.com|espn|supersport|bbc sport|sky sports)\b/i;
+
+const ENTERTAINMENT_TOPIC_RE =
+  /\b(actor|actress|singer|rapper|hip-hop|musician|artiste|album|song|single|spotify|grammy|golden globe|golden globes|oscar|oscars|emmy|nollywood|hollywood|afrobeats|amapiano|concert|tour|premiere|box office|netflix|hbo|disney|movie|film|series|showrunner|celebrity|fashion icon|music video|streams|wizkid|burna boy|davido|rema|asake|tyla|tems|ayra starr|stonebwoy|shatta wale|black sherif|funke akindele|patience ozokwor|ini edo|sauti sol|bebe cool|jose chameleone|oprah|sean paul|drake|kendrick|usher|kanye|travis scott|playboi carti|sabrina carpenter|taylor swift|beyonce|rihanna|justin bieber|selena gomez|mindy kaling|harry potter|banksy)\b/i;
+
+const CAMPUS_TOPIC_RE =
+  /\b(university|college|campus|high school|students|student|undergraduate|professor|tuition|scholarship|waec|jamb|nsfas|unilag|\boau\b|knust|oxford|cambridge|harvard|\bncaa\b|school ranks|schools)\b/i;
+
+const TECH_TOPIC_RE =
+  /\b(ai|artificial intelligence|openai|anthropic|apple|google|microsoft|nvidia|tesla|spacex|android|iphone|cyberattack|ransomware|startup|fintech|crypto|bitcoin|chip|semiconductor|humanoid robot|robotics|software|smartphone|antitrust|earbuds)\b/i;
+
+const POLITICS_TOPIC_RE =
+  /\b(president|prime minister|parliament|senate|congress|election|minister|government|sanctions|ceasefire|treaty|diplomat|missile|military|troops|tariff|white house|kremlin|downing street|westminster|african union|ecowas|\bnato\b|supreme court|summit|bill|protest)\b/i;
+
+const REGION_KEYWORDS = {
+  africa:
+    /\b(africa|african|nigeria|nigerian|lagos|abuja|ghana|ghanaian|accra|south africa|south african|johannesburg|cape town|pretoria|kenya|kenyan|nairobi|ethiopia|morocco|uganda|ugandan|kampala|tanzania|senegal|cameroon|ivory coast|zimbabwe|afrobeats|amapiano|nollywood|afcon|\becowas\b|african union|bafana|super eagles|black stars|kaizer chiefs|unilag|waec|jamb|nsfas|wizkid|burna boy|davido|rema|asake|tyla|tems|ayra starr|stonebwoy|shatta wale|black sherif|funke akindele|patience ozokwor|ini edo|sauti sol|bebe cool|jose chameleone)\b/i,
+  "middle-east":
+    /\b(middle east|middle-east|saudi|saudi arabia|riyadh|jeddah|uae|emirati|dubai|abu dhabi|qatar|doha|israel|israeli|gaza|palestin|iran|iranian|tehran|iraq|lebanon|beirut|egypt|egyptian|cairo|jordan|kuwait|oman|bahrain|syria|yemen|al-hilal|al-nassr|al ain|al-dawsari)\b/i,
+  uk: /\b(uk|u\.k\.|britain|british|england|english|london|manchester|liverpool|birmingham|scotland|wales|welsh|westminster|downing street|nhs|wembley|bbc|prince william|king charles|stonehenge|glastonbury)\b/i,
+  europe:
+    /\b(europe|european|\beu\b|france|french|paris|germany|german|berlin|afd|spain|spanish|madrid|italy|italian|rome|serie a|sassuolo|turkey|turkish|kasimpasa|kasımpaşa|göztepe|goztepe|ireland|irish|dublin|ukraine|zelensky|lithuania|poland|brussels|eurovision|cannes)\b/i,
+  us: /\b(u\.s\.|usa|united states|america|american|washington|white house|congress|senate|trump|biden|new york|los angeles|hollywood|california|texas|florida|miami|nba|nfl|mlb|nhl|ncaa|chargers|harbaugh|golden globe|golden globes|target|wahpeton)\b/i,
+};
+
+const SOURCE_REGION_HINTS = {
+  africa:
+    /\b(bbc africa|modern ghana|3news|pulse nigeria|guardian nigeria|punch|vanguard|the whistler|leadership|galaxy television|timeslive|iol|daily sun|mail & guardian|news24|supersport|citizen digital|techish kenya|uganda media|face2face africa|music in africa|business post nigeria|edugist|album talks|nigeria|ghana|kenya|south africa)\b/i,
+  "middle-east": /\b(bbc middle east|al jazeera|gulf news|khaleej|arab news|egypt independent|tradearabia|uae)\b/i,
+  uk: /\b(bbc uk|sky news uk|the guardian|the independent|the telegraph|bbc sport)\b/i,
+  europe: /\b(bbc europe|irish independent|rte\.ie|france 24|euronews)\b/i,
+  us: /\b(espn|today\.com|usa today|xxl mag|google news us|google trends us)\b/i,
+};
+
+export function isValidNewsHeadline(headline = "", sourceName = "") {
+  const h = String(headline || "").trim();
+  const s = String(sourceName || "").trim();
+  if (!h || h.length < 24) return false;
+  const words = h.replace(/[^\w\s'-]/g, " ").split(/\s+/).filter(Boolean);
+  if (words.length < 4) return false;
+  if (FLUFF_HEADLINE_RE.test(h)) return false;
+  if (BETTING_OR_SPAM_HEADLINE_RE.test(`${h} ${s}`)) return false;
+  if (NON_ENGLISH_MARKER_RE.test(h)) return false;
+  const nonAsciiLetters = (h.match(/[\u0400-\u04FF\u0600-\u06FF\u4E00-\u9FFF]/g) || []).length;
+  if (nonAsciiLetters > 3) return false;
+  return true;
+}
+
+export function inferAccurateCategory(item = {}, feedCat = "world") {
+  const txt = `${item?.headline || ""} ${item?.summary || ""} ${item?.sourceName || ""}`;
+  const isSports = SPORTS_TOPIC_RE.test(txt);
+  const isEnt = ENTERTAINMENT_TOPIC_RE.test(txt);
+  const isCampus = CAMPUS_TOPIC_RE.test(txt);
+  const isTech = TECH_TOPIC_RE.test(txt);
+  const isPol = POLITICS_TOPIC_RE.test(txt);
+
+  // Explicit match/league/team sports must NEVER leak into entertainment, politics, tech, or world
+  if (isSports) {
+    if (feedCat === "campus" && isCampus) return "campus";
+    if (feedCat === "genz" && isEnt) return "genz";
+    if (feedCat === "world" && /\b(murdered|killed|arrested|convicted|dead)\b/i.test(item?.headline || "")) {
+      return "world";
+    }
+    return "sports";
+  }
+  if (feedCat === "genz") {
+    if (isPol && !isEnt) return "politics";
+    if (isCampus && !isEnt) return "campus";
+    return isEnt || /\b(rapper|artist|athlete|viral|tiktok|streamer|youtuber)\b/i.test(txt)
+      ? "genz"
+      : "entertainment";
+  }
+  if (feedCat === "campus") {
+    return isCampus ? "campus" : isPol ? "politics" : isEnt ? "entertainment" : "world";
+  }
+  if (feedCat === "auto") {
+    if (isEnt) return "entertainment";
+    if (isCampus) return "campus";
+    if (isTech) return "tech";
+    if (isPol) return "politics";
+    return "world";
+  }
+  if (isEnt && !isPol) return "entertainment";
+  if (isCampus && feedCat !== "politics") return "campus";
+  if (feedCat === "entertainment" && isPol && !isEnt) return "politics";
+  if (feedCat === "tech" && !isTech && isPol) return "politics";
+  return FEED_SOURCES[feedCat] ? feedCat : "world";
+}
+
+export function detectRegionsInText(headline = "", summary = "", sourceName = "") {
+  const body = `${headline || ""} ${summary || ""}`;
+  const textRegions = new Set();
+  for (const [reg, re] of Object.entries(REGION_KEYWORDS)) {
+    if (re.test(body)) textRegions.add(reg);
+  }
+  const sourceRegions = new Set();
+  for (const [reg, re] of Object.entries(SOURCE_REGION_HINTS)) {
+    if (re.test(String(sourceName || ""))) sourceRegions.add(reg);
+  }
+  return { textRegions, sourceRegions };
+}
+
+export function matchesRegionTruth(item = {}, reqRegion = "global") {
+  const { textRegions, sourceRegions } = detectRegionsInText(
+    item?.headline,
+    item?.summary,
+    item?.sourceName
+  );
+  if (reqRegion === "global") {
+    return {
+      ok: true,
+      resolvedRegion:
+        textRegions.size === 1 ? Array.from(textRegions)[0] : sourceRegions.size === 1 ? Array.from(sourceRegions)[0] : "global",
+    };
+  }
+  if (textRegions.has(reqRegion)) {
+    return { ok: true, resolvedRegion: reqRegion };
+  }
+  // If headline/summary explicitly points to other region(s) and NOT reqRegion, reject it
+  if (textRegions.size > 0) {
+    return { ok: false, resolvedRegion: Array.from(textRegions)[0] };
+  }
+  // No explicit geography in headline: accept only if the outlet itself is native to reqRegion
+  if (sourceRegions.has(reqRegion)) {
+    return { ok: true, resolvedRegion: reqRegion };
+  }
+  return { ok: false, resolvedRegion: "global" };
+}
+
+export function buildFeedSpecs(reqCat = "all", reqRegion = "global") {
+  const specs = [];
+  if (reqRegion !== "global" && REGION_CATEGORY_FEEDS[reqRegion]) {
+    const table = REGION_CATEGORY_FEEDS[reqRegion];
+    if (reqCat !== "all" && table[reqCat]) {
+      for (const feed of table[reqCat]) {
+        specs.push({ ...feed, cat: reqCat, region: reqRegion });
+      }
+    } else {
+      for (const cat of ALL_CATEGORIES) {
+        const list = table[cat] || [];
+        if (list[0]) specs.push({ ...list[0], cat, region: reqRegion });
+      }
+      for (const feed of TRENDS_FEEDS[reqRegion] || []) {
+        specs.push({ ...feed, cat: "auto", region: reqRegion });
+      }
+    }
+    return specs;
+  }
+  const cats = reqCat !== "all" && FEED_SOURCES[reqCat] ? [reqCat] : ALL_CATEGORIES;
+  for (const cat of cats) {
+    for (const feed of FEED_SOURCES[cat] || []) {
+      specs.push({ ...feed, cat, region: "global" });
+    }
+  }
+  if (reqCat === "all") {
+    for (const feed of TRENDS_FEEDS.global || []) {
+      specs.push({ ...feed, cat: "auto", region: "global" });
+    }
+  }
+  return specs;
+}
 
 const CATEGORY_HASHTAGS = {
   world: ["#worldnews", "#breakingnews", "#globalnews", "#newsupdate", "#dailynews"],
@@ -524,36 +928,12 @@ export async function GET(request) {
     const url = new URL(request.url);
     const reqCat = (url.searchParams.get("category") || "all").trim().toLowerCase();
     const rawRegion = (url.searchParams.get("region") || "global").trim().toLowerCase();
-    const reqRegion = REGION_FEEDS[rawRegion] ? rawRegion : "global";
+    const reqRegion = REGION_CATEGORY_FEEDS[rawRegion] ? rawRegion : "global";
     const reqStyle = (url.searchParams.get("style") || "").trim().toLowerCase();
     const cats =
-      reqCat !== "all" && FEED_SOURCES[reqCat]
-        ? [reqCat]
-        : ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"];
+      reqCat !== "all" && FEED_SOURCES[reqCat] ? [reqCat] : ALL_CATEGORIES;
 
-    const feedSpecs = [];
-    if (reqRegion !== "global" && REGION_FEEDS[reqRegion]) {
-      if (reqCat === "genz" || reqCat === "campus") {
-        for (const feed of FEED_SOURCES[reqCat] || []) {
-          feedSpecs.push({ ...feed, cat: reqCat, region: reqRegion });
-        }
-        if (reqCat === "genz" && reqRegion === "us") {
-          const usCulture = REGION_FEEDS.us.find((f) => /culture/i.test(f.name));
-          if (usCulture) feedSpecs.push({ ...usCulture, cat: "genz", region: "us" });
-        }
-      } else {
-        const catTag = reqCat !== "all" && FEED_SOURCES[reqCat] ? reqCat : "world";
-        for (const feed of REGION_FEEDS[reqRegion]) {
-          feedSpecs.push({ ...feed, cat: catTag, region: reqRegion });
-        }
-      }
-    } else {
-      for (const cat of cats) {
-        for (const feed of FEED_SOURCES[cat] || []) {
-          feedSpecs.push({ ...feed, cat, region: "global" });
-        }
-      }
-    }
+    const feedSpecs = buildFeedSpecs(reqCat, reqRegion);
 
     const jobs = feedSpecs.map((feed) =>
       (async () => {
@@ -568,6 +948,7 @@ export async function GET(request) {
           if (!res.ok) return [];
           return parseRssXml(await res.text(), feed.name, feed.cat).map((it) => ({
             ...it,
+            feedCat: feed.cat,
             region: feed.region,
           }));
         } catch {
@@ -589,12 +970,29 @@ export async function GET(request) {
       const out = [];
       for (const item of all) {
         if (item.pubTimestamp && now - item.pubTimestamp > maxAgeMs) continue;
-        if (FLUFF_HEADLINE_RE.test(item.headline || "")) continue;
+        if (!isValidNewsHeadline(item.headline, item.sourceName)) continue;
+        const inferredCat = inferAccurateCategory(item, item.feedCat || item.category);
+        let finalCat = inferredCat;
+        if (reqCat !== "all") {
+          if (reqCat === "genz" && inferredCat === "entertainment" && item.feedCat === "genz") {
+            finalCat = "genz";
+          } else if (inferredCat !== reqCat) {
+            continue;
+          }
+        }
+        const regCheck = matchesRegionTruth(item, reqRegion);
+        if (!regCheck.ok) continue;
+
         const k = item.headline.toLowerCase().trim();
         const id = `wn_${crypto.createHash("sha1").update(k).digest("hex").slice(0, 10)}`;
         if (seen.has(k) || out.some((prev) => isSimilarHeadline(prev.headline, item.headline))) continue;
         seen.add(k);
-        out.push({ ...item, id });
+        out.push({
+          ...item,
+          category: finalCat,
+          region: regCheck.resolvedRegion || reqRegion,
+          id,
+        });
       }
       return out;
     };
@@ -604,9 +1002,9 @@ export async function GET(request) {
       deduped = collectFresh(36 * 3600 * 1000);
     }
 
-    // Interleave categories evenly when scanning global "all"
+    // Interleave categories evenly when scanning "all" (for both global and regional views)
     const picks = [];
-    if (reqCat === "all" && reqRegion === "global") {
+    if (reqCat === "all") {
       const byCat = Object.fromEntries(cats.map((c) => [c, deduped.filter((x) => x.category === c)]));
       let r = 0;
       while (picks.length < 12 && r < 6) {
@@ -619,6 +1017,12 @@ export async function GET(request) {
         }
         if (!any) break;
         r++;
+      }
+      if (picks.length < 12) {
+        const pickedIds = new Set(picks.map((p) => p.id));
+        for (const it of deduped) {
+          if (!pickedIds.has(it.id) && picks.length < 12) picks.push(it);
+        }
       }
     } else {
       picks.push(...deduped.slice(0, 12));
@@ -727,6 +1131,7 @@ export async function POST(request) {
     const systemPrompt = `You are a ${toneIntro}
 Write a straightforward, punchy 20-35 second news Short based ONLY on verified facts provided.
 STRICT RULES:
+0. STRICT FACTUAL ACCURACY: Every person, country, score, quote, number, and claim MUST come strictly from the Headline, Details, and Source below — NEVER invent statistics, quotes, outcomes, or unverified background facts.
 1. START DIRECTLY WITH THE NEWS FACT AT SECOND 0: Beat 1 must state WHO did WHAT immediately. NEVER start with meta-intros ("Here is what happened", "You won't believe", "Everyone is talking about", "Breaking news today", "Today we look at").
 2. ZERO REPETITION ACROSS BEATS: Every beat MUST deliver NEW information (Beat 1 = core lead fact; Beat 2 = exact quote, trigger, or key figure response; Beat 3+ = concrete impact or next step). NEVER rephrase Beat 1 in Beat 2. NEVER pad with clichés ("only time will tell", "everyone is watching", "comment below").
 3. Return strict JSON ONLY with: { "hookHeadline": string, "viralTitle": string (<= 90 chars ending with #shorts), "summary": string, "hashtags": string[], "videoQueries": string[], "beats": [{ "id": string, "text": string, "layout": "full"|"split", "videoQuery": string, "speakerName": string, "speakerRole": string, "subjectNames": string[], "visualPrompt": string }] }`;
