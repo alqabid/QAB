@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
+  "state": "healthy",
   "action": "publish-news",
   "proposalId": "prop_mxdizber_65bc",
   "runNumber": 181,
   "runId": 47899132922,
   "attempt": 1,
   "maxAttempts": 2,
-  "category": "external_api",
-  "errorSummary": "Error: News story \"wn_f50fc50912\" not found in _queue/news.json.",
-  "diagnosis": "The publishing pipeline failed because the specific news story ID 'wn_f50fc50912' could not be located in the active queue database (`_queue/news.json`), indicating the story was either already processed, expired, or cleaned up by a concurrent task.",
+  "category": "skipped_no_video",
+  "errorSummary": "",
+  "diagnosis": "No verified current video footage found for \"Rema’s ‘Calm Down’ becomes first African song to reach 2 billion Spotify streams\". Paste a YouTube clip URL or pick another story with live video coverage.",
   "fixSummary": "",
-  "userActionRequired": "Ensure the news queue is populated with active stories and avoid running concurrent publish jobs against the same `news.json` queue state.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-07T19:11:24.971Z"
+  "updatedAt": "2026-12-07T20:16:48.904Z"
 }
