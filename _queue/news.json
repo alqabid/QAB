@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:43:25.113Z",
+  "updatedAt": "2026-12-07T16:56:12.561Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -120,28 +120,20 @@
         "#sportsnews"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Reading",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "Bath",
-        "Prem",
-        "fyp",
         "BathRugby",
         "PremRugby",
         "Rugby",
-        "ReadingFC"
+        "ReadingFC",
+        "PremiershipRugby",
+        "SportsNews",
+        "Bath",
+        "RugbyNews",
+        "shorts",
+        "viral",
+        "trending",
+        "sportsnews"
       ],
-      "youtubeDescription": "Bath to play final two Prem home games at Reading\nBath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's Select Car Leasing Stadium.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#BathRugby #PremRugby #Rugby #ReadingFC #PremiershipRugby #SportsNews #Bath #RugbyNews #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "Bath to play final two Prem home games at Reading\n\nBath Rugby will play their final two Premiership home games of the 2026-27 season at Reading FC's Select Car Leasing Stadium.\n\n#BathRugby #PremRugby #Rugby #ReadingFC #PremiershipRugby #SportsNews #Bath #RugbyNews #shorts #viral #trending #sportsnews",
       "videoQueries": [
         "Bath Rugby players on pitch",
         "Select Car Leasing Stadium exterior",
@@ -152,7 +144,7 @@
       ],
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "Bath Rugby will play their final two Premiership home games of the 2026-27 season at Reading.",
           "layout": "full",
           "videoQuery": "Bath Rugby players on pitch",
@@ -167,10 +159,11 @@
           ],
           "visualPrompt": "Cinematic shot of Bath Rugby team walking out onto the rugby pitch.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Matches move to Reading FC’s Select Car Leasing Stadium while major redevelopment begins at The Rec.",
           "layout": "full",
           "videoQuery": "Select Car Leasing Stadium exterior",
@@ -185,10 +178,11 @@
           ],
           "visualPrompt": "Wide exterior shot of the Select Car Leasing Stadium in Reading.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "The temporary relocation offers increased stadium capacity for fans before Bath returns to their upgraded home.",
           "layout": "full",
           "videoQuery": "Rugby fans cheering stadium stands",
@@ -203,12 +197,15 @@
           ],
           "visualPrompt": "Atmospheric footage of rugby supporters cheering in packed stadium stands.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:56:11.874Z"
     },
     {
       "id": "wn_67818c46f9",
@@ -944,94 +941,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3fe055fba6",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu",
-      "hookHeadline": "ISRAEL’S EISENKOT FACES BATTLE IN VOTE TO UNSEAT NETANYA",
-      "viralTitle": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu #shorts",
-      "summary": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbHJqdnNpWmIxV001Nkc2NHgwZ3g1c25GcWhYVW1KZll5Si1iSEpyTkVoZVlzaHhvOEtNNjliREFGblJwQ0ZtaWdPZ09LMlpMOWZBUWszXzlBS2NQRzJQMEFDSXpXRHBWVGxlY0lGTlkybEI5Q2JlZzE4a2hueWpxbzNucmRpd0lSTkZkVmxzb0xjOV9SUzlKWHpRNF84YTdQR0VF?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:27:55 GMT",
-      "createdAt": "2026-12-07T16:02:14.281Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Israel Eisenkot Faces",
-          "canonicalTitle": "Gadi Eisenkot",
-          "role": "Israeli general and politician (born 1960)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Battle",
-          "canonicalTitle": "Battle",
-          "role": "Military engagement",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Battle_of_Waterloo_map.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#IsraelEisenkotFaces",
-        "#Battle",
-        "#Israel",
-        "#EisenkotFaces"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "IsraelEisenkotFaces",
-        "Battle",
-        "Israel",
-        "EisenkotFaces"
-      ],
-      "youtubeDescription": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu\n\nIsrael’s Eisenkot Faces Battle in Vote to Unseat Netanyahu\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsraelEisenkotFaces #Battle #Israel #EisenkotFaces",
-      "videoQueries": [
-        "Israel Eisenkot Faces interview speech news",
-        "Israel Eisenkot Faces Battle Vote news clip",
-        "Battle news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu.",
-          "layout": "full",
-          "speakerName": "Israel Eisenkot Faces",
-          "speakerRole": "Israeli general and politician (born 1960)",
-          "subjects": [
-            {
-              "name": "Israel Eisenkot Faces",
-              "role": "Israeli general and politician (born 1960)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Israel Eisenkot Faces news footage",
-          "visualPrompt": "News broadcast footage for Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-07T16:20:42.912Z"
     },
     {
       "id": "wn_919bf8ec4b",
@@ -2330,6 +2239,14 @@
       "status": "PUBLISHED",
       "youtubeUrl": "https://www.youtube.com/shorts/-ChN9vD3bdA",
       "finishedAt": "2026-12-07T16:25:50.793Z"
+    },
+    {
+      "id": "wn_3fe055fba6",
+      "headline": "Israel’s Eisenkot Faces Battle in Vote to Unseat Netanyahu",
+      "category": "world",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-07T16:20:42.912Z"
     }
   ]
 }
