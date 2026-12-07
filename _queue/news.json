@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:58:32.874Z",
+  "updatedAt": "2026-12-07T17:58:48.987Z",
   "stories": [
     {
       "id": "wn_6286aa4c4a",
@@ -44,28 +44,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Legal",
         "Stonehenge",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "fyp",
-        "news",
         "WorldNews",
         "History",
         "TravelNews",
-        "UKNews"
+        "UKNews",
+        "Weddings",
+        "Heritage",
+        "EnglishHeritage",
+        "NewsShorts",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Legal weddings will be held at Stonehenge for the first time next year\nLegal weddings will be held at the prehistoric monument Stonehenge for the first time next year.\nReported via The Washington Post.\nFollow @qabid1 for fast daily world news.\n#Stonehenge #WorldNews #History #TravelNews #UKNews #Weddings #Heritage #EnglishHeritage #NewsShorts #QAB #shorts #viral",
+      "youtubeDescription": "Legal weddings will be held at Stonehenge for the first time next year\n\nLegal weddings will be held at the prehistoric monument Stonehenge for the first time next year.\n\n#Stonehenge #WorldNews #History #TravelNews #UKNews #Weddings #Heritage #EnglishHeritage #NewsShorts #QAB #shorts #viral",
       "videoQueries": [
         "Stonehenge prehistoric monument England aerial",
         "English Heritage landmark UK tourism",
@@ -91,7 +83,8 @@
           ],
           "visualPrompt": "Wide drone shot of the ancient stone circle at Stonehenge.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -109,7 +102,8 @@
           ],
           "visualPrompt": "Close up of the massive weathered sarsen stones.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -127,12 +121,15 @@
           ],
           "visualPrompt": "Tourists walking around the perimeter ropes at the historic monument.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T17:58:48.172Z"
     },
     {
       "id": "wn_61c52dc540",
