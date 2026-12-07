@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "publish-proposal",
+  "state": "healing",
+  "action": "publish-news",
   "proposalId": "prop_mxdizber_65bc",
-  "runNumber": 166,
-  "runId": 47875570820,
-  "attempt": 0,
+  "runNumber": 181,
+  "runId": 47899132922,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
+  "category": "diagnosing",
+  "errorSummary": "Error: News story \"wn_f50fc50912\" not found in _queue/news.json.",
+  "diagnosis": "Attempt 1/2: Inspecting stack trace and preparing an automatic fix…",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-07T17:26:52.436Z"
+  "updatedAt": "2026-12-07T19:11:15.874Z"
 }
