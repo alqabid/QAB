@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T16:57:01.282Z",
+  "updatedAt": "2026-12-07T16:59:02.955Z",
   "stories": [
     {
       "id": "wn_be78c0fae3",
@@ -1776,28 +1776,20 @@
         "#trending"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Summit",
-        "Police",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
         "GlobalSummit",
-        "fyp",
         "TrafficAlert",
         "News",
         "BreakingNews",
         "PoliceNotice",
-        "SummitNews"
+        "SummitNews",
+        "TrafficCongestion",
+        "TravelDelay",
+        "WorldNews",
+        "shorts",
+        "viral",
+        "trending"
       ],
-      "youtubeDescription": "Global Summit: Police urge early start after Day 1 congestion\nPolice have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.\nReported via The Siasat Daily.\nFollow @qabid1 for fast daily world news.\n#GlobalSummit #TrafficAlert #News #BreakingNews #PoliceNotice #SummitNews #TrafficCongestion #TravelDelay #WorldNews #shorts #viral #trending",
+      "youtubeDescription": "Global Summit: Police urge early start after Day 1 congestion\n\nPolice have urged Global Summit attendees to travel early following severe Day 1 traffic congestion.\n\n#GlobalSummit #TrafficAlert #News #BreakingNews #PoliceNotice #SummitNews #TrafficCongestion #TravelDelay #WorldNews #shorts #viral #trending",
       "videoQueries": [
         "Police directing summit venue traffic",
         "Global summit traffic gridlock",
@@ -1808,7 +1800,7 @@
       ],
       "beats": [
         {
-          "id": 1,
+          "id": "beat-1",
           "text": "Police urged Global Summit attendees to leave early following severe traffic congestion on Day 1.",
           "layout": "full",
           "videoQuery": "Police directing summit venue traffic",
@@ -1828,10 +1820,11 @@
           ],
           "visualPrompt": "Police officers managing heavy traffic outside a large international summit conference hall.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
-          "id": 2,
+          "id": "beat-2",
           "text": "Major roads around the venue suffered massive gridlock, trapping delegates and local commuters in heavy delays.",
           "layout": "full",
           "videoQuery": "Global summit traffic gridlock",
@@ -1851,10 +1844,11 @@
           ],
           "visualPrompt": "Aerial shot of long lines of cars gridlocked near a modern international summit building.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
-          "id": 3,
+          "id": "beat-3",
           "text": "Officers released urgent travel advice instructing all attendees to adjust schedules before tomorrow's opening sessions.",
           "layout": "full",
           "videoQuery": "Police advisory signage venue",
@@ -1874,12 +1868,15 @@
           ],
           "visualPrompt": "Digital road sign displaying travel advisories near a summit security checkpoint.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-07T16:59:02.361Z"
     },
     {
       "id": "wn_edba9bd95e",
