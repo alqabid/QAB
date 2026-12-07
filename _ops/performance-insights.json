@@ -1,41 +1,41 @@
 {
-  "updatedAt": "2026-12-07T17:01:45.696Z",
+  "updatedAt": "2026-12-07T17:05:32.852Z",
   "totalVideos": 73,
-  "totalViews": 16340,
-  "avgViews": 224,
+  "totalViews": 16416,
+  "avgViews": 225,
   "topFormats": [
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 2286,
-      "avgViews": 762,
-      "avgLikes": 6
+      "totalViews": 2309,
+      "avgViews": 770,
+      "avgLikes": 7
     },
     {
       "name": "clip",
       "count": 20,
-      "totalViews": 8428,
-      "avgViews": 421,
+      "totalViews": 8448,
+      "avgViews": 422,
       "avgLikes": 5
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1264,
-      "avgViews": 316,
-      "avgLikes": 2
+      "totalViews": 1275,
+      "avgViews": 319,
+      "avgLikes": 3
     },
     {
       "name": "comparison",
       "count": 7,
-      "totalViews": 1357,
-      "avgViews": 194,
+      "totalViews": 1362,
+      "avgViews": 195,
       "avgLikes": 3
     },
     {
       "name": "news",
       "count": 39,
-      "totalViews": 3005,
+      "totalViews": 3022,
       "avgViews": 77,
       "avgLikes": 1
     }
@@ -44,44 +44,44 @@
     {
       "name": "Kai Cenat vs Tylil",
       "count": 1,
-      "totalViews": 1180,
-      "avgViews": 1180,
+      "totalViews": 1185,
+      "avgViews": 1185,
       "avgLikes": 11
     },
     {
       "name": "Tota",
       "count": 2,
-      "totalViews": 1762,
-      "avgViews": 881,
-      "avgLikes": 9
+      "totalViews": 1769,
+      "avgViews": 885,
+      "avgLikes": 10
     },
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2581,
-      "avgViews": 860,
+      "totalViews": 2590,
+      "avgViews": 863,
       "avgLikes": 15
     },
     {
       "name": "Blueface Mom Says",
       "count": 1,
-      "totalViews": 594,
-      "avgViews": 594,
+      "totalViews": 603,
+      "avgViews": 603,
       "avgLikes": 5
     },
     {
       "name": "Ray",
       "count": 3,
-      "totalViews": 1451,
+      "totalViews": 1452,
       "avgViews": 484,
-      "avgLikes": 3
+      "avgLikes": 4
     },
     {
       "name": "Rakai",
       "count": 6,
-      "totalViews": 2780,
-      "avgViews": 463,
-      "avgLikes": 4
+      "totalViews": 2782,
+      "avgViews": 464,
+      "avgLikes": 5
     }
   ],
   "topVideos": [
@@ -102,8 +102,8 @@
       "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
       "format": "clip",
       "streamer": "Tota",
-      "views": 1415,
-      "likes": 8,
+      "views": 1416,
+      "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-06T13:48:34Z"
     },
@@ -113,8 +113,8 @@
       "url": "https://www.youtube.com/shorts/RAr3YpozDPk",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1296,
-      "likes": 13,
+      "views": 1297,
+      "likes": 14,
       "comments": 0,
       "publishedAt": "2026-12-06T14:51:27Z"
     },
@@ -124,8 +124,8 @@
       "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1292,
-      "likes": 15,
+      "views": 1296,
+      "likes": 16,
       "comments": 0,
       "publishedAt": "2026-12-06T14:52:33Z"
     },
@@ -135,11 +135,11 @@
       "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1279,
+      "views": 1284,
       "likes": 29,
       "comments": 0,
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (762 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1180 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1445 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (770 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1185 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1445 views)."
 }

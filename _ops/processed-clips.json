@@ -180,5 +180,31 @@
     "title": "his feet",
     "youtubeUrl": "https://www.youtube.com/shorts/wy8IXI9H2bA",
     "processedAt": "2026-12-07T17:10:18.653Z"
+  },
+  {
+    "clipId": "twitch:IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "projectId": "propose-skip-c-0",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Tota",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
+    "videoId": "2940111158",
+    "vodOffset": 7680,
+    "titleKey": "tota::outside",
+    "title": "outside",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-07T17:06:37.966Z"
+  },
+  {
+    "clipId": "twitch:SuccessfulSquareKoupreyMoreCowbell-geO5PicJu6WgX1_o",
+    "projectId": "propose-skip-comp-2",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Ray",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SuccessfulSquareKoupreyMoreCowbell-geO5PicJu6WgX1_o",
+    "videoId": "2950428392",
+    "vodOffset": 2449,
+    "titleKey": "",
+    "title": "a",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-07T17:11:25.335Z"
   }
 ]
