@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:29:41.795Z",
+  "updatedAt": "2026-12-08T10:30:22.863Z",
   "stories": [
     {
       "id": "wn_76ba7fbc44",
@@ -165,6 +165,132 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T10:29:30.828Z"
+    },
+    {
+      "id": "wn_4c13a85af1",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott - Rhyno | MP3 Download",
+      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
+      "viralTitle": "Travis Scott New Leak 'Rhyno' Hits The Internet #shorts",
+      "summary": "American rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:29:11.734Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#travisscott",
+        "#cactusjack",
+        "#utopia",
+        "#hiphopnews",
+        "#rapculture",
+        "#musicnews",
+        "#leaks",
+        "#newmusic",
+        "#viral",
+        "#shorts",
+        "#trending",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "travisscott",
+        "cactusjack",
+        "utopia",
+        "hiphopnews",
+        "rapculture",
+        "musicnews",
+        "leaks",
+        "newmusic",
+        "viral",
+        "shorts",
+        "trending",
+        "rapnews"
+      ],
+      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\n\nAmerican rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.\n\n#travisscott #cactusjack #utopia #hiphopnews #rapculture #musicnews #leaks #newmusic #viral #shorts #trending #rapnews",
+      "videoQueries": [
+        "Travis Scott live performance concert",
+        "Travis Scott studio recording session",
+        "Travis Scott Utopia album clips",
+        "Travis Scott interview speech news",
+        "Travis Scott Rhyno MP3 Download news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott fans are buzzing after a new unreleased track titled 'Rhyno' surfaced online today.",
+          "layout": "full",
+          "videoQuery": "Travis Scott live performance concert",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The track has quickly moved across platforms with MP3 files appearing on various music hubs.",
+          "layout": "full",
+          "videoQuery": "Travis Scott studio recording session",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of a digital music waveform moving on a professional recording studio monitor.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "This drop follows a string of recent activity from the rapper surrounding his Utopia era.",
+          "layout": "full",
+          "videoQuery": "Travis Scott Utopia album clips",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Abstract, high-fashion aesthetic shots of Travis Scott wearing Cactus Jack apparel.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T10:30:21.659Z"
     },
     {
       "id": "wn_1b8026673a",
@@ -2965,135 +3091,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4c13a85af1",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott - Rhyno | MP3 Download",
-      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
-      "viralTitle": "Travis Scott New Leak 'Rhyno' Hits The Internet #shorts",
-      "summary": "American rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:29:11.734Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#travisscott",
-        "#cactusjack",
-        "#utopia",
-        "#hiphopnews",
-        "#rapculture",
-        "#musicnews",
-        "#leaks",
-        "#newmusic",
-        "#viral",
-        "#shorts",
-        "#trending",
-        "#rapnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Travis Scott",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScott",
-        "Rhyno",
-        "Download",
-        "fyp",
-        "travisscott",
-        "cactusjack",
-        "utopia"
-      ],
-      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\nAmerican rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#travisscott #cactusjack #utopia #hiphopnews #rapculture #musicnews #leaks #newmusic #viral #shorts #trending #rapnews",
-      "videoQueries": [
-        "Travis Scott live performance concert",
-        "Travis Scott studio recording session",
-        "Travis Scott Utopia album clips",
-        "Travis Scott interview speech news",
-        "Travis Scott Rhyno MP3 Download news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Travis Scott fans are buzzing after a new unreleased track titled 'Rhyno' surfaced online today.",
-          "layout": "full",
-          "videoQuery": "Travis Scott live performance concert",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The track has quickly moved across platforms with MP3 files appearing on various music hubs.",
-          "layout": "full",
-          "videoQuery": "Travis Scott studio recording session",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of a digital music waveform moving on a professional recording studio monitor.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This drop follows a string of recent activity from the rapper surrounding his Utopia era.",
-          "layout": "full",
-          "videoQuery": "Travis Scott Utopia album clips",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Abstract, high-fashion aesthetic shots of Travis Scott wearing Cactus Jack apparel.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
