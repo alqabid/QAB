@@ -1,125 +1,115 @@
 {
-  "updatedAt": "2026-12-08T10:13:11.531Z",
+  "updatedAt": "2026-12-08T10:13:15.720Z",
   "stories": [
     {
-      "id": "wn_d699cebf4a",
-      "category": "entertainment",
-      "region": "global",
+      "id": "wn_9d15e5fb06",
+      "category": "sports",
+      "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
-      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
-      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
-      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
-      "sourceName": "Deadline",
-      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
-      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
+      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
+      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
+      "sourceName": "The Denver Post",
+      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
+      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T09:17:42.164Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
+      "createdAt": "2026-12-07T18:51:46.062Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
       "subjects": [
         {
-          "name": "Michelle Randolph",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "name": "Avalanche",
+          "canonicalTitle": "Avalanche",
+          "role": "Rapid flow of a mass of snow down a slope",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Winter Games",
-          "canonicalTitle": "Winter Olympic Games",
-          "role": "Major international multi-sport event",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Ilya Nabokov",
+          "role": ""
         }
       ],
       "hashtags": [
-        "#ZacEfron",
-        "#MichelleRandolph",
-        "#WinterGames",
-        "#Netflix",
-        "#RomCom",
-        "#MovieNews",
-        "#Deadline",
-        "#Entertainment",
+        "#ColoradoAvalanche",
+        "#ILYA",
+        "#NHLDebut",
+        "#NHL",
+        "#NewYorkIslanders",
+        "#Hockey",
+        "#SportsNews",
         "#QAB",
+        "#IceHockey",
         "#shorts",
         "#viral",
         "#trending"
       ],
       "youtubeTags": [
-        "ZacEfron",
-        "MichelleRandolph",
-        "WinterGames",
-        "Netflix",
-        "RomCom",
-        "MovieNews",
-        "Deadline",
-        "Entertainment",
+        "ColoradoAvalanche",
+        "ILYA",
+        "NHLDebut",
+        "NHL",
+        "NewYorkIslanders",
+        "Hockey",
+        "SportsNews",
         "QAB",
+        "IceHockey",
         "shorts",
         "viral",
         "trending"
       ],
-      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\n\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\n\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
+      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\n\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\n\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
       "videoQueries": [
-        "Zac Efron Winter Games Netflix announcement",
-        "Netflix Olympic rom-com movie",
-        "Michelle Randolph Landman interview",
-        "Michelle Randolph interview speech news",
-        "Zac Efron And Landman Michelle news clip",
-        "Winter Games news interview"
+        "Ilya Nabokov Avalanche practice ice",
+        "Colorado Avalanche NHL game action",
+        "New York Islanders stadium arena",
+        "NHL hockey match gameplay",
+        "Avalanche interview speech news",
+        "Avalanche top prospect Ilya Nabokov news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
+          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
           "layout": "full",
-          "videoQuery": "Zac Efron Winter Games Netflix announcement",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Ilya Nabokov Avalanche practice ice",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
+          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
           "transition": "none",
           "sfx": "boom",
           "motion": "zoom-in"
         },
         {
           "id": "beat-2",
-          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
+          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
           "layout": "full",
-          "videoQuery": "Netflix Olympic rom-com movie",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Colorado Avalanche NHL game action",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Winter Games",
-              "role": "Major international multi-sport event",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
-          "layout": "full",
-          "videoQuery": "Michelle Randolph Landman interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
             {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
+          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
           "transition": "none",
           "sfx": "none",
           "motion": "zoom-in"
@@ -129,7 +119,7 @@
       "status": "APPROVED",
       "youtubeUrl": "",
       "videoRefUrl": "",
-      "updatedAt": "2026-12-08T10:13:10.027Z"
+      "updatedAt": "2026-12-08T10:13:14.759Z"
     },
     {
       "id": "wn_d24f24c2ea",
@@ -654,38 +644,43 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_a5940d9d89",
-      "category": "sports",
-      "region": "uk",
+      "id": "wn_d699cebf4a",
+      "category": "entertainment",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
-      "hookHeadline": "JEFF BEZOS GROUP BUYS 38% OF LIVERPOOL",
-      "viralTitle": "Jeff Bezos Consortium Buys 38% of Liverpool! #shorts",
-      "summary": "Liverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.",
-      "sourceName": "ESPN",
-      "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
-      "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
+      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
+      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
+      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
+      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
+      "sourceName": "Deadline",
+      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
+      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T09:05:42.860Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
+      "createdAt": "2026-12-08T09:17:42.164Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
       "subjects": [
         {
-          "name": "Jeff Bezos-backed",
-          "canonicalTitle": "Jeff Bezos",
-          "role": "American businessman (born 1964)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Michelle Randolph",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Winter Games",
+          "canonicalTitle": "Winter Olympic Games",
+          "role": "Major international multi-sport event",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#Liverpool",
-        "#LiverpoolFC",
-        "#JeffBezos",
-        "#PremierLeague",
-        "#FootballNews",
-        "#Soccer",
-        "#ESPN",
-        "#LFC",
-        "#SportsNews",
+        "#ZacEfron",
+        "#MichelleRandolph",
+        "#WinterGames",
+        "#Netflix",
+        "#RomCom",
+        "#MovieNews",
+        "#Deadline",
+        "#Entertainment",
+        "#QAB",
         "#shorts",
         "#viral",
         "#trending"
@@ -695,89 +690,89 @@
         "viral",
         "trending",
         "breaking news",
-        "sports",
+        "entertainment",
         "daily news",
         "qab",
-        "Jeff Bezos-backed",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "JeffBezosBacked",
-        "Liverpool",
-        "JeffBezos",
-        "fyp",
-        "LiverpoolFC",
-        "PremierLeague",
-        "FootballNews"
+        "Michelle Randolph",
+        "Winter Games",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MichelleRandolph",
+        "WinterGames",
+        "Efron",
+        "Landman",
+        "ZacEfron",
+        "Netflix",
+        "RomCom"
       ],
-      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #LiverpoolFC #JeffBezos #PremierLeague #FootballNews #Soccer #ESPN #LFC #SportsNews #shorts #viral #trending",
+      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
       "videoQueries": [
-        "Jeff Bezos Liverpool FC club announcement",
-        "Jeff Bezos consortium Liverpool stake deal",
-        "Jeff Bezos American businessman sports interview",
-        "Jeff Bezos Liverpool FC stake purchase",
-        "Liverpool FC stadium announcement Jeff Bezos",
-        "Jeff Bezos consortium buying Liverpool 38 percent"
+        "Zac Efron Winter Games Netflix announcement",
+        "Netflix Olympic rom-com movie",
+        "Michelle Randolph Landman interview",
+        "Michelle Randolph interview speech news",
+        "Zac Efron And Landman Michelle news clip",
+        "Winter Games news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "Liverpool Football Club have confirmed a consortium backed by Jeff Bezos will buy into the team.",
+          "id": "1",
+          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
           "layout": "full",
-          "videoQuery": "Jeff Bezos Liverpool FC club announcement",
+          "videoQuery": "Zac Efron Winter Games Netflix announcement",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "High-impact broadcast graphics displaying Liverpool FC logo alongside Jeff Bezos headline visual.",
+          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "Under the newly announced deal, the consortium is acquiring a thirty-eight percent stake in the club.",
+          "id": "2",
+          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
           "layout": "full",
-          "videoQuery": "Jeff Bezos consortium Liverpool stake deal",
+          "videoQuery": "Netflix Olympic rom-com movie",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Winter Games",
+              "role": "Major international multi-sport event",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Split screen showcasing Anfield stadium exterior and financial percentage graphics.",
+          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": 3,
-          "text": "American businessman Jeff Bezos backs the investor group behind this major sports acquisition reported by ESPN.",
+          "id": "3",
+          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
           "layout": "full",
-          "videoQuery": "Jeff Bezos American businessman sports interview",
+          "videoQuery": "Michelle Randolph Landman interview",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Full-screen graphic highlighting Jeff Bezos portrait with ESPN source tag overlay.",
+          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.6-flash",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -900,130 +895,6 @@
             }
           ],
           "visualPrompt": "Graphics showing college football draft prospects and team logos.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9d15e5fb06",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
-      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
-      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
-      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
-      "sourceName": "The Denver Post",
-      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
-      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:51:46.062Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
-      "subjects": [
-        {
-          "name": "Avalanche",
-          "canonicalTitle": "Avalanche",
-          "role": "Rapid flow of a mass of snow down a slope",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Ilya Nabokov",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#ColoradoAvalanche",
-        "#ILYA",
-        "#NHLDebut",
-        "#NHL",
-        "#NewYorkIslanders",
-        "#Hockey",
-        "#SportsNews",
-        "#QAB",
-        "#IceHockey",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Avalanche",
-        "NHL",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "IlyaNabokov",
-        "Islanders",
-        "ColoradoAvalanche",
-        "ILYA",
-        "NHLDebut",
-        "NewYorkIslanders"
-      ],
-      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
-      "videoQueries": [
-        "Ilya Nabokov Avalanche practice ice",
-        "Colorado Avalanche NHL game action",
-        "New York Islanders stadium arena",
-        "NHL hockey match gameplay",
-        "Avalanche interview speech news",
-        "Avalanche top prospect Ilya Nabokov news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
-          "layout": "full",
-          "videoQuery": "Ilya Nabokov Avalanche practice ice",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
-          "layout": "full",
-          "videoQuery": "Colorado Avalanche NHL game action",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
           "transition": "none",
           "sfx": "none"
         }
