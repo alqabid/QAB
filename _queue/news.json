@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:58:58.274Z",
+  "updatedAt": "2026-12-08T11:59:32.331Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -127,6 +127,132 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T11:58:56.764Z"
+    },
+    {
+      "id": "wn_caa299487a",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
+      "hookHeadline": "TRUMP MISLABELS ICONIC PAUL ANKA HIT DURING WHITE HOUSE MEDA",
+      "viralTitle": "Trump's Awkward Paul Anka Music Blunder at Medal Ceremony #shorts",
+      "summary": "Donald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.",
+      "sourceName": "Wisevoter",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONnF5Qm9QQ1ZVMGdjNV9SS242VHh5clE2VkVEWjFfOTFBRXVPbmJDd2Y3SDBuU2VXVHBoOFBYV191SXE1dV9CZzZWejBpMjBZeVlHdERPWE4zNVg1YkM0aE5jb3ZDTVp6UHlFZHhNU1pkOXpTbHhDQ0czLTNJU2hNNXgtc0dma2RiQWc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 23:27:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-08T10:41:06.240Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Medal Ceremony",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Trump",
+        "#PaulAnka",
+        "#WhiteHouse",
+        "#MusicNews",
+        "#MedalCeremony",
+        "#ViralMoments",
+        "#Politics",
+        "#PopCulture",
+        "#Oops",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "Trump",
+        "PaulAnka",
+        "WhiteHouse",
+        "MusicNews",
+        "MedalCeremony",
+        "ViralMoments",
+        "Politics",
+        "PopCulture",
+        "Oops",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Trump Misnames Paul Anka Song at Medal Ceremony\n\nDonald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.\n\n#Trump #PaulAnka #WhiteHouse #MusicNews #MedalCeremony #ViralMoments #Politics #PopCulture #Oops #QAB #shorts #viral",
+      "videoQueries": [
+        "Donald Trump White House medal ceremony",
+        "Paul Anka medal ceremony event",
+        "Wisevoter news report graphics",
+        "Donald Trump White House ceremony",
+        "Paul Anka iconic hits",
+        "Trump medal ceremony music gaffe"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Donald Trump misidentified a famous Paul Anka track during a formal medal ceremony at the White House.",
+          "layout": "full",
+          "videoQuery": "Donald Trump White House medal ceremony",
+          "speakerName": "Donald Trump",
+          "speakerRole": "Former President",
+          "subjects": [
+            {
+              "name": "Medal Ceremony",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Archival footage of Donald Trump speaking at a White House podium during a medal ceremony.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The former president mistakenly named the song while honoring the legendary musician in front of attendees.",
+          "layout": "full",
+          "videoQuery": "Paul Anka medal ceremony event",
+          "speakerName": "Donald Trump",
+          "speakerRole": "Former President",
+          "subjects": [
+            {
+              "name": "Medal Ceremony",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up shot of Paul Anka at a formal event looking toward the podium.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Wisevoter reports the blunder occurred as the music played throughout the high-profile presidential event.",
+          "layout": "full",
+          "videoQuery": "Wisevoter news report graphics",
+          "speakerName": "Wisevoter",
+          "speakerRole": "Data Researcher",
+          "subjects": [
+            {
+              "name": "Medal Ceremony",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Graphic overlay showing the Wisevoter logo and news headline text on screen.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T11:59:30.802Z"
     },
     {
       "id": "wn_d05830516d",
@@ -1862,135 +1988,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_caa299487a",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
-      "hookHeadline": "TRUMP MISLABELS ICONIC PAUL ANKA HIT DURING WHITE HOUSE MEDA",
-      "viralTitle": "Trump's Awkward Paul Anka Music Blunder at Medal Ceremony #shorts",
-      "summary": "Donald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.",
-      "sourceName": "Wisevoter",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONnF5Qm9QQ1ZVMGdjNV9SS242VHh5clE2VkVEWjFfOTFBRXVPbmJDd2Y3SDBuU2VXVHBoOFBYV191SXE1dV9CZzZWejBpMjBZeVlHdERPWE4zNVg1YkM0aE5jb3ZDTVp6UHlFZHhNU1pkOXpTbHhDQ0czLTNJU2hNNXgtc0dma2RiQWc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 23:27:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:41:06.240Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Medal Ceremony",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Trump",
-        "#PaulAnka",
-        "#WhiteHouse",
-        "#MusicNews",
-        "#MedalCeremony",
-        "#ViralMoments",
-        "#Politics",
-        "#PopCulture",
-        "#Oops",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Medal Ceremony",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MedalCeremony",
-        "TrumpMisnames",
-        "PaulAnka",
-        "Song",
-        "Trump",
-        "WhiteHouse",
-        "MusicNews",
-        "ViralMoments"
-      ],
-      "youtubeDescription": "Trump Misnames Paul Anka Song at Medal Ceremony\nDonald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.\nReported via Wisevoter.\nFollow @qabid1 for fast daily world news.\n#Trump #PaulAnka #WhiteHouse #MusicNews #MedalCeremony #ViralMoments #Politics #PopCulture #Oops #QAB #shorts #viral",
-      "videoQueries": [
-        "Donald Trump White House medal ceremony",
-        "Paul Anka medal ceremony event",
-        "Wisevoter news report graphics",
-        "Donald Trump White House ceremony",
-        "Paul Anka iconic hits",
-        "Trump medal ceremony music gaffe"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Donald Trump misidentified a famous Paul Anka track during a formal medal ceremony at the White House.",
-          "layout": "full",
-          "videoQuery": "Donald Trump White House medal ceremony",
-          "speakerName": "Donald Trump",
-          "speakerRole": "Former President",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Archival footage of Donald Trump speaking at a White House podium during a medal ceremony.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The former president mistakenly named the song while honoring the legendary musician in front of attendees.",
-          "layout": "full",
-          "videoQuery": "Paul Anka medal ceremony event",
-          "speakerName": "Donald Trump",
-          "speakerRole": "Former President",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up shot of Paul Anka at a formal event looking toward the podium.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Wisevoter reports the blunder occurred as the music played throughout the high-profile presidential event.",
-          "layout": "full",
-          "videoQuery": "Wisevoter news report graphics",
-          "speakerName": "Wisevoter",
-          "speakerRole": "Data Researcher",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Graphic overlay showing the Wisevoter logo and news headline text on screen.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
