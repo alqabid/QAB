@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:53:23.865Z",
+  "updatedAt": "2026-12-08T08:57:14.894Z",
   "stories": [
     {
       "id": "wn_f6ccf79cdf",
@@ -255,6 +255,93 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T08:53:22.242Z"
+    },
+    {
+      "id": "wn_b4abfa9919",
+      "category": "entertainment",
+      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
+      "hookHeadline": "‘LIVE’: KELLY RIPA & MARK CONSUELOS REVEAL SON MICHAEL I",
+      "viralTitle": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married #shorts",
+      "summary": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2dIaU12a2F5X0J4WkVMUFdGWDFkMW0wRVdOR0pMWmlnbGxERmF6NzJvLXdnRDk1NHB5b0c3bkVhX3phRXJFVmVTXzNkQkNQTEdWR0NaQl9ITlFrUHphZmxIU29lQ1dGeHlFOE8tbGx4U3dwS3V2SnpITDBHRjRmb25uLUVuVk5sVzBWQmZEQ2RyOU1vZ2N2VVJMOWJpc2xFV0E?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:07:17 GMT",
+      "createdAt": "2026-12-07T17:13:33.246Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Kelly Ripa",
+          "role": "American actress and talk show host (born 19",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Mark Consuelos Reveal",
+          "role": "American actor and talk show host (born 1971",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Son Michael",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#KellyRipa",
+        "#MarkConsuelos",
+        "#SonMichael",
+        "#Kelly"
+      ],
+      "youtubeDescription": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KellyRipa #MarkConsuelos #SonMichael #Kelly",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married.",
+          "speakerName": "Kelly Ripa",
+          "speakerRole": "American actress and talk show host (born 19",
+          "subjects": [
+            {
+              "name": "Kelly Ripa",
+              "role": "American actress and talk show host (born 19",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Mark Consuelos Reveal",
+              "role": "American actor and talk show host (born 1971",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "region": "global",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "KellyRipa",
+        "MarkConsuelos",
+        "SonMichael",
+        "Kelly"
+      ],
+      "updatedAt": "2026-12-08T08:57:13.629Z"
     },
     {
       "id": "wn_0bf7671ba6",
@@ -3864,76 +3951,6 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "us"
-    },
-    {
-      "id": "wn_b4abfa9919",
-      "category": "entertainment",
-      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "hookHeadline": "‘LIVE’: KELLY RIPA & MARK CONSUELOS REVEAL SON MICHAEL I",
-      "viralTitle": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married #shorts",
-      "summary": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2dIaU12a2F5X0J4WkVMUFdGWDFkMW0wRVdOR0pMWmlnbGxERmF6NzJvLXdnRDk1NHB5b0c3bkVhX3phRXJFVmVTXzNkQkNQTEdWR0NaQl9ITlFrUHphZmxIU29lQ1dGeHlFOE8tbGx4U3dwS3V2SnpITDBHRjRmb25uLUVuVk5sVzBWQmZEQ2RyOU1vZ2N2VVJMOWJpc2xFV0E?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:07:17 GMT",
-      "createdAt": "2026-12-07T17:13:33.246Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Kelly Ripa",
-          "role": "American actress and talk show host (born 19",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Mark Consuelos Reveal",
-          "role": "American actor and talk show host (born 1971",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Son Michael",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#KellyRipa",
-        "#MarkConsuelos",
-        "#SonMichael",
-        "#Kelly"
-      ],
-      "youtubeDescription": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\nReported via Yahoo.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KellyRipa #MarkConsuelos #SonMichael #Kelly",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married.",
-          "speakerName": "Kelly Ripa",
-          "speakerRole": "American actress and talk show host (born 19",
-          "subjects": [
-            {
-              "name": "Kelly Ripa",
-              "role": "American actress and talk show host (born 19",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Mark Consuelos Reveal",
-              "role": "American actor and talk show host (born 1971",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "global"
     },
     {
       "id": "wn_3bcf7e232d",
