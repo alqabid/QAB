@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:59:32.331Z",
+  "updatedAt": "2026-12-08T11:59:47.488Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -2292,6 +2292,64 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_a29e748cbc",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Winter Week 2 Delaware high school sports team rankings",
+      "hookHeadline": "WINTER WEEK 2 DELAWARE HIGH SCHOOL SPORTS TEAM RANKINGS",
+      "viralTitle": "Winter Week 2 Delaware high school sports team rankings #shorts",
+      "summary": "Winter Week 2 Delaware high school sports team rankings",
+      "sourceName": "Delawareonline.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNngxZ2NLSWhOUFpTbDYxZjZnRnRyZUtFaWtQQi1FaF9CeTJ0QzJEOFU1V1EwZFhyRDBycXlEeFZTSW8zUk5hRmtPb0hQeXdfaEFseFMwNG1IQ1JMRl84cGlnS0Q3eWpLbmtiMXFiY0pTdW4tZDFJR0RYempHQkpMUXNvRzE2ZFo4RVE0WHo3bVlWZkpILTJOeHA5VWphQkVQQWV4Mzk5OE9iNThmVk9uWWxpZHZYU1R5UkctY0tNQjFnSzlnN1Q3ekstYVpzTWZ5?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:55:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.799Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Winter Week",
+          "role": "2012 novel by Maeve Binchy",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#WinterWeek",
+        "#Winter",
+        "#Week",
+        "#Delaware"
+      ],
+      "youtubeDescription": "Winter Week 2 Delaware high school sports team rankings\n\nReported via Delawareonline.com.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #WinterWeek #Winter #Week #Delaware",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Winter Week 2 Delaware high school sports team rankings.",
+          "speakerName": "Winter Week",
+          "speakerRole": "2012 novel by Maeve Binchy",
+          "subjects": [
+            {
+              "name": "Winter Week",
+              "role": "2012 novel by Maeve Binchy",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_eedb5ea2d8",
       "category": "campus",
       "region": "global",
@@ -2408,6 +2466,52 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_64b0e60d2a",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Osbourn High School seeks new head football coach",
+      "hookHeadline": "OSBOURN HIGH SCHOOL SEEKS NEW HEAD FOOTBALL COACH",
+      "viralTitle": "Osbourn High School seeks new head football coach #shorts",
+      "summary": "Osbourn High School seeks new head football coach",
+      "sourceName": "InsideNoVa",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUTR2TFMxM3BOc3NHSTU1NTdLTWRRYUl5cjNvQklDN2VPVkRhZGFWQXloNHNKdXR2WGZxcDZLZjYzb2RzUGd2b3k1emJZaGFPR0twZlNMeFZQX20wS3FGTElrbUhLd2tzeWI2dDhJaXV3NEwyRVFubzZRdVJHZHdsd3FXMjFOLW8?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:32:03 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.761Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#OsbournHigh",
+        "#Osbourn",
+        "#High",
+        "#School"
+      ],
+      "youtubeDescription": "Osbourn High School seeks new head football coach\n\nReported via InsideNoVa.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #OsbournHigh #Osbourn #High #School",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Osbourn High School seeks new head football coach.",
+          "speakerName": "",
+          "speakerRole": "InsideNoVa",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_7215141c24",
       "category": "sports",
       "region": "global",
@@ -2463,6 +2567,299 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_19357703a2",
+      "category": "campus",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "hookHeadline": "JAKE HUTTER LIFTS CORTLAND MEN'S SOCCER TO NCAA DIVISION",
+      "viralTitle": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title #shorts",
+      "summary": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "sourceName": "Newsday",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdFlhN2lEcW1wektObjQ1VEYwZTNjRG9QV2t2Sjl4MXAwVmN4MDZ5eVVaUllYR1lOZzRrR0F0eEc5SHRwemJ2cEFJSVFBT3FxS09uc1RSVjBHMXJ0MHZEMzlNNnlnaTFtSnJlbmNBWXFwRFZ3SjE2WGxKRlgzNTZiLWQwWDI0T1ZQSzFTajZrMlg4M2Frc2VPZmg3bTNhOWZiRl9oT2IxVE5RNkhXZUlhWA?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:22:52 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.807Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Jake Hutter",
+          "role": "AI researcher",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "NCAA Division III",
+          "role": "Division of the National Collegiate Athletic",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/NCAA_DIII_logo_c.svg/330px-NCAA_DIII_logo_c.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#JakeHutter",
+        "#NCAADivision",
+        "#Jake",
+        "#Hutter"
+      ],
+      "youtubeDescription": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title\n\nReported via Newsday.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #JakeHutter #NCAADivision #Jake #Hutter",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title.",
+          "speakerName": "Jake Hutter",
+          "speakerRole": "AI researcher",
+          "subjects": [
+            {
+              "name": "Jake Hutter",
+              "role": "AI researcher",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ac2c82c2d5",
+      "category": "campus",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought",
+      "hookHeadline": "TWO LOS ANGELES HIGH SCHOOL FOOTBALL TEAMS LOOK TO END N",
+      "viralTitle": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Champio #shorts",
+      "summary": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought",
+      "sourceName": "Sports Illustrated",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNjV0VVY4RGtjd21nTy1ySV9xTUhTRUJoR1VrQXZLNkZDNjlqU0I3SUVQWFNEQnR3aDlnRHVnVi1JX2pnc3Y0dTcxcFppaDNhSXZQY0dXaml1eGV0WV8xNEpBeDdsd1NkUzlzc3M3X2tyTEVTWFk4VVg0aGEwRlJiQWxCb2FlcFM5c1dMUWJabWV2b1NxdVh1LXp2dzBsZ012cU1rOC1Yd2pBWXN2VVZPU0ItY2ZhVWpfY0h1QXdZdHVadE5YR0tRb1NkS0hNdXJKeUJFdHh0MENieFFkRU1yX3VMZ0s?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:21:22 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:47.647Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Two Los Angeles",
+          "role": "Most populous city in California, US",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "High School Football",
+          "role": "Gridiron football in the US and Canada secon",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/North_Lamar_vs._Commerce_football_2015_15_%28North_Lamar_on_offense%29.jpg/330px-North_Lamar_vs._Commerce_football_2015_15_%28North_Lamar_on_offense%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#TwoLos",
+        "#HighSchool",
+        "#TeamsLook",
+        "#Angeles"
+      ],
+      "youtubeDescription": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought\n\nReported via Sports Illustrated.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #TwoLos #HighSchool #TeamsLook #Angeles",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought.",
+          "speakerName": "Two Los Angeles",
+          "speakerRole": "Most populous city in California, US",
+          "subjects": [
+            {
+              "name": "Two Los Angeles",
+              "role": "Most populous city in California, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d8d073ca86",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
+      "hookHeadline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEM",
+      "viralTitle": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH #shorts",
+      "summary": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
+      "sourceName": "KQEN News Radio",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcEdUV1ZXbWFSYWpqc3RSUHR2djJjYTFPaFBPTGZ2N3BKZXRJcWtOYkxiTzM1V1NpNkI1RERVMnF4VVByOTc0OUlTX09rRzZ3Rl90TGdFWnpRdGgwTGZfSkxDOW9DbHNEa09USVo4bzNoWFFaTHlkQlUyelFpSVA5czRlSmlEMDY0eV95blAybi1ELUFFc21mRXd1TXRiQzZub01jYQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:17:36 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.762Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "ROSEBURG HIGH SCHOOL",
+          "role": "Public school in Oregon, United States",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "WINTER CHOIR",
+          "role": "American children's choir in Utah",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/One_Voice_Children%27s_Choir_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#ROSEBURGHIGH",
+        "#WINTERCHOIR",
+        "#THURSDAYDECEMBER",
+        "#fyp"
+      ],
+      "youtubeDescription": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\nReported via KQEN News Radio.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ROSEBURGHIGH #WINTERCHOIR #THURSDAYDECEMBER #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH.",
+          "speakerName": "ROSEBURG HIGH SCHOOL",
+          "speakerRole": "Public school in Oregon, United States",
+          "subjects": [
+            {
+              "name": "ROSEBURG HIGH SCHOOL",
+              "role": "Public school in Oregon, United States",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ce6fce819d",
+      "category": "campus",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Who leads the Central Texas high school football rankings?",
+      "hookHeadline": "WHO LEADS THE CENTRAL TEXAS HIGH SCHOOL FOOTBALL RANKING",
+      "viralTitle": "Who leads the Central Texas high school football rankings? #shorts",
+      "summary": "Who leads the Central Texas high school football rankings?",
+      "sourceName": "Austin American-Statesman",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbkNWOURLY2V1dnZreFBwNWtBQk9IMDV3UUNTUlNGUzVMMXdlQ1Bqb0tPRjFNMlhRUVNBbXRaVzVKX0Q1ZTBsUFFBSnVjaFNyWEdQM0JkeVBxN3lGTnhxRDJFNmYza2ZFVzg1a1R5WU9OWWNRZkpGUDZsbE9hanhTLW1sMnhUZ1J6eUFWNHdDdl93aFpGWkdJb2ZwWTBSOWNVTnBfMEYwT2JnTXFS?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:12:12 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.800Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Central Texas",
+          "role": "Geographic region",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#CentralTexas",
+        "#Central",
+        "#Texas",
+        "#fyp"
+      ],
+      "youtubeDescription": "Who leads the Central Texas high school football rankings?\n\nReported via Austin American-Statesman.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #CentralTexas #Central #Texas #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Who leads the Central Texas high school football rankings?.",
+          "speakerName": "Central Texas",
+          "speakerRole": "Geographic region",
+          "subjects": [
+            {
+              "name": "Central Texas",
+              "role": "Geographic region",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d476101fa1",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Plymouth South High School science teacher honored with national award",
+      "hookHeadline": "PLYMOUTH SOUTH HIGH SCHOOL SCIENCE TEACHER HONORED WITH ",
+      "viralTitle": "Plymouth South High School science teacher honored with national award #shorts",
+      "summary": "Plymouth South High School science teacher honored with national award",
+      "sourceName": "Boston 25 News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeTBZOFNhUXBaQkl6N0hRWnRtN2lCM2s4cml2X25JazZIQzdvYnZPdFRzUWxHbjJGTjZMdy1iU1VIYWh1d3MxY0hmb3cxMEhVV0VTaDZ4dXhpY1B0SmlvV25qdnUwN0xMTG1ZUE0tSDkwT3FfdlFGVVduc0R6MkZ5d3kyblJUUVR4VEFCNUd4MnhfTDg5a21wanp1cnlEY0hESVp3Y092Ujd1VGRJdDdyZGdYU20xUlJwX1RxcUpLLVJTSjJlV2hBOXpXR3NXQnFpMjVmRNIB6AFBVV95cUxPY2lSeElLMlVBc2l6MFd2MmJXRldoWjlCVzU0ZTRCeDVlM2xZN0o2UTFheW9yTDFEY3AtT2l2S3ZKdXFza3pLYzFva3FQTXIwaVdCMHBhSzRIc0JZM0FuT2pSQjdnME9Ia1ZpRXVlVDl0ckdhRzIxOXFaT3VWZlNvejZtU2ZpbnBPZzJyWUNfR0xUcGMtck1uQmF1YU1PQkFxN1pHMUlpeEo0RXpyUjJHa2FBQW1hQThnZmR5UjlNMDhnLWI4bnIwSmtEMUkzVzJpeTlMc0xEM2I3Zkthb1lvVHBJSlFqdWQy?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:12:08 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.820Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#PlymouthSouth",
+        "#Plymouth",
+        "#South",
+        "#High"
+      ],
+      "youtubeDescription": "Plymouth South High School science teacher honored with national award\n\nReported via Boston 25 News.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #PlymouthSouth #Plymouth #South #High",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Plymouth South High School science teacher honored with national award.",
+          "speakerName": "",
+          "speakerRole": "Boston 25 News",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_dc173945fd",
       "category": "tech",
       "region": "global",
@@ -2498,6 +2895,122 @@
           "speakerName": "",
           "speakerRole": "Mashable",
           "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ed6580bda",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Columbia State screening highlights history of Carver-Smith High School",
+      "hookHeadline": "COLUMBIA STATE SCREENING HIGHLIGHTS HISTORY OF CARVER-SM",
+      "viralTitle": "Columbia State screening highlights history of Carver-Smith High School #shorts",
+      "summary": "Columbia State screening highlights history of Carver-Smith High School",
+      "sourceName": "Columbia Daily Herald",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZ1FwamdfOWNoMnA5VWFFYXdCS2pDbWRzTmRjSmFrQVQ3SldhRXc5ZVNjeTZ6SUlrZ2dTeG1aenU1T3RiSFlZRnZFRnBnWnVXOUNvWmdXNjdrR0dOMDJxR095Y1VCREFrRHRTYm9nVFlGVXVXQUpMUnNjVDZEM09uYU9sZGI0TXctTmFrNmFRby1kZjlnTFBFRjlReWF4aVo0M2V4aDFXSG5xOWhPTmhxeUxPeXpiVnM3WG9VNzUxcVBhMldHM2FMaUZZM2ZPMUFLSlEybG9KU3ZBdw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:02:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.813Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Carver-Smith High School",
+          "role": "School in Houston, Texas, United States",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#CarverSmithHigh",
+        "#Columbia",
+        "#State",
+        "#Carver"
+      ],
+      "youtubeDescription": "Columbia State screening highlights history of Carver-Smith High School\n\nReported via Columbia Daily Herald.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #CarverSmithHigh #Columbia #State #Carver",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Columbia State screening highlights history of Carver-Smith High School.",
+          "speakerName": "Carver-Smith High School",
+          "speakerRole": "School in Houston, Texas, United States",
+          "subjects": [
+            {
+              "name": "Carver-Smith High School",
+              "role": "School in Houston, Texas, United States",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_dfb91fd0e1",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "High School Huddle: Make your way to the mats in Gibson City",
+      "hookHeadline": "HIGH SCHOOL HUDDLE: MAKE YOUR WAY TO THE MATS IN GIBSON ",
+      "viralTitle": "High School Huddle: Make your way to the mats in Gibson City #shorts",
+      "summary": "High School Huddle: Make your way to the mats in Gibson City",
+      "sourceName": "The News-Gazette",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNdmJRZFQ0X1NaaHBSQWhuY1lOckdFWEZhX1lSMEZsTUlENXJSNkR0eWsybmRROUFnSy1TZmVQOHlyQlV5Mkl1X2YyeXk0dUZKUjRVRlhfZmdhQ25tS1lpdndmZEJTLV9zM3lnSmF6RlpfTGh4bV92U3ZjVlNnMlBTX1RxYjZ3alcwd0lFMmpXendRNThkM0twa3NIdzJBcnRISnpCYXJ0VDVkR25kdVBYQmpjYzJuelhNMkxPVmQ4TkxLaE9yeDFVY0VlMWFJQ0FyNy05dzhNdTZCcno1a1E?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.799Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "High School Huddle",
+          "role": "American football offensive style",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#HighSchool",
+        "#High",
+        "#School",
+        "#Huddle"
+      ],
+      "youtubeDescription": "High School Huddle: Make your way to the mats in Gibson City\n\nReported via The News-Gazette.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #HighSchool #High #School #Huddle",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "High School Huddle: Make your way to the mats in Gibson City.",
+          "speakerName": "High School Huddle",
+          "speakerRole": "American football offensive style",
+          "subjects": [
+            {
+              "name": "High School Huddle",
+              "role": "American football offensive style",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
           "transition": "none",
           "sfx": "boom"
         }
@@ -2589,6 +3102,93 @@
           "text": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed.",
           "speakerName": "",
           "speakerRole": "Pure Xbox",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c14055f6eb",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Thai students face final-term funding gaps as university enrolment falls 11%",
+      "hookHeadline": "THAI STUDENTS FACE FINAL-TERM FUNDING GAPS AS UNIVERSITY",
+      "viralTitle": "Thai students face final-term funding gaps as university enrolment falls 11% #shorts",
+      "summary": "Thai students face final-term funding gaps as university enrolment falls 11%",
+      "sourceName": "Nation Thailand",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9YRkpyNl9TZWNXS1lfckFIQW9ERHlhQXVMa21HR3U1b3V4TDU4dHIyaWJmRVJsT0lyZmZpVnR0Z1lyTUJEUDNJcnV4TFhUYzBLaFl4R09FQ1I3YXF0anJuNzZB?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:44:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.580Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#Thai",
+        "#fyp"
+      ],
+      "youtubeDescription": "Thai students face final-term funding gaps as university enrolment falls 11%\n\nReported via Nation Thailand.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #Thai #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Thai students face final-term funding gaps as university enrolment falls 11%.",
+          "speakerName": "",
+          "speakerRole": "Nation Thailand",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9c32b97067",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "DelTech drops SEED scholarships for undocumented students, claims system error",
+      "hookHeadline": "DELTECH DROPS SEED SCHOLARSHIPS FOR UNDOCUMENTED STUDENT",
+      "viralTitle": "DelTech drops SEED scholarships for undocumented students, claims system error #shorts",
+      "summary": "DelTech drops SEED scholarships for undocumented students, claims system error",
+      "sourceName": "WHYY",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeFZNUzF0QURRSHRDb3dqZXdTcHNlT29YSW4ySGhGZEV4TFd0eEdxaGZpcWljWDNUaThydXNNV1luRU9MMUdqdDIwdG5WbGQ2Q2dVTS1VZmxka1Z5d3Y2SF9tYmllY3ktbGVKMWFWSEhGaUpRUzMxVE5Qc1V5eldvbWJXVTdwdndHSDM5U2R3cFBHOUxaT2VaelNGV0NCRXRHR0xkTWdZa29IZjMzMG5zM1JYVQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:33:20 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.581Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#fyp"
+      ],
+      "youtubeDescription": "DelTech drops SEED scholarships for undocumented students, claims system error\n\nReported via WHYY.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "DelTech drops SEED scholarships for undocumented students, claims system error.",
+          "speakerName": "",
+          "speakerRole": "WHYY",
           "subjects": [],
           "transition": "none",
           "sfx": "boom"
