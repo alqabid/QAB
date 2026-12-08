@@ -1,22 +1,152 @@
 {
-  "updatedAt": "2026-12-08T12:10:00.283Z",
+  "updatedAt": "2026-12-08T12:10:34.046Z",
   "stories": [
+    {
+      "id": "wn_1677a06307",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
+      "hookHeadline": "JUN MAEDA’S TOP 6 ANIME RANKED",
+      "viralTitle": "6 Greatest Jun Maeda Anime Ranked: From Clannad to Charlotte #shorts",
+      "summary": "FandomWire ranks the six best anime series created by Jun Maeda, featuring emotional hits like Clannad and Charlotte.",
+      "sourceName": "FandomWire",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T12:07:30.416Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "All Time",
+          "canonicalTitle": "The Greatest of All Time",
+          "role": "2024 Indian film by Venkat Prabhu",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#anime",
+        "#junmaeda",
+        "#clannad",
+        "#charlotte",
+        "#animelist",
+        "#otaku",
+        "#ranking",
+        "#fandomwire",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "All Time",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AllTime",
+        "FromClannad",
+        "Charlotte",
+        "Greatest",
+        "anime",
+        "junmaeda",
+        "clannad"
+      ],
+      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six best anime series created by Jun Maeda, featuring emotional hits like Clannad and Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#anime #junmaeda #clannad #charlotte #animelist #otaku #ranking #fandomwire #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Jun Maeda anime projects montage",
+        "Clannad emotional anime scenes",
+        "Jun Maeda creator interview highlights",
+        "Jun Maeda anime scenes compilation",
+        "Clannad emotional anime moments",
+        "Charlotte anime series highlights"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "FandomWire has officially ranked the six greatest anime series ever created by legendary writer Jun Maeda.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda anime projects montage",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of iconic Jun Maeda anime artwork and series posters.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The list celebrates emotional masterpieces like Clannad, known for its deep impact, alongside the high-stakes Charlotte.",
+          "layout": "full",
+          "videoQuery": "Clannad emotional anime scenes",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Clips highlighting emotional character moments from Clannad and intense scenes from Charlotte.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "These selections highlight the evolution of Maeda's storytelling, securing his status as a titan of anime.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda creator interview highlights",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing Jun Maeda's work process and finished anime frames.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite-preview",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_a39d8eadf6",
       "category": "sports",
       "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
-      "hookHeadline": "SKULL SESSION: JEREMIAH SMITH IS THE BEST NFL DRAFT PROS",
-      "viralTitle": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation #shorts",
-      "summary": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
+      "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
+      "viralTitle": "Jeremiah Smith Praised As Top NFL Draft Prospect! #shorts",
+      "summary": "Football player Jeremiah Smith is hailed as the best NFL Draft prospect with zero hesitation.",
       "sourceName": "Eleven Warriors",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Good Tuesday",
-      "createdAt": "2026-12-08T12:06:02.704Z",
+      "createdAt": "2026-12-08T12:07:39.268Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -39,18 +169,18 @@
         }
       ],
       "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#SkullSession",
         "#JeremiahSmith",
-        "#BestNFLDraft",
-        "#Best"
+        "#NFLDraft",
+        "#CollegeFootball",
+        "#OhioState",
+        "#FootballNews",
+        "#SportsNews",
+        "#Gridiron",
+        "#DraftProspect",
+        "#SportsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -71,10 +201,14 @@
         "SkullSession",
         "JeremiahSmith",
         "BestNFLDraft",
-        "Best"
+        "Best",
+        "NFLDraft"
       ],
-      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\n\nReported via Eleven Warriors.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #SkullSession #JeremiahSmith #BestNFLDraft #Best",
+      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nFootball player Jeremiah Smith is hailed as the best NFL Draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #OhioState #FootballNews #SportsNews #Gridiron #DraftProspect #SportsShorts #QAB #shorts #viral",
       "videoQueries": [
+        "Jeremiah Smith football highlights",
+        "Ryan Day Nantucket trip news",
+        "College football draft prospects",
         "Skull Session interview speech news",
         "Skull Session Jeremiah Smith the news clip",
         "Jeremiah Smith news interview"
@@ -82,24 +216,42 @@
       "beats": [
         {
           "id": "beat-1",
-          "text": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better.",
+          "text": "Jeremiah Smith is named the absolute best NFL draft prospect with zero hesitation.",
           "layout": "full",
-          "speakerName": "Skull Session",
-          "speakerRole": "1975 studio album by Oliver Nelson",
+          "videoQuery": "Jeremiah Smith football highlights",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcaster",
           "subjects": [
             {
-              "name": "Skull Session",
-              "role": "1975 studio album by Oliver Nelson",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Jeremiah Smith",
+              "role": "American football player (born 2005)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "Skull Session news footage",
-          "visualPrompt": "News broadcast footage for Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
+          "visualPrompt": "Bold text overlay highlighting Jeremiah Smith as top draft prospect",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Ohio State coach Ryan Day also makes a notable recent trip to Nantucket.",
+          "layout": "full",
+          "videoQuery": "Ryan Day Nantucket trip news",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcaster",
+          "subjects": [
+            {
+              "name": "Jeremiah Smith",
+              "role": "American football player (born 2005)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Graphics showing Ryan Day and travel destination Nantucket",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -110,27 +262,27 @@
       "newsStyle": "tabloid-brief",
       "headline": "PvE is returning to Topside: Ceasefire map condition",
       "hookHeadline": "PVE RETURNS TO TOPSIDE",
-      "viralTitle": "PvE IS BACK IN ARC RAIDERS! #shorts",
-      "summary": "PvE is returning to Topside through a Ceasefire map condition in ARC Raiders.",
+      "viralTitle": "PvE Is Finally Returning To Topside With Ceasefire Map Condition! #shorts",
+      "summary": "PvE gameplay is officially returning to Topside via a new ceasefire map condition.",
       "sourceName": "ARC Raiders",
       "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
       "pubDate": "Tue, 8 Dec 2026 03:50:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:06:05.087Z",
+      "createdAt": "2026-12-08T12:07:48.800Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
       "subjects": [],
       "hashtags": [
-        "#ARCRaiders",
-        "#PvE",
+        "#ARCraiders",
         "#Topside",
         "#GamingNews",
-        "#VideoGames",
+        "#PvE",
         "#Ceasefire",
-        "#GameUpdate",
+        "#VideoGames",
+        "#Gamer",
+        "#NewsUpdate",
         "#QAB",
-        "#News",
         "#shorts",
         "#viral",
         "#trending"
@@ -151,42 +303,41 @@
         "Ceasefire",
         "fyp",
         "news",
-        "ARCRaiders",
-        "PvE",
+        "ARCraiders",
         "GamingNews",
+        "PvE",
         "VideoGames",
-        "GameUpdate"
+        "Gamer"
       ],
-      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is returning to Topside through a Ceasefire map condition in ARC Raiders.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #PvE #Topside #GamingNews #VideoGames #Ceasefire #GameUpdate #QAB #News #shorts #viral #trending",
+      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE gameplay is officially returning to Topside via a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCraiders #Topside #GamingNews #PvE #Ceasefire #VideoGames #Gamer #NewsUpdate #QAB #shorts #viral #trending",
       "videoQueries": [
-        "ARC Raiders Topside gameplay footage",
-        "Ceasefire map condition ARC Raiders",
-        "ARC Raiders gameplay trailer",
-        "Topside map ARC Raiders",
+        "ARC Raiders Topside gameplay",
+        "ARC Raiders ceasefire map condition",
+        "ARC Raiders PvE update",
         "PvE returning Topside Ceasefire map news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "PvE is officially returning to Topside with a brand new Ceasefire map condition in ARC Raiders.",
+          "text": "PvE gameplay is officially returning to Topside, according to the latest ARC Raiders update.",
           "layout": "full",
-          "videoQuery": "ARC Raiders Topside gameplay footage",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
+          "videoQuery": "ARC Raiders Topside gameplay",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [],
-          "visualPrompt": "Display ARC Raiders game title and Topside map overview.",
+          "visualPrompt": "Dynamic news broadcast graphic showing ARC Raiders Topside title.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Players can experience this new gameplay update featuring the Ceasefire map condition on Topside.",
+          "text": "Players will experience this returning feature through a newly introduced ceasefire map condition.",
           "layout": "full",
-          "videoQuery": "Ceasefire map condition ARC Raiders",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
+          "videoQuery": "ARC Raiders ceasefire map condition",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [],
-          "visualPrompt": "Show action gameplay footage highlighting the PvE mode.",
+          "visualPrompt": "Close-up gameplay footage highlighting the ceasefire mechanic in ARC Raiders.",
           "transition": "none",
           "sfx": "none"
         }
@@ -196,48 +347,42 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_4d00b4344e",
+      "id": "wn_471e1f8192",
       "category": "tech",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again",
-      "hookHeadline": "EA FLIP-FLOPS ON IRON MAN AI",
-      "viralTitle": "EA Flip-Flops On AI Use For Iron Man Game #shorts",
-      "summary": "EA stated its upcoming Iron Man game may have been made using AI, retracted the claim, and then stated it once again.",
-      "sourceName": "Aftermath",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxTkJnMmdzZHp2U2E1clc3anlFNHpBbmJhVjlldlFkV0V4cllFVy1IRkxlWl9nVEsxOFNtdmxkenVBSGNSLWJCVmRMbWd1c040dWpaQUdySmNZRVowa2o2eVdYRG1mQQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 02:46:46 GMT",
+      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
+      "hookHeadline": "EX-BLIZZARD VETERAN'S GAME SHUTS DOWN 35 DAYS POST-LAUNCH",
+      "viralTitle": "Ex-Blizzard Veteran's $80M Game Fails In 35 Days #shorts",
+      "summary": "An isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch despite raising $80 million and spending six years in development.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:09:55.701Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "createdAt": "2026-12-08T12:10:25.432Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Iron Man Game",
-          "canonicalTitle": "Iron Man (video game)",
-          "role": "2008 video game",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Have Been Created",
+          "name": "Game Will Shut",
           "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/A_shape_created_using_light_painting.jpg/1280px-A_shape_created_using_light_painting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#EA",
-        "#IronMan",
-        "#GamingNews",
-        "#ArtificialIntelligence",
-        "#Gaming",
-        "#TechNews",
-        "#Marvel",
-        "#VideoGames",
-        "#Tech",
-        "#Shorts",
+        "#gaming",
+        "#gamingnews",
+        "#blizzard",
+        "#battleroyale",
+        "#tech",
+        "#gamedev",
+        "#kotaku",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews"
       ],
       "youtubeTags": [
         "shorts",
@@ -247,81 +392,81 @@
         "tech & viral",
         "daily news",
         "qab",
-        "Iron Man Game",
-        "Have Been Created",
+        "Game Will Shut",
         "technews",
         "ainews",
         "innovation",
         "future",
         "trendingnow",
-        "IronManGame",
-        "HaveBeenCreated",
-        "Says",
-        "Iron",
-        "EA",
-        "IronMan"
+        "GameWillShut",
+        "BlizzardVeteran",
+        "IsometricBattle",
+        "RoyaleGame",
+        "gaming",
+        "gamingnews",
+        "blizzard"
       ],
-      "youtubeDescription": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again\nEA stated its upcoming Iron Man game may have been made using AI, retracted the claim, and then stated it once again.\nReported via Aftermath.\nFollow @qabid1 for fast daily world news.\n#EA #IronMan #GamingNews #ArtificialIntelligence #Gaming #TechNews #Marvel #VideoGames #Tech #Shorts #shorts #viral",
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch despite raising $80 million and spending six years in development.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #gamingnews #blizzard #battleroyale #tech #gamedev #kotaku #shorts #viral #trending #technews #ainews",
       "videoQueries": [
-        "EA Iron Man video game AI statement",
-        "EA Iron Man game statement retraction",
-        "EA Iron Man AI reversal announcement",
-        "EA Iron Man video game announcement",
-        "EA artificial intelligence game development",
-        "Iron Man video game EA studio"
+        "Ex Blizzard veteran battle royale game shutdown",
+        "Eighty million dollar game funding failure",
+        "Six year game development shutdown news",
+        "Isometric battle royale 35 days after launch",
+        "Game Will Shut interview speech news",
+        "Ex-Blizzard Veteran Isometric Battle Royale news clip"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Video game giant EA claimed its upcoming Iron Man game may have been created using artificial intelligence.",
+          "text": "An isometric battle royale created by an ex-Blizzard veteran is shutting down after just thirty-five days.",
           "layout": "full",
-          "videoQuery": "EA Iron Man video game AI statement",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "videoQuery": "Ex Blizzard veteran battle royale game shutdown",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
           "subjects": [
             {
-              "name": "Iron Man Game",
-              "role": "2008 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Game Will Shut",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Bold high-tech broadcast graphic showing EA logo alongside futuristic Iron Man digital artwork.",
+          "visualPrompt": "Bold news graphic showing isometric video game artwork flashing with a game over overlay.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "Shortly after making the claim, EA backtracked and retracted the statement regarding AI involvement entirely.",
+          "text": "The ambitious multiplayer title successfully raised eighty million dollars in funding prior to its sudden collapse.",
           "layout": "full",
-          "videoQuery": "EA Iron Man game statement retraction",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "videoQuery": "Eighty million dollar game funding failure",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
           "subjects": [
             {
-              "name": "Have Been Created",
+              "name": "Game Will Shut",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/A_shape_created_using_light_painting.jpg/1280px-A_shape_created_using_light_painting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "News ticker graphic detailing EA retracting statements about artificial intelligence in game development.",
+          "visualPrompt": "Financial graphics showing 80 million dollars raised with red downward trend indicators.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Following the initial retraction, EA reversed its position once again, re-stating AI involvement in development.",
+          "text": "Development spanned six full years, making this thirty-five day operational life a massive industry shock.",
           "layout": "full",
-          "videoQuery": "EA Iron Man AI reversal announcement",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Presenter",
+          "videoQuery": "Six year game development shutdown news",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Host",
           "subjects": [
             {
-              "name": "Iron Man Game",
-              "role": "2008 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Game Will Shut",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dramatic broadcast split-screen displaying EA headquarters and Iron Man game logos with flashing breaking news text.",
+          "visualPrompt": "A video game studio timeline graphic highlighting 6 years of development collapsing into 35 days.",
           "transition": "none",
           "sfx": "none"
         }
@@ -455,86 +600,6 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T11:59:30.802Z"
-    },
-    {
-      "id": "wn_d8d073ca86",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
-      "hookHeadline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEM",
-      "viralTitle": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH #shorts",
-      "summary": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
-      "sourceName": "KQEN News Radio",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcEdUV1ZXbWFSYWpqc3RSUHR2djJjYTFPaFBPTGZ2N3BKZXRJcWtOYkxiTzM1V1NpNkI1RERVMnF4VVByOTc0OUlTX09rRzZ3Rl90TGdFWnpRdGgwTGZfSkxDOW9DbHNEa09USVo4bzNoWFFaTHlkQlUyelFpSVA5czRlSmlEMDY0eV95blAybi1ELUFFc21mRXd1TXRiQzZub01jYQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:17:36 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.762Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "ROSEBURG HIGH SCHOOL",
-          "role": "Public school in Oregon, United States",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "WINTER CHOIR",
-          "role": "American children's choir in Utah",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/One_Voice_Children%27s_Choir_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#ROSEBURGHIGH",
-        "#WINTERCHOIR",
-        "#THURSDAYDECEMBER",
-        "#fyp"
-      ],
-      "youtubeDescription": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\nROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ROSEBURGHIGH #WINTERCHOIR #THURSDAYDECEMBER #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH.",
-          "speakerName": "ROSEBURG HIGH SCHOOL",
-          "speakerRole": "Public school in Oregon, United States",
-          "subjects": [
-            {
-              "name": "ROSEBURG HIGH SCHOOL",
-              "role": "Public school in Oregon, United States",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "ROSEBURGHIGH",
-        "WINTERCHOIR",
-        "THURSDAYDECEMBER",
-        "fyp"
-      ],
-      "updatedAt": "2026-12-08T12:00:02.012Z"
     },
     {
       "id": "wn_8a6f0f86a8",
@@ -3366,164 +3431,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_c9d8288de9",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
-      "hookHeadline": "ZELENSKIY SET TO MEET 'TRUMP WHISPERER' STUBB IN FINLAND",
-      "viralTitle": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland #shorts",
-      "summary": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
-      "sourceName": "Awani International",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbk5IWmJzTmJfZnVBU29PMFpmdmRRMGVmSzU3U1N0ekl1cURTNnZ0ZDJKWFNzOWJQYVBQdUhUNmFTS0hCb2o0QTFGWWNnVGpxVloxMVJWM3hFakh6WHFnQlIzcXlaUkN0emhoMDhvUWVZRHBBR3ZzLTZabVE2Zk1MdEtYeE1wNEtrN3VUWE9qV2NTenh4QnlITFVSWlBUZw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:03:17 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T10:12:55.154Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#Zelenskiy",
-        "#Trump",
-        "#Stubb",
-        "#fyp"
-      ],
-      "youtubeDescription": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland\n\nReported via Awani International.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Zelenskiy #Trump #Stubb #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland.",
-          "speakerName": "",
-          "speakerRole": "Awani International",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1677a06307",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
-      "hookHeadline": "JUN MAEDA ANIME RANKED",
-      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
-      "summary": "FandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.",
-      "sourceName": "FandomWire",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T12:08:34.373Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "All Time",
-          "canonicalTitle": "The Greatest of All Time",
-          "role": "2024 Indian film by Venkat Prabhu",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JunMaeda",
-        "#Clannad",
-        "#Charlotte",
-        "#Anime",
-        "#FandomWire",
-        "#AnimeRankings",
-        "#Top6",
-        "#Otaku",
-        "#Animation",
-        "#AnimeNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "All Time",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "AllTime",
-        "FromClannad",
-        "Charlotte",
-        "Greatest",
-        "JunMaeda",
-        "Clannad",
-        "Anime"
-      ],
-      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Charlotte #Anime #FandomWire #AnimeRankings #Top6 #Otaku #Animation #AnimeNews #shorts #viral",
-      "videoQueries": [
-        "FandomWire anime feature",
-        "Clannad anime scene",
-        "Jun Maeda anime ranking interview",
-        "Charlotte anime scene",
-        "All Time interview speech news",
-        "From Clannad Charlotte Greatest Jun news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "FandomWire reveals the six greatest Jun Maeda anime of all time in a new ranking list.",
-          "layout": "full",
-          "videoQuery": "FandomWire anime feature",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Display the FandomWire article headline on screen with dynamic text animation.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The definitive countdown spans iconic emotional titles starting from Clannad all the way to Charlotte.",
-          "layout": "full",
-          "videoQuery": "Clannad anime scene",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Show high-energy clips from Clannad and Charlotte side by side.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_56e3b4a4df",
       "category": "genz",
       "region": "global",
@@ -3770,14 +3677,14 @@
   ],
   "history": [
     {
-      "id": "wn_19357703a2",
-      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "id": "wn_d8d073ca86",
+      "headline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
       "category": "campus",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/ZpthTsdgLuo",
+      "youtubeUrl": "https://www.youtube.com/shorts/Ovq5Y_17m54",
       "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:05:57.700Z"
+      "finishedAt": "2026-12-08T12:07:13.437Z"
     },
     {
       "id": "wn_4c13a85af1",
@@ -4403,6 +4310,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/Jrl3hPQfINE",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T10:36:15.893Z"
+    },
+    {
+      "id": "wn_19357703a2",
+      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "category": "campus",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/ZpthTsdgLuo",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T12:05:57.700Z"
     },
     {
       "id": "wn_7b1957b15b",
