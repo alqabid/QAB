@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:11:10.485Z",
+  "updatedAt": "2026-12-08T12:13:20.220Z",
   "stories": [
     {
       "id": "wn_1677a06307",
@@ -7,16 +7,16 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
-      "hookHeadline": "JUN MAEDA ANIME RANKED",
-      "viralTitle": "6 Greatest Jun Maeda Anime Ranked Ever! #shorts",
-      "summary": "FandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.",
+      "hookHeadline": "TOP 6 JUN MAEDA ANIME RANKED",
+      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
+      "summary": "FandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.",
       "sourceName": "FandomWire",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
       "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T12:08:05.761Z",
+      "createdAt": "2026-12-08T12:10:04.039Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -30,15 +30,15 @@
         "#JunMaeda",
         "#Anime",
         "#Clannad",
-        "#Charlotte",
+        "#CharlotteAnime",
         "#FandomWire",
         "#AnimeRankings",
-        "#TopAnime",
-        "#WorldNews",
-        "#QAB",
-        "#Animation",
+        "#Otaku",
+        "#AnimeNews",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#worldnews"
       ],
       "youtubeTags": [
         "shorts",
@@ -62,23 +62,23 @@
         "Anime",
         "Clannad"
       ],
-      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #Charlotte #FandomWire #AnimeRankings #TopAnime #WorldNews #QAB #Animation #shorts #viral",
+      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #CharlotteAnime #FandomWire #AnimeRankings #Otaku #AnimeNews #shorts #viral #trending #worldnews",
       "videoQueries": [
-        "Jun Maeda anime ranking interview",
-        "Clannad anime scenes video",
-        "Charlotte anime clips FandomWire",
-        "Venkat Prabhu All Time film",
+        "Jun Maeda Clannad anime ranking",
+        "Clannad anime series Jun Maeda",
+        "Charlotte anime series Jun Maeda",
+        "Jun Maeda anime list compilation",
         "All Time interview speech news",
         "From Clannad Charlotte Greatest Jun news clip"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "FandomWire releases its official ranking of the six greatest Jun Maeda anime of all time.",
+          "id": 1,
+          "text": "Entertainment outlet FandomWire has officially ranked the six greatest Jun Maeda anime of all time.",
           "layout": "full",
-          "videoQuery": "Jun Maeda anime ranking interview",
+          "videoQuery": "Jun Maeda Clannad anime ranking",
           "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "All Time",
@@ -86,17 +86,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Bold news graphic displaying 'Jun Maeda Anime Ranked' with striking animation.",
+          "visualPrompt": "Dynamic split screen showcasing anime director Jun Maeda alongside FandomWire branding.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The highly anticipated countdown features iconic fan favorites ranging from Clannad to Charlotte.",
+          "id": 2,
+          "text": "The compiled list highlights iconic series spanning from classic hit Clannad all the way to Charlotte.",
           "layout": "full",
-          "videoQuery": "Clannad anime scenes video",
+          "videoQuery": "Clannad anime series Jun Maeda",
           "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "All Time",
@@ -104,17 +104,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic split screen showing classic character art from Clannad and Charlotte.",
+          "visualPrompt": "High-impact visual transition showing scenes from Clannad moving to Charlotte.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "3",
-          "text": "Fans can check out the complete curated list directly on FandomWire right now.",
+          "id": 3,
+          "text": "The ranking spotlights the acclaimed storyteller's six top-rated anime projects across his career.",
           "layout": "full",
-          "videoQuery": "Charlotte anime clips FandomWire",
+          "videoQuery": "Charlotte anime series Jun Maeda",
           "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "All Time",
@@ -122,12 +122,12 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Clean lower-third graphic highlighting the FandomWire website logo and article link.",
+          "visualPrompt": "Bold graphic overlay displaying the top 6 anime ranking breakdown.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -139,14 +139,14 @@
       "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
       "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
       "viralTitle": "Jeremiah Smith Named Ultimate NFL Draft Prospect! #shorts",
-      "summary": "Ohio State star Jeremiah Smith has been hailed as the best NFL draft prospect with zero hesitation.",
+      "summary": "Football star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.",
       "sourceName": "Eleven Warriors",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Good Tuesday",
-      "createdAt": "2026-12-08T12:08:08.976Z",
+      "createdAt": "2026-12-08T12:10:32.880Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -163,23 +163,24 @@
         },
         {
           "name": "Best NFL Draft",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg/1280px-NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "canonicalTitle": "2012 NFL draft",
+          "role": "Selection of American football players",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/2012_NFL_Draft_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
         "#JeremiahSmith",
         "#NFLDraft",
-        "#OhioState",
         "#CollegeFootball",
-        "#Bucknuts",
         "#SportsNews",
+        "#OhioState",
         "#FootballProspect",
-        "#ElevenWarriors",
-        "#QAB",
+        "#Gridiron",
         "#SportsShorts",
+        "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -203,23 +204,23 @@
         "Best",
         "NFLDraft"
       ],
-      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nOhio State star Jeremiah Smith has been hailed as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #OhioState #CollegeFootball #Bucknuts #SportsNews #FootballProspect #ElevenWarriors #QAB #SportsShorts #shorts #viral",
+      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nFootball star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #SportsNews #OhioState #FootballProspect #Gridiron #SportsShorts #QAB #shorts #viral #trending",
       "videoQueries": [
         "Jeremiah Smith football highlights",
-        "Jeremiah Smith NFL draft",
-        "Ryan Day Nantucket trip",
-        "College football news update",
+        "Jeremiah Smith NFL draft prospect",
+        "Skull Session sports interview",
         "Skull Session interview speech news",
-        "Skull Session Jeremiah Smith the news clip"
+        "Skull Session Jeremiah Smith the news clip",
+        "Jeremiah Smith news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Ohio State standout Jeremiah Smith is officially rated as the absolute best NFL draft prospect.",
+          "text": "Jeremiah Smith is officially being hailed as the absolute best NFL draft prospect with zero hesitation.",
           "layout": "full",
           "videoQuery": "Jeremiah Smith football highlights",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Jeremiah Smith",
@@ -227,17 +228,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic action footage of Jeremiah Smith playing college football on the field.",
+          "visualPrompt": "Close up of news anchor delivering sports report with graphic of Jeremiah Smith.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Experts praise the young star for having zero hesitation regarding his massive professional football potential.",
+          "text": "The massive praise highlights the incredible talent and rare ceiling surrounding the young American football player.",
           "layout": "full",
-          "videoQuery": "Jeremiah Smith NFL draft",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Jeremiah Smith NFL draft prospect",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Jeremiah Smith",
@@ -245,25 +246,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up graphic overlay showing draft prospect rankings and player stats.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Meanwhile, Ohio State head coach Ryan Day recently made a notable trip out to Nantucket.",
-          "layout": "full",
-          "videoQuery": "Ryan Day Nantucket trip",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Best NFL Draft",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg/1280px-NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Scenic shots of Nantucket mixed with footage of football head coach Ryan Day.",
+          "visualPrompt": "Action footage of Jeremiah Smith playing football on the field.",
           "transition": "none",
           "sfx": "none"
         }
@@ -279,7 +262,7 @@
       "newsStyle": "tabloid-brief",
       "headline": "PvE is returning to Topside: Ceasefire map condition",
       "hookHeadline": "PVE RETURNS TO TOPSIDE",
-      "viralTitle": "PvE Is Returning To Topside With Ceasefire Map Condition! #shorts",
+      "viralTitle": "PvE Is Finally Returning To Topside! #shorts",
       "summary": "PvE is officially returning to Topside with a new ceasefire map condition.",
       "sourceName": "ARC Raiders",
       "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
@@ -287,22 +270,22 @@
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:08:11.533Z",
+      "createdAt": "2026-12-08T12:10:51.204Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
       "subjects": [],
       "hashtags": [
         "#ARCRaiders",
-        "#PvE",
         "#Topside",
         "#GamingNews",
-        "#Ceasefire",
+        "#PvE",
         "#VideoGames",
-        "#Gamer",
-        "#Update",
         "#Gaming",
+        "#Update",
+        "#News",
         "#shorts",
         "#viral",
-        "#trending"
+        "#trending",
+        "#politics"
       ],
       "youtubeTags": [
         "shorts",
@@ -321,40 +304,40 @@
         "fyp",
         "news",
         "ARCRaiders",
-        "PvE",
         "GamingNews",
+        "PvE",
         "VideoGames",
-        "Gamer"
+        "Gaming"
       ],
-      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is officially returning to Topside with a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #PvE #Topside #GamingNews #Ceasefire #VideoGames #Gamer #Update #Gaming #shorts #viral #trending",
+      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is officially returning to Topside with a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #Topside #GamingNews #PvE #VideoGames #Gaming #Update #News #shorts #viral #trending #politics",
       "videoQueries": [
-        "ARC Raiders gameplay trailer",
-        "ARC Raiders Topside map",
-        "ARC Raiders PvE announcement",
+        "ARC Raiders Topside gameplay",
+        "ARC Raiders ceasefire map condition",
+        "ARC Raiders PvE update",
         "PvE returning Topside Ceasefire map news clip"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "PvE gameplay is officially returning to Topside according to the latest game updates.",
+          "id": "beat-1",
+          "text": "PvE is officially returning to Topside according to the latest game update.",
           "layout": "full",
-          "videoQuery": "ARC Raiders gameplay trailer",
-          "speakerName": "QAB",
-          "speakerRole": "News Anchor",
+          "videoQuery": "ARC Raiders Topside gameplay",
+          "speakerName": "QAB News",
+          "speakerRole": "Broadcast Producer",
           "subjects": [],
-          "visualPrompt": "Display bold game update graphic showing Topside PvE return.",
+          "visualPrompt": "Display title text PvE Returns to Topside with action gameplay footage.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
+          "id": "beat-2",
           "text": "Players will experience this return through a brand new ceasefire map condition.",
           "layout": "full",
-          "videoQuery": "ARC Raiders Topside map",
-          "speakerName": "QAB",
-          "speakerRole": "News Anchor",
+          "videoQuery": "ARC Raiders ceasefire map condition",
+          "speakerName": "QAB News",
+          "speakerRole": "Broadcast Producer",
           "subjects": [],
-          "visualPrompt": "Highlight the ceasefire map condition interface on screen.",
+          "visualPrompt": "Highlight the ceasefire map condition feature on screen with gameplay background.",
           "transition": "none",
           "sfx": "none"
         }
@@ -364,39 +347,45 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_471e1f8192",
+      "id": "wn_d71adb03a7",
       "category": "tech",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
-      "hookHeadline": "EX-BLIZZARD VETERAN’S $80M GAME DEAD AFTER 35 DAYS",
-      "viralTitle": "Blizzard Veteran’s $80 Million Game Shuts Down After 35 Days #shorts",
-      "summary": "The isometric battle royale game Warhaven, created by an ex-Blizzard veteran, is shutting down just 35 days post-launch after six years of development and $80 million in funding.",
+      "headline": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs",
+      "hookHeadline": "YOU’RE LOSING MONEY IN GTA 6",
+      "viralTitle": "You’re Losing Money In GTA 6 If You Skip These Jobs! #shorts",
+      "summary": "GTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.",
       "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSWdMcjNfNXJsV0ZwTHZINHVlSWZZbEhaVmZCNDFNdFpXWmpzZzRMRTREcG05ZXIxT1hnOF9FTGlOSmU4UUs5VWx4cXZFMVFRd0N6ZlNTeEtQYTNvWXJBSFliQ2pSR2wtbVRnb25uRXRYVWttLWRpTVRCWk9mcGZQa2Z2OEMtUTJwWjNBRU5iNDJtUnhsR3ZaZlRXQUNjZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:29 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:10:58.424Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "createdAt": "2026-12-08T12:13:13.813Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Game Will Shut",
+          "name": "Losing Money",
           "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Do Yasmani",
+          "canonicalTitle": "Yasmani Grandal",
+          "role": "Cuban-born American baseball player (born 1988",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#gamingnews",
-        "#blizzard",
-        "#warhaven",
-        "#techshorts",
-        "#gamingindustry",
-        "#videogames",
-        "#startupfailure",
-        "#techbusiness",
-        "#qabid1",
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#GamingNews",
+        "#Kotaku",
+        "#GTA6Money",
+        "#Yasmani",
+        "#Tyrone",
+        "#GamingShorts",
+        "#QAB",
         "#shorts",
         "#viral",
         "#trending"
@@ -409,331 +398,88 @@
         "tech & viral",
         "daily news",
         "qab",
-        "Game Will Shut",
+        "Losing Money",
+        "Do Yasmani",
         "technews",
         "ainews",
         "innovation",
         "future",
         "trendingnow",
-        "GameWillShut",
-        "BlizzardVeteran",
-        "IsometricBattle",
-        "RoyaleGame",
-        "gamingnews",
-        "blizzard",
-        "warhaven"
+        "LosingMoney",
+        "DoYasmani",
+        "Yasmani",
+        "Tyrone",
+        "GTA6",
+        "GrandTheftAuto"
       ],
-      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nThe isometric battle royale game Warhaven, created by an ex-Blizzard veteran, is shutting down just 35 days post-launch after six years of development and $80 million in funding.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gamingnews #blizzard #warhaven #techshorts #gamingindustry #videogames #startupfailure #techbusiness #qabid1 #shorts #viral #trending",
+      "youtubeDescription": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs\nGTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #Kotaku #GTA6Money #Yasmani #Tyrone #GamingShorts #QAB #shorts #viral #trending",
       "videoQueries": [
-        "Ex-Blizzard veteran game development studio",
-        "Isometric battle royale gameplay footage",
-        "Gaming industry market crash analysis",
-        "Ex-Blizzard veteran game development studio footage",
-        "Isometric battle royale gameplay",
-        "Gaming industry failure analysis"
+        "GTA 6 gameplay Yasmani Tyrone jobs",
+        "Kotaku report GTA 6 money jobs",
+        "GTA 6 character missions cash reward",
+        "Grand Theft Auto 6 in game money",
+        "Losing Money interview speech news",
+        "You Losing Money GTA You news clip"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "An ex-Blizzard veteran’s isometric battle royale game is shutting down just thirty-five days after its launch.",
+          "text": "Grand Theft Auto 6 players are losing in-game money by skipping Yasmani and Tyrone's jobs.",
           "layout": "full",
-          "videoQuery": "Ex-Blizzard veteran game development studio",
-          "speakerName": "N/A",
-          "speakerRole": "News Producer",
+          "videoQuery": "GTA 6 gameplay Yasmani Tyrone jobs",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Lead Presenter",
           "subjects": [
             {
-              "name": "Game Will Shut",
+              "name": "Losing Money",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up of a frustrated game developer in a studio.",
+          "visualPrompt": "High-impact broadcast screen showing GTA 6 character graphics with bold text highlighting money loss.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "The project collapsed despite securing eighty million dollars in funding and spending six years in active development.",
+          "text": "Kotaku reports that these specific character assignments are critical for maintaining your cash flow.",
           "layout": "full",
-          "videoQuery": "Isometric battle royale gameplay footage",
-          "speakerName": "N/A",
-          "speakerRole": "News Producer",
+          "videoQuery": "Kotaku report GTA 6 money jobs",
+          "speakerName": "Kotaku Gaming Desk",
+          "speakerRole": "Gaming Reporter",
           "subjects": [
             {
-              "name": "Game Will Shut",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "name": "Do Yasmani",
+              "role": "Cuban-born American baseball player (born 1988",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Fast-paced montage of high-end isometric battle royale gameplay.",
+          "visualPrompt": "Split-screen presenting the Kotaku headline alongside footage of in-game character mission triggers.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Developers confirmed the swift closure, marking a disastrous end for one of gaming's most expensive flops.",
+          "text": "Gamers who pass on Yasmani and Tyrone's work leave valuable earnings on the table.",
           "layout": "full",
-          "videoQuery": "Gaming industry market crash analysis",
-          "speakerName": "N/A",
-          "speakerRole": "News Producer",
+          "videoQuery": "GTA 6 character missions cash reward",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Lead Presenter",
           "subjects": [
             {
-              "name": "Game Will Shut",
+              "name": "Losing Money",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dramatic stock market crash chart overlaid on game logos.",
+          "visualPrompt": "Dramatic close-up of in-game cash reward icon on screen with high-energy tabloid news graphics.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_bd468f7f34",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime",
-      "hookHeadline": "SAUCE WALKA BREAKS SILENCE FROM JAIL VIA FACETIME",
-      "viralTitle": "Sauce Walka sends message from behind bars #shorts",
-      "summary": "Sauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/sauce-walka-speaks-out-facetime-jail/",
-      "pubDate": "Mon, 07 Dec 2026 20:59:10 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:11:07.939Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-sauce-walka-call.jpg?format=natural",
-      "subjects": [
-        {
-          "name": "Sauce Walka",
-          "canonicalTitle": "Sauce Walka",
-          "role": "American rapper (born 1990)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Believe Nothing",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nothing-something-to-believe-in.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#SauceWalka",
-        "#HipHopNews",
-        "#FreeSauce",
-        "#RapCulture",
-        "#TheSauceFactory",
-        "#StreetNews",
-        "#RapTV",
-        "#ViralUpdate",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Sauce Walka",
-        "Believe Nothing",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "SauceWalka",
-        "BelieveNothing",
-        "Says",
-        "Hear",
-        "HipHopNews",
-        "FreeSauce"
-      ],
-      "youtubeDescription": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime\nSauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#SauceWalka #HipHopNews #FreeSauce #RapCulture #TheSauceFactory #StreetNews #RapTV #ViralUpdate #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Sauce Walka FaceTime jail message",
-        "Sauce Walka jail update news",
-        "Sauce Walka concert performance",
-        "Sauce Walka interview 2024",
-        "The Sauce Factory news",
-        "Sauce Walka interview speech news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Sauce Walka just sent a message from behind bars, telling fans not to believe anything they hear.",
-          "layout": "full",
-          "videoQuery": "Sauce Walka FaceTime jail message",
-          "speakerName": "Sauce Walka",
-          "speakerRole": "American rapper",
-          "subjects": [
-            {
-              "name": "Sauce Walka",
-              "role": "American rapper (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up shot of a phone screen showing a distorted video call from inside a jail cell.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The Houston rapper relayed the warning through his cellmate's girlfriend to address the ongoing rumors online.",
-          "layout": "full",
-          "videoQuery": "Sauce Walka jail update news",
-          "speakerName": "Sauce Walka",
-          "speakerRole": "American rapper",
-          "subjects": [
-            {
-              "name": "Sauce Walka",
-              "role": "American rapper (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast cuts of Sauce Walka performing on stage mixed with headline text overlays.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_caa299487a",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
-      "hookHeadline": "TRUMP MISLABELS ICONIC PAUL ANKA HIT DURING WHITE HOUSE MEDA",
-      "viralTitle": "Trump's Awkward Paul Anka Music Blunder at Medal Ceremony #shorts",
-      "summary": "Donald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.",
-      "sourceName": "Wisevoter",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONnF5Qm9QQ1ZVMGdjNV9SS242VHh5clE2VkVEWjFfOTFBRXVPbmJDd2Y3SDBuU2VXVHBoOFBYV191SXE1dV9CZzZWejBpMjBZeVlHdERPWE4zNVg1YkM0aE5jb3ZDTVp6UHlFZHhNU1pkOXpTbHhDQ0czLTNJU2hNNXgtc0dma2RiQWc?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 23:27:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:41:06.240Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Medal Ceremony",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Trump",
-        "#PaulAnka",
-        "#WhiteHouse",
-        "#MusicNews",
-        "#MedalCeremony",
-        "#ViralMoments",
-        "#Politics",
-        "#PopCulture",
-        "#Oops",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "Trump",
-        "PaulAnka",
-        "WhiteHouse",
-        "MusicNews",
-        "MedalCeremony",
-        "ViralMoments",
-        "Politics",
-        "PopCulture",
-        "Oops",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Trump Misnames Paul Anka Song at Medal Ceremony\n\nDonald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.\n\n#Trump #PaulAnka #WhiteHouse #MusicNews #MedalCeremony #ViralMoments #Politics #PopCulture #Oops #QAB #shorts #viral",
-      "videoQueries": [
-        "Donald Trump White House medal ceremony",
-        "Paul Anka medal ceremony event",
-        "Wisevoter news report graphics",
-        "Donald Trump White House ceremony",
-        "Paul Anka iconic hits",
-        "Trump medal ceremony music gaffe"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Donald Trump misidentified a famous Paul Anka track during a formal medal ceremony at the White House.",
-          "layout": "full",
-          "videoQuery": "Donald Trump White House medal ceremony",
-          "speakerName": "Donald Trump",
-          "speakerRole": "Former President",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Archival footage of Donald Trump speaking at a White House podium during a medal ceremony.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The former president mistakenly named the song while honoring the legendary musician in front of attendees.",
-          "layout": "full",
-          "videoQuery": "Paul Anka medal ceremony event",
-          "speakerName": "Donald Trump",
-          "speakerRole": "Former President",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up shot of Paul Anka at a formal event looking toward the podium.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Wisevoter reports the blunder occurred as the music played throughout the high-profile presidential event.",
-          "layout": "full",
-          "videoQuery": "Wisevoter news report graphics",
-          "speakerName": "Wisevoter",
-          "speakerRole": "Data Researcher",
-          "subjects": [
-            {
-              "name": "Medal Ceremony",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Graphic overlay showing the Wisevoter logo and news headline text on screen.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T11:59:30.802Z"
     },
     {
       "id": "wn_56e3b4a4df",
@@ -2859,64 +2605,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_a29e748cbc",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Winter Week 2 Delaware high school sports team rankings",
-      "hookHeadline": "WINTER WEEK 2 DELAWARE HIGH SCHOOL SPORTS TEAM RANKINGS",
-      "viralTitle": "Winter Week 2 Delaware high school sports team rankings #shorts",
-      "summary": "Winter Week 2 Delaware high school sports team rankings",
-      "sourceName": "Delawareonline.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNngxZ2NLSWhOUFpTbDYxZjZnRnRyZUtFaWtQQi1FaF9CeTJ0QzJEOFU1V1EwZFhyRDBycXlEeFZTSW8zUk5hRmtPb0hQeXdfaEFseFMwNG1IQ1JMRl84cGlnS0Q3eWpLbmtiMXFiY0pTdW4tZDFJR0RYempHQkpMUXNvRzE2ZFo4RVE0WHo3bVlWZkpILTJOeHA5VWphQkVQQWV4Mzk5OE9iNThmVk9uWWxpZHZYU1R5UkctY0tNQjFnSzlnN1Q3ekstYVpzTWZ5?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:55:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.799Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Winter Week",
-          "role": "2012 novel by Maeve Binchy",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#WinterWeek",
-        "#Winter",
-        "#Week",
-        "#Delaware"
-      ],
-      "youtubeDescription": "Winter Week 2 Delaware high school sports team rankings\n\nReported via Delawareonline.com.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #WinterWeek #Winter #Week #Delaware",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Winter Week 2 Delaware high school sports team rankings.",
-          "speakerName": "Winter Week",
-          "speakerRole": "2012 novel by Maeve Binchy",
-          "subjects": [
-            {
-              "name": "Winter Week",
-              "role": "2012 novel by Maeve Binchy",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_eedb5ea2d8",
       "category": "campus",
       "region": "global",
@@ -3033,52 +2721,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_64b0e60d2a",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Osbourn High School seeks new head football coach",
-      "hookHeadline": "OSBOURN HIGH SCHOOL SEEKS NEW HEAD FOOTBALL COACH",
-      "viralTitle": "Osbourn High School seeks new head football coach #shorts",
-      "summary": "Osbourn High School seeks new head football coach",
-      "sourceName": "InsideNoVa",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUTR2TFMxM3BOc3NHSTU1NTdLTWRRYUl5cjNvQklDN2VPVkRhZGFWQXloNHNKdXR2WGZxcDZLZjYzb2RzUGd2b3k1emJZaGFPR0twZlNMeFZQX20wS3FGTElrbUhLd2tzeWI2dDhJaXV3NEwyRVFubzZRdVJHZHdsd3FXMjFOLW8?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:32:03 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.761Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#OsbournHigh",
-        "#Osbourn",
-        "#High",
-        "#School"
-      ],
-      "youtubeDescription": "Osbourn High School seeks new head football coach\n\nReported via InsideNoVa.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #OsbournHigh #Osbourn #High #School",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Osbourn High School seeks new head football coach.",
-          "speakerName": "",
-          "speakerRole": "InsideNoVa",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_7215141c24",
       "category": "sports",
       "region": "global",
@@ -3134,173 +2776,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ac2c82c2d5",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought",
-      "hookHeadline": "TWO LOS ANGELES HIGH SCHOOL FOOTBALL TEAMS LOOK TO END N",
-      "viralTitle": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Champio #shorts",
-      "summary": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought",
-      "sourceName": "Sports Illustrated",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNjV0VVY4RGtjd21nTy1ySV9xTUhTRUJoR1VrQXZLNkZDNjlqU0I3SUVQWFNEQnR3aDlnRHVnVi1JX2pnc3Y0dTcxcFppaDNhSXZQY0dXaml1eGV0WV8xNEpBeDdsd1NkUzlzc3M3X2tyTEVTWFk4VVg0aGEwRlJiQWxCb2FlcFM5c1dMUWJabWV2b1NxdVh1LXp2dzBsZ012cU1rOC1Yd2pBWXN2VVZPU0ItY2ZhVWpfY0h1QXdZdHVadE5YR0tRb1NkS0hNdXJKeUJFdHh0MENieFFkRU1yX3VMZ0s?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:21:22 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:47.647Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Two Los Angeles",
-          "role": "Most populous city in California, US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "High School Football",
-          "role": "Gridiron football in the US and Canada secon",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/North_Lamar_vs._Commerce_football_2015_15_%28North_Lamar_on_offense%29.jpg/330px-North_Lamar_vs._Commerce_football_2015_15_%28North_Lamar_on_offense%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#TwoLos",
-        "#HighSchool",
-        "#TeamsLook",
-        "#Angeles"
-      ],
-      "youtubeDescription": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought\n\nReported via Sports Illustrated.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #TwoLos #HighSchool #TeamsLook #Angeles",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Two Los Angeles High School Football Teams Look to End Nine-Year CIF State Championship Drought.",
-          "speakerName": "Two Los Angeles",
-          "speakerRole": "Most populous city in California, US",
-          "subjects": [
-            {
-              "name": "Two Los Angeles",
-              "role": "Most populous city in California, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ce6fce819d",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Who leads the Central Texas high school football rankings?",
-      "hookHeadline": "WHO LEADS THE CENTRAL TEXAS HIGH SCHOOL FOOTBALL RANKING",
-      "viralTitle": "Who leads the Central Texas high school football rankings? #shorts",
-      "summary": "Who leads the Central Texas high school football rankings?",
-      "sourceName": "Austin American-Statesman",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbkNWOURLY2V1dnZreFBwNWtBQk9IMDV3UUNTUlNGUzVMMXdlQ1Bqb0tPRjFNMlhRUVNBbXRaVzVKX0Q1ZTBsUFFBSnVjaFNyWEdQM0JkeVBxN3lGTnhxRDJFNmYza2ZFVzg1a1R5WU9OWWNRZkpGUDZsbE9hanhTLW1sMnhUZ1J6eUFWNHdDdl93aFpGWkdJb2ZwWTBSOWNVTnBfMEYwT2JnTXFS?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:12:12 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.800Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Central Texas",
-          "role": "Geographic region",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#CentralTexas",
-        "#Central",
-        "#Texas",
-        "#fyp"
-      ],
-      "youtubeDescription": "Who leads the Central Texas high school football rankings?\n\nReported via Austin American-Statesman.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #CentralTexas #Central #Texas #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Who leads the Central Texas high school football rankings?.",
-          "speakerName": "Central Texas",
-          "speakerRole": "Geographic region",
-          "subjects": [
-            {
-              "name": "Central Texas",
-              "role": "Geographic region",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hamilton_pool.jpg/330px-Hamilton_pool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d476101fa1",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Plymouth South High School science teacher honored with national award",
-      "hookHeadline": "PLYMOUTH SOUTH HIGH SCHOOL SCIENCE TEACHER HONORED WITH ",
-      "viralTitle": "Plymouth South High School science teacher honored with national award #shorts",
-      "summary": "Plymouth South High School science teacher honored with national award",
-      "sourceName": "Boston 25 News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeTBZOFNhUXBaQkl6N0hRWnRtN2lCM2s4cml2X25JazZIQzdvYnZPdFRzUWxHbjJGTjZMdy1iU1VIYWh1d3MxY0hmb3cxMEhVV0VTaDZ4dXhpY1B0SmlvV25qdnUwN0xMTG1ZUE0tSDkwT3FfdlFGVVduc0R6MkZ5d3kyblJUUVR4VEFCNUd4MnhfTDg5a21wanp1cnlEY0hESVp3Y092Ujd1VGRJdDdyZGdYU20xUlJwX1RxcUpLLVJTSjJlV2hBOXpXR3NXQnFpMjVmRNIB6AFBVV95cUxPY2lSeElLMlVBc2l6MFd2MmJXRldoWjlCVzU0ZTRCeDVlM2xZN0o2UTFheW9yTDFEY3AtT2l2S3ZKdXFza3pLYzFva3FQTXIwaVdCMHBhSzRIc0JZM0FuT2pSQjdnME9Ia1ZpRXVlVDl0ckdhRzIxOXFaT3VWZlNvejZtU2ZpbnBPZzJyWUNfR0xUcGMtck1uQmF1YU1PQkFxN1pHMUlpeEo0RXpyUjJHa2FBQW1hQThnZmR5UjlNMDhnLWI4bnIwSmtEMUkzVzJpeTlMc0xEM2I3Zkthb1lvVHBJSlFqdWQy?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:12:08 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.820Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#PlymouthSouth",
-        "#Plymouth",
-        "#South",
-        "#High"
-      ],
-      "youtubeDescription": "Plymouth South High School science teacher honored with national award\n\nReported via Boston 25 News.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #PlymouthSouth #Plymouth #South #High",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Plymouth South High School science teacher honored with national award.",
-          "speakerName": "",
-          "speakerRole": "Boston 25 News",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_dc173945fd",
       "category": "tech",
       "region": "global",
@@ -3336,122 +2811,6 @@
           "speakerName": "",
           "speakerRole": "Mashable",
           "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8ed6580bda",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Columbia State screening highlights history of Carver-Smith High School",
-      "hookHeadline": "COLUMBIA STATE SCREENING HIGHLIGHTS HISTORY OF CARVER-SM",
-      "viralTitle": "Columbia State screening highlights history of Carver-Smith High School #shorts",
-      "summary": "Columbia State screening highlights history of Carver-Smith High School",
-      "sourceName": "Columbia Daily Herald",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZ1FwamdfOWNoMnA5VWFFYXdCS2pDbWRzTmRjSmFrQVQ3SldhRXc5ZVNjeTZ6SUlrZ2dTeG1aenU1T3RiSFlZRnZFRnBnWnVXOUNvWmdXNjdrR0dOMDJxR095Y1VCREFrRHRTYm9nVFlGVXVXQUpMUnNjVDZEM09uYU9sZGI0TXctTmFrNmFRby1kZjlnTFBFRjlReWF4aVo0M2V4aDFXSG5xOWhPTmhxeUxPeXpiVnM3WG9VNzUxcVBhMldHM2FMaUZZM2ZPMUFLSlEybG9KU3ZBdw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:02:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.813Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Carver-Smith High School",
-          "role": "School in Houston, Texas, United States",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#CarverSmithHigh",
-        "#Columbia",
-        "#State",
-        "#Carver"
-      ],
-      "youtubeDescription": "Columbia State screening highlights history of Carver-Smith High School\n\nReported via Columbia Daily Herald.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #CarverSmithHigh #Columbia #State #Carver",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Columbia State screening highlights history of Carver-Smith High School.",
-          "speakerName": "Carver-Smith High School",
-          "speakerRole": "School in Houston, Texas, United States",
-          "subjects": [
-            {
-              "name": "Carver-Smith High School",
-              "role": "School in Houston, Texas, United States",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/CarverHSHoustonTX0.JPG/330px-CarverHSHoustonTX0.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_dfb91fd0e1",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "High School Huddle: Make your way to the mats in Gibson City",
-      "hookHeadline": "HIGH SCHOOL HUDDLE: MAKE YOUR WAY TO THE MATS IN GIBSON ",
-      "viralTitle": "High School Huddle: Make your way to the mats in Gibson City #shorts",
-      "summary": "High School Huddle: Make your way to the mats in Gibson City",
-      "sourceName": "The News-Gazette",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNdmJRZFQ0X1NaaHBSQWhuY1lOckdFWEZhX1lSMEZsTUlENXJSNkR0eWsybmRROUFnSy1TZmVQOHlyQlV5Mkl1X2YyeXk0dUZKUjRVRlhfZmdhQ25tS1lpdndmZEJTLV9zM3lnSmF6RlpfTGh4bV92U3ZjVlNnMlBTX1RxYjZ3alcwd0lFMmpXendRNThkM0twa3NIdzJBcnRISnpCYXJ0VDVkR25kdVBYQmpjYzJuelhNMkxPVmQ4TkxLaE9yeDFVY0VlMWFJQ0FyNy05dzhNdTZCcno1a1E?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:00:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.799Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "High School Huddle",
-          "role": "American football offensive style",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#HighSchool",
-        "#High",
-        "#School",
-        "#Huddle"
-      ],
-      "youtubeDescription": "High School Huddle: Make your way to the mats in Gibson City\n\nReported via The News-Gazette.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #HighSchool #High #School #Huddle",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "High School Huddle: Make your way to the mats in Gibson City.",
-          "speakerName": "High School Huddle",
-          "speakerRole": "American football offensive style",
-          "subjects": [
-            {
-              "name": "High School Huddle",
-              "role": "American football offensive style",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Marv_Levy_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
           "transition": "none",
           "sfx": "boom"
         }
@@ -3506,43 +2865,817 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_588b9d2e88",
+      "id": "wn_c981574019",
       "category": "tech",
       "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rayman Legends Retold Cheat Code Unlocks \"Hidden Anti-AI\" Message",
-      "hookHeadline": "RAYMAN LEGENDS RETOLD CHEAT CODE UNLOCKS HIDDEN ANTI-AI MESS",
-      "viralTitle": "Rayman Legends Retold Cheat Code Unlocks Anti-AI Message #shorts",
-      "summary": "A hidden cheat code in Rayman Legends Retold has unlocked an unexpected anti-AI message within the game.",
-      "sourceName": "Nintendo Life",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObk91TG80RTdxTHBIU0dxb1RDX2FjVzB4bW1zM3Z3cUdGVzBBcEdrZ25IMmZPeFFpUjRaWjBMX0piUXFCc3lhVTYxSG9xMjF1M2twS3JzYS1yZjhtNFJDUVV5WUVYMFFaZnBtdzZHNHg4ZjRNOEhiN1lkUndiNHM4czkxSHdEZTF6dXhvMUZKcVpWMHdCZE9XTTgzT0ZodFlBZ0t2X0d5d3U?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:30:00 GMT",
+      "newsStyle": "direct-clip",
+      "headline": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
+      "hookHeadline": "GTA 6 ADDS NEW DECEMBER 8 UPDATE ON XBOX, FULL PATCH NOT",
+      "viralTitle": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed #shorts",
+      "summary": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
+      "sourceName": "Pure Xbox",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSmIxbFlIclY3QTIxcDRsR0RTTTFibjVRUUt5S1MwZWU5MDUtUW1mczZZZEJiSzU1aWIxQjR3em4teVNkWVV0eDF2dG1XQ1ZOY1hPSjBMV3FoN3hRd0kwMmN3bVBzM09hN2lndkxiYlN0NkhBUTBrdDdTWm10YS1lNnRESjg3WF9BUGk4ZzJkMW5aellQUkFNbzFUSmgwdzc0MEpodjN6TQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:47:00 GMT",
       "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:06:58.280Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "createdAt": "2026-12-08T11:58:46.118Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#AddsNew",
+        "#UpdateOn",
+        "#FullPatch",
+        "#Adds"
+      ],
+      "youtubeDescription": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed\n\nReported via Pure Xbox.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #AddsNew #UpdateOn #FullPatch #Adds",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed.",
+          "speakerName": "",
+          "speakerRole": "Pure Xbox",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_becbd6026d",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "hookHeadline": "VOTE FOR BIG COUNTRY HIGH SCHOOL ATHLETE OF THE WEEK FOR",
+      "viralTitle": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented #shorts",
+      "summary": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "sourceName": "Abilene Reporter-News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOZzkwMk1uUlJoVkIwOWp2RDc2SUNnRVVtMnZ6Nl9RMXd5Z1MyX3BxOUQyaDQ0RURGQTRNdm9WUDF4SGUtanhwbVhxOERuQ3lIckpONUtJZE1tQ3JyeFMxQ0hjR3pocmpPSDdYaGs4Z0xBYm1tSF8wLW1tU09mWUU3YXg3VTJxenZ0QUNUN1J1RW1LSEpySDExY0VrMTBUbk8wUWtPd1BjOUp2bmNmWjRIOVFmWFJ5UGh3Yjg5d1gwc29vU0cycWF4TXFCOGN3RjNhMDZZdjVZS01oZzBZLTR4dmE3T1VJWFFhNzdxWTJCNm1FT0V5dTlCOXhJTQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:06:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.486Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Rayman Legends Retold",
-          "canonicalTitle": "Rayman Legends Retold",
-          "role": "2026 platform video game",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Big Country High",
+          "role": "1958 film directed by William Wyler",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#Rayman",
-        "#RaymanLegends",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#BigCountry",
+        "#SchoolAthlete",
+        "#NationalBank",
+        "#Vote"
+      ],
+      "youtubeDescription": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank\n\nReported via Abilene Reporter-News.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #BigCountry #SchoolAthlete #NationalBank #Vote",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank.",
+          "speakerName": "Big Country High",
+          "speakerRole": "1958 film directed by William Wyler",
+          "subjects": [
+            {
+              "name": "Big Country High",
+              "role": "1958 film directed by William Wyler",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c9d8288de9",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "hookHeadline": "ZELENSKIY SET TO MEET 'TRUMP WHISPERER' STUBB IN FINLAND",
+      "viralTitle": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland #shorts",
+      "summary": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "sourceName": "Awani International",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbk5IWmJzTmJfZnVBU29PMFpmdmRRMGVmSzU3U1N0ekl1cURTNnZ0ZDJKWFNzOWJQYVBQdUhUNmFTS0hCb2o0QTFGWWNnVGpxVloxMVJWM3hFakh6WHFnQlIzcXlaUkN0emhoMDhvUWVZRHBBR3ZzLTZabVE2Zk1MdEtYeE1wNEtrN3VUWE9qV2NTenh4QnlITFVSWlBUZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:03:17 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.154Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Zelenskiy",
+        "#Trump",
+        "#Stubb",
+        "#fyp"
+      ],
+      "youtubeDescription": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland\n\nReported via Awani International.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Zelenskiy #Trump #Stubb #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland.",
+          "speakerName": "",
+          "speakerRole": "Awani International",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2156c537b3",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions",
+      "hookHeadline": "SELANGOR INTERNATIONAL BUSINESS SUMMIT 2026 HITS RM9.96B",
+      "viralTitle": "Selangor Summit Smashes Records With RM9.96b in Deals! #shorts",
+      "summary": "The Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.",
+      "sourceName": "The Edge Malaysia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BWFlIVlpLTVduSGhpMjZLQkJjS0xJZzl6cEl1RU1lVHpfTnJSVmV3R1NBWmJlYkM1WV9kR0JoMjF4aEtRN0Z4TFktYWxKVndI?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:02:26 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:27:47.425Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Selangor International Business",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Selangor",
+        "#BusinessSummit",
+        "#RM9.96b",
+        "#Economy",
+        "#Malaysia",
+        "#Trade",
+        "#BusinessNews",
+        "#NewsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Selangor International Business",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "SelangorInternational",
+        "BusinessSummit",
+        "fyp",
+        "news",
+        "Selangor",
+        "RM9.96b",
+        "Economy",
+        "Malaysia"
+      ],
+      "youtubeDescription": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions\nThe Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.\nReported via The Edge Malaysia.\nFollow @qabid1 for fast daily world news.\n#Selangor #BusinessSummit #RM9.96b #Economy #Malaysia #Trade #BusinessNews #NewsShorts #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Selangor International Business Summit event footage",
+        "Selangor International Business Summit business meeting",
+        "Selangor International Business Summit trade exhibition",
+        "Selangor International Business interview speech news",
+        "Selangor International Business Summit 2026 news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Selangor International Business Summit has officially pulled in a massive RM9.96 billion in potential transactions.",
+          "layout": "full",
+          "videoQuery": "Selangor International Business Summit event footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic footage of the Selangor International Business Summit venue and crowds.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "This major economic milestone highlights massive trade growth and surging commercial interest across the region.",
+          "layout": "full",
+          "videoQuery": "Selangor International Business Summit business meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of business professionals networking and reviewing documents at the summit.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b377ebb253",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "How Arsenal's 'total player' Rice became £105m bargain",
+      "hookHeadline": "HOW ARSENAL'S 'TOTAL PLAYER' RICE BECAME £105M BARGAIN",
+      "viralTitle": "How Arsenal's 'total player' Rice became £105m bargain #shorts",
+      "summary": "Arsenal's Kroenke family owners tend not to get involved in transfer dealings. But when it came to Declan Rice, and the prospect of spending £100m on a player for the first time, they needed to be sure that it was a sensible investment.",
+      "sourceName": "Sky News Sports",
+      "sourceUrl": "https://news.sky.com/story/declan-rice-arsenals-total-player-and-105m-bargain-can-unlock-more-levels-after-agreeing-new-contract-13596475",
+      "pubDate": "Tue, 08 Dec 2026 10:00:00 +0000",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.500Z",
+      "heroImageUrl": "https://e3.365dm.com/26/10/1920x1080/skysports-premier-league-arsenal_7371338.jpg?20261008143645",
+      "subjects": [
+        {
+          "name": "Declan Rice",
+          "role": "English footballer (born 1999)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#DeclanRice",
+        "#Arsenal",
+        "#Rice",
+        "#fyp"
+      ],
+      "youtubeDescription": "How Arsenal's 'total player' Rice became £105m bargain\n\nReported via Sky News Sports.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #DeclanRice #Arsenal #Rice #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "How Arsenal's 'total player' Rice became £105m bargain.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Arsenal's Kroenke family owners tend not to get involved in transfer dealings. But when it came to Declan Rice, and the prospect of spending £100m on a player for the first time, they n",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_82934e3e32",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports",
+      "hookHeadline": "ASIA'S PREMIER NEWS AGENCY DRIVES COVERAGE ACROSS POLITICS, ",
+      "viralTitle": "Asia's Premier News Agency Leads Political And Business Coverage #shorts",
+      "summary": "Asia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.",
+      "sourceName": "ANI News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLWp3aVVUYjUwdlRGSUp2Szl6cFhpQmVmMVVLN0t6RV9jV1hsSHdkZGVjWEdjQnRvS3Ewb3ZsVDYtRDJidkZpZmNyX0VnOXBBQlZpT3paQ3E2cGdvNGhjQjNaVzRRS2ZDV1FTSDNhSWNIR2dIX3hXNXBWVXRJZks3YzQ2MWdabTZxOWJ4NnJCQndvMzRhOFJpSy14cTdSVEM5T3RXMUZOTmF5d2xlSF9wWXZsS0JvTEdROHBnNTFvME50TjlWeXhCYkdRVENsbWFsLWc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:41:55 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:23:31.845Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Premier News Agency",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ANINews",
+        "#AsiaNews",
+        "#IndiaNews",
+        "#PoliticsNews",
+        "#BusinessNews",
+        "#Bollywood",
+        "#SportsNews",
+        "#WorldNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Premier News Agency",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "PremierNewsAgency",
+        "Asia",
+        "PremierNews",
+        "Agency",
+        "ANINews",
+        "AsiaNews",
+        "IndiaNews",
+        "PoliticsNews"
+      ],
+      "youtubeDescription": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports\nAsia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.\nReported via ANI News.\nFollow @qabid1 for fast daily world news.\n#ANINews #AsiaNews #IndiaNews #PoliticsNews #BusinessNews #Bollywood #SportsNews #WorldNews #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Premier News Agency Indian political broadcast",
+        "Premier News Agency international news report",
+        "Premier News Agency sports coverage press",
+        "Premier News Agency headquarters studio",
+        "Premier News Agency press conference",
+        "Premier News Agency political reporting"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Asia's Premier News Agency delivers extensive coverage across Indian political, business, and national news headlines.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency Indian political broadcast",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced broadcast studio showing news anchors presenting political and business news graphics on screen.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The network expands its reporting to cover critical international affairs alongside key Bollywood entertainment developments.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency international news report",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic newsroom control screens showing international summits and entertainment news headlines.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Premier News Agency secures its standing as Asia's leading news network across major sports and politics.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency sports coverage press",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-energy news studio backdrop showing multi-screen feeds of sports coverage and live political updates.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5cfc372968",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "NewJeans to return as duo after bruising battle with record label",
+      "hookHeadline": "NEWJEANS TO RETURN AS DUO AFTER BRUISING BATTLE WITH REC",
+      "viralTitle": "NewJeans to return as duo after bruising battle with record label #shorts",
+      "summary": "Only two of the original five members will release a new album as NewJeans, the record label Ador said.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmq5vpdw4ne9o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:07:06 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.152Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a0bd/live/3b3ae710-f2e3-11f1-9540-23dedee026a3.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#fyp"
+      ],
+      "youtubeDescription": "NewJeans to return as duo after bruising battle with record label\n\nReported via BBC Entertainment.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "NewJeans to return as duo after bruising battle with record label.",
+          "speakerName": "",
+          "speakerRole": "BBC Entertainment",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Only two of the original five members will release a new album as NewJeans, the record label Ador said.",
+          "speakerName": "",
+          "speakerRole": "BBC Entertainment",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b33327c6eb",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Watch: Rangers go top by beating Hibs amid controversy",
+      "hookHeadline": "RANGERS GO TOP AFTER CONTROVERSIAL WIN",
+      "viralTitle": "Rangers Go Top With Controversial 2-1 Win Over Hibs! #shorts",
+      "summary": "Rangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/videos/c6gm3pg2n80ro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:04:50 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:16:27.175Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/138e/live/5bc25ba0-f2e6-11f1-99a1-253766e7ad8b.jpg",
+      "subjects": [
+        {
+          "name": "Scottish Premiership",
+          "canonicalTitle": "Scottish Premiership",
+          "role": "Scottish association football league",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ScottishPremiership",
+        "#Rangers",
+        "#Hibs",
+        "#Football",
+        "#Soccer",
+        "#Scotland",
+        "#Sports",
+        "#MatchHighlights",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Scottish Premiership",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ScottishPremiership",
+        "Rangers",
+        "Hibs",
+        "fyp",
+        "Football",
+        "Soccer",
+        "Scotland"
+      ],
+      "youtubeDescription": "Watch: Rangers go top by beating Hibs amid controversy\nRangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ScottishPremiership #Rangers #Hibs #Football #Soccer #Scotland #Sports #MatchHighlights #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Scottish Premiership match highlights",
+        "Rangers vs Hibernian football match",
+        "Scottish football league action",
+        "Scottish Premiership interview speech news",
+        "Watch Rangers top beating Hibs news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Rangers jumped back to the top of the Scottish Premiership following a two-one victory.",
+          "layout": "full",
+          "videoQuery": "Scottish Premiership match highlights",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Match action footage from the Scottish Premiership game.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The crucial win came away from home against Hibernian amidst significant match controversy.",
+          "layout": "full",
+          "videoQuery": "Rangers vs Hibernian football match",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Players on the pitch during the tense match.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans can watch full highlights and expert analysis of the fixture on Sportscene.",
+          "layout": "full",
+          "videoQuery": "Scottish football league action",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Sportscene broadcast graphic and analysis setup.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2cf797d98d",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Mother of Henry Nowak's killer set for early prison release",
+      "hookHeadline": "MOTHER OF KILLER SET FOR EARLY RELEASE & DEPORTATION",
+      "viralTitle": "Henry Nowak killer's mother Kiran Kaur set for early release & deportation #shorts",
+      "summary": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:00:08 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:23:34.860Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
+      "subjects": [
+        {
+          "name": "Henry Nowak",
+          "canonicalTitle": "Murder of Henry Nowak",
+          "role": "2025 murder in Southampton, England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#breakingnews",
+        "#uknews",
+        "#bbcnews",
+        "#politics",
+        "#crime",
+        "#southampton",
+        "#henrynowak",
+        "#kirankaur",
+        "#deportation",
+        "#prisonrelease",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Henry Nowak",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "HenryNowak",
+        "Mother",
+        "fyp",
+        "news",
+        "uknews",
+        "bbcnews",
+        "crime",
+        "southampton"
+      ],
+      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nKiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#breakingnews #uknews #bbcnews #politics #crime #southampton #henrynowak #kirankaur #deportation #prisonrelease #shorts #viral",
+      "videoQueries": [
+        "Kiran Kaur early prison release",
+        "Kiran Kaur UK government deportation",
+        "Henry Nowak Southampton murder case",
+        "Kiran Kaur early prison release BBC",
+        "Henry Nowak Southampton murder 2025",
+        "Kiran Kaur UK deportation case"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release.",
+          "layout": "full",
+          "videoQuery": "Kiran Kaur early prison release",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic broadcast graphics displaying text headline about Kiran Kaur early prison release.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Following her release, the UK government plans to deport Kiran Kaur, BBC reports confirm.",
+          "layout": "full",
+          "videoQuery": "Kiran Kaur UK government deportation",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen show of government building exterior and news anchor reviewing BBC reports.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The case follows the 2025 murder of Henry Nowak in Southampton, England.",
+          "layout": "full",
+          "videoQuery": "Henry Nowak Southampton murder case",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphics featuring map of Southampton, England and references to the 2025 Henry Nowak murder case.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_471e1f8192",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
+      "hookHeadline": "GAME SHUTS DOWN 35 DAYS AFTER LAUNCH",
+      "viralTitle": "Ex-Blizzard Dev's $80M Battle Royale Shuts Down After 35 Days #shorts",
+      "summary": "An isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:07:49.089Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Ex-Blizzard Veteran",
+          "canonicalTitle": "Blizzard North",
+          "role": "American video game developer",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Game Will Shut",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/All_shut_up_-_geograph.org.uk_-_1220136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Gaming",
+        "#Blizzard",
+        "#BattleRoyale",
         "#GamingNews",
         "#TechNews",
         "#VideoGames",
-        "#CheatCode",
-        "#AI",
-        "#Gaming",
-        "#Shorts",
+        "#GameDev",
         "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#technews"
       ],
       "youtubeTags": [
         "shorts",
@@ -3552,63 +3685,266 @@
         "tech & viral",
         "daily news",
         "qab",
-        "Rayman Legends Retold",
+        "Ex-Blizzard Veteran",
+        "Game Will Shut",
         "technews",
         "ainews",
         "innovation",
         "future",
         "trendingnow",
-        "RaymanLegendsRetold",
-        "RaymanLegends",
-        "RetoldCheat",
-        "CodeUnlocks",
-        "Rayman",
-        "GamingNews",
-        "TechNews"
+        "ExBlizzardVeteran",
+        "GameWillShut",
+        "BlizzardVeteran",
+        "IsometricBattle",
+        "Gaming",
+        "Blizzard"
       ],
-      "youtubeDescription": "Rayman Legends Retold Cheat Code Unlocks \"Hidden Anti-AI\" Message\nA hidden cheat code in Rayman Legends Retold has unlocked an unexpected anti-AI message within the game.\nReported via Nintendo Life.\nFollow @qabid1 for fast daily world news.\n#Rayman #RaymanLegends #GamingNews #TechNews #VideoGames #CheatCode #AI #Gaming #Shorts #QAB #shorts #viral",
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Gaming #Blizzard #BattleRoyale #GamingNews #TechNews #VideoGames #GameDev #QAB #shorts #viral #trending #technews",
       "videoQueries": [
-        "Rayman Legends Retold cheat code gameplay",
-        "Rayman Legends Retold anti AI message",
-        "Rayman Legends Retold gameplay",
-        "Rayman Legends Retold cheat code",
-        "Rayman Legends Retold interview speech news",
-        "Rayman Legends Retold Cheat Code news clip"
+        "Ex Blizzard veteran battle royale game",
+        "Ex Blizzard veteran battle royale launch",
+        "Ex Blizzard veteran game eighty million",
+        "Isometric battle royale launch failure",
+        "Video game developer eighty million funding",
+        "Blizzard developer battle royale game"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "A newly discovered cheat code in Rayman Legends Retold unlocks a hidden anti-AI message.",
+          "id": 1,
+          "text": "An isometric battle royale game created by an ex-Blizzard veteran is officially shutting down.",
           "layout": "full",
-          "videoQuery": "Rayman Legends Retold cheat code gameplay",
+          "videoQuery": "Ex Blizzard veteran battle royale game",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "speakerRole": "QAB Presenter",
           "subjects": [
             {
-              "name": "Rayman Legends Retold",
-              "role": "2026 platform video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic tabloid news graphic showing the Rayman Legends Retold title.",
+          "visualPrompt": "Broadcast news studio graphic showing battle royale gaming art and Blizzard logo backdrop",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Players exploring the 2026 platform video game uncovered the secret text embedded inside the code.",
+          "id": 2,
+          "text": "The title is closing permanently just thirty-five days after its initial public launch.",
           "layout": "full",
-          "videoQuery": "Rayman Legends Retold anti AI message",
+          "videoQuery": "Ex Blizzard veteran battle royale launch",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic digital calendar graphic highlighting thirty-five days with warning graphics",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Developers spent six full years making the game after raising eighty million dollars.",
+          "layout": "full",
+          "videoQuery": "Ex Blizzard veteran game eighty million",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact financial motion graphic displaying 80 million dollars and 6 years timeline",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3428fdab94",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Seth Rollins & Mystery Partner vs. The 946",
+      "hookHeadline": "SETH ROLLINS & MYSTERY PARTNER VS. THE 946",
+      "viralTitle": "Seth Rollins & Mystery Partner vs. The 946 #shorts",
+      "summary": "Seth Rollins & Mystery Partner vs. The 946",
+      "sourceName": "WWE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdHFFTVpjVUxZblhXUzAydUZkMEgtQnY2aGp1M2lYTExXTlhjWWd1clFPdDlaMV9JRTk5OV9rVFh3b05TWE44VldaY2l4a21rZWNxdzdwS0hUd1lqcnFabE5RVmhvR3hqSTJJNVRjOXcwRkNZVGdfYTV6V2hCcVRQazh2V3dHVWFTZUxsLTJB?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 05:01:01 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.451Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Seth Rollins",
+          "role": "American professional wrestler (born 1986)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Mystery Partner",
+          "role": "1995 World Wrestling Federation pay-per-view",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/34/WrestleManiaXI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#SethRollins",
+        "#MysteryPartner",
+        "#Seth",
+        "#Rollins"
+      ],
+      "youtubeDescription": "Seth Rollins & Mystery Partner vs. The 946\n\nReported via WWE.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #SethRollins #MysteryPartner #Seth #Rollins",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Seth Rollins & Mystery Partner vs. The 946.",
+          "speakerName": "Seth Rollins",
+          "speakerRole": "American professional wrestler (born 1986)",
+          "subjects": [
+            {
+              "name": "Seth Rollins",
+              "role": "American professional wrestler (born 1986)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b20ffdc46",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "GITEX GLOBAL 2026: UAE Minister and Industry Titans Launch World’s Largest AI Economy Summit",
+      "hookHeadline": "UAE MINISTER AND INDUSTRY TITANS LAUNCH WORLD’S LARGEST AI E",
+      "viralTitle": "UAE Launches World’s Largest AI Economy Summit! #shorts",
+      "summary": "UAE Minister and industry titans officially launch the world's largest AI economy summit at GITEX GLOBAL 2026.",
+      "sourceName": "FF News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mWk90emNEeExSUVZzNjZCN0RyN0lTR2lmaEdoX1Y4NDR2Q24telhOU1FUdEhheHNaWWNsM29Gazk1V1BHYV9DWnpRZ0tVZFZUV01BR1hZeEx5bUFSM1ZleW5YT3dzbnVTci01clJNTXZNVVptMGNuQnFsYw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:34:43 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:42.526Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "UAE Minister",
+          "canonicalTitle": "List of prime ministers of the United Arab Emirates",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Industry Titans Launch",
+          "canonicalTitle": "Titan Company",
+          "role": "Indian multinational jeweller and watchmaker",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Logo_of_Titan_Company%2C_May_2018.svg/120px-Logo_of_Titan_Company%2C_May_2018.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Largest AI Economy",
+          "canonicalTitle": "AI bubble",
+          "role": "Concept asserting ongoing market bubble",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/AI_circular_deals_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GITEX2026",
+        "#UAETech",
+        "#AIEconomy",
+        "#TechNews",
+        "#ArtificialIntelligence",
+        "#Innovation",
+        "#GlobalTech",
+        "#QAB",
+        "#FutureTech",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "UAE Minister",
+        "Industry Titans Launch",
+        "Largest AI Economy",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "UAEMinister",
+        "IndustryTitansLaunch",
+        "LargestAIEconomy",
+        "Minister",
+        "GITEX2026",
+        "UAETech"
+      ],
+      "youtubeDescription": "GITEX GLOBAL 2026: UAE Minister and Industry Titans Launch World’s Largest AI Economy Summit\nUAE Minister and industry titans officially launch the world's largest AI economy summit at GITEX GLOBAL 2026.\nReported via FF News.\nFollow @qabid1 for fast daily world news.\n#GITEX2026 #UAETech #AIEconomy #TechNews #ArtificialIntelligence #Innovation #GlobalTech #QAB #FutureTech #shorts #viral #trending",
+      "videoQueries": [
+        "UAE Minister GITEX GLOBAL 2026",
+        "Industry Titans AI Economy Summit",
+        "GITEX GLOBAL 2026 AI Summit",
+        "UAE Minister interview speech news",
+        "GITEX GLOBAL 2026 UAE Minister news clip",
+        "Industry Titans Launch news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "UAE Minister and industry titans launch the world's largest AI economy summit at GITEX GLOBAL 2026.",
+          "layout": "full",
+          "videoQuery": "UAE Minister GITEX GLOBAL 2026",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Rayman Legends Retold",
-              "role": "2026 platform video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Rayman_Legends_Retold_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "UAE Minister",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up screen capture of the platform video game interface revealing the hidden text.",
+          "visualPrompt": "UAE Minister speaking at GITEX GLOBAL 2026 AI summit stage.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "Global industry leaders gather as the massive new artificial intelligence economic initiative gets underway.",
+          "layout": "full",
+          "videoQuery": "Industry Titans AI Economy Summit",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Industry Titans Launch",
+              "role": "Indian multinational jeweller and watchmaker",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Logo_of_Titan_Company%2C_May_2018.svg/120px-Logo_of_Titan_Company%2C_May_2018.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Audience and industry titans attending the massive AI economy summit.",
           "transition": "none",
           "sfx": "none"
         }
@@ -3616,18 +3952,309 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_956f0762d9",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "GTA 6 Has Taken Over the Music Industry",
+      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
+      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
+      "summary": "GTA 6 has officially taken over the entire music industry.",
+      "sourceName": "Vocal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:39.751Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Has Taken",
+          "canonicalTitle": "Taken (film)",
+          "role": "2008 film by Pierre Morel",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music Industry",
+          "canonicalTitle": "Music industry",
+          "role": "Creation and selling of music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#MusicIndustry",
+        "#Gaming",
+        "#GamingNews",
+        "#GTA6News",
+        "#Entertainment",
+        "#PopCulture",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Has Taken",
+        "Music Industry",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HasTaken",
+        "MusicIndustry",
+        "TakenOver",
+        "fyp",
+        "GTA6",
+        "GrandTheftAuto",
+        "Gaming"
+      ],
+      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "GTA 6 music industry takeover",
+        "Grand Theft Auto 6 game footage",
+        "Music industry news update",
+        "Has Taken interview speech news",
+        "GTA Has Taken Over the news clip",
+        "Music Industry news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "layout": "full",
+          "videoQuery": "GTA 6 music industry takeover",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto 6 game footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bd468f7f34",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime",
+      "hookHeadline": "SAUCE WALKA BREAKS SILENCE FROM JAIL VIA FACETIME",
+      "viralTitle": "Sauce Walka sends message from behind bars #shorts",
+      "summary": "Sauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/sauce-walka-speaks-out-facetime-jail/",
+      "pubDate": "Mon, 07 Dec 2026 20:59:10 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T12:11:07.939Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-sauce-walka-call.jpg?format=natural",
+      "subjects": [
+        {
+          "name": "Sauce Walka",
+          "canonicalTitle": "Sauce Walka",
+          "role": "American rapper (born 1990)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Believe Nothing",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nothing-something-to-believe-in.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#SauceWalka",
+        "#HipHopNews",
+        "#FreeSauce",
+        "#RapCulture",
+        "#TheSauceFactory",
+        "#StreetNews",
+        "#RapTV",
+        "#ViralUpdate",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Sauce Walka",
+        "Believe Nothing",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "SauceWalka",
+        "BelieveNothing",
+        "Says",
+        "Hear",
+        "HipHopNews",
+        "FreeSauce"
+      ],
+      "youtubeDescription": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime\nSauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#SauceWalka #HipHopNews #FreeSauce #RapCulture #TheSauceFactory #StreetNews #RapTV #ViralUpdate #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Sauce Walka FaceTime jail message",
+        "Sauce Walka jail update news",
+        "Sauce Walka concert performance",
+        "Sauce Walka interview 2024",
+        "The Sauce Factory news",
+        "Sauce Walka interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Sauce Walka just sent a message from behind bars, telling fans not to believe anything they hear.",
+          "layout": "full",
+          "videoQuery": "Sauce Walka FaceTime jail message",
+          "speakerName": "Sauce Walka",
+          "speakerRole": "American rapper",
+          "subjects": [
+            {
+              "name": "Sauce Walka",
+              "role": "American rapper (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of a phone screen showing a distorted video call from inside a jail cell.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The Houston rapper relayed the warning through his cellmate's girlfriend to address the ongoing rumors online.",
+          "layout": "full",
+          "videoQuery": "Sauce Walka jail update news",
+          "speakerName": "Sauce Walka",
+          "speakerRole": "American rapper",
+          "subjects": [
+            {
+              "name": "Sauce Walka",
+              "role": "American rapper (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of Sauce Walka performing on stage mixed with headline text overlays.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a29e748cbc",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Winter Week 2 Delaware high school sports team rankings",
+      "hookHeadline": "WINTER WEEK 2 DELAWARE HIGH SCHOOL SPORTS TEAM RANKINGS",
+      "viralTitle": "Winter Week 2 Delaware high school sports team rankings #shorts",
+      "summary": "Winter Week 2 Delaware high school sports team rankings",
+      "sourceName": "Delawareonline.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNngxZ2NLSWhOUFpTbDYxZjZnRnRyZUtFaWtQQi1FaF9CeTJ0QzJEOFU1V1EwZFhyRDBycXlEeFZTSW8zUk5hRmtPb0hQeXdfaEFseFMwNG1IQ1JMRl84cGlnS0Q3eWpLbmtiMXFiY0pTdW4tZDFJR0RYempHQkpMUXNvRzE2ZFo4RVE0WHo3bVlWZkpILTJOeHA5VWphQkVQQWV4Mzk5OE9iNThmVk9uWWxpZHZYU1R5UkctY0tNQjFnSzlnN1Q3ekstYVpzTWZ5?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:55:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.799Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Winter Week",
+          "role": "2012 novel by Maeve Binchy",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#WinterWeek",
+        "#Winter",
+        "#Week",
+        "#Delaware"
+      ],
+      "youtubeDescription": "Winter Week 2 Delaware high school sports team rankings\n\nReported via Delawareonline.com.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #WinterWeek #Winter #Week #Delaware",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Winter Week 2 Delaware high school sports team rankings.",
+          "speakerName": "Winter Week",
+          "speakerRole": "2012 novel by Maeve Binchy",
+          "subjects": [
+            {
+              "name": "Winter Week",
+              "role": "2012 novel by Maeve Binchy",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_7f018a8c7c",
-      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "category": "genz",
+      "id": "wn_caa299487a",
+      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
+      "category": "entertainment",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/vW90NWbDwco",
+      "youtubeUrl": "https://www.youtube.com/shorts/b8wUym0ruJA",
       "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:07:58.924Z"
+      "finishedAt": "2026-12-08T12:08:57.025Z"
     },
     {
       "id": "wn_4c13a85af1",
@@ -4253,6 +4880,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/Jrl3hPQfINE",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T10:36:15.893Z"
+    },
+    {
+      "id": "wn_7f018a8c7c",
+      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
+      "category": "genz",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/vW90NWbDwco",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T12:07:58.924Z"
     },
     {
       "id": "wn_c0e9e756fe",
