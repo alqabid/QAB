@@ -1,6 +1,133 @@
 {
-  "updatedAt": "2026-12-08T15:53:47.971Z",
+  "updatedAt": "2026-12-08T15:59:59.691Z",
   "stories": [
+    {
+      "id": "wn_e98d334712",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Whistleblower Petitions EFCC Over N17.5bn Suspicious Withdrawals Through Fidelity Bank During Peter Obi’s Tenure As Anambra Governor",
+      "hookHeadline": "EFCC PETITIONED OVER N17.5BN ANAMBRA WITHDRAWALS",
+      "viralTitle": "Whistleblower Petitions EFCC Over N17.5bn Fidelity Bank Withdrawals #shorts",
+      "summary": "A whistleblower has petitioned the EFCC regarding N17.5 billion in suspicious withdrawals made through Fidelity Bank during Peter Obi's tenure as Anambra governor.",
+      "sourceName": "Sahara Reporters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT0ZGemRTQVhlVDBVS2U0T1FnV29xZTYxY3lSX0lvU0V1aUhGV0ZTZGY2V1o3MHI1WEU3bUxBQmExaG9nd2I4OHVrYklTMVJYVzJTV245QzNKQWRlT0FjQXZnTDN0eVA4ek4zejEyTmZ2MDRFZVdEbUdPV1I5eGxqdkQ2cjNCclNUZVFNS3A4Q0lTVzJCeWE1ZUdTWHdLNm5QVTVITk9rQXNoSDQ5cHBUTkVmVlJJendMdElLejFKa0t2dw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 08 Dec 2026 15:10:15 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "George Uboh",
+      "createdAt": "2026-12-08T15:38:22.129Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Fidelity Bank During",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#EFCC",
+        "#Anambra",
+        "#NigeriaNews",
+        "#PeterObi",
+        "#FidelityBank",
+        "#BreakingNews",
+        "#Investigation",
+        "#WorldNews",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "EFCC",
+        "Anambra",
+        "NigeriaNews",
+        "PeterObi",
+        "FidelityBank",
+        "BreakingNews",
+        "Investigation",
+        "WorldNews",
+        "QAB",
+        "shorts",
+        "viral",
+        "trending"
+      ],
+      "youtubeDescription": "Whistleblower Petitions EFCC Over N17.5bn Suspicious Withdrawals Through Fidelity Bank During Peter Obi’s Tenure As Anambra Governor\n\nA whistleblower has petitioned the EFCC regarding N17.5 billion in suspicious withdrawals made through Fidelity Bank during Peter Obi's tenure as Anambra governor.\n\n#EFCC #Anambra #NigeriaNews #PeterObi #FidelityBank #BreakingNews #Investigation #WorldNews #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "EFCC headquarters building sign",
+        "Fidelity Bank building exterior",
+        "Anambra State government house",
+        "Whistleblower petition document",
+        "Fidelity Bank During interview speech news",
+        "Whistleblower Petitions EFCC Over N17 news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "A whistleblower has officially petitioned the EFCC over seventeen point five billion naira in suspicious withdrawals.",
+          "layout": "full",
+          "videoQuery": "EFCC headquarters building sign",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Fidelity Bank During",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Exterior shot of EFCC headquarters building.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive funds were allegedly pulled through Fidelity Bank during Peter Obi's tenure as Anambra governor.",
+          "layout": "full",
+          "videoQuery": "Fidelity Bank building exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Fidelity Bank During",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fidelity Bank corporate branch exterior.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Investigators are now reviewing the transaction records tied to the state's finances during that period.",
+          "layout": "full",
+          "videoQuery": "Anambra State government house",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Fidelity Bank During",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Anambra State government signage and buildings.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "updatedAt": "2026-12-08T15:59:57.821Z"
+    },
     {
       "id": "wn_d24f24c2ea",
       "category": "world",
@@ -149,137 +276,6 @@
           "speakerRole": "Broadcast News Producer",
           "subjects": [],
           "visualPrompt": "Show live game thread feed and hockey action footage.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e98d334712",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Whistleblower Petitions EFCC Over N17.5bn Suspicious Withdrawals Through Fidelity Bank During Peter Obi’s Tenure As Anambra Governor",
-      "hookHeadline": "EFCC PETITIONED OVER N17.5BN ANAMBRA WITHDRAWALS",
-      "viralTitle": "Whistleblower Petitions EFCC Over N17.5bn Fidelity Bank Withdrawals #shorts",
-      "summary": "A whistleblower has petitioned the EFCC regarding N17.5 billion in suspicious withdrawals made through Fidelity Bank during Peter Obi's tenure as Anambra governor.",
-      "sourceName": "Sahara Reporters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT0ZGemRTQVhlVDBVS2U0T1FnV29xZTYxY3lSX0lvU0V1aUhGV0ZTZGY2V1o3MHI1WEU3bUxBQmExaG9nd2I4OHVrYklTMVJYVzJTV245QzNKQWRlT0FjQXZnTDN0eVA4ek4zejEyTmZ2MDRFZVdEbUdPV1I5eGxqdkQ2cjNCclNUZVFNS3A4Q0lTVzJCeWE1ZUdTWHdLNm5QVTVITk9rQXNoSDQ5cHBUTkVmVlJJendMdElLejFKa0t2dw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 08 Dec 2026 15:10:15 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "George Uboh",
-      "createdAt": "2026-12-08T15:38:22.129Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Fidelity Bank During",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#EFCC",
-        "#Anambra",
-        "#NigeriaNews",
-        "#PeterObi",
-        "#FidelityBank",
-        "#BreakingNews",
-        "#Investigation",
-        "#WorldNews",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Fidelity Bank During",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "FidelityBankDuring",
-        "WhistleblowerPetitions",
-        "Over",
-        "SuspiciousWithdrawals",
-        "EFCC",
-        "Anambra",
-        "NigeriaNews"
-      ],
-      "youtubeDescription": "Whistleblower Petitions EFCC Over N17.5bn Suspicious Withdrawals Through Fidelity Bank During Peter Obi’s Tenure As Anambra Governor\nA whistleblower has petitioned the EFCC regarding N17.5 billion in suspicious withdrawals made through Fidelity Bank during Peter Obi's tenure as Anambra governor.\nReported via Sahara Reporters.\nFollow @qabid1 for fast daily world news.\n#EFCC #Anambra #NigeriaNews #PeterObi #FidelityBank #BreakingNews #Investigation #WorldNews #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "EFCC headquarters building sign",
-        "Fidelity Bank building exterior",
-        "Anambra State government house",
-        "Whistleblower petition document",
-        "Fidelity Bank During interview speech news",
-        "Whistleblower Petitions EFCC Over N17 news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "A whistleblower has officially petitioned the EFCC over seventeen point five billion naira in suspicious withdrawals.",
-          "layout": "full",
-          "videoQuery": "EFCC headquarters building sign",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Fidelity Bank During",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Exterior shot of EFCC headquarters building.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The massive funds were allegedly pulled through Fidelity Bank during Peter Obi's tenure as Anambra governor.",
-          "layout": "full",
-          "videoQuery": "Fidelity Bank building exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Fidelity Bank During",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fidelity Bank corporate branch exterior.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Investigators are now reviewing the transaction records tied to the state's finances during that period.",
-          "layout": "full",
-          "videoQuery": "Anambra State government house",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Fidelity Bank During",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg/1280px-Customers_line_to_enter_Fidelity_Bank%2C_Gombe_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Anambra State government signage and buildings.",
           "transition": "none",
           "sfx": "none"
         }
