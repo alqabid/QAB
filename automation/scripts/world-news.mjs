@@ -19,11 +19,13 @@ import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import {
   buildAiResearchQueries,
   gatherEditorialVisuals,
+  matchesEntityInFilename,
   scrapeArticleImages,
   searchDailymotionPersonAppearances,
   searchWikimediaCommonsImages,
   searchYouTubePersonAppearances,
 } from "./lib/media-researcher.mjs";
+import { buildXNewsFeedSpecs } from "./lib/x-trends.mjs";
 import {
   CATEGORY_META,
   buildViralHashtagsAndTags,
@@ -596,6 +598,9 @@ const EDGE_ENTITY_STOPWORDS = new Set([
   "nairobi", "osun", "ablekuma", "mzansi",
   "first", "last", "next", "second", "third", "golden", "globe", "globes", "nomination",
   "nominations", "oscar", "oscars", "grammy", "grammys", "emmy", "emmys",
+  "want", "without", "better", "way", "consider", "build", "around", "lays", "out",
+  "media", "test", "zero", "drama", "blueprint", "guard", "roster", "strengthen",
+  "commentator", "winter", "games", "olympic", "netflix", "nvidia", "broadcom",
 ]);
 
 const TOPIC_STOPWORDS = new Set([
@@ -703,6 +708,7 @@ const ARCHIVED_NEWS_STATUSES = new Set([
   "DISMISSED",
   "RENDERED",
   "SKIPPED_NO_VIDEO",
+  "SKIPPED_NO_MEDIA",
   "FAILED",
   "CLEARED",
 ]);
@@ -939,8 +945,9 @@ export function extractNamedEntities(text = "") {
 const wikiCache = new Map();
 
 export async function resolveWikipediaPortrait(entityName) {
-  const key = String(entityName || "").trim().toLowerCase();
-  if (!key || key.length < 2) return null;
+  const cleanName = sanitizePersonName(entityName);
+  const key = cleanName.toLowerCase();
+  if (!key || key.length < 3 || !isValidPersonCandidate(cleanName)) return null;
   if (wikiCache.has(key)) return wikiCache.get(key);
 
   const headers = {
@@ -952,7 +959,7 @@ export async function resolveWikipediaPortrait(entityName) {
     const searchCtrl = new AbortController();
     const searchTimer = setTimeout(() => searchCtrl.abort(), 5000);
     const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
-      entityName
+      cleanName
     )}&srlimit=1&format=json`;
     const sRes = await fetch(searchUrl, { headers, signal: searchCtrl.signal });
     clearTimeout(searchTimer);
@@ -979,6 +986,17 @@ export async function resolveWikipediaPortrait(entityName) {
       return null;
     }
     const summary = await sumRes.json();
+    const summaryTitle = String(summary.title || hitTitle || "").trim();
+    const titleMatched =
+      matchesPersonInTitle(hitTitle, cleanName) ||
+      matchesPersonInTitle(summaryTitle, cleanName) ||
+      matchesEntityInFilename(hitTitle, cleanName) ||
+      matchesEntityInFilename(summaryTitle, cleanName);
+    if (!titleMatched) {
+      wikiCache.set(key, null);
+      return null;
+    }
+
     const desc = String(summary.description || "");
     if (
       /\b(newspaper|news agency|television network|website|magazine|publication|broadcasting|currency|banknote|calendar year|day of the week|disambiguation|month of the year|unit of)\b/i.test(
@@ -991,8 +1009,8 @@ export async function resolveWikipediaPortrait(entityName) {
     const imageUrl = summary?.originalimage?.source || summary?.thumbnail?.source || "";
     const result = imageUrl
       ? {
-          name: entityName,
-          canonicalTitle: summary.title || hitTitle,
+          name: cleanName,
+          canonicalTitle: summaryTitle || hitTitle,
           role: desc.slice(0, 46),
           imageUrl,
         }
@@ -1558,7 +1576,9 @@ export async function scoutWorldwideNews({
   const targetCategories =
     catFilter === "all" ? ALL_CATEGORIES : [catFilter];
 
-  const feedSpecs = buildFeedSpecs(catFilter, resolvedRegion);
+  const baseSpecs = buildFeedSpecs(catFilter, resolvedRegion);
+  const xFeedSpecs = await buildXNewsFeedSpecs(resolvedRegion, catFilter).catch(() => []);
+  const feedSpecs = [...baseSpecs, ...xFeedSpecs];
 
   const feedJobs = feedSpecs.map((feed) =>
     (async () => {
@@ -1576,6 +1596,9 @@ export async function scoutWorldwideNews({
           ...it,
           feedCat: feed.feedCategory,
           region: feed.feedRegion || resolvedRegion,
+          isTrending: Boolean(it.isTrending || feed.isXTrend),
+          isXTrend: Boolean(feed.isXTrend),
+          xTrendTopic: feed.xTrendTopic || "",
         }));
       } catch {
         return [];
@@ -1677,9 +1700,9 @@ export async function scoutWorldwideNews({
 
   const enrichedStories = [];
   for (const cand of picks) {
-    let entityNames = extractNamedEntities(cand.headline);
+    let entityNames = extractNamedEntities(cand.headline).filter((n) => isValidPersonCandidate(n));
     if (entityNames.length === 0 && cand.summary) {
-      entityNames = extractNamedEntities(cand.summary);
+      entityNames = extractNamedEntities(cand.summary).filter((n) => isValidPersonCandidate(n));
     }
     const portraits = (
       await Promise.all(
@@ -1702,6 +1725,13 @@ export async function scoutWorldwideNews({
     if (!cand.heroImageUrl && portraits.length === 0 && cand.sourceUrl) {
       const scraped = await scrapeArticleImages(cand.sourceUrl, { timeoutMs: 5000 }).catch(() => []);
       if (scraped[0]) cand.heroImageUrl = scraped[0];
+    }
+
+    const hasAnyVisualOrEntity =
+      Boolean(cand.heroImageUrl) || portraits.length > 0 || entityNames.length > 0;
+    if (!hasAnyVisualOrEntity && picks.length > 2) {
+      console.log(`[WORLD-NEWS] Dropping pictureless & personless scout item: "${cand.headline}"`);
+      continue;
     }
 
     const requestedCandStyle =
@@ -1733,6 +1763,8 @@ export async function scoutWorldwideNews({
       sourceUrl: cand.sourceUrl,
       pubDate: cand.pubDate,
       isTrending: Boolean(cand.isTrending),
+      isXTrend: Boolean(cand.isXTrend),
+      xTrendTopic: cand.xTrendTopic || "",
       createdAt: new Date().toISOString(),
       heroImageUrl: cand.heroImageUrl || portraits[0]?.imageUrl || "",
       subjects: portraits,
@@ -1758,8 +1790,11 @@ export async function scoutWorldwideNews({
   return { added: enrichedStories.length, stories: enrichedStories };
 }
 
+const BLOCKED_HERO_IMAGE_RE =
+  /(?:J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc|favicon|sprite|\.svg(?:\?|$)|brand[_-]?logo|site[_-]?logo|default[_-]?avatar|blank|spacer|1x1|pixel)/i;
+
 async function downloadImageSafe(url, outAbs) {
-  if (!url || !/^https?:\/\//i.test(url)) return false;
+  if (!url || !/^https?:\/\//i.test(url) || BLOCKED_HERO_IMAGE_RE.test(url)) return false;
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 12_000);
@@ -1775,9 +1810,21 @@ async function downloadImageSafe(url, outAbs) {
     const ctype = (res.headers.get("content-type") || "").toLowerCase();
     if (!ctype.includes("image")) return false;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 1500) return false;
+    if (buf.length < 2500) return false;
     fs.mkdirSync(path.dirname(outAbs), { recursive: true });
     fs.writeFileSync(outAbs, buf);
+    try {
+      const info = await probeMedia(outAbs);
+      if (!(Number(info?.width || 0) >= 280 && Number(info?.height || 0) >= 200)) {
+        fs.unlinkSync(outAbs);
+        return false;
+      }
+    } catch {
+      try {
+        if (fs.existsSync(outAbs)) fs.unlinkSync(outAbs);
+      } catch {}
+      return false;
+    }
     return true;
   } catch {
     return false;
@@ -2249,10 +2296,11 @@ export async function fetchBeatMatchedVideoClips({
           if (typeof r?.duration === "number" && (r.duration < 12 || r.duration > 2400)) {
             return false;
           }
+          const rel = scoreCandidateForBeat(r, story, beats[0] || null, rq);
           if (targetPerson) {
-            return matchesPersonInTitle(r.title, targetPerson);
+            return matchesPersonInTitle(r.title, targetPerson) && rel.qualified;
           }
-          return scoreCandidateForBeat(r, story, beats[0] || null, rq).qualified;
+          return rel.qualified;
         };
 
         const ytHits = await searchYouTubePersonAppearances(rq, {
@@ -2271,7 +2319,7 @@ export async function fetchBeatMatchedVideoClips({
               typeof r.duration === "number" && r.duration >= 20 && r.duration <= 600 ? 4 : 0;
             return { r, rankScore: rel.totalScore + ag + yearBoost + durBoost };
           })
-          .sort((a, bItem) => bItem.rankScore - aItem.rankScore)
+          .sort((a, bItem) => bItem.rankScore - a.rankScore)
           .map(({ r }) => r);
 
         for (const pick of rankedHits.slice(0, 2)) {
@@ -2573,6 +2621,7 @@ export async function publishWorldNews({
   newsId = "",
   newsStyle = "",
   requireRealVideo = true,
+  allowPhotoFallback = false,
   isDemo = false,
   isDry = false,
   archiveOnSkip = true,
@@ -2630,7 +2679,8 @@ export async function publishWorldNews({
         (s) =>
           s?.name &&
           !NON_ENTITY_STOPWORDS.has(s.name) &&
-          !badDescRe.test(String(s.role || ""))
+          !badDescRe.test(String(s.role || "")) &&
+          isValidPersonCandidate(s.name, s.role)
       ),
     };
   }
@@ -2868,7 +2918,9 @@ export async function publishWorldNews({
     );
 
     const allowEditorialFallback =
-      videoClips.length === 0 && editorialPhotos.length > 0 && (Boolean(newsId) || !requireRealVideo);
+      videoClips.length === 0 &&
+      editorialPhotos.length > 0 &&
+      (allowPhotoFallback || !requireRealVideo);
     if (allowEditorialFallback) {
       console.log(
         `[WORLD-NEWS] Compiling AI Editorial Research broadcast Short from ${editorialPhotos.length} verified open-web photo(s).`
@@ -3064,6 +3116,69 @@ export async function publishWorldNews({
     }
   }
 
+  // HARD PRE-RENDER VISUAL INTEGRITY GATE: Never render or publish a news Short with missing video or photo
+  if (!isDemo) {
+    const fileForRel = (relPath) => {
+      if (!relPath) return null;
+      const base = path.basename(relPath);
+      const abs = mediaFiles[base];
+      if (!abs || !fs.existsSync(abs)) return null;
+      try {
+        return fs.statSync(abs).size > 2000 ? abs : null;
+      } catch {
+        return null;
+      }
+    };
+    const allBeatsHaveVisual =
+      renderedBeats.length > 0 &&
+      renderedBeats.every(
+        (b) =>
+          Boolean(fileForRel(b.bgVideoSrc)) ||
+          Boolean(fileForRel(b.bgImageSrc)) ||
+          Boolean(fileForRel(b.subjects?.[0]?.imageSrc))
+      );
+    if (!allBeatsHaveVisual) {
+      console.warn(
+        `[WORLD-NEWS] Visual integrity gate blocked "${story.headline}" — beat(s) missing verified video or photo.`
+      );
+      try {
+        fs.rmSync(workDir, { recursive: true, force: true });
+      } catch {}
+      if (archiveOnSkip && !isDry && Array.isArray(db.stories)) {
+        const remaining = db.stories.filter((s) => s.id !== story.id);
+        const nextHistory = [
+          {
+            id: story.id,
+            headline: story.headline,
+            category,
+            newsStyle: resolvedStyle,
+            status: "SKIPPED_NO_MEDIA",
+            reason: "Blocked before render: missing verified video or photo of the person/news.",
+            youtubeUrl: "",
+            finishedAt: new Date().toISOString(),
+          },
+          ...(db.history || []).filter((h) => h?.id && h.id !== story.id),
+        ];
+        writeNewsDb({ ...db, stories: remaining, history: nextHistory });
+        writeEngineStatus({
+          state: "healthy",
+          action: process.env.ACTION || "publish-news",
+          category: "skipped_no_media",
+          errorSummary: "",
+          diagnosis: `Blocked "${story.headline}" because no verified video or photo could be confirmed.`,
+          fixSummary: "",
+          userActionRequired: "",
+        });
+      }
+      return {
+        skippedNoVideo: true,
+        skippedNoMedia: true,
+        storyId: story.id,
+        headline: story.headline,
+      };
+    }
+  }
+
   const serveUrl = await getBundleUrl();
   const publicStageDir = path.join(serveUrl, "public", "work", projectId);
   fs.mkdirSync(publicStageDir, { recursive: true });
@@ -3254,9 +3369,13 @@ export function scoreStoryForAutopilot(story) {
   if (!story) return 0;
   let score = 0;
   if (story.status === "APPROVED") score += 100;
+  if (story.isXTrend) score += 4;
   if (story.isTrending) score += 5;
   if (String(story.videoRefUrl || "").trim()) score += 3;
   if (Array.isArray(story.subjects) && story.subjects.length > 0) score += 2;
+  if (!story.heroImageUrl && !(Array.isArray(story.subjects) && story.subjects.length > 0)) {
+    score -= 5;
+  }
   if (
     /\b(says|tells|warns|slams|speaks|interview|video|watch|captured|moment|summons|announces)\b/i.test(
       story.headline || ""
@@ -3340,6 +3459,7 @@ export async function runWorldNewsAutopilot({
       newsId: cand.id,
       newsStyle: pickedStyle,
       requireRealVideo: !isDemo,
+      allowPhotoFallback: false,
       isDemo,
       isDry,
       archiveOnSkip: false,
@@ -3416,6 +3536,12 @@ if (isMain) {
       isDry,
     });
   } else {
-    await publishWorldNews({ newsId: idArg, newsStyle: styleArg, isDemo, isDry });
+    await publishWorldNews({
+      newsId: idArg,
+      newsStyle: styleArg,
+      allowPhotoFallback: Boolean(idArg),
+      isDemo,
+      isDry,
+    });
   }
 }

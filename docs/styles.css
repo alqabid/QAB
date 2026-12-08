@@ -1588,6 +1588,25 @@ button {
   border-color: rgba(251, 191, 36, 0.35);
 }
 
+.x-trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #0f1419;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="dark"] .x-trend-badge {
+  color: #0f1419;
+  background: #f8fafc;
+}
+
 /* 3D Cartoon Studio & Queue Switcher */
 .nav-btn-cartoon {
   color: #6d28d9;

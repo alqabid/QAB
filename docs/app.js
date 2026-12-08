@@ -3227,7 +3227,13 @@ function renderNewsFeed() {
         </div>
         <div class="news-body">
           <div class="news-meta-line">
-            <span>${s.isTrending ? `<strong style="color:#E11D2E; margin-right:6px">TRENDING</strong>` : ""}${escapeHtml(
+            <span>${
+              s.isXTrend
+                ? `<strong class="x-trend-badge">𝕏 TRENDING${s.xTrendTopic && s.xTrendTopic !== "Viral on X" ? ` · ${escapeHtml(s.xTrendTopic)}` : ""}</strong>`
+                : s.isTrending
+                  ? `<strong style="color:#E11D2E; margin-right:6px">TRENDING</strong>`
+                  : ""
+            }${escapeHtml(
               s.sourceName || "Global News"
             )}${regionLabels[s.region] ? ` · ${escapeHtml(regionLabels[s.region])}` : ""}</span>
             <span>${escapeHtml(
@@ -3326,6 +3332,7 @@ async function handleScanLiveNews() {
             (st.category && st.category !== existing.category) ||
             (st.region && st.region !== existing.region) ||
             Boolean(st.isTrending) !== Boolean(existing.isTrending) ||
+            Boolean(st.isXTrend) !== Boolean(existing.isXTrend) ||
             (st.pubDate && st.pubDate !== existing.pubDate);
           if (changed) {
             byId.set(st.id, {
@@ -3333,6 +3340,8 @@ async function handleScanLiveNews() {
               category: st.category || existing.category,
               region: st.region || existing.region,
               isTrending: Boolean(st.isTrending),
+              isXTrend: Boolean(st.isXTrend),
+              xTrendTopic: st.xTrendTopic || existing.xTrendTopic || "",
               pubDate: st.pubDate || existing.pubDate,
             });
             updatedCount++;

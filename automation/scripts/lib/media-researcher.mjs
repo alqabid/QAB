@@ -6,7 +6,41 @@ const BLOCKED_IMAGE_RE =
   /(?:J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc|favicon|sprite|\.svg(?:\?|$)|brand[_-]?logo|site[_-]?logo|default[_-]?avatar|blank|spacer|1x1|pixel|tracking|badge|icon[_-]?(?:16|24|32|48))/i;
 
 const BLOCKED_COMMONS_TITLE_RE =
-  /(?:flag|coat[_\s]of[_\s]arms|map|logo|icon|emblem|seal|signature|diagram|chart|stub|placeholder|\.svg$)/i;
+  /(?:flag|coat[_\s]of[_\s]arms|map|logo|icon|emblem|seal|signature|diagram|chart|graph|screenshot|banner|blank|stub|placeholder|\.svg$)/i;
+
+const FILENAME_STOPWORDS = new Set([
+  "the", "and", "for", "from", "with", "file", "jpg", "jpeg", "png", "webp", "photo", "portrait", "image", "crop", "cropped",
+]);
+
+function escapeRegExp(s = "") {
+  return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normEntityText(str = "") {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/file:|https?:\/\/[^\s]+/gi, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function matchesEntityInFilename(text = "", entityName = "") {
+  const hay = normEntityText(text);
+  const nameTokens = normEntityText(entityName)
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !FILENAME_STOPWORDS.has(w));
+  if (!hay || nameTokens.length === 0) return false;
+  const hasWord = (tok) => new RegExp(`(?:^| )${escapeRegExp(tok)}(?:$| )`).test(hay);
+  if (nameTokens.length <= 2) {
+    return nameTokens.every(hasWord);
+  }
+  const lastTok = nameTokens[nameTokens.length - 1];
+  const hitCount = nameTokens.filter(hasWord).length;
+  return hasWord(lastTok) && hitCount >= 2;
+}
 
 const BLOCKED_QUERY_NOISE_RE =
   /\b(fortnite|minecraft|roblox|gta|music video|lyric video|visualizer|type beat|parody|spoof|concept trailer|reaction)\b/i;
@@ -122,7 +156,7 @@ export async function searchWikimediaCommonsImages(query, { limit = 4, timeoutMs
   const endpoint =
     `https://commons.wikimedia.org/w/api.php?action=query` +
     `&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=8` +
-    `&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&format=json&origin=*`;
+    `&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), Math.max(2500, Number(timeoutMs) || 8000));
@@ -143,6 +177,9 @@ export async function searchWikimediaCommonsImages(query, { limit = 4, timeoutMs
       if (!title || BLOCKED_COMMONS_TITLE_RE.test(title)) continue;
       const info = Array.isArray(p?.imageinfo) ? p.imageinfo[0] : null;
       if (!info) continue;
+      const extDesc = String(info?.extmetadata?.ImageDescription?.value || "").replace(/<[^>]+>/g, " ");
+      const extObj = String(info?.extmetadata?.ObjectName?.value || "").replace(/<[^>]+>/g, " ");
+      if (!matchesEntityInFilename(`${title} ${extDesc} ${extObj}`, cleanQ)) continue;
       const mime = String(info.mime || "").toLowerCase();
       if (!mime.startsWith("image/") || mime.includes("svg") || mime.includes("tiff")) continue;
       const w = Number(info.width || 0);
