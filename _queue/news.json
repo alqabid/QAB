@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:37:29.382Z",
+  "updatedAt": "2026-12-08T16:37:36.933Z",
   "stories": [
     {
       "id": "wn_644b4c168f",
@@ -82,6 +82,132 @@
         "Projected"
       ],
       "updatedAt": "2026-12-08T16:37:27.717Z"
+    },
+    {
+      "id": "wn_a269370c0e",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
+      "hookHeadline": "DESTIN CONRAD TALKS UP & COMING PODCAST",
+      "viralTitle": "Destin Conrad Breaks Down Love On Digital & Grammy Nom #shorts",
+      "summary": "Destin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
+      "videoRefUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-08T14:00:12+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:38:42.732Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/aYHeiXw1G3w/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Love On Digital",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DestinConrad",
+        "#LoveOnDigital",
+        "#Billboard",
+        "#UpAndComing",
+        "#GrammyNominated",
+        "#RAndB",
+        "#NewMusic",
+        "#Podcast",
+        "#Viral",
+        "#MusicNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "DestinConrad",
+        "LoveOnDigital",
+        "Billboard",
+        "UpAndComing",
+        "GrammyNominated",
+        "RAndB",
+        "NewMusic",
+        "Podcast",
+        "Viral",
+        "MusicNews",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming\n\nDestin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.\n\n#DestinConrad #LoveOnDigital #Billboard #UpAndComing #GrammyNominated #RAndB #NewMusic #Podcast #Viral #MusicNews #shorts #viral",
+      "videoQueries": [
+        "Destin Conrad Billboard Up And Coming Podcast interview",
+        "Destin Conrad Grammy nomination interview",
+        "Destin Conrad Love On Digital Roadrunner",
+        "Love On Digital interview speech news",
+        "Destin Conrad Breaks Down the news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Destin Conrad sat down on Billboard's Up And Coming Podcast to break down his genreless sound and building Love On Digital.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Billboard Up And Coming Podcast interview",
+          "speakerName": "Billboard",
+          "speakerRole": "Podcast Host",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad speaking on Billboard podcast set",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The singer talked about why creative freedom matters most, going from Vine beginnings straight to a major Grammy nomination.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Grammy nomination interview",
+          "speakerName": "Destin Conrad",
+          "speakerRole": "Recording Artist",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad portrait shot with podcast microphone",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "He also opened up about his first tour nerves and the real stories behind tracks like Roadrunner and Chi Chi.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Love On Digital Roadrunner",
+          "speakerName": "Destin Conrad",
+          "speakerRole": "Recording Artist",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad live performance or backstage clip",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "updatedAt": "2026-12-08T16:37:35.165Z"
     },
     {
       "id": "wn_6f56b77937",
@@ -3135,136 +3261,6 @@
             }
           ],
           "visualPrompt": "Bold graphic highlighting trending culture stats.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a269370c0e",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
-      "hookHeadline": "DESTIN CONRAD TALKS UP & COMING PODCAST",
-      "viralTitle": "Destin Conrad Breaks Down Love On Digital & Grammy Nom #shorts",
-      "summary": "Destin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "videoRefUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-08T14:00:12+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:38:42.732Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/aYHeiXw1G3w/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Love On Digital",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#DestinConrad",
-        "#LoveOnDigital",
-        "#Billboard",
-        "#UpAndComing",
-        "#GrammyNominated",
-        "#RAndB",
-        "#NewMusic",
-        "#Podcast",
-        "#Viral",
-        "#MusicNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Love On Digital",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "LoveOnDigital",
-        "DestinConrad",
-        "BreaksDown",
-        "StoriesBehind",
-        "Billboard",
-        "UpAndComing",
-        "GrammyNominated"
-      ],
-      "youtubeDescription": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming\nDestin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.\nReported via Billboard.\nFollow @qabid1 for fast daily world news.\n#DestinConrad #LoveOnDigital #Billboard #UpAndComing #GrammyNominated #RAndB #NewMusic #Podcast #Viral #MusicNews #shorts #viral",
-      "videoQueries": [
-        "Destin Conrad Billboard Up And Coming Podcast interview",
-        "Destin Conrad Grammy nomination interview",
-        "Destin Conrad Love On Digital Roadrunner",
-        "Love On Digital interview speech news",
-        "Destin Conrad Breaks Down the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Destin Conrad sat down on Billboard's Up And Coming Podcast to break down his genreless sound and building Love On Digital.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Billboard Up And Coming Podcast interview",
-          "speakerName": "Billboard",
-          "speakerRole": "Podcast Host",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad speaking on Billboard podcast set",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The singer talked about why creative freedom matters most, going from Vine beginnings straight to a major Grammy nomination.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Grammy nomination interview",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad portrait shot with podcast microphone",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "He also opened up about his first tour nerves and the real stories behind tracks like Roadrunner and Chi Chi.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Love On Digital Roadrunner",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad live performance or backstage clip",
           "transition": "none",
           "sfx": "none"
         }
