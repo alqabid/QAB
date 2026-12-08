@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:13:36.321Z",
+  "updatedAt": "2026-12-08T10:13:42.864Z",
   "stories": [
     {
       "id": "wn_9d15e5fb06",
@@ -212,6 +212,65 @@
         "fyp"
       ],
       "updatedAt": "2026-12-08T10:13:34.770Z"
+    },
+    {
+      "id": "wn_9788b3ec71",
+      "category": "tech",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Seven key questions about the UK's social media ban for under-16s",
+      "hookHeadline": "SEVEN KEY QUESTIONS ABOUT THE UK'S SOCIAL MEDIA BAN FOR ",
+      "viralTitle": "Seven key questions about the UK's social media ban for under-16s #shorts",
+      "summary": "When will the social media ban come in, what's included, how will age checks work and other questions answered.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:59:39 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.156Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a5d6/live/3be4a290-f249-11f1-9dd6-fbf6818d6ef3.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Seven",
+        "#fyp"
+      ],
+      "youtubeDescription": "Seven key questions about the UK's social media ban for under-16s\n\nWhen will the social media ban come in, what's included, how will age checks work and other questions answered.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Seven #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Seven key questions about the UK's social media ban for under-16s.",
+          "speakerName": "",
+          "speakerRole": "BBC Technology",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Seven",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-08T10:13:37.233Z"
     },
     {
       "id": "wn_d24f24c2ea",
@@ -1395,50 +1454,6 @@
           ],
           "transition": "none",
           "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9788b3ec71",
-      "category": "tech",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Seven key questions about the UK's social media ban for under-16s",
-      "hookHeadline": "SEVEN KEY QUESTIONS ABOUT THE UK'S SOCIAL MEDIA BAN FOR ",
-      "viralTitle": "Seven key questions about the UK's social media ban for under-16s #shorts",
-      "summary": "When will the social media ban come in, what's included, how will age checks work and other questions answered.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 09:59:39 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T10:12:55.156Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a5d6/live/3be4a290-f249-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Seven",
-        "#fyp"
-      ],
-      "youtubeDescription": "Seven key questions about the UK's social media ban for under-16s\n\nReported via BBC Technology.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Seven #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Seven key questions about the UK's social media ban for under-16s.",
-          "speakerName": "",
-          "speakerRole": "BBC Technology",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
         }
       ],
       "status": "PENDING",
