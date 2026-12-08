@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:58:46.334Z",
+  "updatedAt": "2026-12-08T11:58:53.703Z",
   "stories": [
     {
       "id": "wn_d05830516d",
@@ -31,7 +31,7 @@
         "#Game",
         "#Officially"
       ],
-      "youtubeDescription": "New ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\nReported via Collider.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #GameOfficially #Cyberpunk #Game #Officially",
+      "youtubeDescription": "New ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\nNew ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #GameOfficially #Cyberpunk #Game #Officially",
       "beats": [
         {
           "id": "beat-1",
@@ -41,11 +41,28 @@
           "speakerRole": "Collider",
           "subjects": [],
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "GameOfficially",
+        "Cyberpunk",
+        "Game",
+        "Officially"
+      ],
+      "updatedAt": "2026-12-08T11:58:52.143Z"
     },
     {
       "id": "wn_8a6f0f86a8",
