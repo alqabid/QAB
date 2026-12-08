@@ -10,13 +10,18 @@ import {
   matchesRegionTruth,
   pickCategoryMusicTrack,
   countTodayNewsPublishes,
+  parseFeedXml,
 } from "../scripts/world-news.mjs";
 import * as apiNews from "../../docs/api/news.js";
 import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
 import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
 import { mergeNewsDb } from "../scripts/sync-state.mjs";
 import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
-import { matchesEntityInFilename } from "../scripts/lib/media-researcher.mjs";
+import {
+  matchesEntityInFilename,
+  extractArticleVideosFromHtml,
+} from "../scripts/lib/media-researcher.mjs";
+import { generateFreeVisionJson } from "../scripts/lib/free-llm.mjs";
 import {
   parseXPostUrl,
   extractEmbeddedXUrlsFromHtml,
@@ -214,4 +219,45 @@ test("Free X post URL parser & embedded article X extractor match across engine 
   const apiCleaned = apiCleanXPostText("Burna Boy drops surprise single! https://t.co/abc123XYZ");
   assert.equal(cleaned, "Burna Boy drops surprise single!");
   assert.equal(apiCleaned, cleaned);
+});
+
+test("Video-First YouTube Atom feed parser, article video extractor, and Qwen 4 vision helper work cleanly", () => {
+  const sampleAtom = `
+    <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+      <entry>
+        <yt:videoId>dQw4w9WgXcQ</yt:videoId>
+        <title>BBC News: Historic African tech summit opens in Lagos with global leaders</title>
+        <published>2026-12-08T12:00:00+00:00</published>
+        <author><name>BBC News</name></author>
+        <media:group>
+          <media:thumbnail url="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" />
+          <media:description>Global leaders arrived in Lagos today to launch a major innovation fund.</media:description>
+        </media:group>
+      </entry>
+    </feed>
+  `;
+  const engItems = parseFeedXml(sampleAtom, "BBC News Video", "world");
+  const apiItems = apiNews.parseRssXml(sampleAtom, "BBC News Video", "world");
+  assert.equal(engItems.length, 1);
+  assert.equal(apiItems.length, 1);
+  assert.equal(engItems[0].isVideoFirst, true);
+  assert.equal(apiItems[0].isVideoFirst, true);
+  assert.equal(engItems[0].videoRefUrl, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  assert.equal(apiItems[0].videoRefUrl, engItems[0].videoRefUrl);
+
+  const html = `
+    <meta property="og:video:secure_url" content="https://cdn.example.com/news/clip.mp4" />
+    <iframe src="https://www.youtube.com/embed/abc123XYZ99"></iframe>
+    <iframe src="https://www.dailymotion.com/embed/video/x8zy123"></iframe>
+  `;
+  const vids = extractArticleVideosFromHtml(html, "https://example.com/article", 4);
+  assert.deepEqual(vids, [
+    { url: "https://cdn.example.com/news/clip.mp4", kind: "direct" },
+    { url: "https://www.youtube.com/watch?v=abc123XYZ99", kind: "youtube" },
+    { url: "https://www.dailymotion.com/video/x8zy123", kind: "dailymotion" },
+  ]);
+
+  assert.equal(typeof generateFreeVisionJson, "function");
+  const freeLlmSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "lib", "free-llm.mjs"), "utf8");
+  assert.match(freeLlmSrc, /Qwen\/Qwen4-35B-A3B/);
 });

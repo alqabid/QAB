@@ -28,6 +28,7 @@ import {
 } from "./lib/media-researcher.mjs";
 import { buildXNewsFeedSpecs } from "./lib/x-trends.mjs";
 import { downloadDirectXVideo, fetchFreeXPost, parseXPostUrl } from "./lib/x-media.mjs";
+import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
 import {
   CATEGORY_META,
   buildViralHashtagsAndTags,
@@ -35,7 +36,7 @@ import {
   normalizeNewsCategory,
   normalizeNewsRegion,
 } from "./lib/viral-meta.mjs";
-import { transcribeClip } from "./transcribe.mjs";
+import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
 import { downloadClipToPath, downloadNewsVideoClip, queryYtDlpPlaylist } from "./scout.mjs";
 import { buildCaptionPages } from "./direct.mjs";
 import { getBundleUrl } from "./render-short.mjs";
@@ -48,6 +49,8 @@ const FEED_SOURCES = {
   world: [
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "BBC News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA" },
+    { name: "Sky News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ" },
     {
       name: "Google News World",
       url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
@@ -57,6 +60,7 @@ const FEED_SOURCES = {
     { name: "Sky News Sports", url: "https://feeds.skynews.com/feeds/rss/sports.xml" },
     { name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml" },
     { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
+    { name: "ESPN Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWLfSweyRNmLpgEHekhoAg" },
     {
       name: "Google News Sports",
       url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
@@ -68,6 +72,7 @@ const FEED_SOURCES = {
       name: "BBC Entertainment",
       url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
     },
+    { name: "Entertainment Tonight Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCdtXPiqI2cLorKaPrfpKc4g" },
     {
       name: "Google News Entertainment",
       url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
@@ -95,6 +100,8 @@ const FEED_SOURCES = {
       url: "https://news.google.com/rss/search?q=(rapper+OR+hip-hop+OR+Drake+OR+Kendrick+OR+Travis+Scott+OR+Playboi+Carti+OR+Billboard+OR+musician+OR+NBA+OR+NFL)+when:2d&hl=en-US&gl=US&ceid=US:en",
     },
     { name: "XXL Mag", url: "https://www.xxlmag.com/feed/" },
+    { name: "Complex Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCE_--R1P5-kfBzHTca0dsnw" },
+    { name: "Billboard Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCsVcseUYbYjldc-XgcsiEbg" },
     {
       name: "Google News Music & Athletes",
       url: "https://news.google.com/rss/search?q=(Afrobeats+OR+UK+rap+OR+Central+Cee+OR+Burna+Boy+OR+Tyla+OR+NBA+player+OR+athlete)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
@@ -282,6 +289,8 @@ const REGION_CATEGORY_FEEDS = {
   africa: {
     world: [
       { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+      { name: "Channels TV Nigeria Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCEXGDNclvmg6RW0vipJYsTQ" },
+      { name: "SABC News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC8yH-uI81UUtEMDsowQyx1g" },
       {
         name: "Google News Africa",
         url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Ethiopia+OR+Morocco)+news+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
@@ -353,6 +362,7 @@ const REGION_CATEGORY_FEEDS = {
     world: [
       { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
       { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+      { name: "Al Jazeera Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg" },
       {
         name: "Google News Middle East",
         url: "https://news.google.com/rss/search?q=(%22Middle+East%22+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt+OR+Lebanon)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
@@ -827,9 +837,41 @@ export function cleanRssHeadline(raw = "") {
     .trim();
 }
 
-function parseFeedXml(xml, feedName, category) {
+export function parseFeedXml(xml, feedName, category) {
   const items = [];
-  const matches = String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi);
+  const rawXml = String(xml || "");
+  for (const m of rawXml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)) {
+    const block = m[1];
+    const ytVid = decodeHtml(extractXmlTag(block, "yt:videoId"));
+    if (!ytVid) continue;
+    const rawTitle = cleanRssHeadline(decodeHtml(extractXmlTag(block, "title")));
+    if (!rawTitle || rawTitle.length < 14) continue;
+    if (/\b#shorts\b/i.test(rawTitle)) continue;
+    const pubDate = decodeHtml(extractXmlTag(block, "published") || extractXmlTag(block, "updated"));
+    const parsedTs = pubDate ? Date.parse(pubDate) : NaN;
+    const thumbMatch = /<media:thumbnail[^>]+url=["']([^"']+)["']/i.exec(block);
+    const heroImageUrl =
+      (thumbMatch?.[1] && /^https?:\/\//i.test(thumbMatch[1]) ? decodeHtml(thumbMatch[1]) : "") ||
+      `https://i.ytimg.com/vi/${ytVid}/hqdefault.jpg`;
+    const authorName = decodeHtml(extractXmlTag(block, "name")) || feedName;
+    const rawDesc = decodeHtml(extractXmlTag(block, "media:description")).slice(0, 320);
+    const videoUrl = `https://www.youtube.com/watch?v=${ytVid}`;
+    items.push({
+      category,
+      headline: rawTitle,
+      sourceName: authorName.replace(/\s+Video$/i, "") || feedName,
+      sourceUrl: videoUrl,
+      videoRefUrl: videoUrl,
+      isVideoFirst: true,
+      pubDate,
+      pubTimestamp: Number.isNaN(parsedTs) ? Date.now() : parsedTs,
+      summary: rawDesc.length >= 28 ? rawDesc : "",
+      heroImageUrl,
+      isTrending: false,
+      approxTraffic: "",
+    });
+  }
+  const matches = rawXml.matchAll(/<item>([\s\S]*?)<\/item>/gi);
   for (const m of matches) {
     const block = m[1];
     const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
@@ -1662,8 +1704,12 @@ export async function scoutWorldwideNews({
     return out;
   };
 
-  // Sort trending & newest first across all feeds
+  // Sort X trends, video-first agency feeds, trending & newest first across all feeds
   allItems.sort((a, b) => {
+    const xDiff = (b.isXTrend ? 1 : 0) - (a.isXTrend ? 1 : 0);
+    if (xDiff !== 0) return xDiff;
+    const vfDiff = (b.isVideoFirst ? 1 : 0) - (a.isVideoFirst ? 1 : 0);
+    if (vfDiff !== 0) return vfDiff;
     const tDiff = (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
     if (tDiff !== 0) return tDiff;
     return (b.pubTimestamp || 0) - (a.pubTimestamp || 0);
@@ -1763,6 +1809,8 @@ export async function scoutWorldwideNews({
       summary: scripted.summary,
       sourceName: cand.sourceName,
       sourceUrl: cand.sourceUrl,
+      videoRefUrl: cand.videoRefUrl || "",
+      isVideoFirst: Boolean(cand.isVideoFirst),
       pubDate: cand.pubDate,
       isTrending: Boolean(cand.isTrending),
       isXTrend: Boolean(cand.isXTrend),
@@ -1894,7 +1942,6 @@ async function normalizeClipForRemotion(inputPath, outPath) {
     "-y",
     "-i",
     inputPath,
-    "-an",
     "-vf",
     "fps=30,scale='if(gt(iw,ih),min(1920,iw),min(1080,iw))':-2,eq=contrast=1.04:saturation=1.08:brightness=0.01,unsharp=5:5:0.4:3:3:0.0",
     "-c:v",
@@ -1909,6 +1956,14 @@ async function normalizeClipForRemotion(inputPath, outPath) {
     "0",
     "-pix_fmt",
     "yuv420p",
+    "-c:a",
+    "aac",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-b:a",
+    "192k",
     "-movflags",
     "+faststart",
     outPath,
@@ -1934,6 +1989,7 @@ export async function fetchBeatMatchedVideoClips({
   isDemo,
   priorUsedVideoIds = new Set(),
   xVideos = [],
+  articleVideos = [],
 }) {
   const clips = [];
   const beatCount = Math.max(1, beats.length);
@@ -2037,11 +2093,7 @@ export async function fetchBeatMatchedVideoClips({
       } catch {}
       if (!fs.existsSync(finalAbs)) return null;
       const info = await probeMedia(finalAbs);
-      if (
-        !info.videoCodec ||
-        (info.durationSec || 0) < 3 ||
-        Math.min(info.width || 0, info.height || 0) < 480
-      ) {
+      if (!info.videoCodec || (info.durationSec || 0) < 3 || Math.min(info.width || 0, info.height || 0) < 480) {
         console.warn(
           `[WORLD-NEWS] Rejecting low-res or invalid clip (${info.width || 0}x${info.height || 0}, dur=${info.durationSec || 0}s).`
         );
@@ -2050,6 +2102,38 @@ export async function fetchBeatMatchedVideoClips({
         } catch {}
         return null;
       }
+
+      let suggestedStartSec = 0;
+      if (!isDemo && process.env.ENABLE_QWEN_VISION !== "false") {
+        const personHint = storyPersons[0] || "";
+        const verdict = await verifyClipWithQwenVision({
+          videoPath: finalAbs,
+          durationSec: info.durationSec || 15,
+          headline: story.headline,
+          personName: personHint,
+          workDir,
+        }).catch(() => ({ relevant: true, isRealVideoFootage: true, bestStartSec: null }));
+        if (verdict.verified && (!verdict.relevant || !verdict.isRealVideoFootage)) {
+          console.warn(
+            `[WORLD-NEWS] Qwen Vision rejected clip (${verdict.provider || "vision"}): ${verdict.reason || "unrelated or static footage"}`
+          );
+          try {
+            fs.unlinkSync(finalAbs);
+          } catch {}
+          return null;
+        }
+        if (typeof verdict.bestStartSec === "number" && verdict.bestStartSec > 0) {
+          suggestedStartSec = verdict.bestStartSec;
+          console.log(
+            `[WORLD-NEWS] Vision picked sharp start @ ${suggestedStartSec}s (${verdict.provider || "ffmpeg-scene"})`
+          );
+        } else {
+          suggestedStartSec = detectBestSceneStartSec(finalAbs, info.durationSec || 15);
+        }
+      } else {
+        suggestedStartSec = detectBestSceneStartSec(finalAbs, info.durationSec || 15);
+      }
+
       if (sourceVideoId) pickedSourceIds.push(sourceVideoId);
       return {
         filePath: finalAbs,
@@ -2061,6 +2145,7 @@ export async function fetchBeatMatchedVideoClips({
         isVertical: (info.height || 0) > (info.width || 0),
         credit: String(credit || story.sourceName || "News Footage").slice(0, 32),
         sourceVideoId,
+        suggestedStartSec,
       };
     } catch (err) {
       console.warn(`[WORLD-NEWS] Clip fetch skipped (${targetUrl.slice(0, 55)}): ${err.message}`);
@@ -2158,6 +2243,52 @@ export async function fetchBeatMatchedVideoClips({
       if (manualClip) {
         clips.push(manualClip);
         beatClipMap[0] = manualClip;
+      }
+    }
+
+    // Priority #0C: Embedded videos directly inside the news article (og:video / <video> MP4 / YouTube or Dailymotion iframe)
+    for (const av of Array.isArray(articleVideos) ? articleVideos : []) {
+      if (clips.length >= 2) break;
+      if (!av?.url || downloadedUrls.has(av.url)) continue;
+      let clipObj = null;
+      if (av.kind === "direct") {
+        downloadedUrls.add(av.url);
+        const idx = nextClipIdx++;
+        const finalAbs = path.join(workDir, `clip-${idx}.mp4`);
+        const dInfo = await downloadDirectXVideo(av.url, finalAbs, {
+          ffmpegPath,
+          runCommand,
+          probeMedia,
+        });
+        if (dInfo && fs.existsSync(finalAbs)) {
+          clipObj = {
+            filePath: finalAbs,
+            filename: `clip-${idx}.mp4`,
+            relPath: `work/${projectId}/clip-${idx}.mp4`,
+            durationSec: dInfo.durationSec || 12,
+            width: dInfo.width || 1280,
+            height: dInfo.height || 720,
+            isVertical: (dInfo.height || 0) > (dInfo.width || 0),
+            credit: String(story.sourceName || "Article Video").slice(0, 32),
+            sourceVideoId: `art:${av.url.slice(-24)}`,
+            suggestedStartSec: detectBestSceneStartSec(finalAbs, dInfo.durationSec || 12),
+          };
+        }
+      } else {
+        clipObj = await tryDownloadYtOrDm({
+          targetUrl: av.url,
+          totalDur: 60,
+          credit: String(story.sourceName || "Article Clip"),
+          useImpersonate: av.kind === "dailymotion",
+          sourceVideoId: `art:${av.url.slice(-24)}`,
+        });
+      }
+      if (clipObj) {
+        const slot = clips.length;
+        clips.push(clipObj);
+        if (slot < beatCount && !beatClipMap[slot]) {
+          beatClipMap[slot] = clipObj;
+        }
       }
     }
 
@@ -2267,8 +2398,8 @@ export async function fetchBeatMatchedVideoClips({
         }
       }
 
-      // Tier 2: Dailymotion ONLY when we still have zero verified YouTube clips (never degrade secondary beats)
-      if (!beatClipMap[bi] && clips.length === 0) {
+      // Tier 2: Dailymotion fallback for any beat still missing its own verified clip
+      if (!beatClipMap[bi] && clips.length < 3) {
         const dmDays = allowOlderReference ? 365 : 7;
         const createdAfter = Math.floor(Date.now() / 1000) - dmDays * 86400;
         for (const q of beatQueries.slice(0, 2)) {
@@ -2887,6 +3018,7 @@ export async function publishWorldNews({
     // Resolve/download real photos & open-web editorial visuals for every named subject
     const editorialPhotos = [];
     let harvestedXVideos = Array.isArray(story.xMediaVideos) ? [...story.xMediaVideos] : [];
+    let harvestedArticleVideos = [];
     if (isDemo) {
       for (const s of story.subjects || []) {
         const pName = `demo-portrait-${++imgCounter}.jpg`;
@@ -2913,9 +3045,18 @@ export async function publishWorldNews({
         story,
         persons: researchPersons,
         resolveWikipediaPortrait,
-      }).catch(() => ({ articleImages: [], personImages: new Map(), allEditorialImages: [], xVideos: [] }));
+      }).catch(() => ({
+        articleImages: [],
+        personImages: new Map(),
+        allEditorialImages: [],
+        xVideos: [],
+        articleVideos: [],
+      }));
       if (Array.isArray(editorialBundle.xVideos) && editorialBundle.xVideos.length > 0) {
         harvestedXVideos = editorialBundle.xVideos;
+      }
+      if (Array.isArray(editorialBundle.articleVideos) && editorialBundle.articleVideos.length > 0) {
+        harvestedArticleVideos = editorialBundle.articleVideos;
       }
 
       const allSubjects = [];
@@ -2990,6 +3131,7 @@ export async function publishWorldNews({
       isDemo,
       priorUsedVideoIds,
       xVideos: harvestedXVideos,
+      articleVideos: harvestedArticleVideos,
     });
     for (const svid of beatSourceIds) {
       if (svid) usedSourceVideoIdsSet.add(svid);
@@ -3107,15 +3249,22 @@ export async function publishWorldNews({
       let videoCredit = "";
       const desiredLayout = b.layout || (i % 2 === 1 ? "split" : "full");
       let beatLayout = "full";
+      let keepOriginalAudio = false;
+      let finalBeatDurationFrames = beatDurationFrames;
+      let finalBeatCaptions = captions;
 
       const primaryClip = beatClipMap[i] || (videoClips.length ? videoClips[0] : null);
       if (primaryClip) {
         const pTotalFrames = Math.floor((primaryClip.durationSec || 15) * FPS);
         const pMaxStart = Math.max(0, pTotalFrames - beatDurationFrames - 6);
+        const hasUsedClip = clipCursorFrames.has(primaryClip.filename);
         const cursor = clipCursorFrames.get(primaryClip.filename) || 0;
         let resolvedStart = 0;
         if (pMaxStart > 0) {
-          if (cursor <= pMaxStart) {
+          if (!hasUsedClip && Number(primaryClip.suggestedStartSec || 0) > 0) {
+            resolvedStart = Math.min(pMaxStart, Math.round(primaryClip.suggestedStartSec * FPS));
+            clipCursorFrames.set(primaryClip.filename, resolvedStart + beatDurationFrames + 15);
+          } else if (cursor <= pMaxStart) {
             resolvedStart = cursor;
             clipCursorFrames.set(primaryClip.filename, cursor + beatDurationFrames + 15);
           } else {
@@ -3125,6 +3274,76 @@ export async function publishWorldNews({
         bgVideoSrc = primaryClip.relPath;
         bgVideoStartFrame = resolvedStart;
         videoCredit = primaryClip.credit || story.sourceName || "";
+
+        // Soundbite Sandwich: on Beat 2 (index 1) of 3+ beat Brief/Culture Shorts, play authentic clip speech if clear
+        if (
+          !isDemo &&
+          i === 1 &&
+          rawBeats.length >= 3 &&
+          (resolvedStyle === "tabloid-brief" || resolvedStyle === "genz-culture") &&
+          process.env.ENABLE_SOUNDBITE_SANDWICH !== "false" &&
+          fs.existsSync(primaryClip.filePath)
+        ) {
+          try {
+            const startSec = resolvedStart / FPS;
+            const winSec = Math.min(7.5, Math.max(0, (primaryClip.durationSec || 15) - startSec));
+            if (winSec >= 4.2) {
+              const sbAbs = path.join(workDir, "soundbite-2.wav");
+              await runCommand(
+                ffmpegPath,
+                [
+                  "-y",
+                  "-ss",
+                  startSec.toFixed(2),
+                  "-t",
+                  winSec.toFixed(2),
+                  "-i",
+                  primaryClip.filePath,
+                  "-vn",
+                  "-ac",
+                  "1",
+                  "-ar",
+                  "16000",
+                  "-c:a",
+                  "pcm_s16le",
+                  sbAbs,
+                ],
+                { capture: true }
+              );
+              const vol = await measureAudioVolume(sbAbs);
+              if (vol.hasAudio && vol.meanVolumeDb > -32) {
+                const sbWhDir = path.join(workDir, "wh-sb-2");
+                fs.mkdirSync(sbWhDir, { recursive: true });
+                const sbTr = await transcribeClip(sbAbs, sbWhDir).catch(() => ({
+                  words: [],
+                  musicTagCount: 0,
+                }));
+                const sbWords = Array.isArray(sbTr.words) ? sbTr.words : [];
+                const spanSec =
+                  sbWords.length > 0
+                    ? (sbWords[sbWords.length - 1].endMs - sbWords[0].startMs) / 1000
+                    : 0;
+                if (sbWords.length >= 5 && spanSec >= 2.8 && (sbTr.musicTagCount || 0) <= 1) {
+                  const enrichedSb = enrichCaptionWordEmphasis(sbWords, extraEntityWords);
+                  finalBeatCaptions = buildCaptionPages(enrichedSb, extraEntityWords);
+                  finalBeatDurationFrames = Math.max(
+                    126,
+                    Math.min(Math.round(winSec * FPS), Math.round(spanSec * FPS) + 18)
+                  );
+                  keepOriginalAudio = true;
+                  console.log(
+                    `[WORLD-NEWS] Soundbite Sandwich activated on Beat 2 (${sbWords.length} real words, ${(
+                      finalBeatDurationFrames / FPS
+                    ).toFixed(1)}s from "${videoCredit}").`
+                  );
+                }
+              }
+              if (fs.existsSync(sbAbs)) fs.unlinkSync(sbAbs);
+            }
+          } catch (err) {
+            console.warn(`[WORLD-NEWS] Soundbite probe skipped cleanly: ${err.message}`);
+          }
+        }
 
         if (
           resolvedStyle !== "tabloid-brief" &&
@@ -3187,9 +3406,10 @@ export async function publishWorldNews({
         transition: i < rawBeats.length - 1 ? (i % 2 === 0 ? "fade" : "wipe") : "none",
         transitionFrames: i < rawBeats.length - 1 ? 7 : 0,
         sfx: b.sfx || (i === 0 ? "boom" : "whoosh"),
-        durationInFrames: beatDurationFrames,
-        audioSrc: audioRel,
-        captions,
+        durationInFrames: finalBeatDurationFrames,
+        audioSrc: keepOriginalAudio ? undefined : audioRel,
+        keepOriginalAudio,
+        captions: finalBeatCaptions,
       });
     }
 
@@ -3462,6 +3682,7 @@ export function scoreStoryForAutopilot(story) {
   if (!story) return 0;
   let score = 0;
   if (story.status === "APPROVED") score += 100;
+  if (story.isVideoFirst) score += 6;
   if (story.isXTrend) score += 4;
   if (story.isTrending) score += 5;
   if (String(story.videoRefUrl || "").trim()) score += 3;

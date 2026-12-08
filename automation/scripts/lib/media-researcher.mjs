@@ -65,12 +65,69 @@ function isUsableEditorialImageUrl(rawUrl = "") {
 }
 
 /**
+ * Extracts embedded article video sources (og:video, <video>/<source> MP4s, YouTube & Dailymotion iframes).
+ */
+export function extractArticleVideosFromHtml(html = "", baseUrl = "", max = 3) {
+  const out = [];
+  const seen = new Set();
+  const addVideo = (rawUrl, kind) => {
+    const clean = decodeHtmlAttr(rawUrl);
+    if (!clean) return;
+    try {
+      const resolved = baseUrl ? new URL(clean, baseUrl).href : clean;
+      if (!/^https?:\/\//i.test(resolved)) return;
+      const key = resolved.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ url: resolved, kind });
+    } catch {}
+  };
+
+  for (const tag of html.match(/<meta\b[^>]{4,600}>/gi) || []) {
+    const propMatch = /(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(tag);
+    const key = String(propMatch?.[1] || "").toLowerCase().trim();
+    if (
+      key !== "og:video" &&
+      key !== "og:video:url" &&
+      key !== "og:video:secure_url" &&
+      key !== "twitter:player:stream"
+    ) {
+      continue;
+    }
+    const contentMatch = /content\s*=\s*["']([^"']+)["']/i.exec(tag);
+    if (contentMatch?.[1] && /\.(?:mp4|m3u8|mov|webm)(?:\?|$)/i.test(contentMatch[1])) {
+      addVideo(contentMatch[1], "direct");
+    }
+  }
+
+  for (const m of String(html || "").matchAll(/<(?:video|source)\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
+    if (/\.(?:mp4|m3u8|mov|webm)(?:\?|$)/i.test(m[1])) {
+      addVideo(m[1], "direct");
+    }
+  }
+
+  for (const m of String(html || "").matchAll(
+    /https?:\/\/(?:www\.)?(?:youtube\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/gi
+  )) {
+    addVideo(`https://www.youtube.com/watch?v=${m[1]}`, "youtube");
+  }
+
+  for (const m of String(html || "").matchAll(
+    /https?:\/\/(?:www\.)?dailymotion\.com\/embed\/video\/([A-Za-z0-9]+)/gi
+  )) {
+    addVideo(`https://www.dailymotion.com/video/${m[1]}`, "dailymotion");
+  }
+
+  return out.slice(0, max);
+}
+
+/**
  * Resolves Google News / publisher redirects where possible and extracts
- * editorial article photos (og:image, twitter:image, itemprop=image).
+ * editorial article photos (og:image, twitter:image, itemprop=image), X links, and embedded videos.
  */
 export async function scrapeArticleBundle(sourceUrl, { timeoutMs = 9000 } = {}) {
   const raw = String(sourceUrl || "").trim();
-  if (!/^https?:\/\//i.test(raw)) return { images: [], xUrls: [] };
+  if (!/^https?:\/\//i.test(raw)) return { images: [], xUrls: [], articleVideos: [] };
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), Math.max(2500, Number(timeoutMs) || 9000));
@@ -85,10 +142,10 @@ export async function scrapeArticleBundle(sourceUrl, { timeoutMs = 9000 } = {}) 
       },
       signal: ctrl.signal,
     });
-    if (!res.ok) return { images: [], xUrls: [] };
+    if (!res.ok) return { images: [], xUrls: [], articleVideos: [] };
     const ctype = String(res.headers.get("content-type") || "").toLowerCase();
     if (ctype && !ctype.includes("html") && !ctype.includes("xml") && !ctype.includes("text")) {
-      return { images: [], xUrls: [] };
+      return { images: [], xUrls: [], articleVideos: [] };
     }
     const html = await res.text();
     const baseUrl = res.url || raw;
@@ -138,9 +195,10 @@ export async function scrapeArticleBundle(sourceUrl, { timeoutMs = 9000 } = {}) 
     }
 
     const xUrls = extractEmbeddedXUrlsFromHtml(html, 3);
-    return { images: found.slice(0, 4), xUrls };
+    const articleVideos = extractArticleVideosFromHtml(html, baseUrl, 3);
+    return { images: found.slice(0, 4), xUrls, articleVideos };
   } catch {
-    return { images: [], xUrls: [] };
+    return { images: [], xUrls: [], articleVideos: [] };
   } finally {
     clearTimeout(timer);
   }
@@ -544,6 +602,7 @@ export async function gatherEditorialVisuals({
     personImages,
     allEditorialImages,
     xVideos,
+    articleVideos: articleBundle.articleVideos || [],
     xContext,
   };
 }

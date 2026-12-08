@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { getGeminiTextModels } from "./gemini.mjs";
 
@@ -91,8 +93,9 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
   if (orKey) {
     for (const model of [
+      "google/gemma-4-31b-it:free",
       "meta-llama/llama-3.3-70b-instruct:free",
-      "qwen/qwen-2.5-72b-instruct:free",
+      "openrouter/free",
     ]) {
       const parsed = await callOpenAiCompatible({
         url: "https://openrouter.ai/api/v1/chat/completions",
@@ -107,21 +110,40 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
     }
   }
 
-  // 4. Hugging Face Router Free Open-Source Models (HF_TOKEN)
+  // 4. Hugging Face Router Free Open-Source Models — Qwen 4 flagship + Qwen 3.8 (HF_TOKEN)
   const hfToken = process.env.HF_TOKEN?.trim();
   if (hfToken) {
-    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
+    for (const model of [
+      "Qwen/Qwen4-35B-A3B",
+      "Qwen/Qwen3.8-27B",
+      "meta-llama/Llama-3.3-70B-Instruct",
+    ]) {
       const parsed = await callOpenAiCompatible({
         url: "https://router.huggingface.co/v1/chat/completions",
         apiKey: hfToken,
         model,
         systemPrompt,
         userPrompt,
-        timeoutMs: 12_000,
+        timeoutMs: 15_000,
         tag: "LLM:HF",
       });
       if (parsed) return { data: parsed, provider: `huggingface:${model}` };
     }
+  }
+
+  // 4b. Optional Alibaba DashScope Qwen 4 Free Promotional Quota (DASHSCOPE_API_KEY)
+  const dashKey = process.env.DASHSCOPE_API_KEY?.trim();
+  if (dashKey) {
+    const parsed = await callOpenAiCompatible({
+      url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+      apiKey: dashKey,
+      model: "qwen4-35b-a3b",
+      systemPrompt,
+      userPrompt,
+      timeoutMs: 18_000,
+      tag: "LLM:DashScope",
+    });
+    if (parsed) return { data: parsed, provider: "dashscope:qwen4-35b-a3b" };
   }
 
   // 5. Optional Anthropic Claude API if user configures ANTHROPIC_API_KEY
@@ -155,6 +177,142 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
     } catch {
       // Non-fatal fallback
     }
+  }
+
+  return null;
+}
+
+async function callOpenAiVision({
+  url,
+  apiKey,
+  model,
+  systemPrompt,
+  userPrompt,
+  imageEntries = [],
+  timeoutMs = 18_000,
+  tag = "VISION",
+}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const contentBlocks = [{ type: "text", text: userPrompt }];
+    for (const img of imageEntries) {
+      contentBlocks.push({
+        type: "image_url",
+        image_url: { url: `data:${img.mime};base64,${img.b64}` },
+      });
+    }
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        max_tokens: 800,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: contentBlocks },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      console.warn(`[${tag}] ${model} HTTP ${res.status}: ${body.slice(0, 120)}`);
+      return null;
+    }
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) return null;
+    return JSON.parse(stripJsonFences(content));
+  } catch (err) {
+    console.warn(`[${tag}] ${model} failed: ${err?.name === "AbortError" ? `timeout (${timeoutMs}ms)` : err?.message || "error"}`);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Multimodal JSON analysis across local images (Qwen4-35B-A3B -> Gemma 4 / Nemotron -> Gemini Flash).
+ * Zero cost, returns null on failure so callers fail open gracefully.
+ */
+export async function generateFreeVisionJson({
+  systemPrompt,
+  userPrompt,
+  imagePaths = [],
+} = {}) {
+  const imageEntries = [];
+  for (const p of (Array.isArray(imagePaths) ? imagePaths : []).slice(0, 3)) {
+    try {
+      if (!p || !fs.existsSync(p)) continue;
+      const ext = path.extname(p).toLowerCase();
+      const mime = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
+      const b64 = fs.readFileSync(p).toString("base64");
+      if (b64) imageEntries.push({ mime, b64 });
+    } catch {}
+  }
+  if (imageEntries.length === 0) return null;
+
+  // 1. Hugging Face Router: Qwen4-35B-A3B native multimodal
+  const hfToken = process.env.HF_TOKEN?.trim();
+  if (hfToken) {
+    for (const model of ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3-VL-30B-A3B-Instruct"]) {
+      const parsed = await callOpenAiVision({
+        url: "https://router.huggingface.co/v1/chat/completions",
+        apiKey: hfToken,
+        model,
+        systemPrompt,
+        userPrompt,
+        imageEntries,
+        timeoutMs: 18_000,
+        tag: "VISION:HF",
+      });
+      if (parsed) return { data: parsed, provider: `huggingface:${model}` };
+    }
+  }
+
+  // 2. OpenRouter Free Multimodal Models (google/gemma-4-31b-it:free -> nvidia/nemotron-3.5-super-vl:free)
+  const orKey = process.env.OPENROUTER_API_KEY?.trim();
+  if (orKey) {
+    for (const model of ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free"]) {
+      const parsed = await callOpenAiVision({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        apiKey: orKey,
+        model,
+        systemPrompt,
+        userPrompt,
+        imageEntries,
+        timeoutMs: 18_000,
+        tag: "VISION:OpenRouter",
+      });
+      if (parsed) return { data: parsed, provider: `openrouter:${model}` };
+    }
+  }
+
+  // 3. Google Gemini Flash Vision fallback
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (geminiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey: geminiKey });
+      const models = await getGeminiTextModels(geminiKey, { preferVision: true });
+      const parts = [
+        { text: `${systemPrompt}\n\n${userPrompt}` },
+        ...imageEntries.map((img) => ({ inlineData: { mimeType: img.mime, data: img.b64 } })),
+      ];
+      for (const model of models.slice(0, 2)) {
+        try {
+          const res = await ai.models.generateContent({ model, contents: [{ parts }] });
+          const parsed = JSON.parse(stripJsonFences(res.text || ""));
+          if (parsed) return { data: parsed, provider: `gemini:${model}` };
+        } catch (err) {
+          console.warn(`[VISION:Gemini] ${model} failed: ${err?.message || "error"}`);
+        }
+      }
+    } catch {}
   }
 
   return null;

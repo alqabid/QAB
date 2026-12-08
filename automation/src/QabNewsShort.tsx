@@ -1139,6 +1139,21 @@ function buildSpeechFrameIntervals(beats: NewsBeat[], fps: number): Array<[numbe
   return intervals;
 }
 
+function buildKeepOriginalFrameIntervals(beats: NewsBeat[]): Array<[number, number]> {
+  const intervals: Array<[number, number]> = [];
+  let cursorFrame = 0;
+  for (let i = 0; i < beats.length; i++) {
+    const beat = beats[i];
+    const beatDur = Math.max(42, Math.round(beat.durationInFrames || 90));
+    const tFrames = getNewsTransitionFrames(beat, beats[i + 1]);
+    if (beat.keepOriginalAudio) {
+      intervals.push([cursorFrame, cursorFrame + beatDur]);
+    }
+    cursorFrame += Math.max(1, beatDur - tFrames);
+  }
+  return intervals;
+}
+
 export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   category = "world",
   region = "global",
@@ -1161,9 +1176,12 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
     () => buildSpeechFrameIntervals(beats, fps || 30),
     [beats, fps]
   );
-  const hasDirectAudio =
-    newsStyle === "direct-clip" || beats.some((b) => Boolean(b.keepOriginalAudio));
-  const effectiveMusicVolume = hasDirectAudio ? 0 : musicBaseVolume;
+  const keepOriginalIntervals = React.useMemo(
+    () => buildKeepOriginalFrameIntervals(beats),
+    [beats]
+  );
+  const isFullDirectClip = newsStyle === "direct-clip" || beats.every((b) => Boolean(b.keepOriginalAudio));
+  const effectiveMusicVolume = isFullDirectClip ? 0 : musicBaseVolume;
   const showTabloidBug =
     (newsStyle === "tabloid-brief" ||
       newsStyle === "deep-brief" ||
@@ -1496,6 +1514,9 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
                   extrapolateRight: "clamp",
                 });
               }
+            }
+            if (keepOriginalIntervals.some(([s, e]) => f >= s && f <= e)) {
+              return 0;
             }
             const isSpeaking = speechIntervals.some(([s, e]) => f >= s && f <= e);
             const inOutroSwell = totalFrames > 75 && f >= Math.max(0, totalFrames - 60);

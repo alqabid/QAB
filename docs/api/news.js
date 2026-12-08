@@ -6,6 +6,8 @@ const FEED_SOURCES = {
   world: [
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "BBC News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA" },
+    { name: "Sky News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ" },
     {
       name: "Google News World",
       url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
@@ -15,6 +17,7 @@ const FEED_SOURCES = {
     { name: "Sky News Sports", url: "https://feeds.skynews.com/feeds/rss/sports.xml" },
     { name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml" },
     { name: "ESPN Top News", url: "https://www.espn.com/espn/rss/news" },
+    { name: "ESPN Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWLfSweyRNmLpgEHekhoAg" },
     {
       name: "Google News Sports",
       url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
@@ -26,6 +29,7 @@ const FEED_SOURCES = {
       name: "BBC Entertainment",
       url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
     },
+    { name: "Entertainment Tonight Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCdtXPiqI2cLorKaPrfpKc4g" },
     {
       name: "Google News Entertainment",
       url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
@@ -53,6 +57,8 @@ const FEED_SOURCES = {
       url: "https://news.google.com/rss/search?q=(rapper+OR+hip-hop+OR+Drake+OR+Kendrick+OR+Travis+Scott+OR+Playboi+Carti+OR+Billboard+OR+musician+OR+NBA+OR+NFL)+when:2d&hl=en-US&gl=US&ceid=US:en",
     },
     { name: "XXL Mag", url: "https://www.xxlmag.com/feed/" },
+    { name: "Complex Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCE_--R1P5-kfBzHTca0dsnw" },
+    { name: "Billboard Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCsVcseUYbYjldc-XgcsiEbg" },
     {
       name: "Google News Music & Athletes",
       url: "https://news.google.com/rss/search?q=(Afrobeats+OR+UK+rap+OR+Central+Cee+OR+Burna+Boy+OR+Tyla+OR+NBA+player+OR+athlete)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
@@ -240,6 +246,8 @@ const REGION_CATEGORY_FEEDS = {
   africa: {
     world: [
       { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml" },
+      { name: "Channels TV Nigeria Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCEXGDNclvmg6RW0vipJYsTQ" },
+      { name: "SABC News Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC8yH-uI81UUtEMDsowQyx1g" },
       {
         name: "Google News Africa",
         url: "https://news.google.com/rss/search?q=(Africa+OR+Nigeria+OR+Ghana+OR+%22South+Africa%22+OR+Kenya+OR+Ethiopia+OR+Morocco)+news+when:2d&hl=en-NG&gl=NG&ceid=NG:en",
@@ -311,6 +319,7 @@ const REGION_CATEGORY_FEEDS = {
     world: [
       { name: "BBC Middle East", url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml" },
       { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+      { name: "Al Jazeera Video", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg" },
       {
         name: "Google News Middle East",
         url: "https://news.google.com/rss/search?q=(%22Middle+East%22+OR+Dubai+OR+Saudi+OR+Israel+OR+Qatar+OR+Egypt+OR+Lebanon)+news+when:2d&hl=en-US&gl=US&ceid=US:en",
@@ -696,9 +705,40 @@ export function cleanRssHeadline(raw = "") {
     .trim();
 }
 
-function parseRssXml(xml, feedName, category) {
+export function parseRssXml(xml, feedName, category) {
   const items = [];
-  for (const m of String(xml || "").matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
+  const rawXml = String(xml || "");
+  for (const m of rawXml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)) {
+    const block = m[1];
+    const ytVid = decodeHtml(extractXmlTag(block, "yt:videoId"));
+    if (!ytVid) continue;
+    const rawTitle = cleanRssHeadline(decodeHtml(extractXmlTag(block, "title")));
+    if (!rawTitle || rawTitle.length < 14) continue;
+    if (/\b#shorts\b/i.test(rawTitle)) continue;
+    const pubDate = decodeHtml(extractXmlTag(block, "published") || extractXmlTag(block, "updated"));
+    const ts = pubDate ? Date.parse(pubDate) : NaN;
+    const thumbMatch = /<media:thumbnail[^>]+url=["']([^"']+)["']/i.exec(block);
+    const heroImageUrl =
+      (thumbMatch?.[1] && /^https?:\/\//i.test(thumbMatch[1]) ? decodeHtml(thumbMatch[1]) : "") ||
+      `https://i.ytimg.com/vi/${ytVid}/hqdefault.jpg`;
+    const authorName = decodeHtml(extractXmlTag(block, "name")) || feedName;
+    const rawDesc = decodeHtml(extractXmlTag(block, "media:description")).slice(0, 280);
+    const videoUrl = `https://www.youtube.com/watch?v=${ytVid}`;
+    items.push({
+      category,
+      headline: rawTitle,
+      sourceName: authorName.replace(/\s+Video$/i, "") || feedName,
+      sourceUrl: videoUrl,
+      videoRefUrl: videoUrl,
+      isVideoFirst: true,
+      pubDate,
+      pubTimestamp: Number.isNaN(ts) ? Date.now() : ts,
+      summary: rawDesc.length >= 28 ? rawDesc : "",
+      heroImageUrl,
+      isTrending: false,
+    });
+  }
+  for (const m of rawXml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const block = m[1];
     const pubDate = decodeHtml(extractXmlTag(block, "pubDate"));
     const ts = pubDate ? Date.parse(pubDate) : NaN;
@@ -924,18 +964,24 @@ async function callFreeLlmServerless({ systemPrompt, userPrompt }) {
   }
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
   if (orKey) {
-    const data = await callOpenAiJson({
-      url: "https://openrouter.ai/api/v1/chat/completions",
-      apiKey: orKey,
-      model: "meta-llama/llama-3.3-70b-instruct:free",
-      systemPrompt,
-      userPrompt,
-    });
-    if (data) return { data, provider: "openrouter:llama-3.3-70b:free" };
+    for (const model of [
+      "google/gemma-4-31b-it:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "openrouter/free",
+    ]) {
+      const data = await callOpenAiJson({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        apiKey: orKey,
+        model,
+        systemPrompt,
+        userPrompt,
+      });
+      if (data) return { data, provider: `openrouter:${model}` };
+    }
   }
   const hfToken = process.env.HF_TOKEN?.trim();
   if (hfToken) {
-    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
+    for (const model of ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3.8-27B"]) {
       const data = await callOpenAiJson({
         url: "https://router.huggingface.co/v1/chat/completions",
         apiKey: hfToken,
@@ -996,6 +1042,8 @@ export async function GET(request) {
     all.sort((a, b) => {
       const xDiff = (b.isXTrend ? 1 : 0) - (a.isXTrend ? 1 : 0);
       if (xDiff !== 0) return xDiff;
+      const vfDiff = (b.isVideoFirst ? 1 : 0) - (a.isVideoFirst ? 1 : 0);
+      if (vfDiff !== 0) return vfDiff;
       const tDiff = (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
       if (tDiff !== 0) return tDiff;
       return (b.pubTimestamp || 0) - (a.pubTimestamp || 0);
@@ -1120,6 +1168,8 @@ export async function GET(request) {
           summary: cleanSum || cleanHead,
           sourceName: item.sourceName,
           sourceUrl: item.sourceUrl,
+          videoRefUrl: item.videoRefUrl || "",
+          isVideoFirst: Boolean(item.isVideoFirst),
           pubDate: item.pubDate,
           isTrending: Boolean(item.isTrending || item.isXTrend),
           isXTrend: Boolean(item.isXTrend),
