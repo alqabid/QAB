@@ -1,6 +1,63 @@
 {
-  "updatedAt": "2026-12-08T10:29:32.369Z",
+  "updatedAt": "2026-12-08T10:29:41.795Z",
   "stories": [
+    {
+      "id": "wn_76ba7fbc44",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "AI is changing the labor market — even if it’s not killing jobs",
+      "hookHeadline": "AI IS CHANGING THE LABOR MARKET — EVEN IF IT’S NOT KILLI",
+      "viralTitle": "AI is changing the labor market — even if it’s not killing jobs #shorts",
+      "summary": "AI is changing the labor market — even if it’s not killing jobs",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T10:12:55.154Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSJZpLIv6j22ksIoF7sSV_avfXTmi1et2r15VqmopfEIGL1fDbe2aJXnNN3jlk",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp"
+      ],
+      "youtubeDescription": "AI is changing the labor market — even if it’s not killing jobs\n\nAI is changing the labor market — even if it’s not killing jobs\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "AI is changing the labor market — even if it’s not killing jobs.",
+          "speakerName": "",
+          "speakerRole": "CNBC",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-08T10:29:34.589Z"
+    },
     {
       "id": "wn_e499784964",
       "category": "tech",
@@ -468,49 +525,6 @@
           "text": "Jane Street Invests an Additional $3 Billion in CoreWeave.",
           "speakerName": "",
           "speakerRole": "Bloomberg.com",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_76ba7fbc44",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "AI is changing the labor market — even if it’s not killing jobs",
-      "hookHeadline": "AI IS CHANGING THE LABOR MARKET — EVEN IF IT’S NOT KILLI",
-      "viralTitle": "AI is changing the labor market — even if it’s not killing jobs #shorts",
-      "summary": "AI is changing the labor market — even if it’s not killing jobs",
-      "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
-      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T10:12:55.154Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSJZpLIv6j22ksIoF7sSV_avfXTmi1et2r15VqmopfEIGL1fDbe2aJXnNN3jlk",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#fyp"
-      ],
-      "youtubeDescription": "AI is changing the labor market — even if it’s not killing jobs\n\nReported via CNBC.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "AI is changing the labor market — even if it’s not killing jobs.",
-          "speakerName": "",
-          "speakerRole": "CNBC",
           "subjects": [],
           "transition": "none",
           "sfx": "boom"
