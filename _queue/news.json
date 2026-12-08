@@ -1,6 +1,139 @@
 {
-  "updatedAt": "2026-12-08T09:24:28.308Z",
+  "updatedAt": "2026-12-08T10:12:57.788Z",
   "stories": [
+    {
+      "id": "wn_d24f24c2ea",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Jane Street Invests an Additional $3 Billion in CoreWeave",
+      "hookHeadline": "JANE STREET INVESTS AN ADDITIONAL $3 BILLION IN COREWEAV",
+      "viralTitle": "Jane Street Invests an Additional $3 Billion in CoreWeave #shorts",
+      "summary": "Jane Street Invests an Additional $3 Billion in CoreWeave",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-07/jane-street-invests-an-additional-3-billion-in-coreweave",
+      "pubDate": "Tue, 8 Dec 2026 01:30:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T10:12:55.513Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTOxpeA8O0iI_YYpgzvBxYaI3ices9uDH_0DXlWQsUNP1WA82u52R5ZuQmwJdo",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#JaneStreet",
+        "#Jane",
+        "#Street",
+        "#Invests"
+      ],
+      "youtubeDescription": "Jane Street Invests an Additional $3 Billion in CoreWeave\n\nReported via Bloomberg.com.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #JaneStreet #Jane #Street #Invests",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Jane Street Invests an Additional $3 Billion in CoreWeave.",
+          "speakerName": "",
+          "speakerRole": "Bloomberg.com",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_76ba7fbc44",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "AI is changing the labor market — even if it’s not killing jobs",
+      "hookHeadline": "AI IS CHANGING THE LABOR MARKET — EVEN IF IT’S NOT KILLI",
+      "viralTitle": "AI is changing the labor market — even if it’s not killing jobs #shorts",
+      "summary": "AI is changing the labor market — even if it’s not killing jobs",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T10:12:55.154Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSJZpLIv6j22ksIoF7sSV_avfXTmi1et2r15VqmopfEIGL1fDbe2aJXnNN3jlk",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp"
+      ],
+      "youtubeDescription": "AI is changing the labor market — even if it’s not killing jobs\n\nReported via CNBC.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "AI is changing the labor market — even if it’s not killing jobs.",
+          "speakerName": "",
+          "speakerRole": "CNBC",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_48fd018425",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Strong winds, colder air to move in after Monday morning rain",
+      "hookHeadline": "STRONG WINDS, COLDER AIR TO MOVE IN AFTER MONDAY MORNING",
+      "viralTitle": "Strong winds, colder air to move in after Monday morning rain #shorts",
+      "summary": "Strong winds, colder air to move in after Monday morning rain",
+      "sourceName": "FOX 29 Philadelphia",
+      "sourceUrl": "https://www.fox29.com/news/strong-winds-colder-air-move-after-monday-morning-rain",
+      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T10:12:55.156Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ5q-uS3whtnQHQIaXP0AKYjeSjEcv1M4aN-2kK2YnW-FfZAT07riZIo1e1UbM",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#Strong",
+        "#fyp"
+      ],
+      "youtubeDescription": "Strong winds, colder air to move in after Monday morning rain\n\nReported via FOX 29 Philadelphia.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Strong #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Strong winds, colder air to move in after Monday morning rain.",
+          "speakerName": "",
+          "speakerRole": "FOX 29 Philadelphia",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_53ed3ceff6",
       "category": "world",
@@ -119,394 +252,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b33327c6eb",
-      "category": "sports",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Watch: Rangers go top by beating Hibs amid controversy",
-      "hookHeadline": "RANGERS GO TOP AFTER CONTROVERSIAL WIN",
-      "viralTitle": "Rangers Go Top With Controversial 2-1 Win Over Hibs! #shorts",
-      "summary": "Rangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.",
-      "sourceName": "BBC Sport",
-      "sourceUrl": "https://www.bbc.co.uk/sport/videos/c6gm3pg2n80ro?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 09:04:50 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:16:27.175Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/138e/live/5bc25ba0-f2e6-11f1-99a1-253766e7ad8b.jpg",
-      "subjects": [
-        {
-          "name": "Scottish Premiership",
-          "canonicalTitle": "Scottish Premiership",
-          "role": "Scottish association football league",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ScottishPremiership",
-        "#Rangers",
-        "#Hibs",
-        "#Football",
-        "#Soccer",
-        "#Scotland",
-        "#Sports",
-        "#MatchHighlights",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Scottish Premiership",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "ScottishPremiership",
-        "Rangers",
-        "Hibs",
-        "fyp",
-        "Football",
-        "Soccer",
-        "Scotland"
-      ],
-      "youtubeDescription": "Watch: Rangers go top by beating Hibs amid controversy\nRangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ScottishPremiership #Rangers #Hibs #Football #Soccer #Scotland #Sports #MatchHighlights #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Scottish Premiership match highlights",
-        "Rangers vs Hibernian football match",
-        "Scottish football league action",
-        "Scottish Premiership interview speech news",
-        "Watch Rangers top beating Hibs news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Rangers jumped back to the top of the Scottish Premiership following a two-one victory.",
-          "layout": "full",
-          "videoQuery": "Scottish Premiership match highlights",
-          "speakerName": "BBC Sport",
-          "speakerRole": "News Broadcaster",
-          "subjects": [
-            {
-              "name": "Scottish Premiership",
-              "role": "Scottish association football league",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Match action footage from the Scottish Premiership game.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The crucial win came away from home against Hibernian amidst significant match controversy.",
-          "layout": "full",
-          "videoQuery": "Rangers vs Hibernian football match",
-          "speakerName": "BBC Sport",
-          "speakerRole": "News Broadcaster",
-          "subjects": [
-            {
-              "name": "Scottish Premiership",
-              "role": "Scottish association football league",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Players on the pitch during the tense match.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans can watch full highlights and expert analysis of the fixture on Sportscene.",
-          "layout": "full",
-          "videoQuery": "Scottish football league action",
-          "speakerName": "BBC Sport",
-          "speakerRole": "News Broadcaster",
-          "subjects": [
-            {
-              "name": "Scottish Premiership",
-              "role": "Scottish association football league",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Sportscene broadcast graphic and analysis setup.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d699cebf4a",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
-      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
-      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
-      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
-      "sourceName": "Deadline",
-      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
-      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T09:17:42.164Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
-      "subjects": [
-        {
-          "name": "Michelle Randolph",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Winter Games",
-          "canonicalTitle": "Winter Olympic Games",
-          "role": "Major international multi-sport event",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ZacEfron",
-        "#MichelleRandolph",
-        "#WinterGames",
-        "#Netflix",
-        "#RomCom",
-        "#MovieNews",
-        "#Deadline",
-        "#Entertainment",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Michelle Randolph",
-        "Winter Games",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MichelleRandolph",
-        "WinterGames",
-        "Efron",
-        "Landman",
-        "ZacEfron",
-        "Netflix",
-        "RomCom"
-      ],
-      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Zac Efron Winter Games Netflix announcement",
-        "Netflix Olympic rom-com movie",
-        "Michelle Randolph Landman interview",
-        "Michelle Randolph interview speech news",
-        "Zac Efron And Landman Michelle news clip",
-        "Winter Games news interview"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
-          "layout": "full",
-          "videoQuery": "Zac Efron Winter Games Netflix announcement",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
-          "layout": "full",
-          "videoQuery": "Netflix Olympic rom-com movie",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Winter Games",
-              "role": "Major international multi-sport event",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
-          "layout": "full",
-          "videoQuery": "Michelle Randolph Landman interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2cf797d98d",
-      "category": "politics",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Mother of Henry Nowak's killer set for early prison release",
-      "hookHeadline": "MOTHER OF KILLER SET FOR EARLY RELEASE & DEPORTATION",
-      "viralTitle": "Henry Nowak killer's mother Kiran Kaur set for early release & deportation #shorts",
-      "summary": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 09:00:08 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:23:34.860Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
-      "subjects": [
-        {
-          "name": "Henry Nowak",
-          "canonicalTitle": "Murder of Henry Nowak",
-          "role": "2025 murder in Southampton, England",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#breakingnews",
-        "#uknews",
-        "#bbcnews",
-        "#politics",
-        "#crime",
-        "#southampton",
-        "#henrynowak",
-        "#kirankaur",
-        "#deportation",
-        "#prisonrelease",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Henry Nowak",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "HenryNowak",
-        "Mother",
-        "fyp",
-        "news",
-        "uknews",
-        "bbcnews",
-        "crime",
-        "southampton"
-      ],
-      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nKiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#breakingnews #uknews #bbcnews #politics #crime #southampton #henrynowak #kirankaur #deportation #prisonrelease #shorts #viral",
-      "videoQueries": [
-        "Kiran Kaur early prison release",
-        "Kiran Kaur UK government deportation",
-        "Henry Nowak Southampton murder case",
-        "Kiran Kaur early prison release BBC",
-        "Henry Nowak Southampton murder 2025",
-        "Kiran Kaur UK deportation case"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release.",
-          "layout": "full",
-          "videoQuery": "Kiran Kaur early prison release",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Henry Nowak",
-              "role": "2025 murder in Southampton, England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dramatic broadcast graphics displaying text headline about Kiran Kaur early prison release.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Following her release, the UK government plans to deport Kiran Kaur, BBC reports confirm.",
-          "layout": "full",
-          "videoQuery": "Kiran Kaur UK government deportation",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Henry Nowak",
-              "role": "2025 murder in Southampton, England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split-screen show of government building exterior and news anchor reviewing BBC reports.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The case follows the 2025 murder of Henry Nowak in Southampton, England.",
-          "layout": "full",
-          "videoQuery": "Henry Nowak Southampton murder case",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "Henry Nowak",
-              "role": "2025 murder in Southampton, England",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphics featuring map of Southampton, England and references to the 2025 Henry Nowak murder case.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -645,118 +390,397 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_7f018a8c7c",
-      "category": "genz",
+      "id": "wn_1048a3bee6",
+      "category": "world",
       "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "hookHeadline": "GTA VI ALBUM TRACKLIST DROPS",
-      "viralTitle": "GTA 6 Album Tracklist Leaks Are Actually Wild #shorts",
-      "summary": "The full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:24:26.198Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "newsStyle": "tabloid-brief",
+      "headline": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.",
+      "hookHeadline": "COSTCO STOCK FORECAST 2027",
+      "viralTitle": "Costco Stock Price Target For December 2027 Revealed #shorts",
+      "summary": "Yahoo Finance reports on Costco stock predictions for December 2027 and why the share price target is not the full story.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/costco-stock-could-reach-price-210502632.html",
+      "pubDate": "Tue, 8 Dec 2026 00:50:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:04:38.014Z",
+      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR4Cr2Ei28JRYTeBXGIGYxgxjeEzyP2yd1mt9f2bME2CMWwuZGXOupC6WpXOTY",
       "subjects": [
         {
-          "name": "Grand Theft Auto",
-          "canonicalTitle": "Grand Theft Auto",
-          "role": "Video game series",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Costco Stock Could",
+          "canonicalTitle": "Costco",
+          "role": "American multinational warehouse club chain",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Full Tracklist",
-          "canonicalTitle": "This City Is Ours",
-          "role": "British television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Whole Story",
+          "canonicalTitle": "The Whole Story",
+          "role": "1986 compilation album by Kate Bush",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9c/Kate_Bush_-_The_Whole_Story.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#GamingNews",
-        "#GTA",
-        "#NewMusic",
-        "#GamingCommunity",
-        "#Pubity",
-        "#Complex",
+        "#Costco",
+        "#StockMarket",
+        "#Finance",
+        "#YahooFinance",
+        "#Investing",
+        "#Stocks",
+        "#MarketNews",
+        "#CostcoStock",
         "#shorts",
         "#viral",
         "#trending",
-        "#hiphopnews"
+        "#worldnews"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "gen z & hip-hop",
+        "world news",
         "daily news",
         "qab",
-        "Grand Theft Auto",
-        "Full Tracklist",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "GrandTheftAuto",
-        "FullTracklist",
-        "GrandTheft",
-        "Auto",
-        "GTA6",
-        "GamingNews"
+        "Costco Stock Could",
+        "Whole Story",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "CostcoStockCould",
+        "WholeStory",
+        "CostcoStock",
+        "CouldReach",
+        "Costco",
+        "StockMarket"
       ],
-      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\nThe full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #GTA #NewMusic #GamingCommunity #Pubity #Complex #shorts #viral #trending #hiphopnews",
+      "youtubeDescription": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.\nYahoo Finance reports on Costco stock predictions for December 2027 and why the share price target is not the full story.\nReported via Yahoo Finance.\nFollow @qabid1 for fast daily world news.\n#Costco #StockMarket #Finance #YahooFinance #Investing #Stocks #MarketNews #CostcoStock #shorts #viral #trending #worldnews",
       "videoQueries": [
-        "Grand Theft Auto video game series",
-        "Full Tracklist television series",
-        "Grand Theft Auto game trailer gameplay",
-        "Grand Theft Auto interview speech news",
-        "Grand Theft Auto GTA The news clip",
-        "Full Tracklist news interview"
+        "Costco store exterior branding sign",
+        "Costco warehouse stock market analysis report",
+        "Costco wholesale shoppers inside store checkout",
+        "Costco wholesale store exterior",
+        "Costco stock market trading floor",
+        "Costco shoppers inside warehouse"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Grand Theft Auto has officially revealed the full tracklist for its upcoming GTA VI album project.",
+          "id": 1,
+          "text": "Yahoo Finance reports Costco stock could reach a significant price target by December 2027.",
           "layout": "full",
-          "videoQuery": "Grand Theft Auto video game series",
-          "speakerName": "Desk",
-          "speakerRole": "Culture Anchor",
+          "videoQuery": "Costco store exterior branding sign",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
           "subjects": [
             {
-              "name": "Grand Theft Auto",
-              "role": "Video game series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Costco Stock Could",
+              "role": "American multinational warehouse club chain",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dynamic typography showing Grand Theft Auto VI album reveal text against a dark gaming background.",
+          "visualPrompt": "Broadcast shot of a Costco warehouse store entrance with stock ticker graphics overlaid.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The massive song lineup arrives straight from the British television series Full Tracklist rollout.",
+          "id": 2,
+          "text": "Financial analysts emphasize that this projected price forecast does not reveal the whole story.",
           "layout": "full",
-          "videoQuery": "Full Tracklist television series",
-          "speakerName": "Desk",
-          "speakerRole": "Culture Anchor",
+          "videoQuery": "Costco warehouse stock market analysis report",
+          "speakerName": "Financial Analyst",
+          "speakerRole": "Market Commentator",
           "subjects": [
             {
-              "name": "Full Tracklist",
-              "role": "British television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Whole Story",
+              "role": "1986 compilation album by Kate Bush",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9c/Kate_Bush_-_The_Whole_Story.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Sleek split screen showing music production graphics and television broadcast visuals.",
+          "visualPrompt": "Split-screen featuring financial charts alongside footage of busy aisles inside a Costco warehouse.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Investors are examining Costco's retail growth to determine its actual long-term valuation trajectory.",
+          "layout": "full",
+          "videoQuery": "Costco wholesale shoppers inside store checkout",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Costco Stock Could",
+              "role": "American multinational warehouse club chain",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Footage of active checkout lanes at a Costco store with analytical stock market data overlays.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d699cebf4a",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
+      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
+      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
+      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
+      "sourceName": "Deadline",
+      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
+      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:17:42.164Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
+      "subjects": [
+        {
+          "name": "Michelle Randolph",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Winter Games",
+          "canonicalTitle": "Winter Olympic Games",
+          "role": "Major international multi-sport event",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ZacEfron",
+        "#MichelleRandolph",
+        "#WinterGames",
+        "#Netflix",
+        "#RomCom",
+        "#MovieNews",
+        "#Deadline",
+        "#Entertainment",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Michelle Randolph",
+        "Winter Games",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MichelleRandolph",
+        "WinterGames",
+        "Efron",
+        "Landman",
+        "ZacEfron",
+        "Netflix",
+        "RomCom"
+      ],
+      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Zac Efron Winter Games Netflix announcement",
+        "Netflix Olympic rom-com movie",
+        "Michelle Randolph Landman interview",
+        "Michelle Randolph interview speech news",
+        "Zac Efron And Landman Michelle news clip",
+        "Winter Games news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
+          "layout": "full",
+          "videoQuery": "Zac Efron Winter Games Netflix announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
+          "layout": "full",
+          "videoQuery": "Netflix Olympic rom-com movie",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Winter Games",
+              "role": "Major international multi-sport event",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
+          "layout": "full",
+          "videoQuery": "Michelle Randolph Landman interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
           "transition": "none",
           "sfx": "none"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a5940d9d89",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
+      "hookHeadline": "JEFF BEZOS GROUP BUYS 38% OF LIVERPOOL",
+      "viralTitle": "Jeff Bezos Consortium Buys 38% of Liverpool! #shorts",
+      "summary": "Liverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
+      "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:05:42.860Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
+      "subjects": [
+        {
+          "name": "Jeff Bezos-backed",
+          "canonicalTitle": "Jeff Bezos",
+          "role": "American businessman (born 1964)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Liverpool",
+        "#LiverpoolFC",
+        "#JeffBezos",
+        "#PremierLeague",
+        "#FootballNews",
+        "#Soccer",
+        "#ESPN",
+        "#LFC",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Jeff Bezos-backed",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "JeffBezosBacked",
+        "Liverpool",
+        "JeffBezos",
+        "fyp",
+        "LiverpoolFC",
+        "PremierLeague",
+        "FootballNews"
+      ],
+      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #LiverpoolFC #JeffBezos #PremierLeague #FootballNews #Soccer #ESPN #LFC #SportsNews #shorts #viral #trending",
+      "videoQueries": [
+        "Jeff Bezos Liverpool FC club announcement",
+        "Jeff Bezos consortium Liverpool stake deal",
+        "Jeff Bezos American businessman sports interview",
+        "Jeff Bezos Liverpool FC stake purchase",
+        "Liverpool FC stadium announcement Jeff Bezos",
+        "Jeff Bezos consortium buying Liverpool 38 percent"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Liverpool Football Club have confirmed a consortium backed by Jeff Bezos will buy into the team.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos Liverpool FC club announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact broadcast graphics displaying Liverpool FC logo alongside Jeff Bezos headline visual.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Under the newly announced deal, the consortium is acquiring a thirty-eight percent stake in the club.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos consortium Liverpool stake deal",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showcasing Anfield stadium exterior and financial percentage graphics.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "American businessman Jeff Bezos backs the investor group behind this major sports acquisition reported by ESPN.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos American businessman sports interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Full-screen graphic highlighting Jeff Bezos portrait with ESPN source tag overlay.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1110,6 +1134,806 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_becbd6026d",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "hookHeadline": "VOTE FOR BIG COUNTRY HIGH SCHOOL ATHLETE OF THE WEEK FOR",
+      "viralTitle": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented #shorts",
+      "summary": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "sourceName": "Abilene Reporter-News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOZzkwMk1uUlJoVkIwOWp2RDc2SUNnRVVtMnZ6Nl9RMXd5Z1MyX3BxOUQyaDQ0RURGQTRNdm9WUDF4SGUtanhwbVhxOERuQ3lIckpONUtJZE1tQ3JyeFMxQ0hjR3pocmpPSDdYaGs4Z0xBYm1tSF8wLW1tU09mWUU3YXg3VTJxenZ0QUNUN1J1RW1LSEpySDExY0VrMTBUbk8wUWtPd1BjOUp2bmNmWjRIOVFmWFJ5UGh3Yjg5d1gwc29vU0cycWF4TXFCOGN3RjNhMDZZdjVZS01oZzBZLTR4dmE3T1VJWFFhNzdxWTJCNm1FT0V5dTlCOXhJTQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:06:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.486Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Big Country High",
+          "role": "1958 film directed by William Wyler",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#BigCountry",
+        "#SchoolAthlete",
+        "#NationalBank",
+        "#Vote"
+      ],
+      "youtubeDescription": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank\n\nReported via Abilene Reporter-News.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #BigCountry #SchoolAthlete #NationalBank #Vote",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank.",
+          "speakerName": "Big Country High",
+          "speakerRole": "1958 film directed by William Wyler",
+          "subjects": [
+            {
+              "name": "Big Country High",
+              "role": "1958 film directed by William Wyler",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c9d8288de9",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "hookHeadline": "ZELENSKIY SET TO MEET 'TRUMP WHISPERER' STUBB IN FINLAND",
+      "viralTitle": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland #shorts",
+      "summary": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "sourceName": "Awani International",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbk5IWmJzTmJfZnVBU29PMFpmdmRRMGVmSzU3U1N0ekl1cURTNnZ0ZDJKWFNzOWJQYVBQdUhUNmFTS0hCb2o0QTFGWWNnVGpxVloxMVJWM3hFakh6WHFnQlIzcXlaUkN0emhoMDhvUWVZRHBBR3ZzLTZabVE2Zk1MdEtYeE1wNEtrN3VUWE9qV2NTenh4QnlITFVSWlBUZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:03:17 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.154Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Zelenskiy",
+        "#Trump",
+        "#Stubb",
+        "#fyp"
+      ],
+      "youtubeDescription": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland\n\nReported via Awani International.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Zelenskiy #Trump #Stubb #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland.",
+          "speakerName": "",
+          "speakerRole": "Awani International",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bccb211da6",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Rice signs new Arsenal contract until 2031",
+      "hookHeadline": "RICE SIGNS NEW ARSENAL CONTRACT UNTIL 2031",
+      "viralTitle": "Rice signs new Arsenal contract until 2031 #shorts",
+      "summary": "Declan Rice has signed a new long-term contract at Arsenal.",
+      "sourceName": "Sky News Sports",
+      "sourceUrl": "https://news.sky.com/story/declan-rice-contract-arsenal-midfielder-extends-deal-at-premier-league-champions-until-2031-with-option-of-further-year-13519251",
+      "pubDate": "Tue, 08 Dec 2026 10:00:00 +0000",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.336Z",
+      "heroImageUrl": "https://e3.365dm.com/26/12/1920x1080/skysports-declan-rice-arsenal_7427659.jpg?20261208095054",
+      "subjects": [
+        {
+          "name": "Declan Rice",
+          "role": "English footballer (born 1999)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#DeclanRice",
+        "#Rice",
+        "#Arsenal",
+        "#fyp"
+      ],
+      "youtubeDescription": "Rice signs new Arsenal contract until 2031\n\nReported via Sky News Sports.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #DeclanRice #Rice #Arsenal #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Rice signs new Arsenal contract until 2031.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Declan Rice has signed a new long-term contract at Arsenal.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b377ebb253",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "How Arsenal's 'total player' Rice became £105m bargain",
+      "hookHeadline": "HOW ARSENAL'S 'TOTAL PLAYER' RICE BECAME £105M BARGAIN",
+      "viralTitle": "How Arsenal's 'total player' Rice became £105m bargain #shorts",
+      "summary": "Arsenal's Kroenke family owners tend not to get involved in transfer dealings. But when it came to Declan Rice, and the prospect of spending £100m on a player for the first time, they needed to be sure that it was a sensible investment.",
+      "sourceName": "Sky News Sports",
+      "sourceUrl": "https://news.sky.com/story/declan-rice-arsenals-total-player-and-105m-bargain-can-unlock-more-levels-after-agreeing-new-contract-13596475",
+      "pubDate": "Tue, 08 Dec 2026 10:00:00 +0000",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.500Z",
+      "heroImageUrl": "https://e3.365dm.com/26/10/1920x1080/skysports-premier-league-arsenal_7371338.jpg?20261008143645",
+      "subjects": [
+        {
+          "name": "Declan Rice",
+          "role": "English footballer (born 1999)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#DeclanRice",
+        "#Arsenal",
+        "#Rice",
+        "#fyp"
+      ],
+      "youtubeDescription": "How Arsenal's 'total player' Rice became £105m bargain\n\nReported via Sky News Sports.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #DeclanRice #Arsenal #Rice #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "How Arsenal's 'total player' Rice became £105m bargain.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Arsenal's Kroenke family owners tend not to get involved in transfer dealings. But when it came to Declan Rice, and the prospect of spending £100m on a player for the first time, they n",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9788b3ec71",
+      "category": "tech",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Seven key questions about the UK's social media ban for under-16s",
+      "hookHeadline": "SEVEN KEY QUESTIONS ABOUT THE UK'S SOCIAL MEDIA BAN FOR ",
+      "viralTitle": "Seven key questions about the UK's social media ban for under-16s #shorts",
+      "summary": "When will the social media ban come in, what's included, how will age checks work and other questions answered.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:59:39 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.156Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a5d6/live/3be4a290-f249-11f1-9dd6-fbf6818d6ef3.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Seven",
+        "#fyp"
+      ],
+      "youtubeDescription": "Seven key questions about the UK's social media ban for under-16s\n\nReported via BBC Technology.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Seven #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Seven key questions about the UK's social media ban for under-16s.",
+          "speakerName": "",
+          "speakerRole": "BBC Technology",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5cfc372968",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "NewJeans to return as duo after bruising battle with record label",
+      "hookHeadline": "NEWJEANS TO RETURN AS DUO AFTER BRUISING BATTLE WITH REC",
+      "viralTitle": "NewJeans to return as duo after bruising battle with record label #shorts",
+      "summary": "Only two of the original five members will release a new album as NewJeans, the record label Ador said.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmq5vpdw4ne9o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:07:06 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.152Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a0bd/live/3b3ae710-f2e3-11f1-9540-23dedee026a3.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#fyp"
+      ],
+      "youtubeDescription": "NewJeans to return as duo after bruising battle with record label\n\nReported via BBC Entertainment.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "NewJeans to return as duo after bruising battle with record label.",
+          "speakerName": "",
+          "speakerRole": "BBC Entertainment",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Only two of the original five members will release a new album as NewJeans, the record label Ador said.",
+          "speakerName": "",
+          "speakerRole": "BBC Entertainment",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b33327c6eb",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Watch: Rangers go top by beating Hibs amid controversy",
+      "hookHeadline": "RANGERS GO TOP AFTER CONTROVERSIAL WIN",
+      "viralTitle": "Rangers Go Top With Controversial 2-1 Win Over Hibs! #shorts",
+      "summary": "Rangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/videos/c6gm3pg2n80ro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:04:50 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:16:27.175Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/138e/live/5bc25ba0-f2e6-11f1-99a1-253766e7ad8b.jpg",
+      "subjects": [
+        {
+          "name": "Scottish Premiership",
+          "canonicalTitle": "Scottish Premiership",
+          "role": "Scottish association football league",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ScottishPremiership",
+        "#Rangers",
+        "#Hibs",
+        "#Football",
+        "#Soccer",
+        "#Scotland",
+        "#Sports",
+        "#MatchHighlights",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Scottish Premiership",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ScottishPremiership",
+        "Rangers",
+        "Hibs",
+        "fyp",
+        "Football",
+        "Soccer",
+        "Scotland"
+      ],
+      "youtubeDescription": "Watch: Rangers go top by beating Hibs amid controversy\nRangers claimed a controversial 2-1 away victory against Hibernian to move back to the top of the Scottish Premiership.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#ScottishPremiership #Rangers #Hibs #Football #Soccer #Scotland #Sports #MatchHighlights #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Scottish Premiership match highlights",
+        "Rangers vs Hibernian football match",
+        "Scottish football league action",
+        "Scottish Premiership interview speech news",
+        "Watch Rangers top beating Hibs news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Rangers jumped back to the top of the Scottish Premiership following a two-one victory.",
+          "layout": "full",
+          "videoQuery": "Scottish Premiership match highlights",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Match action footage from the Scottish Premiership game.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The crucial win came away from home against Hibernian amidst significant match controversy.",
+          "layout": "full",
+          "videoQuery": "Rangers vs Hibernian football match",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Players on the pitch during the tense match.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans can watch full highlights and expert analysis of the fixture on Sportscene.",
+          "layout": "full",
+          "videoQuery": "Scottish football league action",
+          "speakerName": "BBC Sport",
+          "speakerRole": "News Broadcaster",
+          "subjects": [
+            {
+              "name": "Scottish Premiership",
+              "role": "Scottish association football league",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Scottish_Premiership_logo.svg/500px-Scottish_Premiership_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Sportscene broadcast graphic and analysis setup.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2cf797d98d",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Mother of Henry Nowak's killer set for early prison release",
+      "hookHeadline": "MOTHER OF KILLER SET FOR EARLY RELEASE & DEPORTATION",
+      "viralTitle": "Henry Nowak killer's mother Kiran Kaur set for early release & deportation #shorts",
+      "summary": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:00:08 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:23:34.860Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
+      "subjects": [
+        {
+          "name": "Henry Nowak",
+          "canonicalTitle": "Murder of Henry Nowak",
+          "role": "2025 murder in Southampton, England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#breakingnews",
+        "#uknews",
+        "#bbcnews",
+        "#politics",
+        "#crime",
+        "#southampton",
+        "#henrynowak",
+        "#kirankaur",
+        "#deportation",
+        "#prisonrelease",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Henry Nowak",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "HenryNowak",
+        "Mother",
+        "fyp",
+        "news",
+        "uknews",
+        "bbcnews",
+        "crime",
+        "southampton"
+      ],
+      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nKiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces immediate deportation by the UK government.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#breakingnews #uknews #bbcnews #politics #crime #southampton #henrynowak #kirankaur #deportation #prisonrelease #shorts #viral",
+      "videoQueries": [
+        "Kiran Kaur early prison release",
+        "Kiran Kaur UK government deportation",
+        "Henry Nowak Southampton murder case",
+        "Kiran Kaur early prison release BBC",
+        "Henry Nowak Southampton murder 2025",
+        "Kiran Kaur UK deportation case"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release.",
+          "layout": "full",
+          "videoQuery": "Kiran Kaur early prison release",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic broadcast graphics displaying text headline about Kiran Kaur early prison release.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Following her release, the UK government plans to deport Kiran Kaur, BBC reports confirm.",
+          "layout": "full",
+          "videoQuery": "Kiran Kaur UK government deportation",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen show of government building exterior and news anchor reviewing BBC reports.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The case follows the 2025 murder of Henry Nowak in Southampton, England.",
+          "layout": "full",
+          "videoQuery": "Henry Nowak Southampton murder case",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphics featuring map of Southampton, England and references to the 2025 Henry Nowak murder case.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_471e1f8192",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
+      "hookHeadline": "GAME SHUTS DOWN 35 DAYS AFTER LAUNCH",
+      "viralTitle": "Ex-Blizzard Dev's $80M Battle Royale Shuts Down After 35 Days #shorts",
+      "summary": "An isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:07:49.089Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Ex-Blizzard Veteran",
+          "canonicalTitle": "Blizzard North",
+          "role": "American video game developer",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Game Will Shut",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/All_shut_up_-_geograph.org.uk_-_1220136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Gaming",
+        "#Blizzard",
+        "#BattleRoyale",
+        "#GamingNews",
+        "#TechNews",
+        "#VideoGames",
+        "#GameDev",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Ex-Blizzard Veteran",
+        "Game Will Shut",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "ExBlizzardVeteran",
+        "GameWillShut",
+        "BlizzardVeteran",
+        "IsometricBattle",
+        "Gaming",
+        "Blizzard"
+      ],
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Gaming #Blizzard #BattleRoyale #GamingNews #TechNews #VideoGames #GameDev #QAB #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Ex Blizzard veteran battle royale game",
+        "Ex Blizzard veteran battle royale launch",
+        "Ex Blizzard veteran game eighty million",
+        "Isometric battle royale launch failure",
+        "Video game developer eighty million funding",
+        "Blizzard developer battle royale game"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "An isometric battle royale game created by an ex-Blizzard veteran is officially shutting down.",
+          "layout": "full",
+          "videoQuery": "Ex Blizzard veteran battle royale game",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast news studio graphic showing battle royale gaming art and Blizzard logo backdrop",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The title is closing permanently just thirty-five days after its initial public launch.",
+          "layout": "full",
+          "videoQuery": "Ex Blizzard veteran battle royale launch",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic digital calendar graphic highlighting thirty-five days with warning graphics",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Developers spent six full years making the game after raising eighty million dollars.",
+          "layout": "full",
+          "videoQuery": "Ex Blizzard veteran game eighty million",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Presenter",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact financial motion graphic displaying 80 million dollars and 6 years timeline",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3428fdab94",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Seth Rollins & Mystery Partner vs. The 946",
+      "hookHeadline": "SETH ROLLINS & MYSTERY PARTNER VS. THE 946",
+      "viralTitle": "Seth Rollins & Mystery Partner vs. The 946 #shorts",
+      "summary": "Seth Rollins & Mystery Partner vs. The 946",
+      "sourceName": "WWE",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdHFFTVpjVUxZblhXUzAydUZkMEgtQnY2aGp1M2lYTExXTlhjWWd1clFPdDlaMV9JRTk5OV9rVFh3b05TWE44VldaY2l4a21rZWNxdzdwS0hUd1lqcnFabE5RVmhvR3hqSTJJNVRjOXcwRkNZVGdfYTV6V2hCcVRQazh2V3dHVWFTZUxsLTJB?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 05:01:01 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.451Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Seth Rollins",
+          "role": "American professional wrestler (born 1986)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Mystery Partner",
+          "role": "1995 World Wrestling Federation pay-per-view",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/34/WrestleManiaXI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#SethRollins",
+        "#MysteryPartner",
+        "#Seth",
+        "#Rollins"
+      ],
+      "youtubeDescription": "Seth Rollins & Mystery Partner vs. The 946\n\nReported via WWE.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #SethRollins #MysteryPartner #Seth #Rollins",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Seth Rollins & Mystery Partner vs. The 946.",
+          "speakerName": "Seth Rollins",
+          "speakerRole": "American professional wrestler (born 1986)",
+          "subjects": [
+            {
+              "name": "Seth Rollins",
+              "role": "American professional wrestler (born 1986)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Seth_Rollins%2C_WrestleMania_XL_2.jpg/330px-Seth_Rollins%2C_WrestleMania_XL_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1487,6 +2311,261 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7f018a8c7c",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
+      "hookHeadline": "GTA VI ALBUM TRACKLIST DROPS",
+      "viralTitle": "GTA 6 Album Tracklist Leaks Are Actually Wild #shorts",
+      "summary": "The full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:24:26.198Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Grand Theft Auto",
+          "canonicalTitle": "Grand Theft Auto",
+          "role": "Video game series",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Full Tracklist",
+          "canonicalTitle": "This City Is Ours",
+          "role": "British television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#GamingNews",
+        "#GTA",
+        "#NewMusic",
+        "#GamingCommunity",
+        "#Pubity",
+        "#Complex",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Grand Theft Auto",
+        "Full Tracklist",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "GrandTheftAuto",
+        "FullTracklist",
+        "GrandTheft",
+        "Auto",
+        "GTA6",
+        "GamingNews"
+      ],
+      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\nThe full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #GTA #NewMusic #GamingCommunity #Pubity #Complex #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Grand Theft Auto video game series",
+        "Full Tracklist television series",
+        "Grand Theft Auto game trailer gameplay",
+        "Grand Theft Auto interview speech news",
+        "Grand Theft Auto GTA The news clip",
+        "Full Tracklist news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto has officially revealed the full tracklist for its upcoming GTA VI album project.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto video game series",
+          "speakerName": "Desk",
+          "speakerRole": "Culture Anchor",
+          "subjects": [
+            {
+              "name": "Grand Theft Auto",
+              "role": "Video game series",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic typography showing Grand Theft Auto VI album reveal text against a dark gaming background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive song lineup arrives straight from the British television series Full Tracklist rollout.",
+          "layout": "full",
+          "videoQuery": "Full Tracklist television series",
+          "speakerName": "Desk",
+          "speakerRole": "Culture Anchor",
+          "subjects": [
+            {
+              "name": "Full Tracklist",
+              "role": "British television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Sleek split screen showing music production graphics and television broadcast visuals.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b1957b15b",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Playboi Carti - Ahh Yea | MP3 Download",
+      "hookHeadline": "PLAYBOI CARTI DROPS AHH YEA TRACK",
+      "viralTitle": "Playboi Carti releases new track Ahh Yea #shorts",
+      "summary": "American rapper Playboi Carti has released his new track Ahh Yea in MP3 download format via Voxtrendy.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XZUlhZzF0a3o1WnpZZWs2TEdzT0x0NER3cXAxRVVxNlFiZ3ZaQWkxX19jZ2dyZVQ0Vjc4VjMwU2JlY2FvcW1NOFJaSHJGWXVVTGw5Vk1zUFpHVXVZTFdnME00OEFwaVJ4dHc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:13:17.001Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Playboi Carti",
+          "canonicalTitle": "Playboi Carti",
+          "role": "American rapper (born 1990s)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "MP3 Download",
+          "canonicalTitle": "MP3",
+          "role": "Digital audio format",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#PlayboiCarti",
+        "#AhhYea",
+        "#HipHop",
+        "#RapNews",
+        "#NewMusic",
+        "#Carti",
+        "#Rap",
+        "#MusicNews",
+        "#Voxtrendy",
+        "#MP3Download",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Playboi Carti",
+        "MP3 Download",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "PlayboiCarti",
+        "MP3Download",
+        "Download",
+        "fyp",
+        "AhhYea",
+        "HipHop"
+      ],
+      "youtubeDescription": "Playboi Carti - Ahh Yea | MP3 Download\nAmerican rapper Playboi Carti has released his new track Ahh Yea in MP3 download format via Voxtrendy.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#PlayboiCarti #AhhYea #HipHop #RapNews #NewMusic #Carti #Rap #MusicNews #Voxtrendy #MP3Download #shorts #viral",
+      "videoQueries": [
+        "Playboi Carti Ahh Yea music release",
+        "Playboi Carti performing live on stage",
+        "Playboi Carti candid backstage studio video",
+        "Playboi Carti live concert performance",
+        "Playboi Carti Ahh Yea audio track",
+        "Playboi Carti music video clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Playboi Carti is officially back in headlines with his new track titled Ahh Yea.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti Ahh Yea music release",
+          "speakerName": "Narrator",
+          "speakerRole": "Gen Z Culture Reporter",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic cut of Playboi Carti performing under dark moody concert lighting with neon visuals.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The release is available via Voxtrendy in standard digital MP3 download audio format.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti performing live on stage",
+          "speakerName": "Narrator",
+          "speakerRole": "Gen Z Culture Reporter",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "MP3 Download",
+              "role": "Digital audio format",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Clean graphic split-screen displaying audio waveform graphics alongside Playboi Carti stage footage.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The American rapper keeps listeners locked in as fans stream the fresh audio release online.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti candid backstage studio video",
+          "speakerName": "Narrator",
+          "speakerRole": "Gen Z Culture Reporter",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced camera movement showing fans at a music festival reacting to hip hop music.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -3831,540 +4910,6 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1048a3bee6",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.",
-      "hookHeadline": "COSTCO STOCK FORECAST 2027",
-      "viralTitle": "Costco Stock Price Target For December 2027 Revealed #shorts",
-      "summary": "Yahoo Finance reports on Costco stock predictions for December 2027 and why the share price target is not the full story.",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/costco-stock-could-reach-price-210502632.html",
-      "pubDate": "Tue, 8 Dec 2026 00:50:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T09:04:38.014Z",
-      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR4Cr2Ei28JRYTeBXGIGYxgxjeEzyP2yd1mt9f2bME2CMWwuZGXOupC6WpXOTY",
-      "subjects": [
-        {
-          "name": "Costco Stock Could",
-          "canonicalTitle": "Costco",
-          "role": "American multinational warehouse club chain",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Whole Story",
-          "canonicalTitle": "The Whole Story",
-          "role": "1986 compilation album by Kate Bush",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9c/Kate_Bush_-_The_Whole_Story.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Costco",
-        "#StockMarket",
-        "#Finance",
-        "#YahooFinance",
-        "#Investing",
-        "#Stocks",
-        "#MarketNews",
-        "#CostcoStock",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Costco Stock Could",
-        "Whole Story",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "CostcoStockCould",
-        "WholeStory",
-        "CostcoStock",
-        "CouldReach",
-        "Costco",
-        "StockMarket"
-      ],
-      "youtubeDescription": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.\nYahoo Finance reports on Costco stock predictions for December 2027 and why the share price target is not the full story.\nReported via Yahoo Finance.\nFollow @qabid1 for fast daily world news.\n#Costco #StockMarket #Finance #YahooFinance #Investing #Stocks #MarketNews #CostcoStock #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Costco store exterior branding sign",
-        "Costco warehouse stock market analysis report",
-        "Costco wholesale shoppers inside store checkout",
-        "Costco wholesale store exterior",
-        "Costco stock market trading floor",
-        "Costco shoppers inside warehouse"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Yahoo Finance reports Costco stock could reach a significant price target by December 2027.",
-          "layout": "full",
-          "videoQuery": "Costco store exterior branding sign",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
-          "subjects": [
-            {
-              "name": "Costco Stock Could",
-              "role": "American multinational warehouse club chain",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Broadcast shot of a Costco warehouse store entrance with stock ticker graphics overlaid.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Financial analysts emphasize that this projected price forecast does not reveal the whole story.",
-          "layout": "full",
-          "videoQuery": "Costco warehouse stock market analysis report",
-          "speakerName": "Financial Analyst",
-          "speakerRole": "Market Commentator",
-          "subjects": [
-            {
-              "name": "Whole Story",
-              "role": "1986 compilation album by Kate Bush",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9c/Kate_Bush_-_The_Whole_Story.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split-screen featuring financial charts alongside footage of busy aisles inside a Costco warehouse.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Investors are examining Costco's retail growth to determine its actual long-term valuation trajectory.",
-          "layout": "full",
-          "videoQuery": "Costco wholesale shoppers inside store checkout",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
-          "subjects": [
-            {
-              "name": "Costco Stock Could",
-              "role": "American multinational warehouse club chain",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Footage of active checkout lanes at a Costco store with analytical stock market data overlays.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a5940d9d89",
-      "category": "sports",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
-      "hookHeadline": "JEFF BEZOS GROUP BUYS 38% OF LIVERPOOL",
-      "viralTitle": "Jeff Bezos Consortium Buys 38% of Liverpool! #shorts",
-      "summary": "Liverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.",
-      "sourceName": "ESPN",
-      "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
-      "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T09:05:42.860Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
-      "subjects": [
-        {
-          "name": "Jeff Bezos-backed",
-          "canonicalTitle": "Jeff Bezos",
-          "role": "American businessman (born 1964)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Liverpool",
-        "#LiverpoolFC",
-        "#JeffBezos",
-        "#PremierLeague",
-        "#FootballNews",
-        "#Soccer",
-        "#ESPN",
-        "#LFC",
-        "#SportsNews",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Jeff Bezos-backed",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "JeffBezosBacked",
-        "Liverpool",
-        "JeffBezos",
-        "fyp",
-        "LiverpoolFC",
-        "PremierLeague",
-        "FootballNews"
-      ],
-      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #LiverpoolFC #JeffBezos #PremierLeague #FootballNews #Soccer #ESPN #LFC #SportsNews #shorts #viral #trending",
-      "videoQueries": [
-        "Jeff Bezos Liverpool FC club announcement",
-        "Jeff Bezos consortium Liverpool stake deal",
-        "Jeff Bezos American businessman sports interview",
-        "Jeff Bezos Liverpool FC stake purchase",
-        "Liverpool FC stadium announcement Jeff Bezos",
-        "Jeff Bezos consortium buying Liverpool 38 percent"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Liverpool Football Club have confirmed a consortium backed by Jeff Bezos will buy into the team.",
-          "layout": "full",
-          "videoQuery": "Jeff Bezos Liverpool FC club announcement",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-impact broadcast graphics displaying Liverpool FC logo alongside Jeff Bezos headline visual.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Under the newly announced deal, the consortium is acquiring a thirty-eight percent stake in the club.",
-          "layout": "full",
-          "videoQuery": "Jeff Bezos consortium Liverpool stake deal",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showcasing Anfield stadium exterior and financial percentage graphics.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "American businessman Jeff Bezos backs the investor group behind this major sports acquisition reported by ESPN.",
-          "layout": "full",
-          "videoQuery": "Jeff Bezos American businessman sports interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jeff Bezos-backed",
-              "role": "American businessman (born 1964)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Full-screen graphic highlighting Jeff Bezos portrait with ESPN source tag overlay.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_471e1f8192",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
-      "hookHeadline": "GAME SHUTS DOWN 35 DAYS AFTER LAUNCH",
-      "viralTitle": "Ex-Blizzard Dev's $80M Battle Royale Shuts Down After 35 Days #shorts",
-      "summary": "An isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:07:49.089Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Ex-Blizzard Veteran",
-          "canonicalTitle": "Blizzard North",
-          "role": "American video game developer",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Game Will Shut",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/All_shut_up_-_geograph.org.uk_-_1220136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Gaming",
-        "#Blizzard",
-        "#BattleRoyale",
-        "#GamingNews",
-        "#TechNews",
-        "#VideoGames",
-        "#GameDev",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Ex-Blizzard Veteran",
-        "Game Will Shut",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "ExBlizzardVeteran",
-        "GameWillShut",
-        "BlizzardVeteran",
-        "IsometricBattle",
-        "Gaming",
-        "Blizzard"
-      ],
-      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game created by an ex-Blizzard veteran is shutting down just 35 days after launch following six years of development and $80 million in funding.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#Gaming #Blizzard #BattleRoyale #GamingNews #TechNews #VideoGames #GameDev #QAB #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Ex Blizzard veteran battle royale game",
-        "Ex Blizzard veteran battle royale launch",
-        "Ex Blizzard veteran game eighty million",
-        "Isometric battle royale launch failure",
-        "Video game developer eighty million funding",
-        "Blizzard developer battle royale game"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "An isometric battle royale game created by an ex-Blizzard veteran is officially shutting down.",
-          "layout": "full",
-          "videoQuery": "Ex Blizzard veteran battle royale game",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
-          "subjects": [
-            {
-              "name": "Ex-Blizzard Veteran",
-              "role": "American video game developer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Broadcast news studio graphic showing battle royale gaming art and Blizzard logo backdrop",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The title is closing permanently just thirty-five days after its initial public launch.",
-          "layout": "full",
-          "videoQuery": "Ex Blizzard veteran battle royale launch",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
-          "subjects": [
-            {
-              "name": "Ex-Blizzard Veteran",
-              "role": "American video game developer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dramatic digital calendar graphic highlighting thirty-five days with warning graphics",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Developers spent six full years making the game after raising eighty million dollars.",
-          "layout": "full",
-          "videoQuery": "Ex Blizzard veteran game eighty million",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
-          "subjects": [
-            {
-              "name": "Ex-Blizzard Veteran",
-              "role": "American video game developer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-impact financial motion graphic displaying 80 million dollars and 6 years timeline",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7b1957b15b",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Playboi Carti - Ahh Yea | MP3 Download",
-      "hookHeadline": "PLAYBOI CARTI DROPS AHH YEA TRACK",
-      "viralTitle": "Playboi Carti releases new track Ahh Yea #shorts",
-      "summary": "American rapper Playboi Carti has released his new track Ahh Yea in MP3 download format via Voxtrendy.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XZUlhZzF0a3o1WnpZZWs2TEdzT0x0NER3cXAxRVVxNlFiZ3ZaQWkxX19jZ2dyZVQ0Vjc4VjMwU2JlY2FvcW1NOFJaSHJGWXVVTGw5Vk1zUFpHVXVZTFdnME00OEFwaVJ4dHc?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:13:17.001Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Playboi Carti",
-          "canonicalTitle": "Playboi Carti",
-          "role": "American rapper (born 1990s)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "MP3 Download",
-          "canonicalTitle": "MP3",
-          "role": "Digital audio format",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#PlayboiCarti",
-        "#AhhYea",
-        "#HipHop",
-        "#RapNews",
-        "#NewMusic",
-        "#Carti",
-        "#Rap",
-        "#MusicNews",
-        "#Voxtrendy",
-        "#MP3Download",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Playboi Carti",
-        "MP3 Download",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "PlayboiCarti",
-        "MP3Download",
-        "Download",
-        "fyp",
-        "AhhYea",
-        "HipHop"
-      ],
-      "youtubeDescription": "Playboi Carti - Ahh Yea | MP3 Download\nAmerican rapper Playboi Carti has released his new track Ahh Yea in MP3 download format via Voxtrendy.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#PlayboiCarti #AhhYea #HipHop #RapNews #NewMusic #Carti #Rap #MusicNews #Voxtrendy #MP3Download #shorts #viral",
-      "videoQueries": [
-        "Playboi Carti Ahh Yea music release",
-        "Playboi Carti performing live on stage",
-        "Playboi Carti candid backstage studio video",
-        "Playboi Carti live concert performance",
-        "Playboi Carti Ahh Yea audio track",
-        "Playboi Carti music video clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Playboi Carti is officially back in headlines with his new track titled Ahh Yea.",
-          "layout": "full",
-          "videoQuery": "Playboi Carti Ahh Yea music release",
-          "speakerName": "Narrator",
-          "speakerRole": "Gen Z Culture Reporter",
-          "subjects": [
-            {
-              "name": "Playboi Carti",
-              "role": "American rapper (born 1990s)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic cut of Playboi Carti performing under dark moody concert lighting with neon visuals.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The release is available via Voxtrendy in standard digital MP3 download audio format.",
-          "layout": "full",
-          "videoQuery": "Playboi Carti performing live on stage",
-          "speakerName": "Narrator",
-          "speakerRole": "Gen Z Culture Reporter",
-          "subjects": [
-            {
-              "name": "Playboi Carti",
-              "role": "American rapper (born 1990s)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "MP3 Download",
-              "role": "Digital audio format",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Clean graphic split-screen displaying audio waveform graphics alongside Playboi Carti stage footage.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The American rapper keeps listeners locked in as fans stream the fresh audio release online.",
-          "layout": "full",
-          "videoQuery": "Playboi Carti candid backstage studio video",
-          "speakerName": "Narrator",
-          "speakerRole": "Gen Z Culture Reporter",
-          "subjects": [
-            {
-              "name": "Playboi Carti",
-              "role": "American rapper (born 1990s)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced camera movement showing fans at a music festival reacting to hip hop music.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     }
