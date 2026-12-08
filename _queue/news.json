@@ -1,134 +1,22 @@
 {
-  "updatedAt": "2026-12-08T12:09:01.048Z",
+  "updatedAt": "2026-12-08T12:10:00.283Z",
   "stories": [
-    {
-      "id": "wn_1677a06307",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
-      "hookHeadline": "JUN MAEDA ANIME RANKED",
-      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
-      "summary": "FandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.",
-      "sourceName": "FandomWire",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T12:08:34.373Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "All Time",
-          "canonicalTitle": "The Greatest of All Time",
-          "role": "2024 Indian film by Venkat Prabhu",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JunMaeda",
-        "#Clannad",
-        "#Charlotte",
-        "#Anime",
-        "#FandomWire",
-        "#AnimeRankings",
-        "#Top6",
-        "#Otaku",
-        "#Animation",
-        "#AnimeNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "All Time",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "AllTime",
-        "FromClannad",
-        "Charlotte",
-        "Greatest",
-        "JunMaeda",
-        "Clannad",
-        "Anime"
-      ],
-      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Charlotte #Anime #FandomWire #AnimeRankings #Top6 #Otaku #Animation #AnimeNews #shorts #viral",
-      "videoQueries": [
-        "FandomWire anime feature",
-        "Clannad anime scene",
-        "Jun Maeda anime ranking interview",
-        "Charlotte anime scene",
-        "All Time interview speech news",
-        "From Clannad Charlotte Greatest Jun news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "FandomWire reveals the six greatest Jun Maeda anime of all time in a new ranking list.",
-          "layout": "full",
-          "videoQuery": "FandomWire anime feature",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Display the FandomWire article headline on screen with dynamic text animation.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The definitive countdown spans iconic emotional titles starting from Clannad all the way to Charlotte.",
-          "layout": "full",
-          "videoQuery": "Clannad anime scene",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Show high-energy clips from Clannad and Charlotte side by side.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
     {
       "id": "wn_a39d8eadf6",
       "category": "sports",
       "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
-      "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
-      "viralTitle": "Jeremiah Smith Slated As Ultimate NFL Draft Prospect #shorts",
-      "summary": "Ohio State star Jeremiah Smith is hailed as the best NFL draft prospect with zero hesitation.",
+      "hookHeadline": "SKULL SESSION: JEREMIAH SMITH IS THE BEST NFL DRAFT PROS",
+      "viralTitle": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation #shorts",
+      "summary": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
       "sourceName": "Eleven Warriors",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Good Tuesday",
-      "createdAt": "2026-12-08T12:08:38.376Z",
+      "createdAt": "2026-12-08T12:06:02.704Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -151,18 +39,18 @@
         }
       ],
       "hashtags": [
-        "#JeremiahSmith",
-        "#NFLDraft",
-        "#CollegeFootball",
-        "#OhioState",
-        "#SportsNews",
-        "#FootballProspect",
-        "#BigTen",
-        "#Gridiron",
-        "#SportsShorts",
-        "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#SkullSession",
+        "#JeremiahSmith",
+        "#BestNFLDraft",
+        "#Best"
       ],
       "youtubeTags": [
         "shorts",
@@ -183,57 +71,35 @@
         "SkullSession",
         "JeremiahSmith",
         "BestNFLDraft",
-        "Best",
-        "NFLDraft"
+        "Best"
       ],
-      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nOhio State star Jeremiah Smith is hailed as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #OhioState #SportsNews #FootballProspect #BigTen #Gridiron #SportsShorts #QAB #shorts #viral",
+      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\n\nReported via Eleven Warriors.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #SkullSession #JeremiahSmith #BestNFLDraft #Best",
       "videoQueries": [
-        "Jeremiah Smith football highlights",
-        "Ryan Day Nantucket trip",
-        "Ohio State football practice",
-        "NFL draft prospect interview",
         "Skull Session interview speech news",
-        "Skull Session Jeremiah Smith the news clip"
+        "Skull Session Jeremiah Smith the news clip",
+        "Jeremiah Smith news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Jeremiah Smith is named the absolute best NFL draft prospect with zero hesitation.",
+          "text": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better.",
           "layout": "full",
-          "videoQuery": "Jeremiah Smith football highlights",
           "speakerName": "Skull Session",
-          "speakerRole": "News Analyst",
+          "speakerRole": "1975 studio album by Oliver Nelson",
           "subjects": [
             {
-              "name": "Jeremiah Smith",
-              "role": "American football player (born 2005)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Skull Session",
+              "role": "1975 studio album by Oliver Nelson",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic action shots of Jeremiah Smith making athletic catches on the football field.",
+          "videoQuery": "Skull Session news footage",
+          "visualPrompt": "News broadcast footage for Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
           "transition": "none",
           "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Meanwhile, Ohio State coach Ryan Day recently makes a notable trip out to Nantucket.",
-          "layout": "full",
-          "videoQuery": "Ryan Day Nantucket trip",
-          "speakerName": "Skull Session",
-          "speakerRole": "News Analyst",
-          "subjects": [
-            {
-              "name": "Jeremiah Smith",
-              "role": "American football player (born 2005)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Scenic coastal footage of Nantucket alongside photos of football coach Ryan Day.",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -243,16 +109,16 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "PvE is returning to Topside: Ceasefire map condition",
-      "hookHeadline": "PVE RETURNS TO TOPSIDE: THE CEASEFIRE MAP CONDITION",
-      "viralTitle": "PvE Is Back: ARC Raiders Topside Ceasefire Revealed #shorts",
-      "summary": "ARC Raiders confirms the return of PvE gameplay to the Topside map under new ceasefire conditions.",
+      "hookHeadline": "PVE RETURNS TO TOPSIDE",
+      "viralTitle": "PvE IS BACK IN ARC RAIDERS! #shorts",
+      "summary": "PvE is returning to Topside through a Ceasefire map condition in ARC Raiders.",
       "sourceName": "ARC Raiders",
       "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
       "pubDate": "Tue, 8 Dec 2026 03:50:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:08:54.531Z",
+      "createdAt": "2026-12-08T12:06:05.087Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
       "subjects": [],
       "hashtags": [
@@ -260,14 +126,14 @@
         "#PvE",
         "#Topside",
         "#GamingNews",
-        "#EmbarkStudios",
-        "#GamingCommunity",
         "#VideoGames",
-        "#NewUpdate",
-        "#ShooterGames",
-        "#GamingUpdate",
+        "#Ceasefire",
+        "#GameUpdate",
+        "#QAB",
+        "#News",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -288,162 +154,39 @@
         "ARCRaiders",
         "PvE",
         "GamingNews",
-        "EmbarkStudios",
-        "GamingCommunity"
+        "VideoGames",
+        "GameUpdate"
       ],
-      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nARC Raiders confirms the return of PvE gameplay to the Topside map under new ceasefire conditions.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #PvE #Topside #GamingNews #EmbarkStudios #GamingCommunity #VideoGames #NewUpdate #ShooterGames #GamingUpdate #shorts #viral",
+      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is returning to Topside through a Ceasefire map condition in ARC Raiders.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #PvE #Topside #GamingNews #VideoGames #Ceasefire #GameUpdate #QAB #News #shorts #viral #trending",
       "videoQueries": [
         "ARC Raiders Topside gameplay footage",
-        "ARC Raiders ceasefire game mechanics",
-        "ARC Raiders player movement mechanics",
-        "ARC Raiders Topside gameplay",
-        "Embark Studios game development update",
-        "ARC Raiders PvE mode announcement"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "ARC Raiders is bringing PvE gameplay back to the Topside map for all players.",
-          "layout": "full",
-          "videoQuery": "ARC Raiders Topside gameplay footage",
-          "speakerName": "Developer",
-          "speakerRole": "Embark Studios",
-          "subjects": [],
-          "visualPrompt": "Fast-paced montage of combat encounters in the Topside map setting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The return features a specific ceasefire condition requiring strategic movement across the map zones.",
-          "layout": "full",
-          "videoQuery": "ARC Raiders ceasefire game mechanics",
-          "speakerName": "Developer",
-          "speakerRole": "Embark Studios",
-          "subjects": [],
-          "visualPrompt": "HUD overlay showing the new ceasefire map conditions and tactical markers.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Players must navigate these hostile environments while adhering to the new server-wide truce rules.",
-          "layout": "full",
-          "videoQuery": "ARC Raiders player movement mechanics",
-          "speakerName": "Developer",
-          "speakerRole": "Embark Studios",
-          "subjects": [],
-          "visualPrompt": "Cinematic shot of players navigating through ruins under the ceasefire status.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_471e1f8192",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
-      "hookHeadline": "EX-BLIZZARD VETERAN'S GAME SHUTS DOWN 35 DAYS AFTER LAUNCH",
-      "viralTitle": "$80 Million Battle Royale Shuts Down After 35 Days #shorts",
-      "summary": "An isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch following $80 million raised and six years in development.",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:08:57.170Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Game Will Shut",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#gaming",
-        "#battleroyale",
-        "#blizzard",
-        "#videogames",
-        "#gamingnews",
-        "#tech",
-        "#news",
-        "#shorts",
-        "#qab",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Game Will Shut",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "GameWillShut",
-        "BlizzardVeteran",
-        "IsometricBattle",
-        "RoyaleGame",
-        "gaming",
-        "battleroyale",
-        "blizzard"
-      ],
-      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch following $80 million raised and six years in development.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #battleroyale #blizzard #videogames #gamingnews #tech #news #shorts #qab #viral #trending #technews",
-      "videoQueries": [
-        "Ex-Blizzard Veteran Game Shuts Down",
-        "Isometric Battle Royale Shutdown",
-        "Game Shut Down 35 Days After Launch",
-        "Game Will Shut interview speech news",
-        "Ex-Blizzard Veteran Isometric Battle Royale news clip"
+        "Ceasefire map condition ARC Raiders",
+        "ARC Raiders gameplay trailer",
+        "Topside map ARC Raiders",
+        "PvE returning Topside Ceasefire map news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "An isometric battle royale game by an ex-Blizzard veteran is shutting down just thirty-five days after launch.",
+          "text": "PvE is officially returning to Topside with a brand new Ceasefire map condition in ARC Raiders.",
           "layout": "full",
-          "videoQuery": "Ex-Blizzard Veteran Game Shuts Down",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Game Will Shut",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Breaking news graphic showing game shutdown announcement.",
+          "videoQuery": "ARC Raiders Topside gameplay footage",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [],
+          "visualPrompt": "Display ARC Raiders game title and Topside map overview.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The massive closure follows six years of development and a staggering eighty million dollars raised.",
+          "text": "Players can experience this new gameplay update featuring the Ceasefire map condition on Topside.",
           "layout": "full",
-          "videoQuery": "Isometric Battle Royale Shutdown",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Game Will Shut",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Data visualization showing $80 million raised over six years.",
+          "videoQuery": "Ceasefire map condition ARC Raiders",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Host",
+          "subjects": [],
+          "visualPrompt": "Show action gameplay footage highlighting the PvE mode.",
           "transition": "none",
           "sfx": "none"
         }
@@ -453,89 +196,137 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_7f018a8c7c",
-      "category": "genz",
+      "id": "wn_4d00b4344e",
+      "category": "tech",
       "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "hookHeadline": "GRAND THEFT AUTO (GTA) – VI: THE ALBUM (FULL TRACKLIST)",
-      "viralTitle": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist) #shorts",
-      "summary": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "newsStyle": "tabloid-brief",
+      "headline": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again",
+      "hookHeadline": "EA FLIP-FLOPS ON IRON MAN AI",
+      "viralTitle": "EA Flip-Flops On AI Use For Iron Man Game #shorts",
+      "summary": "EA stated its upcoming Iron Man game may have been made using AI, retracted the claim, and then stated it once again.",
+      "sourceName": "Aftermath",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxTkJnMmdzZHp2U2E1clc3anlFNHpBbmJhVjlldlFkV0V4cllFVy1IRkxlWl9nVEsxOFNtdmxkenVBSGNSLWJCVmRMbWd1c040dWpaQUdySmNZRVowa2o2eVdYRG1mQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 02:46:46 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:08:59.477Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "createdAt": "2026-12-08T12:09:55.701Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Grand Theft Auto",
-          "canonicalTitle": "Grand Theft Auto",
-          "role": "Video game series",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Iron Man Game",
+          "canonicalTitle": "Iron Man (video game)",
+          "role": "2008 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Have Been Created",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/A_shape_created_using_light_painting.jpg/1280px-A_shape_created_using_light_painting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
+        "#EA",
+        "#IronMan",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#Gaming",
+        "#TechNews",
+        "#Marvel",
+        "#VideoGames",
+        "#Tech",
+        "#Shorts",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#GrandTheftAuto",
-        "#GrandTheft",
-        "#Auto",
-        "#Album"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "gen z & hip-hop",
+        "tech & viral",
         "daily news",
         "qab",
-        "Grand Theft Auto",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "GrandTheftAuto",
-        "GrandTheft",
-        "Auto",
-        "Album"
+        "Iron Man Game",
+        "Have Been Created",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "IronManGame",
+        "HaveBeenCreated",
+        "Says",
+        "Iron",
+        "EA",
+        "IronMan"
       ],
-      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\n\nReported via Voxtrendy.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #GrandTheftAuto #GrandTheft #Auto #Album",
+      "youtubeDescription": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again\nEA stated its upcoming Iron Man game may have been made using AI, retracted the claim, and then stated it once again.\nReported via Aftermath.\nFollow @qabid1 for fast daily world news.\n#EA #IronMan #GamingNews #ArtificialIntelligence #Gaming #TechNews #Marvel #VideoGames #Tech #Shorts #shorts #viral",
       "videoQueries": [
-        "Grand Theft Auto interview speech news",
-        "Grand Theft Auto GTA The news clip"
+        "EA Iron Man video game AI statement",
+        "EA Iron Man game statement retraction",
+        "EA Iron Man AI reversal announcement",
+        "EA Iron Man video game announcement",
+        "EA artificial intelligence game development",
+        "Iron Man video game EA studio"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist).",
+          "id": 1,
+          "text": "Video game giant EA claimed its upcoming Iron Man game may have been created using artificial intelligence.",
           "layout": "full",
-          "speakerName": "Grand Theft Auto",
-          "speakerRole": "Video game series",
+          "videoQuery": "EA Iron Man video game AI statement",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Presenter",
           "subjects": [
             {
-              "name": "Grand Theft Auto",
-              "role": "Video game series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Iron Man Game",
+              "role": "2008 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "videoQuery": "Grand Theft Auto news footage",
-          "visualPrompt": "News broadcast footage for Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
+          "visualPrompt": "Bold high-tech broadcast graphic showing EA logo alongside futuristic Iron Man digital artwork.",
           "transition": "none",
           "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Shortly after making the claim, EA backtracked and retracted the statement regarding AI involvement entirely.",
+          "layout": "full",
+          "videoQuery": "EA Iron Man game statement retraction",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Have Been Created",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/A_shape_created_using_light_painting.jpg/1280px-A_shape_created_using_light_painting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "News ticker graphic detailing EA retracting statements about artificial intelligence in game development.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Following the initial retraction, EA reversed its position once again, re-stating AI involvement in development.",
+          "layout": "full",
+          "videoQuery": "EA Iron Man AI reversal announcement",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Iron Man Game",
+              "role": "2008 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic broadcast split-screen displaying EA headquarters and Iron Man game logos with flashing breaking news text.",
+          "transition": "none",
+          "sfx": "none"
         }
       ],
-      "llmProvider": "deterministic-fallback",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -666,86 +457,6 @@
       "updatedAt": "2026-12-08T11:59:30.802Z"
     },
     {
-      "id": "wn_19357703a2",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
-      "hookHeadline": "JAKE HUTTER LIFTS CORTLAND MEN'S SOCCER TO NCAA DIVISION",
-      "viralTitle": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title #shorts",
-      "summary": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
-      "sourceName": "Newsday",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdFlhN2lEcW1wektObjQ1VEYwZTNjRG9QV2t2Sjl4MXAwVmN4MDZ5eVVaUllYR1lOZzRrR0F0eEc5SHRwemJ2cEFJSVFBT3FxS09uc1RSVjBHMXJ0MHZEMzlNNnlnaTFtSnJlbmNBWXFwRFZ3SjE2WGxKRlgzNTZiLWQwWDI0T1ZQSzFTajZrMlg4M2Frc2VPZmg3bTNhOWZiRl9oT2IxVE5RNkhXZUlhWA?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:22:52 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.807Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Jake Hutter",
-          "role": "AI researcher",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "NCAA Division III",
-          "role": "Division of the National Collegiate Athletic",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/NCAA_DIII_logo_c.svg/330px-NCAA_DIII_logo_c.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#JakeHutter",
-        "#NCAADivision",
-        "#Jake",
-        "#Hutter"
-      ],
-      "youtubeDescription": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title\n\nJake Hutter lifts Cortland men's soccer to NCAA Division III title\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #JakeHutter #NCAADivision #Jake #Hutter",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title.",
-          "speakerName": "Jake Hutter",
-          "speakerRole": "AI researcher",
-          "subjects": [
-            {
-              "name": "Jake Hutter",
-              "role": "AI researcher",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "JakeHutter",
-        "NCAADivision",
-        "Jake",
-        "Hutter"
-      ],
-      "updatedAt": "2026-12-08T12:00:23.494Z"
-    },
-    {
       "id": "wn_d8d073ca86",
       "category": "campus",
       "region": "global",
@@ -824,138 +535,6 @@
         "fyp"
       ],
       "updatedAt": "2026-12-08T12:00:02.012Z"
-    },
-    {
-      "id": "wn_56e3b4a4df",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest",
-      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE ARREST",
-      "viralTitle": "Nick Cannon Speaks on Blueface After Recent Arrest #shorts",
-      "summary": "Nick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUXdYY1YxdFZXY01YRkFIUDB6N1VPU0h2SzFxWGVtSGU5NTBsTnVfbG1laDFPWVlZYS1vdmFIdERvYkNVa3VIQVRwS0REYXFvQUljUFgtejI3Qk9CN25rakl2NGVhWW1zRG1pTzZXZjkwX0V1bkZQbG9HS2VHMklQNmRMUzFKeVdiSW95X3dBZ2Z4YzJ3WXln?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 21:37:16 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:41:11.712Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Nick Cannon",
-          "canonicalTitle": "Nick Cannon",
-          "role": "American comedian (born 1980)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Beautiful People",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Beautiful_People_on_ramp_at_Bound_for_Glory_IV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NickCannon",
-        "#Blueface",
-        "#HipHopNews",
-        "#CelebrityNews",
-        "#RapCulture",
-        "#MusicIndustry",
-        "#BreakingNews",
-        "#EntertainmentUpdate",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "NickCannon",
-        "Blueface",
-        "HipHopNews",
-        "CelebrityNews",
-        "RapCulture",
-        "MusicIndustry",
-        "BreakingNews",
-        "EntertainmentUpdate",
-        "shorts",
-        "viral",
-        "trending",
-        "hiphopnews"
-      ],
-      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\n\nNick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.\n\n#NickCannon #Blueface #HipHopNews #CelebrityNews #RapCulture #MusicIndustry #BreakingNews #EntertainmentUpdate #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Nick Cannon interview about Blueface",
-        "Nick Cannon speaking on celebrity controversies",
-        "Blueface domestic violence arrest footage",
-        "Blueface family interview clips",
-        "Nick Cannon interview speech news",
-        "Nick Cannon Calls Blueface and news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nick Cannon is breaking his silence on Blueface following the rapper’s recent domestic violence arrest.",
-          "layout": "full",
-          "videoQuery": "Nick Cannon interview about Blueface",
-          "speakerName": "Nick Cannon",
-          "speakerRole": "American Comedian",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast cuts of Nick Cannon talking to camera with blurred news headlines in background.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The comedian publicly defended the artist and his family, describing them all as 'beautiful people'.",
-          "layout": "full",
-          "videoQuery": "Nick Cannon speaking on celebrity controversies",
-          "speakerName": "Nick Cannon",
-          "speakerRole": "American Comedian",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of Nick Cannon speaking during an interview segment.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "The comments come shortly after Blueface faced legal trouble surrounding serious domestic violence allegations.",
-          "layout": "full",
-          "videoQuery": "Blueface domestic violence arrest footage",
-          "speakerName": "Blueface",
-          "speakerRole": "Rapper",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dark, moody montage of news report graphics regarding the arrest.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T12:00:47.331Z"
     },
     {
       "id": "wn_8a6f0f86a8",
@@ -3686,6 +3265,397 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_9c32b97067",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "DelTech drops SEED scholarships for undocumented students, claims system error",
+      "hookHeadline": "DELTECH DROPS SEED SCHOLARSHIPS FOR UNDOCUMENTED STUDENT",
+      "viralTitle": "DelTech drops SEED scholarships for undocumented students, claims system error #shorts",
+      "summary": "DelTech drops SEED scholarships for undocumented students, claims system error",
+      "sourceName": "WHYY",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeFZNUzF0QURRSHRDb3dqZXdTcHNlT29YSW4ySGhGZEV4TFd0eEdxaGZpcWljWDNUaThydXNNV1luRU9MMUdqdDIwdG5WbGQ2Q2dVTS1VZmxka1Z5d3Y2SF9tYmllY3ktbGVKMWFWSEhGaUpRUzMxVE5Qc1V5eldvbWJXVTdwdndHSDM5U2R3cFBHOUxaT2VaelNGV0NCRXRHR0xkTWdZa29IZjMzMG5zM1JYVQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:33:20 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.581Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#fyp"
+      ],
+      "youtubeDescription": "DelTech drops SEED scholarships for undocumented students, claims system error\n\nReported via WHYY.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "DelTech drops SEED scholarships for undocumented students, claims system error.",
+          "speakerName": "",
+          "speakerRole": "WHYY",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_becbd6026d",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "hookHeadline": "VOTE FOR BIG COUNTRY HIGH SCHOOL ATHLETE OF THE WEEK FOR",
+      "viralTitle": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented #shorts",
+      "summary": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank",
+      "sourceName": "Abilene Reporter-News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOZzkwMk1uUlJoVkIwOWp2RDc2SUNnRVVtMnZ6Nl9RMXd5Z1MyX3BxOUQyaDQ0RURGQTRNdm9WUDF4SGUtanhwbVhxOERuQ3lIckpONUtJZE1tQ3JyeFMxQ0hjR3pocmpPSDdYaGs4Z0xBYm1tSF8wLW1tU09mWUU3YXg3VTJxenZ0QUNUN1J1RW1LSEpySDExY0VrMTBUbk8wUWtPd1BjOUp2bmNmWjRIOVFmWFJ5UGh3Yjg5d1gwc29vU0cycWF4TXFCOGN3RjNhMDZZdjVZS01oZzBZLTR4dmE3T1VJWFFhNzdxWTJCNm1FT0V5dTlCOXhJTQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:06:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.486Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Big Country High",
+          "role": "1958 film directed by William Wyler",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#BigCountry",
+        "#SchoolAthlete",
+        "#NationalBank",
+        "#Vote"
+      ],
+      "youtubeDescription": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank\n\nReported via Abilene Reporter-News.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #BigCountry #SchoolAthlete #NationalBank #Vote",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Vote for Big Country High School Athlete of the Week for Nov. 30-Dec. 6, presented by City National Bank.",
+          "speakerName": "Big Country High",
+          "speakerRole": "1958 film directed by William Wyler",
+          "subjects": [
+            {
+              "name": "Big Country High",
+              "role": "1958 film directed by William Wyler",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Big_country833.jpg/330px-Big_country833.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c9d8288de9",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "hookHeadline": "ZELENSKIY SET TO MEET 'TRUMP WHISPERER' STUBB IN FINLAND",
+      "viralTitle": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland #shorts",
+      "summary": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland",
+      "sourceName": "Awani International",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbk5IWmJzTmJfZnVBU29PMFpmdmRRMGVmSzU3U1N0ekl1cURTNnZ0ZDJKWFNzOWJQYVBQdUhUNmFTS0hCb2o0QTFGWWNnVGpxVloxMVJWM3hFakh6WHFnQlIzcXlaUkN0emhoMDhvUWVZRHBBR3ZzLTZabVE2Zk1MdEtYeE1wNEtrN3VUWE9qV2NTenh4QnlITFVSWlBUZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:03:17 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.154Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Zelenskiy",
+        "#Trump",
+        "#Stubb",
+        "#fyp"
+      ],
+      "youtubeDescription": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland\n\nReported via Awani International.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Zelenskiy #Trump #Stubb #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Zelenskiy set to meet 'Trump whisperer' Stubb in Finland.",
+          "speakerName": "",
+          "speakerRole": "Awani International",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1677a06307",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
+      "hookHeadline": "JUN MAEDA ANIME RANKED",
+      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
+      "summary": "FandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.",
+      "sourceName": "FandomWire",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T12:08:34.373Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "All Time",
+          "canonicalTitle": "The Greatest of All Time",
+          "role": "2024 Indian film by Venkat Prabhu",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JunMaeda",
+        "#Clannad",
+        "#Charlotte",
+        "#Anime",
+        "#FandomWire",
+        "#AnimeRankings",
+        "#Top6",
+        "#Otaku",
+        "#Animation",
+        "#AnimeNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "All Time",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AllTime",
+        "FromClannad",
+        "Charlotte",
+        "Greatest",
+        "JunMaeda",
+        "Clannad",
+        "Anime"
+      ],
+      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Charlotte #Anime #FandomWire #AnimeRankings #Top6 #Otaku #Animation #AnimeNews #shorts #viral",
+      "videoQueries": [
+        "FandomWire anime feature",
+        "Clannad anime scene",
+        "Jun Maeda anime ranking interview",
+        "Charlotte anime scene",
+        "All Time interview speech news",
+        "From Clannad Charlotte Greatest Jun news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "FandomWire reveals the six greatest Jun Maeda anime of all time in a new ranking list.",
+          "layout": "full",
+          "videoQuery": "FandomWire anime feature",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Display the FandomWire article headline on screen with dynamic text animation.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The definitive countdown spans iconic emotional titles starting from Clannad all the way to Charlotte.",
+          "layout": "full",
+          "videoQuery": "Clannad anime scene",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Show high-energy clips from Clannad and Charlotte side by side.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_56e3b4a4df",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest",
+      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE ARREST",
+      "viralTitle": "Nick Cannon Speaks on Blueface After Recent Arrest #shorts",
+      "summary": "Nick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUXdYY1YxdFZXY01YRkFIUDB6N1VPU0h2SzFxWGVtSGU5NTBsTnVfbG1laDFPWVlZYS1vdmFIdERvYkNVa3VIQVRwS0REYXFvQUljUFgtejI3Qk9CN25rakl2NGVhWW1zRG1pTzZXZjkwX0V1bkZQbG9HS2VHMklQNmRMUzFKeVdiSW95X3dBZ2Z4YzJ3WXln?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 21:37:16 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:41:11.712Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nick Cannon",
+          "canonicalTitle": "Nick Cannon",
+          "role": "American comedian (born 1980)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Beautiful People",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Beautiful_People_on_ramp_at_Bound_for_Glory_IV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NickCannon",
+        "#Blueface",
+        "#HipHopNews",
+        "#CelebrityNews",
+        "#RapCulture",
+        "#MusicIndustry",
+        "#BreakingNews",
+        "#EntertainmentUpdate",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "NickCannon",
+        "Blueface",
+        "HipHopNews",
+        "CelebrityNews",
+        "RapCulture",
+        "MusicIndustry",
+        "BreakingNews",
+        "EntertainmentUpdate",
+        "shorts",
+        "viral",
+        "trending",
+        "hiphopnews"
+      ],
+      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\n\nNick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.\n\n#NickCannon #Blueface #HipHopNews #CelebrityNews #RapCulture #MusicIndustry #BreakingNews #EntertainmentUpdate #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Nick Cannon interview about Blueface",
+        "Nick Cannon speaking on celebrity controversies",
+        "Blueface domestic violence arrest footage",
+        "Blueface family interview clips",
+        "Nick Cannon interview speech news",
+        "Nick Cannon Calls Blueface and news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nick Cannon is breaking his silence on Blueface following the rapper’s recent domestic violence arrest.",
+          "layout": "full",
+          "videoQuery": "Nick Cannon interview about Blueface",
+          "speakerName": "Nick Cannon",
+          "speakerRole": "American Comedian",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of Nick Cannon talking to camera with blurred news headlines in background.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The comedian publicly defended the artist and his family, describing them all as 'beautiful people'.",
+          "layout": "full",
+          "videoQuery": "Nick Cannon speaking on celebrity controversies",
+          "speakerName": "Nick Cannon",
+          "speakerRole": "American Comedian",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Nick Cannon speaking during an interview segment.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "The comments come shortly after Blueface faced legal trouble surrounding serious domestic violence allegations.",
+          "layout": "full",
+          "videoQuery": "Blueface domestic violence arrest footage",
+          "speakerName": "Blueface",
+          "speakerRole": "Rapper",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dark, moody montage of news report graphics regarding the arrest.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T12:00:47.331Z"
+    },
+    {
       "id": "wn_588b9d2e88",
       "category": "tech",
       "region": "global",
@@ -3800,14 +3770,14 @@
   ],
   "history": [
     {
-      "id": "wn_7b1957b15b",
-      "headline": "Playboi Carti - Ahh Yea | MP3 Download",
-      "category": "genz",
+      "id": "wn_19357703a2",
+      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "category": "campus",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/9ViO_E2-zYY",
+      "youtubeUrl": "https://www.youtube.com/shorts/ZpthTsdgLuo",
       "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:07:29.000Z"
+      "finishedAt": "2026-12-08T12:05:57.700Z"
     },
     {
       "id": "wn_4c13a85af1",
@@ -4433,6 +4403,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/Jrl3hPQfINE",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T10:36:15.893Z"
+    },
+    {
+      "id": "wn_7b1957b15b",
+      "headline": "Playboi Carti - Ahh Yea | MP3 Download",
+      "category": "genz",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/9ViO_E2-zYY",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T12:07:29.000Z"
     },
     {
       "id": "wn_4181317fbe",
