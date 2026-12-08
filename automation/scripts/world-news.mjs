@@ -399,7 +399,7 @@ const FLUFF_HEADLINE_RE =
   /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
 
 const BETTING_OR_SPAM_HEADLINE_RE =
-  /\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint)\b/i;
+  /(?:\s*\|\s*(?:mp3|download|audio|lyrics|free)\b)|\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint|mp3\s+download|free\s+download|download\s+mp3|zip\s+download|song\s+download|audio\s+download|wav\s+download|lyrics|instrumental|ringtone|fakaza|tooxclusive|naijaloaded|type\s+beat|net\s+worth|coupon|promo\s+code|discount\s+code|giveaway)\b/i;
 
 const NON_ENGLISH_MARKER_RE =
   /\b(le partite|di oggi|il calendario|gli orari|giornata|en vivo|última hora|actualité|nachrichten|futebol|partido de hoy)\b/i;
@@ -1894,7 +1894,7 @@ async function normalizeClipForRemotion(inputPath, outPath) {
     inputPath,
     "-an",
     "-vf",
-    "fps=30,scale='if(gt(iw,ih),min(1920,iw),min(1080,iw))':-2,unsharp=5:5:0.4:3:3:0.0",
+    "fps=30,scale='if(gt(iw,ih),min(1920,iw),min(1080,iw))':-2,eq=contrast=1.04:saturation=1.08:brightness=0.01,unsharp=5:5:0.4:3:3:0.0",
     "-c:v",
     "libx264",
     "-preset",
@@ -2702,7 +2702,7 @@ export async function publishWorldNews({
 
   let renderedBeats = [];
   let effectiveMusicRel;
-  let effectiveMusicVolume = 0.08;
+  let effectiveMusicVolume = 0.085;
   const priorUsedVideoIds = loadPreviouslyUsedSourceVideoIds(db);
   const usedSourceVideoIdsSet = new Set();
 
@@ -3098,9 +3098,9 @@ export async function publishWorldNews({
           !bgVideoSrc && editorialPick
             ? kenBurnsMotions[i % kenBurnsMotions.length]
             : b.motion || "zoom-in",
-        transition: "none",
-        transitionFrames: 0,
-        sfx: b.sfx || (i === 0 ? "boom" : "none"),
+        transition: i < rawBeats.length - 1 ? (i % 2 === 0 ? "fade" : "wipe") : "none",
+        transitionFrames: i < rawBeats.length - 1 ? 7 : 0,
+        sfx: b.sfx || (i === 0 ? "boom" : "whoosh"),
         durationInFrames: beatDurationFrames,
         audioSrc: audioRel,
         captions,
@@ -3248,6 +3248,10 @@ export async function publishWorldNews({
     "aac",
     "-b:a",
     "192k",
+    "-ar",
+    "48000",
+    "-movflags",
+    "+faststart",
     finalMp4,
   ]);
   if (fs.existsSync(rawMp4)) fs.unlinkSync(rawMp4);
@@ -3259,6 +3263,8 @@ export async function publishWorldNews({
     "-i",
     finalMp4,
     "-frames:v",
+    "1",
+    "-update",
     "1",
     "-q:v",
     "3",

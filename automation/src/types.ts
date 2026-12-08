@@ -23,7 +23,7 @@ export interface ZoomPulse {
 export type StreamPlatform = "TWITCH" | "KICK" | "YOUTUBE" | "NEWS";
 export type ShortTemplate = "split" | "irl";
 export type ShortFormat = "clip" | "comparison" | "news" | "ranking" | "cartoon";
-export type SegmentLayout = "full" | "split" | "dual-split";
+export type SegmentLayout = "full" | "split" | "dual-split" | "cinema";
 export type SegmentKind = "vo-intro" | "clip" | "vo-bridge" | "vo-outro" | "news-broll";
 
 export type CartoonArtStyle =

@@ -498,8 +498,9 @@ async function buildClipJob(
     46
   );
 
-  const mainLayout =
-    streamLayout?.recommendedLayout || (direction.template === "irl" ? "full" : "split");
+  const mainLayout = candidate?.isMovieOrLongForm
+    ? "cinema"
+    : streamLayout?.recommendedLayout || (direction.template === "irl" ? "full" : "split");
   const segments = [];
   const whooshFrames = [];
   let cursorFrame = 0;
@@ -549,7 +550,9 @@ async function buildClipJob(
     prefix,
     layoutInfo
   ) => {
-    const segLayout = layoutInfo?.recommendedLayout || mainLayout;
+    const segLayout = candidate?.isMovieOrLongForm
+      ? "cinema"
+      : layoutInfo?.recommendedLayout || mainLayout;
     for (let idx = 0; idx < windows.length; idx++) {
       const remainingFrames = jobMaxFrames - cursorFrame;
       if (remainingFrames < 3 * FPS) break;

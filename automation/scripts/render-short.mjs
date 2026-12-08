@@ -172,6 +172,10 @@ export async function renderShortProject({
     "aac",
     "-b:a",
     "192k",
+    "-ar",
+    "48000",
+    "-movflags",
+    "+faststart",
     finalExportPath,
   ]);
 

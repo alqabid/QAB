@@ -55,19 +55,46 @@ export async function synthesizeSpeechToMp3({
     }
   }
 
-  // 2. Reliable Edge TTS fallback
+  // 2. Reliable Edge TTS + studio vocal mastering fallback
   if (commandExists(edgeTtsCmd)) {
-    await runCommand(edgeTtsCmd, [
-      "--voice",
-      voice,
-      "--rate=+8%",
-      "--text",
-      cleanText,
-      "--write-media",
-      outMp3Path,
-    ]);
-    if (fs.existsSync(outMp3Path) && fs.statSync(outMp3Path).size > 500) {
-      return { ok: true, engine: "edge-tts", voice };
+    const tmpEdgeMp3 = `${outMp3Path}.edge.mp3`;
+    try {
+      await runCommand(edgeTtsCmd, [
+        "--voice",
+        voice,
+        "--rate=+8%",
+        "--text",
+        cleanText,
+        "--write-media",
+        tmpEdgeMp3,
+      ]);
+      if (fs.existsSync(tmpEdgeMp3) && fs.statSync(tmpEdgeMp3).size > 500) {
+        try {
+          await runCommand(ffmpegPath, [
+            "-y",
+            "-i",
+            tmpEdgeMp3,
+            "-af",
+            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.06:start_threshold=-45dB,areverse,highpass=f=80,acompressor=threshold=-18dB:ratio=2.8:attack=5:release=60,loudnorm=I=-15:TP=-1.5:LRA=8",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            "-ar",
+            "48000",
+            outMp3Path,
+          ]);
+          fs.rmSync(tmpEdgeMp3, { force: true });
+        } catch {
+          fs.copyFileSync(tmpEdgeMp3, outMp3Path);
+          fs.rmSync(tmpEdgeMp3, { force: true });
+        }
+        if (fs.existsSync(outMp3Path) && fs.statSync(outMp3Path).size > 500) {
+          return { ok: true, engine: "edge-tts", voice };
+        }
+      }
+    } finally {
+      fs.rmSync(tmpEdgeMp3, { force: true });
     }
   }
 

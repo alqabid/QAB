@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI } from "@google/genai";
 import {
@@ -1669,6 +1670,23 @@ export async function downloadClipToPath(candidate, destMp4Path) {
   throw lastErr || new Error(`yt-dlp download failed for ${candidate.sourceUrl}`);
 }
 
+let cachedImpersonateChromeSupport = null;
+function hasCurlCffiChromeImpersonate() {
+  if (cachedImpersonateChromeSupport !== null) return cachedImpersonateChromeSupport;
+  try {
+    const res = spawnSync(ytDlpCmd, ["--list-impersonate-targets"], {
+      encoding: "utf8",
+      timeout: 6000,
+      windowsHide: true,
+    });
+    const out = `${res.stdout || ""}\n${res.stderr || ""}`.toLowerCase();
+    cachedImpersonateChromeSupport = /(?:^|\n)\s*chrome\s+[a-z0-9]/i.test(out) && !/not available|missing dependencies/i.test(out);
+  } catch {
+    cachedImpersonateChromeSupport = false;
+  }
+  return cachedImpersonateChromeSupport;
+}
+
 export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   if (!commandExists(ytDlpCmd)) {
     throw new Error(`yt-dlp not found (${ytDlpCmd})`);
@@ -1693,7 +1711,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       if (p.label !== "default-cookieless") profiles.push(p);
     }
   } else {
-    if (useImpersonate) {
+    if (useImpersonate && hasCurlCffiChromeImpersonate()) {
       profiles.push({
         label: "impersonate-chrome",
         args: [...getYtDlpCommonArgs(), "--impersonate", "chrome"],

@@ -150,15 +150,15 @@ const NewsCaptionsOverlay: React.FC<{
     <div
       style={{
         position: "absolute",
-        bottom: 220,
-        left: 72,
-        right: 72,
+        bottom: 222,
+        left: 64,
+        right: 64,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         zIndex: 30,
         pointerEvents: "none",
-        transform: `scale(${interpolate(pop, [0, 1], [0.95, 1]).toFixed(4)})`,
+        transform: `scale(${interpolate(pop, [0, 1], [0.94, 1]).toFixed(4)})`,
       }}
     >
       <div
@@ -167,20 +167,17 @@ const NewsCaptionsOverlay: React.FC<{
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: "4px 12px",
-          maxWidth: 920,
+          gap: "8px 10px",
+          maxWidth: 940,
           textAlign: "center",
-          backgroundColor: "rgba(10, 12, 18, 0.78)",
-          padding: "10px 22px",
-          borderRadius: 12,
-          border: "1px solid rgba(255, 255, 255, 0.12)",
-          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
+          padding: "4px 8px",
         }}
       >
         {activePage.words.map((w, idx) => {
           const isActive = currentMs >= w.startMs && currentMs <= w.endMs;
           const isEmph = w.emphasis === "volt" || w.emphasis === "crimson";
-          const color = isActive ? "#FACC15" : isEmph ? accentColor : "#FFFFFF";
+          const pillBg = isActive ? accentColor : "transparent";
+          const color = isActive ? "#0A0C10" : isEmph ? accentColor : "#FFFFFF";
           return (
             <span
               key={`${w.startMs}-${idx}`}
@@ -188,15 +185,19 @@ const NewsCaptionsOverlay: React.FC<{
                 display: "inline-block",
                 fontFamily: "'Montserrat', 'Inter', Arial, sans-serif",
                 fontWeight: 900,
-                fontSize: 46,
-                lineHeight: 1.14,
+                fontSize: 48,
+                lineHeight: 1.12,
                 letterSpacing: "-0.015em",
                 textTransform: "uppercase",
                 color,
-                transform: isActive ? "scale(1.06)" : "scale(1)",
-                WebkitTextStroke: "8px rgba(10, 12, 18, 0.94)",
+                backgroundColor: pillBg,
+                padding: isActive ? "3px 12px" : "3px 2px",
+                borderRadius: 10,
+                transform: isActive ? "scale(1.07)" : "scale(1)",
+                WebkitTextStroke: isActive ? "0px transparent" : "10px rgba(8, 10, 14, 0.96)",
                 paintOrder: "stroke fill",
-                textShadow: "0 5px 16px rgba(0, 0, 0, 0.85)",
+                boxShadow: isActive ? "0 8px 24px rgba(0, 0, 0, 0.55)" : undefined,
+                textShadow: isActive ? "none" : "0 6px 18px rgba(0, 0, 0, 0.92)",
               }}
             >
               {w.text}
@@ -690,11 +691,10 @@ const NewsBeatView: React.FC<{
 
   const displayName = beat.speakerName || beat.subjects?.[0]?.name || "";
   const displayRole = beat.speakerRole || beat.subjects?.[0]?.role || "";
-  const lowerThirdStart = beatIndex === 0 ? 46 : 6;
+  const lowerThirdStart = beatIndex === 0 ? 58 : 6;
   const showLowerThird =
-    newsStyle !== "tabloid-brief" &&
-    newsStyle !== "genz-culture" &&
     Boolean(displayName) &&
+    (beatIndex > 0 || (newsStyle !== "tabloid-brief" && newsStyle !== "genz-culture")) &&
     frame >= lowerThirdStart;
   const ltSpring = spring({
     frame: Math.max(0, frame - lowerThirdStart),
@@ -873,15 +873,54 @@ const NewsBeatView: React.FC<{
         </AbsoluteFill>
       ) : null}
 
-      {/* Gentle Top & Lower-Third Legibility Scrim — Center Stays Bright */}
+      {/* Gentle Top, Edge Vignette & Lower-Third Legibility Scrim — Center Stays Bright */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(8,10,14,0.72) 0%, rgba(8,10,14,0) 16%, rgba(8,10,14,0) 64%, rgba(8,10,14,0.90) 100%)",
+            "radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.46) 100%), linear-gradient(180deg, rgba(8,10,14,0.74) 0%, rgba(8,10,14,0) 17%, rgba(8,10,14,0) 63%, rgba(8,10,14,0.92) 100%)",
           pointerEvents: "none",
           zIndex: 14,
         }}
       />
+
+      {/* Pro Highlight Stat Callout Pill */}
+      {beat.highlightStat && !(beatIndex === 0 && frame < 52) ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 158,
+            left: 44,
+            zIndex: 28,
+            pointerEvents: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "8px 16px",
+            borderRadius: 10,
+            backgroundColor: "rgba(10, 12, 18, 0.86)",
+            border: `2px solid ${theme.accent}`,
+            boxShadow: "0 10px 26px rgba(0, 0, 0, 0.65)",
+            transform: `scale(${spring({
+              frame: Math.max(0, frame - (beatIndex === 0 ? 52 : 4)),
+              fps,
+              config: { damping: 15, stiffness: 260, mass: 0.6 },
+            }).toFixed(3)})`,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'Archivo Black', 'Montserrat', sans-serif",
+              fontSize: 24,
+              fontWeight: 900,
+              color: theme.accent,
+              letterSpacing: "0.02em",
+              textTransform: "uppercase",
+            }}
+          >
+            {beat.highlightStat}
+          </span>
+        </div>
+      ) : null}
 
       {/* Opening Card Overlay (Beat 0 only, per newsStyle) */}
       {beatIndex === 0 ? (
@@ -907,18 +946,24 @@ const NewsBeatView: React.FC<{
         )
       ) : null}
 
-      {/* Minimalist Unboxed Sky-Style Lower-Third Nameplate */}
+      {/* Sleek Glass Lower-Third Broadcast Nameplate */}
       {showLowerThird ? (
         <div
           style={{
             position: "absolute",
-            left: 48,
-            right: 80,
-            bottom: 420,
+            left: 44,
+            bottom: 392,
+            maxWidth: 780,
             zIndex: 26,
-            display: "flex",
+            display: "inline-flex",
             alignItems: "stretch",
-            gap: 14,
+            gap: 12,
+            padding: "8px 16px 8px 12px",
+            borderRadius: 10,
+            backgroundColor: "rgba(10, 12, 18, 0.78)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
+            boxShadow: "0 10px 28px rgba(0, 0, 0, 0.62)",
+            backdropFilter: "blur(6px)",
             pointerEvents: "none",
             opacity: interpolate(ltSpring, [0, 1], [0, 1]),
             transform: `translateY(${interpolate(ltSpring, [0, 1], [14, 0]).toFixed(1)}px)`,
@@ -926,9 +971,9 @@ const NewsBeatView: React.FC<{
         >
           <div
             style={{
-              width: 4,
+              width: 5,
               backgroundColor: theme.primary,
-              borderRadius: 1,
+              borderRadius: 2,
               flexShrink: 0,
             }}
           />
@@ -936,11 +981,11 @@ const NewsBeatView: React.FC<{
             <div
               style={{
                 fontFamily: "'Montserrat', 'Inter', sans-serif",
-                fontWeight: 800,
-                fontSize: 34,
+                fontWeight: 900,
+                fontSize: 30,
                 lineHeight: 1.12,
                 color: "#FFFFFF",
-                textShadow: "0 3px 16px rgba(0, 0, 0, 0.92)",
+                textShadow: "0 2px 10px rgba(0, 0, 0, 0.9)",
               }}
             >
               {displayName}
@@ -950,10 +995,10 @@ const NewsBeatView: React.FC<{
                 style={{
                   fontFamily: "'Montserrat', 'Inter', sans-serif",
                   fontWeight: 700,
-                  fontSize: 22,
+                  fontSize: 19,
                   lineHeight: 1.2,
-                  color: "rgba(255, 255, 255, 0.88)",
-                  textShadow: "0 2px 12px rgba(0, 0, 0, 0.92)",
+                  color: "rgba(255, 255, 255, 0.86)",
+                  textShadow: "0 2px 8px rgba(0, 0, 0, 0.9)",
                 }}
               >
                 {displayRole}
@@ -1370,11 +1415,53 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
         </div>
       )}
 
+      {totalFrames > 75 && frame >= Math.max(0, totalFrames - 60) ? (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 132,
+            left: 44,
+            zIndex: 42,
+            pointerEvents: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "6px 14px",
+            borderRadius: 8,
+            backgroundColor: "rgba(10, 12, 18, 0.86)",
+            border: `1.5px solid ${theme.accent}`,
+            opacity: interpolate(frame, [Math.max(0, totalFrames - 60), Math.max(1, totalFrames - 48)], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'Montserrat', 'Inter', sans-serif",
+              fontWeight: 900,
+              fontSize: 16,
+              color: "#FFFFFF",
+              letterSpacing: "0.04em",
+            }}
+          >
+            QAB · @qabid1 · Follow for Daily News
+          </span>
+        </div>
+      ) : null}
+
       {resolvedMusicSrc && effectiveMusicVolume > 0 ? (
         <Audio
           src={resolvedMusicSrc}
           loop
           volume={(f) => {
+            const fadeIn =
+              f < 15
+                ? interpolate(f, [0, 15], [0, effectiveMusicVolume], {
+                    extrapolateLeft: "clamp",
+                    extrapolateRight: "clamp",
+                  })
+                : effectiveMusicVolume;
             const fadeOutStart = Math.max(0, totalFrames - 18);
             if (f >= fadeOutStart) {
               return interpolate(f, [fadeOutStart, totalFrames], [effectiveMusicVolume, 0], {
@@ -1382,7 +1469,7 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
                 extrapolateRight: "clamp",
               });
             }
-            return effectiveMusicVolume;
+            return fadeIn;
           }}
         />
       ) : null}

@@ -111,15 +111,15 @@ const CaptionOverlay: React.FC<{
             style={{
               fontFamily: "'Anton', 'Archivo Black', Impact, sans-serif",
               fontWeight: 400,
-              fontSize: 108,
-              lineHeight: 1.0,
+              fontSize: 80,
+              lineHeight: 1.06,
               letterSpacing: "0.02em",
               textTransform: "uppercase",
               color: fillColor,
-              WebkitTextStroke: "24px #000000",
+              WebkitTextStroke: "16px #000000",
               paintOrder: "stroke fill",
-              filter: "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85))",
-              transform: isSpeaking ? "scale(1.04)" : "scale(1)",
+              filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9))",
+              transform: isSpeaking ? "scale(1.06)" : "scale(1)",
             }}
           >
             {w.text}
@@ -237,11 +237,58 @@ const SegmentView: React.FC<{ segment: TimelineSegment }> = ({ segment }) => {
     }
   }
   const fullFocusPos = `${trackX.toFixed(1)}% ${trackY.toFixed(1)}%`;
-  const captionTopPx = hasFacecamSplit ? 705 : 860;
+  const captionTopPx = segment.layout === "cinema" ? 1135 : hasFacecamSplit ? 705 : 860;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden", filter: filterStyle }}>
-      {segment.layout === "split" && videoSrc ? (
+      {segment.layout === "cinema" && videoSrc ? (
+        <AbsoluteFill style={{ backgroundColor: "#050609" }}>
+          {/* Ambient Cinema Backdrop (muted, heavily blurred) */}
+          <OffthreadVideo
+            src={videoSrc}
+            startFrom={startFromA}
+            muted
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: "scale(1.18)",
+              filter: "blur(26px) brightness(0.36) saturate(1.18)",
+            }}
+          />
+          {/* Centered Uncropped Widescreen Cinema Showcase Frame */}
+          <div
+            style={{
+              position: "absolute",
+              top: 430,
+              left: 0,
+              width: 1080,
+              height: 675,
+              overflow: "hidden",
+              borderTop: "2px solid rgba(255, 255, 255, 0.22)",
+              borderBottom: "2px solid rgba(255, 255, 255, 0.22)",
+              boxShadow: "0 28px 80px rgba(0, 0, 0, 0.85)",
+              backgroundColor: "#000000",
+            }}
+          >
+            <OffthreadVideo
+              src={videoSrc}
+              startFrom={startFromA}
+              muted={segment.videoVolume <= 0}
+              volume={segment.videoVolume}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: fullFocusPos,
+                transform: `translate(${shakeX}px, ${shakeY}px) scale(${activeScale})`,
+              }}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : segment.layout === "split" && videoSrc ? (
         hasFacecamSplit && segment.facecamBox ? (
           <div
             style={{
@@ -782,11 +829,13 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
         <div
           style={{
             position: "absolute",
-            top: 108,
+            top: sourceCallout?.isMovie ? 215 : 108,
             left: 48,
             right: 48,
             display: "flex",
-            justifyContent: "center",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 10,
             zIndex: 42,
             pointerEvents: "none",
             opacity: interpolate(frame, [0, 4, 30, 42], [0, 1, 1, 0], {
@@ -815,8 +864,44 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
           >
             {hookHeadline}
           </div>
+          <div
+            style={{
+              width: Math.round(
+                interpolate(frame, [0, 12], [0, 240], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              ),
+              height: 5,
+              borderRadius: 99,
+              backgroundColor: sourceCallout?.isMovie ? "#FACC15" : "#EF1A1A",
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.7)",
+            }}
+          />
         </div>
       ) : null}
+
+      {/* Sleek 4px Top Retention Progress Bar */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          backgroundColor: "rgba(255, 255, 255, 0.16)",
+          zIndex: 50,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            height: "100%",
+            width: `${Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames)) * 100)).toFixed(2)}%`,
+            backgroundColor: sourceCallout?.isMovie ? "#FACC15" : "#EF1A1A",
+          }}
+        />
+      </div>
 
       {/* Original YouTube Video / Movie Callout Popup + Ending Watch-Full CTA */}
       {sourceCallout && (sourceCallout.videoTitle || sourceCallout.channelName) && frame >= 12 ? (
@@ -842,7 +927,7 @@ const QabLiveShort: React.FC<ShortJobProps> = ({
             <div
               style={{
                 position: "absolute",
-                bottom: 278,
+                bottom: 268,
                 left: 34,
                 maxWidth: 850,
                 zIndex: 41,
