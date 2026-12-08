@@ -139,6 +139,11 @@ on:
         required: false
         default: "false"
         type: string
+      privacy_status:
+        description: "Optional YouTube privacy override for this run (blank = repo default, public, unlisted, private)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -247,7 +252,7 @@ jobs:
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
@@ -357,7 +362,7 @@ jobs:
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}
@@ -456,7 +461,7 @@ jobs:
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '24' }}
           ENABLE_INTRO_VO: ${{ vars.ENABLE_INTRO_VO || 'true' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-GB-RyanNeural' }}

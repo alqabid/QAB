@@ -121,8 +121,16 @@ const state = {
   newsStyle: "tabloid-brief",
   newsRegion: "global",
   newsCategory: "all",
+  newsSearch: "",
+  newsXOnly: false,
+  newsPrivacy: "public",
+  queuePrivacy: "public",
+  historySearch: "",
+  historyFormat: "all",
+  historyLimit: 20,
   isScanningNews: false,
   draftingNewsIds: {},
+  pendingDismissTimers: {},
   customCharacters: [],
   storyboards: [],
   storyboard: {
@@ -246,18 +254,44 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-function showToast(msg, type = "info") {
+function showToast(msg, type = "info", opts = {}) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
+  if (!el) return;
+  el.textContent = "";
+  const msgSpan = document.createElement("span");
+  msgSpan.textContent = String(msg || "");
+  el.appendChild(msgSpan);
+
+  if (opts?.actionLabel && typeof opts?.onAction === "function") {
+    const actBtn = document.createElement("button");
+    actBtn.type = "button";
+    actBtn.className = "toast-action-btn";
+    actBtn.textContent = String(opts.actionLabel);
+    actBtn.addEventListener("click", () => {
+      clearTimeout(state.toastTimer);
+      el.className = "toast hidden";
+      opts.onAction();
+    });
+    el.appendChild(actBtn);
+  }
+
   el.className = `toast ${type}`;
   clearTimeout(state.toastTimer);
+  const dur = Number(opts?.durationMs) > 0 ? Number(opts.durationMs) : 4000;
   state.toastTimer = setTimeout(() => {
     el.className = "toast hidden";
-  }, 4000);
+  }, dur);
+}
+
+function getPrimaryNavGroup(pageName) {
+  if (pageName === "create" || pageName === "cartoon" || pageName === "storyboard") return "create";
+  if (pageName === "approvals" || pageName === "tracker") return "approvals";
+  return pageName;
 }
 
 function navigateTo(pageName) {
   const target = VALID_PAGES.has(pageName) ? pageName : "home";
+  const primaryTarget = getPrimaryNavGroup(target);
   state.currentPage = target;
 
   document.querySelectorAll(".page").forEach((el) => {
@@ -265,6 +299,8 @@ function navigateTo(pageName) {
   });
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     if (btn.classList.contains("nav-btn")) {
+      btn.classList.toggle("active", btn.dataset.nav === primaryTarget);
+    } else if (btn.classList.contains("subnav-pill")) {
       btn.classList.toggle("active", btn.dataset.nav === target);
     }
   });
@@ -637,7 +673,7 @@ function updateLiveClocks() {
       now.getUTCFullYear(),
       now.getUTCMonth(),
       now.getUTCDate(),
-      Math.floor(now.getUTCHours() / 6) * 6 + 6,
+      Math.floor(now.getUTCHours() / 4) * 4 + 4,
       0,
       0,
       0
@@ -730,9 +766,68 @@ function renderConnectionState() {
     btn.className = "pill-btn pill-outline";
     btn.textContent = "Unlock";
   }
+  const heroWrap = document.getElementById("homeHeroWrap");
+  const cmdCenter = document.getElementById("homeCommandCenter");
+  if (heroWrap && cmdCenter) {
+    heroWrap.classList.toggle("hidden", Boolean(state.authenticated));
+    cmdCenter.classList.toggle("hidden", !state.authenticated);
+  }
+}
+
+function buildFormatBarsHtml(topFormats = []) {
+  const list = Array.isArray(topFormats) ? topFormats : [];
+  if (list.length === 0) return "";
+  const maxAvg = Math.max(1, ...list.map((f) => Number(f.avgViews || 0)));
+  return `<div class="insights-bar-grid">${list
+    .map((f) => {
+      const avg = Number(f.avgViews || 0);
+      const pct = Math.max(8, Math.round((avg / maxAvg) * 100));
+      const retPart =
+        typeof f.avgViewPercentage === "number" ? ` · ${f.avgViewPercentage}% ret` : "";
+      const likePart =
+        typeof f.likeRatePct === "number" ? ` · ${f.likeRatePct}% likes` : "";
+      return `
+        <div class="insight-bar-row">
+          <div class="insight-bar-head">
+            <span>${escapeHtml(f.name)}</span>
+            <span class="mono">${avg.toLocaleString()} avg</span>
+          </div>
+          <div class="insight-bar-track"><div class="insight-bar-fill" style="width:${pct}%"></div></div>
+          <div class="insight-bar-sub">${Number(f.count || 0)} Shorts${escapeHtml(likePart)}${escapeHtml(retPart)}</div>
+        </div>
+      `;
+    })
+    .join("")}</div>`;
+}
+
+function countTodayNewsUploadsClient() {
+  const today = new Date().toISOString().slice(0, 10);
+  const seen = new Set();
+  for (const r of state.calendarRows || []) {
+    const pid = String(r?.Project_ID || "");
+    const fmt = String(r?.Format || "").toLowerCase();
+    if (!pid || pid.startsWith("EXAMPLE_") || !fmt.includes("news")) continue;
+    if (String(r?.Publish_Date || "").trim() === today) {
+      seen.add(r.YouTube_URL || pid);
+    }
+  }
+  for (const h of state.newsHistory || []) {
+    if (String(h?.status || "").toUpperCase() !== "PUBLISHED") continue;
+    if (String(h?.finishedAt || "").slice(0, 10) === today) {
+      seen.add(h.youtubeUrl || h.id || "");
+    }
+  }
+  return seen.size;
 }
 
 function renderHomeStats() {
+  const heroWrap = document.getElementById("homeHeroWrap");
+  const cmdCenter = document.getElementById("homeCommandCenter");
+  if (heroWrap && cmdCenter) {
+    heroWrap.classList.toggle("hidden", Boolean(state.authenticated));
+    cmdCenter.classList.toggle("hidden", !state.authenticated);
+  }
+
   const pendingCount = state.proposals.filter((p) => p.status === "PENDING").length;
   document.getElementById("navBadgeCount").textContent = String(pendingCount);
   document.getElementById("navBadgeCount").className =
@@ -761,6 +856,67 @@ function renderHomeStats() {
     engineVal.textContent = "Ready";
     engineSub.textContent = "View live status";
   }
+
+  const healthStrip = document.getElementById("homeHealthStrip");
+  if (healthStrip && state.authenticated) {
+    const todayNews = countTodayNewsUploadsClient();
+    const dailyCap = 6;
+    const pacingPct = Math.min(100, Math.round((todayNews / dailyCap) * 100));
+    const pendingNews = (state.newsStories || []).filter((s) => !s.status || s.status === "PENDING").length;
+    const es = state.engineStatus || {};
+    const needsAttention =
+      es.state === "needs_user_action" ||
+      es.state === "failed" ||
+      (es.userActionRequired && String(es.userActionRequired).trim().length > 0);
+    const statusTitle = needsAttention
+      ? "Action Needed"
+      : es.state === "healing"
+        ? "Auto-Healing…"
+        : es.category === "pacing_cap"
+          ? "Pacing Guard Active"
+          : "Healthy";
+    const statusDetail =
+      es.userActionRequired ||
+      es.diagnosis ||
+      (es.fixSummary ? `Last fix: ${es.fixSummary}` : "Pipeline & self-heal online");
+
+    healthStrip.innerHTML = `
+      <div class="health-card">
+        <div class="health-card-top">
+          <span>Daily News Pacing (UTC)</span>
+          <span class="mono">${todayNews} / ${dailyCap}</span>
+        </div>
+        <div class="health-card-val">${todayNews >= dailyCap ? "Cap reached for today" : `${dailyCap - todayNews} slot${dailyCap - todayNews === 1 ? "" : "s"} open`}</div>
+        <div class="pacing-bar"><div class="pacing-fill" style="width:${pacingPct}%"></div></div>
+        <div class="health-card-sub">${pendingNews} breaking stories waiting in News &amp; X</div>
+      </div>
+      <div class="health-card${needsAttention ? " warn" : ""}">
+        <div class="health-card-top">
+          <span>Engine Health</span>
+          <span class="mono">${es.runNumber ? `#${escapeHtml(String(es.runNumber))}` : "Live"}</span>
+        </div>
+        <div class="health-card-val">${escapeHtml(statusTitle)}</div>
+        <div class="health-card-sub">${escapeHtml(String(statusDetail).slice(0, 140))}</div>
+      </div>
+    `;
+  } else if (healthStrip) {
+    healthStrip.innerHTML = "";
+  }
+
+  const insightsStrip = document.getElementById("homeInsightsStrip");
+  if (insightsStrip && state.authenticated && state.insights?.topFormats?.length) {
+    insightsStrip.innerHTML = `
+      <div class="health-card-top">
+        <span>Channel Format Performance · ${Number(state.insights.totalViews || 0).toLocaleString()} total views</span>
+        <button type="button" class="text-link-cta" style="font-size:12px" data-nav="published">Full Analytics →</button>
+      </div>
+      ${buildFormatBarsHtml(state.insights.topFormats)}
+    `;
+    insightsStrip.querySelector("[data-nav='published']")?.addEventListener("click", () => navigateTo("published"));
+  } else if (insightsStrip) {
+    insightsStrip.innerHTML = "";
+  }
+
   if (typeof renderNewsBadgeAndAlert === "function") {
     renderNewsBadgeAndAlert();
   }
@@ -1112,6 +1268,9 @@ function renderProposals() {
                       : "Publish →"
                 }
               </button>
+              <button type="button" class="pill-btn pill-soft prop-preview-btn" data-id="${escapeHtml(p.id)}" style="padding:9px 12px; font-size:12px">
+                Preview 9:16
+              </button>
               ${
                 isProposalProcessing(p.id)
                   ? `<button type="button" class="pill-btn pill-soft view-status-btn">View Status</button>`
@@ -1144,6 +1303,24 @@ function renderProposals() {
     ?.addEventListener("click", handlePublishAllQueued);
   container.querySelectorAll(".view-status-btn").forEach((btn) =>
     btn.addEventListener("click", () => navigateTo("tracker"))
+  );
+  container.querySelectorAll(".prop-preview-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const propId = btn.dataset.id;
+      const prop = state.proposals.find((x) => x.id === propId);
+      const card = btn.closest(".prop-card");
+      if (!prop) return;
+      const hookVal = card?.querySelector(".prop-thumb")?.value?.trim() || prop.plan?.thumbHeadline || prop.plan?.hookHeadline || prop.plan?.youtubeTitle || "";
+      const voVal = card?.querySelector(".prop-vo")?.value?.trim() || prop.plan?.introVoText || prop.plan?.newsScript || "";
+      openShortPreviewModal({
+        tagLabel: (prop.format || "SHORT").toUpperCase(),
+        headline: hookVal,
+        heroImageUrl: prop.thumbnailUrl || prop.previewImageUrl || "",
+        speakerName: prop.streamerName || "@qabid1",
+        speakerRole: `${prop.platform || "QAB"} · ${(prop.format || "Clip").toUpperCase()}`,
+        captionSample: voVal.split(/\s+/).slice(0, 4).join(" ") || "WATCH WHAT HAPPENS NEXT",
+      });
+    })
   );
   container.querySelectorAll(".prop-dur-chip").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -1664,7 +1841,11 @@ function renderTracker() {
 
 function renderPublishedHistory() {
   const pubEl = document.getElementById("publishedList");
+  const overviewEl = document.getElementById("analyticsOverviewBox");
+  const loadMoreBtn = document.getElementById("historyLoadMoreBtn");
   if (!state.authenticated) {
+    if (overviewEl) overviewEl.innerHTML = "";
+    if (loadMoreBtn) loadMoreBtn.classList.add("hidden");
     pubEl.innerHTML = `<div class="empty-box">Unlock to view uploaded Shorts.</div>`;
     document.getElementById("runsList").innerHTML = `<div class="empty-box">Unlock to view run logs.</div>`;
     return;
@@ -1676,42 +1857,78 @@ function renderPublishedHistory() {
     return;
   }
 
-  const realRows = state.calendarRows
-    .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
-    .reverse()
-    .slice(0, 6);
-
   const ins = state.insights;
-  const insightStripHtml =
-    ins && ins.totalVideos > 0
-      ? `<div class="row-item" style="background:var(--soft-2);margin-bottom:8px">
-          <div class="row-main">
-            <div class="row-title">Channel Pulse · ${Number(ins.totalViews || 0).toLocaleString()} views across ${ins.totalVideos} Short(s)</div>
-            <div class="row-sub">${escapeHtml(ins.guidanceSummary || `Avg ${ins.avgViews || 0} views/Short`)}</div>
-          </div>
-        </div>`
-      : "";
+  if (overviewEl) {
+    if (ins && ins.totalVideos > 0) {
+      overviewEl.innerHTML = `
+        <div class="health-card-top">
+          <strong>Channel Analytics · ${Number(ins.totalViews || 0).toLocaleString()} views across ${ins.totalVideos} Short(s) (avg ${Number(ins.avgViews || 0).toLocaleString()}/Short)</strong>
+          <span class="mono">${ins.updatedAt ? escapeHtml(formatRelativeTime(ins.updatedAt)) : ""}</span>
+        </div>
+        <div class="health-card-sub" style="margin-top:4px">${escapeHtml(ins.guidanceSummary || "")}</div>
+        ${buildFormatBarsHtml(ins.topFormats)}
+      `;
+    } else {
+      overviewEl.innerHTML = "";
+    }
+  }
 
-  if (realRows.length === 0) {
-    pubEl.innerHTML = `${insightStripHtml}<div class="empty-box">No uploaded Shorts yet.</div>`;
+  const videoStatsByUrl = new Map();
+  for (const tv of ins?.topVideos || []) {
+    if (tv?.url) videoStatsByUrl.set(tv.url, tv);
+  }
+
+  const allRealRows = state.calendarRows
+    .filter((r) => r.Project_ID && !r.Project_ID.startsWith("EXAMPLE_") && r.YouTube_URL)
+    .reverse();
+
+  const hFmt = String(state.historyFormat || "all").toLowerCase();
+  const hQ = String(state.historySearch || "").trim().toLowerCase();
+  const filteredRows = allRealRows.filter((r) => {
+    const fmt = String(r.Format || "").toLowerCase();
+    if (hFmt !== "all" && !fmt.includes(hFmt)) return false;
+    if (hQ) {
+      const hay = `${r.Streamer || ""} ${r.Title_Hook || ""} ${r.Format || ""} ${r.Notes || ""}`.toLowerCase();
+      if (!hay.includes(hQ)) return false;
+    }
+    return true;
+  });
+
+  const visibleLimit = Math.max(10, Number(state.historyLimit || 20));
+  const visibleRows = filteredRows.slice(0, visibleLimit);
+
+  if (visibleRows.length === 0) {
+    if (loadMoreBtn) loadMoreBtn.classList.add("hidden");
+    pubEl.innerHTML = `<div class="empty-box">${
+      allRealRows.length === 0 ? "No uploaded Shorts yet." : "No Shorts match your search or format filter."
+    }</div>`;
   } else {
-    pubEl.innerHTML =
-      insightStripHtml +
-      realRows
-        .map(
-        (r) => `
+    pubEl.innerHTML = visibleRows
+      .map((r) => {
+        const stat = videoStatsByUrl.get(r.YouTube_URL);
+        const metricBits = [r.Format, r.Publish_Date || ""];
+        if (stat?.views) metricBits.push(`${Number(stat.views).toLocaleString()} views`);
+        if (r.Viewed_Pct) metricBits.push(`${r.Viewed_Pct} retained`);
+        return `
         <div class="row-item">
           <div class="row-main">
             <div class="row-title">${escapeHtml(r.Streamer)} — ${escapeHtml(r.Title_Hook)}</div>
-            <div class="row-sub mono">${escapeHtml(r.Format)} · ${escapeHtml(r.Publish_Date || "")}</div>
+            <div class="row-sub mono">${escapeHtml(metricBits.filter(Boolean).join(" · "))}</div>
           </div>
           <a class="pill-btn pill-soft" style="padding:6px 12px;font-size:12px" href="${escapeHtml(
             r.YouTube_URL
           )}" target="_blank" rel="noopener noreferrer">Watch ↗</a>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
+    if (loadMoreBtn) {
+      const hasMore = filteredRows.length > visibleRows.length;
+      loadMoreBtn.classList.toggle("hidden", !hasMore);
+      if (hasMore) {
+        loadMoreBtn.textContent = `Load More Shorts (${filteredRows.length - visibleRows.length} remaining)`;
+      }
+    }
   }
 
   const runsEl = document.getElementById("runsList");
@@ -1719,7 +1936,7 @@ function renderPublishedHistory() {
     runsEl.innerHTML = `<div class="empty-box">No recent runs yet.</div>`;
   } else {
     runsEl.innerHTML = state.runs
-      .slice(0, 6)
+      .slice(0, 15)
       .map((r) => {
         const startTs = Date.parse(r.run_started_at || r.created_at);
         const endTs = Date.parse(r.updated_at || r.created_at);
@@ -2068,6 +2285,7 @@ async function dispatchProposalJob(proposalId) {
   const isCartoon = Boolean(cCfg?.enabled);
   const selectedThumbStyle = state.proposalThumbOverrides[proposalId] || "";
   const loopEnabled = Boolean(state.seamlessLoop || state.cartoonSeamlessLoop);
+  const privacyChoice = String(state.queuePrivacy || "").trim();
 
   await triggerWorkflow({
     action: "publish-proposal",
@@ -2077,6 +2295,7 @@ async function dispatchProposalJob(proposalId) {
     override_title: titleVal.slice(0, 98),
     override_thumb_headline: thumbVal.slice(0, 48),
     override_vo: voVal.slice(0, 400),
+    ...(privacyChoice === "unlisted" || privacyChoice === "public" ? { privacy_status: privacyChoice } : {}),
     ...(selectedThumbStyle ? { override_thumb_style: selectedThumbStyle } : {}),
     ...(loopEnabled ? { seamless_loop: "true" } : {}),
     ...(durVal ? { override_duration: String(durVal) } : {}),
@@ -2130,18 +2349,16 @@ async function handleApproveProposal(proposalId) {
     renderTracker();
     updateLiveClocks();
 
-    if (remainingPending === 0) {
-      navigateTo("tracker");
-      showToast("Publishing started — tracking live.", "success");
-    } else {
-      const processingCount = (state.activeTracks || []).filter(
-        (t) => t.status !== "completed" && t.status !== "failed"
-      ).length;
-      showToast(
-        `Publishing started (${processingCount} active) — you can publish more below!`,
-        "success"
-      );
-    }
+    const processingCount = (state.activeTracks || []).filter(
+      (t) => t.status !== "completed" && t.status !== "failed"
+    ).length;
+    showToast(
+      remainingPending === 0
+        ? "Publishing started — tracking live at the top."
+        : `Publishing started (${processingCount} active) — review remaining items below.`,
+      "success",
+      { actionLabel: "View Status", onAction: () => navigateTo("tracker"), durationMs: 5000 }
+    );
     setTimeout(refreshAll, 2500);
   } catch (err) {
     showToast(`Failed: ${err.message}`, "error");
@@ -3097,6 +3314,148 @@ async function saveNewsDbToRepo(
   }
 }
 
+function closeShortPreviewModal() {
+  const modal = document.getElementById("shortPreviewModal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function openShortPreviewModal({
+  tagLabel = "NEWS",
+  headline = "",
+  heroImageUrl = "",
+  speakerName = "",
+  speakerRole = "",
+  captionSample = "",
+} = {}) {
+  const modal = document.getElementById("shortPreviewModal");
+  const canvas = document.getElementById("previewPhoneCanvas");
+  if (!modal || !canvas) return;
+  const captionWords = String(captionSample || "BREAKING UPDATE RIGHT NOW")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 4)
+    .join(" ");
+
+  canvas.innerHTML = `
+    ${
+      heroImageUrl
+        ? `<img class="preview-phone-bg" src="${escapeHtml(heroImageUrl)}" alt="" />`
+        : ""
+    }
+    <div class="preview-phone-scrim"></div>
+    <div class="preview-phone-bug">
+      <span>QAB</span>
+      <span class="preview-phone-bug-tag">${escapeHtml(tagLabel)}</span>
+    </div>
+    <div class="preview-phone-headline">${escapeHtml(headline || "Breaking QAB Short")}</div>
+    ${
+      speakerName
+        ? `<div class="preview-phone-lower">
+            <div style="font-size:12px;font-weight:900">${escapeHtml(speakerName)}</div>
+            ${speakerRole ? `<div style="font-size:10px;opacity:0.85">${escapeHtml(speakerRole)}</div>` : ""}
+          </div>`
+        : ""
+    }
+    <div class="preview-phone-caption"><span>${escapeHtml(captionWords)}</span></div>
+  `;
+  modal.classList.remove("hidden");
+}
+
+async function handleHomeQuickPaste() {
+  if (!requireAuth()) return;
+  const input = document.getElementById("homeQuickUrlInput");
+  const hint = document.getElementById("homeQuickUrlHint");
+  const raw = String(input?.value || "").trim();
+  if (!raw) {
+    showToast("Paste any YouTube or X post URL first.", "error");
+    return;
+  }
+  const isXUrl = /^https?:\/\/(?:www\.|mobile\.)?(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/i.test(
+    raw
+  );
+  const isYtUrl = /(?:youtube\.com|youtu\.be)\//i.test(raw);
+
+  if (isXUrl) {
+    if (input) input.value = "";
+    if (hint) hint.textContent = "";
+    navigateTo("news");
+    const xInput = document.getElementById("xPostUrlInput");
+    if (xInput) xInput.value = raw;
+    await handleImportXPost();
+    return;
+  }
+
+  if (isYtUrl) {
+    if (input) input.value = "";
+    if (hint) hint.textContent = "";
+    navigateTo("create");
+    state.createSourceMode = "link";
+    document.querySelectorAll("#createSourceTabs .source-tab").forEach((b) => {
+      b.classList.toggle("selected", b.dataset.src === "link");
+    });
+    const createScoutPane = document.getElementById("createScoutPane");
+    const createLinkPane = document.getElementById("createLinkPane");
+    if (createScoutPane && createLinkPane) {
+      createScoutPane.classList.add("hidden");
+      createLinkPane.classList.remove("hidden");
+    }
+    const ytInput = document.getElementById("youtubeUrlInput");
+    if (ytInput) {
+      ytInput.value = raw;
+      state.youtubeUrl = raw;
+    }
+    await loadYouTubeUrlPreview(raw, "youtubePreviewCard");
+    showToast("YouTube link loaded — pick clip count and click Publish!", "success");
+    return;
+  }
+
+  if (hint) hint.textContent = "Unrecognized link. Paste a valid YouTube video/Shorts URL or public x.com status URL.";
+  showToast("Paste a YouTube or X (x.com) URL.", "error");
+}
+
+function getFilteredPendingNews() {
+  const historyIds = new Set((state.newsHistory || []).map((h) => h?.id).filter(Boolean));
+  const historyHeadlines = (state.newsHistory || []).map((h) => h?.headline).filter(Boolean);
+  const nowMs = Date.now();
+  const pending = (state.newsStories || [])
+    .filter((s) => {
+      const stUpper = String(s?.status || "PENDING").toUpperCase();
+      if (stUpper !== "PENDING") return false;
+      const pubTs = Date.parse(s?.pubDate || s?.createdAt || "");
+      if (!Number.isNaN(pubTs) && nowMs - pubTs > STALE_PENDING_NEWS_MS) return false;
+      if (historyIds.has(s?.id)) return false;
+      if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      const xDiff = (b?.isXTrend ? 1 : 0) - (a?.isXTrend ? 1 : 0);
+      if (xDiff !== 0) return xDiff;
+      const trDiff = (b?.isTrending ? 1 : 0) - (a?.isTrending ? 1 : 0);
+      if (trDiff !== 0) return trDiff;
+      const tb = Date.parse(b?.pubDate || b?.createdAt || "") || 0;
+      const ta = Date.parse(a?.pubDate || a?.createdAt || "") || 0;
+      return tb - ta;
+    });
+  const filteredByCat =
+    state.newsCategory === "all"
+      ? pending
+      : pending.filter((s) => (s.category || "world") === state.newsCategory);
+  const filteredByReg =
+    !state.newsRegion || state.newsRegion === "global"
+      ? filteredByCat
+      : filteredByCat.filter((s) => (s.region || "global") === state.newsRegion);
+  const q = String(state.newsSearch || "").trim().toLowerCase();
+  return filteredByReg.filter((s) => {
+    if (state.newsXOnly && !s.isXTrend && !s.xPostUrl) return false;
+    if (q) {
+      const subjNames = (s.subjects || []).map((p) => p?.name || "").join(" ");
+      const hay = `${s.headline || ""} ${s.summary || ""} ${s.sourceName || ""} ${subjNames}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
 function renderNewsFeed() {
   renderNewsBadgeAndAlert();
   const container = document.getElementById("newsFeedContainer");
@@ -3126,34 +3485,7 @@ function renderNewsFeed() {
     return;
   }
 
-  const historyIds = new Set((state.newsHistory || []).map((h) => h?.id).filter(Boolean));
-  const historyHeadlines = (state.newsHistory || []).map((h) => h?.headline).filter(Boolean);
-  const nowMs = Date.now();
-  const pending = (state.newsStories || [])
-    .filter((s) => {
-      const stUpper = String(s?.status || "PENDING").toUpperCase();
-      if (stUpper !== "PENDING") return false;
-      const pubTs = Date.parse(s?.pubDate || s?.createdAt || "");
-      if (!Number.isNaN(pubTs) && nowMs - pubTs > STALE_PENDING_NEWS_MS) return false;
-      if (historyIds.has(s?.id)) return false;
-      if (historyHeadlines.some((hh) => isSimilarNewsHeadline(hh, s?.headline))) return false;
-      return true;
-    })
-    .sort((a, b) => {
-      const trDiff = (b?.isTrending ? 1 : 0) - (a?.isTrending ? 1 : 0);
-      if (trDiff !== 0) return trDiff;
-      const tb = Date.parse(b?.pubDate || b?.createdAt || "") || 0;
-      const ta = Date.parse(a?.pubDate || a?.createdAt || "") || 0;
-      return tb - ta;
-    });
-  const filteredByCat =
-    state.newsCategory === "all"
-      ? pending
-      : pending.filter((s) => (s.category || "world") === state.newsCategory);
-  const filtered =
-    !state.newsRegion || state.newsRegion === "global"
-      ? filteredByCat
-      : filteredByCat.filter((s) => (s.region || "global") === state.newsRegion);
+  const filtered = getFilteredPendingNews();
 
   if (filtered.length === 0) {
     container.innerHTML = `
@@ -3191,6 +3523,16 @@ function renderNewsFeed() {
       const isPublished = s.status === "PUBLISHED";
       const isApproved = s.status === "APPROVED";
       const isDrafting = Boolean(state.draftingNewsIds[s.id]);
+      const hasXVideo = Array.isArray(s.xMediaVideos) && s.xMediaVideos.length > 0;
+      const hasVideoRef = Boolean(s.videoRefUrl && String(s.videoRefUrl).trim());
+      const hasPhoto = Boolean(s.heroImageUrl || (Array.isArray(s.xMediaPhotos) && s.xMediaPhotos.length > 0) || (Array.isArray(s.subjects) && s.subjects.some((p) => p?.imageUrl)));
+      const mediaPillHtml =
+        hasXVideo || hasVideoRef
+          ? `<span class="news-media-pill ready-video">${hasXVideo ? "🎬 Native X Video" : "🎬 Video Ready"}</span>`
+          : hasPhoto
+            ? `<span class="news-media-pill ready-photo">🖼️ Photo Ready</span>`
+            : `<span class="news-media-pill auto-search">🔍 Auto-Find Video</span>`;
+
       const subjectsHtml =
         Array.isArray(s.subjects) && s.subjects.length > 0
           ? `<div class="news-people-row">${s.subjects
@@ -3243,6 +3585,7 @@ function renderNewsFeed() {
               s.pubDate ? formatRelativeTime(new Date(s.pubDate).toISOString()) : "Breaking"
             )}</span>
           </div>
+          ${mediaPillHtml}
           <h3 class="news-headline">${escapeHtml(s.headline)}</h3>
           <p class="news-summary">${escapeHtml(s.summary || "")}</p>
           ${subjectsHtml}
@@ -3283,9 +3626,12 @@ function renderNewsFeed() {
                   )}" target="_blank" rel="noopener noreferrer" style="flex:1">Live on YouTube ↗</a>`
                 : `<button type="button" class="pill-btn pill-dark news-approve-btn" style="flex:1" ${
                     isApproved ? "disabled" : ""
-                  }>${isApproved ? "Publishing…" : "Approve & Publish Short →"}</button>`
+                  }>${isApproved ? "Publishing…" : "Approve & Publish →"}</button>`
             }
-            <button type="button" class="pill-btn pill-soft news-dismiss-btn" style="padding:9px 13px; font-size:12px">
+            <button type="button" class="pill-btn pill-soft news-preview-btn" style="padding:9px 11px; font-size:12px">
+              Preview
+            </button>
+            <button type="button" class="pill-btn pill-soft news-dismiss-btn" style="padding:9px 11px; font-size:12px">
               Dismiss
             </button>
           </div>
@@ -3298,6 +3644,20 @@ function renderNewsFeed() {
     const id = card.dataset.newsId;
     card.querySelector(".news-ai-draft-btn")?.addEventListener("click", () => handleDraftNewsWithAi(id, card));
     card.querySelector(".news-approve-btn")?.addEventListener("click", () => handleApproveNewsStory(id, card));
+    card.querySelector(".news-preview-btn")?.addEventListener("click", () => {
+      const st = (state.newsStories || []).find((x) => x.id === id);
+      if (!st) return;
+      const hookText = card.querySelector(".news-title-in")?.value?.trim() || st.hookHeadline || st.headline;
+      const scriptLine = card.querySelector(".news-script-in")?.value?.split(/\r?\n/)[0] || st.beats?.[0]?.text || st.summary;
+      openShortPreviewModal({
+        tagLabel: (catLabels[st.category] || "NEWS").toUpperCase(),
+        headline: hookText,
+        heroImageUrl: st.heroImageUrl || st.subjects?.[0]?.imageUrl || "",
+        speakerName: st.subjects?.[0]?.name || "",
+        speakerRole: st.subjects?.[0]?.role || st.sourceName || "",
+        captionSample: scriptLine,
+      });
+    });
     card.querySelector(".news-dismiss-btn")?.addEventListener("click", () => handleDismissNewsStory(id));
   });
 }
@@ -3540,12 +3900,14 @@ async function handleApproveNewsStory(storyId, card) {
     renderNewsFeed();
 
     await saveNewsDbToRepo(repoStoriesPayload, `chore(news): approve ${current.id} [skip ci]`);
+    const privacyChoice = String(state.newsPrivacy || "").trim();
     const ok = await triggerWorkflow({
       action: "publish-news",
       news_id: current.id,
       news_category: current.category || "world",
       news_region: current.region || state.newsRegion || "global",
       news_style: state.newsStyle || "tabloid-brief",
+      ...(privacyChoice === "unlisted" || privacyChoice === "public" ? { privacy_status: privacyChoice } : {}),
     });
 
     if (!ok) {
@@ -3571,10 +3933,13 @@ async function handleApproveNewsStory(storyId, card) {
         youtubeUrl: "",
         completedAtMs: null,
       });
-      navigateTo("tracker");
       renderTracker();
       updateLiveClocks();
-      showToast("News approved — producing & publishing Short!", "success");
+      showToast(
+        `Producing "${current.headline.slice(0, 42)}…" — keep reviewing below!`,
+        "success",
+        { actionLabel: "View Status", onAction: () => navigateTo("tracker"), durationMs: 5000 }
+      );
       setTimeout(refreshAll, 2500);
     }
   } catch (err) {
@@ -3595,29 +3960,55 @@ async function handleDismissNewsStory(storyId) {
   if (!requireAuth()) return;
   const target = (state.newsStories || []).find((s) => s.id === storyId);
   if (!target) return;
+  const origIdx = (state.newsStories || []).findIndex((s) => s.id === storyId);
+  if (state.pendingDismissTimers[storyId]) {
+    clearTimeout(state.pendingDismissTimers[storyId]);
+    delete state.pendingDismissTimers[storyId];
+  }
+
   state.newsStories = (state.newsStories || []).filter((s) => s.id !== storyId);
+  const histEntry = {
+    id: target.id,
+    headline: target.headline,
+    category: target.category || "world",
+    status: "DISMISSED",
+    youtubeUrl: "",
+    finishedAt: new Date().toISOString(),
+  };
   state.newsHistory = [
-    {
-      id: target.id,
-      headline: target.headline,
-      category: target.category || "world",
-      status: "DISMISSED",
-      youtubeUrl: "",
-      finishedAt: new Date().toISOString(),
-    },
+    histEntry,
     ...(state.newsHistory || []).filter((h) => h?.id && h.id !== storyId),
   ].slice(0, 500);
   renderNewsFeed();
-  try {
-    await saveNewsDbToRepo(
-      state.newsStories,
-      `chore(news): dismiss ${storyId} [skip ci]`,
-      state.newsHistory
-    );
-    showToast("Story dismissed and cleared.", "info");
-  } catch (err) {
-    showToast(`Dismiss notice: ${err.message}`, "error");
-  }
+
+  const timer = setTimeout(async () => {
+    delete state.pendingDismissTimers[storyId];
+    try {
+      await saveNewsDbToRepo(
+        state.newsStories,
+        `chore(news): dismiss ${storyId} [skip ci]`,
+        state.newsHistory
+      );
+    } catch (err) {
+      showToast(`Dismiss sync notice: ${err.message}`, "error");
+    }
+  }, 5000);
+  state.pendingDismissTimers[storyId] = timer;
+
+  showToast("Story dismissed.", "info", {
+    durationMs: 5000,
+    actionLabel: "Undo",
+    onAction: () => {
+      clearTimeout(state.pendingDismissTimers[storyId]);
+      delete state.pendingDismissTimers[storyId];
+      state.newsHistory = (state.newsHistory || []).filter((h) => h?.id !== storyId);
+      const restored = [...(state.newsStories || []).filter((s) => s.id !== storyId)];
+      restored.splice(Math.max(0, origIdx), 0, target);
+      state.newsStories = restored;
+      renderNewsFeed();
+      showToast("Story restored.", "success", { durationMs: 2200 });
+    },
+  });
 }
 
 async function handleRunNewsAutopilot(e) {
@@ -4474,8 +4865,65 @@ async function handleFullReset(triggerBtn) {
     newsRegionEl.addEventListener("change", () => {
       state.newsRegion = newsRegionEl.value || "global";
       renderNewsFeed();
+      if (state.authenticated && !state.isScanningNews && getFilteredPendingNews().length === 0) {
+        handleScanLiveNews();
+      }
     });
   }
+
+  document.getElementById("newsSearchInput")?.addEventListener("input", (e) => {
+    state.newsSearch = e.target.value || "";
+    renderNewsFeed();
+  });
+
+  document.getElementById("newsXOnlyBtn")?.addEventListener("click", (e) => {
+    state.newsXOnly = !state.newsXOnly;
+    e.currentTarget.classList.toggle("selected", state.newsXOnly);
+    renderNewsFeed();
+  });
+
+  document.getElementById("newsPrivacySelect")?.addEventListener("change", (e) => {
+    state.newsPrivacy = e.target.value || "public";
+  });
+
+  document.getElementById("queuePrivacySelect")?.addEventListener("change", (e) => {
+    state.queuePrivacy = e.target.value || "public";
+  });
+
+  document.getElementById("homeQuickUrlBtn")?.addEventListener("click", handleHomeQuickPaste);
+  document.getElementById("homeQuickUrlInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleHomeQuickPaste();
+    }
+  });
+
+  document.getElementById("closePreviewModalBtn")?.addEventListener("click", closeShortPreviewModal);
+  document.getElementById("shortPreviewModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "shortPreviewModal") closeShortPreviewModal();
+  });
+
+  document.getElementById("historySearchInput")?.addEventListener("input", (e) => {
+    state.historySearch = e.target.value || "";
+    state.historyLimit = 20;
+    renderPublishedHistory();
+  });
+
+  document.querySelectorAll("#historyFormatChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.historyFormat = btn.dataset.hfmt || "all";
+      state.historyLimit = 20;
+      document.querySelectorAll("#historyFormatChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+      renderPublishedHistory();
+    });
+  });
+
+  document.getElementById("historyLoadMoreBtn")?.addEventListener("click", () => {
+    state.historyLimit = (Number(state.historyLimit) || 20) + 20;
+    renderPublishedHistory();
+  });
 
   document.getElementById("newsAutopilotBtn")?.addEventListener("click", handleRunNewsAutopilot);
 
@@ -4533,6 +4981,9 @@ async function handleFullReset(triggerBtn) {
         b.classList.toggle("selected", b === btn);
       });
       renderNewsFeed();
+      if (state.authenticated && !state.isScanningNews && getFilteredPendingNews().length === 0) {
+        handleScanLiveNews();
+      }
     });
   });
 
