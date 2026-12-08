@@ -180,5 +180,23 @@ export async function buildXNewsFeedSpecs(region = "global", category = "all") {
     xTrendTopic: "Viral on X",
   });
 
+  const nicheTerms =
+    normCat === "sports"
+      ? `(athlete+OR+football+OR+NBA+OR+NFL+OR+soccer+OR+UFC)`
+      : normCat === "tech"
+        ? `(AI+OR+OpenAI+OR+Apple+OR+Tesla+OR+Nvidia+OR+gaming)`
+        : normCat === "politics"
+          ? `(president+OR+election+OR+minister+OR+government+OR+summit)`
+          : `(Afrobeats+OR+hip-hop+OR+rapper+OR+celebrity+OR+singer+OR+movie+OR+streamer)`;
+
+  specs.push({
+    name: "X (Twitter) Culture & Videos",
+    url: `https://news.google.com/rss/search?q=(%22video+posted+on+X%22+OR+%22shared+on+X%22+OR+%22reacts+on+X%22+OR+%22sparks+debate+on+X%22)+${nicheTerms}${regionalHint}+when:1d&${locale}`,
+    feedCategory: normCat,
+    feedRegion: normRegion,
+    isXTrend: true,
+    xTrendTopic: "Trending on X",
+  });
+
   return specs;
 }

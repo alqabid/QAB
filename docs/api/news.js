@@ -767,7 +767,7 @@ function parseRssXml(xml, feedName, category) {
   return items;
 }
 
-function extractEntities(text = "") {
+export function extractEntities(text = "") {
   const clean = String(cleanRssHeadline(text) || "").replace(/['’]s\b/g, " , ");
   const out = [];
   const seen = new Set();
@@ -834,7 +834,7 @@ async function resolveWikiPortrait(name) {
   }
 }
 
-function buildViralHashtags(category, entities = [], headline = "") {
+export function buildViralHashtags(category, entities = [], headline = "") {
   const base = new Set(["#shorts", "#viral", "#trending", ...(CATEGORY_HASHTAGS[category] || CATEGORY_HASHTAGS.world)]);
   for (const e of entities) {
     const token = String(e || "").replace(/[^a-zA-Z0-9\s]/g, "").trim().split(/\s+/).slice(0, 2).join("");

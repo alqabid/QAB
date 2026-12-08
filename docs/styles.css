@@ -2864,3 +2864,44 @@ button {
   margin-top: auto;
   padding-top: 4px;
 }
+
+.x-import-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+}
+
+.x-import-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.x-import-input {
+  flex: 1 1 260px;
+  min-width: 180px;
+  margin: 0 !important;
+}
+
+.x-import-hint {
+  font-size: 12px;
+  color: var(--muted);
+  flex-basis: 100%;
+}
+
+.x-import-hint:empty {
+  display: none;
+}

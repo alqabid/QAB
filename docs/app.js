@@ -3261,7 +3261,7 @@ function renderNewsFeed() {
               </div>
               <div class="field-wrap">
                 <label>Video Reference URL (optional — auto-finds news clip if blank)</label>
-                <input type="url" class="news-video-in" value="${escapeHtml(s.videoRefUrl || "")}" placeholder="https://www.youtube.com/watch?v=... (optional)" />
+                <input type="url" class="news-video-in" value="${escapeHtml(s.videoRefUrl || "")}" placeholder="https://www.youtube.com/watch?v=... or https://x.com/.../status/... (optional)" />
               </div>
               <div class="field-wrap">
                 <label>Trending Hashtags</label>
@@ -3300,6 +3300,67 @@ function renderNewsFeed() {
     card.querySelector(".news-approve-btn")?.addEventListener("click", () => handleApproveNewsStory(id, card));
     card.querySelector(".news-dismiss-btn")?.addEventListener("click", () => handleDismissNewsStory(id));
   });
+}
+
+async function handleImportXPost() {
+  if (!requireAuth()) return;
+  const input = document.getElementById("xPostUrlInput");
+  const btn = document.getElementById("xPostImportBtn");
+  const hint = document.getElementById("xPostImportHint");
+  const rawUrl = String(input?.value || "").trim();
+  if (!rawUrl) {
+    showToast("Paste a public X (x.com / twitter.com) status URL first.", "error");
+    return;
+  }
+  if (!/^https?:\/\/(?:www\.|mobile\.)?(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/i.test(rawUrl)) {
+    showToast("Invalid X post URL. Expected https://x.com/<user>/status/<id>", "error");
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (hint) hint.textContent = "Importing X post, text & media…";
+  try {
+    const res = await fetch(
+      `/api/x-inspect?url=${encodeURIComponent(rawUrl)}&region=${encodeURIComponent(
+        state.newsRegion || "global"
+      )}&style=${encodeURIComponent(state.newsStyle || "tabloid-brief")}`,
+      { credentials: "same-origin" }
+    );
+    const data = await res.json();
+    if (!res.ok || !data?.story) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+
+    const st = data.story;
+    state.newsStories = [st, ...(state.newsStories || []).filter((s) => s.id !== st.id)];
+    state.newsHistory = (state.newsHistory || []).filter((h) => h?.id !== st.id);
+
+    // Ensure card is immediately visible regardless of previous category chip filter
+    if (state.newsCategory && state.newsCategory !== "all" && state.newsCategory !== st.category) {
+      state.newsCategory = "all";
+      document
+        .querySelectorAll("#newsCategoryChips [data-newscat]")
+        .forEach((chip) => chip.classList.toggle("selected", chip.dataset.newscat === "all"));
+    }
+
+    await saveNewsDbToRepo(state.newsStories, `chore(news): import X post @${data.post?.screenName || "x"} [skip ci]`);
+    renderNewsFeed();
+
+    if (input) input.value = "";
+    const mediaNote =
+      data.post?.videoCount > 0
+        ? `${data.post.videoCount} video + ${data.post.photoCount || 0} photo(s)`
+        : data.post?.photoCount > 0
+          ? `${data.post.photoCount} photo(s)`
+          : "text/portrait ready";
+    if (hint) hint.textContent = `Imported @${data.post?.screenName || "x"} (${mediaNote}) via ${data.post?.provider || "public X"}.`;
+    showToast(`Imported @${data.post?.screenName || "X"}'s post (${mediaNote}) — ready to Approve & Publish!`, "success");
+  } catch (err) {
+    if (hint) hint.textContent = err?.message || "Could not import X post.";
+    showToast(`X import failed: ${err?.message || "Error"}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 async function handleScanLiveNews() {
@@ -4419,6 +4480,14 @@ async function handleFullReset(triggerBtn) {
   document.getElementById("newsAutopilotBtn")?.addEventListener("click", handleRunNewsAutopilot);
 
   document.getElementById("newsScanLiveBtn")?.addEventListener("click", handleScanLiveNews);
+
+  document.getElementById("xPostImportBtn")?.addEventListener("click", handleImportXPost);
+  document.getElementById("xPostUrlInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleImportXPost();
+    }
+  });
 
   document.getElementById("newsCloudScoutBtn")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;

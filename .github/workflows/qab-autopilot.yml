@@ -57,6 +57,11 @@ on:
           - split-broadcast
           - direct-clip
           - deep-brief
+      x_url:
+        description: "Optional public X (x.com / twitter.com) post URL for direct publish-news"
+        required: false
+        default: ""
+        type: string
       storyboard_id:
         description: "Storyboard ID in _queue/storyboards.json (used with render-storyboard)"
         required: false
@@ -231,6 +236,7 @@ jobs:
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_X_URL: ${{ inputs.x_url || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
@@ -310,6 +316,7 @@ jobs:
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
+          NEWS_X_URL: ${{ inputs.x_url || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { PATHS, runCommand, ytDlpCmd } from "./env.mjs";
 import { generateFreeLlmJson } from "./free-llm.mjs";
+import { extractEmbeddedXUrlsFromHtml, fetchFreeXPost, parseXPostUrl } from "./x-media.mjs";
 
 const BLOCKED_IMAGE_RE =
   /(?:J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc|favicon|sprite|\.svg(?:\?|$)|brand[_-]?logo|site[_-]?logo|default[_-]?avatar|blank|spacer|1x1|pixel|tracking|badge|icon[_-]?(?:16|24|32|48))/i;
@@ -67,9 +68,9 @@ function isUsableEditorialImageUrl(rawUrl = "") {
  * Resolves Google News / publisher redirects where possible and extracts
  * editorial article photos (og:image, twitter:image, itemprop=image).
  */
-export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) {
+export async function scrapeArticleBundle(sourceUrl, { timeoutMs = 9000 } = {}) {
   const raw = String(sourceUrl || "").trim();
-  if (!/^https?:\/\//i.test(raw)) return [];
+  if (!/^https?:\/\//i.test(raw)) return { images: [], xUrls: [] };
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), Math.max(2500, Number(timeoutMs) || 9000));
@@ -84,10 +85,10 @@ export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) 
       },
       signal: ctrl.signal,
     });
-    if (!res.ok) return [];
+    if (!res.ok) return { images: [], xUrls: [] };
     const ctype = String(res.headers.get("content-type") || "").toLowerCase();
     if (ctype && !ctype.includes("html") && !ctype.includes("xml") && !ctype.includes("text")) {
-      return [];
+      return { images: [], xUrls: [] };
     }
     const html = await res.text();
     const baseUrl = res.url || raw;
@@ -127,7 +128,6 @@ export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) 
       if (contentMatch?.[1]) pushUrl(contentMatch[1]);
     }
 
-    // Check link rel="image_src" if meta tags returned nothing
     if (found.length === 0) {
       const linkTags = html.match(/<link\b[^>]{4,400}>/gi) || [];
       for (const tag of linkTags) {
@@ -137,12 +137,18 @@ export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) 
       }
     }
 
-    return found.slice(0, 4);
+    const xUrls = extractEmbeddedXUrlsFromHtml(html, 3);
+    return { images: found.slice(0, 4), xUrls };
   } catch {
-    return [];
+    return { images: [], xUrls: [] };
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function scrapeArticleImages(sourceUrl, { timeoutMs = 9000 } = {}) {
+  const bundle = await scrapeArticleBundle(sourceUrl, { timeoutMs });
+  return bundle.images;
 }
 
 /**
@@ -399,8 +405,10 @@ export async function gatherEditorialVisuals({
     .filter(Boolean)
     .slice(0, 3);
 
-  const [articleImages, personHits] = await Promise.all([
-    story?.sourceUrl ? scrapeArticleImages(story.sourceUrl, { timeoutMs: 8000 }) : Promise.resolve([]),
+  const [articleBundle, personHits] = await Promise.all([
+    story?.sourceUrl && !parseXPostUrl(story.sourceUrl)
+      ? scrapeArticleBundle(story.sourceUrl, { timeoutMs: 8000 })
+      : Promise.resolve({ images: [], xUrls: [] }),
     Promise.all(
       cleanPersons.map(async (name) => {
         const urls = [];
@@ -426,9 +434,78 @@ export async function gatherEditorialVisuals({
     ),
   ]);
 
+  const articleImages = articleBundle.images || [];
+  const candidateXUrls = Array.from(
+    new Set(
+      [
+        story?.xPostUrl,
+        parseXPostUrl(story?.videoRefUrl) ? story.videoRefUrl : "",
+        ...(articleBundle.xUrls || []),
+      ]
+        .map((u) => String(u || "").trim())
+        .filter((u) => Boolean(parseXPostUrl(u)))
+    )
+  ).slice(0, 2);
+
+  const resolvedXPosts = (
+    await Promise.all(candidateXUrls.map((xu) => fetchFreeXPost(xu, { timeoutMs: 7000 }).catch(() => null)))
+  ).filter(Boolean);
+
   const personImages = new Map();
   const allEditorialImages = [];
   const seen = new Set();
+
+  const xVideos = [];
+  const seenVideos = new Set();
+  for (const xv of Array.isArray(story?.xMediaVideos) ? story.xMediaVideos : []) {
+    if (xv?.url && !seenVideos.has(xv.url)) {
+      seenVideos.add(xv.url);
+      xVideos.push({
+        url: xv.url,
+        thumbnailUrl: xv.thumbnailUrl || "",
+        duration: Number(xv.duration || 0),
+        credit: xv.credit || story?.sourceName || "X Video",
+        statusId: xv.statusId || "",
+      });
+    }
+  }
+
+  for (const post of resolvedXPosts) {
+    const xCredit = `@${post.screenName} · X`;
+    for (const v of post.videos || []) {
+      if (v?.url && !seenVideos.has(v.url)) {
+        seenVideos.add(v.url);
+        xVideos.push({
+          url: v.url,
+          thumbnailUrl: v.thumbnailUrl || "",
+          duration: Number(v.duration || 0),
+          credit: xCredit,
+          statusId: post.statusId,
+        });
+      }
+    }
+    for (const imgUrl of post.photos || []) {
+      const key = String(imgUrl || "").toLowerCase();
+      if (!key || seen.has(key) || !isUsableEditorialImageUrl(imgUrl)) continue;
+      seen.add(key);
+      allEditorialImages.push({
+        url: imgUrl,
+        credit: xCredit,
+        person: cleanPersons[0] || post.authorName || "",
+      });
+    }
+  }
+
+  for (const xp of Array.isArray(story?.xMediaPhotos) ? story.xMediaPhotos : []) {
+    const key = String(xp || "").toLowerCase();
+    if (!key || seen.has(key) || !isUsableEditorialImageUrl(xp)) continue;
+    seen.add(key);
+    allEditorialImages.push({
+      url: xp,
+      credit: String(story?.sourceName || "X Post").slice(0, 32),
+      person: cleanPersons[0] || "",
+    });
+  }
 
   for (const hit of personHits) {
     if (hit.urls.length > 0) {
@@ -457,9 +534,16 @@ export async function gatherEditorialVisuals({
     });
   }
 
+  const xContext = resolvedXPosts
+    .map((p) => `@${p.screenName}: ${p.text}`)
+    .join(" | ")
+    .slice(0, 360);
+
   return {
     articleImages,
     personImages,
     allEditorialImages,
+    xVideos,
+    xContext,
   };
 }

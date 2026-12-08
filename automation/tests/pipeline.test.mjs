@@ -17,6 +17,16 @@ import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trend
 import { mergeNewsDb } from "../scripts/sync-state.mjs";
 import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
 import { matchesEntityInFilename } from "../scripts/lib/media-researcher.mjs";
+import {
+  parseXPostUrl,
+  extractEmbeddedXUrlsFromHtml,
+  cleanXPostText,
+} from "../scripts/lib/x-media.mjs";
+import {
+  parseXPostUrl as apiParseXPostUrl,
+  extractEmbeddedXUrlsFromHtml as apiExtractEmbeddedXUrlsFromHtml,
+  cleanXPostText as apiCleanXPostText,
+} from "../../docs/api/_x-media.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AUTOMATION_ROOT = path.resolve(__dirname, "..");
@@ -171,4 +181,37 @@ test("Entity filename matcher prevents unrelated Wikimedia photo leakage", () =>
   assert.equal(matchesEntityInFilename("Burna_Boy_at_Coachella_2019.jpg", "Burna Boy"), true);
   assert.equal(matchesEntityInFilename("NVIDIA_Jensen_Huang_computex.jpg", "Nvidia"), true);
   assert.equal(matchesEntityInFilename("Random_Building_London.jpg", "Travis Scott"), false);
+});
+
+test("Free X post URL parser & embedded article X extractor match across engine and Vercel API", () => {
+  const sample = "https://mobile.twitter.com/PopBase/status/1865432109876543210?s=20";
+  const parsed = parseXPostUrl(sample);
+  const apiParsed = apiParseXPostUrl(sample);
+  assert.deepEqual(parsed, {
+    screenName: "PopBase",
+    statusId: "1865432109876543210",
+    canonicalUrl: "https://x.com/PopBase/status/1865432109876543210",
+  });
+  assert.deepEqual(apiParsed, parsed);
+  assert.equal(parseXPostUrl("https://youtube.com/watch?v=123"), null);
+
+  const html = `
+    <div>
+      <blockquote class="twitter-tweet"><a href="https://twitter.com/RapTV/status/111222333444555"></a></blockquote>
+      <a href="https://x.com/RapTV/status/111222333444555?ref=1">dup</a>
+      <a href="https://x.com/BurnaBoy/status/999888777666555">second</a>
+    </div>
+  `;
+  const extracted = extractEmbeddedXUrlsFromHtml(html, 3);
+  const apiExtracted = apiExtractEmbeddedXUrlsFromHtml(html, 3);
+  assert.deepEqual(extracted, [
+    "https://x.com/RapTV/status/111222333444555",
+    "https://x.com/BurnaBoy/status/999888777666555",
+  ]);
+  assert.deepEqual(apiExtracted, extracted);
+
+  const cleaned = cleanXPostText("Burna Boy drops surprise single! https://t.co/abc123XYZ");
+  const apiCleaned = apiCleanXPostText("Burna Boy drops surprise single! https://t.co/abc123XYZ");
+  assert.equal(cleaned, "Burna Boy drops surprise single!");
+  assert.equal(apiCleaned, cleaned);
 });
