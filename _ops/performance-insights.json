@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-07T21:09:43.809Z",
+  "updatedAt": "2026-12-08T04:46:16.986Z",
   "totalVideos": 87,
-  "totalViews": 16882,
-  "avgViews": 194,
+  "totalViews": 17980,
+  "avgViews": 207,
   "topFormats": [
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 1992,
-      "avgViews": 664,
-      "avgLikes": 6
+      "totalViews": 2335,
+      "avgViews": 778,
+      "avgLikes": 7
     },
     {
       "name": "clip",
       "count": 22,
-      "totalViews": 8680,
-      "avgViews": 395,
+      "totalViews": 8939,
+      "avgViews": 406,
       "avgLikes": 5
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1323,
-      "avgViews": 331,
+      "totalViews": 1367,
+      "avgViews": 342,
       "avgLikes": 3
     },
     {
       "name": "comparison",
       "count": 8,
-      "totalViews": 1405,
-      "avgViews": 176,
-      "avgLikes": 2
+      "totalViews": 1470,
+      "avgViews": 184,
+      "avgLikes": 3
     },
     {
       "name": "news",
       "count": 50,
-      "totalViews": 3482,
-      "avgViews": 70,
+      "totalViews": 3869,
+      "avgViews": 77,
       "avgLikes": 1
     }
   ],
@@ -44,43 +44,43 @@
     {
       "name": "Kai Cenat vs Tylil",
       "count": 1,
-      "totalViews": 1217,
-      "avgViews": 1217,
-      "avgLikes": 11
+      "totalViews": 1265,
+      "avgViews": 1265,
+      "avgLikes": 12
     },
     {
       "name": "Tota",
       "count": 2,
-      "totalViews": 1834,
-      "avgViews": 917,
+      "totalViews": 1911,
+      "avgViews": 956,
       "avgLikes": 9
     },
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2691,
-      "avgViews": 897,
+      "totalViews": 2832,
+      "avgViews": 944,
       "avgLikes": 15
     },
     {
       "name": "Blueface Mom Says",
       "count": 1,
-      "totalViews": 798,
-      "avgViews": 798,
+      "totalViews": 841,
+      "avgViews": 841,
       "avgLikes": 6
     },
     {
       "name": "Rakai",
       "count": 7,
-      "totalViews": 2804,
-      "avgViews": 401,
+      "totalViews": 2825,
+      "avgViews": 404,
       "avgLikes": 4
     },
     {
       "name": "Ray",
       "count": 4,
-      "totalViews": 1526,
-      "avgViews": 382,
+      "totalViews": 1564,
+      "avgViews": 391,
       "avgLikes": 3
     }
   ],
@@ -91,7 +91,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1451,
+      "views": 1454,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-05T07:42:48Z"
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
       "format": "clip",
       "streamer": "Tota",
-      "views": 1429,
+      "views": 1441,
       "likes": 9,
       "comments": 0,
       "publishedAt": "2026-12-06T13:48:34Z"
@@ -113,7 +113,7 @@
       "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1352,
+      "views": 1424,
       "likes": 16,
       "comments": 0,
       "publishedAt": "2026-12-06T14:52:33Z"
@@ -124,7 +124,7 @@
       "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1327,
+      "views": 1396,
       "likes": 29,
       "comments": 0,
       "publishedAt": "2026-12-07T08:13:48Z"
@@ -135,11 +135,11 @@
       "url": "https://www.youtube.com/shorts/RAr3YpozDPk",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1309,
+      "views": 1325,
       "likes": 14,
       "comments": 0,
       "publishedAt": "2026-12-06T14:51:27Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (664 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1217 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1451 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (778 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1265 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1454 views)."
 }

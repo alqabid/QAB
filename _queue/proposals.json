@@ -1,5 +1,158 @@
 [
   {
+    "id": "prop_mxe81hmf_a346",
+    "createdAt": "2026-12-08T04:51:00.087Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/92267e4e-fa54-4e24-bece-3e9ab948592e/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
+      "videoId": "2951552817",
+      "vodOffset": 9900,
+      "createdAt": "2026-12-07T02:53:40Z",
+      "gameId": "509672",
+      "titleKey": "ray::what-did-he-say-lmao",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "What did he say? LMAO",
+      "viewCount": 11,
+      "durationSec": 40.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/92267e4e-fa54-4e24-bece-3e9ab948592e/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:AgreeableBumblingAlmondTBTacoRight-Tf9DoA3gicxiIw2R",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/AgreeableBumblingAlmondTBTacoRight-Tf9DoA3gicxiIw2R",
+        "videoId": "2951552817",
+        "vodOffset": 5234,
+        "createdAt": "2026-12-07T01:35:58Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Ray",
+        "streamerHandle": "@RAYASIANBOY",
+        "platform": "TWITCH",
+        "title": "IDK!?",
+        "viewCount": 46,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4ff688cd-8857-4e15-93af-e1b66bc05d83/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Ray drops the wildest stream confession #shorts",
+      "hookHeadline": "RAY REVEALS A WEIRD SECRET",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "WHAT DID HE SAY",
+      "thumbPill": "WATCH THIS",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting, Ray looking shocked and laughing in a high-tech streaming setup with dramatic colored backlighting and smoke effects.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAY",
+        "mainTitle": "WEIRD FLEX",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray sitting in a dark gaming room with neon backlighting, making a shocked face and gesturing toward his chest."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 6.2,
+          "endSec": 11.4,
+          "reason": "unhinged question hook"
+        },
+        {
+          "startSec": 26,
+          "endSec": 39.9,
+          "reason": "hilarious shocking confession"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 13,
+          "endSec": 22,
+          "reason": "absurd logic debate"
+        }
+      ],
+      "introVoText": "Wait until you hear what Ray just admitted on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "irl",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "40s · Full Moment",
+          "totalSec": 40,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "WHAT DID HE SAY"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WHAT DID HE SAY"
+        }
+      ],
+      "hookReason": "The bizarre and unexpected topic creates an immediate curiosity gap that forces viewers to watch until the punchline.",
+      "youtubeDescription": "Ray shares an unbelievable personal story live on Twitch (@RAYASIANBOY). Don't forget to like and subscribe for more viral clips!\n\n#Ray #Twitch #StreamerMoments #Shorts"
+    }
+  },
+  {
     "id": "prop_mxdj1zys_cfdf",
     "createdAt": "2026-12-07T17:11:33.460Z",
     "status": "PUBLISHED",

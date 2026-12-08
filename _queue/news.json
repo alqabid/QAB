@@ -1,6 +1,764 @@
 {
-  "updatedAt": "2026-12-07T21:09:54.307Z",
+  "updatedAt": "2026-12-08T04:57:51.020Z",
   "stories": [
+    {
+      "id": "wn_f6ccf79cdf",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space",
+      "hookHeadline": "BLAKE LIVELY AND RYAN REYNOLDS' SCULPTURAL GLASS PENDANTS",
+      "viralTitle": "Blake Lively & Ryan Reynolds' Dining Room Trend #shorts",
+      "summary": "Blake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.",
+      "sourceName": "Homes and Gardens",
+      "sourceUrl": "https://www.homesandgardens.com/celebrity-homes/blake-lively-ryan-reynolds-anti-minimalist-pendants",
+      "pubDate": "Mon, 7 Dec 2026 20:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T04:57:32.854Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRev1cicgIF5IAizIf39PV1ZckgRugCvGQ4RAINzWX7RtfSlz392SJp697xlik",
+      "subjects": [
+        {
+          "name": "Blake Lively",
+          "canonicalTitle": "Blake Lively",
+          "role": "American actress (born 1987)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Ryan Reynolds",
+          "canonicalTitle": "Ryan Reynolds",
+          "role": "Canadian-American actor and entrepreneur (born",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Anti-Minimalist Pendants",
+          "canonicalTitle": "The Life of a Showgirl",
+          "role": "2025 studio album by Taylor Swift",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BlakeLively",
+        "#RyanReynolds",
+        "#InteriorDesign",
+        "#HomeDecor",
+        "#DiningRoom",
+        "#DesignTrends",
+        "#CelebrityHomes",
+        "#AntiMinimalist",
+        "#GlassPendants",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Blake Lively",
+        "Ryan Reynolds",
+        "Anti-Minimalist Pendants",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BlakeLively",
+        "RyanReynolds",
+        "AntiMinimalistPendants",
+        "Anti",
+        "InteriorDesign"
+      ],
+      "youtubeDescription": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space\nBlake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.\nReported via Homes and Gardens.\nFollow @qabid1 for fast daily world news.\n#BlakeLively #RyanReynolds #InteriorDesign #HomeDecor #DiningRoom #DesignTrends #CelebrityHomes #AntiMinimalist #GlassPendants #QAB #shorts #viral",
+      "videoQueries": [
+        "Blake Lively and Ryan Reynolds anti minimalist pendants",
+        "Blake Lively dining space architectural design",
+        "Ryan Reynolds sculptural glass pendants",
+        "Blake Lively interview speech news",
+        "Blake Lively and Ryan Reynolds news clip",
+        "Ryan Reynolds news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Blake Lively and Ryan Reynolds are warming up their dining space with anti-minimalist sculptural glass pendants.",
+          "layout": "full",
+          "videoQuery": "Blake Lively and Ryan Reynolds anti minimalist pendants",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Blake Lively",
+              "role": "American actress (born 1987)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ryan Reynolds",
+              "role": "Canadian-American actor and entrepreneur (born",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up on sculptural glass dining room pendant lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The celebrity couple's bold lighting choice serves as a masterclass in styling modern dining areas.",
+          "layout": "full",
+          "videoQuery": "Blake Lively dining space architectural design",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Blake Lively",
+              "role": "American actress (born 1987)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Stylish dining room interior featuring warm glass pendant fixtures.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Design experts highlight the fixtures for bringing texture and warmth away from strict minimalism.",
+          "layout": "full",
+          "videoQuery": "Ryan Reynolds sculptural glass pendants",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Ryan Reynolds",
+              "role": "Canadian-American actor and entrepreneur (born",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Detailed shot of anti-minimalist glass pendant lighting in a home.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0bf7671ba6",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "NFL Power Rankings: Stacking all 32 teams for Week 13, plus early draft nuggets",
+      "hookHeadline": "NFL POWER RANKINGS DROP FOR WEEK 13",
+      "viralTitle": "NFL Power Rankings: Stacking All 32 Teams For Week 13 #shorts",
+      "summary": "ESPN releases the official NFL Power Rankings stacking all 32 teams ahead of Week 13 alongside early draft nuggets.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50645384/nfl-power-rankings-week-13-draft-position-needs-quarterbacks",
+      "pubDate": "Mon, 7 Dec 2026 20:10:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T04:57:35.187Z",
+      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTJAvf8mv3RtLgnQfHs1y4rvKc-wqj1S_d8d6spaLN5U2vvbQ8aVjZA5jCjiQI",
+      "subjects": [
+        {
+          "name": "NFL Power Rankings",
+          "canonicalTitle": "List of Super Bowl champions",
+          "role": "",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/1986_Jeno%27s_Pizza_-_15_-_Willie_Davis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#nfl",
+        "#nflpowerrankings",
+        "#espn",
+        "#week13",
+        "#nfldraft",
+        "#football",
+        "#sportsnews",
+        "#qab",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#highlights"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "NFL Power Rankings",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NFLPowerRankings",
+        "PowerRankings",
+        "Stacking",
+        "Week",
+        "nfl",
+        "nflpowerrankings",
+        "espn"
+      ],
+      "youtubeDescription": "NFL Power Rankings: Stacking all 32 teams for Week 13, plus early draft nuggets\nESPN releases the official NFL Power Rankings stacking all 32 teams ahead of Week 13 alongside early draft nuggets.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#nfl #nflpowerrankings #espn #week13 #nfldraft #football #sportsnews #qab #shorts #viral #trending #highlights",
+      "videoQueries": [
+        "NFL Power Rankings Week 13",
+        "NFL football field action",
+        "NFL draft scouting analysis",
+        "NFL Power Rankings interview speech news",
+        "NFL Power Rankings Stacking all news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "ESPN drops the brand new NFL Power Rankings stacking all 32 teams for Week 13.",
+          "layout": "full",
+          "videoQuery": "NFL Power Rankings Week 13",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "NFL Power Rankings",
+              "role": "",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/1986_Jeno%27s_Pizza_-_15_-_Willie_Davis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic displaying NFL Power Rankings Week 13 update.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The updated list ranks every single franchise as the playoff race intensifies significantly.",
+          "layout": "full",
+          "videoQuery": "NFL football field action",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "NFL Power Rankings",
+              "role": "",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/1986_Jeno%27s_Pizza_-_15_-_Willie_Davis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of NFL players on the field during games.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Analysts also reveal early draft nuggets as franchises look ahead to the future.",
+          "layout": "full",
+          "videoQuery": "NFL draft scouting analysis",
+          "speakerName": "Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "NFL Power Rankings",
+              "role": "",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/1986_Jeno%27s_Pizza_-_15_-_Willie_Davis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Graphics showing college football draft prospects and team logos.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_956f0762d9",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "GTA 6 Has Taken Over the Music Industry",
+      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
+      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
+      "summary": "GTA 6 has officially taken over the entire music industry.",
+      "sourceName": "Vocal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:39.751Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Has Taken",
+          "canonicalTitle": "Taken (film)",
+          "role": "2008 film by Pierre Morel",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music Industry",
+          "canonicalTitle": "Music industry",
+          "role": "Creation and selling of music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#MusicIndustry",
+        "#Gaming",
+        "#GamingNews",
+        "#GTA6News",
+        "#Entertainment",
+        "#PopCulture",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Has Taken",
+        "Music Industry",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HasTaken",
+        "MusicIndustry",
+        "TakenOver",
+        "fyp",
+        "GTA6",
+        "GrandTheftAuto",
+        "Gaming"
+      ],
+      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "GTA 6 music industry takeover",
+        "Grand Theft Auto 6 game footage",
+        "Music industry news update",
+        "Has Taken interview speech news",
+        "GTA Has Taken Over the news clip",
+        "Music Industry news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "layout": "full",
+          "videoQuery": "GTA 6 music industry takeover",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto 6 game footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b20ffdc46",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "GITEX GLOBAL 2026: UAE Minister and Industry Titans Launch World’s Largest AI Economy Summit",
+      "hookHeadline": "UAE MINISTER AND INDUSTRY TITANS LAUNCH WORLD’S LARGEST AI E",
+      "viralTitle": "UAE Launches World’s Largest AI Economy Summit! #shorts",
+      "summary": "UAE Minister and industry titans officially launch the world's largest AI economy summit at GITEX GLOBAL 2026.",
+      "sourceName": "FF News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mWk90emNEeExSUVZzNjZCN0RyN0lTR2lmaEdoX1Y4NDR2Q24telhOU1FUdEhheHNaWWNsM29Gazk1V1BHYV9DWnpRZ0tVZFZUV01BR1hZeEx5bUFSM1ZleW5YT3dzbnVTci01clJNTXZNVVptMGNuQnFsYw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:34:43 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:42.526Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "UAE Minister",
+          "canonicalTitle": "List of prime ministers of the United Arab Emirates",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Industry Titans Launch",
+          "canonicalTitle": "Titan Company",
+          "role": "Indian multinational jeweller and watchmaker",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Logo_of_Titan_Company%2C_May_2018.svg/120px-Logo_of_Titan_Company%2C_May_2018.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Largest AI Economy",
+          "canonicalTitle": "AI bubble",
+          "role": "Concept asserting ongoing market bubble",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/AI_circular_deals_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GITEX2026",
+        "#UAETech",
+        "#AIEconomy",
+        "#TechNews",
+        "#ArtificialIntelligence",
+        "#Innovation",
+        "#GlobalTech",
+        "#QAB",
+        "#FutureTech",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "UAE Minister",
+        "Industry Titans Launch",
+        "Largest AI Economy",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "UAEMinister",
+        "IndustryTitansLaunch",
+        "LargestAIEconomy",
+        "Minister",
+        "GITEX2026",
+        "UAETech"
+      ],
+      "youtubeDescription": "GITEX GLOBAL 2026: UAE Minister and Industry Titans Launch World’s Largest AI Economy Summit\nUAE Minister and industry titans officially launch the world's largest AI economy summit at GITEX GLOBAL 2026.\nReported via FF News.\nFollow @qabid1 for fast daily world news.\n#GITEX2026 #UAETech #AIEconomy #TechNews #ArtificialIntelligence #Innovation #GlobalTech #QAB #FutureTech #shorts #viral #trending",
+      "videoQueries": [
+        "UAE Minister GITEX GLOBAL 2026",
+        "Industry Titans AI Economy Summit",
+        "GITEX GLOBAL 2026 AI Summit",
+        "UAE Minister interview speech news",
+        "GITEX GLOBAL 2026 UAE Minister news clip",
+        "Industry Titans Launch news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "UAE Minister and industry titans launch the world's largest AI economy summit at GITEX GLOBAL 2026.",
+          "layout": "full",
+          "videoQuery": "UAE Minister GITEX GLOBAL 2026",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "UAE Minister",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/1280px-Flag_of_the_United_Arab_Emirates.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "UAE Minister speaking at GITEX GLOBAL 2026 AI summit stage.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "Global industry leaders gather as the massive new artificial intelligence economic initiative gets underway.",
+          "layout": "full",
+          "videoQuery": "Industry Titans AI Economy Summit",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Industry Titans Launch",
+              "role": "Indian multinational jeweller and watchmaker",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Logo_of_Titan_Company%2C_May_2018.svg/120px-Logo_of_Titan_Company%2C_May_2018.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Audience and industry titans attending the massive AI economy summit.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4d00b4344e",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again",
+      "hookHeadline": "EA CONFIRMS IRON MAN GAME AI BLUNDER",
+      "viralTitle": "EA Says Iron Man Game Used AI... Then Takes It Back! #shorts",
+      "summary": "Electronic Arts triggered confusion after stating the new Iron Man game may have been created with AI, before retracting the statement and then reversing themselves again.",
+      "sourceName": "Aftermath",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxTkJnMmdzZHp2U2E1clc3anlFNHpBbmJhVjlldlFkV0V4cllFVy1IRkxlWl9nVEsxOFNtdmxkenVBSGNSLWJCVmRMbWd1c040dWpaQUdySmNZRVowa2o2eVdYRG1mQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 02:46:46 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:46.200Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Iron Man Game",
+          "canonicalTitle": "Iron Man (video game)",
+          "role": "2008 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Have Been Created",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/You_have_been_warned_-_geograph.org.uk_-_847657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Unsays It",
+          "canonicalTitle": "Datu Unsay",
+          "role": "Municipality in Maguindanao del Sur, Philippin",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Datu_Unsay_Archway.jpg/3840px-Datu_Unsay_Archway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#EA",
+        "#IronMan",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#TechNews",
+        "#VideoGames",
+        "#ElectronicArts",
+        "#AIGaming",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Iron Man Game",
+        "Have Been Created",
+        "Unsays It",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "IronManGame",
+        "HaveBeenCreated",
+        "UnsaysIt",
+        "Says",
+        "EA"
+      ],
+      "youtubeDescription": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again\nElectronic Arts triggered confusion after stating the new Iron Man game may have been created with AI, before retracting the statement and then reversing themselves again.\nReported via Aftermath.\nFollow @qabid1 for fast daily world news.\n#EA #IronMan #GamingNews #ArtificialIntelligence #TechNews #VideoGames #ElectronicArts #AIGaming #QAB #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Iron Man Game development announcement",
+        "Electronic Arts company press conference",
+        "Have Been Created gaming industry interview",
+        "EA Iron Man Game AI controversy",
+        "Electronic Arts development updates",
+        "Iron Man video game announcement"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Electronic Arts dropped a bombshell, claiming the new Iron Man game may have been created using artificial intelligence.",
+          "layout": "full",
+          "videoQuery": "Iron Man Game development announcement",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Iron Man Game",
+              "role": "2008 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing EA logo and Iron Man game art with a flashing AI warning tag.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The gaming giant immediately walked back the statement, only to flip-flop and suggest artificial intelligence was involved after all.",
+          "layout": "full",
+          "videoQuery": "Electronic Arts company press conference",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Unsays It",
+              "role": "Municipality in Maguindanao del Sur, Philippin",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Datu_Unsay_Archway.jpg/3840px-Datu_Unsay_Archway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen graphic showing a retracting statement arrow followed by a spinning question mark.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The chaotic messaging leaves players and developers questioning the exact development methods behind the highly anticipated superhero title.",
+          "layout": "full",
+          "videoQuery": "Have Been Created gaming industry interview",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Have Been Created",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/You_have_been_warned_-_geograph.org.uk_-_847657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Gamer silhouette looking at a glowing monitor displaying conflicting press releases.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2e952e915c",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Cardi B Teases New Album and Tour in 2027, Says No to Acting",
+      "hookHeadline": "CARDI B SETS 2027 ALBUM AND TOUR, REJECTS HOLLYWOOD",
+      "viralTitle": "Cardi B 2027 Album and Tour Confirmed #shorts",
+      "summary": "Cardi B has officially announced plans to drop a new album and hit the road for a tour in 2027 while turning down acting roles.",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/cardi-b-album-tour-2027-no-acting/",
+      "pubDate": "Tue, 08 Dec 2026 01:27:30 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:48.456Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-cardi-b-album-tour.jpg?format=natural",
+      "subjects": [
+        {
+          "name": "Teases New Album",
+          "canonicalTitle": "Swag (Justin Bieber album)",
+          "role": "2025 studio album by Justin Bieber",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CardiB",
+        "#HipHop",
+        "#RapNews",
+        "#NewMusic",
+        "#TourLife",
+        "#XXL",
+        "#MusicNews",
+        "#GenZ",
+        "#Culture",
+        "#Trending",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Teases New Album",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TeasesNewAlbum",
+        "Cardi",
+        "Teases",
+        "Album",
+        "CardiB",
+        "HipHop",
+        "RapNews"
+      ],
+      "youtubeDescription": "Cardi B Teases New Album and Tour in 2027, Says No to Acting\nCardi B has officially announced plans to drop a new album and hit the road for a tour in 2027 while turning down acting roles.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#CardiB #HipHop #RapNews #NewMusic #TourLife #XXL #MusicNews #GenZ #Culture #Trending #shorts #viral",
+      "videoQueries": [
+        "Cardi B new album 2027 interview",
+        "Cardi B talking about acting roles",
+        "Cardi B tour announcement XXL",
+        "Teases New Album interview speech news",
+        "Cardi Teases New Album and news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Cardi B is locking in a brand new studio album and massive tour for 2027.",
+          "layout": "full",
+          "videoQuery": "Cardi B new album 2027 interview",
+          "speakerName": "Cardi B",
+          "speakerRole": "Rapper",
+          "subjects": [
+            {
+              "name": "Teases New Album",
+              "role": "2025 studio album by Justin Bieber",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic of Cardi B with 2027 album text",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The rap superstar confirmed she is keeping her full focus on music instead of pursuing acting.",
+          "layout": "full",
+          "videoQuery": "Cardi B talking about acting roles",
+          "speakerName": "Cardi B",
+          "speakerRole": "Artist",
+          "subjects": [
+            {
+              "name": "Teases New Album",
+              "role": "2025 studio album by Justin Bieber",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Clips of Cardi B performing live on stage",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_9d15e5fb06",
       "category": "sports",
@@ -117,161 +875,6 @@
             }
           ],
           "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9ca5b48480",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Jacky Liang killing: Youngest suspect set to face murder charge in Brooklyn chef's killing",
-      "hookHeadline": "YOUNGEST SUSPECT CHARGED IN BROOKLYN CHEF'S MURDER",
-      "viralTitle": "Youngest Suspect Faces Murder Charge in Brooklyn Chef Killing #shorts",
-      "summary": "The youngest suspect in the killing of Brooklyn chef Jacky Liang is set to face a murder charge.",
-      "sourceName": "ABC7 New York",
-      "sourceUrl": "https://abc7ny.com/post/youngest-suspect-jacky-liang-killing-appear-family-court-outrage-grows/20127441/",
-      "pubDate": "Mon, 7 Dec 2026 09:50:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:03:34.194Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTRZU-nKmXsMPYdqLqgxbe4vgx-4U_eJx_QWx6V7AngRjeaazXjtxLFnA-8J04",
-      "subjects": [
-        {
-          "name": "Jacky Liang",
-          "canonicalTitle": "Liang (surname)",
-          "role": "Surname list",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Brooklyn",
-          "canonicalTitle": "Brooklyn",
-          "role": "Borough and county in New York, US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#JackyLiang",
-        "#Brooklyn",
-        "#NewYorkNews",
-        "#CrimeNews",
-        "#ABC7NY",
-        "#JusticeForJacky",
-        "#BreakingNews",
-        "#CourtUpdate",
-        "#NYC",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Jacky Liang",
-        "Brooklyn",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "JackyLiang",
-        "Youngest",
-        "fyp",
-        "NewYorkNews",
-        "CrimeNews",
-        "ABC7NY"
-      ],
-      "youtubeDescription": "Jacky Liang killing: Youngest suspect set to face murder charge in Brooklyn chef's killing\nThe youngest suspect in the killing of Brooklyn chef Jacky Liang is set to face a murder charge.\nReported via ABC7 New York.\nFollow @qabid1 for fast daily world news.\n#JackyLiang #Brooklyn #NewYorkNews #CrimeNews #ABC7NY #JusticeForJacky #BreakingNews #CourtUpdate #NYC #shorts #viral #trending",
-      "videoQueries": [
-        "Brooklyn court exterior news report",
-        "police investigation Brooklyn New York",
-        "Jacky Liang Brooklyn crime scene",
-        "Jacky Liang interview speech news",
-        "Jacky Liang killing Youngest suspect news clip",
-        "Brooklyn news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The youngest suspect in the killing of Brooklyn chef Jacky Liang is facing a murder charge.",
-          "layout": "full",
-          "videoQuery": "Brooklyn court exterior news report",
-          "speakerName": "Jacky Liang",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jacky Liang",
-              "canonicalTitle": "Liang (surname)",
-              "role": "Surname list",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Brooklyn",
-              "canonicalTitle": "Brooklyn",
-              "role": "Borough and county in New York, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "News broadcast graphic showing court exterior in Brooklyn New York.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Investigators confirmed the juvenile will be formally arraigned on homicide counts in a Brooklyn courtroom.",
-          "layout": "full",
-          "videoQuery": "police investigation Brooklyn New York",
-          "speakerName": "Jacky Liang",
-          "speakerRole": "Field Correspondent",
-          "subjects": [
-            {
-              "name": "Jacky Liang",
-              "canonicalTitle": "Liang (surname)",
-              "role": "Surname list",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Brooklyn",
-              "canonicalTitle": "Brooklyn",
-              "role": "Borough and county in New York, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "B-roll footage of police officers outside in Brooklyn.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "The tragic death of the local chef sparked massive outrage across the New York borough.",
-          "layout": "full",
-          "videoQuery": "Jacky Liang Brooklyn crime scene",
-          "speakerName": "Jacky Liang",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jacky Liang",
-              "canonicalTitle": "Liang (surname)",
-              "role": "Surname list",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E6%A2%81.svg/250px-%E6%A2%81.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Brooklyn",
-              "canonicalTitle": "Brooklyn",
-              "role": "Borough and county in New York, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brooklyn_skyline.jpg/3840px-Brooklyn_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Street view in Brooklyn where the tragic incident occurred.",
           "transition": "none",
           "sfx": "none"
         }
@@ -3466,375 +4069,19 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "global"
-    },
-    {
-      "id": "wn_a109d020c1",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse",
-      "hookHeadline": "JESSE EISENBERG TAKES AIM AT PRETENCIOUS ACTING CULTURE",
-      "viralTitle": "Jesse Eisenberg Slams Hollywood Blowhards #shorts",
-      "summary": "Actor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.",
-      "sourceName": "Gothamist",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdEJjSjJ3blJVZE80RHRiS184eW9ScmFXTG9DUFZRZWtsbG5kVU14VmVhR0FsNWRPU3AzYzZ6TW5iVXZueXJKYklna3FHYTZvdTlBUlA3OWJOX29jTlVLTVRqYmZ5eTEwQ3k2VnduZEpsZW1nZ1lEdTRHNGdsNjhpR1ZHaHJKSlAzbFZ2czZJQ2pmTEJmVnhDeVVuMkt3NWNQdDhyT1pmTkxVZw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:00:00 GMT",
-      "createdAt": "2026-12-07T17:37:33.398Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Early Addition",
-          "canonicalTitle": "Addition",
-          "role": "Arithmetic operation",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Jesse Eisenberg",
-          "canonicalTitle": "Jesse Eisenberg",
-          "role": "American actor, playwright, and filmmaker (bor",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#JesseEisenberg",
-        "#Hollywood",
-        "#ActorLife",
-        "#Gothamist",
-        "#EntertainmentNews",
-        "#FilmIndustry",
-        "#CelebrityNews",
-        "#PopCulture",
-        "#MovieStars",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Early Addition",
-        "Jesse Eisenberg",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "EarlyAddition",
-        "JesseEisenberg",
-        "fyp",
-        "news",
-        "Hollywood",
-        "ActorLife",
-        "Gothamist"
-      ],
-      "youtubeDescription": "Early Addition: Jesse Eisenberg vs. the blowhard actor up on his moral high horse\nActor and filmmaker Jesse Eisenberg sharply criticizes pretentious blowhard actors who hide behind moral high horses.\nReported via Gothamist.\nFollow @qabid1 for fast daily world news.\n#JesseEisenberg #Hollywood #ActorLife #Gothamist #EntertainmentNews #FilmIndustry #CelebrityNews #PopCulture #MovieStars #QAB #shorts #viral",
-      "videoQueries": [
-        "Jesse Eisenberg interview red carpet",
-        "Actor Jesse Eisenberg film premiere",
-        "Jesse Eisenberg talking about acting",
-        "Hollywood actor speaking at event",
-        "Early Addition interview speech news",
-        "Early Addition Jesse Eisenberg the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "American actor Jesse Eisenberg has launched a scathing critique against pretentious industry blowhards.",
-          "layout": "full",
-          "videoQuery": "Jesse Eisenberg interview red carpet",
-          "speakerName": "Early Addition",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Early Addition",
-              "canonicalTitle": "Addition",
-              "role": "Arithmetic operation",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Jesse Eisenberg",
-              "canonicalTitle": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dynamic cut to Jesse Eisenberg speaking at a press event.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The playwright and filmmaker specifically targeted colleagues riding high horses with fake moral superiority.",
-          "layout": "full",
-          "videoQuery": "Actor Jesse Eisenberg film premiere",
-          "speakerName": "Early Addition",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Early Addition",
-              "canonicalTitle": "Addition",
-              "role": "Arithmetic operation",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Jesse Eisenberg",
-              "canonicalTitle": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up on Jesse Eisenberg gesturing during an interview.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Gothamist highlighted the fiery remarks from the filmmaker as the latest debate shakes up the entertainment world.",
-          "layout": "full",
-          "videoQuery": "Jesse Eisenberg talking about acting",
-          "speakerName": "Early Addition",
-          "speakerRole": "Broadcast Host",
-          "subjects": [
-            {
-              "name": "Early Addition",
-              "canonicalTitle": "Addition",
-              "role": "Arithmetic operation",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Addition01.svg/250px-Addition01.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Jesse Eisenberg",
-              "canonicalTitle": "Jesse Eisenberg",
-              "role": "American actor, playwright, and filmmaker (bor",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/3840px-JesseEisenberg-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Graphic overlay displaying the Gothamist article headline.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8a00518941",
-      "category": "politics",
-      "newsStyle": "tabloid-brief",
-      "headline": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
-      "hookHeadline": "UK TO PROVIDE MORE STORM SHADOW MISSILES TO UKRAINE AS Z",
-      "viralTitle": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Princ #shorts",
-      "summary": "It marks the Ukrainian president's first official audience with the Prince of Wales.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 14:50:49 GMT",
-      "createdAt": "2026-12-07T17:02:49.569Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2662/live/a65fab80-f24c-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [
-        {
-          "name": "Storm Shadow",
-          "canonicalTitle": "Storm Shadow",
-          "role": "Franco-British cruise missile",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Prince William",
-          "canonicalTitle": "William, Prince of Wales",
-          "role": "Heir apparent to the British throne (born 1982",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Zelensky",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#StormShadow",
-        "#PrinceWilliam",
-        "#Ukraine",
-        "#Zelensky"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Storm Shadow",
-        "Prince William",
-        "Ukraine",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "StormShadow",
-        "PrinceWilliam",
-        "Zelensky"
-      ],
-      "youtubeDescription": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William\n\nReported via BBC Politics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #StormShadow #PrinceWilliam #Ukraine #Zelensky",
-      "videoQueries": [
-        "Storm Shadow interview speech news",
-        "provide more Storm Shadow missiles news clip",
-        "Prince William news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William.",
-          "layout": "full",
-          "speakerName": "Storm Shadow",
-          "speakerRole": "Franco-British cruise missile",
-          "subjects": [
-            {
-              "name": "Storm Shadow",
-              "canonicalTitle": "Storm Shadow",
-              "role": "Franco-British cruise missile",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Prince William",
-              "canonicalTitle": "William, Prince of Wales",
-              "role": "Heir apparent to the British throne (born 1982",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Storm Shadow news footage",
-          "visualPrompt": "News broadcast footage for UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "It marks the Ukrainian president's first official audience with the Prince of Wales.",
-          "layout": "full",
-          "speakerName": "Storm Shadow",
-          "speakerRole": "Heir apparent to the British throne (born 1982",
-          "subjects": [
-            {
-              "name": "Storm Shadow",
-              "canonicalTitle": "Storm Shadow",
-              "role": "Franco-British cruise missile",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RAF_Museum%2C_Colindale%2C_London_-_DSC06025.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Prince William",
-              "canonicalTitle": "William, Prince of Wales",
-              "role": "Heir apparent to the British throne (born 1982",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prince_of_Wales_at_State_Banquet_2025-09-17_%280.75_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Prince William news",
-          "visualPrompt": "Direct news footage showing key figures in UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "global"
-    },
-    {
-      "id": "wn_be78c0fae3",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "headline": "French billionaire Vincent Bolloré slapped inside courthouse",
-      "hookHeadline": "FRENCH BILLIONAIRE VINCENT BOLLORÉ SLAPPED INSIDE COURTH",
-      "viralTitle": "French billionaire Vincent Bolloré slapped inside courthouse #shorts",
-      "summary": "French billionaire Vincent Bolloré slapped inside courthouse",
-      "sourceName": "Financial Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPalgxNzRQQnJmX25MOHZySEFXRHRYY1dSWFpJRnRtTVJFY0gyUGpZMkdjLUdnVTB0cXJHM29HX0N1VmxoSUl0aDZFSi01WjVSME1ERUpweWtoUmxsUElhOG42U3NGUTdjNFJRU0NIUFZpejVkVTY0OERyX1pEeDlSUEZob3M?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:48:34 GMT",
-      "createdAt": "2026-12-07T16:42:40.791Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Vincent Bollor",
-          "canonicalTitle": "Rampage: President Down",
-          "role": "2016 action thriller film by Uwe Boll",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#VincentBollor",
-        "#French",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Vincent Bollor",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "VincentBollor",
-        "French",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "French billionaire Vincent Bolloré slapped inside courthouse\n\nReported via Financial Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #VincentBollor #French #fyp #news",
-      "videoQueries": [
-        "Vincent Bollor interview speech news",
-        "French billionaire Vincent Bollor slapped news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "French billionaire Vincent Bolloré slapped inside courthouse.",
-          "layout": "full",
-          "speakerName": "Vincent Bollor",
-          "speakerRole": "2016 action thriller film by Uwe Boll",
-          "subjects": [
-            {
-              "name": "Vincent Bollor",
-              "canonicalTitle": "Rampage: President Down",
-              "role": "2016 action thriller film by Uwe Boll",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ac/Rampage-president_down-2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Vincent Bollor news footage",
-          "visualPrompt": "News broadcast footage for French billionaire Vincent Bolloré slapped inside courthouse",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "europe"
     }
   ],
   "history": [
+    {
+      "id": "wn_9ca5b48480",
+      "headline": "Jacky Liang killing: Youngest suspect set to face murder charge in Brooklyn chef's killing",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/2CS3aeSJMhE",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T04:57:28.543Z"
+    },
     {
       "id": "wn_2451792f86",
       "headline": "Ruth Kadiri Sparks Debate On Feminism, Says Women Must Protect Themselves",
