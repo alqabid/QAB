@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:01:34.409Z",
+  "updatedAt": "2026-12-08T12:01:42.028Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -549,6 +549,118 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T12:00:49.345Z"
+    },
+    {
+      "id": "wn_7f018a8c7c",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
+      "hookHeadline": "GTA VI ALBUM TRACKLIST DROPS",
+      "viralTitle": "GTA 6 Album Tracklist Leaks Are Actually Wild #shorts",
+      "summary": "The full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:24:26.198Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Grand Theft Auto",
+          "canonicalTitle": "Grand Theft Auto",
+          "role": "Video game series",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Full Tracklist",
+          "canonicalTitle": "This City Is Ours",
+          "role": "British television series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#GamingNews",
+        "#GTA",
+        "#NewMusic",
+        "#GamingCommunity",
+        "#Pubity",
+        "#Complex",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "GTA6",
+        "GrandTheftAuto",
+        "GamingNews",
+        "GTA",
+        "NewMusic",
+        "GamingCommunity",
+        "Pubity",
+        "Complex",
+        "shorts",
+        "viral",
+        "trending",
+        "hiphopnews"
+      ],
+      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\n\nThe full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.\n\n#GTA6 #GrandTheftAuto #GamingNews #GTA #NewMusic #GamingCommunity #Pubity #Complex #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Grand Theft Auto video game series",
+        "Full Tracklist television series",
+        "Grand Theft Auto game trailer gameplay",
+        "Grand Theft Auto interview speech news",
+        "Grand Theft Auto GTA The news clip",
+        "Full Tracklist news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto has officially revealed the full tracklist for its upcoming GTA VI album project.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto video game series",
+          "speakerName": "Desk",
+          "speakerRole": "Culture Anchor",
+          "subjects": [
+            {
+              "name": "Grand Theft Auto",
+              "role": "Video game series",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic typography showing Grand Theft Auto VI album reveal text against a dark gaming background.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive song lineup arrives straight from the British television series Full Tracklist rollout.",
+          "layout": "full",
+          "videoQuery": "Full Tracklist television series",
+          "speakerName": "Desk",
+          "speakerRole": "Culture Anchor",
+          "subjects": [
+            {
+              "name": "Full Tracklist",
+              "role": "British television series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Sleek split screen showing music production graphics and television broadcast visuals.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T12:01:40.563Z"
     },
     {
       "id": "wn_56e3b4a4df",
@@ -5142,122 +5254,6 @@
             }
           ],
           "visualPrompt": "User tapping on the Year In Review feature on screen",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7f018a8c7c",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "hookHeadline": "GTA VI ALBUM TRACKLIST DROPS",
-      "viralTitle": "GTA 6 Album Tracklist Leaks Are Actually Wild #shorts",
-      "summary": "The full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T09:24:26.198Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Grand Theft Auto",
-          "canonicalTitle": "Grand Theft Auto",
-          "role": "Video game series",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Full Tracklist",
-          "canonicalTitle": "This City Is Ours",
-          "role": "British television series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#GamingNews",
-        "#GTA",
-        "#NewMusic",
-        "#GamingCommunity",
-        "#Pubity",
-        "#Complex",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Grand Theft Auto",
-        "Full Tracklist",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "GrandTheftAuto",
-        "FullTracklist",
-        "GrandTheft",
-        "Auto",
-        "GTA6",
-        "GamingNews"
-      ],
-      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\nThe full tracklist for the upcoming Grand Theft Auto VI album has officially dropped.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #GTA #NewMusic #GamingCommunity #Pubity #Complex #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Grand Theft Auto video game series",
-        "Full Tracklist television series",
-        "Grand Theft Auto game trailer gameplay",
-        "Grand Theft Auto interview speech news",
-        "Grand Theft Auto GTA The news clip",
-        "Full Tracklist news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Grand Theft Auto has officially revealed the full tracklist for its upcoming GTA VI album project.",
-          "layout": "full",
-          "videoQuery": "Grand Theft Auto video game series",
-          "speakerName": "Desk",
-          "speakerRole": "Culture Anchor",
-          "subjects": [
-            {
-              "name": "Grand Theft Auto",
-              "role": "Video game series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dynamic typography showing Grand Theft Auto VI album reveal text against a dark gaming background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive song lineup arrives straight from the British television series Full Tracklist rollout.",
-          "layout": "full",
-          "videoQuery": "Full Tracklist television series",
-          "speakerName": "Desk",
-          "speakerRole": "Culture Anchor",
-          "subjects": [
-            {
-              "name": "Full Tracklist",
-              "role": "British television series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/This_City_Is_Ours.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Sleek split screen showing music production graphics and television broadcast visuals.",
           "transition": "none",
           "sfx": "none"
         }
