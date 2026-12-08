@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T04:57:51.020Z",
+  "updatedAt": "2026-12-08T08:53:02.895Z",
   "stories": [
     {
       "id": "wn_f6ccf79cdf",
@@ -51,28 +51,20 @@
         "#viral"
       ],
       "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Blake Lively",
-        "Ryan Reynolds",
-        "Anti-Minimalist Pendants",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
         "BlakeLively",
         "RyanReynolds",
-        "AntiMinimalistPendants",
-        "Anti",
-        "InteriorDesign"
+        "InteriorDesign",
+        "HomeDecor",
+        "DiningRoom",
+        "DesignTrends",
+        "CelebrityHomes",
+        "AntiMinimalist",
+        "GlassPendants",
+        "QAB",
+        "shorts",
+        "viral"
       ],
-      "youtubeDescription": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space\nBlake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.\nReported via Homes and Gardens.\nFollow @qabid1 for fast daily world news.\n#BlakeLively #RyanReynolds #InteriorDesign #HomeDecor #DiningRoom #DesignTrends #CelebrityHomes #AntiMinimalist #GlassPendants #QAB #shorts #viral",
+      "youtubeDescription": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space\n\nBlake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.\n\n#BlakeLively #RyanReynolds #InteriorDesign #HomeDecor #DiningRoom #DesignTrends #CelebrityHomes #AntiMinimalist #GlassPendants #QAB #shorts #viral",
       "videoQueries": [
         "Blake Lively and Ryan Reynolds anti minimalist pendants",
         "Blake Lively dining space architectural design",
@@ -103,7 +95,8 @@
           ],
           "visualPrompt": "Close up on sculptural glass dining room pendant lighting.",
           "transition": "none",
-          "sfx": "boom"
+          "sfx": "boom",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-2",
@@ -121,7 +114,8 @@
           ],
           "visualPrompt": "Stylish dining room interior featuring warm glass pendant fixtures.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         },
         {
           "id": "beat-3",
@@ -139,12 +133,15 @@
           ],
           "visualPrompt": "Detailed shot of anti-minimalist glass pendant lighting in a home.",
           "transition": "none",
-          "sfx": "none"
+          "sfx": "none",
+          "motion": "zoom-in"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T08:53:01.554Z"
     },
     {
       "id": "wn_0bf7671ba6",
@@ -274,44 +271,42 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_956f0762d9",
-      "category": "entertainment",
-      "region": "global",
+      "id": "wn_9d15e5fb06",
+      "category": "sports",
+      "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "GTA 6 Has Taken Over the Music Industry",
-      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
-      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
-      "summary": "GTA 6 has officially taken over the entire music industry.",
-      "sourceName": "Vocal",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T04:57:39.751Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
+      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
+      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
+      "sourceName": "The Denver Post",
+      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
+      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:51:46.062Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
       "subjects": [
         {
-          "name": "Has Taken",
-          "canonicalTitle": "Taken (film)",
-          "role": "2008 film by Pierre Morel",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Avalanche",
+          "canonicalTitle": "Avalanche",
+          "role": "Rapid flow of a mass of snow down a slope",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Music Industry",
-          "canonicalTitle": "Music industry",
-          "role": "Creation and selling of music",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Ilya Nabokov",
+          "role": ""
         }
       ],
       "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#MusicIndustry",
-        "#Gaming",
-        "#GamingNews",
-        "#GTA6News",
-        "#Entertainment",
-        "#PopCulture",
+        "#ColoradoAvalanche",
+        "#ILYA",
+        "#NHLDebut",
+        "#NHL",
+        "#NewYorkIslanders",
+        "#Hockey",
+        "#SportsNews",
         "#QAB",
+        "#IceHockey",
         "#shorts",
         "#viral",
         "#trending"
@@ -321,66 +316,178 @@
         "viral",
         "trending",
         "breaking news",
-        "entertainment",
+        "sports",
         "daily news",
         "qab",
-        "Has Taken",
-        "Music Industry",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HasTaken",
-        "MusicIndustry",
-        "TakenOver",
-        "fyp",
-        "GTA6",
-        "GrandTheftAuto",
-        "Gaming"
+        "Avalanche",
+        "NHL",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "IlyaNabokov",
+        "Islanders",
+        "ColoradoAvalanche",
+        "ILYA",
+        "NHLDebut",
+        "NewYorkIslanders"
       ],
-      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
       "videoQueries": [
-        "GTA 6 music industry takeover",
-        "Grand Theft Auto 6 game footage",
-        "Music industry news update",
-        "Has Taken interview speech news",
-        "GTA Has Taken Over the news clip",
-        "Music Industry news interview"
+        "Ilya Nabokov Avalanche practice ice",
+        "Colorado Avalanche NHL game action",
+        "New York Islanders stadium arena",
+        "NHL hockey match gameplay",
+        "Avalanche interview speech news",
+        "Avalanche top prospect Ilya Nabokov news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
           "layout": "full",
-          "videoQuery": "GTA 6 music industry takeover",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Ilya Nabokov Avalanche practice ice",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
           "layout": "full",
-          "videoQuery": "Grand Theft Auto 6 game footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Colorado Avalanche NHL game action",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
+          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1734a107db",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
+      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
+      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
+      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
+      "sourceName": "MLive.com",
+      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
+      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:52:01.925Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
+      "subjects": [],
+      "hashtags": [
+        "#Michigan",
+        "#MusicFestival",
+        "#2027Lineup",
+        "#LiveMusic",
+        "#FestivalSeason",
+        "#ConcertLife",
+        "#MichiganEvents",
+        "#MusicNews",
+        "#QAB",
+        "#FestivalLineup",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Michigan",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "MusicFestival",
+        "2027Lineup",
+        "LiveMusic",
+        "FestivalSeason",
+        "ConcertLife",
+        "MichiganEvents"
+      ],
+      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
+      "videoQueries": [
+        "Michigan music festival stage crowd",
+        "concert festival lineup announcement screen",
+        "live music festival performance Michigan",
+        "Michigan interview speech news",
+        "Michigan biggest music festival just news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
+          "layout": "full",
+          "videoQuery": "Michigan music festival stage crowd",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
+          "layout": "full",
+          "videoQuery": "concert festival lineup announcement screen",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
+          "layout": "full",
+          "videoQuery": "live music festival performance Michigan",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
         }
@@ -503,6 +610,122 @@
             }
           ],
           "visualPrompt": "Audience and industry titans attending the massive AI economy summit.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_956f0762d9",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "GTA 6 Has Taken Over the Music Industry",
+      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
+      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
+      "summary": "GTA 6 has officially taken over the entire music industry.",
+      "sourceName": "Vocal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:39.751Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Has Taken",
+          "canonicalTitle": "Taken (film)",
+          "role": "2008 film by Pierre Morel",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music Industry",
+          "canonicalTitle": "Music industry",
+          "role": "Creation and selling of music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#MusicIndustry",
+        "#Gaming",
+        "#GamingNews",
+        "#GTA6News",
+        "#Entertainment",
+        "#PopCulture",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Has Taken",
+        "Music Industry",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HasTaken",
+        "MusicIndustry",
+        "TakenOver",
+        "fyp",
+        "GTA6",
+        "GrandTheftAuto",
+        "Gaming"
+      ],
+      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "GTA 6 music industry takeover",
+        "Grand Theft Auto 6 game footage",
+        "Music industry news update",
+        "Has Taken interview speech news",
+        "GTA Has Taken Over the news clip",
+        "Music Industry news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "layout": "full",
+          "videoQuery": "GTA 6 music industry takeover",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto 6 game footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
           "transition": "none",
           "sfx": "none"
         }
@@ -751,232 +974,6 @@
             }
           ],
           "visualPrompt": "Clips of Cardi B performing live on stage",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9d15e5fb06",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
-      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
-      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
-      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
-      "sourceName": "The Denver Post",
-      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
-      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:51:46.062Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
-      "subjects": [
-        {
-          "name": "Avalanche",
-          "canonicalTitle": "Avalanche",
-          "role": "Rapid flow of a mass of snow down a slope",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Ilya Nabokov",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#ColoradoAvalanche",
-        "#ILYA",
-        "#NHLDebut",
-        "#NHL",
-        "#NewYorkIslanders",
-        "#Hockey",
-        "#SportsNews",
-        "#QAB",
-        "#IceHockey",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Avalanche",
-        "NHL",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "IlyaNabokov",
-        "Islanders",
-        "ColoradoAvalanche",
-        "ILYA",
-        "NHLDebut",
-        "NewYorkIslanders"
-      ],
-      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
-      "videoQueries": [
-        "Ilya Nabokov Avalanche practice ice",
-        "Colorado Avalanche NHL game action",
-        "New York Islanders stadium arena",
-        "NHL hockey match gameplay",
-        "Avalanche interview speech news",
-        "Avalanche top prospect Ilya Nabokov news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
-          "layout": "full",
-          "videoQuery": "Ilya Nabokov Avalanche practice ice",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
-          "layout": "full",
-          "videoQuery": "Colorado Avalanche NHL game action",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1734a107db",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
-      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
-      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
-      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
-      "sourceName": "MLive.com",
-      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:52:01.925Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
-      "subjects": [],
-      "hashtags": [
-        "#Michigan",
-        "#MusicFestival",
-        "#2027Lineup",
-        "#LiveMusic",
-        "#FestivalSeason",
-        "#ConcertLife",
-        "#MichiganEvents",
-        "#MusicNews",
-        "#QAB",
-        "#FestivalLineup",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Michigan",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "fyp",
-        "news",
-        "MusicFestival",
-        "2027Lineup",
-        "LiveMusic",
-        "FestivalSeason",
-        "ConcertLife",
-        "MichiganEvents"
-      ],
-      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
-      "videoQueries": [
-        "Michigan music festival stage crowd",
-        "concert festival lineup announcement screen",
-        "live music festival performance Michigan",
-        "Michigan interview speech news",
-        "Michigan biggest music festival just news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
-          "layout": "full",
-          "videoQuery": "Michigan music festival stage crowd",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
-          "layout": "full",
-          "videoQuery": "concert festival lineup announcement screen",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
-          "layout": "full",
-          "videoQuery": "live music festival performance Michigan",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
         }
