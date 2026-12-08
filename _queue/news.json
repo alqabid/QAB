@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:00:03.691Z",
+  "updatedAt": "2026-12-08T12:00:24.933Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -253,6 +253,86 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T11:59:30.802Z"
+    },
+    {
+      "id": "wn_19357703a2",
+      "category": "campus",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "hookHeadline": "JAKE HUTTER LIFTS CORTLAND MEN'S SOCCER TO NCAA DIVISION",
+      "viralTitle": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title #shorts",
+      "summary": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
+      "sourceName": "Newsday",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdFlhN2lEcW1wektObjQ1VEYwZTNjRG9QV2t2Sjl4MXAwVmN4MDZ5eVVaUllYR1lOZzRrR0F0eEc5SHRwemJ2cEFJSVFBT3FxS09uc1RSVjBHMXJ0MHZEMzlNNnlnaTFtSnJlbmNBWXFwRFZ3SjE2WGxKRlgzNTZiLWQwWDI0T1ZQSzFTajZrMlg4M2Frc2VPZmg3bTNhOWZiRl9oT2IxVE5RNkhXZUlhWA?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:22:52 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.807Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Jake Hutter",
+          "role": "AI researcher",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "NCAA Division III",
+          "role": "Division of the National Collegiate Athletic",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/NCAA_DIII_logo_c.svg/330px-NCAA_DIII_logo_c.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#JakeHutter",
+        "#NCAADivision",
+        "#Jake",
+        "#Hutter"
+      ],
+      "youtubeDescription": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title\n\nJake Hutter lifts Cortland men's soccer to NCAA Division III title\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #JakeHutter #NCAADivision #Jake #Hutter",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title.",
+          "speakerName": "Jake Hutter",
+          "speakerRole": "AI researcher",
+          "subjects": [
+            {
+              "name": "Jake Hutter",
+              "role": "AI researcher",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "JakeHutter",
+        "NCAADivision",
+        "Jake",
+        "Hutter"
+      ],
+      "updatedAt": "2026-12-08T12:00:23.494Z"
     },
     {
       "id": "wn_d8d073ca86",
@@ -2641,69 +2721,6 @@
           "subjects": [],
           "transition": "none",
           "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_19357703a2",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
-      "hookHeadline": "JAKE HUTTER LIFTS CORTLAND MEN'S SOCCER TO NCAA DIVISION",
-      "viralTitle": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title #shorts",
-      "summary": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title",
-      "sourceName": "Newsday",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdFlhN2lEcW1wektObjQ1VEYwZTNjRG9QV2t2Sjl4MXAwVmN4MDZ5eVVaUllYR1lOZzRrR0F0eEc5SHRwemJ2cEFJSVFBT3FxS09uc1RSVjBHMXJ0MHZEMzlNNnlnaTFtSnJlbmNBWXFwRFZ3SjE2WGxKRlgzNTZiLWQwWDI0T1ZQSzFTajZrMlg4M2Frc2VPZmg3bTNhOWZiRl9oT2IxVE5RNkhXZUlhWA?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:22:52 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.807Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Jake Hutter",
-          "role": "AI researcher",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "NCAA Division III",
-          "role": "Division of the National Collegiate Athletic",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/NCAA_DIII_logo_c.svg/330px-NCAA_DIII_logo_c.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#JakeHutter",
-        "#NCAADivision",
-        "#Jake",
-        "#Hutter"
-      ],
-      "youtubeDescription": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title\n\nReported via Newsday.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #JakeHutter #NCAADivision #Jake #Hutter",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Jake Hutter lifts Cortland men's soccer to NCAA Division III title.",
-          "speakerName": "Jake Hutter",
-          "speakerRole": "AI researcher",
-          "subjects": [
-            {
-              "name": "Jake Hutter",
-              "role": "AI researcher",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
         }
       ],
       "status": "PENDING",
