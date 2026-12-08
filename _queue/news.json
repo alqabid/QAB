@@ -1,6 +1,114 @@
 {
-  "updatedAt": "2026-12-08T10:29:14.986Z",
+  "updatedAt": "2026-12-08T10:29:32.369Z",
   "stories": [
+    {
+      "id": "wn_e499784964",
+      "category": "tech",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Goldman Sachs is seeing the first signs of AI taking American jobs",
+      "hookHeadline": "GOLDMAN SACHS SPOTS FIRST SIGNS OF AI JOB CUTS",
+      "viralTitle": "Goldman Sachs Confirms AI is Taking American Jobs #shorts",
+      "summary": "Investment bank Goldman Sachs reports the first concrete signs of artificial intelligence replacing American jobs.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
+      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:28:00.420Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTn5_vpCcdtxb82IgCKBJMJEPPiv8WEZOEZ1MXp18f-dBPYflm_7tK-RFViJqo",
+      "subjects": [
+        {
+          "name": "Goldman Sachs",
+          "canonicalTitle": "Goldman Sachs",
+          "role": "American investment bank",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#GoldmanSachs",
+        "#ArtificialIntelligence",
+        "#AITech",
+        "#JobMarket",
+        "#TechNews",
+        "#BusinessNews",
+        "#Economy",
+        "#FutureOfWork",
+        "#Automation",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "GoldmanSachs",
+        "ArtificialIntelligence",
+        "AITech",
+        "JobMarket",
+        "TechNews",
+        "BusinessNews",
+        "Economy",
+        "FutureOfWork",
+        "Automation",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Goldman Sachs is seeing the first signs of AI taking American jobs\n\nInvestment bank Goldman Sachs reports the first concrete signs of artificial intelligence replacing American jobs.\n\n#GoldmanSachs #ArtificialIntelligence #AITech #JobMarket #TechNews #BusinessNews #Economy #FutureOfWork #Automation #QAB #shorts #viral",
+      "videoQueries": [
+        "Goldman Sachs office building exterior",
+        "AI technology workplace automation footage",
+        "American corporate office workers working",
+        "financial stock market trading floor",
+        "Goldman Sachs interview speech news",
+        "Goldman Sachs seeing the first news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Investment giant Goldman Sachs is officially seeing the very first signs of AI taking American jobs.",
+          "layout": "full",
+          "videoQuery": "Goldman Sachs office building exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Goldman Sachs",
+              "role": "American investment bank",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing Goldman Sachs logo with digital AI code overlay.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The American investment bank revealed that artificial intelligence is beginning to directly impact workforce employment figures across the country.",
+          "layout": "full",
+          "videoQuery": "AI technology workplace automation footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Goldman Sachs",
+              "role": "American investment bank",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of corporate employee looking at a glowing computer screen with data charts.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T10:29:30.828Z"
+    },
     {
       "id": "wn_1b8026673a",
       "category": "world",
@@ -114,167 +222,137 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_167b29b014",
-      "category": "sports",
-      "region": "us",
+      "id": "wn_95e25455cc",
+      "category": "world",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks",
-      "hookHeadline": "NFL FANS REACT TO JERRY JONES",
-      "viralTitle": "Jerry Jones Made Cowboys a National Embarrassment #shorts",
-      "summary": "NFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTWpwcWZrbDE5a1lVLWExQldfNFhSWm94a2pNR1N2RnNRVkE0UXdMN0plMUNTUThHNWJQaWJzTnByQ3NobjVNQTdDcTVWZFcxdGJCTVJUR1ZCS3B3cS1STXVCQTFYNDRiZGk4bGJPa0xNaXExVWw4UERYRzZxczNFVjluR0UwNmlGWHYwczRGenMzY05Dc1FvRTZ3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 09:04:49 GMT",
+      "headline": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles",
+      "hookHeadline": "3.7 MAGNITUDE EARTHQUAKE HITS LOS ANGELES",
+      "viralTitle": "3.7 Earthquake Shakes Los Angeles #shorts",
+      "summary": "A 3.7 magnitude earthquake struck the Los Angeles area, according to reports from the New York Times.",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/interactive/2026/12/07/espanol/terremoto-los-angeles.html",
+      "pubDate": "Tue, 8 Dec 2026 02:00:00 -0800",
       "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-08T10:27:14.806Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "National Embarrassment",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:25:28.862Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQ4rD-4F6emX_7xnJUrN6oxGjLucArYjzs8h2g21nRiyTo-FPHhcH-lVJ94BE",
+      "subjects": [],
       "hashtags": [
-        "#JerryJones",
-        "#DallasCowboys",
-        "#NFL",
-        "#Seahawks",
-        "#CowboysNation",
-        "#Football",
-        "#SportsNews",
-        "#NFLFans",
+        "#LosAngeles",
+        "#Earthquake",
+        "#LA地震",
+        "#BreakingNews",
+        "#California",
+        "#USNews",
+        "#Seismic",
+        "#LATremor",
         "#shorts",
         "#viral",
         "#trending",
-        "#sportsnews"
+        "#worldnews"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "sports",
+        "world news",
         "daily news",
         "qab",
-        "National Embarrassment",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NationalEmbarrassment",
-        "This",
-        "Doing",
-        "Made",
-        "JerryJones",
-        "DallasCowboys",
-        "NFL"
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Mapa",
+        "fyp",
+        "news",
+        "LosAngeles",
+        "Earthquake",
+        "LA地震",
+        "BreakingNews",
+        "California"
       ],
-      "youtubeDescription": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks\nNFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#JerryJones #DallasCowboys #NFL #Seahawks #CowboysNation #Football #SportsNews #NFLFans #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles\nA 3.7 magnitude earthquake struck the Los Angeles area, according to reports from the New York Times.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#LosAngeles #Earthquake #LA地震 #BreakingNews #California #USNews #Seismic #LATremor #shorts #viral #trending #worldnews",
       "videoQueries": [
-        "Jerry Jones Dallas Cowboys Seahawks interview",
-        "NFL fans reacting to Jerry Jones",
-        "Dallas Cowboys performance vs Seahawks",
-        "National Embarrassment interview speech news",
-        "This All His Doing Made news clip"
+        "Los Angeles earthquake map footage",
+        "Los Angeles residents reaction clip",
+        "Los Angeles emergency services vehicle",
+        "Los Angeles cityscape aerial view",
+        "USGS earthquake monitoring station",
+        "California seismic activity report"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "NFL fans are reacting strongly after Jerry Jones expressed frustration over the Dallas Cowboys performance against the Seahawks.",
+          "id": 1,
+          "text": "A 3.7 magnitude earthquake jolted the Los Angeles region earlier today, according to USGS data.",
           "layout": "full",
-          "videoQuery": "Jerry Jones Dallas Cowboys Seahawks interview",
-          "speakerName": "Jerry Jones",
-          "speakerRole": "Dallas Cowboys Owner",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Jerry Jones looking frustrated during a game",
+          "videoQuery": "Los Angeles earthquake map footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "A map graphic showing the epicenter of the earthquake near Los Angeles.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "Frustrated fans placed the blame squarely on the owner, stating that this is all his doing.",
+          "id": 2,
+          "text": "The tremor was widely felt across the city as residents reported shaking shortly after impact.",
           "layout": "full",
-          "videoQuery": "NFL fans reacting to Jerry Jones",
-          "speakerName": "National Embarrassment",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Football fans reacting in the stadium stands",
+          "videoQuery": "Los Angeles residents reaction clip",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Fast cuts of the Los Angeles skyline and local street views.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "3",
-          "text": "Critics went even further online, declaring that his decisions have made the Cowboys a national embarrassment.",
+          "id": 3,
+          "text": "Authorities have yet to report any major damage or injuries following the seismic event today.",
           "layout": "full",
-          "videoQuery": "Dallas Cowboys performance vs Seahawks",
-          "speakerName": "National Embarrassment",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dallas Cowboys players on the field looking down",
+          "videoQuery": "Los Angeles emergency services vehicle",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Close up of an emergency response vehicle patrolling the street.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_2eaaa01428",
+      "id": "wn_0ac0554f7e",
       "category": "entertainment",
-      "region": "us",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'",
-      "hookHeadline": "TRUMP'S ENTITLED CLAIM GETS HARSH REALITY CHECK",
-      "viralTitle": "Trump's 'entitled' claim gets absolute reality check #shorts",
-      "summary": "Donald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.",
-      "sourceName": "Raw Story",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Z9IBe0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Zw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 03:31:00 GMT",
+      "headline": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27",
+      "hookHeadline": "SPIRIT CIRCLE ANIME DROPS MASSIVE 3-HOUR PREMIERE SPECIAL.",
+      "viralTitle": "Spirit Circle Anime Premieres With 3-Hour Marathon! #shorts",
+      "summary": "The Spirit Circle anime adaptation will debut with a special three-hour broadcast covering the first seven episodes on December 27.",
+      "sourceName": "Anime Corner",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPS1p1Z1VocFUwSTMzc21aYkMxUnZicm8xQzlzdEdmVFZMRDBDSlhfWlhpeUxjMDAyN2h6c3NtbGFTaXFBdGtLZjZCVHF3ZVQ4UlphbldwakVpNUVIODZIUzI3cGo2ZHpFd0JQWUVGUGpoU01kSnFTd2FnYVpsd3BSTFZ4ZUJtcmhENzduelJHdTlyMDVIYVVNZnpRMVJ1bVl5RVY1b1ZvYjZIRnJ6UzBYb0FleUtsSTNRS2ptbW41bGdHQWdFbzVrNjM5bGVBdTlxQmhMVUFWNA?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:44:18 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:27:44.339Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T10:25:45.383Z",
+      "heroImageUrl": "",
+      "subjects": [],
       "hashtags": [
-        "#Trump",
-        "#News",
-        "#Politics",
-        "#RealityCheck",
-        "#QAB",
-        "#USNews",
-        "#DonaldTrump",
-        "#BreakingNews",
+        "#SpiritCircle",
+        "#AnimeNews",
+        "#AnimePremiere",
+        "#NewAnime",
+        "#MangaAdaptation",
+        "#DecemberAnime",
+        "#OtakuCulture",
+        "#AnimeShorts",
         "#shorts",
         "#viral",
         "#trending",
@@ -288,413 +366,62 @@
         "entertainment",
         "daily news",
         "qab",
-        "Trump",
         "celebritynews",
         "popculture",
         "musicnews",
         "celeb",
-        "fyp",
-        "news",
-        "News",
-        "Politics",
-        "RealityCheck",
-        "QAB",
-        "USNews",
-        "DonaldTrump"
+        "SpiritCircle",
+        "AnimeReveals",
+        "Trailer",
+        "Visual",
+        "AnimeNews",
+        "AnimePremiere",
+        "NewAnime",
+        "MangaAdaptation",
+        "DecemberAnime"
       ],
-      "youtubeDescription": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'\nDonald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.\nReported via Raw Story.\nFollow @qabid1 for fast daily world news.\n#Trump #News #Politics #RealityCheck #QAB #USNews #DonaldTrump #BreakingNews #shorts #viral #trending #celebritynews",
+      "youtubeDescription": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27\nThe Spirit Circle anime adaptation will debut with a special three-hour broadcast covering the first seven episodes on December 27.\nReported via Anime Corner.\nFollow @qabid1 for fast daily world news.\n#SpiritCircle #AnimeNews #AnimePremiere #NewAnime #MangaAdaptation #DecemberAnime #OtakuCulture #AnimeShorts #shorts #viral #trending #celebritynews",
       "videoQueries": [
-        "Donald Trump speaking publicly",
-        "Trump reality check news report",
-        "Trump press conference speech",
-        "Trump interview speech news",
-        "Trump entitled claim gets harsh news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Donald Trump faces a brutal reality check over an entitled claim he made.",
-          "layout": "full",
-          "videoQuery": "Donald Trump speaking publicly",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold text overlay highlighting Trump claim reality check.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Critics issued a direct rebuttal declaring that not a single word of this is true.",
-          "layout": "full",
-          "videoQuery": "Trump reality check news report",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphic showing the quote not a single word is true.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2156c537b3",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions",
-      "hookHeadline": "SELANGOR INTERNATIONAL BUSINESS SUMMIT 2026 HITS RM9.96B",
-      "viralTitle": "Selangor Summit Smashes Records With RM9.96b in Deals! #shorts",
-      "summary": "The Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.",
-      "sourceName": "The Edge Malaysia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BWFlIVlpLTVduSGhpMjZLQkJjS0xJZzl6cEl1RU1lVHpfTnJSVmV3R1NBWmJlYkM1WV9kR0JoMjF4aEtRN0Z4TFktYWxKVndI?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:02:26 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:27:47.425Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Selangor International Business",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Selangor",
-        "#BusinessSummit",
-        "#RM9.96b",
-        "#Economy",
-        "#Malaysia",
-        "#Trade",
-        "#BusinessNews",
-        "#NewsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Selangor International Business",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "SelangorInternational",
-        "BusinessSummit",
-        "fyp",
-        "news",
-        "Selangor",
-        "RM9.96b",
-        "Economy",
-        "Malaysia"
-      ],
-      "youtubeDescription": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions\nThe Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.\nReported via The Edge Malaysia.\nFollow @qabid1 for fast daily world news.\n#Selangor #BusinessSummit #RM9.96b #Economy #Malaysia #Trade #BusinessNews #NewsShorts #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Selangor International Business Summit event footage",
-        "Selangor International Business Summit business meeting",
-        "Selangor International Business Summit trade exhibition",
-        "Selangor International Business interview speech news",
-        "Selangor International Business Summit 2026 news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The Selangor International Business Summit has officially pulled in a massive RM9.96 billion in potential transactions.",
-          "layout": "full",
-          "videoQuery": "Selangor International Business Summit event footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Selangor International Business",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dynamic footage of the Selangor International Business Summit venue and crowds.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "This major economic milestone highlights massive trade growth and surging commercial interest across the region.",
-          "layout": "full",
-          "videoQuery": "Selangor International Business Summit business meeting",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Selangor International Business",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of business professionals networking and reviewing documents at the summit.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e499784964",
-      "category": "tech",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Goldman Sachs is seeing the first signs of AI taking American jobs",
-      "hookHeadline": "GOLDMAN SACHS SPOTS FIRST SIGNS OF AI JOB CUTS",
-      "viralTitle": "Goldman Sachs Confirms AI is Taking American Jobs #shorts",
-      "summary": "Investment bank Goldman Sachs reports the first concrete signs of artificial intelligence replacing American jobs.",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
-      "pubDate": "Tue, 8 Dec 2026 01:20:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:28:00.420Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTn5_vpCcdtxb82IgCKBJMJEPPiv8WEZOEZ1MXp18f-dBPYflm_7tK-RFViJqo",
-      "subjects": [
-        {
-          "name": "Goldman Sachs",
-          "canonicalTitle": "Goldman Sachs",
-          "role": "American investment bank",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#GoldmanSachs",
-        "#ArtificialIntelligence",
-        "#AITech",
-        "#JobMarket",
-        "#TechNews",
-        "#BusinessNews",
-        "#Economy",
-        "#FutureOfWork",
-        "#Automation",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Goldman Sachs",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "GoldmanSachs",
-        "American",
-        "fyp",
-        "news",
-        "ArtificialIntelligence",
-        "AITech",
-        "JobMarket"
-      ],
-      "youtubeDescription": "Goldman Sachs is seeing the first signs of AI taking American jobs\nInvestment bank Goldman Sachs reports the first concrete signs of artificial intelligence replacing American jobs.\nReported via Yahoo Finance.\nFollow @qabid1 for fast daily world news.\n#GoldmanSachs #ArtificialIntelligence #AITech #JobMarket #TechNews #BusinessNews #Economy #FutureOfWork #Automation #QAB #shorts #viral",
-      "videoQueries": [
-        "Goldman Sachs office building exterior",
-        "AI technology workplace automation footage",
-        "American corporate office workers working",
-        "financial stock market trading floor",
-        "Goldman Sachs interview speech news",
-        "Goldman Sachs seeing the first news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Investment giant Goldman Sachs is officially seeing the very first signs of AI taking American jobs.",
-          "layout": "full",
-          "videoQuery": "Goldman Sachs office building exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Host",
-          "subjects": [
-            {
-              "name": "Goldman Sachs",
-              "role": "American investment bank",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Bold breaking news graphic showing Goldman Sachs logo with digital AI code overlay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The American investment bank revealed that artificial intelligence is beginning to directly impact workforce employment figures across the country.",
-          "layout": "full",
-          "videoQuery": "AI technology workplace automation footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Host",
-          "subjects": [
-            {
-              "name": "Goldman Sachs",
-              "role": "American investment bank",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Goldman_Sachs_%2855312935052%29.jpg/3840px-Goldman_Sachs_%2855312935052%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of corporate employee looking at a glowing computer screen with data charts.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4c13a85af1",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott - Rhyno | MP3 Download",
-      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
-      "viralTitle": "Travis Scott New Leak 'Rhyno' Hits The Internet #shorts",
-      "summary": "American rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:29:11.734Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#travisscott",
-        "#cactusjack",
-        "#utopia",
-        "#hiphopnews",
-        "#rapculture",
-        "#musicnews",
-        "#leaks",
-        "#newmusic",
-        "#viral",
-        "#shorts",
-        "#trending",
-        "#rapnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Travis Scott",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScott",
-        "Rhyno",
-        "Download",
-        "fyp",
-        "travisscott",
-        "cactusjack",
-        "utopia"
-      ],
-      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\nAmerican rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#travisscott #cactusjack #utopia #hiphopnews #rapculture #musicnews #leaks #newmusic #viral #shorts #trending #rapnews",
-      "videoQueries": [
-        "Travis Scott live performance concert",
-        "Travis Scott studio recording session",
-        "Travis Scott Utopia album clips",
-        "Travis Scott interview speech news",
-        "Travis Scott Rhyno MP3 Download news clip"
+        "Spirit Circle anime official trailer footage",
+        "Spirit Circle anime key visual art",
+        "Spirit Circle anime character cast reveal",
+        "Anime Corner news studio set",
+        "Spirit Circle Anime Reveals New news clip"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Travis Scott fans are buzzing after a new unreleased track titled 'Rhyno' surfaced online today.",
+          "text": "The Spirit Circle anime adaptation is set to launch with a massive three-hour television premiere event.",
           "layout": "full",
-          "videoQuery": "Travis Scott live performance concert",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
+          "videoQuery": "Spirit Circle anime official trailer footage",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "High-energy edit of the official Spirit Circle teaser trailer with text overlays.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "The track has quickly moved across platforms with MP3 files appearing on various music hubs.",
+          "text": "This marathon debut confirms the first seven episodes will drop back-to-back on December 27th.",
           "layout": "full",
-          "videoQuery": "Travis Scott studio recording session",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of a digital music waveform moving on a professional recording studio monitor.",
+          "videoQuery": "Spirit Circle anime key visual art",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Display of the official key visual art for Spirit Circle with a countdown timer graphic.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "This drop follows a string of recent activity from the rapper surrounding his Utopia era.",
+          "text": "Production has also unveiled the official cast list and a brand new teaser visual for fans.",
           "layout": "full",
-          "videoQuery": "Travis Scott Utopia album clips",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Abstract, high-fashion aesthetic shots of Travis Scott wearing Cactus Jack apparel.",
+          "videoQuery": "Spirit Circle anime character cast reveal",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Rapid fire montage showing character designs and cast names announced by the studio.",
           "transition": "none",
           "sfx": "none"
         }
@@ -833,6 +560,134 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_167b29b014",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks",
+      "hookHeadline": "NFL FANS REACT TO JERRY JONES",
+      "viralTitle": "Jerry Jones Made Cowboys a National Embarrassment #shorts",
+      "summary": "NFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTWpwcWZrbDE5a1lVLWExQldfNFhSWm94a2pNR1N2RnNRVkE0UXdMN0plMUNTUThHNWJQaWJzTnByQ3NobjVNQTdDcTVWZFcxdGJCTVJUR1ZCS3B3cS1STXVCQTFYNDRiZGk4bGJPa0xNaXExVWw4UERYRzZxczNFVjluR0UwNmlGWHYwczRGenMzY05Dc1FvRTZ3?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:04:49 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Cowboys",
+      "createdAt": "2026-12-08T10:27:14.806Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "National Embarrassment",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JerryJones",
+        "#DallasCowboys",
+        "#NFL",
+        "#Seahawks",
+        "#CowboysNation",
+        "#Football",
+        "#SportsNews",
+        "#NFLFans",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "National Embarrassment",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NationalEmbarrassment",
+        "This",
+        "Doing",
+        "Made",
+        "JerryJones",
+        "DallasCowboys",
+        "NFL"
+      ],
+      "youtubeDescription": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks\nNFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#JerryJones #DallasCowboys #NFL #Seahawks #CowboysNation #Football #SportsNews #NFLFans #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Jerry Jones Dallas Cowboys Seahawks interview",
+        "NFL fans reacting to Jerry Jones",
+        "Dallas Cowboys performance vs Seahawks",
+        "National Embarrassment interview speech news",
+        "This All His Doing Made news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "NFL fans are reacting strongly after Jerry Jones expressed frustration over the Dallas Cowboys performance against the Seahawks.",
+          "layout": "full",
+          "videoQuery": "Jerry Jones Dallas Cowboys Seahawks interview",
+          "speakerName": "Jerry Jones",
+          "speakerRole": "Dallas Cowboys Owner",
+          "subjects": [
+            {
+              "name": "National Embarrassment",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Jerry Jones looking frustrated during a game",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "Frustrated fans placed the blame squarely on the owner, stating that this is all his doing.",
+          "layout": "full",
+          "videoQuery": "NFL fans reacting to Jerry Jones",
+          "speakerName": "National Embarrassment",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "National Embarrassment",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Football fans reacting in the stadium stands",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Critics went even further online, declaring that his decisions have made the Cowboys a national embarrassment.",
+          "layout": "full",
+          "videoQuery": "Dallas Cowboys performance vs Seahawks",
+          "speakerName": "National Embarrassment",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "National Embarrassment",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dallas Cowboys players on the field looking down",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1478,6 +1333,117 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_2eaaa01428",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'",
+      "hookHeadline": "TRUMP'S ENTITLED CLAIM GETS HARSH REALITY CHECK",
+      "viralTitle": "Trump's 'entitled' claim gets absolute reality check #shorts",
+      "summary": "Donald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.",
+      "sourceName": "Raw Story",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Z9IBe0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Zw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 03:31:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-08T10:27:44.339Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Trump",
+        "#News",
+        "#Politics",
+        "#RealityCheck",
+        "#QAB",
+        "#USNews",
+        "#DonaldTrump",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Trump",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "fyp",
+        "news",
+        "News",
+        "Politics",
+        "RealityCheck",
+        "QAB",
+        "USNews",
+        "DonaldTrump"
+      ],
+      "youtubeDescription": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'\nDonald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.\nReported via Raw Story.\nFollow @qabid1 for fast daily world news.\n#Trump #News #Politics #RealityCheck #QAB #USNews #DonaldTrump #BreakingNews #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Donald Trump speaking publicly",
+        "Trump reality check news report",
+        "Trump press conference speech",
+        "Trump interview speech news",
+        "Trump entitled claim gets harsh news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Donald Trump faces a brutal reality check over an entitled claim he made.",
+          "layout": "full",
+          "videoQuery": "Donald Trump speaking publicly",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold text overlay highlighting Trump claim reality check.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Critics issued a direct rebuttal declaring that not a single word of this is true.",
+          "layout": "full",
+          "videoQuery": "Trump reality check news report",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphic showing the quote not a single word is true.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_1734a107db",
       "category": "politics",
       "region": "global",
@@ -1684,6 +1650,116 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_2156c537b3",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions",
+      "hookHeadline": "SELANGOR INTERNATIONAL BUSINESS SUMMIT 2026 HITS RM9.96B",
+      "viralTitle": "Selangor Summit Smashes Records With RM9.96b in Deals! #shorts",
+      "summary": "The Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.",
+      "sourceName": "The Edge Malaysia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BWFlIVlpLTVduSGhpMjZLQkJjS0xJZzl6cEl1RU1lVHpfTnJSVmV3R1NBWmJlYkM1WV9kR0JoMjF4aEtRN0Z4TFktYWxKVndI?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:02:26 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:27:47.425Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Selangor International Business",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Selangor",
+        "#BusinessSummit",
+        "#RM9.96b",
+        "#Economy",
+        "#Malaysia",
+        "#Trade",
+        "#BusinessNews",
+        "#NewsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Selangor International Business",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "SelangorInternational",
+        "BusinessSummit",
+        "fyp",
+        "news",
+        "Selangor",
+        "RM9.96b",
+        "Economy",
+        "Malaysia"
+      ],
+      "youtubeDescription": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions\nThe Selangor International Business Summit 2026 successfully generated RM9.96 billion in potential transactions.\nReported via The Edge Malaysia.\nFollow @qabid1 for fast daily world news.\n#Selangor #BusinessSummit #RM9.96b #Economy #Malaysia #Trade #BusinessNews #NewsShorts #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Selangor International Business Summit event footage",
+        "Selangor International Business Summit business meeting",
+        "Selangor International Business Summit trade exhibition",
+        "Selangor International Business interview speech news",
+        "Selangor International Business Summit 2026 news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Selangor International Business Summit has officially pulled in a massive RM9.96 billion in potential transactions.",
+          "layout": "full",
+          "videoQuery": "Selangor International Business Summit event footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic footage of the Selangor International Business Summit venue and crowds.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "This major economic milestone highlights massive trade growth and surging commercial interest across the region.",
+          "layout": "full",
+          "videoQuery": "Selangor International Business Summit business meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of business professionals networking and reviewing documents at the summit.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_b377ebb253",
       "category": "sports",
       "region": "global",
@@ -1754,6 +1830,135 @@
           "sfx": "none"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_82934e3e32",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports",
+      "hookHeadline": "ASIA'S PREMIER NEWS AGENCY DRIVES COVERAGE ACROSS POLITICS, ",
+      "viralTitle": "Asia's Premier News Agency Leads Political And Business Coverage #shorts",
+      "summary": "Asia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.",
+      "sourceName": "ANI News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLWp3aVVUYjUwdlRGSUp2Szl6cFhpQmVmMVVLN0t6RV9jV1hsSHdkZGVjWEdjQnRvS3Ewb3ZsVDYtRDJidkZpZmNyX0VnOXBBQlZpT3paQ3E2cGdvNGhjQjNaVzRRS2ZDV1FTSDNhSWNIR2dIX3hXNXBWVXRJZks3YzQ2MWdabTZxOWJ4NnJCQndvMzRhOFJpSy14cTdSVEM5T3RXMUZOTmF5d2xlSF9wWXZsS0JvTEdROHBnNTFvME50TjlWeXhCYkdRVENsbWFsLWc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:41:55 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:23:31.845Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Premier News Agency",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ANINews",
+        "#AsiaNews",
+        "#IndiaNews",
+        "#PoliticsNews",
+        "#BusinessNews",
+        "#Bollywood",
+        "#SportsNews",
+        "#WorldNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Premier News Agency",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "PremierNewsAgency",
+        "Asia",
+        "PremierNews",
+        "Agency",
+        "ANINews",
+        "AsiaNews",
+        "IndiaNews",
+        "PoliticsNews"
+      ],
+      "youtubeDescription": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports\nAsia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.\nReported via ANI News.\nFollow @qabid1 for fast daily world news.\n#ANINews #AsiaNews #IndiaNews #PoliticsNews #BusinessNews #Bollywood #SportsNews #WorldNews #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Premier News Agency Indian political broadcast",
+        "Premier News Agency international news report",
+        "Premier News Agency sports coverage press",
+        "Premier News Agency headquarters studio",
+        "Premier News Agency press conference",
+        "Premier News Agency political reporting"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Asia's Premier News Agency delivers extensive coverage across Indian political, business, and national news headlines.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency Indian political broadcast",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced broadcast studio showing news anchors presenting political and business news graphics on screen.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The network expands its reporting to cover critical international affairs alongside key Bollywood entertainment developments.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency international news report",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic newsroom control screens showing international summits and entertainment news headlines.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Premier News Agency secures its standing as Asia's leading news network across major sports and politics.",
+          "layout": "full",
+          "videoQuery": "Premier News Agency sports coverage press",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Premier News Agency",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-energy news studio backdrop showing multi-screen feeds of sports coverage and live political updates.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2635,6 +2840,246 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_52f6be92be",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay",
+      "hookHeadline": "ANANTA REVEALS ENORMOUS OPEN WORLD IN 8 MINUTES OF PS5 GAMEP",
+      "viralTitle": "Ananta Drops 8 Minutes of Massive PS5 Gameplay! #shorts",
+      "summary": "Developer Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.",
+      "sourceName": "Push Square",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUnI0U256ekNtYl9wemhCV0xPYTlvNGkxelYzMzNBYjBzdjQ0dmJSUEc0N3NoQ3k4RmdzbEVYZWw2Z2g2LTdybEZTb19HbVhiT05nMDN5RUMyU1oxOWNpVW1WTGdMYjlTdjA0SGVGc3JXTHdNaTBWeVc3ZEg0SWE0WnMzUkprZExEMUJyMWxvZDlaaUhvMzFOVFNIeEhXNFYyZTIxemNfVzh5TFhtMkpPS1AxN29XQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 02:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:25:56.361Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Open World",
+          "canonicalTitle": "Open world",
+          "role": "Type of video game design",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Ananta",
+        "#PS5",
+        "#PlayStation5",
+        "#GamingNews",
+        "#OpenWorld",
+        "#GTA6",
+        "#VideoGames",
+        "#PlayStation",
+        "#Gaming",
+        "#TechNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Open World",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "OpenWorld",
+        "After",
+        "AnantaReveals",
+        "EnormousOpen",
+        "Ananta",
+        "PS5",
+        "PlayStation5"
+      ],
+      "youtubeDescription": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay\nDeveloper Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.\nReported via Push Square.\nFollow @qabid1 for fast daily world news.\n#Ananta #PS5 #PlayStation5 #GamingNews #OpenWorld #GTA6 #VideoGames #PlayStation #Gaming #TechNews #shorts #viral",
+      "videoQueries": [
+        "Open World Ananta PS5 gameplay",
+        "Ananta PS5 open world gameplay trailer",
+        "Open World video game design PS5",
+        "Open World interview speech news",
+        "After GTA Ananta Reveals Enormous news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Following GTA 6, developer Ananta has revealed eight minutes of massive PS5 gameplay.",
+          "layout": "full",
+          "videoQuery": "Open World Ananta PS5 gameplay",
+          "speakerName": "QAB",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Open World",
+              "role": "Type of video game design",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic news broadcast style showing PS5 gameplay footage and game title graphics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The newly showcased footage highlights an enormous open world running directly on PlayStation 5 hardware.",
+          "layout": "full",
+          "videoQuery": "Ananta PS5 open world gameplay trailer",
+          "speakerName": "QAB",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Open World",
+              "role": "Type of video game design",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up screen capture of the massive open world environment from the new gameplay reveal.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4c13a85af1",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott - Rhyno | MP3 Download",
+      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
+      "viralTitle": "Travis Scott New Leak 'Rhyno' Hits The Internet #shorts",
+      "summary": "American rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:29:11.734Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#travisscott",
+        "#cactusjack",
+        "#utopia",
+        "#hiphopnews",
+        "#rapculture",
+        "#musicnews",
+        "#leaks",
+        "#newmusic",
+        "#viral",
+        "#shorts",
+        "#trending",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Travis Scott",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "Rhyno",
+        "Download",
+        "fyp",
+        "travisscott",
+        "cactusjack",
+        "utopia"
+      ],
+      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\nAmerican rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#travisscott #cactusjack #utopia #hiphopnews #rapculture #musicnews #leaks #newmusic #viral #shorts #trending #rapnews",
+      "videoQueries": [
+        "Travis Scott live performance concert",
+        "Travis Scott studio recording session",
+        "Travis Scott Utopia album clips",
+        "Travis Scott interview speech news",
+        "Travis Scott Rhyno MP3 Download news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Travis Scott fans are buzzing after a new unreleased track titled 'Rhyno' surfaced online today.",
+          "layout": "full",
+          "videoQuery": "Travis Scott live performance concert",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The track has quickly moved across platforms with MP3 files appearing on various music hubs.",
+          "layout": "full",
+          "videoQuery": "Travis Scott studio recording session",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of a digital music waveform moving on a professional recording studio monitor.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This drop follows a string of recent activity from the rapper surrounding his Utopia era.",
+          "layout": "full",
+          "videoQuery": "Travis Scott Utopia album clips",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Abstract, high-fashion aesthetic shots of Travis Scott wearing Cactus Jack apparel.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -4147,36 +4592,39 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_95e25455cc",
+      "id": "wn_9cdf99644e",
       "category": "world",
-      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles",
-      "hookHeadline": "3.7 MAGNITUDE EARTHQUAKE HITS LOS ANGELES",
-      "viralTitle": "3.7 Earthquake Shakes Los Angeles #shorts",
-      "summary": "A 3.7 magnitude earthquake struck the Los Angeles area, according to reports from the New York Times.",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://www.nytimes.com/interactive/2026/12/07/espanol/terremoto-los-angeles.html",
-      "pubDate": "Tue, 8 Dec 2026 02:00:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:25:28.862Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQ4rD-4F6emX_7xnJUrN6oxGjLucArYjzs8h2g21nRiyTo-FPHhcH-lVJ94BE",
-      "subjects": [],
+      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
+      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
+      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
+      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
+      "createdAt": "2026-12-07T17:06:56.144Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [
+        {
+          "name": "Liang Jie Cai",
+          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+          "role": "2026 killing in Brooklyn, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
       "hashtags": [
-        "#LosAngeles",
-        "#Earthquake",
-        "#LA地震",
-        "#BreakingNews",
-        "#California",
+        "#NewYork",
+        "#NYCNews",
+        "#SubwayAttack",
+        "#CrimeNews",
+        "#WorldNews",
         "#USNews",
-        "#Seismic",
-        "#LATremor",
+        "#Justice",
+        "#BreakingNews",
+        "#QAB",
+        "#NewsShorts",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -4186,102 +4634,596 @@
         "world news",
         "daily news",
         "qab",
+        "Liang Jie Cai",
+        "York",
         "worldnews",
         "breakingnews",
         "globalnews",
         "newsupdate",
         "dailynews",
-        "Mapa",
-        "fyp",
-        "news",
-        "LosAngeles",
-        "Earthquake",
-        "LA地震",
-        "BreakingNews",
-        "California"
+        "LiangJieCai",
+        "What",
+        "Liang",
+        "NewYork",
+        "NYCNews",
+        "SubwayAttack"
       ],
-      "youtubeDescription": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles\nA 3.7 magnitude earthquake struck the Los Angeles area, according to reports from the New York Times.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#LosAngeles #Earthquake #LA地震 #BreakingNews #California #USNews #Seismic #LATremor #shorts #viral #trending #worldnews",
+      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
       "videoQueries": [
-        "Los Angeles earthquake map footage",
-        "Los Angeles residents reaction clip",
-        "Los Angeles emergency services vehicle",
-        "Los Angeles cityscape aerial view",
-        "USGS earthquake monitoring station",
-        "California seismic activity report"
+        "New York subway station entrance",
+        "Brooklyn subway platform exterior",
+        "Police tape New York transit",
+        "NYC police department press conference",
+        "Liang Jie Cai interview speech news",
+        "What know about New York news clip"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "A 3.7 magnitude earthquake jolted the Los Angeles region earlier today, according to USGS data.",
+          "id": "1",
+          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
           "layout": "full",
-          "videoQuery": "Los Angeles earthquake map footage",
-          "speakerName": "News Anchor",
+          "videoQuery": "New York subway station entrance",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "A map graphic showing the epicenter of the earthquake near Los Angeles.",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "The tremor was widely felt across the city as residents reported shaking shortly after impact.",
+          "id": "2",
+          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
           "layout": "full",
-          "videoQuery": "Los Angeles residents reaction clip",
-          "speakerName": "News Anchor",
+          "videoQuery": "Brooklyn subway platform exterior",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Fast cuts of the Los Angeles skyline and local street views.",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": 3,
-          "text": "Authorities have yet to report any major damage or injuries following the seismic event today.",
+          "id": "3",
+          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
           "layout": "full",
-          "videoQuery": "Los Angeles emergency services vehicle",
-          "speakerName": "News Anchor",
+          "videoQuery": "Police tape New York transit",
+          "speakerName": "Liang Jie Cai",
           "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Close up of an emergency response vehicle patrolling the street.",
+          "subjects": [
+            {
+              "name": "Liang Jie Cai",
+              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
+              "role": "2026 killing in Brooklyn, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "us"
+    },
+    {
+      "id": "wn_ee4c58cb39",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "deep-brief",
+      "headline": "Bebe Cool’s Tribute to Jose Chameleone",
+      "hookHeadline": "BEBE COOL’S TRIBUTE TO JOSE CHAMELEONE",
+      "viralTitle": "Bebe Cool’s Tribute to Jose Chameleone #shorts",
+      "summary": "Bebe Cool’s Tribute to Jose Chameleone",
+      "sourceName": "Uganda Media Centre",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LTXlNX21pYTRQZFk1eGdiTklGaWJ3LVFOaXhxZGtvWUg1S2MyVWRtS0ZGMVZSRXM3aTIxUVhfanFPVGN3cnVpVGlnV201ZFRwZkNkbUZialhqcGplcmxXdXF2SUtyU3l0UTRIaGM5aU56Vy1sNVZxV1h3UjVGRkk?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:28:16 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T19:09:18.470Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png/330px-Bebe_Cool_at_HiPipo_Music_Awards_2014_Artist_of_The_Year.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Jose Chameleone",
+          "role": "Ugandan musician (1979–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Jose_Chameleone.webp/330px-Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Bebe Cool",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#BebeCool",
+        "#JoseChameleone",
+        "#Bebe",
+        "#Cool"
+      ],
+      "youtubeDescription": "Bebe Cool’s Tribute to Jose Chameleone\n\nReported via Uganda Media Centre.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BebeCool #JoseChameleone #Bebe #Cool",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Bebe Cool’s Tribute to Jose Chameleone.",
+          "speakerName": "Jose Chameleone",
+          "speakerRole": "Ugandan musician (born 1977)",
+          "subjects": [
+            {
+              "name": "Jose Chameleone",
+              "role": "Ugandan musician (1979–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Jose_Chameleone.webp/330px-Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Bebe Cool",
+              "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_0ac0554f7e",
+      "id": "wn_8255fd8a11",
       "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27",
-      "hookHeadline": "SPIRIT CIRCLE ANIME DROPS MASSIVE 3-HOUR PREMIERE SPECIAL.",
-      "viralTitle": "Spirit Circle Anime Premieres With 3-Hour Marathon! #shorts",
-      "summary": "The Spirit Circle anime adaptation will debut with a special three-hour broadcast covering the first seven episodes on December 27.",
-      "sourceName": "Anime Corner",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPS1p1Z1VocFUwSTMzc21aYkMxUnZicm8xQzlzdEdmVFZMRDBDSlhfWlhpeUxjMDAyN2h6c3NtbGFTaXFBdGtLZjZCVHF3ZVQ4UlphbldwakVpNUVIODZIUzI3cGo2ZHpFd0JQWUVGUGpoU01kSnFTd2FnYVpsd3BSTFZ4ZUJtcmhENzduelJHdTlyMDVIYVVNZnpRMVJ1bVl5RVY1b1ZvYjZIRnJ6UzBYb0FleUtsSTNRS2ptbW41bGdHQWdFbzVrNjM5bGVBdTlxQmhMVUFWNA?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 09:44:18 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T10:25:45.383Z",
-      "heroImageUrl": "",
-      "subjects": [],
+      "region": "africa",
+      "newsStyle": "deep-brief",
+      "headline": "Kunle Afod Honoured With Chieftaincy Title In Osun State",
+      "hookHeadline": "KUNLE AFOD HONOURED WITH CHIEFTAINCY TITLE IN OSUN STATE",
+      "viralTitle": "Kunle Afod Honoured With Chieftaincy Title In Osun State #shorts",
+      "summary": "Kunle Afod Honoured With Chieftaincy Title In Osun State",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbjF2TjBLYmVtV1dxbGdwRlZqTzRwTm9kd3VLVUNEd09Lbm13YWFIeHhsMWRTeU1XekJHWGFBa0p5TEhVLVBIeHY1aDc5R3pXRENrRUNDb29LNHZjUndyOFdXT0dUbWpza2FOOUltUnIxOThKZTVVTmRDLUl5a1Fwd01GYjVPQm5aQkxZRDlXa3pUdUJuVjdHZ1RwT2xsRm5y0gGfAUFVX3lxTE9iRDU5MjJUdzFDdHRsTks4OG12aUNtN0pxR2ZwQmJjN1Q3c2dITjZJdTZ5S0RGb0pQdVdNR1Jac2VzRTh1VWp1UF9HVFc2bjdxMXZ6UXhNOVhIUnRUcDlmelBnZVgxNHNaSkRENGhxMkEyZzlwS19RbGRLaHNpMTZMcTBNSkNsX2xua0ZvX2ZUb2FoQjcxeFp3cE1Pek5uUQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T19:09:18.424Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Cropped_Photo_of_Kola_Oyewo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Kunle Afod",
+          "role": ""
+        }
+      ],
       "hashtags": [
-        "#SpiritCircle",
-        "#AnimeNews",
-        "#AnimePremiere",
-        "#NewAnime",
-        "#MangaAdaptation",
-        "#DecemberAnime",
-        "#OtakuCulture",
-        "#AnimeShorts",
         "#shorts",
         "#viral",
         "#trending",
-        "#celebritynews"
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#KunleAfod",
+        "#InOsun",
+        "#Kunle",
+        "#Afod"
+      ],
+      "youtubeDescription": "Kunle Afod Honoured With Chieftaincy Title In Osun State\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KunleAfod #InOsun #Kunle #Afod",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Kunle Afod Honoured With Chieftaincy Title In Osun State.",
+          "speakerName": "Kunle Afod",
+          "speakerRole": "Nigerian actor (1946–2026)",
+          "subjects": [
+            {
+              "name": "Kunle Afod",
+              "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6713620641",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
+      "hookHeadline": "YUL EDOCHIE SAYS NOT ALL MARRIAGES WILL LAST, CLAIMS SOM",
+      "viralTitle": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move  #shorts",
+      "summary": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbDVPTl9JN0dOUU9XWFFFZTBQMkltOG5QNDVfT2w3NmtVX1A0S01oUTBZMTJDSmFXVGdRNnlQQ3NGM0xSRV9kTmxpVmNYU0RlQUhhSTJmVU43ZjI0azdSUTNnWGtlTGFFS1llUnZTNWdDS1VUOGY2N0RsNjdOT2ZiNjZnOGRLbGJMX1RRTHJacEMyOEs5ZzR5MEVjdHY2NHPSAZ4BQVVfeXFMUFE2dk5JdUowMVNiZ2tjUDZ5eGdRelMtU2NrNDlSR1hYcnh2MXFNNmpzbFV5LXdtdlRDSEtTQWdrWm5yUGMyZzFwSjNabG1Eek9WYVV0NGR2TGdBSVMxX3QtQ29McWxmQVlNbU9wR2VudDVQSVVSZmtYTXN4Z3NpS2lybVg1SlJDLURWVWxPTXJ6MmZTaXYwa2NwZDI5NHc?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.962Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Yul Edochie",
+          "role": "Nigerian actor (born 1982)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#YulEdochie",
+        "#NotAll",
+        "#ClaimsSome",
+        "#Edochie"
+      ],
+      "youtubeDescription": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YulEdochie #NotAll #ClaimsSome #Edochie",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Yul Edochie Says Not All Marriages Will Last, Claims Some Unions Must End To Move Forward.",
+          "speakerName": "Yul Edochie",
+          "speakerRole": "Nigerian actor (born 1982)",
+          "subjects": [
+            {
+              "name": "Yul Edochie",
+              "role": "Nigerian actor (born 1982)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yul_Edochie.JPG/330px-Yul_Edochie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_15185f80d9",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
+      "hookHeadline": "JOHNNY DRILLE CLEARS AIR ON WRITING AYRA STARR'S 'HEAVEN",
+      "viralTitle": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby #shorts",
+      "summary": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQd0JnclBmcEFmWEtLODJZRG5oRHl3N3p1UHVkTk1EMkpFeER2QVJQYXE1cVJqOVYwUHA1N0ZSR2tWMERZUGJCREp4b1M2YXlVUWNPRWhpb2s0SG5Uc1dwUVpNOG04bFM4OERhNlBHVzJaM3JrbDJiRjI1NnhFN0N1NnVubFYtLWFXY0JQT0I3WHh5SUFHbDh3clBOV3DSAZsBQVVfeXFMTThzOWtBMm1OQnVEYWNlZ2hXQ2daSmNVSXRfY3Q4V1VUb2ZaZFViLUxaRmZxZFl2VTdVb0dXYnlqZUZwNDZtZVg3VkwyY1NzbUNTeUU4QVJaZzVrUlFwSDQ0M3M1YW16eVlHeldxdWFaS0J6U041SU9pLTZuTEhTaUg0cWU5RDJLYnZCREgwVHplQVMxTHd0N3lyWHM?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.652Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Johnny Drille",
+          "role": "Nigerian musician (born 1990)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Air On Writing",
+          "role": "Claimed psychic ability",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Leonora_Piper_automatic_writing.png/330px-Leonora_Piper_automatic_writing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#JohnnyDrille",
+        "#AirOn",
+        "#AyraStarr",
+        "#Johnny"
+      ],
+      "youtubeDescription": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #JohnnyDrille #AirOn #AyraStarr #Johnny",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Johnny Drille Clears Air On Writing Ayra Starr's 'Heaven Baby.",
+          "speakerName": "Johnny Drille",
+          "speakerRole": "Nigerian musician (born 1990)",
+          "subjects": [
+            {
+              "name": "Johnny Drille",
+              "role": "Nigerian musician (born 1990)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AMVCA_53.jpg/330px-AMVCA_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d57a2cf0d8",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
+      "hookHeadline": "\"THEY ARE HARD WORKERS\" — INI EDO LAUDS NIGERIAN YOUTHS",
+      "viralTitle": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths #shorts",
+      "summary": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSWh2V183eTloTFJYV0hZczJtREZodzM0VER4SWRyUjhsMi1iQkxhOWJTaXpQd090Y0tqWGxYaXJRRUFvUjFDYkh5QnVBTktOMEFDNlZNZlY0cUFub09KYXdaRlNDakJIVDNnN2hZYmZiMVhrUU1UQmlyYzg1UVNLLTVmS20wV2xLdFMtNk9McWtMaGNKZnNGNQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.512Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Ini Edo",
+          "role": "Nigerian actress (born 1982)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#IniEdo",
+        "#They",
+        "#Hard",
+        "#Workers"
+      ],
+      "youtubeDescription": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IniEdo #They #Hard #Workers",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "\"They Are Hard Workers\" — Ini Edo Lauds Nigerian Youths.",
+          "speakerName": "Ini Edo",
+          "speakerRole": "Nigerian actress (born 1982)",
+          "subjects": [
+            {
+              "name": "Ini Edo",
+              "role": "Nigerian actress (born 1982)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ini-Edo-1.jpg/330px-Ini-Edo-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2ddc0b0167",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
+      "hookHeadline": "YEMI BLAQ ADMONISHES WOMEN AGAINST ENDURING VIOLENCE IN ",
+      "viralTitle": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships #shorts",
+      "summary": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWUFka2FkTjAtaVJPRUVfUU5NRWNwcTlIN1g0d1RhOE9qMGRHWTFkR19pVS14aFcySjFsOFJUa29XRG1jTlVKQVhUME9MM2xzNXNYSlQ1cFp6NjA5cVk0eE9QeU9YWXQ2Z0VGb1FKS1Z1OFM2UUhrQmZxcVBrWGM1TWtYc1owejhNZzA1RGxZd2tPRGJBSWx0enRqc3JFTjR40gGfAUFVX3lxTE5yQzFkNVE2eFNseUxTN2RCR0F2MUZaaFlnSzZqa0VFN24ybjdpeDRiV2VNNVVoQU83bndEQUpxTzFFc2l4SmJaVU43MDFJaHNlRExUOGdKYVc2ck13RGgwZUFMZGVGckxQNnZiWW1TUVRQWEZIQXh0YkhoY1BpYVIwMVM2Wm5Rd2RPcUdybnpJY1Qyem5YZm1lWFJELVJDQQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.616Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Women Against Enduring",
+          "role": "Official name for the US's war on terror",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#YemiBlaq",
+        "#WomenAgainst",
+        "#ViolenceIn",
+        "#Yemi"
+      ],
+      "youtubeDescription": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #YemiBlaq #WomenAgainst #ViolenceIn #Yemi",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Yemi Blaq Admonishes Women Against Enduring Violence In Abusive Relationships.",
+          "speakerName": "Women Against Enduring",
+          "speakerRole": "Official name for the US's war on terror",
+          "subjects": [
+            {
+              "name": "Women Against Enduring",
+              "role": "Official name for the US's war on terror",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg/330px-U.S._Soldiers_of_the_10th_Mountain_Division_during_Operation_Enduring_Freedom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c5b31b1ed4",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase",
+      "hookHeadline": "FRANCIS ODEGA LAMENTS LOSING MONEY TO UNTRADEMARKED 'GER",
+      "viralTitle": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase #shorts",
+      "summary": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMTJDTnR4NEN0NXNTaEExVm1CbVhVZDJhcndtVm9TREk5eTBIRzB3UlJ5ald0SDlMeWpyYm9JUl9MalpsVEdiRmlPQkN2RU9sejBual9EbW9FYUhwcFNLS3JEb0QtdWZYTGR3dlVqWHFTREwzRHlKdS1KWlJoelFUZ2JUTWVodVlMeXNtM3pJSmRoVkl1YkNJRktlSHo4Z1BQ0gGfAUFVX3lxTE5aLWtINGNOZzJVVHRocUh4ZGhLZWpIY3ZjNjNMaFFobDZJTWZDOExSMnd5dGpSM3pYNE10aWR1YjdyQWkzamJTRlhlUEFwb3VQc0ZWc0xGdXpXRGhicW5VSlJOSnRzc3hYZHNBN0NzZURrNGVHcFMzaU85b09jbEk1WFpKWlk4OU9iWHZHeVAzN01PR1JPbHZzdXJkVFJ4Zw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.598Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#FrancisOdega",
+        "#LosingMoney",
+        "#Francis",
+        "#Odega"
+      ],
+      "youtubeDescription": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #FrancisOdega #LosingMoney #Francis #Odega",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Francis Odega Laments Losing Money To Untrademarked 'Gerrarahere' Catchphrase.",
+          "speakerName": "",
+          "speakerRole": "Modern Ghana",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b52130e3bd",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos",
+      "hookHeadline": "TIWA SAVAGE SET TO HEADLINE 46TH MISS NIGERIA CORONATION",
+      "viralTitle": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos #shorts",
+      "summary": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos",
+      "sourceName": "Modern Ghana",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOXhnbFV4aU1CVHhxZTlUdFJUb1c3RWtNRkxvVF9Gb25VSDQ5RHVfNV9CUnNKcERiR0k1ZlpVV0xqMlloanlrajM0UnFKWXRkbmY0MmpkWGpleGl5aFU2dnV4Mjh4djczNUNoeWJ1SWx4ZEVZS3hiMFJ3MmdhU045NHZnMTZYOGlmWVhvM2V2T1dpWENHal9YaG9vNFF3LVRU0gGfAUFVX3lxTE96emExVjlwLUZsMUtXb01sWFMyTVlzMFVETEl5UUpMQXBWTGk0eGZWM1laUVl5MUc0NGNlMzV5d2dodzBrWml2MnVKN0xYVWdVVjlBeUhVbkRma0ZZdVZXT2tldFdnQXpTSzRmbGtEcXZTYWRnMHA3OFN0THM3bms0dGJaSzI4U2g5NE5hVTRIcm0zSkJiODhKVFYtcDl1UQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:27:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T20:14:28.625Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Tiwa Savage Set",
+          "role": "Nigerian singer and songwriter (born 1980)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#TiwaSavage",
+        "#MissNigeria",
+        "#Tiwa",
+        "#Savage"
+      ],
+      "youtubeDescription": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos\n\nReported via Modern Ghana.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #TiwaSavage #MissNigeria #Tiwa #Savage",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Tiwa Savage Set to Headline 46th Miss Nigeria Coronation Finale in Lagos.",
+          "speakerName": "Tiwa Savage Set",
+          "speakerRole": "Nigerian singer and songwriter (born 1980)",
+          "subjects": [
+            {
+              "name": "Tiwa Savage Set",
+              "role": "Nigerian singer and songwriter (born 1980)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tiwa_Savage%27s_studio_portrait.jpg/330px-Tiwa_Savage%27s_studio_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_67818c46f9",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "headline": "Banksy tribute to Michael Caine appears in London",
+      "hookHeadline": "BANKSY TRIBUTE TO MICHAEL CAINE APPEARS IN LONDON",
+      "viralTitle": "Banksy tribute to Michael Caine appears in London #shorts",
+      "summary": "The graffiti has appeared on a brick wall just off Whitehall and uses two security cameras for eyes.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqy7r1j3xxrro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:16:16 GMT",
+      "createdAt": "2026-12-07T16:43:11.328Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb14/live/b99f1020-f254-11f1-ab47-41c52e61b6df.jpg",
+      "subjects": [
+        {
+          "name": "Michael Caine",
+          "canonicalTitle": "Michael Caine",
+          "role": "English actor (1933–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Banksy",
+          "canonicalTitle": "Banksy",
+          "role": "Graffiti artist, political activist and painte",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#MichaelCaine",
+        "#Banksy",
+        "#London",
+        "#fyp"
       ],
       "youtubeTags": [
         "shorts",
@@ -4291,178 +5233,452 @@
         "entertainment",
         "daily news",
         "qab",
+        "Michael Caine",
+        "Banksy",
         "celebritynews",
         "popculture",
         "musicnews",
         "celeb",
-        "SpiritCircle",
-        "AnimeReveals",
-        "Trailer",
-        "Visual",
-        "AnimeNews",
-        "AnimePremiere",
-        "NewAnime",
-        "MangaAdaptation",
-        "DecemberAnime"
+        "MichaelCaine",
+        "London",
+        "fyp"
       ],
-      "youtubeDescription": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27\nThe Spirit Circle anime adaptation will debut with a special three-hour broadcast covering the first seven episodes on December 27.\nReported via Anime Corner.\nFollow @qabid1 for fast daily world news.\n#SpiritCircle #AnimeNews #AnimePremiere #NewAnime #MangaAdaptation #DecemberAnime #OtakuCulture #AnimeShorts #shorts #viral #trending #celebritynews",
+      "youtubeDescription": "Banksy tribute to Michael Caine appears in London\n\nReported via BBC Entertainment.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MichaelCaine #Banksy #London #fyp",
       "videoQueries": [
-        "Spirit Circle anime official trailer footage",
-        "Spirit Circle anime key visual art",
-        "Spirit Circle anime character cast reveal",
-        "Anime Corner news studio set",
-        "Spirit Circle Anime Reveals New news clip"
+        "Michael Caine interview speech news",
+        "Banksy tribute Michael Caine appears news clip",
+        "Banksy news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "The Spirit Circle anime adaptation is set to launch with a massive three-hour television premiere event.",
+          "id": "beat-1",
+          "text": "Banksy tribute to Michael Caine appears in London.",
           "layout": "full",
-          "videoQuery": "Spirit Circle anime official trailer footage",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "High-energy edit of the official Spirit Circle teaser trailer with text overlays.",
+          "speakerName": "Michael Caine",
+          "speakerRole": "English actor (1933–2026)",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "canonicalTitle": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Banksy",
+              "canonicalTitle": "Banksy",
+              "role": "Graffiti artist, political activist and painte",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Michael Caine news footage",
+          "visualPrompt": "News broadcast footage for Banksy tribute to Michael Caine appears in London",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "This marathon debut confirms the first seven episodes will drop back-to-back on December 27th.",
+          "id": "beat-2",
+          "text": "The graffiti has appeared on a brick wall just off Whitehall and uses two security cameras for eyes.",
           "layout": "full",
-          "videoQuery": "Spirit Circle anime key visual art",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Display of the official key visual art for Spirit Circle with a countdown timer graphic.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Production has also unveiled the official cast list and a brand new teaser visual for fans.",
-          "layout": "full",
-          "videoQuery": "Spirit Circle anime character cast reveal",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Rapid fire montage showing character designs and cast names announced by the studio.",
+          "speakerName": "Michael Caine",
+          "speakerRole": "Graffiti artist, political activist and painte",
+          "subjects": [
+            {
+              "name": "Michael Caine",
+              "canonicalTitle": "Michael Caine",
+              "role": "English actor (1933–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Banksy",
+              "canonicalTitle": "Banksy",
+              "role": "Graffiti artist, political activist and painte",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Banksy-ps2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Banksy news",
+          "visualPrompt": "Direct news footage showing key figures in Banksy tribute to Michael Caine appears in London",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
-      "youtubeUrl": ""
+      "youtubeUrl": "",
+      "region": "uk"
     },
     {
-      "id": "wn_52f6be92be",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay",
-      "hookHeadline": "ANANTA REVEALS ENORMOUS OPEN WORLD IN 8 MINUTES OF PS5 GAMEP",
-      "viralTitle": "Ananta Drops 8 Minutes of Massive PS5 Gameplay! #shorts",
-      "summary": "Developer Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.",
-      "sourceName": "Push Square",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUnI0U256ekNtYl9wemhCV0xPYTlvNGkxelYzMzNBYjBzdjQ0dmJSUEc0N3NoQ3k4RmdzbEVYZWw2Z2g2LTdybEZTb19HbVhiT05nMDN5RUMyU1oxOWNpVW1WTGdMYjlTdjA0SGVGc3JXTHdNaTBWeVc3ZEg0SWE0WnMzUkprZExEMUJyMWxvZDlaaUhvMzFOVFNIeEhXNFYyZTIxemNfVzh5TFhtMkpPS1AxN29XQQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 02:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:25:56.361Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "id": "wn_11c9080921",
+      "category": "entertainment",
+      "headline": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’",
+      "hookHeadline": "GOLDEN GLOBES SNUBS AND SURPRISES FROM TOM CRUISE TO ‘YO",
+      "viralTitle": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’ #shorts",
+      "summary": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’",
+      "sourceName": "AP News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNM2xpaVRTcHZoMXVHUjJGdEVOUWh2aUozMXJuN3VILTdCejJVLU0tNm5PdUk0Vzh0MS1vOE5FSDBaVmg0dngyQ1cxcWk1QUQ3QkYzQjJod0ZpcGhPX3QzSG4xT1Z4U1BXYzZOX19ka0FRT2poa1RHYVd1T2J5dWRRQVUwQmhZeWczNXQ0bmZ3b0UwOWV1ZlEtVWtR?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:11:00 GMT",
+      "createdAt": "2026-12-07T17:34:41.579Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Golden_Globe_Trophy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Open World",
-          "canonicalTitle": "Open world",
-          "role": "Type of video game design",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Tom Cruise",
+          "role": "American actor and film producer (born 1962)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#Ananta",
-        "#PS5",
-        "#PlayStation5",
-        "#GamingNews",
-        "#OpenWorld",
-        "#GTA6",
-        "#VideoGames",
-        "#PlayStation",
-        "#Gaming",
-        "#TechNews",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GoldenGlobes",
+        "#TomCruise",
+        "#Golden",
+        "#Globes"
+      ],
+      "youtubeDescription": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’\n\nReported via AP News.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GoldenGlobes #TomCruise #Golden #Globes",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Golden Globes snubs and surprises from Tom Cruise to ‘You Can See Everything’.",
+          "speakerName": "Tom Cruise",
+          "speakerRole": "Annual awards for film and TV productions",
+          "subjects": [
+            {
+              "name": "Tom Cruise",
+              "role": "American actor and film producer (born 1962)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "us"
+    },
+    {
+      "id": "wn_cd5c73b691",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+      "hookHeadline": "ONLINE PREDATOR DUBBED \"WHITE TIGER\" CONVICTED OF MURDER",
+      "viralTitle": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestre #shorts",
+      "summary": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+      "sourceName": "CBS News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeUF1UU8zdHhFLXdkTHNPV1VYclFvYlRDTThUWkVQRno1eUdXRXNoeV9OWFZhS0VLSjlfTHRvVXdWVU9ya3NMamVNRXdPb1FaUk1kbUtWdXFNUFI1N0FnenR4N05QQkh2MTVCOUFEVi1fSmFsWjJUM2QzYzRFRVFpdHU4dnlFSFJYQTVtZ1VPUXM0NGI0Q1ZCcUlpeEpvOUF0UjFzLWJIdDhZeU0?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:09:18 GMT",
+      "createdAt": "2026-12-07T17:17:29.098Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "White Tiger",
+          "canonicalTitle": "White tiger",
+          "role": "Tiger morph",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#WhiteTiger",
+        "#Online",
+        "#fyp",
+        "#news"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "tech & viral",
+        "world news",
         "daily news",
         "qab",
-        "Open World",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "OpenWorld",
-        "After",
-        "AnantaReveals",
-        "EnormousOpen",
-        "Ananta",
-        "PS5",
-        "PlayStation5"
+        "White Tiger",
+        "Online",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "WhiteTiger",
+        "fyp",
+        "news"
       ],
-      "youtubeDescription": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay\nDeveloper Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.\nReported via Push Square.\nFollow @qabid1 for fast daily world news.\n#Ananta #PS5 #PlayStation5 #GamingNews #OpenWorld #GTA6 #VideoGames #PlayStation #Gaming #TechNews #shorts #viral",
+      "youtubeDescription": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide\n\nReported via CBS News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #WhiteTiger #Online #fyp #news",
       "videoQueries": [
-        "Open World Ananta PS5 gameplay",
-        "Ananta PS5 open world gameplay trailer",
-        "Open World video game design PS5",
-        "Open World interview speech news",
-        "After GTA Ananta Reveals Enormous news clip"
+        "White Tiger interview speech news",
+        "Online predator dubbed White Tiger news clip",
+        "Online news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Following GTA 6, developer Ananta has revealed eight minutes of massive PS5 gameplay.",
+          "text": "Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide.",
           "layout": "full",
-          "videoQuery": "Open World Ananta PS5 gameplay",
-          "speakerName": "QAB",
-          "speakerRole": "Broadcast News Producer",
+          "speakerName": "White Tiger",
+          "speakerRole": "Tiger morph",
           "subjects": [
             {
-              "name": "Open World",
-              "role": "Type of video game design",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "White Tiger",
+              "canonicalTitle": "White tiger",
+              "role": "Tiger morph",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Standing_white_tiger.jpg/3840px-Standing_white_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dynamic news broadcast style showing PS5 gameplay footage and game title graphics.",
+          "videoQuery": "White Tiger news footage",
+          "visualPrompt": "News broadcast footage for Online predator dubbed \"White Tiger\" convicted of murder over U.S. teen's livestreamed suicide",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "global"
+    },
+    {
+      "id": "wn_776ab68545",
+      "category": "entertainment",
+      "headline": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort",
+      "hookHeadline": "‘HARRY POTTER’ SHOWRUNNER ON WHETHER A MARAUDERS ADAPTAT",
+      "viralTitle": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’ #shorts",
+      "summary": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort",
+      "sourceName": "The Hollywood Reporter",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRHFiYVR2N3Vvb2liOEI5eEhZS25iZ0JpWGhhdkpxaXR6N2tYajRjeGhIY0hmbXh0R2hPUjRDMThCaU1XOWtPLWpaZlJzUzZXZlh2M1BLLWlqMy1nTlEyNS16TV90dkRCX0dKV05BWVZDV3pUYUYyc3NpT2Y5NUdJdzJZT0RWajJDeEpKM2xSdDNhZ1ByWUVRUGpXajR5bWIxakcyRl81azJDcy1Nb3ZleDh0U0E?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:03:15 GMT",
+      "createdAt": "2026-12-07T17:34:41.753Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Marauders Adaptation",
+          "role": ""
+        },
+        {
+          "name": "Playing Voldemort",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#HarryPotter",
+        "#MaraudersAdaptation",
+        "#Harry",
+        "#Potter"
+      ],
+      "youtubeDescription": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort\n\nReported via The Hollywood Reporter.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HarryPotter #MaraudersAdaptation #Harry #Potter",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "‘Harry Potter’ Showrunner on Whether a Marauders Adaptation Was Floated — and Who’s Playing Voldemort.",
+          "speakerName": "Harry Potter",
+          "speakerRole": "Series of fantasy novels by J. K. Rowling",
+          "subjects": [
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Marauders Adaptation",
+              "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "global"
+    },
+    {
+      "id": "wn_d1a81b1f1b",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "headline": "Wales memories led Coleman to shock Lithuania role",
+      "hookHeadline": "WALES MEMORIES LED COLEMAN TO SHOCK LITHUANIA ROLE",
+      "viralTitle": "Wales memories led Coleman to shock Lithuania role #shorts",
+      "summary": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cm93ren7vdx4o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 16:02:00 GMT",
+      "createdAt": "2026-12-07T17:06:37.504Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fc68/live/38c2bd60-f22e-11f1-9783-c7064e7ae82a.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Wales",
+        "#Lithuania",
+        "#Coleman",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Wales",
+        "Lithuania",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Coleman",
+        "fyp"
+      ],
+      "youtubeDescription": "Wales memories led Coleman to shock Lithuania role\n\nReported via BBC Sport.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Wales #Lithuania #Coleman #fyp",
+      "videoQueries": [
+        "Wales interview speech news",
+        "Wales memories led Coleman shock news clip",
+        "Lithuania news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wales memories led Coleman to shock Lithuania role.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Country within the United Kingdom",
+          "subjects": [],
+          "videoQuery": "Wales news footage",
+          "visualPrompt": "News broadcast footage for Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The newly showcased footage highlights an enormous open world running directly on PlayStation 5 hardware.",
+          "text": "New Lithuania boss Chris Coleman says fond memories of his Wales tenure spurred his return to international management.",
           "layout": "full",
-          "videoQuery": "Ananta PS5 open world gameplay trailer",
-          "speakerName": "QAB",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [
-            {
-              "name": "Open World",
-              "role": "Type of video game design",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up screen capture of the massive open world environment from the new gameplay reveal.",
+          "speakerName": "",
+          "speakerRole": "Country in Northern Europe",
+          "subjects": [],
+          "videoQuery": "Lithuania news",
+          "visualPrompt": "Direct news footage showing key figures in Wales memories led Coleman to shock Lithuania role",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "uk"
+    },
+    {
+      "id": "wn_95f3471854",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
+      "hookHeadline": "WHY BOEING WON F/A-XX ACCORDING TO THE CHIEF OF NAVAL OP",
+      "viralTitle": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations #shorts",
+      "summary": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
+      "sourceName": "TWZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWXp5cnM5ajlhWF9fTWgwSkNiOXJXeXpKR2NMbEpEMkhvUU50LXM1cnhCNFN4aFVwZ1hfTHl1Rm9IQV9XVXl4dHFjdEdQNS1XLVNyT0hlRGtFajhmVFYzUmZJVjk1VW9RT0VTc1JoTDV2bG4zRDFqZUNhTEp3LWFXUlktZVBrV1pUYVdEa1pIT01MZw?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:01:56 GMT",
+      "createdAt": "2026-12-07T17:38:18.309Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/500px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Boeing Won",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#AXXAccording",
+        "#NavalOperations",
+        "#Boeing",
+        "#According"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "A-XX According To",
+        "Naval Operations",
+        "Boeing",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AXXAccording",
+        "NavalOperations",
+        "According"
+      ],
+      "youtubeDescription": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations\n\nReported via TWZ.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #AXXAccording #NavalOperations #Boeing #According",
+      "videoQueries": [
+        "A-XX According To interview speech news",
+        "Why Boeing Won A-XX According news clip",
+        "Naval Operations news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Why Boeing Won F/A-XX According To The Chief Of Naval Operations.",
+          "layout": "full",
+          "speakerName": "Boeing Won",
+          "speakerRole": "2009 studio album by the xx",
+          "subjects": [
+            {
+              "name": "Boeing Won",
+              "role": ""
+            }
+          ],
+          "videoQuery": "A-XX According To news footage",
+          "visualPrompt": "News broadcast footage for Why Boeing Won F/A-XX According To The Chief Of Naval Operations",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     }
