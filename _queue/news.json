@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:09:23.436Z",
+  "updatedAt": "2026-12-08T09:12:58.077Z",
   "stories": [
     {
       "id": "wn_1048a3bee6",
@@ -7,14 +7,14 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.",
-      "hookHeadline": "COSTCO STOCK 2027 TARGET REVEALED",
-      "viralTitle": "Costco stock could reach key target by 2027 #shorts",
-      "summary": "Yahoo Finance reports Costco stock could reach a projected price by December 2027, though analysts warn that is not the whole story.",
+      "hookHeadline": "COSTCO STOCK FORECAST 2027",
+      "viralTitle": "Costco Stock Forecast Target for December 2027 Revealed #shorts",
+      "summary": "Yahoo Finance reports Costco stock could reach a projected price by December 2027, though analysts note it is not the whole story.",
       "sourceName": "Yahoo Finance",
       "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/costco-stock-could-reach-price-210502632.html",
       "pubDate": "Tue, 8 Dec 2026 00:50:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T09:08:48.637Z",
+      "createdAt": "2026-12-08T09:06:05.445Z",
       "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR4Cr2Ei28JRYTeBXGIGYxgxjeEzyP2yd1mt9f2bME2CMWwuZGXOupC6WpXOTY",
       "subjects": [
         {
@@ -37,8 +37,8 @@
         "#StockMarket",
         "#Investing",
         "#FinanceNews",
-        "#RetailNews",
-        "#MarketWatch",
+        "#Business",
+        "#WarehouseClub",
         "#shorts",
         "#viral",
         "#trending",
@@ -66,23 +66,23 @@
         "Costco",
         "YahooFinance"
       ],
-      "youtubeDescription": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.\nYahoo Finance reports Costco stock could reach a projected price by December 2027, though analysts warn that is not the whole story.\nReported via Yahoo Finance.\nFollow @qabid1 for fast daily world news.\n#Costco #CostcoStock #YahooFinance #StockMarket #Investing #FinanceNews #RetailNews #MarketWatch #shorts #viral #trending #worldnews",
+      "youtubeDescription": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.\nYahoo Finance reports Costco stock could reach a projected price by December 2027, though analysts note it is not the whole story.\nReported via Yahoo Finance.\nFollow @qabid1 for fast daily world news.\n#Costco #CostcoStock #YahooFinance #StockMarket #Investing #FinanceNews #Business #WarehouseClub #shorts #viral #trending #worldnews",
       "videoQueries": [
-        "Costco wholesale stock market chart",
-        "Costco wholesale building exterior view",
-        "Costco retail store interior shoppers",
-        "Costco wholesale store exterior logo",
         "Costco stock market chart Yahoo Finance",
-        "Costco retail store shoppers inside"
+        "Yahoo Finance report Costco stock",
+        "Costco warehouse store exterior",
+        "Costco wholesale shoppers inside",
+        "Costco Stock Could interview speech news",
+        "Costco Stock Could Reach This news clip"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Costco stock could reach a major price target by December 2027, reports Yahoo Finance.",
+          "text": "Yahoo Finance reports Costco stock could hit a target price by December 2027.",
           "layout": "full",
-          "videoQuery": "Costco wholesale stock market chart",
-          "speakerName": "News Presenter",
-          "speakerRole": "Anchor",
+          "videoQuery": "Costco stock market chart Yahoo Finance",
+          "speakerName": "News Anchor",
+          "speakerRole": "Financial Reporter",
           "subjects": [
             {
               "name": "Costco Stock Could",
@@ -90,17 +90,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "High-contrast broadcast graphic showing the Costco warehouse exterior alongside financial charts.",
+          "visualPrompt": "A sleek broadcast news graphic showing Costco stock symbol and a timeline leading to December 2027.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "However, financial analysts emphasize that the forecasted stock price is not the whole story.",
+          "text": "However, financial experts stress that this future valuation is not the whole story.",
           "layout": "full",
-          "videoQuery": "Costco wholesale building exterior view",
+          "videoQuery": "Yahoo Finance report Costco stock",
           "speakerName": "Market Analyst",
-          "speakerRole": "Financial Expert",
+          "speakerRole": "Stock Strategist",
           "subjects": [
             {
               "name": "Whole Story",
@@ -108,17 +108,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9c/Kate_Bush_-_The_Whole_Story.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Split screen featuring a financial expert discussing market projections alongside footage of a busy Costco warehouse.",
+          "visualPrompt": "Split screen showing a stock chart graphic alongside busy shoppers browsing inside a wholesale warehouse.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Investors remain focused on the retail giant's operational performance through the 2027 timeline.",
+          "text": "The American multinational warehouse club chain faces ongoing market analysis regarding its outlook.",
           "layout": "full",
-          "videoQuery": "Costco retail store interior shoppers",
-          "speakerName": "News Presenter",
-          "speakerRole": "Anchor",
+          "videoQuery": "Costco warehouse store exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "Financial Reporter",
           "subjects": [
             {
               "name": "Costco Stock Could",
@@ -126,7 +126,7 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg/3840px-Costco_Wholesale_-_Fredericksburg%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Wide dynamic view of shoppers pushing carts through a modern Costco retail aisle.",
+          "visualPrompt": "High contrast exterior shot of a busy Costco warehouse store front with cars and shoppers.",
           "transition": "none",
           "sfx": "none"
         }
@@ -141,14 +141,14 @@
       "region": "uk",
       "newsStyle": "tabloid-brief",
       "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
-      "hookHeadline": "BEZOS CONSORTIUM BUYS 38% OF LIVERPOOL",
-      "viralTitle": "Liverpool Confirm Jeff Bezos Consortium Buying 38% Stake #shorts",
-      "summary": "Liverpool Football Club has confirmed that a Jeff Bezos-backed consortium is purchasing a 38% stake in the team.",
+      "hookHeadline": "LIVERPOOL CONFIRM JEFF BEZOS STAKE DEAL",
+      "viralTitle": "Jeff Bezos Consortium Buys 38% Liverpool Stake #shorts",
+      "summary": "Liverpool have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.",
       "sourceName": "ESPN",
       "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
       "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T09:09:01.156Z",
+      "createdAt": "2026-12-08T09:11:36.939Z",
       "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
       "subjects": [
         {
@@ -161,16 +161,16 @@
       "hashtags": [
         "#Liverpool",
         "#JeffBezos",
+        "#LFC",
         "#PremierLeague",
         "#FootballNews",
+        "#SportsNews",
         "#ESPN",
-        "#Sports",
-        "#QAB",
-        "#Shorts",
+        "#Bezos",
+        "#LiverpoolFC",
+        "#BreakingNews",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -190,27 +190,27 @@
         "Liverpool",
         "JeffBezos",
         "fyp",
+        "LFC",
         "PremierLeague",
-        "FootballNews",
-        "ESPN"
+        "FootballNews"
       ],
-      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool Football Club has confirmed that a Jeff Bezos-backed consortium is purchasing a 38% stake in the team.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #JeffBezos #PremierLeague #FootballNews #ESPN #Sports #QAB #Shorts #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #JeffBezos #LFC #PremierLeague #FootballNews #SportsNews #ESPN #Bezos #LiverpoolFC #BreakingNews #shorts #viral",
       "videoQueries": [
-        "Jeff Bezos Liverpool FC deal headline",
-        "Jeff Bezos American businessman profile press",
-        "Liverpool FC press conference ESPN report",
-        "Jeff Bezos Liverpool FC consortium deal",
-        "Liverpool FC football stadium news report",
-        "ESPN sports reporting Liverpool takeover"
+        "Liverpool FC official stadium press conference",
+        "Jeff Bezos business press conference speaking",
+        "ESPN sports news report broadcast desk",
+        "Jeff Bezos Liverpool consortium purchase",
+        "Liverpool FC ownership announcement",
+        "Jeff Bezos business press conference"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Liverpool has confirmed a Jeff Bezos-backed consortium is buying a thirty-eight percent stake in the club.",
+          "text": "Liverpool Football Club has officially confirmed a deal to sell a thirty-eight percent stake in the club.",
           "layout": "full",
-          "videoQuery": "Jeff Bezos Liverpool FC deal headline",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
+          "videoQuery": "Liverpool FC official stadium press conference",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
           "subjects": [
             {
               "name": "Jeff Bezos-backed",
@@ -218,17 +218,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "High-impact graphic showing the Liverpool FC crest alongside Jeff Bezos with bold text reading 38 percent stake confirmed.",
+          "visualPrompt": "High contrast broadcast news footage displaying Liverpool FC stadium logo",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "American businessman Jeff Bezos, born in nineteen sixty-four, is supporting the group behind the transaction.",
+          "text": "American businessman Jeff Bezos is backing the consortium purchasing this thirty-eight percent stake in Liverpool.",
           "layout": "full",
-          "videoQuery": "Jeff Bezos American businessman profile press",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
+          "videoQuery": "Jeff Bezos business press conference speaking",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
           "subjects": [
             {
               "name": "Jeff Bezos-backed",
@@ -236,17 +236,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Split screen displaying American businessman Jeff Bezos at an official engagement next to financial deal figures.",
+          "visualPrompt": "Tabloid news overlay of American businessman Jeff Bezos at a high-profile appearance",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "ESPN reported the confirmed deal, marking a landmark thirty-eight percent takeover for the consortium.",
+          "text": "ESPN reported the confirmed transaction following the official announcement from Liverpool Football Club.",
           "layout": "full",
-          "videoQuery": "Liverpool FC press conference ESPN report",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Presenter",
+          "videoQuery": "ESPN sports news report broadcast desk",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
           "subjects": [
             {
               "name": "Jeff Bezos-backed",
@@ -254,7 +254,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Cinematic shot of Anfield stadium integrated with ESPN sports reporting graphics confirming the major ownership shift.",
+          "visualPrompt": "News broadcast graphic showing ESPN sports report layout",
           "transition": "none",
           "sfx": "none"
         }
@@ -269,14 +269,14 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
-      "hookHeadline": "ZAC EFRON & MICHELLE RANDOLPH TO STAR IN NETFLIX ROM-COM",
-      "viralTitle": "Zac Efron Teams Up With Michelle Randolph For Netflix Rom-Com #shorts",
-      "summary": "Zac Efron and Michelle Randolph are set to star in the new Netflix Olympic romantic comedy Winter Games.",
+      "hookHeadline": "ZAC EFRON & MICHELLE RANDOLPH STAR IN NETFLIX ROM-COM",
+      "viralTitle": "Zac Efron & Michelle Randolph To Star In Netflix Olympic Rom-Com 'Winter Games' #shorts",
+      "summary": "Zac Efron and Landman star Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
       "sourceName": "Deadline",
       "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
       "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T09:09:04.836Z",
+      "createdAt": "2026-12-08T09:12:12.134Z",
       "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
       "subjects": [
         {
@@ -294,16 +294,16 @@
       "hashtags": [
         "#ZacEfron",
         "#MichelleRandolph",
+        "#Landman",
         "#WinterGames",
         "#Netflix",
         "#RomCom",
-        "#NetflixMovies",
         "#EntertainmentNews",
         "#MovieNews",
+        "#Deadline",
         "#QAB",
         "#shorts",
-        "#viral",
-        "#trending"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -327,23 +327,23 @@
         "Netflix",
         "RomCom"
       ],
-      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Michelle Randolph are set to star in the new Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #NetflixMovies #EntertainmentNews #MovieNews #QAB #shorts #viral #trending",
+      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Landman star Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #Landman #WinterGames #Netflix #RomCom #EntertainmentNews #MovieNews #Deadline #QAB #shorts #viral",
       "videoQueries": [
-        "Zac Efron red carpet interview",
-        "Michelle Randolph photo shoot",
-        "Netflix movie announcements",
-        "Michelle Randolph interview speech news",
-        "Zac Efron And Landman Michelle news clip",
-        "Winter Games news interview"
+        "Zac Efron Michelle Randolph Winter Games announcement",
+        "Winter Games Netflix movie Olympic announcement",
+        "Zac Efron Deadline movie casting interview",
+        "Zac Efron Winter Games Netflix",
+        "Michelle Randolph Landman casting",
+        "Winter Games Netflix movie announcement"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Zac Efron and Landman star Michelle Randolph are teaming up for a brand new Netflix project.",
+          "id": 1,
+          "text": "Zac Efron and Landman star Michelle Randolph are teaming up for a new Netflix romantic comedy.",
           "layout": "full",
-          "videoQuery": "Zac Efron red carpet interview",
+          "videoQuery": "Zac Efron Michelle Randolph Winter Games announcement",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "Michelle Randolph",
@@ -351,35 +351,35 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dynamic split-screen of Zac Efron and Michelle Randolph with bold news graphics.",
+          "visualPrompt": "Dynamic high-contrast broadcast graphic displaying photos of Zac Efron and Michelle Randolph with Netflix branding.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The duo will officially star together in the upcoming Olympic romantic comedy titled Winter Games.",
+          "id": 2,
+          "text": "Titled Winter Games, the streaming feature centers around the high-stakes backdrop of the Olympic event.",
           "layout": "full",
-          "videoQuery": "Michelle Randolph photo shoot",
+          "videoQuery": "Winter Games Netflix movie Olympic announcement",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "name": "Winter Games",
+              "role": "Major international multi-sport event",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up cinematic montage featuring romantic comedy movie clapperboard visuals.",
+          "visualPrompt": "Split-screen graphic highlighting Olympic winter sports aesthetics alongside the title graphic Winter Games.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Netflix has officially greenlit the feature film, bringing the two stars together for the athletic rom-com.",
+          "id": 3,
+          "text": "Deadline confirmed both stars will lead the project as Netflix expands its original feature lineup.",
           "layout": "full",
-          "videoQuery": "Netflix movie announcements",
+          "videoQuery": "Zac Efron Deadline movie casting interview",
           "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerRole": "Presenter",
           "subjects": [
             {
               "name": "Michelle Randolph",
@@ -387,12 +387,12 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Netflix logo animation transitioning into winter sports imagery.",
+          "visualPrompt": "Deadline headline graphic displaying the casting announcement for Zac Efron and Michelle Randolph.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -402,14 +402,14 @@
       "region": "uk",
       "newsStyle": "tabloid-brief",
       "headline": "Mother of Henry Nowak's killer set for early prison release",
-      "hookHeadline": "KIRAN KAUR SET FOR EARLY PRISON RELEASE",
-      "viralTitle": "Mother of Henry Nowak's killer set for early release #shorts",
-      "summary": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces deportation by the UK government.",
+      "hookHeadline": "KIRAN KAUR SET FOR EARLY RELEASE",
+      "viralTitle": "Henry Nowak Killer's Mother Set For Early Prison Release #shorts",
+      "summary": "Kiran Kaur, the mother of Henry Nowak's killer, is set for early release from prison, with the government planning her deportation.",
       "sourceName": "BBC Politics",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
       "pubDate": "Tue, 08 Dec 2026 09:00:08 GMT",
       "isTrending": false,
-      "createdAt": "2026-12-08T09:09:14.714Z",
+      "createdAt": "2026-12-08T09:12:28.699Z",
       "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
       "subjects": [
         {
@@ -420,18 +420,18 @@
         }
       ],
       "hashtags": [
+        "#UKNews",
+        "#Southampton",
+        "#BBCNews",
+        "#CrimeNews",
+        "#UKPolitics",
+        "#BreakingNews",
         "#HenryNowak",
         "#KiranKaur",
-        "#Southampton",
-        "#UKNews",
-        "#CrimeNews",
-        "#Deportation",
-        "#BBCNews",
-        "#BreakingNews",
+        "#Shorts",
+        "#NewsUpdate",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -450,28 +450,28 @@
         "Mother",
         "fyp",
         "news",
-        "KiranKaur",
-        "Southampton",
         "UKNews",
+        "Southampton",
+        "BBCNews",
         "CrimeNews"
       ],
-      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nKiran Kaur, the mother of Henry Nowak's killer, is set for early prison release and faces deportation by the UK government.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#HenryNowak #KiranKaur #Southampton #UKNews #CrimeNews #Deportation #BBCNews #BreakingNews #shorts #viral #trending #politics",
+      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nKiran Kaur, the mother of Henry Nowak's killer, is set for early release from prison, with the government planning her deportation.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKNews #Southampton #BBCNews #CrimeNews #UKPolitics #BreakingNews #HenryNowak #KiranKaur #Shorts #NewsUpdate #shorts #viral",
       "videoQueries": [
-        "Kiran Kaur prison release news",
-        "Henry Nowak Southampton murder location",
-        "Kiran Kaur UK government deportation",
-        "Kiran Kaur prison release UK",
-        "Henry Nowak Southampton murder case",
-        "UK government deportation police court"
+        "Kiran Kaur prison release UK news",
+        "Kiran Kaur UK government deportation plans",
+        "Henry Nowak Southampton murder 2025",
+        "UK Home Office deportation news",
+        "Southampton England police investigation",
+        "Henry Nowak interview speech news"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "The mother of Henry Nowak’s killer, Kiran Kaur, is set for early prison release.",
+          "text": "The mother of Henry Nowak's killer, Kiran Kaur, is set for early prison release.",
           "layout": "full",
-          "videoQuery": "Kiran Kaur prison release news",
-          "speakerName": "Narrator",
-          "speakerRole": "News Anchor",
+          "videoQuery": "Kiran Kaur prison release UK news",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
           "subjects": [
             {
               "name": "Henry Nowak",
@@ -479,17 +479,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "A high-impact news graphic showing prison gates and headline text about Kiran Kaur early release.",
+          "visualPrompt": "High-impact tabloid news visual showing prison exterior with overlay text announcing Kiran Kaur early release.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "Henry Nowak was murdered in Southampton, England, in twenty twenty-five.",
+          "text": "The BBC understands that the government plans to deport Kiran Kaur following her release.",
           "layout": "full",
-          "videoQuery": "Henry Nowak Southampton murder location",
-          "speakerName": "Narrator",
-          "speakerRole": "News Anchor",
+          "videoQuery": "Kiran Kaur UK government deportation plans",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
           "subjects": [
             {
               "name": "Henry Nowak",
@@ -497,17 +497,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "A sombre street view in Southampton England with police cordon graphic elements.",
+          "visualPrompt": "UK Government ministerial buildings in Westminster with red headline graphic regarding deportation plans.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "The UK government plans to deport Kiran Kaur immediately following her release.",
+          "text": "The case stems from the twenty twenty-five murder of Henry Nowak in Southampton, England.",
           "layout": "full",
-          "videoQuery": "Kiran Kaur UK government deportation",
-          "speakerName": "Narrator",
-          "speakerRole": "News Anchor",
+          "videoQuery": "Henry Nowak Southampton murder 2025",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
           "subjects": [
             {
               "name": "Henry Nowak",
@@ -515,7 +515,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Graphic map of the UK featuring deportation icons and official government building imagery.",
+          "visualPrompt": "Graphic map pointing to Southampton England alongside police crime scene graphic imagery.",
           "transition": "none",
           "sfx": "none"
         }
@@ -530,14 +530,14 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
-      "hookHeadline": "EX-BLIZZARD VETERAN'S GAME SHUTS DOWN IN 35 DAYS",
-      "viralTitle": "Ex-Blizzard Dev Game Shuts Down 35 Days After Launch! #shorts",
-      "summary": "An isometric battle royale game developed by an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and eighty million dollars raised.",
+      "hookHeadline": "EX-BLIZZARD VET'S GAME SHUTS IN 35 DAYS",
+      "viralTitle": "Ex-Blizzard Veteran's Game Shuts Down in 35 Days! #shorts",
+      "summary": "An isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch.",
       "sourceName": "Kotaku",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
       "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
       "isTrending": false,
-      "createdAt": "2026-12-08T09:09:18.075Z",
+      "createdAt": "2026-12-08T09:12:31.616Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -554,17 +554,17 @@
       ],
       "hashtags": [
         "#gaming",
-        "#videogames",
         "#blizzard",
         "#battleroyale",
+        "#videogames",
         "#gamingnews",
         "#tech",
         "#news",
-        "#developer",
-        "#fail",
-        "#qab",
         "#shorts",
-        "#viral"
+        "#qab",
+        "#viral",
+        "#trending",
+        "#technews"
       ],
       "youtubeTags": [
         "shorts",
@@ -586,25 +586,25 @@
         "BlizzardVeteran",
         "IsometricBattle",
         "gaming",
-        "videogames"
+        "blizzard"
       ],
-      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game developed by an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and eighty million dollars raised.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #videogames #blizzard #battleroyale #gamingnews #tech #news #developer #fail #qab #shorts #viral",
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #blizzard #battleroyale #videogames #gamingnews #tech #news #shorts #qab #viral #trending #technews",
       "videoQueries": [
-        "Ex Blizzard Veteran game shutdown",
-        "Isometric battle royale game launch",
-        "Ex Blizzard Veteran developer interview",
-        "Game shuts down thirty five days after launch",
-        "Ex-Blizzard Veteran interview speech news",
-        "Ex-Blizzard Veteran Isometric Battle Royale news clip"
+        "Ex Blizzard Veteran video game launch",
+        "Isometric Battle Royale Game gameplay trailer",
+        "Ex Blizzard Veteran video game development",
+        "Isometric Battle Royale Game shutdown",
+        "Ex Blizzard Veteran interview",
+        "Ex-Blizzard Veteran interview speech news"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "An ex-Blizzard veteran's isometric battle royale game will shut down just 35 days after launch.",
+          "text": "An ex-Blizzard veteran's isometric battle royale game is shutting down just 35 days after launch.",
           "layout": "full",
-          "videoQuery": "Ex Blizzard Veteran game shutdown",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Host",
+          "videoQuery": "Ex Blizzard Veteran video game launch",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Ex-Blizzard Veteran",
@@ -612,17 +612,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "News broadcast graphic showing a game shutdown announcement.",
+          "visualPrompt": "Bold breaking news graphic showing game shutdown announcement.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The failed title follows six years in development and eighty million dollars raised.",
+          "text": "The title is closing its doors following six years in development and eighty million dollars raised.",
           "layout": "full",
-          "videoQuery": "Isometric battle royale game launch",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Host",
+          "videoQuery": "Isometric Battle Royale Game gameplay trailer",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
               "name": "Ex-Blizzard Veteran",
@@ -630,7 +630,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Infographic showing sixty years in development and eighty million dollars.",
+          "visualPrompt": "Displaying development timeline and funding statistics on screen.",
           "transition": "none",
           "sfx": "none"
         }
@@ -646,13 +646,13 @@
       "newsStyle": "genz-culture",
       "headline": "Playboi Carti - Ahh Yea | MP3 Download",
       "hookHeadline": "PLAYBOI CARTI DROPS AHH YEA",
-      "viralTitle": "Playboi Carti Ahh Yea MP3 Download Drops Now #shorts",
-      "summary": "American rapper Playboi Carti has dropped his latest track titled 'Ahh Yea' for MP3 download.",
+      "viralTitle": "Playboi Carti Drops New Ahh Yea Audio #shorts",
+      "summary": "American rapper Playboi Carti has dropped a new track titled Ahh Yea available for MP3 download.",
       "sourceName": "Voxtrendy",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XZUlhZzF0a3o1WnpZZWs2TEdzT0x0NER3cXAxRVVxNlFiZ3ZaQWkxX19jZ2dyZVQ0Vjc4VjMwU2JlY2FvcW1NOFJaSHJGWXVVTGw5Vk1zUFpHVXVZTFdnME00OEFwaVJ4dHc?oc=5",
       "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
       "isTrending": false,
-      "createdAt": "2026-12-08T09:09:20.572Z",
+      "createdAt": "2026-12-08T09:12:55.508Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -672,15 +672,15 @@
         "#PlayboiCarti",
         "#AhhYea",
         "#NewMusic",
-        "#HipHop",
         "#RapTV",
-        "#Pubity",
-        "#NewRelease",
+        "#HipHop",
         "#MusicNews",
+        "#Carti",
+        "#MP3Download",
+        "#ViralMusic",
+        "#GenZCulture",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -704,22 +704,22 @@
         "AhhYea",
         "NewMusic"
       ],
-      "youtubeDescription": "Playboi Carti - Ahh Yea | MP3 Download\nAmerican rapper Playboi Carti has dropped his latest track titled 'Ahh Yea' for MP3 download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#PlayboiCarti #AhhYea #NewMusic #HipHop #RapTV #Pubity #NewRelease #MusicNews #shorts #viral #trending #hiphopnews",
+      "youtubeDescription": "Playboi Carti - Ahh Yea | MP3 Download\nAmerican rapper Playboi Carti has dropped a new track titled Ahh Yea available for MP3 download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#PlayboiCarti #AhhYea #NewMusic #RapTV #HipHop #MusicNews #Carti #MP3Download #ViralMusic #GenZCulture #shorts #viral",
       "videoQueries": [
-        "Playboi Carti music drop announcement",
-        "Playboi Carti Ahh Yea audio",
+        "Playboi Carti music video performance",
         "Playboi Carti studio session interview",
-        "Playboi Carti live performance 2024",
+        "Playboi Carti live concert performance",
         "Playboi Carti interview speech news",
-        "Playboi Carti Ahh Yea MP3 news clip"
+        "Playboi Carti Ahh Yea MP3 news clip",
+        "MP3 Download news interview"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "American rapper Playboi Carti just surfaced with a brand new track titled Ahh Yea.",
+          "id": "beat-1",
+          "text": "American rapper Playboi Carti just dropped a brand new track titled Ahh Yea.",
           "layout": "full",
-          "videoQuery": "Playboi Carti music drop announcement",
-          "speakerName": "Carti",
+          "videoQuery": "Playboi Carti music video performance",
+          "speakerName": "Playboi Carti",
           "speakerRole": "American rapper",
           "subjects": [
             {
@@ -728,25 +728,30 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up of Playboi Carti looking serious in a dimly lit studio",
+          "visualPrompt": "Dynamic cut of Playboi Carti performing live on stage with red lighting.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The fresh release is officially available right now as an MP3 download across digital platforms.",
+          "id": "beat-2",
+          "text": "Fans can now grab the latest release as a direct digital audio MP3 download.",
           "layout": "full",
-          "videoQuery": "Playboi Carti Ahh Yea audio",
-          "speakerName": "Carti",
+          "videoQuery": "Playboi Carti studio session interview",
+          "speakerName": "Playboi Carti",
           "speakerRole": "American rapper",
           "subjects": [
             {
               "name": "Playboi Carti",
               "role": "American rapper (born 1990s)",
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "MP3 Download",
+              "role": "Digital audio format",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Animated waveform audio visualizer playing a heavy bass beat",
+          "visualPrompt": "Close up shot of audio mixing board inside a modern recording studio.",
           "transition": "none",
           "sfx": "none"
         }
@@ -754,119 +759,6 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2c16e0e50d",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "UN water talks seek momentum after climate summit divisions",
-      "hookHeadline": "UN WATER CRISIS SUMMIT BEGINS",
-      "viralTitle": "UN pushes for urgent global water deal after climate summit fallout #shorts",
-      "summary": "United Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXVrUzZMVzFhY2ZNb0I0VEVKZ0U3ZzgxYU5ETjhlNVIxWEhQQlhKUUN6cHJoV2c1c01wQWJsdlpKdUpUNkQtVERXN0hfeVlfMVkxbTBPbUNVaW91ZUtpaUp1M0xrTEt1SEpyeXFtNXhUaXl4VFN4b1JXRDRFcnNwSGpkMXRmb1Y0Wml6UnRXc2VQc0JrLVJ5LVNpZmJDQmZ6VThiQlRKSWt6VjNBNzFHRkMtbXEwc2M?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:52:41 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T18:05:54.022Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [],
-      "hashtags": [
-        "#UN",
-        "#WaterCrisis",
-        "#ClimateChange",
-        "#GlobalNews",
-        "#Sustainability",
-        "#Policy",
-        "#Environment",
-        "#QAB",
-        "#NewsUpdate",
-        "#Diplomacy",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "UN",
-        "WaterCrisis",
-        "ClimateChange",
-        "GlobalNews",
-        "Sustainability",
-        "Policy",
-        "Environment",
-        "QAB",
-        "NewsUpdate",
-        "Diplomacy",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "UN water talks seek momentum after climate summit divisions\n\nUnited Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.\n\n#UN #WaterCrisis #ClimateChange #GlobalNews #Sustainability #Policy #Environment #QAB #NewsUpdate #Diplomacy #shorts #viral",
-      "videoQueries": [
-        "UN headquarters water summit",
-        "UN climate change delegates",
-        "diplomatic meetings New York",
-        "global water scarcity footage",
-        "UN interview speech news",
-        "water talks seek momentum after news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The United Nations is launching urgent negotiations to tackle global water scarcity after fierce debates fractured recent climate summits.",
-          "layout": "full",
-          "videoQuery": "UN headquarters water summit",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Wide shot of UN flag flying outside New York headquarters with blue water-themed overlays.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "Delegates aim to secure binding commitments on infrastructure and resource management before the current session expires next week.",
-          "layout": "full",
-          "videoQuery": "UN climate change delegates",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Close up of delegates talking and reviewing documents in a crowded UN conference hall.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "This push follows significant disagreements between major powers regarding funding responsibilities for climate-resilient water systems in developing nations.",
-          "layout": "full",
-          "videoQuery": "diplomatic meetings New York",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Footage of a tense diplomatic meeting with nameplates from various countries on a long table.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-4",
-          "text": "Failure to align policy risks stalling essential infrastructure projects for over two billion people currently facing water insecurity.",
-          "layout": "full",
-          "videoQuery": "global water scarcity footage",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Cinematic B-roll of dried riverbeds and urban water infrastructure.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T08:53:22.242Z"
     },
     {
       "id": "wn_0bf7671ba6",
@@ -1590,115 +1482,6 @@
             }
           ],
           "visualPrompt": "Gamer silhouette looking at a glowing monitor displaying conflicting press releases.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2e952e915c",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Cardi B Teases New Album and Tour in 2027, Says No to Acting",
-      "hookHeadline": "CARDI B SETS 2027 ALBUM AND TOUR, REJECTS HOLLYWOOD",
-      "viralTitle": "Cardi B 2027 Album and Tour Confirmed #shorts",
-      "summary": "Cardi B has officially announced plans to drop a new album and hit the road for a tour in 2027 while turning down acting roles.",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/cardi-b-album-tour-2027-no-acting/",
-      "pubDate": "Tue, 08 Dec 2026 01:27:30 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T04:57:48.456Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-cardi-b-album-tour.jpg?format=natural",
-      "subjects": [
-        {
-          "name": "Teases New Album",
-          "canonicalTitle": "Swag (Justin Bieber album)",
-          "role": "2025 studio album by Justin Bieber",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CardiB",
-        "#HipHop",
-        "#RapNews",
-        "#NewMusic",
-        "#TourLife",
-        "#XXL",
-        "#MusicNews",
-        "#GenZ",
-        "#Culture",
-        "#Trending",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Teases New Album",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TeasesNewAlbum",
-        "Cardi",
-        "Teases",
-        "Album",
-        "CardiB",
-        "HipHop",
-        "RapNews"
-      ],
-      "youtubeDescription": "Cardi B Teases New Album and Tour in 2027, Says No to Acting\nCardi B has officially announced plans to drop a new album and hit the road for a tour in 2027 while turning down acting roles.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#CardiB #HipHop #RapNews #NewMusic #TourLife #XXL #MusicNews #GenZ #Culture #Trending #shorts #viral",
-      "videoQueries": [
-        "Cardi B new album 2027 interview",
-        "Cardi B talking about acting roles",
-        "Cardi B tour announcement XXL",
-        "Teases New Album interview speech news",
-        "Cardi Teases New Album and news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Cardi B is locking in a brand new studio album and massive tour for 2027.",
-          "layout": "full",
-          "videoQuery": "Cardi B new album 2027 interview",
-          "speakerName": "Cardi B",
-          "speakerRole": "Rapper",
-          "subjects": [
-            {
-              "name": "Teases New Album",
-              "role": "2025 studio album by Justin Bieber",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold graphic of Cardi B with 2027 album text",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The rap superstar confirmed she is keeping her full focus on music instead of pursuing acting.",
-          "layout": "full",
-          "videoQuery": "Cardi B talking about acting roles",
-          "speakerName": "Cardi B",
-          "speakerRole": "Artist",
-          "subjects": [
-            {
-              "name": "Teases New Album",
-              "role": "2025 studio album by Justin Bieber",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swag_by_Justin_Bieber_%28no_PA_label%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Clips of Cardi B performing live on stage",
           "transition": "none",
           "sfx": "none"
         }
@@ -2613,6 +2396,119 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2c16e0e50d",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "UN water talks seek momentum after climate summit divisions",
+      "hookHeadline": "UN WATER CRISIS SUMMIT BEGINS",
+      "viralTitle": "UN pushes for urgent global water deal after climate summit fallout #shorts",
+      "summary": "United Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXVrUzZMVzFhY2ZNb0I0VEVKZ0U3ZzgxYU5ETjhlNVIxWEhQQlhKUUN6cHJoV2c1c01wQWJsdlpKdUpUNkQtVERXN0hfeVlfMVkxbTBPbUNVaW91ZUtpaUp1M0xrTEt1SEpyeXFtNXhUaXl4VFN4b1JXRDRFcnNwSGpkMXRmb1Y0Wml6UnRXc2VQc0JrLVJ5LVNpZmJDQmZ6VThiQlRKSWt6VjNBNzFHRkMtbXEwc2M?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:52:41 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:05:54.022Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [],
+      "hashtags": [
+        "#UN",
+        "#WaterCrisis",
+        "#ClimateChange",
+        "#GlobalNews",
+        "#Sustainability",
+        "#Policy",
+        "#Environment",
+        "#QAB",
+        "#NewsUpdate",
+        "#Diplomacy",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "UN",
+        "WaterCrisis",
+        "ClimateChange",
+        "GlobalNews",
+        "Sustainability",
+        "Policy",
+        "Environment",
+        "QAB",
+        "NewsUpdate",
+        "Diplomacy",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "UN water talks seek momentum after climate summit divisions\n\nUnited Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.\n\n#UN #WaterCrisis #ClimateChange #GlobalNews #Sustainability #Policy #Environment #QAB #NewsUpdate #Diplomacy #shorts #viral",
+      "videoQueries": [
+        "UN headquarters water summit",
+        "UN climate change delegates",
+        "diplomatic meetings New York",
+        "global water scarcity footage",
+        "UN interview speech news",
+        "water talks seek momentum after news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The United Nations is launching urgent negotiations to tackle global water scarcity after fierce debates fractured recent climate summits.",
+          "layout": "full",
+          "videoQuery": "UN headquarters water summit",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Wide shot of UN flag flying outside New York headquarters with blue water-themed overlays.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "Delegates aim to secure binding commitments on infrastructure and resource management before the current session expires next week.",
+          "layout": "full",
+          "videoQuery": "UN climate change delegates",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Close up of delegates talking and reviewing documents in a crowded UN conference hall.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "This push follows significant disagreements between major powers regarding funding responsibilities for climate-resilient water systems in developing nations.",
+          "layout": "full",
+          "videoQuery": "diplomatic meetings New York",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Footage of a tense diplomatic meeting with nameplates from various countries on a long table.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-4",
+          "text": "Failure to align policy risks stalling essential infrastructure projects for over two billion people currently facing water insecurity.",
+          "layout": "full",
+          "videoQuery": "global water scarcity footage",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Cinematic B-roll of dried riverbeds and urban water infrastructure.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T08:53:22.242Z"
     },
     {
       "id": "wn_da8928a080",
@@ -4160,6 +4056,136 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_09527a38a6",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "German parties hunt for consensus candidate to block AfD's Siegmund becoming state leader",
+      "hookHeadline": "GERMAN PARTIES UNITE TO BLOCK AFD STATE LEADER",
+      "viralTitle": "Germany's Desperate Bid To Block AfD! #shorts",
+      "summary": "Mainstream German political parties are urgently hunting for a consensus candidate to prevent AfD politician Siegmund from taking power as a state leader.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQODBxelNiN3V2VlRnSkVHNWdHZWNZNFAyQkl6aFI4VUtwT0pQdVRIeXlPNFpHVmR5VkI5c2hqUy0zdFBEbC1LbDEycURKTDVINER0ZGc2eDNUTGJCU1d0NFpSMXJyVGI3QzFBQXhFYm9uNWd6cjNIcEZnanY3dlpCdHVfLUF0MjE3UVR3YnFzSU9BQzc3Mmo4OEdiY0o1QlU0bnN4VnlKQXcyTl8t?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:39:14 GMT",
+      "createdAt": "2026-12-07T16:01:47.898Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "AfD Siegmund",
+          "canonicalTitle": "Ulrich Siegmund",
+          "role": "German politician (born 1990)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Germany",
+        "#AfD",
+        "#WorldNews",
+        "#GermanPolitics",
+        "#Europe",
+        "#BreakingNews",
+        "#NewsShorts",
+        "#GlobalPolitics",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "AfD Siegmund",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AfDSiegmund",
+        "German",
+        "Siegmund",
+        "fyp",
+        "Germany",
+        "AfD",
+        "WorldNews"
+      ],
+      "youtubeDescription": "German parties hunt for consensus candidate to block AfD's Siegmund becoming state leader\nMainstream German political parties are urgently hunting for a consensus candidate to prevent AfD politician Siegmund from taking power as a state leader.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Germany #AfD #WorldNews #GermanPolitics #Europe #BreakingNews #NewsShorts #GlobalPolitics #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "German parliament building Berlin",
+        "AfD politician Siegmund speaking",
+        "Berlin political protest street",
+        "German flag waving government",
+        "AfD Siegmund interview speech news",
+        "German parties hunt for consensus news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "German political parties are scrambling to find a consensus candidate to block AfD's Siegmund.",
+          "layout": "full",
+          "videoQuery": "German parliament building Berlin",
+          "speakerName": "AfD Siegmund",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide establishing shot of the Reichstag building in Berlin under overcast skies.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Mainstream lawmakers are uniting across party lines to stop the far-right politician from securing the regional leadership.",
+          "layout": "full",
+          "videoQuery": "AfD politician Siegmund speaking",
+          "speakerName": "AfD Siegmund",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up footage of AfD politician Siegmund addressing a crowded political rally.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The high-stakes parliamentary maneuver aims to neutralize the surging influence of the Alternative for Germany party.",
+          "layout": "full",
+          "videoQuery": "Berlin political protest street",
+          "speakerName": "AfD Siegmund",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "AfD Siegmund",
+              "canonicalTitle": "Ulrich Siegmund",
+              "role": "German politician (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Demonstrators holding protest banners on a busy street outside the German state legislature.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "europe"
+    },
+    {
       "id": "wn_508d854b71",
       "category": "world",
       "region": "global",
@@ -4265,16 +4291,14 @@
   ],
   "history": [
     {
-      "id": "wn_b4abfa9919",
-      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "category": "entertainment",
+      "id": "wn_2e952e915c",
+      "headline": "Cardi B Teases New Album and Tour in 2027, Says No to Acting",
+      "category": "genz",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/iMWmOZeijag",
-      "usedSourceVideoIds": [
-        "dm:xc38tey"
-      ],
-      "finishedAt": "2026-12-08T09:07:51.682Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/JRucCtpB_uw",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T09:04:45.819Z"
     },
     {
       "id": "wn_9ca5b48480",
@@ -4772,6 +4796,18 @@
       "reason": "No verified current video footage found on YouTube/Dailymotion.",
       "youtubeUrl": "",
       "finishedAt": "2026-12-07T20:16:48.902Z"
+    },
+    {
+      "id": "wn_b4abfa9919",
+      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/iMWmOZeijag",
+      "usedSourceVideoIds": [
+        "dm:xc38tey"
+      ],
+      "finishedAt": "2026-12-08T09:07:51.682Z"
     },
     {
       "id": "wn_f6ccf79cdf",
