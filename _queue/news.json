@@ -1,6 +1,88 @@
 {
-  "updatedAt": "2026-12-08T15:05:00.924Z",
+  "updatedAt": "2026-12-08T15:21:16.711Z",
   "stories": [
+    {
+      "id": "wn_e6fa5f76cb",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video",
+      "hookHeadline": "K-POP GROUP LE SSERAFIM ACCUSED OF MOCKING BLACK AMERICA",
+      "viralTitle": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish #shorts",
+      "summary": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video",
+      "sourceName": "Fashion Times UK",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGpWZlBDU0dqd29KVWVIdndjNjVzTnllOGZWQy1NYUZtb1NoNklySm5YUjhfVHRQdU1aZDlDdnNVRmV1aVJDRjRFWm1saXZJMlV3M2hndkw4Z1hPcVUya0tGaFBTTEJfX2lkdFE4Q0U0ajk5RGxxMUF2SmtNRGNXSjBiZ0sxdXlfc1JWMmtzc3Z1M1U?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:36:43 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-08T14:36:09.130Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "K-Pop Group LE",
+          "role": "Upcoming American film by Benson Lee",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "SSERAFIM Accused",
+          "role": "South Korean girl group",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Le_Sserafim_at_2026_Golden_Disc_awards.png/330px-Le_Sserafim_at_2026_Golden_Disc_awards.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#KPopGroup",
+        "#SSERAFIMAccused",
+        "#MockingBlack",
+        "#Group"
+      ],
+      "youtubeDescription": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video\n\nK-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KPopGroup #SSERAFIMAccused #MockingBlack #Group",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video.",
+          "speakerName": "K-Pop Group LE",
+          "speakerRole": "Upcoming American film by Benson Lee",
+          "subjects": [
+            {
+              "name": "K-Pop Group LE",
+              "role": "Upcoming American film by Benson Lee",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "KPopGroup",
+        "SSERAFIMAccused",
+        "MockingBlack",
+        "Group"
+      ],
+      "updatedAt": "2026-12-08T15:21:14.879Z"
+    },
     {
       "id": "wn_fa84f6d681",
       "category": "world",
@@ -84,496 +166,6 @@
           "speakerRole": "Public Figure",
           "subjects": [],
           "visualPrompt": "A medium shot of Peter Obi gesturing while addressing reporters about his past administration.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_261a728fd1",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Lauren Laverne to step down as Desert Island Discs host",
-      "hookHeadline": "LAUREN LAVERNE LEAVES DESERT ISLAND DISCS",
-      "viralTitle": "Lauren Laverne Quits Desert Island Discs After 8 Years! #shorts",
-      "summary": "Lauren Laverne is stepping down as the host of Desert Island Discs after eight years, with her final show scheduled for December 20th.",
-      "sourceName": "BBC Entertainment",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 14:49:39 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:03:59.546Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82a7/live/7e7ff800-f313-11f1-88b9-059a8c8889e3.jpg",
-      "subjects": [
-        {
-          "name": "Lauren Laverne",
-          "canonicalTitle": "Lauren Laverne",
-          "role": "English radio DJ, and television presenter (bo",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#LaurenLaverne",
-        "#DesertIslandDiscs",
-        "#BBC",
-        "#Radio",
-        "#Entertainment",
-        "#News",
-        "#UK",
-        "#Presenter",
-        "#Music",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Lauren Laverne",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "LaurenLaverne",
-        "DesertIsland",
-        "Discs",
-        "fyp",
-        "DesertIslandDiscs",
-        "BBC",
-        "Radio",
-        "Entertainment"
-      ],
-      "youtubeDescription": "Lauren Laverne to step down as Desert Island Discs host\nLauren Laverne is stepping down as the host of Desert Island Discs after eight years, with her final show scheduled for December 20th.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#LaurenLaverne #DesertIslandDiscs #BBC #Radio #Entertainment #News #UK #Presenter #Music #Shorts #shorts #viral",
-      "videoQueries": [
-        "Lauren Laverne Desert Island Discs interview",
-        "BBC radio studio presenter Lauren Laverne",
-        "Desert Island Discs microphone studio",
-        "Lauren Laverne interview speech news",
-        "Lauren Laverne step down Desert news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "BBC presenter Lauren Laverne is stepping down from her role hosting Desert Island Discs.",
-          "layout": "full",
-          "videoQuery": "Lauren Laverne Desert Island Discs interview",
-          "speakerName": "Lauren Laverne",
-          "speakerRole": "English radio DJ and television presenter",
-          "subjects": [
-            {
-              "name": "Lauren Laverne",
-              "role": "English radio DJ, and television presenter (bo",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Portrait photo of presenter Lauren Laverne in a broadcast studio.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "She has fronted the iconic radio show for eight years as its main presenter.",
-          "layout": "full",
-          "videoQuery": "BBC radio studio presenter Lauren Laverne",
-          "speakerName": "Lauren Laverne",
-          "speakerRole": "English radio DJ and television presenter",
-          "subjects": [
-            {
-              "name": "Lauren Laverne",
-              "role": "English radio DJ, and television presenter (bo",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of a vintage microphone inside a BBC radio studio.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Her final edition on the airwaves is officially due to be broadcast on December 20th.",
-          "layout": "full",
-          "videoQuery": "Desert Island Discs microphone studio",
-          "speakerName": "Lauren Laverne",
-          "speakerRole": "English radio DJ and television presenter",
-          "subjects": [
-            {
-              "name": "Lauren Laverne",
-              "role": "English radio DJ, and television presenter (bo",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Calendar graphic highlighting the date December 20th.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4d7a98c9ff",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Video | Telangana Global Summit | Centre To Support New Airports In Warangal And Adilabad: Aviation Minister",
-      "hookHeadline": "CENTRE BACKS NEW AIRPORTS IN WARANGAL AND ADILABAD",
-      "viralTitle": "Telangana Airports Get Major Push from Aviation Minister! #shorts",
-      "summary": "The Centre has announced support for new airports in Warangal and Adilabad according to the Aviation Minister.",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQU0E0ekZTbnE2NmJMaXdrMnNLY3M1bXIyRDFPVWpFVUJRYW9ZR1k0c3d2N255eG9jUW1MaVo0elBaZkFxYmNaeC0tVmR5cm9raUxpVlhQMjhIaG1aSzFLcS1XV1hDbWo3cklWY1RhVEtVSHVTM2RqVzI4YUZzaVNzLUs0aHZXbnQxNjl5dXVIZG9GNmY1cU44R080Wk1QTVJkMkxYZnp2TDVvTV82c2tuMkhmMXFJYUZ0WGhKR1NCM3dkYkJLRTRudWxWQW4?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 14:21:10 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:04:19.536Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg/1280px-Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Centre To Support",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg/1280px-Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Aviation Minister",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Telangana",
-        "#Warangal",
-        "#Adilabad",
-        "#AviationMinister",
-        "#TelanganaNews",
-        "#IndiaAirports",
-        "#NewsShorts",
-        "#QAB",
-        "#BreakingNews",
-        "#Politics",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Centre To Support",
-        "Aviation Minister",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "CentreToSupport",
-        "AviationMinister",
-        "Video",
-        "TelanganaGlobal",
-        "Telangana",
-        "Warangal",
-        "Adilabad"
-      ],
-      "youtubeDescription": "Video | Telangana Global Summit | Centre To Support New Airports In Warangal And Adilabad: Aviation Minister\nThe Centre has announced support for new airports in Warangal and Adilabad according to the Aviation Minister.\nReported via NDTV.\nFollow @qabid1 for fast daily world news.\n#Telangana #Warangal #Adilabad #AviationMinister #TelanganaNews #IndiaAirports #NewsShorts #QAB #BreakingNews #Politics #shorts #viral",
-      "videoQueries": [
-        "Aviation Minister Telangana Global Summit",
-        "Warangal and Adilabad airport announcement",
-        "Telangana Global Summit updates",
-        "Centre To Support interview speech news",
-        "Video Telangana Global Summit Centre news clip",
-        "Aviation Minister news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The Centre will support new airports in Warangal and Adilabad.",
-          "layout": "full",
-          "videoQuery": "Aviation Minister Telangana Global Summit",
-          "speakerName": "Aviation Minister",
-          "speakerRole": "Aviation Minister",
-          "subjects": [
-            {
-              "name": "Aviation Minister",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Aviation Minister speaking at the Telangana Global Summit",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The major aviation update was announced during the Telangana Global Summit.",
-          "layout": "full",
-          "videoQuery": "Warangal and Adilabad airport announcement",
-          "speakerName": "Aviation Minister",
-          "speakerRole": "Aviation Minister",
-          "subjects": [
-            {
-              "name": "Aviation Minister",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Telangana Global Summit venue and stage banner",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9ca996513f",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Leaked Star Wars KOTOR remake screenshots appear ahead of rumoured Game Awards reveal",
-      "hookHeadline": "KOTOR REMAKE LEAKED AHEAD OF GAME AWARDS",
-      "viralTitle": "Star Wars KOTOR Remake Leaks Surface Online #shorts",
-      "summary": "Leaked screenshots of the Star Wars: Knights of the Old Republic remake have surfaced online ahead of a rumored appearance at The Game Awards.",
-      "sourceName": "Eurogamer.net",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVFlIeTVxc2FLSk5kdzQzMUh4ZktxSFFUSjFzQXBZc1FkMjRVUlY1Uy1FYVRHZDdDS29tY1lLRFk2emJHbFV5TFZtZVJSUDFwcW5uMU12cUwtZmJ2VFh5YnRPNmdrdXc5aVpyLU1GNEJHdVlOaGNLaThqNW9FQnFGa2NB?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:19:50 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:04:44.256Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#StarWars",
-        "#KOTOR",
-        "#GamingNews",
-        "#TheGameAwards",
-        "#KOTORRemake",
-        "#Eurogamer",
-        "#Leaked",
-        "#RPG",
-        "#Gaming",
-        "#StarWarsFans",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "LeakedStar",
-        "Wars",
-        "GameAwards",
-        "fyp",
-        "StarWars",
-        "KOTOR",
-        "GamingNews",
-        "TheGameAwards"
-      ],
-      "youtubeDescription": "Leaked Star Wars KOTOR remake screenshots appear ahead of rumoured Game Awards reveal\nLeaked screenshots of the Star Wars: Knights of the Old Republic remake have surfaced online ahead of a rumored appearance at The Game Awards.\nReported via Eurogamer.net.\nFollow @qabid1 for fast daily world news.\n#StarWars #KOTOR #GamingNews #TheGameAwards #KOTORRemake #Eurogamer #Leaked #RPG #Gaming #StarWarsFans #shorts #viral",
-      "videoQueries": [
-        "Star Wars KOTOR remake leaked screenshots",
-        "The Game Awards ceremony reveal stage",
-        "Eurogamer.net website logo news",
-        "Star Wars Knights of the Old Republic Darth Revan",
-        "Star Wars Knights of the Old Republic remake gameplay",
-        "The Game Awards official stage reveal"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Leaked screenshots of the highly anticipated Star Wars Knights of the Old Republic remake have surfaced online.",
-          "layout": "full",
-          "videoQuery": "Star Wars KOTOR remake leaked screenshots",
-          "speakerName": "Producer",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Dramatic close-up of a Star Wars themed digital screen showing a 'leaked' watermark over blurry sci-fi environments.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The sudden leak arrives just days before a rumored official reveal at the upcoming Game Awards ceremony.",
-          "layout": "full",
-          "videoQuery": "The Game Awards ceremony reveal stage",
-          "speakerName": "Producer",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Flashy transition to The Game Awards trophy and logo with bright stage lighting in the background.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Reports from Eurogamer confirm the images appear ahead of what could be the first major project update.",
-          "layout": "full",
-          "videoQuery": "Eurogamer.net website logo news",
-          "speakerName": "Producer",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Split screen with the Eurogamer logo on one side and a silhouette of a Jedi on the other.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Gaming communities are now bracing for an official trailer during the major industry showcase event this week.",
-          "layout": "full",
-          "videoQuery": "Star Wars Knights of the Old Republic Darth Revan",
-          "speakerName": "Producer",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "High-impact shot of Darth Revan igniting a red lightsaber in a dark, atmospheric setting.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3-flash-preview",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_80235824b7",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Drake Shows Subtle Support To Kanye West",
-      "hookHeadline": "DRAKE SHOWS SUBTLE SUPPORT TO KANYE WEST",
-      "viralTitle": "Drake Quietly Sends Support To Kanye West #shorts",
-      "summary": "Drake recently showed subtle support to Kanye West, sparking discussion across the internet.",
-      "sourceName": "HotNewHipHop",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZmNVTUZFOUtqRG1kdzFJUTk3T19PcGd5SGtSaW9WOHVtSHVTM0Z5NXlzSlNZeHVaOEZFMXVWUm8wZzJZNHV1b2tTOW9McEZMUUtONmt5SElKUnBQemN5WVpKbnI5QXd2MVM2MTZlcE5PWmFjSEZTV0VnRXVyS3ctZld3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 14:06:31 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:04:57.074Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Support To Kanye",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Drake",
-        "#KanyeWest",
-        "#HipHop",
-        "#RapNews",
-        "#GenZ",
-        "#Culture",
-        "#MusicNews",
-        "#Trending",
-        "#HotNewHipHop",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Support To Kanye",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "SupportToKanye",
-        "DrakeShows",
-        "SubtleSupport",
-        "KanyeWest",
-        "Drake",
-        "HipHop",
-        "RapNews"
-      ],
-      "youtubeDescription": "Drake Shows Subtle Support To Kanye West\nDrake recently showed subtle support to Kanye West, sparking discussion across the internet.\nReported via HotNewHipHop.\nFollow @qabid1 for fast daily world news.\n#Drake #KanyeWest #HipHop #RapNews #GenZ #Culture #MusicNews #Trending #HotNewHipHop #shorts #viral #trending",
-      "videoQueries": [
-        "Drake public appearance interview",
-        "Kanye West news update",
-        "Support To Kanye public figure interview",
-        "Support To Kanye interview speech news",
-        "Drake Shows Subtle Support Kanye news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Drake just pulled up with some subtle support for Kanye West, and the internet noticed.",
-          "layout": "full",
-          "videoQuery": "Drake public appearance interview",
-          "speakerName": "Desk Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Support To Kanye",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced kinetic typography showing Drake news headline.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The quiet move by the rap heavyweight caught fans completely off guard across social platforms.",
-          "layout": "full",
-          "videoQuery": "Kanye West news update",
-          "speakerName": "Desk Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Support To Kanye",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing fan reactions and social media feeds.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Public figures are weighing in as this unexpected moment between the two stars continues trending.",
-          "layout": "full",
-          "videoQuery": "Support To Kanye public figure interview",
-          "speakerName": "Desk Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Support To Kanye",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold graphic highlighting trending culture stats.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1197,71 +789,6 @@
               "name": "Migrants Deported",
               "role": "American government policy since 2025",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg/330px-ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e6fa5f76cb",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video",
-      "hookHeadline": "K-POP GROUP LE SSERAFIM ACCUSED OF MOCKING BLACK AMERICA",
-      "viralTitle": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish #shorts",
-      "summary": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video",
-      "sourceName": "Fashion Times UK",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGpWZlBDU0dqd29KVWVIdndjNjVzTnllOGZWQy1NYUZtb1NoNklySm5YUjhfVHRQdU1aZDlDdnNVRmV1aVJDRjRFWm1saXZJMlV3M2hndkw4Z1hPcVUya0tGaFBTTEJfX2lkdFE4Q0U0ajk5RGxxMUF2SmtNRGNXSjBiZ0sxdXlfc1JWMmtzc3Z1M1U?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:36:43 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-08T14:36:09.130Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "K-Pop Group LE",
-          "role": "Upcoming American film by Benson Lee",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "SSERAFIM Accused",
-          "role": "South Korean girl group",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Le_Sserafim_at_2026_Golden_Disc_awards.png/330px-Le_Sserafim_at_2026_Golden_Disc_awards.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#KPopGroup",
-        "#SSERAFIMAccused",
-        "#MockingBlack",
-        "#Group"
-      ],
-      "youtubeDescription": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video\n\nReported via Fashion Times UK.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KPopGroup #SSERAFIMAccused #MockingBlack #Group",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "K-Pop Group LE SSERAFIM Accused of Mocking Black American, South Asian and Spanish Cultures in 'BOOMPALA' Music Video.",
-          "speakerName": "K-Pop Group LE",
-          "speakerRole": "Upcoming American film by Benson Lee",
-          "subjects": [
-            {
-              "name": "K-Pop Group LE",
-              "role": "Upcoming American film by Benson Lee",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/K-Pop%2C_The_Debut_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "transition": "none",
@@ -2928,6 +2455,135 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_261a728fd1",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Lauren Laverne to step down as Desert Island Discs host",
+      "hookHeadline": "LAUREN LAVERNE LEAVES DESERT ISLAND DISCS",
+      "viralTitle": "Lauren Laverne Quits Desert Island Discs After 8 Years! #shorts",
+      "summary": "Lauren Laverne is stepping down as the host of Desert Island Discs after eight years, with her final show scheduled for December 20th.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 14:49:39 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:03:59.546Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82a7/live/7e7ff800-f313-11f1-88b9-059a8c8889e3.jpg",
+      "subjects": [
+        {
+          "name": "Lauren Laverne",
+          "canonicalTitle": "Lauren Laverne",
+          "role": "English radio DJ, and television presenter (bo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#LaurenLaverne",
+        "#DesertIslandDiscs",
+        "#BBC",
+        "#Radio",
+        "#Entertainment",
+        "#News",
+        "#UK",
+        "#Presenter",
+        "#Music",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Lauren Laverne",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "LaurenLaverne",
+        "DesertIsland",
+        "Discs",
+        "fyp",
+        "DesertIslandDiscs",
+        "BBC",
+        "Radio",
+        "Entertainment"
+      ],
+      "youtubeDescription": "Lauren Laverne to step down as Desert Island Discs host\nLauren Laverne is stepping down as the host of Desert Island Discs after eight years, with her final show scheduled for December 20th.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#LaurenLaverne #DesertIslandDiscs #BBC #Radio #Entertainment #News #UK #Presenter #Music #Shorts #shorts #viral",
+      "videoQueries": [
+        "Lauren Laverne Desert Island Discs interview",
+        "BBC radio studio presenter Lauren Laverne",
+        "Desert Island Discs microphone studio",
+        "Lauren Laverne interview speech news",
+        "Lauren Laverne step down Desert news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "BBC presenter Lauren Laverne is stepping down from her role hosting Desert Island Discs.",
+          "layout": "full",
+          "videoQuery": "Lauren Laverne Desert Island Discs interview",
+          "speakerName": "Lauren Laverne",
+          "speakerRole": "English radio DJ and television presenter",
+          "subjects": [
+            {
+              "name": "Lauren Laverne",
+              "role": "English radio DJ, and television presenter (bo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Portrait photo of presenter Lauren Laverne in a broadcast studio.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "She has fronted the iconic radio show for eight years as its main presenter.",
+          "layout": "full",
+          "videoQuery": "BBC radio studio presenter Lauren Laverne",
+          "speakerName": "Lauren Laverne",
+          "speakerRole": "English radio DJ and television presenter",
+          "subjects": [
+            {
+              "name": "Lauren Laverne",
+              "role": "English radio DJ, and television presenter (bo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of a vintage microphone inside a BBC radio studio.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Her final edition on the airwaves is officially due to be broadcast on December 20th.",
+          "layout": "full",
+          "videoQuery": "Desert Island Discs microphone studio",
+          "speakerName": "Lauren Laverne",
+          "speakerRole": "English radio DJ and television presenter",
+          "subjects": [
+            {
+              "name": "Lauren Laverne",
+              "role": "English radio DJ, and television presenter (bo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lauren_Laverne_at_the_AIM_independent_music_awards_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Calendar graphic highlighting the date December 20th.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_c708f63c7f",
       "category": "sports",
       "region": "us",
@@ -2980,6 +2636,122 @@
           "sfx": "none"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4d7a98c9ff",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Video | Telangana Global Summit | Centre To Support New Airports In Warangal And Adilabad: Aviation Minister",
+      "hookHeadline": "CENTRE BACKS NEW AIRPORTS IN WARANGAL AND ADILABAD",
+      "viralTitle": "Telangana Airports Get Major Push from Aviation Minister! #shorts",
+      "summary": "The Centre has announced support for new airports in Warangal and Adilabad according to the Aviation Minister.",
+      "sourceName": "NDTV",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQU0E0ekZTbnE2NmJMaXdrMnNLY3M1bXIyRDFPVWpFVUJRYW9ZR1k0c3d2N255eG9jUW1MaVo0elBaZkFxYmNaeC0tVmR5cm9raUxpVlhQMjhIaG1aSzFLcS1XV1hDbWo3cklWY1RhVEtVSHVTM2RqVzI4YUZzaVNzLUs0aHZXbnQxNjl5dXVIZG9GNmY1cU44R080Wk1QTVJkMkxYZnp2TDVvTV82c2tuMkhmMXFJYUZ0WGhKR1NCM3dkYkJLRTRudWxWQW4?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 14:21:10 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:04:19.536Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg/1280px-Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Centre To Support",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg/1280px-Acacia_Ridge_Community_Support_Centre_Clifton_St_Moorooka_P1020508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Aviation Minister",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Telangana",
+        "#Warangal",
+        "#Adilabad",
+        "#AviationMinister",
+        "#TelanganaNews",
+        "#IndiaAirports",
+        "#NewsShorts",
+        "#QAB",
+        "#BreakingNews",
+        "#Politics",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Centre To Support",
+        "Aviation Minister",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "CentreToSupport",
+        "AviationMinister",
+        "Video",
+        "TelanganaGlobal",
+        "Telangana",
+        "Warangal",
+        "Adilabad"
+      ],
+      "youtubeDescription": "Video | Telangana Global Summit | Centre To Support New Airports In Warangal And Adilabad: Aviation Minister\nThe Centre has announced support for new airports in Warangal and Adilabad according to the Aviation Minister.\nReported via NDTV.\nFollow @qabid1 for fast daily world news.\n#Telangana #Warangal #Adilabad #AviationMinister #TelanganaNews #IndiaAirports #NewsShorts #QAB #BreakingNews #Politics #shorts #viral",
+      "videoQueries": [
+        "Aviation Minister Telangana Global Summit",
+        "Warangal and Adilabad airport announcement",
+        "Telangana Global Summit updates",
+        "Centre To Support interview speech news",
+        "Video Telangana Global Summit Centre news clip",
+        "Aviation Minister news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Centre will support new airports in Warangal and Adilabad.",
+          "layout": "full",
+          "videoQuery": "Aviation Minister Telangana Global Summit",
+          "speakerName": "Aviation Minister",
+          "speakerRole": "Aviation Minister",
+          "subjects": [
+            {
+              "name": "Aviation Minister",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Aviation Minister speaking at the Telangana Global Summit",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The major aviation update was announced during the Telangana Global Summit.",
+          "layout": "full",
+          "videoQuery": "Warangal and Adilabad airport announcement",
+          "speakerName": "Aviation Minister",
+          "speakerRole": "Aviation Minister",
+          "subjects": [
+            {
+              "name": "Aviation Minister",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg/1280px-The_Minister_for_Civil_Aviation%2C_Shri_Praful_Patel_launching_the_%E2%80%9CIndia_Aviation_2008%E2%80%9D%2C_in_New_Delhi_on_January_11%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Telangana Global Summit venue and stage banner",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -3121,6 +2893,134 @@
           "sfx": "none"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_80235824b7",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Drake Shows Subtle Support To Kanye West",
+      "hookHeadline": "DRAKE SHOWS SUBTLE SUPPORT TO KANYE WEST",
+      "viralTitle": "Drake Quietly Sends Support To Kanye West #shorts",
+      "summary": "Drake recently showed subtle support to Kanye West, sparking discussion across the internet.",
+      "sourceName": "HotNewHipHop",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZmNVTUZFOUtqRG1kdzFJUTk3T19PcGd5SGtSaW9WOHVtSHVTM0Z5NXlzSlNZeHVaOEZFMXVWUm8wZzJZNHV1b2tTOW9McEZMUUtONmt5SElKUnBQemN5WVpKbnI5QXd2MVM2MTZlcE5PWmFjSEZTV0VnRXVyS3ctZld3?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 14:06:31 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:04:57.074Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Support To Kanye",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Drake",
+        "#KanyeWest",
+        "#HipHop",
+        "#RapNews",
+        "#GenZ",
+        "#Culture",
+        "#MusicNews",
+        "#Trending",
+        "#HotNewHipHop",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Support To Kanye",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "SupportToKanye",
+        "DrakeShows",
+        "SubtleSupport",
+        "KanyeWest",
+        "Drake",
+        "HipHop",
+        "RapNews"
+      ],
+      "youtubeDescription": "Drake Shows Subtle Support To Kanye West\nDrake recently showed subtle support to Kanye West, sparking discussion across the internet.\nReported via HotNewHipHop.\nFollow @qabid1 for fast daily world news.\n#Drake #KanyeWest #HipHop #RapNews #GenZ #Culture #MusicNews #Trending #HotNewHipHop #shorts #viral #trending",
+      "videoQueries": [
+        "Drake public appearance interview",
+        "Kanye West news update",
+        "Support To Kanye public figure interview",
+        "Support To Kanye interview speech news",
+        "Drake Shows Subtle Support Kanye news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Drake just pulled up with some subtle support for Kanye West, and the internet noticed.",
+          "layout": "full",
+          "videoQuery": "Drake public appearance interview",
+          "speakerName": "Desk Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Support To Kanye",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced kinetic typography showing Drake news headline.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The quiet move by the rap heavyweight caught fans completely off guard across social platforms.",
+          "layout": "full",
+          "videoQuery": "Kanye West news update",
+          "speakerName": "Desk Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Support To Kanye",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing fan reactions and social media feeds.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Public figures are weighing in as this unexpected moment between the two stars continues trending.",
+          "layout": "full",
+          "videoQuery": "Support To Kanye public figure interview",
+          "speakerName": "Desk Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Support To Kanye",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sticky_Note_Therapy_%2831135998640%29_Kanye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic highlighting trending culture stats.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -3364,6 +3264,123 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_9ca996513f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Leaked Star Wars KOTOR remake screenshots appear ahead of rumoured Game Awards reveal",
+      "hookHeadline": "KOTOR REMAKE LEAKED AHEAD OF GAME AWARDS",
+      "viralTitle": "Star Wars KOTOR Remake Leaks Surface Online #shorts",
+      "summary": "Leaked screenshots of the Star Wars: Knights of the Old Republic remake have surfaced online ahead of a rumored appearance at The Game Awards.",
+      "sourceName": "Eurogamer.net",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVFlIeTVxc2FLSk5kdzQzMUh4ZktxSFFUSjFzQXBZc1FkMjRVUlY1Uy1FYVRHZDdDS29tY1lLRFk2emJHbFV5TFZtZVJSUDFwcW5uMU12cUwtZmJ2VFh5YnRPNmdrdXc5aVpyLU1GNEJHdVlOaGNLaThqNW9FQnFGa2NB?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 12:19:50 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:04:44.256Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#StarWars",
+        "#KOTOR",
+        "#GamingNews",
+        "#TheGameAwards",
+        "#KOTORRemake",
+        "#Eurogamer",
+        "#Leaked",
+        "#RPG",
+        "#Gaming",
+        "#StarWarsFans",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LeakedStar",
+        "Wars",
+        "GameAwards",
+        "fyp",
+        "StarWars",
+        "KOTOR",
+        "GamingNews",
+        "TheGameAwards"
+      ],
+      "youtubeDescription": "Leaked Star Wars KOTOR remake screenshots appear ahead of rumoured Game Awards reveal\nLeaked screenshots of the Star Wars: Knights of the Old Republic remake have surfaced online ahead of a rumored appearance at The Game Awards.\nReported via Eurogamer.net.\nFollow @qabid1 for fast daily world news.\n#StarWars #KOTOR #GamingNews #TheGameAwards #KOTORRemake #Eurogamer #Leaked #RPG #Gaming #StarWarsFans #shorts #viral",
+      "videoQueries": [
+        "Star Wars KOTOR remake leaked screenshots",
+        "The Game Awards ceremony reveal stage",
+        "Eurogamer.net website logo news",
+        "Star Wars Knights of the Old Republic Darth Revan",
+        "Star Wars Knights of the Old Republic remake gameplay",
+        "The Game Awards official stage reveal"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Leaked screenshots of the highly anticipated Star Wars Knights of the Old Republic remake have surfaced online.",
+          "layout": "full",
+          "videoQuery": "Star Wars KOTOR remake leaked screenshots",
+          "speakerName": "Producer",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Dramatic close-up of a Star Wars themed digital screen showing a 'leaked' watermark over blurry sci-fi environments.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The sudden leak arrives just days before a rumored official reveal at the upcoming Game Awards ceremony.",
+          "layout": "full",
+          "videoQuery": "The Game Awards ceremony reveal stage",
+          "speakerName": "Producer",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Flashy transition to The Game Awards trophy and logo with bright stage lighting in the background.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Reports from Eurogamer confirm the images appear ahead of what could be the first major project update.",
+          "layout": "full",
+          "videoQuery": "Eurogamer.net website logo news",
+          "speakerName": "Producer",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Split screen with the Eurogamer logo on one side and a silhouette of a Jedi on the other.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Gaming communities are now bracing for an official trailer during the major industry showcase event this week.",
+          "layout": "full",
+          "videoQuery": "Star Wars Knights of the Old Republic Darth Revan",
+          "speakerName": "Producer",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "High-impact shot of Darth Revan igniting a red lightsaber in a dark, atmospheric setting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3-flash-preview",
       "status": "PENDING",
       "youtubeUrl": ""
     },
