@@ -1315,7 +1315,7 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
       const matchedNews = (state.newsHistory || []).find((h) => h?.id === track.newsId);
       if (matchedNews?.status === "PUBLISHED" && matchedNews.youtubeUrl) {
         publishedUrl = matchedNews.youtubeUrl;
-      } else if (matchedNews?.status === "SKIPPED_NO_VIDEO") {
+      } else if (matchedNews?.status === "SKIPPED_NO_VIDEO" || matchedNews?.status === "SKIPPED_NO_MEDIA") {
         skippedNoVideo = true;
         publishedUrl = "";
       }
@@ -1327,7 +1327,9 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
         publishedUrl = matchedAp.youtubeUrl;
       } else if (
         (state.newsHistory || []).some(
-          (h) => h?.status === "SKIPPED_NO_VIDEO" && Date.parse(h.finishedAt || "") >= startMs - 15000
+          (h) =>
+            (h?.status === "SKIPPED_NO_VIDEO" || h?.status === "SKIPPED_NO_MEDIA") &&
+            Date.parse(h.finishedAt || "") >= startMs - 15000
         )
       ) {
         skippedNoVideo = true;
@@ -2961,6 +2963,7 @@ const ARCHIVED_NEWS_STATUSES = new Set([
   "DISMISSED",
   "RENDERED",
   "SKIPPED_NO_VIDEO",
+  "SKIPPED_NO_MEDIA",
   "FAILED",
   "CLEARED",
 ]);

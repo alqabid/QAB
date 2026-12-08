@@ -132,6 +132,40 @@ export function sanitizeYouTubeUploadMeta(direction = {}, candidate = {}) {
   return { title, description, tags };
 }
 
+/**
+ * Generates an engaging pinned-style first comment (plus clickable source link for custom URLs).
+ */
+export function buildEngagementComment(direction = {}, candidate = {}) {
+  const customComment = String(direction?.pinnedComment || "").trim();
+  const watchUrl = String(candidate?.watchUrl || candidate?.sourceUrl || "").trim();
+  const channelName = String(
+    candidate?.sourceChannelName || candidate?.streamerName || "Original Creator"
+  ).trim();
+  const noun = candidate?.isMovieOrLongForm ? "movie" : "video";
+
+  if (candidate?.isCustomYouTubeUrl && watchUrl) {
+    const prompt =
+      customComment || "What was the wildest part of this clip? Drop it below 👇";
+    return `🎬 Watch the full ${noun} on ${channelName}: ${watchUrl}\n\n${prompt}`.slice(0, 1800);
+  }
+
+  if (customComment) return customComment.slice(0, 1800);
+
+  const subject = String(
+    candidate?.streamerName ||
+      candidate?.subjects?.[0]?.name ||
+      direction?.primarySubject ||
+      ""
+  )
+    .replace(/@/g, "")
+    .trim();
+
+  if (subject && subject.toLowerCase() !== "world news" && subject.length <= 42) {
+    return `What's your honest take on ${subject}? Drop your thoughts below 👇`;
+  }
+  return "W or L? Drop your honest take in the comments 👇";
+}
+
 export async function uploadShortToYouTube({
   projectId,
   videoPath,
@@ -186,6 +220,37 @@ export async function uploadShortToYouTube({
         actualPrivacy +
         "' because your Google Cloud OAuth app is unverified. Submit OAuth verification at https://console.cloud.google.com/auth/verification to unlock instant public uploads."
     );
+  }
+
+  if (process.env.ENABLE_AUTO_COMMENT !== "false" && actualPrivacy === "public") {
+    try {
+      const commentText = buildEngagementComment(direction, candidate);
+      if (commentText) {
+        await youtube.commentThreads.insert({
+          part: ["snippet"],
+          requestBody: {
+            snippet: {
+              videoId,
+              topLevelComment: {
+                snippet: {
+                  textOriginal: commentText,
+                },
+              },
+            },
+          },
+        });
+        console.log("[UPLOAD] Auto-posted engagement comment on Short!");
+      }
+    } catch (err) {
+      const msg = String(err?.message || err || "");
+      if (/403|insufficient|scope|permission|forbidden/i.test(msg)) {
+        console.warn(
+          "[UPLOAD] Auto-comment skipped (OAuth token needs youtube.force-ssl scope — re-run `npm run auth:youtube` when convenient)."
+        );
+      } else {
+        console.warn(`[UPLOAD] Auto-comment skipped (${msg}).`);
+      }
+    }
   }
 
   if (thumbnailPath && fs.existsSync(thumbnailPath)) {

@@ -7,6 +7,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import {
   PATHS,
   ffmpegPath,
+  loadCalendarRows,
   loadProcessedClips,
   probeMedia,
   runCommand,
@@ -396,7 +397,7 @@ const REGION_CATEGORY_FEEDS = {
 const ALL_CATEGORIES = ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"];
 
 const FLUFF_HEADLINE_RE =
-  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later|winter choir|choir concert|band concert|school board|pta meeting|traffic alert|road closure|weather forecast|pollen count|county fair|zoning board|division iii|subdivision|obituary)\b/i;
 
 const BETTING_OR_SPAM_HEADLINE_RE =
   /(?:\s*\|\s*(?:mp3|download|audio|lyrics|free)\b)|\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint|mp3\s+download|free\s+download|download\s+mp3|zip\s+download|song\s+download|audio\s+download|wav\s+download|lyrics|instrumental|ringtone|fakaza|tooxclusive|naijaloaded|type\s+beat|net\s+worth|coupon|promo\s+code|discount\s+code|giveaway)\b/i;
@@ -2617,6 +2618,32 @@ export function recoverNewsStoryFromGitHistory(newsId, maxCommits = 20) {
   return null;
 }
 
+/**
+ * Picks a category- and style-matched background music bed from available tracks.
+ */
+export function pickCategoryMusicTrack(category = "world", newsStyle = "tabloid-brief", tracks = []) {
+  const list = Array.isArray(tracks) ? tracks.filter(Boolean) : [];
+  if (list.length === 0) return "";
+  const cat = String(category || "").toLowerCase();
+  const style = String(newsStyle || "").toLowerCase();
+
+  let preferred = "news-pulse-bed.mp3";
+  if (style === "genz-culture" || cat === "genz" || cat === "entertainment") {
+    preferred = "genz-culture-bed.mp3";
+  } else if (cat === "sports") {
+    preferred = "sports-hype-bed.mp3";
+  } else if (cat === "tech") {
+    preferred = "tech-viral-bed.mp3";
+  } else if (style === "deep-brief" || cat === "campus") {
+    preferred = "cinema-drama-bed.mp3";
+  }
+
+  const exact = list.find((f) => f.toLowerCase() === preferred);
+  if (exact) return `audio/music/${exact}`;
+  const fallback = list.find((f) => f.toLowerCase() === "news-pulse-bed.mp3") || list[0];
+  return `audio/music/${fallback}`;
+}
+
 export async function publishWorldNews({
   newsId = "",
   newsStyle = "",
@@ -3111,7 +3138,7 @@ export async function publishWorldNews({
     if (fs.existsSync(musicDir)) {
       const tracks = fs.readdirSync(musicDir).filter((f) => /\.(mp3|wav|m4a)$/i.test(f));
       if (tracks.length > 0) {
-        effectiveMusicRel = `audio/music/${tracks[Math.floor(Math.random() * tracks.length)]}`;
+        effectiveMusicRel = pickCategoryMusicTrack(category, resolvedStyle, tracks) || effectiveMusicRel;
       }
     }
   }
@@ -3421,6 +3448,34 @@ export function selectAutopilotNewsStyle(story, requestedStyle = "auto") {
   return "tabloid-brief";
 }
 
+/**
+ * Counts how many World News Shorts have already been published today (UTC YYYY-MM-DD).
+ */
+export function countTodayNewsPublishes(
+  calendarRows = [],
+  historyEntries = [],
+  datePrefix = new Date().toISOString().slice(0, 10)
+) {
+  const seenIds = new Set();
+  for (const row of Array.isArray(calendarRows) ? calendarRows : []) {
+    const pid = String(row?.Project_ID || "").trim();
+    const fmt = String(row?.Format || "").toLowerCase();
+    const pDate = String(row?.Publish_Date || "").trim();
+    if (!pid || pid.startsWith("EXAMPLE_") || !fmt.includes("news")) continue;
+    if (pDate === datePrefix) {
+      seenIds.add(String(row?.YouTube_URL || pid));
+    }
+  }
+  for (const h of Array.isArray(historyEntries) ? historyEntries : []) {
+    if (String(h?.status || "").toUpperCase() !== "PUBLISHED") continue;
+    const finished = String(h?.finishedAt || "").slice(0, 10);
+    if (finished === datePrefix) {
+      seenIds.add(String(h?.youtubeUrl || h?.id || ""));
+    }
+  }
+  return seenIds.size;
+}
+
 export async function runWorldNewsAutopilot({
   category = "all",
   region = "global",
@@ -3428,14 +3483,52 @@ export async function runWorldNewsAutopilot({
   newsStyle = "auto",
   isDemo = false,
   isDry = false,
+  force = false,
 } = {}) {
   const catFilter = category && category !== "all" ? normalizeNewsCategory(category) : "all";
   const resolvedRegion = normalizeNewsRegion(region);
   let db = readNewsDb();
-  const matchesFilter = (s) =>
-    (s.status === "APPROVED" || s.status === "PENDING") &&
-    (catFilter === "all" || normalizeNewsCategory(s.category) === catFilter) &&
-    (resolvedRegion === "global" || normalizeNewsRegion(s.region) === resolvedRegion);
+
+  const dailyCap = Math.max(1, Number(process.env.MAX_DAILY_NEWS_POSTS || 6) || 6);
+  if (!isDemo && !isDry && !force) {
+    const todayCount = countTodayNewsPublishes(loadCalendarRows(), db.history || []);
+    if (todayCount >= dailyCap) {
+      console.log(
+        `[WORLD-NEWS] Daily news pacing cap reached (${todayCount}/${dailyCap} published today UTC). Skipping publish to protect channel health.`
+      );
+      writeEngineStatus({
+        state: "healthy",
+        action: process.env.ACTION || "autopilot-news",
+        category: "pacing_cap",
+        errorSummary: "",
+        diagnosis: `Daily news cap reached (${todayCount}/${dailyCap} UTC).`,
+        fixSummary: "",
+        userActionRequired: "",
+      });
+      return { publishedCount: 0, results: [], paced: true };
+    }
+  }
+
+  const allowedBroadCats =
+    catFilter === "all"
+      ? new Set(
+          String(process.env.AUTOPILOT_NEWS_CATEGORIES || "entertainment,genz,sports,tech")
+            .split(",")
+            .map((c) => normalizeNewsCategory(c.trim()))
+            .filter(Boolean)
+        )
+      : null;
+
+  const matchesFilter = (s) => {
+    if (s.status !== "APPROVED" && s.status !== "PENDING") return false;
+    const stCat = normalizeNewsCategory(s.category);
+    if (catFilter !== "all" && stCat !== catFilter) return false;
+    if (catFilter === "all" && allowedBroadCats && allowedBroadCats.size > 0 && s.status !== "APPROVED") {
+      if (!allowedBroadCats.has(stCat)) return false;
+    }
+    if (resolvedRegion !== "global" && normalizeNewsRegion(s.region) !== resolvedRegion) return false;
+    return true;
+  };
   let pool = (db.stories || []).filter(matchesFilter);
 
   if (pool.length < 3 && !isDemo) {
@@ -3479,7 +3572,7 @@ export async function runWorldNewsAutopilot({
             id: cand.id,
             headline: cand.headline,
             category: normalizeNewsCategory(cand.category),
-            status: "SKIPPED_NO_VIDEO",
+            status: res?.skippedNoMedia ? "SKIPPED_NO_MEDIA" : "SKIPPED_NO_VIDEO",
             youtubeUrl: "",
             finishedAt: new Date().toISOString(),
           },

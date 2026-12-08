@@ -8,6 +8,8 @@ const REDIRECT_URI = "http://localhost:3849/oauth2callback";
 const SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
   "https://www.googleapis.com/auth/youtube.readonly",
+  "https://www.googleapis.com/auth/youtube.force-ssl",
+  "https://www.googleapis.com/auth/yt-analytics.readonly",
 ];
 
 function openBrowser(url) {

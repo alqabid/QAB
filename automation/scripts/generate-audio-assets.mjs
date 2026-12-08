@@ -50,12 +50,12 @@ function softSat(x) {
   return Math.tanh(x);
 }
 
-async function encodeMp3(wavPath, mp3Path, filter = null) {
+async function encodeMp3(wavPath, mp3Path, filter = null, bitrate = "128k") {
   const args = ["-y", "-i", wavPath];
   if (filter) {
     args.push("-af", filter);
   }
-  args.push("-c:a", "libmp3lame", "-b:a", "128k", "-ar", String(SAMPLE_RATE), mp3Path);
+  args.push("-c:a", "libmp3lame", "-b:a", bitrate, "-ar", String(SAMPLE_RATE), mp3Path);
   await runCommand(ffmpegPath, args, { capture: true });
 }
 
@@ -168,19 +168,151 @@ async function buildRecordScratch(outDir) {
   return mp3;
 }
 
+async function buildMusicBed(musicDir, filename, seed, sampleLoopFn) {
+  const wav = path.join(musicDir, `${filename}.tmp.wav`);
+  const mp3 = path.join(musicDir, filename);
+  const dur = 45.0;
+  const loopLen = 5.0;
+  const rand = createNoiseGen(seed);
+  let state = 0;
+
+  writeStereoWav(wav, dur, (t) => {
+    const fadeIn = Math.min(1, t / 0.8);
+    const fadeOut = Math.min(1, (dur - t) / 0.8);
+    const masterEnv = fadeIn * fadeOut;
+    const localT = t % loopLen;
+    const [rawL, rawR, nextState] = sampleLoopFn(t, localT, rand, state);
+    state = nextState ?? state;
+    return [softSat(rawL * masterEnv), softSat(rawR * masterEnv)];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=32,lowpass=f=8500,loudnorm=I=-18:TP=-1.5:LRA=8", "160k");
+  if (fs.existsSync(wav)) fs.unlinkSync(wav);
+  return mp3;
+}
+
+async function generateMusicBeds(musicDir) {
+  fs.mkdirSync(musicDir, { recursive: true });
+  const specs = [
+    {
+      // Breaking / World / Politics — tight rhythmic broadcast pulse
+      file: "news-pulse-bed.mp3",
+      seed: 707,
+      fn: (t, localT, rand, lp) => {
+        const beatPos = (t * 2) % 1; // 120 BPM
+        const pulse = Math.exp(-beatPos * 7.5) * 0.42;
+        const sub = Math.sin(2 * Math.PI * 65.4 * t) * pulse;
+        const chordIdx = Math.floor(localT / 1.25) % 4;
+        const roots = [130.81, 146.83, 164.81, 146.83];
+        const freq = roots[chordIdx];
+        const pad =
+          (Math.sin(2 * Math.PI * freq * t) * 0.16 +
+            Math.sin(2 * Math.PI * freq * 1.5 * t) * 0.1 +
+            Math.sin(2 * Math.PI * freq * 2.0 * t) * 0.06) *
+          (0.65 + 0.35 * Math.sin(2 * Math.PI * 0.25 * t));
+        const tick = Math.exp(-((t * 4) % 1) * 32) * (rand() * 0.14);
+        const nextLp = lp + 0.18 * (tick - lp);
+        return [sub + pad + nextLp * 0.7, sub + pad + nextLp * 1.0, nextLp];
+      },
+    },
+    {
+      // Gen Z / Hip-Hop / Entertainment — warm dark 808 sub groove & crisp hi-hat tick
+      file: "genz-culture-bed.mp3",
+      seed: 808,
+      fn: (t, localT, rand, lp) => {
+        const beatPos = (t * 1.6) % 1; // ~96 BPM groove
+        const kickEnv = Math.exp(-beatPos * 6.5);
+        const barNote = [55.0, 55.0, 61.74, 49.0][Math.floor(localT / 1.25) % 4];
+        const sub808 = Math.sin(2 * Math.PI * barNote * t) * kickEnv * 0.48;
+        const bell =
+          Math.sin(2 * Math.PI * barNote * 4 * t) *
+          Math.exp(-(((t * 3.2) % 1)) * 11) *
+          0.14;
+        const hat = Math.exp(-(((t * 6.4) % 1)) * 38) * (rand() * 0.11);
+        const nextLp = lp + 0.35 * (hat - lp);
+        return [sub808 + bell + nextLp * 0.85, sub808 + bell * 1.1 + nextLp, nextLp];
+      },
+    },
+    {
+      // Sports — energetic driving 136 BPM tempo & stadium brass chord swell
+      file: "sports-hype-bed.mp3",
+      seed: 909,
+      fn: (t, localT, rand, lp) => {
+        const beatPos = (t * 2.266) % 1; // 136 BPM
+        const drive = Math.exp(-beatPos * 6.0) * 0.46;
+        const kick = Math.sin(2 * Math.PI * (72 - 22 * Math.min(1, beatPos * 4)) * t) * drive;
+        const roots = [110.0, 130.81, 146.83, 164.81];
+        const f = roots[Math.floor(localT / 1.25) % 4];
+        const chord =
+          Math.sin(2 * Math.PI * f * t) * 0.17 +
+          Math.sin(2 * Math.PI * f * 1.25 * t) * 0.12 +
+          Math.sin(2 * Math.PI * f * 1.5 * t) * 0.11;
+        const snare = Math.exp(-(((t * 2.266 + 0.5) % 1)) * 18) * (rand() * 0.15);
+        const nextLp = lp + 0.25 * (snare - lp);
+        return [kick + chord + nextLp, kick + chord * 0.95 + nextLp * 0.85, nextLp];
+      },
+    },
+    {
+      // Tech & Viral — futuristic synth arpeggio pulse
+      file: "tech-viral-bed.mp3",
+      seed: 1010,
+      fn: (t, _localT, _rand, lp) => {
+        const step = Math.floor(t * 4) % 8; // 16th-ish arp
+        const arpNotes = [220, 261.63, 329.63, 392, 440, 392, 329.63, 261.63];
+        const f = arpNotes[step];
+        const stepEnv = Math.exp(-(((t * 4) % 1)) * 7.0) * 0.18;
+        const arp = Math.sin(2 * Math.PI * f * t) * stepEnv;
+        const sub = Math.sin(2 * Math.PI * 55 * t) * (0.28 + 0.1 * Math.sin(2 * Math.PI * 1.0 * t));
+        const shimmer = Math.sin(2 * Math.PI * f * 1.5 * t) * stepEnv * 0.35;
+        const nextLp = lp + 0.15 * (arp - lp);
+        return [sub + nextLp + shimmer * 0.6, sub + nextLp * 0.85 + shimmer, nextLp];
+      },
+    },
+    {
+      // Deep Brief / Campus / Cinema — atmospheric minor pad & subtle heartbeat
+      file: "cinema-drama-bed.mp3",
+      seed: 1111,
+      fn: (t, localT, _rand, lp) => {
+        const roots = [98.0, 110.0, 87.31, 98.0];
+        const f = roots[Math.floor(localT / 1.25) % 4];
+        const swell = 0.55 + 0.45 * Math.sin(2 * Math.PI * 0.2 * t);
+        const pad =
+          (Math.sin(2 * Math.PI * f * t) * 0.22 +
+            Math.sin(2 * Math.PI * f * 1.189 * t) * 0.14 +
+            Math.sin(2 * Math.PI * f * 1.498 * t) * 0.11) *
+          swell;
+        const heart = Math.exp(-(((t * 1.1) % 1)) * 9.0) * Math.sin(2 * Math.PI * 52 * t) * 0.32;
+        const nextLp = lp + 0.1 * (pad - lp);
+        return [nextLp + heart, nextLp * 1.05 + heart, nextLp];
+      },
+    },
+  ];
+
+  const outFiles = [];
+  for (const spec of specs) {
+    outFiles.push(await buildMusicBed(musicDir, spec.file, spec.seed, spec.fn));
+  }
+  return outFiles;
+}
+
 async function main() {
   const outDir = path.join(PATHS.automation, "public", "audio");
+  const musicDir = path.join(outDir, "music");
   fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(musicDir, { recursive: true });
 
   console.log("[AUDIO] Generating SFX pack (whoosh, vine-boom, pop-ding, record-scratch)...");
-  const files = [
+  const sfxFiles = [
     await buildWhoosh(outDir),
     await buildVineBoom(outDir),
     await buildPopDing(outDir),
     await buildRecordScratch(outDir),
   ];
 
-  for (const f of files) {
+  console.log("[AUDIO] Generating 5 mood-matched broadcast music beds...");
+  const musicFiles = await generateMusicBeds(musicDir);
+
+  for (const f of [...sfxFiles, ...musicFiles]) {
     const info = await probeMedia(f);
     const sizeKb = (fs.statSync(f).size / 1024).toFixed(1);
     console.log(

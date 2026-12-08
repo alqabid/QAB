@@ -167,17 +167,82 @@ export async function detectAudioZoomPulses(videoPath, fps = 30) {
   }
 }
 
+export async function transcribeWithGroqWhisper(wavPath) {
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (!groqKey || !fs.existsSync(wavPath)) return null;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25_000);
+  try {
+    const wavBuf = fs.readFileSync(wavPath);
+    const form = new FormData();
+    form.append("file", new Blob([wavBuf], { type: "audio/wav" }), path.basename(wavPath));
+    form.append("model", "whisper-large-v3-turbo");
+    form.append("response_format", "verbose_json");
+    form.append("timestamp_granularities[]", "word");
+    form.append("language", "en");
+
+    const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${groqKey}`,
+      },
+      body: form,
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.warn(`[TRANSCRIBE] Groq Whisper HTTP ${res.status}: ${errText.slice(0, 140)}`);
+      return null;
+    }
+    const data = await res.json();
+    const rawWords = Array.isArray(data?.words) ? data.words : [];
+    const words = [];
+    for (const w of rawWords) {
+      const cleanToken = String(w?.word || "")
+        .trim()
+        .replace(/^[.,;:]+|[.,;:]+$/g, "");
+      if (!cleanToken || cleanToken === "-") continue;
+      const startMs = Math.max(0, Math.round(Number(w.start || 0) * 1000));
+      const endMs = Math.max(startMs + 90, Math.round(Number(w.end || 0) * 1000));
+      words.push({ text: cleanToken, startMs, endMs });
+    }
+    if (words.length === 0) return null;
+    return {
+      words,
+      fullTranscript: words.map((w) => w.text).join(" "),
+      rawCaptionCount: words.length,
+      musicTagCount: 0,
+      engine: "groq:whisper-large-v3-turbo",
+    };
+  } catch (err) {
+    console.warn(`[TRANSCRIBE] Groq Whisper fallback triggered (${err?.message || "error"}).`);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function transcribeClip(videoPath, workDir) {
-  const { whisperFolder, model } = await ensureWhisperReady();
   const wavPath = path.join(workDir, "whisper-audio.wav");
   await extractAudioForWhisper(videoPath, wavPath);
+
+  if (process.env.GROQ_API_KEY?.trim() && process.env.WHISPER_ENGINE !== "local") {
+    const groqResult = await transcribeWithGroqWhisper(wavPath);
+    if (groqResult && groqResult.words.length > 0) {
+      console.log(`[TRANSCRIBE] Groq Whisper extracted ${groqResult.words.length} word timestamps.`);
+      return groqResult;
+    }
+  }
+
+  const { whisperFolder, model } = await ensureWhisperReady();
 
   const whisperCppOutput = await transcribe({
     inputPath: wavPath,
     whisperPath: whisperFolder,
     whisperCppVersion: WHISPER_CPP_VERSION,
     model,
-    tokenLevelTimestamps: false,
+    tokenLevelTimestamps: true,
     tokensPerItem: 1,
   });
 

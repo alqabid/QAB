@@ -139,7 +139,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: qab-autopilot-${{ inputs.proposal_id || github.run_id }}
+  group: qab-autopilot-state
   cancel-in-progress: false
 
 jobs:
@@ -235,6 +235,9 @@ jobs:
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
+          MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
+          ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -341,6 +344,9 @@ jobs:
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
+          MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
+          ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
@@ -437,6 +443,9 @@ jobs:
           NEWS_REGION: ${{ inputs.news_region || 'global' }}
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
+          MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
+          ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}

@@ -1,0 +1,174 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  isValidNewsHeadline,
+  inferAccurateCategory,
+  matchesRegionTruth,
+  pickCategoryMusicTrack,
+  countTodayNewsPublishes,
+} from "../scripts/world-news.mjs";
+import * as apiNews from "../../docs/api/news.js";
+import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
+import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
+import { mergeNewsDb } from "../scripts/sync-state.mjs";
+import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
+import { matchesEntityInFilename } from "../scripts/lib/media-researcher.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const AUTOMATION_ROOT = path.resolve(__dirname, "..");
+
+test("Spam, MP3 download, and hyper-local noise filters match between engine and Vercel API", () => {
+  const rejected = [
+    "Travis Scott - Rhyno | MP3 Download",
+    "Playboi Carti - Ahh Yea | Free Download MP3",
+    "Roseburg High School Winter Choir Concert Thursday December 10",
+    "Wordle today: The answer and hints for December 6, 2026",
+    "Man City vs Arsenal prediction, betting tips and odds",
+    "County Fair zoning board approves traffic alert road closure",
+  ];
+  for (const h of rejected) {
+    assert.equal(isValidNewsHeadline(h, "Random Source"), false, `Expected engine reject: ${h}`);
+    assert.equal(apiNews.isValidNewsHeadline(h, "Random Source"), false, `Expected API reject: ${h}`);
+  }
+
+  const accepted = [
+    "Burna Boy announces massive stadium concert tour across Lagos and London",
+    "Travis Scott earns first Golden Globe nomination for Christopher Nolan's The Odyssey",
+  ];
+  for (const h of accepted) {
+    assert.equal(isValidNewsHeadline(h, "BBC News"), true, `Expected engine accept: ${h}`);
+    assert.equal(apiNews.isValidNewsHeadline(h, "BBC News"), true, `Expected API accept: ${h}`);
+  }
+});
+
+test("Category & region truth filters block off-region sports leakage cleanly", () => {
+  const middleEastSports = {
+    headline: "Al-Hilal defeat Al-Nassr in thrilling Saudi Pro League clash in Riyadh",
+    summary: "Saudi Pro League football match highlights from Riyadh.",
+    sourceName: "Gulf News",
+  };
+  assert.equal(inferAccurateCategory(middleEastSports, "entertainment"), "sports");
+  assert.equal(apiNews.inferAccurateCategory(middleEastSports, "entertainment"), "sports");
+  assert.equal(matchesRegionTruth(middleEastSports, "africa").ok, false);
+  assert.equal(apiNews.matchesRegionTruth(middleEastSports, "africa").ok, false);
+  assert.equal(matchesRegionTruth(middleEastSports, "middle-east").ok, true);
+  assert.equal(apiNews.matchesRegionTruth(middleEastSports, "middle-east").ok, true);
+
+  const africaEnt = {
+    headline: "Burna Boy and Wizkid headline Lagos Afrobeats festival in Nigeria",
+    summary: "Huge Afrobeats music concert in Lagos draws global stars.",
+    sourceName: "Pulse Nigeria",
+  };
+  assert.equal(inferAccurateCategory(africaEnt, "world"), "entertainment");
+  assert.equal(matchesRegionTruth(africaEnt, "africa").ok, true);
+  assert.equal(apiNews.matchesRegionTruth(africaEnt, "africa").ok, true);
+});
+
+test("X (Twitter) trending topic cleaner matches between automation and Vercel API", () => {
+  const spamCases = ["#HappyBirthday", "Monday", "#Giveaway", "   "];
+  for (const raw of spamCases) {
+    assert.equal(cleanXTrendTopic(raw), null);
+    assert.equal(apiCleanXTrendTopic(raw), null);
+  }
+  const camel = cleanXTrendTopic("#BurnaBoy");
+  const apiCamel = apiCleanXTrendTopic("#BurnaBoy");
+  assert.deepEqual(camel, { rawTrend: "#BurnaBoy", searchQuery: "Burna Boy" });
+  assert.deepEqual(apiCamel, camel);
+});
+
+test("sync-state mergeNewsDb archives both SKIPPED_NO_VIDEO and SKIPPED_NO_MEDIA", () => {
+  const merged = mergeNewsDb(
+    { stories: [], history: [] },
+    {
+      stories: [
+        { id: "wn_1", headline: "Story missing video", category: "world", status: "SKIPPED_NO_VIDEO" },
+        { id: "wn_2", headline: "Story missing media", category: "africa", status: "SKIPPED_NO_MEDIA" },
+        { id: "wn_3", headline: "Fresh active story", category: "sports", status: "PENDING" },
+      ],
+      history: [],
+    },
+    { stories: [], history: [] },
+    []
+  );
+  assert.equal(merged.stories.length, 1);
+  assert.equal(merged.stories[0].id, "wn_3");
+  const histById = Object.fromEntries(merged.history.map((h) => [h.id, h]));
+  assert.equal(histById.wn_1.status, "SKIPPED_NO_VIDEO");
+  assert.equal(histById.wn_2.status, "SKIPPED_NO_MEDIA");
+});
+
+test("Daily news upload counter & category music picker behave accurately", () => {
+  const today = "2026-12-08";
+  const count = countTodayNewsPublishes(
+    [
+      { Project_ID: "EXAMPLE_1", Format: "World News · Sports", Publish_Date: today, YouTube_URL: "https://youtube.com/shorts/000" },
+      { Project_ID: "2026-12-08_a-news", Format: "World News · Entertainment", Publish_Date: today, YouTube_URL: "https://youtube.com/shorts/aaa" },
+      { Project_ID: "2026-12-08_b-clip", Format: "Short · Clip", Publish_Date: today, YouTube_URL: "https://youtube.com/shorts/bbb" },
+      { Project_ID: "2026-12-07_old-news", Format: "World News · Tech", Publish_Date: "2026-12-07", YouTube_URL: "https://youtube.com/shorts/ccc" },
+    ],
+    [
+      { id: "wn_a", status: "PUBLISHED", youtubeUrl: "https://youtube.com/shorts/aaa", finishedAt: `${today}T10:00:00Z` },
+      { id: "wn_d", status: "PUBLISHED", youtubeUrl: "https://youtube.com/shorts/ddd", finishedAt: `${today}T11:00:00Z` },
+    ],
+    today
+  );
+  assert.equal(count, 2);
+
+  const tracks = [
+    "news-pulse-bed.mp3",
+    "genz-culture-bed.mp3",
+    "sports-hype-bed.mp3",
+    "tech-viral-bed.mp3",
+    "cinema-drama-bed.mp3",
+  ];
+  assert.equal(pickCategoryMusicTrack("sports", "tabloid-brief", tracks), "audio/music/sports-hype-bed.mp3");
+  assert.equal(pickCategoryMusicTrack("genz", "genz-culture", tracks), "audio/music/genz-culture-bed.mp3");
+  assert.equal(pickCategoryMusicTrack("tech", "tabloid-brief", tracks), "audio/music/tech-viral-bed.mp3");
+  assert.equal(pickCategoryMusicTrack("politics", "deep-brief", tracks), "audio/music/cinema-drama-bed.mp3");
+  assert.equal(pickCategoryMusicTrack("world", "tabloid-brief", tracks), "audio/music/news-pulse-bed.mp3");
+
+  const musicDir = path.join(AUTOMATION_ROOT, "public", "audio", "music");
+  for (const file of tracks) {
+    const abs = path.join(musicDir, file);
+    assert.equal(fs.existsSync(abs), true, `Missing generated music bed: ${abs}`);
+    assert.ok(fs.statSync(abs).size > 10_000, `Generated music bed too small: ${abs}`);
+  }
+});
+
+test("YouTube engagement comment & metadata sanitizer preserve source links cleanly", () => {
+  const movieComment = buildEngagementComment(
+    {},
+    {
+      isCustomYouTubeUrl: true,
+      isMovieOrLongForm: true,
+      sourceChannelName: "A24",
+      watchUrl: "https://www.youtube.com/watch?v=abc123xyz00",
+    }
+  );
+  assert.match(movieComment, /Watch the full movie on A24: https:\/\/www\.youtube\.com\/watch\?v=abc123xyz00/);
+
+  const newsComment = buildEngagementComment({}, { streamerName: "Travis Scott" });
+  assert.match(newsComment, /Travis Scott/);
+
+  const meta = sanitizeYouTubeUploadMeta(
+    {
+      youtubeTitle: "Clean Title <script> #shorts",
+      youtubeDescription: "Summary text",
+      tags: ["shorts", "SHORTS", "qab"],
+    },
+    { isCustomYouTubeUrl: true, sourceChannelName: "Netflix", watchUrl: "https://youtu.be/xyz12345678" }
+  );
+  assert.equal(meta.title, "Clean Title script #shorts");
+  assert.deepEqual(meta.tags, ["shorts", "qab"]);
+  assert.match(meta.description, /Watch the Full Video on Netflix: https:\/\/youtu\.be\/xyz12345678/);
+});
+
+test("Entity filename matcher prevents unrelated Wikimedia photo leakage", () => {
+  assert.equal(matchesEntityInFilename("Burna_Boy_at_Coachella_2019.jpg", "Burna Boy"), true);
+  assert.equal(matchesEntityInFilename("NVIDIA_Jensen_Huang_computex.jpg", "Nvidia"), true);
+  assert.equal(matchesEntityInFilename("Random_Building_London.jpg", "Travis Scott"), false);
+});

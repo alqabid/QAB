@@ -31,15 +31,125 @@ function summarizeTopGroup(map) {
     .map(([key, items]) => {
       const views = items.reduce((sum, x) => sum + x.views, 0);
       const likes = items.reduce((sum, x) => sum + x.likes, 0);
+      const retItems = items.filter((x) => typeof x.avgViewPercentage === "number");
+      const durItems = items.filter((x) => typeof x.avgViewDurationSec === "number");
       return {
         name: key,
         count: items.length,
         totalViews: views,
         avgViews: Math.round(views / items.length),
         avgLikes: Math.round(likes / items.length),
+        likeRatePct: views > 0 ? Number(((likes / views) * 100).toFixed(2)) : 0,
+        ...(retItems.length > 0
+          ? {
+              avgViewPercentage: Number(
+                (retItems.reduce((s, x) => s + x.avgViewPercentage, 0) / retItems.length).toFixed(1)
+              ),
+            }
+          : {}),
+        ...(durItems.length > 0
+          ? {
+              avgViewDurationSec: Number(
+                (durItems.reduce((s, x) => s + x.avgViewDurationSec, 0) / durItems.length).toFixed(1)
+              ),
+            }
+          : {}),
       };
     })
     .sort((a, b) => b.avgViews - a.avgViews);
+}
+
+function escapeCsvCell(value) {
+  const s = String(value ?? "");
+  if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+export async function fetchYouTubeRetentionMap(auth, videoIds = []) {
+  const retentionMap = new Map();
+  if (!auth || !Array.isArray(videoIds) || videoIds.length === 0) {
+    return retentionMap;
+  }
+  try {
+    const youtubeAnalytics = google.youtubeAnalytics({ version: "v2", auth });
+    const endDate = new Date().toISOString().slice(0, 10);
+    const startDate = new Date(Date.now() - 90 * 86400_000).toISOString().slice(0, 10);
+    for (let i = 0; i < videoIds.length; i += 100) {
+      const batch = videoIds.slice(i, i + 100);
+      const res = await youtubeAnalytics.reports.query({
+        ids: "channel==MINE",
+        startDate,
+        endDate,
+        metrics: "views,averageViewDuration,averageViewPercentage",
+        dimensions: "video",
+        filters: `video==${batch.join(",")}`,
+        maxResults: 200,
+      });
+      for (const row of res.data?.rows || []) {
+        const vid = String(row?.[0] || "").trim();
+        if (!vid) continue;
+        retentionMap.set(vid, {
+          analyticsViews: Number(row?.[1] || 0),
+          avgViewDurationSec: Number(Number(row?.[2] || 0).toFixed(1)),
+          avgViewPercentage: Number(Number(row?.[3] || 0).toFixed(1)),
+        });
+      }
+    }
+  } catch (err) {
+    const msg = String(err?.message || err || "");
+    if (/403|insufficient|scope|permission|not configured|has not been used/i.test(msg)) {
+      console.log(
+        "[ANALYTICS] Retention sync skipped (YouTube Analytics API scope not yet granted; run `npm run auth:youtube` when ready)."
+      );
+    } else {
+      console.warn(`[ANALYTICS] Retention sync skipped: ${msg}`);
+    }
+  }
+  return retentionMap;
+}
+
+function backfillCalendarRetention(retentionMap) {
+  if (!retentionMap || retentionMap.size === 0 || !fs.existsSync(PATHS.calendarCsv)) {
+    return 0;
+  }
+  const rows = loadCalendarRows();
+  if (!Array.isArray(rows) || rows.length === 0) return 0;
+
+  const columns = [
+    "Project_ID",
+    "Format",
+    "Streamer",
+    "Title_Hook",
+    "Status",
+    "Permission_Cleared",
+    "Transformative_Check",
+    "Publish_Date",
+    "YouTube_URL",
+    "Viewed_Pct",
+    "Avg_View_Duration",
+    "Notes",
+  ];
+  let updated = 0;
+  for (const r of rows) {
+    const vid = extractYouTubeVideoId(r.YouTube_URL);
+    const m = vid ? retentionMap.get(vid) : null;
+    if (!m) continue;
+    const nextPct = `${m.avgViewPercentage}%`;
+    const nextDur = `${m.avgViewDurationSec}s`;
+    if (r.Viewed_Pct !== nextPct || r.Avg_View_Duration !== nextDur) {
+      r.Viewed_Pct = nextPct;
+      r.Avg_View_Duration = nextDur;
+      updated++;
+    }
+  }
+  if (updated > 0) {
+    const lines = [
+      columns.join(","),
+      ...rows.map((r) => columns.map((c) => escapeCsvCell(r[c])).join(",")),
+    ];
+    fs.writeFileSync(PATHS.calendarCsv, `${lines.join("\n")}\n`, "utf8");
+  }
+  return updated;
 }
 
 export async function syncChannelInsights() {
@@ -68,6 +178,10 @@ export async function syncChannelInsights() {
 
   const auth = getAuthenticatedClient();
   const youtube = google.youtube({ version: "v3", auth });
+  const retentionMap = await fetchYouTubeRetentionMap(auth, videoIds);
+  if (retentionMap.size > 0) {
+    backfillCalendarRetention(retentionMap);
+  }
 
   const enriched = [];
   for (let i = 0; i < videoIds.length; i += 50) {
@@ -81,6 +195,7 @@ export async function syncChannelInsights() {
       const views = Number(item.statistics?.viewCount || 0);
       const likes = Number(item.statistics?.likeCount || 0);
       const comments = Number(item.statistics?.commentCount || 0);
+      const ret = retentionMap.get(item.id);
       const rawFormat = String(row.Format || "clip").toLowerCase();
       const format = rawFormat.includes("cartoon")
         ? "cartoon"
@@ -100,6 +215,13 @@ export async function syncChannelInsights() {
         views,
         likes,
         comments,
+        likeRatePct: views > 0 ? Number(((likes / views) * 100).toFixed(2)) : 0,
+        ...(ret
+          ? {
+              avgViewPercentage: ret.avgViewPercentage,
+              avgViewDurationSec: ret.avgViewDurationSec,
+            }
+          : {}),
         publishedAt: item.snippet?.publishedAt || row.Publish_Date || "",
       });
     }

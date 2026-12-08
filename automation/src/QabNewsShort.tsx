@@ -1117,6 +1117,28 @@ function renderNewsTransitionEl(
   );
 }
 
+function buildSpeechFrameIntervals(beats: NewsBeat[], fps: number): Array<[number, number]> {
+  const intervals: Array<[number, number]> = [];
+  let cursorFrame = 0;
+  for (let i = 0; i < beats.length; i++) {
+    const beat = beats[i];
+    const beatDur = Math.max(42, Math.round(beat.durationInFrames || 90));
+    const tFrames = getNewsTransitionFrames(beat, beats[i + 1]);
+    if (Array.isArray(beat.captions) && beat.captions.length > 0) {
+      for (const page of beat.captions) {
+        const sFrame = cursorFrame + Math.max(0, Math.floor((page.startMs / 1000) * fps));
+        const endMs = Math.max(page.startMs + 150, page.endMs || page.startMs + 450);
+        const eFrame = cursorFrame + Math.max(0, Math.ceil((endMs / 1000) * fps));
+        if (eFrame > sFrame) intervals.push([sFrame, eFrame]);
+      }
+    } else if (beat.audioSrc) {
+      intervals.push([cursorFrame + 2, cursorFrame + Math.max(4, beatDur - 6)]);
+    }
+    cursorFrame += Math.max(1, beatDur - tFrames);
+  }
+  return intervals;
+}
+
 export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
   category = "world",
   region = "global",
@@ -1130,11 +1152,15 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
 }) => {
   loadBrandFonts();
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const theme = CATEGORY_THEME[category] || CATEGORY_THEME.world;
   const regionLabel = REGION_DISPLAY[region] || "";
   const resolvedMusicSrc = resolveMedia(musicSrc);
   const totalFrames = durationInFrames || computeNewsTotalFrames(beats);
+  const speechIntervals = React.useMemo(
+    () => buildSpeechFrameIntervals(beats, fps || 30),
+    [beats, fps]
+  );
   const hasDirectAudio =
     newsStyle === "direct-clip" || beats.some((b) => Boolean(b.keepOriginalAudio));
   const effectiveMusicVolume = hasDirectAudio ? 0 : musicBaseVolume;
@@ -1455,21 +1481,26 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
           src={resolvedMusicSrc}
           loop
           volume={(f) => {
-            const fadeIn =
-              f < 15
-                ? interpolate(f, [0, 15], [0, effectiveMusicVolume], {
-                    extrapolateLeft: "clamp",
-                    extrapolateRight: "clamp",
-                  })
-                : effectiveMusicVolume;
-            const fadeOutStart = Math.max(0, totalFrames - 18);
-            if (f >= fadeOutStart) {
-              return interpolate(f, [fadeOutStart, totalFrames], [effectiveMusicVolume, 0], {
+            const safeBase = Math.max(0, Math.min(1, Number(effectiveMusicVolume) || 0));
+            let env = 1.0;
+            if (f < 15) {
+              env = interpolate(f, [0, 15], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               });
+            } else {
+              const fadeOutStart = Math.max(0, totalFrames - 18);
+              if (f >= fadeOutStart) {
+                env = interpolate(f, [fadeOutStart, totalFrames], [1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                });
+              }
             }
-            return fadeIn;
+            const isSpeaking = speechIntervals.some(([s, e]) => f >= s && f <= e);
+            const inOutroSwell = totalFrames > 75 && f >= Math.max(0, totalFrames - 60);
+            const duckMult = inOutroSwell && !isSpeaking ? 1.35 : isSpeaking ? 0.72 : 1.18;
+            return Math.max(0, Math.min(1, safeBase * env * duckMult));
           }}
         />
       ) : null}

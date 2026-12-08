@@ -1,0 +1,50 @@
+name: QAB CI Checks
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "automation/**"
+      - "docs/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "automation/**"
+      - "docs/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "automation/package-lock.json"
+
+      - name: Install Node dependencies
+        working-directory: automation
+        env:
+          npm_config_onnxruntime_node_install_cuda: skip
+        run: npm ci
+
+      - name: Syntax check all JS/MJS scripts
+        run: |
+          for f in automation/scripts/*.mjs automation/scripts/lib/*.mjs docs/api/*.js docs/app.js; do
+            node --check "$f"
+          done
+
+      - name: TypeScript typecheck
+        working-directory: automation
+        run: npm run typecheck
+
+      - name: Run unit & parity tests
+        working-directory: automation
+        run: npm test

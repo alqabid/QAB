@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { jsonResponse, verifySessionRequest } from "./_session.js";
+import { buildXNewsFeedSpecs } from "./_x-trends.js";
 
 const FEED_SOURCES = {
   world: [
@@ -355,10 +356,10 @@ const REGION_CATEGORY_FEEDS = {
 const ALL_CATEGORIES = ["world", "sports", "entertainment", "politics", "tech", "genz", "campus"];
 
 const FLUFF_HEADLINE_RE =
-  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later)\b/i;
+  /\b(pied-à-terre|lacquered walls|home decor|interior design|recipe|horoscope|crossword|wordle|gift guide|buying guide|best deals|holiday deals|core rules|warhammer|legions imperialis|might have bluetooth|lost tapes|five decades|a year later|winter choir|choir concert|band concert|school board|pta meeting|traffic alert|road closure|weather forecast|pollen count|county fair|zoning board|division iii|subdivision|obituary)\b/i;
 
 const BETTING_OR_SPAM_HEADLINE_RE =
-  /\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint)\b/i;
+  /(?:\s*\|\s*(?:mp3|download|audio|lyrics|free)\b)|\b(prediction|betting tips|bet builder|lineups?\s*&\s*odds|\bodds\b|head-to-head|how to watch|where to watch|live stream|what channel|tv channel|parlay|moneyline|point spread|best bets|fantasy football|start 'em|sit 'em|buy\s*&\s*win|shopping festival|news and statistics|market size|genre keyword|box office mojo|connections hint|mp3\s+download|free\s+download|download\s+mp3|zip\s+download|song\s+download|audio\s+download|wav\s+download|lyrics|instrumental|ringtone|fakaza|tooxclusive|naijaloaded|type\s+beat|net\s+worth|coupon|promo\s+code|discount\s+code|giveaway)\b/i;
 
 const NON_ENGLISH_MARKER_RE =
   /\b(le partite|di oggi|il calendario|gli orari|giornata|en vivo|última hora|actualité|nachrichten|futebol|partido de hoy)\b/i;
@@ -569,6 +570,9 @@ const EDGE_ENTITY_STOPWORDS = new Set([
   "nairobi", "osun", "ablekuma", "mzansi",
   "first", "last", "next", "second", "third", "golden", "globe", "globes", "nomination",
   "nominations", "oscar", "oscars", "grammy", "grammys", "emmy", "emmys",
+  "want", "without", "better", "way", "consider", "build", "around", "lays", "out",
+  "media", "test", "zero", "drama", "blueprint", "guard", "roster", "strengthen",
+  "commentator", "winter", "games", "olympic", "netflix", "nvidia", "broadcom",
 ]);
 
 const TOPIC_STOPWORDS = new Set([
@@ -882,19 +886,6 @@ async function callOpenAiJson({ url, apiKey, model, systemPrompt, userPrompt }) 
 }
 
 async function callFreeLlmServerless({ systemPrompt, userPrompt }) {
-  const hfToken = process.env.HF_TOKEN?.trim();
-  if (hfToken) {
-    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
-      const data = await callOpenAiJson({
-        url: "https://router.huggingface.co/v1/chat/completions",
-        apiKey: hfToken,
-        model,
-        systemPrompt,
-        userPrompt,
-      });
-      if (data) return { data, provider: `huggingface:${model}` };
-    }
-  }
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (groqKey) {
     const data = await callOpenAiJson({
@@ -906,22 +897,11 @@ async function callFreeLlmServerless({ systemPrompt, userPrompt }) {
     });
     if (data) return { data, provider: "groq:llama-3.3-70b" };
   }
-  const orKey = process.env.OPENROUTER_API_KEY?.trim();
-  if (orKey) {
-    const data = await callOpenAiJson({
-      url: "https://openrouter.ai/api/v1/chat/completions",
-      apiKey: orKey,
-      model: "meta-llama/llama-3.3-70b-instruct:free",
-      systemPrompt,
-      userPrompt,
-    });
-    if (data) return { data, provider: "openrouter:llama-3.3-70b:free" };
-  }
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
     try {
       const c = new AbortController();
-      const t = setTimeout(() => c.abort(), 20_000);
+      const t = setTimeout(() => c.abort(), 16_000);
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
         {
@@ -942,6 +922,30 @@ async function callFreeLlmServerless({ systemPrompt, userPrompt }) {
       }
     } catch {}
   }
+  const orKey = process.env.OPENROUTER_API_KEY?.trim();
+  if (orKey) {
+    const data = await callOpenAiJson({
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      apiKey: orKey,
+      model: "meta-llama/llama-3.3-70b-instruct:free",
+      systemPrompt,
+      userPrompt,
+    });
+    if (data) return { data, provider: "openrouter:llama-3.3-70b:free" };
+  }
+  const hfToken = process.env.HF_TOKEN?.trim();
+  if (hfToken) {
+    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
+      const data = await callOpenAiJson({
+        url: "https://router.huggingface.co/v1/chat/completions",
+        apiKey: hfToken,
+        model,
+        systemPrompt,
+        userPrompt,
+      });
+      if (data) return { data, provider: `huggingface:${model}` };
+    }
+  }
   return null;
 }
 
@@ -959,6 +963,10 @@ export async function GET(request) {
       reqCat !== "all" && FEED_SOURCES[reqCat] ? [reqCat] : ALL_CATEGORIES;
 
     const feedSpecs = buildFeedSpecs(reqCat, reqRegion);
+    const xFeedSpecs = await buildXNewsFeedSpecs(reqRegion, reqCat).catch(() => []);
+    for (const xf of xFeedSpecs) {
+      feedSpecs.push(xf);
+    }
 
     const jobs = feedSpecs.map((feed) =>
       (async () => {
@@ -975,6 +983,8 @@ export async function GET(request) {
             ...it,
             feedCat: feed.cat,
             region: feed.region,
+            isXTrend: Boolean(feed.isXTrend),
+            xTrendTopic: feed.xTrendTopic || "",
           }));
         } catch {
           return [];
@@ -984,6 +994,8 @@ export async function GET(request) {
 
     const all = (await Promise.all(jobs)).flat();
     all.sort((a, b) => {
+      const xDiff = (b.isXTrend ? 1 : 0) - (a.isXTrend ? 1 : 0);
+      if (xDiff !== 0) return xDiff;
       const tDiff = (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0);
       if (tDiff !== 0) return tDiff;
       return (b.pubTimestamp || 0) - (a.pubTimestamp || 0);
@@ -1109,7 +1121,9 @@ export async function GET(request) {
           sourceName: item.sourceName,
           sourceUrl: item.sourceUrl,
           pubDate: item.pubDate,
-          isTrending: Boolean(item.isTrending),
+          isTrending: Boolean(item.isTrending || item.isXTrend),
+          isXTrend: Boolean(item.isXTrend),
+          xTrendTopic: item.xTrendTopic || "",
           createdAt: new Date().toISOString(),
           heroImageUrl: item.heroImageUrl || portraits[0]?.imageUrl || "",
           subjects: portraits,

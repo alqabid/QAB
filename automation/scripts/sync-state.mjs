@@ -74,6 +74,7 @@ export function mergeNewsDb(baseNews = {}, localNews = {}, remoteNews = {}, proc
     "RENDERED",
     "DISMISSED",
     "SKIPPED_NO_VIDEO",
+    "SKIPPED_NO_MEDIA",
     "FAILED",
     "CLEARED",
   ]);
