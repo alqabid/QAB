@@ -1,6 +1,162 @@
 {
-  "updatedAt": "2026-12-08T15:38:45.664Z",
+  "updatedAt": "2026-12-08T15:53:47.971Z",
   "stories": [
+    {
+      "id": "wn_d24f24c2ea",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Jane Street Invests an Additional $3 Billion in CoreWeave",
+      "hookHeadline": "JANE STREET INVESTS AN ADDITIONAL $3 BILLION IN COREWEAV",
+      "viralTitle": "Jane Street Invests an Additional $3 Billion in CoreWeave #shorts",
+      "summary": "Jane Street Invests an Additional $3 Billion in CoreWeave",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-07/jane-street-invests-an-additional-3-billion-in-coreweave",
+      "pubDate": "Tue, 8 Dec 2026 01:30:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T10:12:55.513Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTOxpeA8O0iI_YYpgzvBxYaI3ices9uDH_0DXlWQsUNP1WA82u52R5ZuQmwJdo",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#JaneStreet",
+        "#Jane",
+        "#Street",
+        "#Invests"
+      ],
+      "youtubeDescription": "Jane Street Invests an Additional $3 Billion in CoreWeave\n\nJane Street Invests an Additional $3 Billion in CoreWeave\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #JaneStreet #Jane #Street #Invests",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Jane Street Invests an Additional $3 Billion in CoreWeave.",
+          "speakerName": "",
+          "speakerRole": "Bloomberg.com",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "JaneStreet",
+        "Jane",
+        "Street",
+        "Invests"
+      ],
+      "updatedAt": "2026-12-08T15:53:46.541Z"
+    },
+    {
+      "id": "wn_6f56b77937",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Rangers @ Hurricanes - Preview and Game Thread",
+      "hookHeadline": "RANGERS MEET HURRICANES",
+      "viralTitle": "Rangers Face Hurricanes in Clash #shorts",
+      "summary": "The New York Rangers face off against the Carolina Hurricanes in a high-stakes hockey matchup.",
+      "sourceName": "Canes Country",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcDlzNERvbV9wdlV3eUgwS1Q1Z1VVbkZFNGhDaTBmSWVKMHlldkpmMFl3VmlVUUh0ZHNISHh1bmdOX3ZERHltY2dvRDA2QUVtVW5MNVVqUzYwMnJLTkp2WTNIZ0MwTW1kd2FDU2M0eUxhQVNSd1l2QWpWVEYxVUw2MmFka0NqOE5xcGw0a29R?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 08 Dec 2026 15:19:32 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Rangers",
+      "createdAt": "2026-12-08T15:28:35.254Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Rangers",
+        "#Hurricanes",
+        "#NHL",
+        "#Hockey",
+        "#NewYorkRangers",
+        "#CarolinaHurricanes",
+        "#SportsNews",
+        "#GamePreview",
+        "#LiveSports",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Rangers",
+        "Hurricanes",
+        "Preview",
+        "GameThread",
+        "NHL",
+        "Hockey",
+        "NewYorkRangers",
+        "CarolinaHurricanes"
+      ],
+      "youtubeDescription": "Rangers @ Hurricanes - Preview and Game Thread\nThe New York Rangers face off against the Carolina Hurricanes in a high-stakes hockey matchup.\nReported via Canes Country.\nFollow @qabid1 for fast daily world news.\n#Rangers #Hurricanes #NHL #Hockey #NewYorkRangers #CarolinaHurricanes #SportsNews #GamePreview #LiveSports #QAB #shorts #viral",
+      "videoQueries": [
+        "New York Rangers hockey team game",
+        "Carolina Hurricanes hockey team game",
+        "NHL hockey preview matchup",
+        "Rangers Hurricanes Preview and Game news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The New York Rangers battle the Carolina Hurricanes in a massive hockey showdown tonight.",
+          "layout": "full",
+          "videoQuery": "New York Rangers hockey team game",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [],
+          "visualPrompt": "Display team logos and game preview graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Canes Country provides complete coverage and live updates throughout the entire game thread.",
+          "layout": "full",
+          "videoQuery": "Carolina Hurricanes hockey team game",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [],
+          "visualPrompt": "Show live game thread feed and hockey action footage.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_e98d334712",
       "category": "world",
@@ -133,256 +289,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_4f4fcd48ac",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Ryan Phillippe Shares RARE Look at 15-Year-Old Daughter Kai Knapp",
-      "hookHeadline": "RYAN PHILLIPPE SHARES RARE PHOTO OF 15-YEAR-OLD DAUGHTER KAI",
-      "viralTitle": "Ryan Phillippe Shares Rare Photo of Daughter Kai! #shorts",
-      "summary": "Actor Ryan Phillippe shared a rare Instagram photo of his 15-year-old daughter Kai Knapp during a nail salon outing.",
-      "sourceName": "Entertainment Tonight",
-      "sourceUrl": "https://www.youtube.com/watch?v=ZuRQ6OT2kxQ",
-      "videoRefUrl": "https://www.youtube.com/watch?v=ZuRQ6OT2kxQ",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-08T15:00:16+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:38:28.691Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/ZuRQ6OT2kxQ/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Ryan Phillippe",
-          "canonicalTitle": "Ryan Phillippe",
-          "role": "American actor (born 1974)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "RARE Look",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Rare_look_of_Qutub_Minar.jpg/1280px-Rare_look_of_Qutub_Minar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#RyanPhillippe",
-        "#KaiKnapp",
-        "#EntertainmentNews",
-        "#CelebrityKids",
-        "#Instagram",
-        "#DailyNews",
-        "#PopCulture",
-        "#CelebNews",
-        "#QAB",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Ryan Phillippe",
-        "RARE Look",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "RyanPhillippe",
-        "RARELook",
-        "Shares",
-        "Look",
-        "KaiKnapp",
-        "EntertainmentNews",
-        "CelebrityKids"
-      ],
-      "youtubeDescription": "Ryan Phillippe Shares RARE Look at 15-Year-Old Daughter Kai Knapp\nActor Ryan Phillippe shared a rare Instagram photo of his 15-year-old daughter Kai Knapp during a nail salon outing.\nReported via Entertainment Tonight.\nFollow @qabid1 for fast daily world news.\n#RyanPhillippe #KaiKnapp #EntertainmentNews #CelebrityKids #Instagram #DailyNews #PopCulture #CelebNews #QAB #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "Ryan Phillippe actor dad life",
-        "Ryan Phillippe Instagram post nail salon",
-        "Ryan Phillippe daughter Kai Knapp",
-        "Ryan Phillippe interview speech news",
-        "Ryan Phillippe Shares RARE Look news clip",
-        "RARE Look news interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Actor Ryan Phillippe just gave fans an ultra-rare look at his fifteen-year-old daughter Kai Knapp.",
-          "layout": "full",
-          "videoQuery": "Ryan Phillippe actor dad life",
-          "speakerName": "QAB News Host",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Ryan Phillippe",
-              "role": "American actor (born 1974)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Display headline text on screen alongside a graphic of actor Ryan Phillippe.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The actor posted a dad-life moment on Instagram featuring Kai and a friend during a nail salon outing.",
-          "layout": "full",
-          "videoQuery": "Ryan Phillippe Instagram post nail salon",
-          "speakerName": "QAB News Host",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Ryan Phillippe",
-              "role": "American actor (born 1974)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Show the referenced social media post context featuring the nail salon outing.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Phillippe also shares older children Ava and Deacon with his previous partner.",
-          "layout": "full",
-          "videoQuery": "Ryan Phillippe daughter Kai Knapp",
-          "speakerName": "QAB News Host",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Ryan Phillippe",
-              "role": "American actor (born 1974)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Show a quick summary graphic detailing Ryan Phillippe's family.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_058f75a0f7",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Reform politician's Reddit account was banned for hateful content",
-      "hookHeadline": "REFORM POLITICIAN'S REDDIT BANNED FOR HATE",
-      "viralTitle": "Reform Politician Banned From Reddit For Hateful Content #shorts",
-      "summary": "A Reform politician's Reddit account has been banned after making derogatory remarks about Islam, immigrants, and telling women to lose weight.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6n4k330g5wko?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 08 Dec 2026 15:30:07 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:38:32.708Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/855a/live/da189570-f26c-11f1-99a1-253766e7ad8b.png",
-      "subjects": [
-        {
-          "name": "Joe Martin",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#news",
-        "#politics",
-        "#ukpolitics",
-        "#reformuk",
-        "#reddit",
-        "#breakingnews",
-        "#qab",
-        "#viral",
-        "#trending",
-        "#worldpolitics",
-        "#government"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Joe Martin",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "JoeMartin",
-        "Reform",
-        "Reddit",
-        "fyp",
-        "news",
-        "ukpolitics",
-        "reformuk",
-        "reddit"
-      ],
-      "youtubeDescription": "Reform politician's Reddit account was banned for hateful content\nA Reform politician's Reddit account has been banned after making derogatory remarks about Islam, immigrants, and telling women to lose weight.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#shorts #news #politics #ukpolitics #reformuk #reddit #breakingnews #qab #viral #trending #worldpolitics #government",
-      "videoQueries": [
-        "Joe Martin Reddit ban",
-        "Joe Martin controversial remarks",
-        "Reform UK politician news",
-        "Joe Martin interview footage",
-        "Joe Martin interview speech news",
-        "Reform politician Reddit account was news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Reform politician Joe Martin had his Reddit account banned for posting hateful content online.",
-          "layout": "full",
-          "videoQuery": "Joe Martin Reddit ban",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Joe Martin",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Bold breaking news graphic showing Reform politician Joe Martin with Reddit logo and banned stamp",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The politician told women to lose weight and made derogatory remarks about Islam and immigrants.",
-          "layout": "full",
-          "videoQuery": "Joe Martin controversial remarks",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Joe Martin",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "On-screen text highlighting the specific offensive comments made by Joe Martin",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_ccbd10ccf4",
       "category": "tech",
       "region": "global",
@@ -480,136 +386,6 @@
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Close up of financial charts showing downward trending stock numbers.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a269370c0e",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
-      "hookHeadline": "DESTIN CONRAD TALKS UP & COMING PODCAST",
-      "viralTitle": "Destin Conrad Breaks Down Love On Digital & Grammy Nom #shorts",
-      "summary": "Destin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "videoRefUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-08T14:00:12+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:38:42.732Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/aYHeiXw1G3w/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Love On Digital",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#DestinConrad",
-        "#LoveOnDigital",
-        "#Billboard",
-        "#UpAndComing",
-        "#GrammyNominated",
-        "#RAndB",
-        "#NewMusic",
-        "#Podcast",
-        "#Viral",
-        "#MusicNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Love On Digital",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "LoveOnDigital",
-        "DestinConrad",
-        "BreaksDown",
-        "StoriesBehind",
-        "Billboard",
-        "UpAndComing",
-        "GrammyNominated"
-      ],
-      "youtubeDescription": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming\nDestin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.\nReported via Billboard.\nFollow @qabid1 for fast daily world news.\n#DestinConrad #LoveOnDigital #Billboard #UpAndComing #GrammyNominated #RAndB #NewMusic #Podcast #Viral #MusicNews #shorts #viral",
-      "videoQueries": [
-        "Destin Conrad Billboard Up And Coming Podcast interview",
-        "Destin Conrad Grammy nomination interview",
-        "Destin Conrad Love On Digital Roadrunner",
-        "Love On Digital interview speech news",
-        "Destin Conrad Breaks Down the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Destin Conrad sat down on Billboard's Up And Coming Podcast to break down his genreless sound and building Love On Digital.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Billboard Up And Coming Podcast interview",
-          "speakerName": "Billboard",
-          "speakerRole": "Podcast Host",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad speaking on Billboard podcast set",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The singer talked about why creative freedom matters most, going from Vine beginnings straight to a major Grammy nomination.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Grammy nomination interview",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad portrait shot with podcast microphone",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "He also opened up about his first tour nerves and the real stories behind tracks like Roadrunner and Chi Chi.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Love On Digital Roadrunner",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad live performance or backstage clip",
           "transition": "none",
           "sfx": "none"
         }
@@ -1846,52 +1622,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_d24f24c2ea",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Jane Street Invests an Additional $3 Billion in CoreWeave",
-      "hookHeadline": "JANE STREET INVESTS AN ADDITIONAL $3 BILLION IN COREWEAV",
-      "viralTitle": "Jane Street Invests an Additional $3 Billion in CoreWeave #shorts",
-      "summary": "Jane Street Invests an Additional $3 Billion in CoreWeave",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-07/jane-street-invests-an-additional-3-billion-in-coreweave",
-      "pubDate": "Tue, 8 Dec 2026 01:30:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T10:12:55.513Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTOxpeA8O0iI_YYpgzvBxYaI3ices9uDH_0DXlWQsUNP1WA82u52R5ZuQmwJdo",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#JaneStreet",
-        "#Jane",
-        "#Street",
-        "#Invests"
-      ],
-      "youtubeDescription": "Jane Street Invests an Additional $3 Billion in CoreWeave\n\nReported via Bloomberg.com.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #JaneStreet #Jane #Street #Invests",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Jane Street Invests an Additional $3 Billion in CoreWeave.",
-          "speakerName": "",
-          "speakerRole": "Bloomberg.com",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_48fd018425",
       "category": "world",
       "region": "global",
@@ -2879,6 +2609,256 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_058f75a0f7",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Reform politician's Reddit account was banned for hateful content",
+      "hookHeadline": "REFORM POLITICIAN'S REDDIT BANNED FOR HATE",
+      "viralTitle": "Reform Politician Banned From Reddit For Hateful Content #shorts",
+      "summary": "A Reform politician's Reddit account has been banned after making derogatory remarks about Islam, immigrants, and telling women to lose weight.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6n4k330g5wko?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 08 Dec 2026 15:30:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:38:32.708Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/855a/live/da189570-f26c-11f1-99a1-253766e7ad8b.png",
+      "subjects": [
+        {
+          "name": "Joe Martin",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#news",
+        "#politics",
+        "#ukpolitics",
+        "#reformuk",
+        "#reddit",
+        "#breakingnews",
+        "#qab",
+        "#viral",
+        "#trending",
+        "#worldpolitics",
+        "#government"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Joe Martin",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "JoeMartin",
+        "Reform",
+        "Reddit",
+        "fyp",
+        "news",
+        "ukpolitics",
+        "reformuk",
+        "reddit"
+      ],
+      "youtubeDescription": "Reform politician's Reddit account was banned for hateful content\nA Reform politician's Reddit account has been banned after making derogatory remarks about Islam, immigrants, and telling women to lose weight.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#shorts #news #politics #ukpolitics #reformuk #reddit #breakingnews #qab #viral #trending #worldpolitics #government",
+      "videoQueries": [
+        "Joe Martin Reddit ban",
+        "Joe Martin controversial remarks",
+        "Reform UK politician news",
+        "Joe Martin interview footage",
+        "Joe Martin interview speech news",
+        "Reform politician Reddit account was news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Reform politician Joe Martin had his Reddit account banned for posting hateful content online.",
+          "layout": "full",
+          "videoQuery": "Joe Martin Reddit ban",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Joe Martin",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing Reform politician Joe Martin with Reddit logo and banned stamp",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The politician told women to lose weight and made derogatory remarks about Islam and immigrants.",
+          "layout": "full",
+          "videoQuery": "Joe Martin controversial remarks",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Joe Martin",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg/1280px-Deutsches_Jazzfestival_2015_-_Mark_Turner_Quartett_-_Joe_Martin_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "On-screen text highlighting the specific offensive comments made by Joe Martin",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4f4fcd48ac",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ryan Phillippe Shares RARE Look at 15-Year-Old Daughter Kai Knapp",
+      "hookHeadline": "RYAN PHILLIPPE SHARES RARE PHOTO OF 15-YEAR-OLD DAUGHTER KAI",
+      "viralTitle": "Ryan Phillippe Shares Rare Photo of Daughter Kai! #shorts",
+      "summary": "Actor Ryan Phillippe shared a rare Instagram photo of his 15-year-old daughter Kai Knapp during a nail salon outing.",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZuRQ6OT2kxQ",
+      "videoRefUrl": "https://www.youtube.com/watch?v=ZuRQ6OT2kxQ",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-08T15:00:16+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:38:28.691Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/ZuRQ6OT2kxQ/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Ryan Phillippe",
+          "canonicalTitle": "Ryan Phillippe",
+          "role": "American actor (born 1974)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "RARE Look",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Rare_look_of_Qutub_Minar.jpg/1280px-Rare_look_of_Qutub_Minar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#RyanPhillippe",
+        "#KaiKnapp",
+        "#EntertainmentNews",
+        "#CelebrityKids",
+        "#Instagram",
+        "#DailyNews",
+        "#PopCulture",
+        "#CelebNews",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Ryan Phillippe",
+        "RARE Look",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "RyanPhillippe",
+        "RARELook",
+        "Shares",
+        "Look",
+        "KaiKnapp",
+        "EntertainmentNews",
+        "CelebrityKids"
+      ],
+      "youtubeDescription": "Ryan Phillippe Shares RARE Look at 15-Year-Old Daughter Kai Knapp\nActor Ryan Phillippe shared a rare Instagram photo of his 15-year-old daughter Kai Knapp during a nail salon outing.\nReported via Entertainment Tonight.\nFollow @qabid1 for fast daily world news.\n#RyanPhillippe #KaiKnapp #EntertainmentNews #CelebrityKids #Instagram #DailyNews #PopCulture #CelebNews #QAB #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Ryan Phillippe actor dad life",
+        "Ryan Phillippe Instagram post nail salon",
+        "Ryan Phillippe daughter Kai Knapp",
+        "Ryan Phillippe interview speech news",
+        "Ryan Phillippe Shares RARE Look news clip",
+        "RARE Look news interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Actor Ryan Phillippe just gave fans an ultra-rare look at his fifteen-year-old daughter Kai Knapp.",
+          "layout": "full",
+          "videoQuery": "Ryan Phillippe actor dad life",
+          "speakerName": "QAB News Host",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Ryan Phillippe",
+              "role": "American actor (born 1974)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Display headline text on screen alongside a graphic of actor Ryan Phillippe.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The actor posted a dad-life moment on Instagram featuring Kai and a friend during a nail salon outing.",
+          "layout": "full",
+          "videoQuery": "Ryan Phillippe Instagram post nail salon",
+          "speakerName": "QAB News Host",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Ryan Phillippe",
+              "role": "American actor (born 1974)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Show the referenced social media post context featuring the nail salon outing.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Phillippe also shares older children Ava and Deacon with his previous partner.",
+          "layout": "full",
+          "videoQuery": "Ryan Phillippe daughter Kai Knapp",
+          "speakerName": "QAB News Host",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Ryan Phillippe",
+              "role": "American actor (born 1974)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Ryan_Phillippe_2011_Shankbone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Show a quick summary graphic detailing Ryan Phillippe's family.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_261a728fd1",
       "category": "entertainment",
       "region": "global",
@@ -3440,6 +3420,136 @@
             }
           ],
           "visualPrompt": "Bold graphic highlighting trending culture stats.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a269370c0e",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
+      "hookHeadline": "DESTIN CONRAD TALKS UP & COMING PODCAST",
+      "viralTitle": "Destin Conrad Breaks Down Love On Digital & Grammy Nom #shorts",
+      "summary": "Destin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
+      "videoRefUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-08T14:00:12+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T15:38:42.732Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/aYHeiXw1G3w/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Love On Digital",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DestinConrad",
+        "#LoveOnDigital",
+        "#Billboard",
+        "#UpAndComing",
+        "#GrammyNominated",
+        "#RAndB",
+        "#NewMusic",
+        "#Podcast",
+        "#Viral",
+        "#MusicNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Love On Digital",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "LoveOnDigital",
+        "DestinConrad",
+        "BreaksDown",
+        "StoriesBehind",
+        "Billboard",
+        "UpAndComing",
+        "GrammyNominated"
+      ],
+      "youtubeDescription": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming\nDestin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.\nReported via Billboard.\nFollow @qabid1 for fast daily world news.\n#DestinConrad #LoveOnDigital #Billboard #UpAndComing #GrammyNominated #RAndB #NewMusic #Podcast #Viral #MusicNews #shorts #viral",
+      "videoQueries": [
+        "Destin Conrad Billboard Up And Coming Podcast interview",
+        "Destin Conrad Grammy nomination interview",
+        "Destin Conrad Love On Digital Roadrunner",
+        "Love On Digital interview speech news",
+        "Destin Conrad Breaks Down the news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Destin Conrad sat down on Billboard's Up And Coming Podcast to break down his genreless sound and building Love On Digital.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Billboard Up And Coming Podcast interview",
+          "speakerName": "Billboard",
+          "speakerRole": "Podcast Host",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad speaking on Billboard podcast set",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The singer talked about why creative freedom matters most, going from Vine beginnings straight to a major Grammy nomination.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Grammy nomination interview",
+          "speakerName": "Destin Conrad",
+          "speakerRole": "Recording Artist",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad portrait shot with podcast microphone",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "He also opened up about his first tour nerves and the real stories behind tracks like Roadrunner and Chi Chi.",
+          "layout": "full",
+          "videoQuery": "Destin Conrad Love On Digital Roadrunner",
+          "speakerName": "Destin Conrad",
+          "speakerRole": "Recording Artist",
+          "subjects": [
+            {
+              "name": "Love On Digital",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Destin Conrad live performance or backstage clip",
           "transition": "none",
           "sfx": "none"
         }
@@ -4169,99 +4279,6 @@
           "sfx": "boom"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6f56b77937",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rangers @ Hurricanes - Preview and Game Thread",
-      "hookHeadline": "RANGERS MEET HURRICANES",
-      "viralTitle": "Rangers Face Hurricanes in Clash #shorts",
-      "summary": "The New York Rangers face off against the Carolina Hurricanes in a high-stakes hockey matchup.",
-      "sourceName": "Canes Country",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcDlzNERvbV9wdlV3eUgwS1Q1Z1VVbkZFNGhDaTBmSWVKMHlldkpmMFl3VmlVUUh0ZHNISHh1bmdOX3ZERHltY2dvRDA2QUVtVW5MNVVqUzYwMnJLTkp2WTNIZ0MwTW1kd2FDU2M0eUxhQVNSd1l2QWpWVEYxVUw2MmFka0NqOE5xcGw0a29R?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 08 Dec 2026 15:19:32 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Rangers",
-      "createdAt": "2026-12-08T15:28:35.254Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Rangers",
-        "#Hurricanes",
-        "#NHL",
-        "#Hockey",
-        "#NewYorkRangers",
-        "#CarolinaHurricanes",
-        "#SportsNews",
-        "#GamePreview",
-        "#LiveSports",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Rangers",
-        "Hurricanes",
-        "Preview",
-        "GameThread",
-        "NHL",
-        "Hockey",
-        "NewYorkRangers",
-        "CarolinaHurricanes"
-      ],
-      "youtubeDescription": "Rangers @ Hurricanes - Preview and Game Thread\nThe New York Rangers face off against the Carolina Hurricanes in a high-stakes hockey matchup.\nReported via Canes Country.\nFollow @qabid1 for fast daily world news.\n#Rangers #Hurricanes #NHL #Hockey #NewYorkRangers #CarolinaHurricanes #SportsNews #GamePreview #LiveSports #QAB #shorts #viral",
-      "videoQueries": [
-        "New York Rangers hockey team game",
-        "Carolina Hurricanes hockey team game",
-        "NHL hockey preview matchup",
-        "Rangers Hurricanes Preview and Game news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The New York Rangers battle the Carolina Hurricanes in a massive hockey showdown tonight.",
-          "layout": "full",
-          "videoQuery": "New York Rangers hockey team game",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [],
-          "visualPrompt": "Display team logos and game preview graphic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Canes Country provides complete coverage and live updates throughout the entire game thread.",
-          "layout": "full",
-          "videoQuery": "Carolina Hurricanes hockey team game",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [],
-          "visualPrompt": "Show live game thread feed and hockey action footage.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     }
