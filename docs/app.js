@@ -767,9 +767,9 @@ function renderConnectionState() {
     btn.textContent = "Unlock";
   }
   const heroWrap = document.getElementById("homeHeroWrap");
+  if (heroWrap) heroWrap.classList.remove("hidden");
   const cmdCenter = document.getElementById("homeCommandCenter");
-  if (heroWrap && cmdCenter) {
-    heroWrap.classList.toggle("hidden", Boolean(state.authenticated));
+  if (cmdCenter) {
     cmdCenter.classList.toggle("hidden", !state.authenticated);
   }
 }
@@ -822,9 +822,9 @@ function countTodayNewsUploadsClient() {
 
 function renderHomeStats() {
   const heroWrap = document.getElementById("homeHeroWrap");
+  if (heroWrap) heroWrap.classList.remove("hidden");
   const cmdCenter = document.getElementById("homeCommandCenter");
-  if (heroWrap && cmdCenter) {
-    heroWrap.classList.toggle("hidden", Boolean(state.authenticated));
+  if (cmdCenter) {
     cmdCenter.classList.toggle("hidden", !state.authenticated);
   }
 
