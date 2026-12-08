@@ -1,6 +1,136 @@
 {
-  "updatedAt": "2026-12-08T10:12:57.788Z",
+  "updatedAt": "2026-12-08T10:13:11.531Z",
   "stories": [
+    {
+      "id": "wn_d699cebf4a",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
+      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
+      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
+      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
+      "sourceName": "Deadline",
+      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
+      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:17:42.164Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
+      "subjects": [
+        {
+          "name": "Michelle Randolph",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Winter Games",
+          "canonicalTitle": "Winter Olympic Games",
+          "role": "Major international multi-sport event",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ZacEfron",
+        "#MichelleRandolph",
+        "#WinterGames",
+        "#Netflix",
+        "#RomCom",
+        "#MovieNews",
+        "#Deadline",
+        "#Entertainment",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "ZacEfron",
+        "MichelleRandolph",
+        "WinterGames",
+        "Netflix",
+        "RomCom",
+        "MovieNews",
+        "Deadline",
+        "Entertainment",
+        "QAB",
+        "shorts",
+        "viral",
+        "trending"
+      ],
+      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\n\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\n\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Zac Efron Winter Games Netflix announcement",
+        "Netflix Olympic rom-com movie",
+        "Michelle Randolph Landman interview",
+        "Michelle Randolph interview speech news",
+        "Zac Efron And Landman Michelle news clip",
+        "Winter Games news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
+          "layout": "full",
+          "videoQuery": "Zac Efron Winter Games Netflix announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
+          "layout": "full",
+          "videoQuery": "Netflix Olympic rom-com movie",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Winter Games",
+              "role": "Major international multi-sport event",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
+          "layout": "full",
+          "videoQuery": "Michelle Randolph Landman interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T10:13:10.027Z"
+    },
     {
       "id": "wn_d24f24c2ea",
       "category": "world",
@@ -520,139 +650,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d699cebf4a",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
-      "hookHeadline": "ZAC EFRON AND MICHELLE RANDOLPH CAST IN NETFLIX ROM-COM",
-      "viralTitle": "Zac Efron & Michelle Randolph Team Up For Netflix Rom-Com #shorts",
-      "summary": "Zac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.",
-      "sourceName": "Deadline",
-      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
-      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T09:17:42.164Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
-      "subjects": [
-        {
-          "name": "Michelle Randolph",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Winter Games",
-          "canonicalTitle": "Winter Olympic Games",
-          "role": "Major international multi-sport event",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ZacEfron",
-        "#MichelleRandolph",
-        "#WinterGames",
-        "#Netflix",
-        "#RomCom",
-        "#MovieNews",
-        "#Deadline",
-        "#Entertainment",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Michelle Randolph",
-        "Winter Games",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MichelleRandolph",
-        "WinterGames",
-        "Efron",
-        "Landman",
-        "ZacEfron",
-        "Netflix",
-        "RomCom"
-      ],
-      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Michelle Randolph are set to star in the upcoming Netflix Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #WinterGames #Netflix #RomCom #MovieNews #Deadline #Entertainment #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Zac Efron Winter Games Netflix announcement",
-        "Netflix Olympic rom-com movie",
-        "Michelle Randolph Landman interview",
-        "Michelle Randolph interview speech news",
-        "Zac Efron And Landman Michelle news clip",
-        "Winter Games news interview"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Zac Efron and Michelle Randolph are teaming up to star in a brand new Netflix romantic comedy.",
-          "layout": "full",
-          "videoQuery": "Zac Efron Winter Games Netflix announcement",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Display headline text and promotional photos of Zac Efron and Michelle Randolph side by side.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The upcoming feature film is titled Winter Games and centers around an Olympic multi-sport event theme.",
-          "layout": "full",
-          "videoQuery": "Netflix Olympic rom-com movie",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Winter Games",
-              "role": "Major international multi-sport event",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Show Netflix logo graphic overlay and winter sports themed background imagery.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Deadline confirms the high-profile project brings together the Landman star and the Hollywood actor for Netflix.",
-          "layout": "full",
-          "videoQuery": "Michelle Randolph Landman interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Michelle Randolph",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Display Deadline publication logo alongside headshots of the two lead actors.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
