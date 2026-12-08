@@ -6,12 +6,12 @@
   "runId": 47988936021,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "skipped_no_video",
   "errorSummary": "",
-  "diagnosis": "",
+  "diagnosis": "No verified current video footage found for \"Jane Street Invests an Additional $3 Billion in CoreWeave\". Paste a YouTube clip URL or pick another story with live video coverage.",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-08T15:38:12.789Z"
+  "updatedAt": "2026-12-08T16:00:11.354Z"
 }
