@@ -1,152 +1,22 @@
 {
-  "updatedAt": "2026-12-08T10:40:27.755Z",
+  "updatedAt": "2026-12-08T10:41:38.192Z",
   "stories": [
-    {
-      "id": "wn_4181317fbe",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
-      "hookHeadline": "JUN MAEDA DIES AT 51",
-      "viralTitle": "Anime Legend Jun Maeda Passes Away At 51 #shorts",
-      "summary": "Acclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.",
-      "sourceName": "Indiatimes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUDExQjBfUVBTalJTOW1rb2U2a18wMGZwV1FoNEpEOW9lOXl5QUVZSXF5UTBwM1dRcXhZak1Rc2JfODF3R2t0WmhYdXc4RG8xa09lMTRYZFV5RVY1WWdETFRIeEdCTEZvcVpiWjFocGVONXM1TW9yVWRaRmhSaDFPbTh5MHJLc0lZZ1B5dXUyV1NnY1JYemNSUk9jdU5JMUdNMmJNQkhYeWxtZlQtaFo4TjJxM2YzS01zdWJCZ2JOWjVya0FHMTNLUk9HdTR5cF84SWIybWdXUDBLVHNtODJ4d0RLc3ZHa2hwMWtOTVdyUjB2MFBVSE1TNnUxM3ZnWnl6QmlwRkw3QnhYQdIBjwJBVV95cUxQTEZubEpxZC1mNmxmbzBvX0UwZk5NQ29lOXk4ZFNkd01PcjVXazVSQzlXVTNSS1doNTk5cmsxR1hUZWJUWFlWLUczczR0bGV2Rll4VUl0U2ppNVhTaEo3bFRTWkcyT0NyTmlTTWEwZHFvZFpweXk0WC10R0JuOWctb0NXUFBsMkFTREdxWE9Fa216QnZLNG9LRDhZS2l2YUFOUkNial9kZUlBRkNZd0RySnRGeExrdGV6MjhiUWlWMXpGY3FFUWowU282blpEb1Y0dzJFcWJPdjhBZWxNRURRME1wS0w0bHE5d2p4bWhMY1dPS0xhWGMtTXo4cmZtZHdtWGtjMV9zZHhBbHh2cG5j?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:15:05 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T10:39:50.259Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Jun Maeda",
-          "canonicalTitle": "Jun Maeda",
-          "role": "Japanese screenwriter, lyricist, and composer ",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JunMaeda",
-        "#Clannad",
-        "#Anime",
-        "#RIP",
-        "#Key",
-        "#VisualNovel",
-        "#Legend",
-        "#BreakingNews",
-        "#JapaneseCulture",
-        "#Otaku",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Jun Maeda",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "JunMaeda",
-        "Maeda",
-        "Creator",
-        "Clannad",
-        "Anime",
-        "RIP",
-        "Key"
-      ],
-      "youtubeDescription": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51\nAcclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.\nReported via Indiatimes.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Anime #RIP #Key #VisualNovel #Legend #BreakingNews #JapaneseCulture #Otaku #shorts #viral",
-      "videoQueries": [
-        "Jun Maeda Key Studio interview",
-        "Jun Maeda Clannad visual novel",
-        "Jun Maeda creative work legacy",
-        "Jun Maeda obituary tribute",
-        "Jun Maeda interview speech news",
-        "Who was Jun Maeda Creator news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Legendary Japanese screenwriter and composer Jun Maeda has passed away at the age of 51.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda Key Studio interview",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up archival footage of Jun Maeda smiling in a studio setting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Maeda gained global recognition as the mastermind behind the iconic visual novel series Clannad.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda Clannad visual novel",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of iconic scenes from the Clannad visual novel and anime adaptation.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The influential creator had previously made the difficult decision to refuse active pharyngeal cancer treatment.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda creative work legacy",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Respectful black and white portrait of Jun Maeda with text overlay detailing his career.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
     {
       "id": "wn_fc210ccae1",
       "category": "sports",
       "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime",
-      "hookHeadline": "NFL INSIDER ACCUSES COWBOYS OF WASTING DAK PRESCOTT’S PRIME",
-      "viralTitle": "Cowboys accused of wasting Dak Prescott’s prime! #shorts",
-      "summary": "An NFL insider has sharply criticized the Dallas Cowboys for wasting the prime years of quarterback Dak Prescott.",
+      "hookHeadline": "NFL INSIDER ACCUSES COWBOYS OF WASTING DAK PRESCOTT'S PRIME",
+      "viralTitle": "Cowboys Wasting Dak Prescott's Prime? NFL Insider Spills! #shorts",
+      "summary": "An NFL Insider has accused the Dallas Cowboys of wasting the prime of quarterback Dak Prescott.",
       "sourceName": "Yahoo Sports",
       "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTHNoVktkWUpaNV96dzlCc01JYU9jaWNrYkNPeGNCLWpoX0hrZWlwdzZ0bGhOUmVEaElQZElJdHI1TW1XQmE3d0VFelZuX3d4OFB5bGk1UndrUjlDXzlOTXM3enpLT2hCWUlPX1JaNVFrRld5YzV4WEswZFpmb0ZHTHd4S1NtZ0ZGakQyd1JPMDlIUQ?oc=5",
       "pubDate": "Tue, 08 Dec 2026 07:01:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-08T10:39:58.035Z",
+      "createdAt": "2026-12-08T10:41:02.822Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Chris_Mortensen.jpg/1280px-Chris_Mortensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
@@ -162,18 +32,18 @@
         }
       ],
       "hashtags": [
-        "#NFL",
-        "#Cowboys",
-        "#DakPrescott",
-        "#DallasCowboys",
-        "#Football",
-        "#SNF",
-        "#SportsNews",
-        "#QAB",
         "#shorts",
+        "#DallasCowboys",
+        "#DakPrescott",
+        "#NFL",
+        "#NFLNews",
+        "#Cowboys",
+        "#SportsNews",
+        "#Football",
         "#viral",
         "#trending",
-        "#sportsnews"
+        "#sportsnews",
+        "#highlights"
       ],
       "youtubeTags": [
         "shorts",
@@ -194,26 +64,26 @@
         "DakPrescott",
         "Insider",
         "Cowboys",
-        "NFL",
-        "DallasCowboys"
+        "DallasCowboys",
+        "NFL"
       ],
-      "youtubeDescription": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime\nAn NFL insider has sharply criticized the Dallas Cowboys for wasting the prime years of quarterback Dak Prescott.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#NFL #Cowboys #DakPrescott #DallasCowboys #Football #SNF #SportsNews #QAB #shorts #viral #trending #sportsnews",
+      "youtubeDescription": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime\nAn NFL Insider has accused the Dallas Cowboys of wasting the prime of quarterback Dak Prescott.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#shorts #DallasCowboys #DakPrescott #NFL #NFLNews #Cowboys #SportsNews #Football #viral #trending #sportsnews #highlights",
       "videoQueries": [
-        "NFL Insider Dak Prescott prime Cowboys",
-        "Dak Prescott Dallas Cowboys interview",
-        "Dak Prescott football game action",
-        "NFL analyst sports news report",
+        "NFL Insider Dallas Cowboys interview",
+        "Dak Prescott football training interview",
+        "NFL football stadium broadcast",
         "NFL Insider interview speech news",
-        "NFL Insider accuses Cowboys wasting news clip"
+        "NFL Insider accuses Cowboys wasting news clip",
+        "Dak Prescott news interview"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "An NFL insider has publicly accused the Dallas Cowboys of wasting Dak Prescott’s prime.",
+          "id": "1",
+          "text": "An NFL insider accuses the Dallas Cowboys of wasting quarterback Dak Prescott's prime years.",
           "layout": "full",
-          "videoQuery": "NFL Insider Dak Prescott prime Cowboys",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "NFL Insider Dallas Cowboys interview",
+          "speakerName": "NFL Insider",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
               "name": "NFL Insider",
@@ -226,17 +96,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dak_Prescott_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dramatic graphic of Dak Prescott in Cowboys uniform with headline text overlay.",
+          "visualPrompt": "Bold text overlay of the NFL Insider's accusation against the Dallas Cowboys.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "The explosive claim puts massive pressure on the franchise surrounding the star quarterback's career.",
+          "id": "2",
+          "text": "The sharp criticism targets the franchise for failing to maximize the American football player's peak performance.",
           "layout": "full",
-          "videoQuery": "Dak Prescott Dallas Cowboys interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Dak Prescott football training interview",
+          "speakerName": "NFL Insider",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
               "name": "Dak Prescott",
@@ -244,7 +114,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dak_Prescott_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close-up footage of Dak Prescott on the sidelines during a game.",
+          "visualPrompt": "Action footage of Dak Prescott on the football field during practice.",
           "transition": "none",
           "sfx": "none"
         }
@@ -259,16 +129,16 @@
       "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
-      "hookHeadline": "TRUMP MISNAMES PAUL ANKA SONG AT MEDAL CEREMONY",
-      "viralTitle": "Trump Botches Paul Anka Song at Medal Ceremony! #shorts",
-      "summary": "Donald Trump mistakenly named a Paul Anka song during a medal ceremony.",
+      "hookHeadline": "TRUMP MISLABELS ICONIC PAUL ANKA HIT DURING WHITE HOUSE MEDA",
+      "viralTitle": "Trump's Awkward Paul Anka Music Blunder at Medal Ceremony #shorts",
+      "summary": "Donald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.",
       "sourceName": "Wisevoter",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONnF5Qm9QQ1ZVMGdjNV9SS242VHh5clE2VkVEWjFfOTFBRXVPbmJDd2Y3SDBuU2VXVHBoOFBYV191SXE1dV9CZzZWejBpMjBZeVlHdERPWE4zNVg1YkM0aE5jb3ZDTVp6UHlFZHhNU1pkOXpTbHhDQ0czLTNJU2hNNXgtc0dma2RiQWc?oc=5",
       "pubDate": "Mon, 07 Dec 2026 23:27:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:40:00.732Z",
+      "createdAt": "2026-12-08T10:41:06.240Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
@@ -278,18 +148,18 @@
         }
       ],
       "hashtags": [
+        "#Trump",
+        "#PaulAnka",
+        "#WhiteHouse",
+        "#MusicNews",
+        "#MedalCeremony",
+        "#ViralMoments",
+        "#Politics",
+        "#PopCulture",
+        "#Oops",
+        "#QAB",
         "#shorts",
-        "#trump",
-        "#paulanka",
-        "#music",
-        "#news",
-        "#politics",
-        "#viral",
-        "#entertainment",
-        "#trending",
-        "#update",
-        "#celebritynews",
-        "#popculture"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -308,27 +178,28 @@
         "TrumpMisnames",
         "PaulAnka",
         "Song",
-        "trump",
-        "paulanka",
-        "music",
-        "news"
+        "Trump",
+        "WhiteHouse",
+        "MusicNews",
+        "ViralMoments"
       ],
-      "youtubeDescription": "Trump Misnames Paul Anka Song at Medal Ceremony\nDonald Trump mistakenly named a Paul Anka song during a medal ceremony.\nReported via Wisevoter.\nFollow @qabid1 for fast daily world news.\n#shorts #trump #paulanka #music #news #politics #viral #entertainment #trending #update #celebritynews #popculture",
+      "youtubeDescription": "Trump Misnames Paul Anka Song at Medal Ceremony\nDonald Trump incorrectly identified a Paul Anka song while hosting a medal ceremony at the White House.\nReported via Wisevoter.\nFollow @qabid1 for fast daily world news.\n#Trump #PaulAnka #WhiteHouse #MusicNews #MedalCeremony #ViralMoments #Politics #PopCulture #Oops #QAB #shorts #viral",
       "videoQueries": [
-        "Medal Ceremony event footage",
-        "Donald Trump speaking at podium",
-        "Paul Anka music performance archive",
-        "Medal Ceremony interview speech news",
-        "Trump Misnames Paul Anka Song news clip"
+        "Donald Trump White House medal ceremony",
+        "Paul Anka medal ceremony event",
+        "Wisevoter news report graphics",
+        "Donald Trump White House ceremony",
+        "Paul Anka iconic hits",
+        "Trump medal ceremony music gaffe"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Donald Trump confused a classic Paul Anka song title during a recent medal ceremony.",
+          "id": 1,
+          "text": "Donald Trump misidentified a famous Paul Anka track during a formal medal ceremony at the White House.",
           "layout": "full",
-          "videoQuery": "Medal Ceremony event footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Donald Trump White House medal ceremony",
+          "speakerName": "Donald Trump",
+          "speakerRole": "Former President",
           "subjects": [
             {
               "name": "Medal Ceremony",
@@ -336,17 +207,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Broadcast anchor delivering news update with graphic background.",
+          "visualPrompt": "Archival footage of Donald Trump speaking at a White House podium during a medal ceremony.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The public figure made the notable lyrical blunder while honoring individuals at the formal event.",
+          "id": 2,
+          "text": "The former president mistakenly named the song while honoring the legendary musician in front of attendees.",
           "layout": "full",
-          "videoQuery": "Donald Trump speaking at podium",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Paul Anka medal ceremony event",
+          "speakerName": "Donald Trump",
+          "speakerRole": "Former President",
           "subjects": [
             {
               "name": "Medal Ceremony",
@@ -354,12 +225,30 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Archive footage of Donald Trump speaking at a podium.",
+          "visualPrompt": "Close up shot of Paul Anka at a formal event looking toward the podium.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Wisevoter reports the blunder occurred as the music played throughout the high-profile presidential event.",
+          "layout": "full",
+          "videoQuery": "Wisevoter news report graphics",
+          "speakerName": "Wisevoter",
+          "speakerRole": "Data Researcher",
+          "subjects": [
+            {
+              "name": "Medal Ceremony",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg/1280px-2020-01-18_Medals_Ceremonies_St._Moritz_%282020_Winter_Youth_Olympics%29_by_Sandro_Halank%E2%80%93009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Graphic overlay showing the Wisevoter logo and news headline text on screen.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -369,31 +258,31 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "How a government shutdown could affect holiday travel",
-      "hookHeadline": "GOVERNMENT SHUTDOWN TRAVEL CHAOS",
-      "viralTitle": "Government Shutdown Threatens Holiday Travel Chaos #shorts",
-      "summary": "A potential government shutdown raises serious concerns over how it could affect holiday travel.",
+      "hookHeadline": "GOVERNMENT SHUTDOWN HOLIDAY TRAVEL THREAT",
+      "viralTitle": "Government Shutdown Threatens Holiday Travel Chaos! #shorts",
+      "summary": "A potential government shutdown threatens to disrupt holiday travel for millions of passengers.",
       "sourceName": "Yahoo",
       "sourceUrl": "https://travel.yahoo.com/advice/article/how-a-government-shutdown-could-affect-holiday-travel-033310915.html",
       "pubDate": "Tue, 8 Dec 2026 02:20:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:40:02.626Z",
+      "createdAt": "2026-12-08T10:41:08.368Z",
       "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTJSee8flS143GkTFtRus6bHwrGQNSPBE63F2MBQIsS_e_IUBJLajALb0m5uyI",
       "subjects": [],
       "hashtags": [
         "#GovernmentShutdown",
         "#HolidayTravel",
-        "#TravelChaos",
-        "#News",
-        "#Politics",
-        "#USNews",
-        "#Travel",
+        "#TravelNews",
         "#QAB",
+        "#News",
+        "#TravelChaos",
+        "#Politics",
+        "#BreakingNews",
+        "#AirportSecurity",
+        "#USNews",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -411,193 +300,54 @@
         "news",
         "GovernmentShutdown",
         "HolidayTravel",
-        "TravelChaos",
+        "TravelNews",
+        "QAB",
         "News",
-        "Politics",
-        "USNews",
-        "Travel"
+        "TravelChaos",
+        "Politics"
       ],
-      "youtubeDescription": "How a government shutdown could affect holiday travel\nA potential government shutdown raises serious concerns over how it could affect holiday travel.\nReported via Yahoo.\nFollow @qabid1 for fast daily world news.\n#GovernmentShutdown #HolidayTravel #TravelChaos #News #Politics #USNews #Travel #QAB #shorts #viral #trending #politics",
+      "youtubeDescription": "How a government shutdown could affect holiday travel\nA potential government shutdown threatens to disrupt holiday travel for millions of passengers.\nReported via Yahoo.\nFollow @qabid1 for fast daily world news.\n#GovernmentShutdown #HolidayTravel #TravelNews #QAB #News #TravelChaos #Politics #BreakingNews #AirportSecurity #USNews #shorts #viral",
       "videoQueries": [
-        "Government Shutdown Holiday Travel",
-        "Airport Security Lines Government Shutdown",
-        "Holiday Travel Delays News",
+        "government shutdown holiday travel airport",
+        "federal workers government shutdown news",
+        "holiday travel airport lines security",
+        "government shutdown impact on travel",
         "How government shutdown could affect news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "A potential government shutdown raises major concerns over how operations could affect holiday travel.",
+          "text": "A looming government shutdown threatens to severely disrupt holiday travel plans for millions nationwide.",
           "layout": "full",
-          "videoQuery": "Government Shutdown Holiday Travel",
+          "videoQuery": "government shutdown holiday travel airport",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
-          "visualPrompt": "A busy airport terminal with travelers waiting.",
+          "visualPrompt": "Busy airport terminal with travelers waiting in long lines.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Federal agencies and transportation services face disruptions if funding negotiations stall before the deadline.",
+          "text": "Essential federal employees including TSA agents and air traffic controllers could work without immediate pay.",
           "layout": "full",
-          "videoQuery": "Airport Security Lines Government Shutdown",
+          "videoQuery": "federal workers government shutdown news",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
-          "visualPrompt": "Travelers standing in long security lines.",
+          "visualPrompt": "TSA security checkpoint at a major commercial airport.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": "beat-3",
-          "text": "Passengers are advised to monitor updates closely as officials prepare for potential impacts on transit.",
+          "text": "Past funding standoffs have triggered massive security delays and staff shortages across major US airports.",
           "layout": "full",
-          "videoQuery": "Holiday Travel Delays News",
+          "videoQuery": "holiday travel airport lines security",
           "speakerName": "News Anchor",
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
-          "visualPrompt": "Flight departure board showing delays.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0efd344e73",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live",
-      "hookHeadline": "NINTENDO MUSIC 2026 YEAR IN REVIEW IS LIVE",
-      "viralTitle": "Nintendo Music Drops Personalised 2026 Year In Review! #shorts",
-      "summary": "Nintendo Music has launched its personalised 2026 Year In Review feature for users.",
-      "sourceName": "Nintendo Life",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUXdEVHlmeXlNSDNPMEpBZWtOMXNvdVBZOEc2dllIZVlCWThuV0tJdmNuQW5TU1NMMjhUOGlBY3ZLMXBhVmp6NWg2azhEeEJ5QlVMRldiZUJPTDE0Z2JkTUZQbWo2YkVJcnhnNW1lN190TG9YVlNLcXBkbE5KX2ZuV3NXWTFwSlpUWC1mYm9FMUFScnNwRHlHQ1RsZzBJZWdTRTNGSg?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 01:30:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:40:11.889Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Nintendo Music",
-          "canonicalTitle": "Nintendo Music",
-          "role": "Music streaming service",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Year In Review",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Nintendo",
-        "#NintendoMusic",
-        "#YearInReview",
-        "#GamingNews",
-        "#TechNews",
-        "#VideoGames",
-        "#Streaming",
-        "#QAB",
-        "#NewsShorts",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Nintendo Music",
-        "Year In Review",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "NintendoMusic",
-        "YearInReview",
-        "Personalised",
-        "Year",
-        "Nintendo",
-        "GamingNews"
-      ],
-      "youtubeDescription": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live\nNintendo Music has launched its personalised 2026 Year In Review feature for users.\nReported via Nintendo Life.\nFollow @qabid1 for fast daily world news.\n#Nintendo #NintendoMusic #YearInReview #GamingNews #TechNews #VideoGames #Streaming #QAB #NewsShorts #shorts #viral #trending",
-      "videoQueries": [
-        "Nintendo Music Year In Review announcement",
-        "Nintendo Music streaming service screen",
-        "Nintendo Music app interface",
-        "Nintendo Music Year In Review 2026",
-        "Nintendo Music interview speech news",
-        "Nintendo Music Personalised 2026 Year news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Nintendo Music has officially launched its highly anticipated personalised 2026 Year In Review.",
-          "layout": "full",
-          "videoQuery": "Nintendo Music Year In Review announcement",
-          "speakerName": "QAB News",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Nintendo Music",
-              "role": "Music streaming service",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold graphic showing Nintendo Music Year In Review",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The new streaming service feature lets users track and review their most played tracks.",
-          "layout": "full",
-          "videoQuery": "Nintendo Music streaming service screen",
-          "speakerName": "QAB News",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Nintendo Music",
-              "role": "Music streaming service",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of mobile phone showing music streaming app",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The 2026 Year In Review update is live right now across the platform.",
-          "layout": "full",
-          "videoQuery": "Nintendo Music app interface",
-          "speakerName": "QAB News",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Nintendo Music",
-              "role": "Music streaming service",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Year In Review",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "User tapping on the Year In Review feature on screen",
+          "visualPrompt": "Crowded departure board showing flight delays.",
           "transition": "none",
           "sfx": "none"
         }
@@ -612,16 +362,16 @@
       "region": "global",
       "newsStyle": "genz-culture",
       "headline": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest",
-      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE SITUATION",
+      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE ARREST",
       "viralTitle": "Nick Cannon Speaks on Blueface After Recent Arrest #shorts",
-      "summary": "Nick Cannon describes rapper Blueface and his family as \"beautiful people\" following the rapper's recent domestic violence arrest.",
+      "summary": "Nick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.",
       "sourceName": "Complex",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUXdYY1YxdFZXY01YRkFIUDB6N1VPU0h2SzFxWGVtSGU5NTBsTnVfbG1laDFPWVlZYS1vdmFIdERvYkNVa3VIQVRwS0REYXFvQUljUFgtejI3Qk9CN25rakl2NGVhWW1zRG1pTzZXZjkwX0V1bkZQbG9HS2VHMklQNmRMUzFKeVdiSW95X3dBZ2Z4YzJ3WXln?oc=5",
       "pubDate": "Mon, 07 Dec 2026 21:37:16 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:40:25.911Z",
+      "createdAt": "2026-12-08T10:41:11.712Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -640,11 +390,11 @@
         "#NickCannon",
         "#Blueface",
         "#HipHopNews",
-        "#CelebCulture",
-        "#RapTV",
-        "#DomesticViolence",
-        "#EntertainmentNews",
+        "#CelebrityNews",
+        "#RapCulture",
+        "#MusicIndustry",
         "#BreakingNews",
+        "#EntertainmentUpdate",
         "#shorts",
         "#viral",
         "#trending",
@@ -672,12 +422,12 @@
         "Blueface",
         "HipHopNews"
       ],
-      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\nNick Cannon describes rapper Blueface and his family as \"beautiful people\" following the rapper's recent domestic violence arrest.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#NickCannon #Blueface #HipHopNews #CelebCulture #RapTV #DomesticViolence #EntertainmentNews #BreakingNews #shorts #viral #trending #hiphopnews",
+      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\nNick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#NickCannon #Blueface #HipHopNews #CelebrityNews #RapCulture #MusicIndustry #BreakingNews #EntertainmentUpdate #shorts #viral #trending #hiphopnews",
       "videoQueries": [
-        "Nick Cannon interview regarding Blueface",
-        "Nick Cannon discussing public figures",
+        "Nick Cannon interview about Blueface",
+        "Nick Cannon speaking on celebrity controversies",
         "Blueface domestic violence arrest footage",
-        "Blueface music video highlights",
+        "Blueface family interview clips",
         "Nick Cannon interview speech news",
         "Nick Cannon Calls Blueface and news clip"
       ],
@@ -686,7 +436,7 @@
           "id": 1,
           "text": "Nick Cannon is breaking his silence on Blueface following the rapper’s recent domestic violence arrest.",
           "layout": "full",
-          "videoQuery": "Nick Cannon interview regarding Blueface",
+          "videoQuery": "Nick Cannon interview about Blueface",
           "speakerName": "Nick Cannon",
           "speakerRole": "American Comedian",
           "subjects": [
@@ -696,15 +446,15 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Nick Cannon speaking into a microphone during a sit-down interview.",
+          "visualPrompt": "Fast cuts of Nick Cannon talking to camera with blurred news headlines in background.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "Cannon characterized the rapper and his family as beautiful people despite the serious legal situation.",
+          "text": "The comedian publicly defended the artist and his family, describing them all as 'beautiful people'.",
           "layout": "full",
-          "videoQuery": "Nick Cannon discussing public figures",
+          "videoQuery": "Nick Cannon speaking on celebrity controversies",
           "speakerName": "Nick Cannon",
           "speakerRole": "American Comedian",
           "subjects": [
@@ -714,17 +464,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up of Nick Cannon talking seriously.",
+          "visualPrompt": "Close up of Nick Cannon speaking during an interview segment.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "The comment comes directly in the wake of Blueface being taken into police custody recently.",
+          "text": "The comments come shortly after Blueface faced legal trouble surrounding serious domestic violence allegations.",
           "layout": "full",
           "videoQuery": "Blueface domestic violence arrest footage",
-          "speakerName": "N/A",
-          "speakerRole": "N/A",
+          "speakerName": "Blueface",
+          "speakerRole": "Rapper",
           "subjects": [
             {
               "name": "Nick Cannon",
@@ -732,7 +482,142 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "B-roll of Blueface walking in public.",
+          "visualPrompt": "Dark, moody montage of news report graphics regarding the arrest.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ac6e8056b8",
+      "category": "campus",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans",
+      "hookHeadline": "REP. RO KHANNA ROASTED FOR 'NO CONNECTIONS' CLAIMS",
+      "viralTitle": "Ro Khanna gets grilled over student loan post #shorts",
+      "summary": "California Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.",
+      "sourceName": "The Nerd Stash",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPTVNkNDNPTUdDOHFmamFFZDFWWVpzQ3IxUDZGZkFRN2ROdlJLQlQ5TkMtTDVDTDdIMGs4c2JmZWhYTkRYX1NsU2IxSnc3QTRrelJCVFRaa0EyLWtTckFxNzc3VW5iYndZdFhFdFNXWTQtNTNEMi1TVFNFQUFpaTFySDdaa3FPdjRlWVVPWVhueHpseS1ORGpLN1VSR2x4eHA1azU3YkZaWUJ6OXQwYlpocWhhbzFDN256bDNyUUF6NDc2YnFwUG04SFdpelNvRlZlbXVfVS16cExhaGRhbkJPUEljbmRUM3RuN3pHbTFrMmM2LWlfalBHdER2NFVfcEtMMThMamRrUTYzZ0xNZkVBQ1FITXZXQUU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 18:00:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-08T10:41:35.771Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Must Have Been",
+          "canonicalTitle": "It Must Have Been Love",
+          "role": "1987 single by Roxette",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "California Rep",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#rokhanna",
+        "#politics",
+        "#studentloans",
+        "#congress",
+        "#california",
+        "#viral",
+        "#news",
+        "#genz",
+        "#shorts",
+        "#trending",
+        "#campusnews",
+        "#schoolnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "schools & campus",
+        "daily news",
+        "qab",
+        "Must Have Been",
+        "California Rep",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "MustHaveBeen",
+        "CaliforniaRep",
+        "MustHave",
+        "BeenReal",
+        "rokhanna",
+        "politics"
+      ],
+      "youtubeDescription": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans\nCalifornia Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.\nReported via The Nerd Stash.\nFollow @qabid1 for fast daily world news.\n#rokhanna #politics #studentloans #congress #california #viral #news #genz #shorts #trending #campusnews #schoolnews",
+      "videoQueries": [
+        "Ro Khanna congressional hearing",
+        "Ro Khanna public event",
+        "Ro Khanna student loan comments",
+        "Ro Khanna interview",
+        "Ro Khanna congressional speech",
+        "California politics viral moments"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "California Rep. Ro Khanna is getting cooked online for claiming he grew up with zero connections.",
+          "layout": "full",
+          "videoQuery": "Ro Khanna congressional hearing",
+          "speakerName": "Ro Khanna",
+          "speakerRole": "US Representative",
+          "subjects": [
+            {
+              "name": "Must Have Been",
+              "role": "1987 single by Roxette",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A news style graphic showing Ro Khanna's recent social media post with a 'fact check' style overlay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Critics immediately clapped back, sarcastically noting it must have been tough marrying into a wealthy family.",
+          "layout": "full",
+          "videoQuery": "Ro Khanna public event",
+          "speakerName": "Social Media Critics",
+          "speakerRole": "Online Commentators",
+          "subjects": [
+            {
+              "name": "California Rep",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Quick cuts of Twitter/X replies highlighting the criticism regarding his marriage and personal wealth.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The backlash centered on his claims of struggling with massive student loans despite his current status.",
+          "layout": "full",
+          "videoQuery": "Ro Khanna student loan comments",
+          "speakerName": "Ro Khanna",
+          "speakerRole": "US Representative",
+          "subjects": [
+            {
+              "name": "Must Have Been",
+              "role": "1987 single by Roxette",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Text overlay showing the specific numbers or claims mentioned in his original social media statement.",
           "transition": "none",
           "sfx": "none"
         }
@@ -3544,132 +3429,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_4c13a85af1",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott - Rhyno | MP3 Download",
-      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
-      "viralTitle": "Travis Scott New Leak 'Rhyno' Hits The Internet #shorts",
-      "summary": "American rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:29:11.734Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#travisscott",
-        "#cactusjack",
-        "#utopia",
-        "#hiphopnews",
-        "#rapculture",
-        "#musicnews",
-        "#leaks",
-        "#newmusic",
-        "#viral",
-        "#shorts",
-        "#trending",
-        "#rapnews"
-      ],
-      "youtubeTags": [
-        "travisscott",
-        "cactusjack",
-        "utopia",
-        "hiphopnews",
-        "rapculture",
-        "musicnews",
-        "leaks",
-        "newmusic",
-        "viral",
-        "shorts",
-        "trending",
-        "rapnews"
-      ],
-      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\n\nAmerican rapper Travis Scott's unreleased track titled 'Rhyno' has surfaced online for fans to download.\n\n#travisscott #cactusjack #utopia #hiphopnews #rapculture #musicnews #leaks #newmusic #viral #shorts #trending #rapnews",
-      "videoQueries": [
-        "Travis Scott live performance concert",
-        "Travis Scott studio recording session",
-        "Travis Scott Utopia album clips",
-        "Travis Scott interview speech news",
-        "Travis Scott Rhyno MP3 Download news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott fans are buzzing after a new unreleased track titled 'Rhyno' surfaced online today.",
-          "layout": "full",
-          "videoQuery": "Travis Scott live performance concert",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The track has quickly moved across platforms with MP3 files appearing on various music hubs.",
-          "layout": "full",
-          "videoQuery": "Travis Scott studio recording session",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of a digital music waveform moving on a professional recording studio monitor.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "This drop follows a string of recent activity from the rapper surrounding his Utopia era.",
-          "layout": "full",
-          "videoQuery": "Travis Scott Utopia album clips",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Abstract, high-fashion aesthetic shots of Travis Scott wearing Cactus Jack apparel.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T10:30:21.659Z"
-    },
-    {
       "id": "wn_7f018a8c7c",
       "category": "genz",
       "region": "global",
@@ -4722,18 +4481,401 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_da8928a080",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’",
+      "hookHeadline": "PHIL COLLINS MAKES SHOCKING HEALTH ADMISSION",
+      "viralTitle": "Phil Collins Makes Shocking Health Admission About Past Medical Struggles #shorts",
+      "summary": "English musician Phil Collins made a shocking health admission after medical struggles left him at death's door.",
+      "sourceName": "Page Six",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQV2Z3Z3pwZm5XNnZqeGp4a25zUTdxQUxKaHVVckNMc3RCS1U1d3lHYzFubWotaWZxT1hzUElBaXZ4Z25WN0pZcEZJTnBLc3BKZVVOem81b3NYQVRDMlZBdGcyY2RtVDl6V1Zac0JXT1pVOFRObVQtYnhlLVhPWTJyWU1fVDJhRE94OW93YXgtWE9aSXhjY3NTeDN2U1p0ZURPUmVVQlZNODNsbjdGa3VWM0RzTkZOVHp0ekkyUHFrZmhkMUx6?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:52:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:03:44.890Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Phil Collins",
+          "canonicalTitle": "Phil Collins",
+          "role": "English musician (born 1951)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PhilCollins",
+        "#MusicNews",
+        "#PageSix",
+        "#EntertainmentNews",
+        "#CelebrityNews",
+        "#MusicLegend",
+        "#HealthUpdate",
+        "#BreakingNews",
+        "#QAB",
+        "#PopCulture",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Phil Collins",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PhilCollins",
+        "fyp",
+        "news",
+        "MusicNews",
+        "PageSix",
+        "EntertainmentNews",
+        "CelebrityNews",
+        "MusicLegend"
+      ],
+      "youtubeDescription": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’\nEnglish musician Phil Collins made a shocking health admission after medical struggles left him at death's door.\nReported via Page Six.\nFollow @qabid1 for fast daily world news.\n#PhilCollins #MusicNews #PageSix #EntertainmentNews #CelebrityNews #MusicLegend #HealthUpdate #BreakingNews #QAB #PopCulture #shorts #viral",
+      "videoQueries": [
+        "Phil Collins vintage concert performance",
+        "Phil Collins recent public appearance",
+        "Page Six entertainment news studio",
+        "Phil Collins interview speech news",
+        "Phil Collins makes shocking health news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "English musician Phil Collins made a shocking health admission after severe medical struggles.",
+          "layout": "full",
+          "videoQuery": "Phil Collins vintage concert performance",
+          "speakerName": "Phil Collins",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of Phil Collins performing on stage.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The legendary artist revealed that his declining physical condition left him dangerously close to death.",
+          "layout": "full",
+          "videoQuery": "Phil Collins recent public appearance",
+          "speakerName": "Phil Collins",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Recent media coverage reporting on the musician's health status.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4181317fbe",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
+      "hookHeadline": "JUN MAEDA DIES AT 51",
+      "viralTitle": "Anime Legend Jun Maeda Passes Away At 51 #shorts",
+      "summary": "Acclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.",
+      "sourceName": "Indiatimes",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUDExQjBfUVBTalJTOW1rb2U2a18wMGZwV1FoNEpEOW9lOXl5QUVZSXF5UTBwM1dRcXhZak1Rc2JfODF3R2t0WmhYdXc4RG8xa09lMTRYZFV5RVY1WWdETFRIeEdCTEZvcVpiWjFocGVONXM1TW9yVWRaRmhSaDFPbTh5MHJLc0lZZ1B5dXUyV1NnY1JYemNSUk9jdU5JMUdNMmJNQkhYeWxtZlQtaFo4TjJxM2YzS01zdWJCZ2JOWjVya0FHMTNLUk9HdTR5cF84SWIybWdXUDBLVHNtODJ4d0RLc3ZHa2hwMWtOTVdyUjB2MFBVSE1TNnUxM3ZnWnl6QmlwRkw3QnhYQdIBjwJBVV95cUxQTEZubEpxZC1mNmxmbzBvX0UwZk5NQ29lOXk4ZFNkd01PcjVXazVSQzlXVTNSS1doNTk5cmsxR1hUZWJUWFlWLUczczR0bGV2Rll4VUl0U2ppNVhTaEo3bFRTWkcyT0NyTmlTTWEwZHFvZFpweXk0WC10R0JuOWctb0NXUFBsMkFTREdxWE9Fa216QnZLNG9LRDhZS2l2YUFOUkNial9kZUlBRkNZd0RySnRGeExrdGV6MjhiUWlWMXpGY3FFUWowU282blpEb1Y0dzJFcWJPdjhBZWxNRURRME1wS0w0bHE5d2p4bWhMY1dPS0xhWGMtTXo4cmZtZHdtWGtjMV9zZHhBbHh2cG5j?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:15:05 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T10:39:50.259Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Jun Maeda",
+          "canonicalTitle": "Jun Maeda",
+          "role": "Japanese screenwriter, lyricist, and composer ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JunMaeda",
+        "#Clannad",
+        "#Anime",
+        "#RIP",
+        "#Key",
+        "#VisualNovel",
+        "#Legend",
+        "#BreakingNews",
+        "#JapaneseCulture",
+        "#Otaku",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Jun Maeda",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "JunMaeda",
+        "Maeda",
+        "Creator",
+        "Clannad",
+        "Anime",
+        "RIP",
+        "Key"
+      ],
+      "youtubeDescription": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51\nAcclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.\nReported via Indiatimes.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Anime #RIP #Key #VisualNovel #Legend #BreakingNews #JapaneseCulture #Otaku #shorts #viral",
+      "videoQueries": [
+        "Jun Maeda Key Studio interview",
+        "Jun Maeda Clannad visual novel",
+        "Jun Maeda creative work legacy",
+        "Jun Maeda obituary tribute",
+        "Jun Maeda interview speech news",
+        "Who was Jun Maeda Creator news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Legendary Japanese screenwriter and composer Jun Maeda has passed away at the age of 51.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda Key Studio interview",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up archival footage of Jun Maeda smiling in a studio setting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Maeda gained global recognition as the mastermind behind the iconic visual novel series Clannad.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda Clannad visual novel",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of iconic scenes from the Clannad visual novel and anime adaptation.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The influential creator had previously made the difficult decision to refuse active pharyngeal cancer treatment.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda creative work legacy",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Respectful black and white portrait of Jun Maeda with text overlay detailing his career.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0efd344e73",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live",
+      "hookHeadline": "NINTENDO MUSIC 2026 YEAR IN REVIEW IS LIVE",
+      "viralTitle": "Nintendo Music Drops Personalised 2026 Year In Review! #shorts",
+      "summary": "Nintendo Music has launched its personalised 2026 Year In Review feature for users.",
+      "sourceName": "Nintendo Life",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUXdEVHlmeXlNSDNPMEpBZWtOMXNvdVBZOEc2dllIZVlCWThuV0tJdmNuQW5TU1NMMjhUOGlBY3ZLMXBhVmp6NWg2azhEeEJ5QlVMRldiZUJPTDE0Z2JkTUZQbWo2YkVJcnhnNW1lN190TG9YVlNLcXBkbE5KX2ZuV3NXWTFwSlpUWC1mYm9FMUFScnNwRHlHQ1RsZzBJZWdTRTNGSg?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 01:30:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:40:11.889Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nintendo Music",
+          "canonicalTitle": "Nintendo Music",
+          "role": "Music streaming service",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Year In Review",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Nintendo",
+        "#NintendoMusic",
+        "#YearInReview",
+        "#GamingNews",
+        "#TechNews",
+        "#VideoGames",
+        "#Streaming",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Music",
+        "Year In Review",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoMusic",
+        "YearInReview",
+        "Personalised",
+        "Year",
+        "Nintendo",
+        "GamingNews"
+      ],
+      "youtubeDescription": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live\nNintendo Music has launched its personalised 2026 Year In Review feature for users.\nReported via Nintendo Life.\nFollow @qabid1 for fast daily world news.\n#Nintendo #NintendoMusic #YearInReview #GamingNews #TechNews #VideoGames #Streaming #QAB #NewsShorts #shorts #viral #trending",
+      "videoQueries": [
+        "Nintendo Music Year In Review announcement",
+        "Nintendo Music streaming service screen",
+        "Nintendo Music app interface",
+        "Nintendo Music Year In Review 2026",
+        "Nintendo Music interview speech news",
+        "Nintendo Music Personalised 2026 Year news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nintendo Music has officially launched its highly anticipated personalised 2026 Year In Review.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music Year In Review announcement",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic showing Nintendo Music Year In Review",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The new streaming service feature lets users track and review their most played tracks.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music streaming service screen",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of mobile phone showing music streaming app",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The 2026 Year In Review update is live right now across the platform.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music app interface",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Year In Review",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "User tapping on the Year In Review feature on screen",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_76ba7fbc44",
-      "headline": "AI is changing the labor market — even if it’s not killing jobs",
-      "category": "tech",
+      "id": "wn_4c13a85af1",
+      "headline": "Travis Scott - Rhyno | MP3 Download",
+      "category": "genz",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/nZK9_xzI-rs",
-      "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T10:39:38.238Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/vlzNy58lvM4",
+      "usedSourceVideoIds": [
+        "dm:x9zih7s"
+      ],
+      "finishedAt": "2026-12-08T10:40:57.088Z"
     },
     {
       "id": "wn_bccb211da6",
@@ -5327,6 +5469,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/pBEki7iWdBk",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T10:19:54.025Z"
+    },
+    {
+      "id": "wn_76ba7fbc44",
+      "headline": "AI is changing the labor market — even if it’s not killing jobs",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/nZK9_xzI-rs",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T10:39:38.238Z"
     },
     {
       "id": "wn_e499784964",
