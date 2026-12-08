@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:57:14.894Z",
+  "updatedAt": "2026-12-08T08:59:33.914Z",
   "stories": [
     {
       "id": "wn_f6ccf79cdf",
@@ -142,6 +142,114 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T08:53:01.554Z"
+    },
+    {
+      "id": "wn_1dcd27127b",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing",
+      "hookHeadline": "CRUSADER KINGS 3 DIRECTOR ADMITS UNDISCLOSED AI WRITING",
+      "viralTitle": "Crusader Kings 3 Director Admits Secret AI Use! #shorts",
+      "summary": "The Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMkMtUkNqOVJrQ2tCd01tS19OcXdMZmRtNUdTSTMzLWNVdy0wQnl4OUtNakhtWmc0MDI0Mm1vN0xZQWd0UGhybWlLTFJ3Ym9GQ29HZWhjdU84R25kSm4xVklLWVdXNFlBSmxZUHRtVlNBZUdoN3Zjc0Z1QmFXRlItbXBJQ1ROTFVOMFprME42WTlncUV4SXNqMjRfT29pZHlBVXl2SXhoQjJSbjB4NE41enJQOFg?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:52:54 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:52:04.308Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Crusader Kings",
+          "canonicalTitle": "Crusader Kings",
+          "role": "2004 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CrusaderKings3",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#VideoGames",
+        "#GameDev",
+        "#TechNews",
+        "#AIWriting",
+        "#ParadoxInteractive",
+        "#GamingCommunity",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "CrusaderKings3",
+        "GamingNews",
+        "ArtificialIntelligence",
+        "VideoGames",
+        "GameDev",
+        "TechNews",
+        "AIWriting",
+        "ParadoxInteractive",
+        "GamingCommunity",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing\n\nThe Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.\n\n#CrusaderKings3 #GamingNews #ArtificialIntelligence #VideoGames #GameDev #TechNews #AIWriting #ParadoxInteractive #GamingCommunity #QAB #shorts #viral",
+      "videoQueries": [
+        "Crusader Kings 3 gameplay screen",
+        "Crusader Kings video game interface",
+        "Crusader Kings 3 director statement",
+        "Video game AI writing controversy",
+        "Crusader Kings interview speech news",
+        "Crusader Kings director admits undisclosed news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings 3 gameplay screen",
+          "speakerName": "Crusader Kings",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Crusader Kings 3 game interface on a computer screen.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings video game interface",
+          "speakerName": "Crusader Kings",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Displaying historical strategy video game menus and text dialogue windows.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T08:59:32.753Z"
     },
     {
       "id": "wn_2c16e0e50d",
@@ -1305,118 +1413,6 @@
             }
           ],
           "visualPrompt": "Show a picture of chef Angela Hartnett alongside the Bake Off logo.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1dcd27127b",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing",
-      "hookHeadline": "CRUSADER KINGS 3 DIRECTOR ADMITS UNDISCLOSED AI WRITING",
-      "viralTitle": "Crusader Kings 3 Director Admits Secret AI Use! #shorts",
-      "summary": "The Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.",
-      "sourceName": "Ars Technica",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMkMtUkNqOVJrQ2tCd01tS19OcXdMZmRtNUdTSTMzLWNVdy0wQnl4OUtNakhtWmc0MDI0Mm1vN0xZQWd0UGhybWlLTFJ3Ym9GQ29HZWhjdU84R25kSm4xVklLWVdXNFlBSmxZUHRtVlNBZUdoN3Zjc0Z1QmFXRlItbXBJQ1ROTFVOMFprME42WTlncUV4SXNqMjRfT29pZHlBVXl2SXhoQjJSbjB4NE41enJQOFg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:52:54 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T18:52:04.308Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Crusader Kings",
-          "canonicalTitle": "Crusader Kings",
-          "role": "2004 video game",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CrusaderKings3",
-        "#GamingNews",
-        "#ArtificialIntelligence",
-        "#VideoGames",
-        "#GameDev",
-        "#TechNews",
-        "#AIWriting",
-        "#ParadoxInteractive",
-        "#GamingCommunity",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Crusader Kings",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "CrusaderKings",
-        "fyp",
-        "news",
-        "CrusaderKings3",
-        "GamingNews",
-        "ArtificialIntelligence",
-        "VideoGames"
-      ],
-      "youtubeDescription": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing\nThe Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.\nReported via Ars Technica.\nFollow @qabid1 for fast daily world news.\n#CrusaderKings3 #GamingNews #ArtificialIntelligence #VideoGames #GameDev #TechNews #AIWriting #ParadoxInteractive #GamingCommunity #QAB #shorts #viral",
-      "videoQueries": [
-        "Crusader Kings 3 gameplay screen",
-        "Crusader Kings video game interface",
-        "Crusader Kings 3 director statement",
-        "Video game AI writing controversy",
-        "Crusader Kings interview speech news",
-        "Crusader Kings director admits undisclosed news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
-          "layout": "full",
-          "videoQuery": "Crusader Kings 3 gameplay screen",
-          "speakerName": "Crusader Kings",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crusader Kings",
-              "canonicalTitle": "Crusader Kings",
-              "role": "2004 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of Crusader Kings 3 game interface on a computer screen.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
-          "layout": "full",
-          "videoQuery": "Crusader Kings video game interface",
-          "speakerName": "Crusader Kings",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crusader Kings",
-              "canonicalTitle": "Crusader Kings",
-              "role": "2004 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Displaying historical strategy video game menus and text dialogue windows.",
           "transition": "none",
           "sfx": "none"
         }
