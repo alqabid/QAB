@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:23:21.599Z",
+  "updatedAt": "2026-12-08T10:23:48.548Z",
   "stories": [
     {
       "id": "wn_95e25455cc",
@@ -7,31 +7,30 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles",
-      "hookHeadline": "EARTHQUAKE HITS LOS ANGELES",
-      "viralTitle": "Magnitude 3.7 Earthquake Shakes Los Angeles #shorts",
-      "summary": "A magnitude 3.7 earthquake has struck Los Angeles, according to mapping published by The New York Times.",
+      "hookHeadline": "MAPA: UN TERREMOTO DE MAGNITUD 3,7 SACUDE LOS ÁNGELES",
+      "viralTitle": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles #shorts",
+      "summary": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles",
       "sourceName": "The New York Times",
       "sourceUrl": "https://www.nytimes.com/interactive/2026/12/07/espanol/terremoto-los-angeles.html",
       "pubDate": "Tue, 8 Dec 2026 02:00:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:21:33.501Z",
+      "createdAt": "2026-12-08T10:20:30.610Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQ4rD-4F6emX_7xnJUrN6oxGjLucArYjzs8h2g21nRiyTo-FPHhcH-lVJ94BE",
       "subjects": [],
       "hashtags": [
-        "#LosAngeles",
-        "#Earthquake",
-        "#LAEarthquake",
-        "#California",
-        "#BreakingNews",
-        "#WorldNews",
-        "#SeismicActivity",
-        "#USNews",
-        "#Shorts",
         "#shorts",
         "#viral",
-        "#trending"
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#Mapa",
+        "#fyp",
+        "#news"
       ],
       "youtubeTags": [
         "shorts",
@@ -48,59 +47,27 @@
         "dailynews",
         "Mapa",
         "fyp",
-        "news",
-        "LosAngeles",
-        "Earthquake",
-        "LAEarthquake",
-        "California",
-        "BreakingNews"
+        "news"
       ],
-      "youtubeDescription": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles\nA magnitude 3.7 earthquake has struck Los Angeles, according to mapping published by The New York Times.\nReported via The New York Times.\nFollow @qabid1 for fast daily world news.\n#LosAngeles #Earthquake #LAEarthquake #California #BreakingNews #WorldNews #SeismicActivity #USNews #Shorts #shorts #viral #trending",
+      "youtubeDescription": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Mapa #fyp #news",
       "videoQueries": [
-        "Los Angeles earthquake map report",
-        "Los Angeles seismic shaking map",
-        "Los Angeles tremor tracking update",
         "Mapa terremoto magnitud sacude Los news clip"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "A magnitude 3.7 earthquake has shaken Los Angeles, The New York Times reports.",
+          "id": "beat-1",
+          "text": "Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles.",
           "layout": "full",
-          "videoQuery": "Los Angeles earthquake map report",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB News Presenter",
+          "speakerName": "",
+          "speakerRole": "The New York Times",
           "subjects": [],
-          "visualPrompt": "Fast-paced news broadcast screen displaying breaking news banner with Los Angeles map showing earthquake epicenter",
+          "videoQuery": "mapa terremoto magnitud sacude news footage",
+          "visualPrompt": "News broadcast footage for Mapa: un terremoto de magnitud 3,7 sacude Los Ángeles",
           "transition": "none",
           "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Seismic mapping illustrates the precise reach and impact of the tremor across the metropolis.",
-          "layout": "full",
-          "videoQuery": "Los Angeles seismic shaking map",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB News Presenter",
-          "subjects": [],
-          "visualPrompt": "Close-up animated map of Southern California showing seismic intensity contours and tremor radius",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Recorded tracking data reveals the shockwave patterns as the 3.7 tremor jolted the region.",
-          "layout": "full",
-          "videoQuery": "Los Angeles tremor tracking update",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB News Presenter",
-          "subjects": [],
-          "visualPrompt": "Seismograph digital readout graphics over aerial view of the Los Angeles skyline",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.8-flash",
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -110,16 +77,16 @@
       "region": "us",
       "newsStyle": "tabloid-brief",
       "headline": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks",
-      "hookHeadline": "NFL FANS REACT TO JERRY JONES BEING FRUSTRATED WITH DALLAS’ ",
-      "viralTitle": "NFL Fans Slam Jerry Jones After Dallas Cowboys Loss #shorts",
-      "summary": "NFL fans reacted to Jerry Jones's frustration with the Dallas Cowboys performance against the Seahawks.",
+      "hookHeadline": "NFL FANS REACT TO JERRY JONES",
+      "viralTitle": "Jerry Jones Made Cowboys a National Embarrassment! #shorts",
+      "summary": "NFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.",
       "sourceName": "Yahoo Sports",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTWpwcWZrbDE5a1lVLWExQldfNFhSWm94a2pNR1N2RnNRVkE0UXdMN0plMUNTUThHNWJQaWJzTnByQ3NobjVNQTdDcTVWZFcxdGJCTVJUR1ZCS3B3cS1STXVCQTFYNDRiZGk4bGJPa0xNaXExVWw4UERYRzZxczNFVjluR0UwNmlGWHYwczRGenMzY05Dc1FvRTZ3?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:04:49 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-08T10:21:37.065Z",
+      "createdAt": "2026-12-08T10:20:47.238Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -164,10 +131,10 @@
         "DallasCowboys",
         "NFL"
       ],
-      "youtubeDescription": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks\nNFL fans reacted to Jerry Jones's frustration with the Dallas Cowboys performance against the Seahawks.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#JerryJones #DallasCowboys #NFL #Seahawks #CowboysNation #Football #SportsNews #NFLFans #QAB #shorts #viral #trending",
+      "youtubeDescription": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks\nNFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#JerryJones #DallasCowboys #NFL #Seahawks #CowboysNation #Football #SportsNews #NFLFans #QAB #shorts #viral #trending",
       "videoQueries": [
-        "Jerry Jones Dallas Cowboys Seahawks interview",
-        "NFL fans react Jerry Jones Cowboys",
+        "Jerry Jones Dallas Cowboys game interview",
+        "NFL fans react to Jerry Jones",
         "Dallas Cowboys performance vs Seahawks",
         "National Embarrassment interview speech news",
         "This All His Doing Made news clip"
@@ -175,11 +142,11 @@
       "beats": [
         {
           "id": "1",
-          "text": "NFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys performance against the Seahawks.",
+          "text": "NFL fans reacted after Jerry Jones expressed frustration with Dallas' performance against the Seahawks.",
           "layout": "full",
-          "videoQuery": "Jerry Jones Dallas Cowboys Seahawks interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Jerry Jones Dallas Cowboys game interview",
+          "speakerName": "Jerry Jones",
+          "speakerRole": "Owner",
           "subjects": [
             {
               "name": "National Embarrassment",
@@ -187,17 +154,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Jerry Jones looking frustrated in the press box during a game.",
+          "visualPrompt": "Jerry Jones looking frustrated during the game.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "2",
-          "text": "Outspoken fans declared this is all his doing and made the Cowboys a national embarrassment.",
+          "text": "Fans declared that this is all his doing and made the Cowboys a national embarrassment.",
           "layout": "full",
-          "videoQuery": "NFL fans react Jerry Jones Cowboys",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "NFL fans react to Jerry Jones",
+          "speakerName": "National Embarrassment",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
               "name": "National Embarrassment",
@@ -205,25 +172,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Frustrated Dallas Cowboys fans reacting in the stands.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "The backlash highlights mounting pressure on the front office following the disappointing game against Seattle.",
-          "layout": "full",
-          "videoQuery": "Dallas Cowboys performance vs Seahawks",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dallas Cowboys players on the field during the game against the Seahawks.",
+          "visualPrompt": "Dallas Cowboys fans reacting in the stands.",
           "transition": "none",
           "sfx": "none"
         }
@@ -238,31 +187,31 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27",
-      "hookHeadline": "SPIRIT CIRCLE ANIME REVEALS TRAILER AND 3-HOUR PREMIERE",
-      "viralTitle": "Spirit Circle Anime Drops Huge 3-Hour Premiere Details! #shorts",
-      "summary": "The Spirit Circle anime adaptation has revealed a new trailer, visual, and cast, alongside a massive 3-hour premiere of its first seven episodes on December 27.",
+      "hookHeadline": "SPIRIT CIRCLE ANIME 3-HOUR PREMIERE",
+      "viralTitle": "Spirit Circle Anime Announces Massive 3-Hour Premiere Dec 27 #shorts",
+      "summary": "The upcoming Spirit Circle anime has revealed a new trailer and visual alongside plans for a 3-hour premiere covering seven episodes on December 27.",
       "sourceName": "Anime Corner",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPS1p1Z1VocFUwSTMzc21aYkMxUnZicm8xQzlzdEdmVFZMRDBDSlhfWlhpeUxjMDAyN2h6c3NtbGFTaXFBdGtLZjZCVHF3ZVQ4UlphbldwakVpNUVIODZIUzI3cGo2ZHpFd0JQWUVGUGpoU01kSnFTd2FnYVpsd3BSTFZ4ZUJtcmhENzduelJHdTlyMDVIYVVNZnpRMVJ1bVl5RVY1b1ZvYjZIRnJ6UzBYb0FleUtsSTNRS2ptbW41bGdHQWdFbzVrNjM5bGVBdTlxQmhMVUFWNA?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:44:18 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T10:21:46.781Z",
+      "createdAt": "2026-12-08T10:21:10.557Z",
       "heroImageUrl": "",
       "subjects": [],
       "hashtags": [
         "#SpiritCircle",
-        "#Anime",
         "#AnimeNews",
-        "#NewTrailer",
-        "#AnimeRelease",
-        "#Otaku",
+        "#Anime",
         "#AnimeCommunity",
-        "#December27",
-        "#UpcomingAnime",
+        "#TrailerReveal",
+        "#AnimePremiere",
+        "#WinterAnime",
         "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#celebritynews"
       ],
       "youtubeTags": [
         "shorts",
@@ -280,94 +229,96 @@
         "AnimeReveals",
         "Trailer",
         "Visual",
-        "Anime",
         "AnimeNews",
-        "NewTrailer",
-        "AnimeRelease",
-        "Otaku"
+        "Anime",
+        "AnimeCommunity",
+        "TrailerReveal",
+        "AnimePremiere"
       ],
-      "youtubeDescription": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27\nThe Spirit Circle anime adaptation has revealed a new trailer, visual, and cast, alongside a massive 3-hour premiere of its first seven episodes on December 27.\nReported via Anime Corner.\nFollow @qabid1 for fast daily world news.\n#SpiritCircle #Anime #AnimeNews #NewTrailer #AnimeRelease #Otaku #AnimeCommunity #December27 #UpcomingAnime #QAB #shorts #viral",
+      "youtubeDescription": "Spirit Circle Anime Reveals New Trailer, Visual and Cast, Will Have 3-Hour Premiere of First 7 Episodes on December 27\nThe upcoming Spirit Circle anime has revealed a new trailer and visual alongside plans for a 3-hour premiere covering seven episodes on December 27.\nReported via Anime Corner.\nFollow @qabid1 for fast daily world news.\n#SpiritCircle #AnimeNews #Anime #AnimeCommunity #TrailerReveal #AnimePremiere #WinterAnime #QAB #shorts #viral #trending #celebritynews",
       "videoQueries": [
         "Spirit Circle anime new trailer visual",
-        "Spirit Circle anime 3-hour premiere",
-        "Spirit Circle anime cast December 27",
-        "Spirit Circle Anime Reveals New news clip"
+        "Spirit Circle anime 3 hour premiere",
+        "Spirit Circle anime December 27 release",
+        "Spirit Circle anime trailer",
+        "Spirit Circle anime visual reveal",
+        "Spirit Circle anime premiere"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "The Spirit Circle anime adaptation has officially dropped a brand new trailer, visual, and cast list.",
+          "id": 1,
+          "text": "Upcoming anime Spirit Circle has officially unveiled its new trailer, visual, and voice cast members.",
           "layout": "full",
           "videoQuery": "Spirit Circle anime new trailer visual",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [],
-          "visualPrompt": "Displaying the newly released Spirit Circle anime visual and trailer footage.",
+          "visualPrompt": "High-impact tabloid broadcast screen featuring Spirit Circle key visual and trailer announcement graphics.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Fans can expect a massive three-hour premiere event covering the first seven episodes.",
+          "id": 2,
+          "text": "Production revealed the series will kick off with an unprecedented three-hour premiere broadcast event.",
           "layout": "full",
-          "videoQuery": "Spirit Circle anime 3-hour premiere",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Spirit Circle anime 3 hour premiere",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [],
-          "visualPrompt": "Graphic showing a 3-hour premiere event countdown.",
+          "visualPrompt": "Bold news graphic displaying three-hour special premiere event text on screen.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "This massive broadcast is scheduled to officially air on December twenty seventh.",
+          "id": 3,
+          "text": "This massive marathon broadcast will air the first seven episodes back-to-back on December twenty-seventh.",
           "layout": "full",
-          "videoQuery": "Spirit Circle anime cast December 27",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Spirit Circle anime December 27 release",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [],
-          "visualPrompt": "Calendar graphic highlighting the December 27 release date.",
+          "visualPrompt": "News graphic highlighting December 27 release date and seven episode premiere count.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_2156c537b3",
+      "id": "wn_82934e3e32",
       "category": "politics",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions",
-      "hookHeadline": "SELANGOR BUSINESS SUMMIT HITS RM9.96 BILLION",
-      "viralTitle": "Selangor Business Summit Hits RM9.96B Deals #shorts",
-      "summary": "The Selangor International Business Summit 2026 has generated RM9.96 billion in potential transactions.",
-      "sourceName": "The Edge Malaysia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BWFlIVlpLTVduSGhpMjZLQkJjS0xJZzl6cEl1RU1lVHpfTnJSVmV3R1NBWmJlYkM1WV9kR0JoMjF4aEtRN0Z4TFktYWxKVndI?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:02:26 GMT",
+      "headline": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports",
+      "hookHeadline": "ASIA'S PREMIER NEWS AGENCY DRIVES COVERAGE ACROSS POLITICS, ",
+      "viralTitle": "Asia's Premier News Agency Leads Political And Business Coverage #shorts",
+      "summary": "Asia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.",
+      "sourceName": "ANI News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOLWp3aVVUYjUwdlRGSUp2Szl6cFhpQmVmMVVLN0t6RV9jV1hsSHdkZGVjWEdjQnRvS3Ewb3ZsVDYtRDJidkZpZmNyX0VnOXBBQlZpT3paQ3E2cGdvNGhjQjNaVzRRS2ZDV1FTSDNhSWNIR2dIX3hXNXBWVXRJZks3YzQ2MWdabTZxOWJ4NnJCQndvMzRhOFJpSy14cTdSVEM5T3RXMUZOTmF5d2xlSF9wWXZsS0JvTEdROHBnNTFvME50TjlWeXhCYkdRVENsbWFsLWc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:41:55 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:23:09.608Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "createdAt": "2026-12-08T10:23:31.845Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Selangor International Business",
+          "name": "Premier News Agency",
           "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#Selangor",
-        "#Malaysia",
+        "#ANINews",
+        "#AsiaNews",
+        "#IndiaNews",
+        "#PoliticsNews",
         "#BusinessNews",
-        "#Economy",
-        "#SelangorSummit",
-        "#Trade",
-        "#Finance",
-        "#AsiaBusiness",
+        "#Bollywood",
+        "#SportsNews",
+        "#WorldNews",
         "#shorts",
         "#viral",
         "#trending",
@@ -381,86 +332,86 @@
         "politics",
         "daily news",
         "qab",
-        "Selangor International Business",
+        "Premier News Agency",
         "worldpolitics",
         "breakingnews",
         "government",
         "headlines",
-        "SelangorInternational",
-        "BusinessSummit",
-        "fyp",
-        "news",
-        "Selangor",
-        "Malaysia",
-        "BusinessNews",
-        "Economy"
+        "PremierNewsAgency",
+        "Asia",
+        "PremierNews",
+        "Agency",
+        "ANINews",
+        "AsiaNews",
+        "IndiaNews",
+        "PoliticsNews"
       ],
-      "youtubeDescription": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions\nThe Selangor International Business Summit 2026 has generated RM9.96 billion in potential transactions.\nReported via The Edge Malaysia.\nFollow @qabid1 for fast daily world news.\n#Selangor #Malaysia #BusinessNews #Economy #SelangorSummit #Trade #Finance #AsiaBusiness #shorts #viral #trending #politics",
+      "youtubeDescription": "Asia's Premier News Agency - India News, Business & Political, National & International, Bollywood, Sports\nAsia's Premier News Agency delivers comprehensive news coverage across Indian politics, business, international affairs, Bollywood, and sports.\nReported via ANI News.\nFollow @qabid1 for fast daily world news.\n#ANINews #AsiaNews #IndiaNews #PoliticsNews #BusinessNews #Bollywood #SportsNews #WorldNews #shorts #viral #trending #politics",
       "videoQueries": [
-        "Selangor International Business Summit 2026 conference",
-        "Selangor International Business trade convention floor",
-        "Selangor International Business summit press briefing",
-        "Selangor International Business Summit 2026 event",
-        "Selangor International Business trade conference",
-        "Malaysia trade summit RM9.96b"
+        "Premier News Agency Indian political broadcast",
+        "Premier News Agency international news report",
+        "Premier News Agency sports coverage press",
+        "Premier News Agency headquarters studio",
+        "Premier News Agency press conference",
+        "Premier News Agency political reporting"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "The Selangor International Business Summit 2026 has recorded nine point nine six billion ringgit in potential transactions.",
+          "text": "Asia's Premier News Agency delivers extensive coverage across Indian political, business, and national news headlines.",
           "layout": "full",
-          "videoQuery": "Selangor International Business Summit 2026 conference",
+          "videoQuery": "Premier News Agency Indian political broadcast",
           "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Selangor International Business",
+              "name": "Premier News Agency",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Broadcast news graphic displaying Selangor International Business Summit bold header with vibrant trade convention footage.",
+          "visualPrompt": "Fast-paced broadcast studio showing news anchors presenting political and business news graphics on screen.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "Official figures confirm the multi-billion ringgit sum represents potential business agreements negotiated across the summit.",
+          "text": "The network expands its reporting to cover critical international affairs alongside key Bollywood entertainment developments.",
           "layout": "full",
-          "videoQuery": "Selangor International Business trade convention floor",
+          "videoQuery": "Premier News Agency international news report",
           "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Selangor International Business",
+              "name": "Premier News Agency",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Split-screen displaying high-impact news graphic alongside footage of busy international business trade hall.",
+          "visualPrompt": "Dynamic newsroom control screens showing international summits and entertainment news headlines.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Reporting from The Edge Malaysia underscores this massive outcome as a primary highlight for the global event.",
+          "text": "Premier News Agency secures its standing as Asia's leading news network across major sports and politics.",
           "layout": "full",
-          "videoQuery": "Selangor International Business summit press briefing",
+          "videoQuery": "Premier News Agency sports coverage press",
           "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Selangor International Business",
+              "name": "Premier News Agency",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Print_%26_Broadcast_News_Agency.png/1280px-Print_%26_Broadcast_News_Agency.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Close-up broadcast visual displaying official economic report headers highlighting the transaction results.",
+          "visualPrompt": "High-energy news studio backdrop showing multi-screen feeds of sports coverage and live political updates.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.6-flash",
+      "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -471,15 +422,15 @@
       "newsStyle": "tabloid-brief",
       "headline": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay",
       "hookHeadline": "ANANTA REVEALS ENORMOUS OPEN WORLD IN 8 MINUTES OF PS5 GAMEP",
-      "viralTitle": "Ananta Drops 8 Minutes of Massive PS5 Gameplay! #shorts",
-      "summary": "Developer Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.",
+      "viralTitle": "Ananta Reveals Massive Open World in 8 Minutes of PS5 Gameplay! #shorts",
+      "summary": "Developer Ananta has showcased an enormous open world in eight minutes of new PS5 gameplay footage following GTA 6.",
       "sourceName": "Push Square",
       "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUnI0U256ekNtYl9wemhCV0xPYTlvNGkxelYzMzNBYjBzdjQ0dmJSUEc0N3NoQ3k4RmdzbEVYZWw2Z2g2LTdybEZTb19HbVhiT05nMDN5RUMyU1oxOWNpVW1WTGdMYjlTdjA0SGVGc3JXTHdNaTBWeVc3ZEg0SWE0WnMzUkprZExEMUJyMWxvZDlaaUhvMzFOVFNIeEhXNFYyZTIxemNfVzh5TFhtMkpPS1AxN29XQQ?oc=5",
       "pubDate": "Tue, 08 Dec 2026 02:00:00 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:23:16.275Z",
+      "createdAt": "2026-12-08T10:23:40.214Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -492,16 +443,16 @@
       "hashtags": [
         "#Ananta",
         "#PS5",
-        "#PlayStation5",
-        "#Gaming",
         "#OpenWorld",
-        "#VideoGames",
+        "#Gaming",
         "#PlayStation",
-        "#PS5Gameplay",
+        "#PlayStation5",
+        "#VideoGames",
         "#TechNews",
         "#GamingNews",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -523,25 +474,24 @@
         "EnormousOpen",
         "Ananta",
         "PS5",
-        "PlayStation5"
+        "Gaming"
       ],
-      "youtubeDescription": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay\nDeveloper Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.\nReported via Push Square.\nFollow @qabid1 for fast daily world news.\n#Ananta #PS5 #PlayStation5 #Gaming #OpenWorld #VideoGames #PlayStation #PS5Gameplay #TechNews #GamingNews #shorts #viral",
+      "youtubeDescription": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay\nDeveloper Ananta has showcased an enormous open world in eight minutes of new PS5 gameplay footage following GTA 6.\nReported via Push Square.\nFollow @qabid1 for fast daily world news.\n#Ananta #PS5 #OpenWorld #Gaming #PlayStation #PlayStation5 #VideoGames #TechNews #GamingNews #shorts #viral #trending",
       "videoQueries": [
         "Open World Ananta PS5 gameplay",
-        "Open World PlayStation 5 footage",
-        "Ananta PS5 open world trailer",
-        "Open World gameplay reveal video",
-        "Ananta PlayStation 5 footage",
-        "Open World interview speech news"
+        "Ananta PS5 gameplay footage",
+        "Open World gaming news",
+        "Open World interview speech news",
+        "After GTA Ananta Reveals Enormous news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Following GTA 6, developer Ananta has revealed an enormous open world in eight minutes of PS5 gameplay.",
+          "text": "Following GTA 6, game developer Ananta has just revealed an enormous open world in new footage.",
           "layout": "full",
           "videoQuery": "Open World Ananta PS5 gameplay",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
+          "speakerName": "Open World",
+          "speakerRole": "Game Design",
           "subjects": [
             {
               "name": "Open World",
@@ -549,17 +499,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "High-impact broadcast graphic showing Ananta PS5 open world gameplay footage.",
+          "visualPrompt": "Dramatic close-up of PS5 console with open world game footage on screen.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The fresh footage gives players a stunning look at the massive scope of the game on PlayStation 5.",
+          "text": "The massive new reveal showcases a staggering eight minutes of running gameplay on the PlayStation 5.",
           "layout": "full",
-          "videoQuery": "Open World PlayStation 5 footage",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Host",
+          "videoQuery": "Ananta PS5 gameplay footage",
+          "speakerName": "Open World",
+          "speakerRole": "Game Design",
           "subjects": [
             {
               "name": "Open World",
@@ -567,7 +517,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close-up action shots from the eight-minute Ananta gameplay reveal.",
+          "visualPrompt": "Cinematic pan across vast open world game environment.",
           "transition": "none",
           "sfx": "none"
         }
@@ -582,16 +532,16 @@
       "region": "global",
       "newsStyle": "genz-culture",
       "headline": "Travis Scott - Rhyno | MP3 Download",
-      "hookHeadline": "TRAVIS SCOTT RHYNO MP3 DOWNLOAD DROPS",
-      "viralTitle": "Travis Scott Rhyno MP3 Download Is Live #shorts",
-      "summary": "American rapper Travis Scott has released the new audio track titled Rhyno for MP3 download.",
+      "hookHeadline": "TRAVIS SCOTT 'RHYNO' TRACK LEAKS ONLINE",
+      "viralTitle": "Travis Scott New Track 'Rhyno' Hits The Net #shorts",
+      "summary": "A new track titled 'Rhyno' featuring Travis Scott has surfaced online, sparking buzz across music platforms.",
       "sourceName": "Voxtrendy",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pZVVLaThtVU1qM0FmYzNKMGZiN2c3RnRTdGJ5b0hrQ3FqMjFvOFM5RktWUkdyUldiNTN1VF8zaF9wbFBjNGpSd2xvcHBlTUxLU3dDUjRpWXppVTVtS2hnX3M3N3g1UQ?oc=5",
       "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:23:18.905Z",
+      "createdAt": "2026-12-08T10:23:46.865Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -602,18 +552,18 @@
         }
       ],
       "hashtags": [
-        "#TravisScott",
-        "#Rhyno",
-        "#NewMusic",
-        "#HipHop",
-        "#RapMusic",
-        "#MP3Download",
-        "#MusicNews",
-        "#NewDrop",
-        "#GenZCulture",
+        "#travisscott",
+        "#cactusjack",
+        "#rhyno",
+        "#hiphopnews",
+        "#newmusic",
+        "#rapculture",
+        "#musicnews",
+        "#travisscottfans",
         "#shorts",
         "#viral",
-        "#trending"
+        "#trending",
+        "#rapnews"
       ],
       "youtubeTags": [
         "shorts",
@@ -633,26 +583,27 @@
         "Rhyno",
         "Download",
         "fyp",
-        "NewMusic",
-        "HipHop",
-        "RapMusic"
+        "travisscott",
+        "cactusjack",
+        "rhyno"
       ],
-      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\nAmerican rapper Travis Scott has released the new audio track titled Rhyno for MP3 download.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#TravisScott #Rhyno #NewMusic #HipHop #RapMusic #MP3Download #MusicNews #NewDrop #GenZCulture #shorts #viral #trending",
+      "youtubeDescription": "Travis Scott - Rhyno | MP3 Download\nA new track titled 'Rhyno' featuring Travis Scott has surfaced online, sparking buzz across music platforms.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#travisscott #cactusjack #rhyno #hiphopnews #newmusic #rapculture #musicnews #travisscottfans #shorts #viral #trending #rapnews",
       "videoQueries": [
-        "Travis Scott Rhyno audio release",
-        "Travis Scott rapper studio performance",
-        "Travis Scott new music drop",
+        "Travis Scott live performance footage",
+        "Travis Scott studio recording session",
+        "Travis Scott Utopia tour highlights",
+        "Travis Scott music video aesthetic",
         "Travis Scott interview speech news",
         "Travis Scott Rhyno MP3 Download news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "American rapper Travis Scott just dropped his brand new audio track titled Rhyno for MP3 download.",
+          "id": 1,
+          "text": "Travis Scott is trending after a new track titled 'Rhyno' officially hit the internet today.",
           "layout": "full",
-          "videoQuery": "Travis Scott Rhyno audio release",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
+          "videoQuery": "Travis Scott live performance footage",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
           "subjects": [
             {
               "name": "Travis Scott",
@@ -660,17 +611,17 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic typography showing Travis Scott Rhyno MP3 download release.",
+          "visualPrompt": "Fast-paced montage of Travis Scott performing on stage with high-energy lighting.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The latest release from the born-in-1991 hitmaker is now officially available across digital platforms.",
+          "id": 2,
+          "text": "The song, currently circulating via MP3 download sites, features the rapper's signature high-energy vocal style.",
           "layout": "full",
-          "videoQuery": "Travis Scott rapper studio performance",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
+          "videoQuery": "Travis Scott studio recording session",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
           "subjects": [
             {
               "name": "Travis Scott",
@@ -678,14 +629,124 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Sleek visualizer background displaying streaming platform details for the new track.",
+          "visualPrompt": "Close-up shots of studio mixing boards and audio waveforms moving to a heavy beat.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans are flooding social media to discuss the leaked record while waiting for an official release.",
+          "layout": "full",
+          "videoQuery": "Travis Scott Utopia tour highlights",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing social media comment feeds over clips of Travis Scott's concert crowds.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bccb211da6",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Rice signs new Arsenal contract until 2031",
+      "hookHeadline": "RICE SIGNS NEW ARSENAL CONTRACT UNTIL 2031",
+      "viralTitle": "Rice signs new Arsenal contract until 2031 #shorts",
+      "summary": "Declan Rice has signed a new long-term contract at Arsenal.",
+      "sourceName": "Sky News Sports",
+      "sourceUrl": "https://news.sky.com/story/declan-rice-contract-arsenal-midfielder-extends-deal-at-premier-league-champions-until-2031-with-option-of-further-year-13519251",
+      "pubDate": "Tue, 08 Dec 2026 10:00:00 +0000",
+      "isTrending": false,
+      "createdAt": "2026-12-08T10:12:55.336Z",
+      "heroImageUrl": "https://e3.365dm.com/26/12/1920x1080/skysports-declan-rice-arsenal_7427659.jpg?20261208095054",
+      "subjects": [
+        {
+          "name": "Declan Rice",
+          "role": "English footballer (born 1999)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#DeclanRice",
+        "#Rice",
+        "#Arsenal",
+        "#fyp"
+      ],
+      "youtubeDescription": "Rice signs new Arsenal contract until 2031\n\nDeclan Rice has signed a new long-term contract at Arsenal.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #DeclanRice #Rice #Arsenal #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Rice signs new Arsenal contract until 2031.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Declan Rice has signed a new long-term contract at Arsenal.",
+          "speakerName": "Declan Rice",
+          "speakerRole": "English footballer (born 1999)",
+          "subjects": [
+            {
+              "name": "Declan Rice",
+              "role": "English footballer (born 1999)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "DeclanRice",
+        "Rice",
+        "Arsenal",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-08T10:13:34.770Z"
     },
     {
       "id": "wn_d24f24c2ea",
@@ -1343,6 +1404,131 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_a5940d9d89",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
+      "hookHeadline": "JEFF BEZOS GROUP BUYS 38% OF LIVERPOOL",
+      "viralTitle": "Jeff Bezos Consortium Buys 38% of Liverpool! #shorts",
+      "summary": "Liverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
+      "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:05:42.860Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
+      "subjects": [
+        {
+          "name": "Jeff Bezos-backed",
+          "canonicalTitle": "Jeff Bezos",
+          "role": "American businessman (born 1964)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Liverpool",
+        "#LiverpoolFC",
+        "#JeffBezos",
+        "#PremierLeague",
+        "#FootballNews",
+        "#Soccer",
+        "#ESPN",
+        "#LFC",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "Liverpool",
+        "LiverpoolFC",
+        "JeffBezos",
+        "PremierLeague",
+        "FootballNews",
+        "Soccer",
+        "ESPN",
+        "LFC",
+        "SportsNews",
+        "shorts",
+        "viral",
+        "trending"
+      ],
+      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\n\nLiverpool Football Club have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a 38% stake in the club.\n\n#Liverpool #LiverpoolFC #JeffBezos #PremierLeague #FootballNews #Soccer #ESPN #LFC #SportsNews #shorts #viral #trending",
+      "videoQueries": [
+        "Jeff Bezos Liverpool FC club announcement",
+        "Jeff Bezos consortium Liverpool stake deal",
+        "Jeff Bezos American businessman sports interview",
+        "Jeff Bezos Liverpool FC stake purchase",
+        "Liverpool FC stadium announcement Jeff Bezos",
+        "Jeff Bezos consortium buying Liverpool 38 percent"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Liverpool Football Club have confirmed a consortium backed by Jeff Bezos will buy into the team.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos Liverpool FC club announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact broadcast graphics displaying Liverpool FC logo alongside Jeff Bezos headline visual.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "Under the newly announced deal, the consortium is acquiring a thirty-eight percent stake in the club.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos consortium Liverpool stake deal",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showcasing Anfield stadium exterior and financial percentage graphics.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "American businessman Jeff Bezos backs the investor group behind this major sports acquisition reported by ESPN.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos American businessman sports interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Full-screen graphic highlighting Jeff Bezos portrait with ESPN source tag overlay.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T10:13:12.008Z"
+    },
+    {
       "id": "wn_0bf7671ba6",
       "category": "sports",
       "region": "us",
@@ -1676,98 +1862,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_bccb211da6",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rice signs new Arsenal contract until 2031",
-      "hookHeadline": "RICE SIGNS NEW ARSENAL CONTRACT UNTIL 2031",
-      "viralTitle": "Rice signs new Arsenal contract until 2031 #shorts",
-      "summary": "Declan Rice has signed a new long-term contract at Arsenal.",
-      "sourceName": "Sky News Sports",
-      "sourceUrl": "https://news.sky.com/story/declan-rice-contract-arsenal-midfielder-extends-deal-at-premier-league-champions-until-2031-with-option-of-further-year-13519251",
-      "pubDate": "Tue, 08 Dec 2026 10:00:00 +0000",
-      "isTrending": false,
-      "createdAt": "2026-12-08T10:12:55.336Z",
-      "heroImageUrl": "https://e3.365dm.com/26/12/1920x1080/skysports-declan-rice-arsenal_7427659.jpg?20261208095054",
-      "subjects": [
-        {
-          "name": "Declan Rice",
-          "role": "English footballer (born 1999)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#DeclanRice",
-        "#Rice",
-        "#Arsenal",
-        "#fyp"
-      ],
-      "youtubeDescription": "Rice signs new Arsenal contract until 2031\n\nDeclan Rice has signed a new long-term contract at Arsenal.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #DeclanRice #Rice #Arsenal #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Rice signs new Arsenal contract until 2031.",
-          "speakerName": "Declan Rice",
-          "speakerRole": "English footballer (born 1999)",
-          "subjects": [
-            {
-              "name": "Declan Rice",
-              "role": "English footballer (born 1999)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "Declan Rice has signed a new long-term contract at Arsenal.",
-          "speakerName": "Declan Rice",
-          "speakerRole": "English footballer (born 1999)",
-          "subjects": [
-            {
-              "name": "Declan Rice",
-              "role": "English footballer (born 1999)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg/330px-Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "DeclanRice",
-        "Rice",
-        "Arsenal",
-        "fyp"
-      ],
-      "updatedAt": "2026-12-08T10:13:34.770Z"
-    },
-    {
       "id": "wn_b377ebb253",
       "category": "sports",
       "region": "global",
@@ -1840,65 +1934,6 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9788b3ec71",
-      "category": "tech",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Seven key questions about the UK's social media ban for under-16s",
-      "hookHeadline": "SEVEN KEY QUESTIONS ABOUT THE UK'S SOCIAL MEDIA BAN FOR ",
-      "viralTitle": "Seven key questions about the UK's social media ban for under-16s #shorts",
-      "summary": "When will the social media ban come in, what's included, how will age checks work and other questions answered.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 09:59:39 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T10:12:55.156Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a5d6/live/3be4a290-f249-11f1-9dd6-fbf6818d6ef3.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Seven",
-        "#fyp"
-      ],
-      "youtubeDescription": "Seven key questions about the UK's social media ban for under-16s\n\nWhen will the social media ban come in, what's included, how will age checks work and other questions answered.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Seven #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Seven key questions about the UK's social media ban for under-16s.",
-          "speakerName": "",
-          "speakerRole": "BBC Technology",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Seven",
-        "fyp"
-      ],
-      "updatedAt": "2026-12-08T10:13:37.233Z"
     },
     {
       "id": "wn_5cfc372968",
@@ -4290,146 +4325,147 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_9cdf99644e",
-      "category": "world",
+      "id": "wn_2156c537b3",
+      "category": "politics",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "What we know about New York subway killing of chef Liang Jie Cai",
-      "hookHeadline": "THREE YOUTHS CHARGED IN NEW YORK SUBWAY KILLING OF CHEF LIAN",
-      "viralTitle": "Teens charged in brutal NYC subway killing #shorts",
-      "summary": "Two teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.",
-      "sourceName": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Mon, 07 Dec 2026 16:30:23 GMT",
-      "createdAt": "2026-12-07T17:06:56.144Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
+      "headline": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions",
+      "hookHeadline": "SELANGOR BUSINESS SUMMIT HITS RM9.96 BILLION",
+      "viralTitle": "Selangor Business Summit Hits RM9.96B Deals #shorts",
+      "summary": "The Selangor International Business Summit 2026 has generated RM9.96 billion in potential transactions.",
+      "sourceName": "The Edge Malaysia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5BWFlIVlpLTVduSGhpMjZLQkJjS0xJZzl6cEl1RU1lVHpfTnJSVmV3R1NBWmJlYkM1WV9kR0JoMjF4aEtRN0Z4TFktYWxKVndI?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:02:26 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:23:09.608Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Liang Jie Cai",
-          "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-          "role": "2026 killing in Brooklyn, New York",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Selangor International Business",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#NewYork",
-        "#NYCNews",
-        "#SubwayAttack",
-        "#CrimeNews",
-        "#WorldNews",
-        "#USNews",
-        "#Justice",
-        "#BreakingNews",
-        "#QAB",
-        "#NewsShorts",
+        "#Selangor",
+        "#Malaysia",
+        "#BusinessNews",
+        "#Economy",
+        "#SelangorSummit",
+        "#Trade",
+        "#Finance",
+        "#AsiaBusiness",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#politics"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "world news",
+        "politics",
         "daily news",
         "qab",
-        "Liang Jie Cai",
-        "York",
-        "worldnews",
+        "Selangor International Business",
+        "worldpolitics",
         "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "LiangJieCai",
-        "What",
-        "Liang",
-        "NewYork",
-        "NYCNews",
-        "SubwayAttack"
+        "government",
+        "headlines",
+        "SelangorInternational",
+        "BusinessSummit",
+        "fyp",
+        "news",
+        "Selangor",
+        "Malaysia",
+        "BusinessNews",
+        "Economy"
       ],
-      "youtubeDescription": "What we know about New York subway killing of chef Liang Jie Cai\nTwo teenagers and a 12-year-old face charges over the fatal beating of Chinese immigrant Liang Jie Cai on a New York subway platform.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#NewYork #NYCNews #SubwayAttack #CrimeNews #WorldNews #USNews #Justice #BreakingNews #QAB #NewsShorts #shorts #viral",
+      "youtubeDescription": "Selangor International Business Summit 2026 sees RM9.96b in potential transactions\nThe Selangor International Business Summit 2026 has generated RM9.96 billion in potential transactions.\nReported via The Edge Malaysia.\nFollow @qabid1 for fast daily world news.\n#Selangor #Malaysia #BusinessNews #Economy #SelangorSummit #Trade #Finance #AsiaBusiness #shorts #viral #trending #politics",
       "videoQueries": [
-        "New York subway station entrance",
-        "Brooklyn subway platform exterior",
-        "Police tape New York transit",
-        "NYC police department press conference",
-        "Liang Jie Cai interview speech news",
-        "What know about New York news clip"
+        "Selangor International Business Summit 2026 conference",
+        "Selangor International Business trade convention floor",
+        "Selangor International Business summit press briefing",
+        "Selangor International Business Summit 2026 event",
+        "Selangor International Business trade conference",
+        "Malaysia trade summit RM9.96b"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "Two teenagers and a 12-year-old are charged over the fatal beating of chef Liang Jie Cai.",
+          "id": 1,
+          "text": "The Selangor International Business Summit 2026 has recorded nine point nine six billion ringgit in potential transactions.",
           "layout": "full",
-          "videoQuery": "New York subway station entrance",
-          "speakerName": "Liang Jie Cai",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Selangor International Business Summit 2026 conference",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Liang Jie Cai",
-              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Exterior shot of a busy New York subway station entrance with police presence.",
+          "visualPrompt": "Broadcast news graphic displaying Selangor International Business Summit bold header with vibrant trade convention footage.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The vicious attack on the Chinese immigrant took place directly on a Brooklyn subway platform.",
+          "id": 2,
+          "text": "Official figures confirm the multi-billion ringgit sum represents potential business agreements negotiated across the summit.",
           "layout": "full",
-          "videoQuery": "Brooklyn subway platform exterior",
-          "speakerName": "Liang Jie Cai",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Selangor International Business trade convention floor",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Liang Jie Cai",
-              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Street-level view of a Brooklyn subway station with emergency vehicles parked outside.",
+          "visualPrompt": "Split-screen displaying high-impact news graphic alongside footage of busy international business trade hall.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "3",
-          "text": "Investigators confirmed the three minor suspects now face serious criminal charges for the subway killing.",
+          "id": 3,
+          "text": "Reporting from The Edge Malaysia underscores this massive outcome as a primary highlight for the global event.",
           "layout": "full",
-          "videoQuery": "Police tape New York transit",
-          "speakerName": "Liang Jie Cai",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "Selangor International Business summit press briefing",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "Liang Jie Cai",
-              "canonicalTitle": "Killing of Jacky Jie Cai Liang",
-              "role": "2026 killing in Brooklyn, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Jacky_Liang.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Selangor International Business",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg/1280px-Visit_of_Jozef_S%C3%ADkela%2C_to_Malaysia_%28P-070639-00-18%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Yellow police crime scene tape cordoning off a New York transit stairwell.",
+          "visualPrompt": "Close-up broadcast visual displaying official economic report headers highlighting the transaction results.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
+      "youtubeUrl": ""
     }
   ],
   "history": [
     {
-      "id": "wn_9d15e5fb06",
-      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
-      "category": "sports",
+      "id": "wn_9788b3ec71",
+      "headline": "Seven key questions about the UK's social media ban for under-16s",
+      "category": "tech",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/pBEki7iWdBk",
-      "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T10:19:54.025Z"
+      "youtubeUrl": "https://www.youtube.com/shorts/_yOEspn996s",
+      "usedSourceVideoIds": [
+        "dm:xc3hkkm"
+      ],
+      "finishedAt": "2026-12-08T10:20:13.716Z"
     },
     {
       "id": "wn_1dcd27127b",
@@ -4979,6 +5015,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/QMuweeOH5n0",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T09:02:40.922Z"
+    },
+    {
+      "id": "wn_9d15e5fb06",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/pBEki7iWdBk",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T10:19:54.025Z"
     }
   ]
 }
