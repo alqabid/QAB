@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:59:33.914Z",
+  "updatedAt": "2026-12-08T09:07:41.757Z",
   "stories": [
     {
       "id": "wn_f6ccf79cdf",
@@ -144,314 +144,6 @@
       "updatedAt": "2026-12-08T08:53:01.554Z"
     },
     {
-      "id": "wn_1dcd27127b",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing",
-      "hookHeadline": "CRUSADER KINGS 3 DIRECTOR ADMITS UNDISCLOSED AI WRITING",
-      "viralTitle": "Crusader Kings 3 Director Admits Secret AI Use! #shorts",
-      "summary": "The Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.",
-      "sourceName": "Ars Technica",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMkMtUkNqOVJrQ2tCd01tS19OcXdMZmRtNUdTSTMzLWNVdy0wQnl4OUtNakhtWmc0MDI0Mm1vN0xZQWd0UGhybWlLTFJ3Ym9GQ29HZWhjdU84R25kSm4xVklLWVdXNFlBSmxZUHRtVlNBZUdoN3Zjc0Z1QmFXRlItbXBJQ1ROTFVOMFprME42WTlncUV4SXNqMjRfT29pZHlBVXl2SXhoQjJSbjB4NE41enJQOFg?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 17:52:54 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T18:52:04.308Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Crusader Kings",
-          "canonicalTitle": "Crusader Kings",
-          "role": "2004 video game",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CrusaderKings3",
-        "#GamingNews",
-        "#ArtificialIntelligence",
-        "#VideoGames",
-        "#GameDev",
-        "#TechNews",
-        "#AIWriting",
-        "#ParadoxInteractive",
-        "#GamingCommunity",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "CrusaderKings3",
-        "GamingNews",
-        "ArtificialIntelligence",
-        "VideoGames",
-        "GameDev",
-        "TechNews",
-        "AIWriting",
-        "ParadoxInteractive",
-        "GamingCommunity",
-        "QAB",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing\n\nThe Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.\n\n#CrusaderKings3 #GamingNews #ArtificialIntelligence #VideoGames #GameDev #TechNews #AIWriting #ParadoxInteractive #GamingCommunity #QAB #shorts #viral",
-      "videoQueries": [
-        "Crusader Kings 3 gameplay screen",
-        "Crusader Kings video game interface",
-        "Crusader Kings 3 director statement",
-        "Video game AI writing controversy",
-        "Crusader Kings interview speech news",
-        "Crusader Kings director admits undisclosed news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
-          "layout": "full",
-          "videoQuery": "Crusader Kings 3 gameplay screen",
-          "speakerName": "Crusader Kings",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crusader Kings",
-              "canonicalTitle": "Crusader Kings",
-              "role": "2004 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of Crusader Kings 3 game interface on a computer screen.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
-          "layout": "full",
-          "videoQuery": "Crusader Kings video game interface",
-          "speakerName": "Crusader Kings",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crusader Kings",
-              "canonicalTitle": "Crusader Kings",
-              "role": "2004 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Displaying historical strategy video game menus and text dialogue windows.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T08:59:32.753Z"
-    },
-    {
-      "id": "wn_2c16e0e50d",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "UN water talks seek momentum after climate summit divisions",
-      "hookHeadline": "UN WATER CRISIS SUMMIT BEGINS",
-      "viralTitle": "UN pushes for urgent global water deal after climate summit fallout #shorts",
-      "summary": "United Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXVrUzZMVzFhY2ZNb0I0VEVKZ0U3ZzgxYU5ETjhlNVIxWEhQQlhKUUN6cHJoV2c1c01wQWJsdlpKdUpUNkQtVERXN0hfeVlfMVkxbTBPbUNVaW91ZUtpaUp1M0xrTEt1SEpyeXFtNXhUaXl4VFN4b1JXRDRFcnNwSGpkMXRmb1Y0Wml6UnRXc2VQc0JrLVJ5LVNpZmJDQmZ6VThiQlRKSWt6VjNBNzFHRkMtbXEwc2M?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 16:52:41 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-07T18:05:54.022Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [],
-      "hashtags": [
-        "#UN",
-        "#WaterCrisis",
-        "#ClimateChange",
-        "#GlobalNews",
-        "#Sustainability",
-        "#Policy",
-        "#Environment",
-        "#QAB",
-        "#NewsUpdate",
-        "#Diplomacy",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "UN",
-        "WaterCrisis",
-        "ClimateChange",
-        "GlobalNews",
-        "Sustainability",
-        "Policy",
-        "Environment",
-        "QAB",
-        "NewsUpdate",
-        "Diplomacy",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "UN water talks seek momentum after climate summit divisions\n\nUnited Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.\n\n#UN #WaterCrisis #ClimateChange #GlobalNews #Sustainability #Policy #Environment #QAB #NewsUpdate #Diplomacy #shorts #viral",
-      "videoQueries": [
-        "UN headquarters water summit",
-        "UN climate change delegates",
-        "diplomatic meetings New York",
-        "global water scarcity footage",
-        "UN interview speech news",
-        "water talks seek momentum after news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The United Nations is launching urgent negotiations to tackle global water scarcity after fierce debates fractured recent climate summits.",
-          "layout": "full",
-          "videoQuery": "UN headquarters water summit",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Wide shot of UN flag flying outside New York headquarters with blue water-themed overlays.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "Delegates aim to secure binding commitments on infrastructure and resource management before the current session expires next week.",
-          "layout": "full",
-          "videoQuery": "UN climate change delegates",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Close up of delegates talking and reviewing documents in a crowded UN conference hall.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "This push follows significant disagreements between major powers regarding funding responsibilities for climate-resilient water systems in developing nations.",
-          "layout": "full",
-          "videoQuery": "diplomatic meetings New York",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Footage of a tense diplomatic meeting with nameplates from various countries on a long table.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-4",
-          "text": "Failure to align policy risks stalling essential infrastructure projects for over two billion people currently facing water insecurity.",
-          "layout": "full",
-          "videoQuery": "global water scarcity footage",
-          "speakerName": "",
-          "speakerRole": "Producer",
-          "subjects": [],
-          "visualPrompt": "Cinematic B-roll of dried riverbeds and urban water infrastructure.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T08:53:22.242Z"
-    },
-    {
-      "id": "wn_b4abfa9919",
-      "category": "entertainment",
-      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "hookHeadline": "‘LIVE’: KELLY RIPA & MARK CONSUELOS REVEAL SON MICHAEL I",
-      "viralTitle": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married #shorts",
-      "summary": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2dIaU12a2F5X0J4WkVMUFdGWDFkMW0wRVdOR0pMWmlnbGxERmF6NzJvLXdnRDk1NHB5b0c3bkVhX3phRXJFVmVTXzNkQkNQTEdWR0NaQl9ITlFrUHphZmxIU29lQ1dGeHlFOE8tbGx4U3dwS3V2SnpITDBHRjRmb25uLUVuVk5sVzBWQmZEQ2RyOU1vZ2N2VVJMOWJpc2xFV0E?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:07:17 GMT",
-      "createdAt": "2026-12-07T17:13:33.246Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Kelly Ripa",
-          "role": "American actress and talk show host (born 19",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Mark Consuelos Reveal",
-          "role": "American actor and talk show host (born 1971",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Son Michael",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#KellyRipa",
-        "#MarkConsuelos",
-        "#SonMichael",
-        "#Kelly"
-      ],
-      "youtubeDescription": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KellyRipa #MarkConsuelos #SonMichael #Kelly",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married.",
-          "speakerName": "Kelly Ripa",
-          "speakerRole": "American actress and talk show host (born 19",
-          "subjects": [
-            {
-              "name": "Kelly Ripa",
-              "role": "American actress and talk show host (born 19",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Mark Consuelos Reveal",
-              "role": "American actor and talk show host (born 1971",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "region": "global",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "KellyRipa",
-        "MarkConsuelos",
-        "SonMichael",
-        "Kelly"
-      ],
-      "updatedAt": "2026-12-08T08:57:13.629Z"
-    },
-    {
       "id": "wn_0bf7671ba6",
       "category": "sports",
       "region": "us",
@@ -579,42 +271,44 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_9d15e5fb06",
-      "category": "sports",
-      "region": "us",
+      "id": "wn_956f0762d9",
+      "category": "entertainment",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
-      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
-      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
-      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
-      "sourceName": "The Denver Post",
-      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
-      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:51:46.062Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
+      "headline": "GTA 6 Has Taken Over the Music Industry",
+      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
+      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
+      "summary": "GTA 6 has officially taken over the entire music industry.",
+      "sourceName": "Vocal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:39.751Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Avalanche",
-          "canonicalTitle": "Avalanche",
-          "role": "Rapid flow of a mass of snow down a slope",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Has Taken",
+          "canonicalTitle": "Taken (film)",
+          "role": "2008 film by Pierre Morel",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Ilya Nabokov",
-          "role": ""
+          "name": "Music Industry",
+          "canonicalTitle": "Music industry",
+          "role": "Creation and selling of music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#ColoradoAvalanche",
-        "#ILYA",
-        "#NHLDebut",
-        "#NHL",
-        "#NewYorkIslanders",
-        "#Hockey",
-        "#SportsNews",
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#MusicIndustry",
+        "#Gaming",
+        "#GamingNews",
+        "#GTA6News",
+        "#Entertainment",
+        "#PopCulture",
         "#QAB",
-        "#IceHockey",
         "#shorts",
         "#viral",
         "#trending"
@@ -624,178 +318,66 @@
         "viral",
         "trending",
         "breaking news",
-        "sports",
+        "entertainment",
         "daily news",
         "qab",
-        "Avalanche",
-        "NHL",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "IlyaNabokov",
-        "Islanders",
-        "ColoradoAvalanche",
-        "ILYA",
-        "NHLDebut",
-        "NewYorkIslanders"
-      ],
-      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
-      "videoQueries": [
-        "Ilya Nabokov Avalanche practice ice",
-        "Colorado Avalanche NHL game action",
-        "New York Islanders stadium arena",
-        "NHL hockey match gameplay",
-        "Avalanche interview speech news",
-        "Avalanche top prospect Ilya Nabokov news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
-          "layout": "full",
-          "videoQuery": "Ilya Nabokov Avalanche practice ice",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
-          "layout": "full",
-          "videoQuery": "Colorado Avalanche NHL game action",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1734a107db",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
-      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
-      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
-      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
-      "sourceName": "MLive.com",
-      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:52:01.925Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
-      "subjects": [],
-      "hashtags": [
-        "#Michigan",
-        "#MusicFestival",
-        "#2027Lineup",
-        "#LiveMusic",
-        "#FestivalSeason",
-        "#ConcertLife",
-        "#MichiganEvents",
-        "#MusicNews",
-        "#QAB",
-        "#FestivalLineup",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Michigan",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
+        "Has Taken",
+        "Music Industry",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HasTaken",
+        "MusicIndustry",
+        "TakenOver",
         "fyp",
-        "news",
-        "MusicFestival",
-        "2027Lineup",
-        "LiveMusic",
-        "FestivalSeason",
-        "ConcertLife",
-        "MichiganEvents"
+        "GTA6",
+        "GrandTheftAuto",
+        "Gaming"
       ],
-      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
+      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
       "videoQueries": [
-        "Michigan music festival stage crowd",
-        "concert festival lineup announcement screen",
-        "live music festival performance Michigan",
-        "Michigan interview speech news",
-        "Michigan biggest music festival just news clip"
+        "GTA 6 music industry takeover",
+        "Grand Theft Auto 6 game footage",
+        "Music industry news update",
+        "Has Taken interview speech news",
+        "GTA Has Taken Over the news clip",
+        "Music Industry news interview"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
+          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
           "layout": "full",
-          "videoQuery": "Michigan music festival stage crowd",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
+          "videoQuery": "GTA 6 music industry takeover",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
+          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
           "layout": "full",
-          "videoQuery": "concert festival lineup announcement screen",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
-          "layout": "full",
-          "videoQuery": "live music festival performance Michigan",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
+          "videoQuery": "Grand Theft Auto 6 game footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
           "transition": "none",
           "sfx": "none"
         }
@@ -918,122 +500,6 @@
             }
           ],
           "visualPrompt": "Audience and industry titans attending the massive AI economy summit.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_956f0762d9",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "GTA 6 Has Taken Over the Music Industry",
-      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
-      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
-      "summary": "GTA 6 has officially taken over the entire music industry.",
-      "sourceName": "Vocal",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T04:57:39.751Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Has Taken",
-          "canonicalTitle": "Taken (film)",
-          "role": "2008 film by Pierre Morel",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Music Industry",
-          "canonicalTitle": "Music industry",
-          "role": "Creation and selling of music",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#MusicIndustry",
-        "#Gaming",
-        "#GamingNews",
-        "#GTA6News",
-        "#Entertainment",
-        "#PopCulture",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Has Taken",
-        "Music Industry",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HasTaken",
-        "MusicIndustry",
-        "TakenOver",
-        "fyp",
-        "GTA6",
-        "GrandTheftAuto",
-        "Gaming"
-      ],
-      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "GTA 6 music industry takeover",
-        "Grand Theft Auto 6 game footage",
-        "Music industry news update",
-        "Has Taken interview speech news",
-        "GTA Has Taken Over the news clip",
-        "Music Industry news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
-          "layout": "full",
-          "videoQuery": "GTA 6 music industry takeover",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
-          "layout": "full",
-          "videoQuery": "Grand Theft Auto 6 game footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1291,6 +757,232 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_9d15e5fb06",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
+      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
+      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
+      "sourceName": "The Denver Post",
+      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
+      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:51:46.062Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
+      "subjects": [
+        {
+          "name": "Avalanche",
+          "canonicalTitle": "Avalanche",
+          "role": "Rapid flow of a mass of snow down a slope",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Ilya Nabokov",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#ColoradoAvalanche",
+        "#ILYA",
+        "#NHLDebut",
+        "#NHL",
+        "#NewYorkIslanders",
+        "#Hockey",
+        "#SportsNews",
+        "#QAB",
+        "#IceHockey",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Avalanche",
+        "NHL",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "IlyaNabokov",
+        "Islanders",
+        "ColoradoAvalanche",
+        "ILYA",
+        "NHLDebut",
+        "NewYorkIslanders"
+      ],
+      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
+      "videoQueries": [
+        "Ilya Nabokov Avalanche practice ice",
+        "Colorado Avalanche NHL game action",
+        "New York Islanders stadium arena",
+        "NHL hockey match gameplay",
+        "Avalanche interview speech news",
+        "Avalanche top prospect Ilya Nabokov news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
+          "layout": "full",
+          "videoQuery": "Ilya Nabokov Avalanche practice ice",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
+          "subjects": [
+            {
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
+            }
+          ],
+          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
+          "layout": "full",
+          "videoQuery": "Colorado Avalanche NHL game action",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
+          "subjects": [
+            {
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
+            }
+          ],
+          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1734a107db",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
+      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
+      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
+      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
+      "sourceName": "MLive.com",
+      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
+      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:52:01.925Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
+      "subjects": [],
+      "hashtags": [
+        "#Michigan",
+        "#MusicFestival",
+        "#2027Lineup",
+        "#LiveMusic",
+        "#FestivalSeason",
+        "#ConcertLife",
+        "#MichiganEvents",
+        "#MusicNews",
+        "#QAB",
+        "#FestivalLineup",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Michigan",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "MusicFestival",
+        "2027Lineup",
+        "LiveMusic",
+        "FestivalSeason",
+        "ConcertLife",
+        "MichiganEvents"
+      ],
+      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
+      "videoQueries": [
+        "Michigan music festival stage crowd",
+        "concert festival lineup announcement screen",
+        "live music festival performance Michigan",
+        "Michigan interview speech news",
+        "Michigan biggest music festival just news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
+          "layout": "full",
+          "videoQuery": "Michigan music festival stage crowd",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
+          "layout": "full",
+          "videoQuery": "concert festival lineup announcement screen",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
+          "layout": "full",
+          "videoQuery": "live music festival performance Michigan",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_79827e26db",
       "category": "entertainment",
       "region": "uk",
@@ -1420,6 +1112,114 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1dcd27127b",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing",
+      "hookHeadline": "CRUSADER KINGS 3 DIRECTOR ADMITS UNDISCLOSED AI WRITING",
+      "viralTitle": "Crusader Kings 3 Director Admits Secret AI Use! #shorts",
+      "summary": "The Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMkMtUkNqOVJrQ2tCd01tS19OcXdMZmRtNUdTSTMzLWNVdy0wQnl4OUtNakhtWmc0MDI0Mm1vN0xZQWd0UGhybWlLTFJ3Ym9GQ29HZWhjdU84R25kSm4xVklLWVdXNFlBSmxZUHRtVlNBZUdoN3Zjc0Z1QmFXRlItbXBJQ1ROTFVOMFprME42WTlncUV4SXNqMjRfT29pZHlBVXl2SXhoQjJSbjB4NE41enJQOFg?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:52:54 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:52:04.308Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Crusader Kings",
+          "canonicalTitle": "Crusader Kings",
+          "role": "2004 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CrusaderKings3",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#VideoGames",
+        "#GameDev",
+        "#TechNews",
+        "#AIWriting",
+        "#ParadoxInteractive",
+        "#GamingCommunity",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "CrusaderKings3",
+        "GamingNews",
+        "ArtificialIntelligence",
+        "VideoGames",
+        "GameDev",
+        "TechNews",
+        "AIWriting",
+        "ParadoxInteractive",
+        "GamingCommunity",
+        "QAB",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Crusader Kings 3 director admits undisclosed AI use led to low-quality writing\n\nThe Crusader Kings 3 director confessed that undisclosed AI use resulted in low-quality writing in the video game.\n\n#CrusaderKings3 #GamingNews #ArtificialIntelligence #VideoGames #GameDev #TechNews #AIWriting #ParadoxInteractive #GamingCommunity #QAB #shorts #viral",
+      "videoQueries": [
+        "Crusader Kings 3 gameplay screen",
+        "Crusader Kings video game interface",
+        "Crusader Kings 3 director statement",
+        "Video game AI writing controversy",
+        "Crusader Kings interview speech news",
+        "Crusader Kings director admits undisclosed news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Crusader Kings 3 director admits undisclosed AI use led to low-quality writing in the game.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings 3 gameplay screen",
+          "speakerName": "Crusader Kings",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Crusader Kings 3 game interface on a computer screen.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The 2004 video game franchise faced backlash after the hidden artificial intelligence integration was revealed.",
+          "layout": "full",
+          "videoQuery": "Crusader Kings video game interface",
+          "speakerName": "Crusader Kings",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crusader Kings",
+              "canonicalTitle": "Crusader Kings",
+              "role": "2004 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/Crusader_Kings_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Displaying historical strategy video game menus and text dialogue windows.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T08:59:32.753Z"
     },
     {
       "id": "wn_5862e0e8e2",
@@ -2088,6 +1888,119 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2c16e0e50d",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "UN water talks seek momentum after climate summit divisions",
+      "hookHeadline": "UN WATER CRISIS SUMMIT BEGINS",
+      "viralTitle": "UN pushes for urgent global water deal after climate summit fallout #shorts",
+      "summary": "United Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZXVrUzZMVzFhY2ZNb0I0VEVKZ0U3ZzgxYU5ETjhlNVIxWEhQQlhKUUN6cHJoV2c1c01wQWJsdlpKdUpUNkQtVERXN0hfeVlfMVkxbTBPbUNVaW91ZUtpaUp1M0xrTEt1SEpyeXFtNXhUaXl4VFN4b1JXRDRFcnNwSGpkMXRmb1Y0Wml6UnRXc2VQc0JrLVJ5LVNpZmJDQmZ6VThiQlRKSWt6VjNBNzFHRkMtbXEwc2M?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:52:41 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:05:54.022Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/1280px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [],
+      "hashtags": [
+        "#UN",
+        "#WaterCrisis",
+        "#ClimateChange",
+        "#GlobalNews",
+        "#Sustainability",
+        "#Policy",
+        "#Environment",
+        "#QAB",
+        "#NewsUpdate",
+        "#Diplomacy",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "UN",
+        "WaterCrisis",
+        "ClimateChange",
+        "GlobalNews",
+        "Sustainability",
+        "Policy",
+        "Environment",
+        "QAB",
+        "NewsUpdate",
+        "Diplomacy",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "UN water talks seek momentum after climate summit divisions\n\nUnited Nations officials are convening global leaders to secure water policy progress following deep divisions at recent climate summits.\n\n#UN #WaterCrisis #ClimateChange #GlobalNews #Sustainability #Policy #Environment #QAB #NewsUpdate #Diplomacy #shorts #viral",
+      "videoQueries": [
+        "UN headquarters water summit",
+        "UN climate change delegates",
+        "diplomatic meetings New York",
+        "global water scarcity footage",
+        "UN interview speech news",
+        "water talks seek momentum after news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The United Nations is launching urgent negotiations to tackle global water scarcity after fierce debates fractured recent climate summits.",
+          "layout": "full",
+          "videoQuery": "UN headquarters water summit",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Wide shot of UN flag flying outside New York headquarters with blue water-themed overlays.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "Delegates aim to secure binding commitments on infrastructure and resource management before the current session expires next week.",
+          "layout": "full",
+          "videoQuery": "UN climate change delegates",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Close up of delegates talking and reviewing documents in a crowded UN conference hall.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "This push follows significant disagreements between major powers regarding funding responsibilities for climate-resilient water systems in developing nations.",
+          "layout": "full",
+          "videoQuery": "diplomatic meetings New York",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Footage of a tense diplomatic meeting with nameplates from various countries on a long table.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-4",
+          "text": "Failure to align policy risks stalling essential infrastructure projects for over two billion people currently facing water insecurity.",
+          "layout": "full",
+          "videoQuery": "global water scarcity footage",
+          "speakerName": "",
+          "speakerRole": "Producer",
+          "subjects": [],
+          "visualPrompt": "Cinematic B-roll of dried riverbeds and urban water infrastructure.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T08:53:22.242Z"
     },
     {
       "id": "wn_da8928a080",
@@ -3947,6 +3860,93 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "us"
+    },
+    {
+      "id": "wn_b4abfa9919",
+      "category": "entertainment",
+      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
+      "hookHeadline": "‘LIVE’: KELLY RIPA & MARK CONSUELOS REVEAL SON MICHAEL I",
+      "viralTitle": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married #shorts",
+      "summary": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2dIaU12a2F5X0J4WkVMUFdGWDFkMW0wRVdOR0pMWmlnbGxERmF6NzJvLXdnRDk1NHB5b0c3bkVhX3phRXJFVmVTXzNkQkNQTEdWR0NaQl9ITlFrUHphZmxIU29lQ1dGeHlFOE8tbGx4U3dwS3V2SnpITDBHRjRmb25uLUVuVk5sVzBWQmZEQ2RyOU1vZ2N2VVJMOWJpc2xFV0E?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 15:07:17 GMT",
+      "createdAt": "2026-12-07T17:13:33.246Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Kelly Ripa",
+          "role": "American actress and talk show host (born 19",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Mark Consuelos Reveal",
+          "role": "American actor and talk show host (born 1971",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Son Michael",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#KellyRipa",
+        "#MarkConsuelos",
+        "#SonMichael",
+        "#Kelly"
+      ],
+      "youtubeDescription": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KellyRipa #MarkConsuelos #SonMichael #Kelly",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married.",
+          "speakerName": "Kelly Ripa",
+          "speakerRole": "American actress and talk show host (born 19",
+          "subjects": [
+            {
+              "name": "Kelly Ripa",
+              "role": "American actress and talk show host (born 19",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Mark Consuelos Reveal",
+              "role": "American actor and talk show host (born 1971",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "region": "global",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "KellyRipa",
+        "MarkConsuelos",
+        "SonMichael",
+        "Kelly"
+      ],
+      "updatedAt": "2026-12-08T08:57:13.629Z"
     },
     {
       "id": "wn_3bcf7e232d",
