@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:00:24.933Z",
+  "updatedAt": "2026-12-08T12:00:48.858Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -413,6 +413,138 @@
         "fyp"
       ],
       "updatedAt": "2026-12-08T12:00:02.012Z"
+    },
+    {
+      "id": "wn_56e3b4a4df",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest",
+      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE ARREST",
+      "viralTitle": "Nick Cannon Speaks on Blueface After Recent Arrest #shorts",
+      "summary": "Nick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUXdYY1YxdFZXY01YRkFIUDB6N1VPU0h2SzFxWGVtSGU5NTBsTnVfbG1laDFPWVlZYS1vdmFIdERvYkNVa3VIQVRwS0REYXFvQUljUFgtejI3Qk9CN25rakl2NGVhWW1zRG1pTzZXZjkwX0V1bkZQbG9HS2VHMklQNmRMUzFKeVdiSW95X3dBZ2Z4YzJ3WXln?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 21:37:16 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:41:11.712Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nick Cannon",
+          "canonicalTitle": "Nick Cannon",
+          "role": "American comedian (born 1980)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Beautiful People",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Beautiful_People_on_ramp_at_Bound_for_Glory_IV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NickCannon",
+        "#Blueface",
+        "#HipHopNews",
+        "#CelebrityNews",
+        "#RapCulture",
+        "#MusicIndustry",
+        "#BreakingNews",
+        "#EntertainmentUpdate",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "NickCannon",
+        "Blueface",
+        "HipHopNews",
+        "CelebrityNews",
+        "RapCulture",
+        "MusicIndustry",
+        "BreakingNews",
+        "EntertainmentUpdate",
+        "shorts",
+        "viral",
+        "trending",
+        "hiphopnews"
+      ],
+      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\n\nNick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.\n\n#NickCannon #Blueface #HipHopNews #CelebrityNews #RapCulture #MusicIndustry #BreakingNews #EntertainmentUpdate #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Nick Cannon interview about Blueface",
+        "Nick Cannon speaking on celebrity controversies",
+        "Blueface domestic violence arrest footage",
+        "Blueface family interview clips",
+        "Nick Cannon interview speech news",
+        "Nick Cannon Calls Blueface and news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nick Cannon is breaking his silence on Blueface following the rapper’s recent domestic violence arrest.",
+          "layout": "full",
+          "videoQuery": "Nick Cannon interview about Blueface",
+          "speakerName": "Nick Cannon",
+          "speakerRole": "American Comedian",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of Nick Cannon talking to camera with blurred news headlines in background.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The comedian publicly defended the artist and his family, describing them all as 'beautiful people'.",
+          "layout": "full",
+          "videoQuery": "Nick Cannon speaking on celebrity controversies",
+          "speakerName": "Nick Cannon",
+          "speakerRole": "American Comedian",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Nick Cannon speaking during an interview segment.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "The comments come shortly after Blueface faced legal trouble surrounding serious domestic violence allegations.",
+          "layout": "full",
+          "videoQuery": "Blueface domestic violence arrest footage",
+          "speakerName": "Blueface",
+          "speakerRole": "Rapper",
+          "subjects": [
+            {
+              "name": "Nick Cannon",
+              "role": "American comedian (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dark, moody montage of news report graphics regarding the arrest.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T12:00:47.331Z"
     },
     {
       "id": "wn_d05830516d",
@@ -5032,141 +5164,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_56e3b4a4df",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest",
-      "hookHeadline": "NICK CANNON ADDRESSES BLUEFACE ARREST",
-      "viralTitle": "Nick Cannon Speaks on Blueface After Recent Arrest #shorts",
-      "summary": "Nick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUXdYY1YxdFZXY01YRkFIUDB6N1VPU0h2SzFxWGVtSGU5NTBsTnVfbG1laDFPWVlZYS1vdmFIdERvYkNVa3VIQVRwS0REYXFvQUljUFgtejI3Qk9CN25rakl2NGVhWW1zRG1pTzZXZjkwX0V1bkZQbG9HS2VHMklQNmRMUzFKeVdiSW95X3dBZ2Z4YzJ3WXln?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 21:37:16 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:41:11.712Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Nick Cannon",
-          "canonicalTitle": "Nick Cannon",
-          "role": "American comedian (born 1980)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Beautiful People",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Beautiful_People_on_ramp_at_Bound_for_Glory_IV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NickCannon",
-        "#Blueface",
-        "#HipHopNews",
-        "#CelebrityNews",
-        "#RapCulture",
-        "#MusicIndustry",
-        "#BreakingNews",
-        "#EntertainmentUpdate",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Nick Cannon",
-        "Beautiful People",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "NickCannon",
-        "BeautifulPeople",
-        "CallsBlueface",
-        "Family",
-        "Blueface",
-        "HipHopNews"
-      ],
-      "youtubeDescription": "Nick Cannon Calls Blueface and His Family ‘Beautiful People’ After Rapper’s Domestic Violence Arrest\nNick Cannon publicly refers to Blueface and his family as 'beautiful people' following the rapper's recent domestic violence arrest.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#NickCannon #Blueface #HipHopNews #CelebrityNews #RapCulture #MusicIndustry #BreakingNews #EntertainmentUpdate #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Nick Cannon interview about Blueface",
-        "Nick Cannon speaking on celebrity controversies",
-        "Blueface domestic violence arrest footage",
-        "Blueface family interview clips",
-        "Nick Cannon interview speech news",
-        "Nick Cannon Calls Blueface and news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Nick Cannon is breaking his silence on Blueface following the rapper’s recent domestic violence arrest.",
-          "layout": "full",
-          "videoQuery": "Nick Cannon interview about Blueface",
-          "speakerName": "Nick Cannon",
-          "speakerRole": "American Comedian",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast cuts of Nick Cannon talking to camera with blurred news headlines in background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The comedian publicly defended the artist and his family, describing them all as 'beautiful people'.",
-          "layout": "full",
-          "videoQuery": "Nick Cannon speaking on celebrity controversies",
-          "speakerName": "Nick Cannon",
-          "speakerRole": "American Comedian",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of Nick Cannon speaking during an interview segment.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The comments come shortly after Blueface faced legal trouble surrounding serious domestic violence allegations.",
-          "layout": "full",
-          "videoQuery": "Blueface domestic violence arrest footage",
-          "speakerName": "Blueface",
-          "speakerRole": "Rapper",
-          "subjects": [
-            {
-              "name": "Nick Cannon",
-              "role": "American comedian (born 1980)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nick_Cannon_and_Courtney_Bee_at_Essence_Fest_2025_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dark, moody montage of news report graphics regarding the arrest.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
