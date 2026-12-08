@@ -7,6 +7,7 @@ import { WORKSPACE_ROOT } from "./lib/env.mjs";
 const TRACKED_FILES = [
   "_queue/proposals.json",
   "_queue/news.json",
+  "_queue/documentaries.json",
   "_ops/content-calendar.csv",
   "_ops/processed-clips.json",
   "_ops/engine-status.json",
@@ -292,6 +293,41 @@ export function mergeProcessedClips(localArr = [], remoteArr = []) {
   return out;
 }
 
+export function mergeDocumentaries(baseDb = {}, localDb = {}, remoteDb = {}) {
+  const toList = (d) => (Array.isArray(d?.items) ? d.items : Array.isArray(d) ? d : []);
+  const remoteMap = new Map(toList(remoteDb).filter((x) => x?.id).map((x) => [x.id, { ...x }]));
+  const baseMap = new Map(toList(baseDb).filter((x) => x?.id).map((x) => [x.id, x]));
+  const localList = toList(localDb);
+
+  const outMap = new Map(remoteMap);
+  for (const item of localList) {
+    if (!item?.id) continue;
+    const rem = remoteMap.get(item.id);
+    const base = baseMap.get(item.id);
+    if (!rem) {
+      outMap.set(item.id, item);
+      continue;
+    }
+    const localChanged = !base || JSON.stringify(base) !== JSON.stringify(item);
+    const remPublished = String(rem.status || "").toUpperCase() === "PUBLISHED";
+    const localPublished = String(item.status || "").toUpperCase() === "PUBLISHED";
+    if (localPublished && !remPublished) {
+      outMap.set(item.id, { ...rem, ...item });
+    } else if (localChanged && !remPublished) {
+      outMap.set(item.id, { ...rem, ...item });
+    }
+  }
+
+  const items = Array.from(outMap.values())
+    .sort((a, b) => Date.parse(b.updatedAt || b.renderedAt || b.createdAt || 0) - Date.parse(a.updatedAt || a.renderedAt || a.createdAt || 0))
+    .slice(0, 40);
+
+  return {
+    updatedAt: new Date().toISOString(),
+    items,
+  };
+}
+
 export function mergeEngineStatus(localObj = null, remoteObj = null) {
   if (!remoteObj || typeof remoteObj !== "object") return localObj || {};
   if (!localObj || typeof localObj !== "object") return remoteObj || {};
@@ -404,6 +440,14 @@ async function syncStateMain() {
         writeWorkspaceFile(
           "_queue/news.json",
           `${JSON.stringify(mergedNewsDb, null, 2)}\n`
+        );
+
+        const remoteDocs = safeJsonParse(readWorkspaceFile("_queue/documentaries.json"), { items: [] });
+        const baseDocs = safeJsonParse(baseSnap["_queue/documentaries.json"], { items: [] });
+        const localDocs = safeJsonParse(localSnap["_queue/documentaries.json"], { items: [] });
+        writeWorkspaceFile(
+          "_queue/documentaries.json",
+          `${JSON.stringify(mergeDocumentaries(baseDocs, localDocs, remoteDocs), null, 2)}\n`
         );
 
         const remoteCsv = readWorkspaceFile("_ops/content-calendar.csv");

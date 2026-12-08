@@ -16,6 +16,8 @@
     "autopilot:demo:cartoon": "node scripts/autopilot.mjs --demo --format=cartoon",
     "storyboard": "node scripts/storyboard.mjs",
     "storyboard:demo": "node scripts/storyboard.mjs --demo",
+    "documentary": "node scripts/documentary.mjs",
+    "documentary:demo": "node scripts/documentary.mjs --demo",
     "scout": "node scripts/scout.mjs",
     "news:scout": "node scripts/news.mjs",
     "world-news:scout": "node scripts/world-news.mjs --scout",

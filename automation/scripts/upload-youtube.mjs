@@ -86,14 +86,15 @@ async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {
   return false;
 }
 
-export function sanitizeYouTubeUploadMeta(direction = {}, candidate = {}) {
+export function sanitizeYouTubeUploadMeta(direction = {}, candidate = {}, { isLongForm = false } = {}) {
+  const defaultTitle = isLongForm ? "QAB Documentary" : "QAB Short #shorts";
   const title =
     String(direction.youtubeTitle || "")
       .replace(/[<>]/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 100)
-      .trim() || "QAB Short #shorts";
+      .trim() || defaultTitle;
 
   let description = String(direction.youtubeDescription || "")
     .replace(/[<>]/g, "")
@@ -135,7 +136,7 @@ export function sanitizeYouTubeUploadMeta(direction = {}, candidate = {}) {
 /**
  * Generates an engaging pinned-style first comment (plus clickable source link for custom URLs).
  */
-export function buildEngagementComment(direction = {}, candidate = {}) {
+export function buildEngagementComment(direction = {}, candidate = {}, { isLongForm = false } = {}) {
   const customComment = String(direction?.pinnedComment || "").trim();
   const watchUrl = String(candidate?.watchUrl || candidate?.sourceUrl || "").trim();
   const channelName = String(
@@ -150,6 +151,10 @@ export function buildEngagementComment(direction = {}, candidate = {}) {
   }
 
   if (customComment) return customComment.slice(0, 1800);
+
+  if (isLongForm) {
+    return "What part of this documentary surprised you most? Drop your thoughts below 👇";
+  }
 
   const subject = String(
     candidate?.streamerName ||
@@ -173,6 +178,8 @@ export async function uploadShortToYouTube({
   candidate,
   direction,
   formatLabel = "Short (9:16)",
+  isLongForm = false,
+  categoryIdOverride = "",
   extraClipIds = [],
   extraClips = [],
 }) {
@@ -187,8 +194,10 @@ export async function uploadShortToYouTube({
   const youtube = google.youtube({ version: "v3", auth });
 
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || "public";
-  const categoryId = process.env.YOUTUBE_CATEGORY_ID?.trim() || "24";
-  const safeMeta = sanitizeYouTubeUploadMeta(direction, candidate);
+  const categoryId =
+    String(categoryIdOverride || "").trim() ||
+    (isLongForm ? "27" : process.env.YOUTUBE_CATEGORY_ID?.trim() || "24");
+  const safeMeta = sanitizeYouTubeUploadMeta(direction, candidate, { isLongForm });
 
   console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (requested: ${privacyStatus})...`);
   const res = await youtube.videos.insert({
@@ -212,7 +221,9 @@ export async function uploadShortToYouTube({
 
   const videoId = res.data.id;
   const actualPrivacy = res.data.status?.privacyStatus || privacyStatus;
-  const youtubeUrl = `https://www.youtube.com/shorts/${videoId}`;
+  const youtubeUrl = isLongForm
+    ? `https://www.youtube.com/watch?v=${videoId}`
+    : `https://www.youtube.com/shorts/${videoId}`;
   console.log(`[UPLOAD] Published! ${youtubeUrl} (actual YouTube privacy: ${actualPrivacy})`);
   if (privacyStatus === "public" && actualPrivacy !== "public") {
     console.warn(
@@ -224,7 +235,7 @@ export async function uploadShortToYouTube({
 
   if (process.env.ENABLE_AUTO_COMMENT !== "false" && actualPrivacy === "public") {
     try {
-      const commentText = buildEngagementComment(direction, candidate);
+      const commentText = buildEngagementComment(direction, candidate, { isLongForm });
       if (commentText) {
         await youtube.commentThreads.insert({
           part: ["snippet"],
@@ -239,7 +250,7 @@ export async function uploadShortToYouTube({
             },
           },
         });
-        console.log("[UPLOAD] Auto-posted engagement comment on Short!");
+        console.log(`[UPLOAD] Auto-posted engagement comment on ${isLongForm ? "Video" : "Short"}!`);
       }
     } catch (err) {
       const msg = String(err?.message || err || "");
@@ -253,6 +264,7 @@ export async function uploadShortToYouTube({
     }
   }
 
+  const thumbDimLabel = isLongForm ? "1280x720 documentary" : "1080x1920 Shorts";
   if (thumbnailPath && fs.existsSync(thumbnailPath)) {
     try {
       const thumbSizeBytes = fs.statSync(thumbnailPath).size;
@@ -261,7 +273,7 @@ export async function uploadShortToYouTube({
           `[UPLOAD] Custom thumbnail skipped (${(thumbSizeBytes / (1024 * 1024)).toFixed(2)} MB exceeds YouTube's 2 MB limit).`
         );
       } else {
-        console.log("[UPLOAD] Waiting for YouTube processing before setting 1080x1920 Shorts thumbnail...");
+        console.log(`[UPLOAD] Waiting for YouTube processing before setting ${thumbDimLabel} thumbnail...`);
         const ready = await waitForYouTubeProcessing(youtube, videoId);
         if (ready) {
           await youtube.thumbnails.set({
@@ -271,7 +283,7 @@ export async function uploadShortToYouTube({
               body: fs.createReadStream(thumbnailPath),
             },
           });
-          console.log("[UPLOAD] Custom 1080x1920 Shorts thumbnail applied!");
+          console.log(`[UPLOAD] Custom ${thumbDimLabel} thumbnail applied!`);
         } else {
           console.warn("[UPLOAD] YouTube processing timed out before thumbnail upload; video is uploaded.");
         }

@@ -12,6 +12,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_queue/storyboards.json" ||
       pathname === "/contents/_queue/characters.json" ||
       pathname === "/contents/_queue/news.json" ||
+      pathname === "/contents/_queue/documentaries.json" ||
       pathname === "/contents/_ops/content-calendar.csv" ||
       pathname === "/contents/_ops/streamer-permissions.csv" ||
       pathname === "/contents/_ops/processed-clips.json" ||
@@ -27,6 +28,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_queue/storyboards.json" ||
       pathname === "/contents/_queue/characters.json" ||
       pathname === "/contents/_queue/news.json" ||
+      pathname === "/contents/_queue/documentaries.json" ||
       pathname === "/contents/_ops/processed-clips.json"
     );
   }

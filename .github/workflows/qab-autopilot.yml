@@ -18,11 +18,37 @@ on:
           - publish-proposal
           - live
           - render-storyboard
+          - render-documentary
           - scout-news
           - publish-news
           - autopilot-news
           - dry-run
           - demo
+      doc_id:
+        description: "Documentary ID in _queue/documentaries.json (used with render-documentary)"
+        required: false
+        default: ""
+        type: string
+      doc_topic:
+        description: "Optional Documentary person or topic name if not using doc_id"
+        required: false
+        default: ""
+        type: string
+      doc_duration:
+        description: "Target Documentary duration in minutes (3, 5, or 8 max)"
+        required: false
+        default: "5"
+        type: string
+      doc_tone:
+        description: "Documentary style tone (investigative, prestige, rise-and-fall, tech-empire)"
+        required: false
+        default: "investigative"
+        type: string
+      doc_thumb_mood:
+        description: "Cartoon thumbnail mood (mugshot-drama, spotlight-stage, empire-noir, scandal-files)"
+        required: false
+        default: "mugshot-drama"
+        type: string
       news_id:
         description: "News story ID in _queue/news.json (used with publish-news)"
         required: false
@@ -155,7 +181,7 @@ concurrency:
 jobs:
   autopilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -239,6 +265,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          DOC_ID: ${{ inputs.doc_id || '' }}
+          DOC_TOPIC: ${{ inputs.doc_topic || '' }}
+          DOC_DURATION: ${{ inputs.doc_duration || '5' }}
+          DOC_TONE: ${{ inputs.doc_tone || 'investigative' }}
+          DOC_THUMB_MOOD: ${{ inputs.doc_thumb_mood || 'mugshot-drama' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
           NEWS_X_URL: ${{ inputs.x_url || '' }}
@@ -291,6 +322,8 @@ jobs:
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "render-documentary" ]; then
+            node scripts/documentary.mjs --doc-id="$DOC_ID" --topic="$DOC_TOPIC" --duration="$DOC_DURATION" --tone="$DOC_TONE" --thumb-mood="$DOC_THUMB_MOOD" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "scout-news" ]; then
             node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" --region="$NEWS_REGION" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "publish-news" ]; then
@@ -319,6 +352,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ACTION: ${{ inputs.action || 'propose' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          DOC_ID: ${{ inputs.doc_id || '' }}
+          DOC_TOPIC: ${{ inputs.doc_topic || '' }}
+          DOC_DURATION: ${{ inputs.doc_duration || '5' }}
+          DOC_TONE: ${{ inputs.doc_tone || 'investigative' }}
+          DOC_THUMB_MOOD: ${{ inputs.doc_thumb_mood || 'mugshot-drama' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ inputs.news_id || '' }}
           NEWS_X_URL: ${{ inputs.x_url || '' }}
@@ -350,6 +388,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          DOC_ID: ${{ inputs.doc_id || '' }}
+          DOC_TOPIC: ${{ inputs.doc_topic || '' }}
+          DOC_DURATION: ${{ inputs.doc_duration || '5' }}
+          DOC_TONE: ${{ inputs.doc_tone || 'investigative' }}
+          DOC_THUMB_MOOD: ${{ inputs.doc_thumb_mood || 'mugshot-drama' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ steps.heal.outputs.override_news_id || inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
@@ -392,6 +435,8 @@ jobs:
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine-retry1.log
+          elif [ "$ACTION" = "render-documentary" ]; then
+            node scripts/documentary.mjs --doc-id="$DOC_ID" --topic="$DOC_TOPIC" --duration="$DOC_DURATION" --tone="$DOC_TONE" --thumb-mood="$DOC_THUMB_MOOD" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "scout-news" ]; then
             node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" --region="$NEWS_REGION" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry1.log
           elif [ "$ACTION" = "publish-news" ]; then
@@ -420,6 +465,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ACTION: ${{ inputs.action || 'propose' }}
           PROPOSAL_ID: ${{ inputs.proposal_id || '' }}
+          DOC_ID: ${{ inputs.doc_id || '' }}
+          DOC_TOPIC: ${{ inputs.doc_topic || '' }}
+          DOC_DURATION: ${{ inputs.doc_duration || '5' }}
+          DOC_TONE: ${{ inputs.doc_tone || 'investigative' }}
+          DOC_THUMB_MOOD: ${{ inputs.doc_thumb_mood || 'mugshot-drama' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ steps.heal.outputs.override_news_id || inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
@@ -449,6 +499,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENABLE_HF_ANIMATION: ${{ vars.ENABLE_HF_ANIMATION || 'false' }}
+          DOC_ID: ${{ inputs.doc_id || '' }}
+          DOC_TOPIC: ${{ inputs.doc_topic || '' }}
+          DOC_DURATION: ${{ inputs.doc_duration || '5' }}
+          DOC_TONE: ${{ inputs.doc_tone || 'investigative' }}
+          DOC_THUMB_MOOD: ${{ inputs.doc_thumb_mood || 'mugshot-drama' }}
           STORYBOARD_ID: ${{ inputs.storyboard_id || '' }}
           NEWS_ID: ${{ steps.heal_2.outputs.override_news_id || steps.heal.outputs.override_news_id || inputs.news_id || '' }}
           NEWS_CATEGORY: ${{ inputs.news_category || 'all' }}
@@ -491,6 +546,8 @@ jobs:
             node scripts/autopilot.mjs --proposal-id="$PROPOSAL_ID" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "render-storyboard" ]; then
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine-retry2.log
+          elif [ "$ACTION" = "render-documentary" ]; then
+            node scripts/documentary.mjs --doc-id="$DOC_ID" --topic="$DOC_TOPIC" --duration="$DOC_DURATION" --tone="$DOC_TONE" --thumb-mood="$DOC_THUMB_MOOD" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "scout-news" ]; then
             node scripts/world-news.mjs --scout --category="$NEWS_CATEGORY" --region="$NEWS_REGION" --style="$NEWS_STYLE" 2>&1 | tee /tmp/qab-engine-retry2.log
           elif [ "$ACTION" = "publish-news" ]; then
@@ -523,6 +580,8 @@ jobs:
           path: |
             shorts/**/04_exports/*_FINAL.mp4
             shorts/**/04_exports/*_THUMB.jpg
+            compilations/**/04_exports/*_FINAL.mp4
+            compilations/**/04_exports/*_THUMB.jpg
           retention-days: 7
           if-no-files-found: ignore
 

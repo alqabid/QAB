@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "news", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "documentary", "news", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -118,6 +118,11 @@ const state = {
   newsStories: [],
   newsHistory: [],
   processedClips: [],
+  documentaries: [],
+  activeDoc: null,
+  docSubjectType: "auto",
+  docDurationMinutes: 5,
+  docIsResearching: false,
   newsStyle: "tabloid-brief",
   newsRegion: "global",
   newsCategory: "all",
@@ -285,6 +290,7 @@ function showToast(msg, type = "info", opts = {}) {
 
 function getPrimaryNavGroup(pageName) {
   if (pageName === "create" || pageName === "cartoon" || pageName === "storyboard") return "create";
+  if (pageName === "documentary") return "documentary";
   if (pageName === "approvals" || pageName === "tracker") return "approvals";
   return pageName;
 }
@@ -1975,6 +1981,7 @@ async function refreshAll() {
     state.calendarRows = [];
     state.newsStories = [];
     state.newsHistory = [];
+    state.documentaries = [];
     state.runs = [];
     state.activeRuns = [];
     state.runStepsById = {};
@@ -1982,8 +1989,10 @@ async function refreshAll() {
     state.insights = null;
     renderHomeStats();
     renderStreamerPicker();
+    renderRankingTopicPicker();
     renderCartoonStudio();
     renderStoryboardPage();
+    renderSavedDocumentaries();
     renderNewsFeed();
     renderProposals();
     renderTracker();
@@ -2009,6 +2018,7 @@ async function refreshAll() {
       charsFile,
       storyboardsFile,
       newsFile,
+      documentariesFile,
       processedClipsFile,
       runsRes,
     ] = await Promise.all([
@@ -2020,6 +2030,7 @@ async function refreshAll() {
       readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null })),
       readRepoFile("_queue/storyboards.json").catch(() => ({ text: "{\"storyboards\":[]}", sha: null })),
       readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
+      readRepoFile("_queue/documentaries.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_ops/processed-clips.json").catch(() => ({ text: "[]", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
@@ -2150,6 +2161,14 @@ async function refreshAll() {
     } catch {
       state.proposals = [];
     }
+
+    try {
+      const parsedDocs = JSON.parse(documentariesFile?.text || "{}");
+      state.documentaries = Array.isArray(parsedDocs?.items) ? parsedDocs.items : [];
+    } catch {
+      state.documentaries = [];
+    }
+    renderSavedDocumentaries();
 
     state.calendarRows = parseCalendarCsv(calendarFile.text);
     state.runs = runsRes.workflow_runs || [];
@@ -4990,6 +5009,378 @@ async function handleFullReset(triggerBtn) {
   document.getElementById("clearQueueBtn")?.addEventListener("click", (e) => {
     handleFullReset(e.currentTarget);
   });
+
+  bindDocumentaryEvents();
+}
+
+function updateDocThumbPreview() {
+  const doc = state.activeDoc;
+  const word =
+    document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() ||
+    doc?.thumbnail?.displayWord ||
+    "UNTOLD";
+  const plaqueTitle =
+    document.getElementById("docThumbPlaqueInput")?.value?.trim() ||
+    doc?.thumbnail?.plaqueTitle ||
+    doc?.canonicalTitle ||
+    "Subject";
+  const plaqueSub = doc?.thumbnail?.plaqueSub || "FULL STORY";
+
+  const wordEl = document.getElementById("docThumbStageWord");
+  const titleEl = document.getElementById("docThumbStagePlaqueTitle");
+  const subEl = document.getElementById("docThumbStagePlaqueSub");
+  const imgEl = document.getElementById("docThumbStageImg");
+  const silEl = document.getElementById("docThumbStageSilhouette");
+
+  if (wordEl) wordEl.textContent = word;
+  if (titleEl) titleEl.textContent = plaqueTitle;
+  if (subEl) subEl.textContent = plaqueSub;
+
+  const portraitUrl = doc?.research?.leadImageUrl || doc?.research?.images?.[0]?.url || "";
+  if (imgEl && silEl) {
+    if (portraitUrl) {
+      imgEl.src = portraitUrl;
+      imgEl.classList.remove("hidden");
+      silEl.classList.add("hidden");
+    } else {
+      imgEl.classList.add("hidden");
+      silEl.classList.remove("hidden");
+    }
+  }
+}
+
+function renderDocumentaryDossier() {
+  const wrap = document.getElementById("docDossierWrap");
+  const doc = state.activeDoc;
+  if (!wrap) return;
+  if (!doc) {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+
+  const titleEl = document.getElementById("docTitleInput");
+  const logEl = document.getElementById("docLoglineInput");
+  const provEl = document.getElementById("docProviderBadge");
+  const wordIn = document.getElementById("docThumbWordInput");
+  const plaqueIn = document.getElementById("docThumbPlaqueInput");
+  const promptIn = document.getElementById("docThumbPromptInput");
+  const metaEl = document.getElementById("docChapterMeta");
+
+  if (titleEl) titleEl.value = doc.youtubeTitle || "";
+  if (logEl) logEl.value = doc.logline || "";
+  if (provEl) provEl.textContent = `${doc.durationMinutes || 5}m · ${doc.llmProvider || "Verified"}`;
+  if (wordIn) wordIn.value = doc.thumbnail?.displayWord || "";
+  if (plaqueIn) plaqueIn.value = doc.thumbnail?.plaqueTitle || doc.canonicalTitle || "";
+  if (promptIn) promptIn.value = doc.thumbnail?.portraitPrompt || "";
+  if (metaEl) {
+    const chCount = (doc.chapters || []).length;
+    metaEl.textContent = `${chCount} chapters · max ${doc.durationMinutes || 5} min`;
+  }
+
+  updateDocThumbPreview();
+
+  const socialsEl = document.getElementById("docSocialsList");
+  const socials = doc.research?.verifiedSocials || [];
+  if (socialsEl) {
+    if (socials.length === 0) {
+      socialsEl.innerHTML = `<span class="doc-social-meta">No Wikidata official social handles found for this subject yet.</span>`;
+    } else {
+      socialsEl.innerHTML = socials
+        .map(
+          (s) => `
+          <a class="doc-social-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
+            <span>✓ ${escapeHtml(s.label)}</span>
+            <strong>${escapeHtml(s.handle)}</strong>
+            ${s.followers ? `<span class="doc-social-meta">(${escapeHtml(s.followers)})</span>` : ""}
+          </a>
+        `
+        )
+        .join("");
+    }
+  }
+
+  const chListEl = document.getElementById("docChaptersList");
+  if (chListEl) {
+    chListEl.innerHTML = (doc.chapters || [])
+      .map(
+        (ch, cIdx) => `
+        <div class="doc-chapter-card">
+          <div class="doc-chapter-top">
+            <span class="doc-chapter-badge">CHAPTER ${String(cIdx + 1).padStart(2, "0")} · ${escapeHtml(ch.eraLabel || "")}</span>
+            <input type="text" class="field-input doc-ch-title-input" data-cidx="${cIdx}" value="${escapeHtml(ch.title || "")}" style="flex:1; padding:6px 10px; font-size:13px" />
+          </div>
+          ${(ch.beats || [])
+            .map(
+              (b, bIdx) => `
+              <div class="doc-beat-item">
+                <span class="doc-beat-layout-pill">${escapeHtml(b.layout || "cinematic-video")} · ${escapeHtml(b.onScreenTitle || "")}</span>
+                <textarea class="field-input doc-beat-narration" data-cidx="${cIdx}" data-bidx="${bIdx}" rows="2" style="font-size:12.5px">${escapeHtml(b.narration || "")}</textarea>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `
+      )
+      .join("");
+
+    chListEl.querySelectorAll(".doc-ch-title-input").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const ci = Number(inp.dataset.cidx);
+        if (state.activeDoc?.chapters?.[ci]) state.activeDoc.chapters[ci].title = inp.value;
+      });
+    });
+    chListEl.querySelectorAll(".doc-beat-narration").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const ci = Number(ta.dataset.cidx);
+        const bi = Number(ta.dataset.bidx);
+        if (state.activeDoc?.chapters?.[ci]?.beats?.[bi]) {
+          state.activeDoc.chapters[ci].beats[bi].narration = ta.value;
+        }
+      });
+    });
+  }
+
+  const bibEl = document.getElementById("docBibliographyList");
+  const bib = doc.research?.bibliography || [];
+  if (bibEl) {
+    bibEl.innerHTML = bib
+      .map(
+        (src) => `
+        <div class="doc-bib-item">
+          <strong>[${Number(src.id)}] ${escapeHtml(src.publisher)}</strong>${src.date ? ` (${escapeHtml(src.date)})` : ""}:
+          <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.title)} ↗</a>
+        </div>
+      `
+      )
+      .join("");
+  }
+}
+
+function syncActiveDocEditsFromDom() {
+  if (!state.activeDoc) return null;
+  const d = state.activeDoc;
+  d.youtubeTitle = document.getElementById("docTitleInput")?.value?.trim() || d.youtubeTitle;
+  d.logline = document.getElementById("docLoglineInput")?.value?.trim() || d.logline;
+  d.thumbnail = d.thumbnail || {};
+  d.thumbnail.displayWord =
+    document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() || d.thumbnail.displayWord;
+  d.thumbnail.plaqueTitle =
+    document.getElementById("docThumbPlaqueInput")?.value?.trim() || d.thumbnail.plaqueTitle;
+  d.thumbnail.portraitPrompt =
+    document.getElementById("docThumbPromptInput")?.value?.trim() || d.thumbnail.portraitPrompt;
+  d.thumbMood = document.getElementById("docThumbMoodSelect")?.value || d.thumbMood;
+  d.thumbnail.mood = d.thumbMood;
+  d.tone = document.getElementById("docToneSelect")?.value || d.tone;
+  d.updatedAt = new Date().toISOString();
+  return d;
+}
+
+async function saveDocumentaryToRepo(statusVal = "DRAFT") {
+  if (!requireAuth()) return null;
+  const doc = syncActiveDocEditsFromDom();
+  if (!doc) return null;
+  doc.status = statusVal;
+
+  const latest = await readRepoFile("_queue/documentaries.json").catch(() => ({
+    text: "{\"items\":[]}",
+    sha: null,
+  }));
+  let db = { items: [] };
+  try {
+    db = JSON.parse(latest.text || "{}");
+  } catch {}
+  const list = Array.isArray(db.items) ? db.items.filter((x) => x.id !== doc.id) : [];
+  list.unshift(doc);
+
+  await ghApi(`/contents/_queue/documentaries.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `chore(studio): save documentary ${doc.id} [skip ci]`,
+      content: encodeBase64Utf8(JSON.stringify({ updatedAt: new Date().toISOString(), items: list.slice(0, 40) }, null, 2)),
+      ...(latest.sha ? { sha: latest.sha } : {}),
+      branch: CONFIG.branch,
+    }),
+  });
+  state.documentaries = list.slice(0, 40);
+  renderSavedDocumentaries();
+  return doc;
+}
+
+async function handleResearchDocumentary() {
+  if (!requireAuth()) return;
+  const topic = document.getElementById("docTopicInput")?.value?.trim() || "";
+  if (!topic) {
+    showToast("Enter a person or topic to research.", "error");
+    return;
+  }
+
+  const btn = document.getElementById("docResearchBtn");
+  const statusEl = document.getElementById("docStatusMsg");
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "Researching Wikipedia, Wikidata legit socials, news & drafting chapters…";
+
+  try {
+    const res = await fetch("/api/documentary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        topic,
+        subjectType: state.docSubjectType || "auto",
+        durationMinutes: state.docDurationMinutes || 5,
+        tone: document.getElementById("docToneSelect")?.value || "investigative",
+        thumbMood: document.getElementById("docThumbMoodSelect")?.value || "mugshot-drama",
+        customNotes: document.getElementById("docNotesInput")?.value?.trim() || "",
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok || !data?.doc) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    state.activeDoc = data.doc;
+    renderDocumentaryDossier();
+    if (statusEl) {
+      const sCount = (data.doc.research?.verifiedSocials || []).length;
+      const bCount = (data.doc.research?.bibliography || []).length;
+      statusEl.textContent = `Ready — ${sCount} verified socials, ${bCount} bibliography sources.`;
+    }
+    showToast("Documentary dossier & script drafted!", "success");
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `Research failed: ${err.message}`;
+    showToast(`Research failed: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handlePublishDocumentary() {
+  if (!requireAuth()) return;
+  const btn = document.getElementById("docPublishBtn");
+  if (btn) btn.disabled = true;
+  try {
+    const saved = await saveDocumentaryToRepo("QUEUED");
+    if (!saved) return;
+    const privacy = document.getElementById("docPrivacySelect")?.value || "public";
+    const ok = await triggerWorkflow({
+      action: "render-documentary",
+      doc_id: saved.id,
+      doc_topic: saved.topic,
+      doc_duration: String(saved.durationMinutes || 5),
+      doc_tone: saved.tone || "investigative",
+      doc_thumb_mood: saved.thumbMood || "mugshot-drama",
+      privacy_status: privacy,
+    });
+    if (ok) {
+      addActiveTrack({
+        id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        action: "render-documentary",
+        format: "documentary",
+        title: saved.youtubeTitle || saved.topic,
+        streamerName: saved.canonicalTitle || saved.topic,
+        proposalId: saved.id,
+        dispatchedAtMs: Date.now(),
+        matchedRunId: null,
+        status: "dispatching",
+        youtubeUrl: "",
+        completedAtMs: null,
+      });
+      navigateTo("tracker");
+      renderTracker();
+      updateLiveClocks();
+      showToast("Documentary render & publish workflow started!", "success");
+      setTimeout(refreshAll, 2500);
+    }
+  } catch (err) {
+    showToast(`Documentary publish failed: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderSavedDocumentaries() {
+  const container = document.getElementById("docSavedList");
+  if (!container) return;
+  const list = Array.isArray(state.documentaries) ? state.documentaries : [];
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-msg">No saved documentaries yet. Enter any person or topic above to generate your first 16:9 documentary.</div>`;
+    return;
+  }
+  container.innerHTML = list
+    .slice(0, 12)
+    .map(
+      (d) => `
+      <div class="history-row" style="align-items:center">
+        <div>
+          <strong>${escapeHtml(d.youtubeTitle || d.topic)}</strong>
+          <div class="mono" style="font-size:11.5px; color:var(--muted)">
+            ${escapeHtml(d.status || "DRAFT")} · ${Number(d.durationMinutes || 5)}m 16:9 · ${escapeHtml(d.topic || "")}
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center">
+          <button type="button" class="pill-btn pill-soft doc-load-btn" data-docid="${escapeHtml(d.id)}" style="padding:6px 12px; font-size:12px">Load</button>
+          ${
+            d.youtubeUrl
+              ? `<a href="${escapeHtml(d.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-dark" style="padding:6px 12px; font-size:12px">Watch ↗</a>`
+              : ""
+          }
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  container.querySelectorAll(".doc-load-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = (state.documentaries || []).find((x) => x.id === btn.dataset.docid);
+      if (found) {
+        state.activeDoc = JSON.parse(JSON.stringify(found));
+        renderDocumentaryDossier();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+}
+
+function bindDocumentaryEvents() {
+  document.querySelectorAll("#docTypeChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.docSubjectType = btn.dataset.doctype || "auto";
+      document.querySelectorAll("#docTypeChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+    });
+  });
+
+  document.querySelectorAll("#docDurationChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.docDurationMinutes = Number(btn.dataset.docdur) || 5;
+      document.querySelectorAll("#docDurationChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+    });
+  });
+
+  document.getElementById("docResearchBtn")?.addEventListener("click", handleResearchDocumentary);
+  document.getElementById("docTopicInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleResearchDocumentary();
+    }
+  });
+  document.getElementById("docThumbWordInput")?.addEventListener("input", updateDocThumbPreview);
+  document.getElementById("docThumbPlaqueInput")?.addEventListener("input", updateDocThumbPreview);
+  document.getElementById("docSaveDraftBtn")?.addEventListener("click", async () => {
+    try {
+      await saveDocumentaryToRepo("DRAFT");
+      showToast("Documentary draft saved!", "success");
+    } catch (err) {
+      showToast(`Save failed: ${err.message}`, "error");
+    }
+  });
+  document.getElementById("docPublishBtn")?.addEventListener("click", handlePublishDocumentary);
 }
 
 async function init() {

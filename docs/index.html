@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=21" />
+    <link rel="stylesheet" href="styles.css?v=22" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -41,6 +41,7 @@
           <nav class="nav-links" aria-label="Primary">
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
             <button type="button" class="nav-btn" data-nav="create">Create</button>
+            <button type="button" class="nav-btn" data-nav="documentary">Documentary</button>
             <button type="button" class="nav-btn" data-nav="news">
               News &amp; X
               <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
@@ -162,6 +163,9 @@
                 <button type="button" class="pill-btn pill-outline" data-nav="storyboard">
                   Script &amp; Storyboard
                 </button>
+                <button type="button" class="pill-btn pill-outline" data-nav="documentary">
+                  Documentary Studio 🎬
+                </button>
                 <button type="button" class="pill-btn pill-outline" data-nav="news">
                   World News Desk ★
                 </button>
@@ -236,6 +240,7 @@
             <button type="button" class="subnav-pill active" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
           </div>
           <div class="page-head">
             <div>
@@ -402,6 +407,7 @@
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill active" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
           </div>
           <div class="page-head">
             <div>
@@ -527,6 +533,7 @@
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill active" data-nav="storyboard">Storyboard Chat</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
           </div>
           <div class="page-head">
             <div>
@@ -644,6 +651,194 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2E: FULL-LENGTH 16:9 DOCUMENTARY STUDIO -->
+        <section id="page-documentary" class="page">
+          <div class="workspace-subnav" aria-label="Create modes">
+            <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
+            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
+            <button type="button" class="subnav-pill active" data-nav="documentary">Documentary (16:9)</button>
+          </div>
+
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Documentary Studio (16:9 Full Video)</h2>
+              <p class="page-desc">
+                Enter any popular person or topic — AI researches verified facts, legit official socials, real archival clips, bibliography citations, and a GTA/SunnyV2 painted-cartoon thumbnail for a clean cinematic YouTube documentary (up to 8 min).
+              </p>
+            </div>
+          </div>
+
+          <div class="doc-setup-card">
+            <div class="doc-form-row">
+              <div class="field-wrap" style="flex: 2; min-width: 240px;">
+                <label for="docTopicInput">Person, Empire, or Documentary Topic</label>
+                <input
+                  id="docTopicInput"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Burna Boy, Elon Musk, The Collapse of FTX, History of Bitcoin…"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field-wrap" style="min-width: 190px;">
+                <label>Subject Type</label>
+                <div class="streamer-chips" id="docTypeChips">
+                  <button type="button" class="streamer-chip selected" data-doctype="auto">Auto</button>
+                  <button type="button" class="streamer-chip" data-doctype="person">Person</button>
+                  <button type="button" class="streamer-chip" data-doctype="topic">Topic</button>
+                </div>
+              </div>
+              <div class="field-wrap" style="min-width: 210px;">
+                <label>Max Runtime (16:9)</label>
+                <div class="streamer-chips" id="docDurationChips">
+                  <button type="button" class="streamer-chip" data-docdur="3">3 min</button>
+                  <button type="button" class="streamer-chip selected" data-docdur="5">5 min ★</button>
+                  <button type="button" class="streamer-chip" data-docdur="8">8 min (Max)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-form-row" style="margin-top: 12px;">
+              <div class="field-wrap" style="flex: 1; min-width: 200px;">
+                <label for="docToneSelect">Cinematic Tone</label>
+                <select id="docToneSelect" class="field-input">
+                  <option value="investigative" selected>Dark Investigative (SunnyV2 / Patrick Cc)</option>
+                  <option value="prestige">Cinematic Prestige (Netflix)</option>
+                  <option value="rise-and-fall">Rise &amp; Fall Chronicle</option>
+                  <option value="tech-empire">Modern Tech &amp; Empire (MagnatesMedia)</option>
+                </select>
+              </div>
+              <div class="field-wrap" style="flex: 1; min-width: 200px;">
+                <label for="docThumbMoodSelect">Painted-Cartoon Thumbnail Mood</label>
+                <select id="docThumbMoodSelect" class="field-input">
+                  <option value="mugshot-drama" selected>Mugshot / Dramatic Spotlight ★</option>
+                  <option value="spotlight-stage">Stage Spotlight</option>
+                  <option value="empire-noir">Empire Noir</option>
+                  <option value="scandal-files">Scandal &amp; Files</option>
+                </select>
+              </div>
+              <div class="field-wrap" style="flex: 1.4; min-width: 220px;">
+                <label for="docNotesInput">Optional Storytelling Focus / Angle</label>
+                <input
+                  id="docNotesInput"
+                  type="text"
+                  class="field-input"
+                  placeholder="Optional focus (e.g. Focus on 2019-2024 global stadium expansion)"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="doc-actions-bar">
+              <button id="docResearchBtn" type="button" class="pill-btn pill-dark">
+                🔍 Research Facts, Socials &amp; Draft Documentary
+              </button>
+              <span id="docStatusMsg" class="doc-status-msg"></span>
+            </div>
+          </div>
+
+          <div id="docDossierWrap" class="doc-dossier-wrap hidden">
+            <div class="doc-dossier-grid">
+              <div class="doc-col">
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Documentary Packaging</h3>
+                    <span id="docProviderBadge" class="mono doc-mini-badge">Qwen 4 Verified</span>
+                  </div>
+                  <div class="field-wrap">
+                    <label for="docTitleInput">YouTube Title (Long-Form 16:9)</label>
+                    <input id="docTitleInput" type="text" class="field-input" />
+                  </div>
+                  <div class="field-wrap" style="margin-top: 10px;">
+                    <label for="docLoglineInput">Story Hook / Summary</label>
+                    <textarea id="docLoglineInput" class="field-input" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Verified Legit Official Socials</h3>
+                    <span class="doc-verified-pill">Wikidata Checked</span>
+                  </div>
+                  <div id="docSocialsList" class="doc-socials-row"></div>
+                </div>
+
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Painted-Cartoon 16:9 Thumbnail Preview</h3>
+                    <span class="doc-mini-badge">Text Behind Subject</span>
+                  </div>
+                  <div id="docThumbPreview" class="doc-thumb-stage">
+                    <div class="doc-thumb-overhead"></div>
+                    <div id="docThumbStageWord" class="doc-thumb-behind-word">UNTOLD</div>
+                    <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
+                    <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
+                    <div class="doc-thumb-plaque">
+                      <div id="docThumbStagePlaqueTitle" class="doc-thumb-plaque-title">Subject</div>
+                      <div id="docThumbStagePlaqueSub" class="doc-thumb-plaque-sub">FULL STORY</div>
+                    </div>
+                  </div>
+                  <div class="doc-form-row" style="margin-top: 10px;">
+                    <div class="field-wrap" style="flex: 1;">
+                      <label for="docThumbWordInput">Huge Text Behind Head</label>
+                      <input id="docThumbWordInput" type="text" class="field-input" maxlength="14" />
+                    </div>
+                    <div class="field-wrap" style="flex: 1;">
+                      <label for="docThumbPlaqueInput">Placard Nameplate</label>
+                      <input id="docThumbPlaqueInput" type="text" class="field-input" maxlength="28" />
+                    </div>
+                  </div>
+                  <div class="field-wrap" style="margin-top: 8px;">
+                    <label for="docThumbPromptInput">Cartoon Portrait Style Prompt</label>
+                    <textarea id="docThumbPromptInput" class="field-input" rows="2"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-col">
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Animated Storyboard Chapters</h3>
+                    <span id="docChapterMeta" class="mono doc-mini-badge">0 chapters</span>
+                  </div>
+                  <div id="docChaptersList" class="doc-chapters-list"></div>
+                </div>
+
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Bibliography &amp; Verified Sources</h3>
+                    <span class="doc-mini-badge">Included in Video + Description</span>
+                  </div>
+                  <div id="docBibliographyList" class="doc-bib-list"></div>
+                </div>
+
+                <div class="doc-publish-bar">
+                  <select id="docPrivacySelect" class="sb-pill-select" title="YouTube Privacy on Publish">
+                    <option value="public" selected>Publish: Public</option>
+                    <option value="unlisted">Draft: Unlisted</option>
+                    <option value="private">Private</option>
+                  </select>
+                  <button id="docSaveDraftBtn" type="button" class="pill-btn pill-soft">
+                    Save Draft
+                  </button>
+                  <button id="docPublishBtn" type="button" class="pill-btn pill-dark">
+                    🎬 Render &amp; Publish Full Documentary →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box" style="margin-top: 22px;">
+            <div class="panel-head">
+              <h3>Saved &amp; Published Documentaries</h3>
+              <span class="mono" style="font-size: 12px; color: var(--muted)">16:9 Full-Length Archive</span>
+            </div>
+            <div id="docSavedList" class="row-stack"></div>
           </div>
         </section>
 
@@ -915,6 +1110,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=30"></script>
+    <script src="app.js?v=31"></script>
   </body>
 </html>

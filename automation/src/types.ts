@@ -457,3 +457,99 @@ export type WorldNewsJobProps = {
   musicSrc?: string;
   musicBaseVolume?: number;
 };
+
+export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
+export type DocumentaryThumbMood = "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
+export type DocumentaryBeatLayout =
+  | "cinematic-video"
+  | "dossier-split"
+  | "social-spotlight"
+  | "timeline-arc"
+  | "stat-impact";
+
+export type VerifiedSocial = {
+  platform: "x" | "instagram" | "youtube" | "tiktok" | "facebook" | "spotify" | "website";
+  label: string;
+  handle: string;
+  url: string;
+  verifiedSource: string;
+  followers?: string;
+  bio?: string;
+  avatarUrl?: string;
+};
+
+export type BibliographySource = {
+  id: number;
+  title: string;
+  publisher: string;
+  url: string;
+  date?: string;
+  type: "encyclopedia" | "wikidata" | "official" | "news" | "media";
+};
+
+export type DocumentaryTimelineNode = {
+  year: string;
+  label: string;
+  active?: boolean;
+};
+
+export type DocumentaryBeat = {
+  id: string;
+  chapterIndex: number;
+  chapterTitle: string;
+  chapterEra?: string;
+  isChapterOpener?: boolean;
+  layout: DocumentaryBeatLayout;
+  narration: string;
+  durationInFrames: number;
+  audioSrc?: string;
+  captions?: CaptionPage[];
+  bgVideoSrc?: string;
+  bgVideoStartFrame?: number;
+  bgImageSrc?: string;
+  mediaCredit?: string;
+  onScreenTitle?: string;
+  bullets?: string[];
+  quoteText?: string;
+  quoteAuthor?: string;
+  statValue?: string;
+  statLabel?: string;
+  social?: VerifiedSocial;
+  timelineNodes?: DocumentaryTimelineNode[];
+  citationLabel?: string;
+  sfx?: "whoosh" | "boom" | "pop" | "none";
+};
+
+export type DocumentaryJobProps = {
+  projectId: string;
+  topic: string;
+  subjectType: "person" | "topic";
+  title: string;
+  subtitle: string;
+  tone: DocumentaryTone;
+  accentColor: string;
+  brandName: string;
+  brandHandle: string;
+  fps: number;
+  durationInFrames: number;
+  showCaptions?: boolean;
+  beats: DocumentaryBeat[];
+  verifiedSocials: VerifiedSocial[];
+  bibliography: BibliographySource[];
+  musicSrc?: string;
+  musicBaseVolume?: number;
+};
+
+export type DocumentaryThumbProps = {
+  displayWord: string;
+  plaqueTitle: string;
+  plaqueSub?: string;
+  kicker?: string;
+  mood: DocumentaryThumbMood;
+  accentColor: string;
+  bgImageSrc?: string;
+  subjectCutoutSrc?: string;
+  subjectPhotoFallbackSrc?: string;
+  showPlaque?: boolean;
+};
+

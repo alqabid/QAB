@@ -5,8 +5,12 @@ import { QabThumb } from "./QabThumb";
 import { QabCartoonThumb } from "./QabCartoonThumb";
 import { QabStoryboardShort, computeStoryboardTotalFrames } from "./QabStoryboardShort";
 import { QabNewsShort, computeNewsTotalFrames } from "./QabNewsShort";
+import { QabDocumentary, computeDocumentaryTotalFrames } from "./QabDocumentary";
+import { QabDocumentaryThumb } from "./QabDocumentaryThumb";
 import type {
   CartoonThumbProps,
+  DocumentaryJobProps,
+  DocumentaryThumbProps,
   ShortJobProps,
   StoryboardJobProps,
   ThumbJobProps,
@@ -165,6 +169,74 @@ const defaultNewsProps: WorldNewsJobProps = {
   ],
 };
 
+const defaultDocumentaryProps: DocumentaryJobProps = {
+  projectId: "preview-documentary",
+  topic: "Burna Boy",
+  subjectType: "person",
+  title: "The Rise of Burna Boy",
+  subtitle: "From Port Harcourt to global stadium headliner.",
+  tone: "investigative",
+  accentColor: "#EF4444",
+  brandName: "QAB",
+  brandHandle: "@qabid1",
+  fps: 30,
+  durationInFrames: 300,
+  showCaptions: true,
+  verifiedSocials: [
+    {
+      platform: "x",
+      label: "X (Twitter)",
+      handle: "@burnaboy",
+      url: "https://x.com/burnaboy",
+      verifiedSource: "Verified via Wikidata (Q16199441)",
+    },
+  ],
+  bibliography: [
+    {
+      id: 1,
+      title: "Burna Boy — Wikipedia",
+      publisher: "Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Burna_Boy",
+      type: "encyclopedia",
+    },
+  ],
+  beats: [
+    {
+      id: "doc-b1",
+      chapterIndex: 1,
+      chapterTitle: "Origins",
+      chapterEra: "2012",
+      isChapterOpener: true,
+      layout: "cinematic-video",
+      narration: "In 2012, few predicted a Lagos breakthrough would sell out stadiums worldwide.",
+      onScreenTitle: "The Early Breakthrough",
+      citationLabel: "[1] Wikipedia",
+      durationInFrames: 180,
+    },
+  ],
+};
+
+const defaultDocumentaryThumbProps: DocumentaryThumbProps = {
+  displayWord: "BURNA",
+  plaqueTitle: "Burna Boy",
+  plaqueSub: "1991 - 2026",
+  mood: "mugshot-drama",
+  accentColor: "#EF4444",
+  showPlaque: true,
+};
+
+const calculateDocumentaryMetadata: CalculateMetadataFunction<DocumentaryJobProps> = ({
+  props,
+}) => {
+  const computed = computeDocumentaryTotalFrames(props.beats || []);
+  return {
+    durationInFrames: Math.min(14400, Math.max(90, Number(props.durationInFrames) || computed)),
+    fps: Number(props.fps) || 30,
+    width: 1920,
+    height: 1080,
+  };
+};
+
 const calculateMetadata: CalculateMetadataFunction<ShortJobProps> = ({
   props,
 }) => {
@@ -232,6 +304,23 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={defaultNewsProps}
         calculateMetadata={calculateNewsMetadata}
+      />
+      <Composition
+        id="QabDocumentary"
+        component={QabDocumentary}
+        durationInFrames={defaultDocumentaryProps.durationInFrames}
+        fps={defaultDocumentaryProps.fps}
+        width={1920}
+        height={1080}
+        defaultProps={defaultDocumentaryProps}
+        calculateMetadata={calculateDocumentaryMetadata}
+      />
+      <Still
+        id="QabDocumentaryThumb"
+        component={QabDocumentaryThumb}
+        width={1280}
+        height={720}
+        defaultProps={defaultDocumentaryThumbProps}
       />
       <Still
         id="QabThumb"

@@ -15,8 +15,18 @@ import {
 import * as apiNews from "../../docs/api/news.js";
 import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
 import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
-import { mergeNewsDb } from "../scripts/sync-state.mjs";
+import { mergeDocumentaries, mergeNewsDb } from "../scripts/sync-state.mjs";
 import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
+import {
+  buildBibliography,
+  extractVerifiedSocialsFromClaims,
+  formatYouTubeDocumentaryDescription,
+} from "../scripts/lib/doc-researcher.mjs";
+import {
+  buildBibliography as apiBuildBibliography,
+  extractVerifiedSocialsFromClaims as apiExtractVerifiedSocialsFromClaims,
+  formatYouTubeDocumentaryDescription as apiFormatYouTubeDocumentaryDescription,
+} from "../../docs/api/_doc-researcher.js";
 import {
   matchesEntityInFilename,
   extractArticleVideosFromHtml,
@@ -260,4 +270,85 @@ test("Video-First YouTube Atom feed parser, article video extractor, and Qwen 4 
   assert.equal(typeof generateFreeVisionJson, "function");
   const freeLlmSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "lib", "free-llm.mjs"), "utf8");
   assert.match(freeLlmSrc, /Qwen\/Qwen4-35B-A3B/);
+});
+
+test("Documentary researcher extracts legit Wikidata socials, formats bibliography & chapters, and preserves long-form meta", () => {
+  const claims = {
+    P2002: [
+      { rank: "normal", mainsnak: { datavalue: { value: "burnaboy" } } },
+      { rank: "deprecated", mainsnak: { datavalue: { value: "oldfakehandle" } } },
+    ],
+    P2003: [{ rank: "normal", mainsnak: { datavalue: { value: "burnaboygram" } } }],
+    P2397: [{ rank: "normal", mainsnak: { datavalue: { value: "UCEzDdKv0V3F0S2J6W0z" } } }],
+    P7085: [{ rank: "normal", mainsnak: { datavalue: { value: "burnaboy" } } }],
+    P856: [{ rank: "normal", mainsnak: { datavalue: { value: "https://www.onaspaceship.com" } } }],
+  };
+
+  const engSocials = extractVerifiedSocialsFromClaims(claims, "Q16199441");
+  const apiSocials = apiExtractVerifiedSocialsFromClaims(claims, "Q16199441");
+  assert.deepEqual(engSocials, apiSocials);
+  assert.equal(engSocials.length, 5);
+  assert.equal(engSocials[0].handle, "@burnaboy");
+  assert.equal(engSocials[0].url, "https://x.com/burnaboy");
+  assert.ok(!engSocials.some((s) => s.handle.includes("oldfakehandle")));
+
+  const mockResearch = {
+    topic: "Burna Boy",
+    canonicalTitle: "Burna Boy",
+    qid: "Q16199441",
+    wikipediaUrl: "https://en.wikipedia.org/wiki/Burna_Boy",
+    wikidataUrl: "https://www.wikidata.org/wiki/Q16199441",
+    verifiedSocials: engSocials,
+    news: [{ title: "Burna Boy global tour", source: "Billboard", link: "https://example.com/news1", pubDate: "2026-01-01" }],
+    images: [],
+  };
+
+  const bib = buildBibliography(mockResearch);
+  const apiBib = apiBuildBibliography(mockResearch);
+  assert.deepEqual(bib, apiBib);
+  assert.ok(bib.length >= 3);
+
+  const desc = formatYouTubeDocumentaryDescription({
+    summary: "Deep dive documentary.",
+    chapters: [
+      { title: "Origins", startSec: 0 },
+      { title: "Global Breakthrough", startSec: 64 },
+    ],
+    socials: engSocials,
+    bibliography: bib,
+    topic: "Burna Boy",
+  });
+  const apiDesc = apiFormatYouTubeDocumentaryDescription({
+    summary: "Deep dive documentary.",
+    chapters: [
+      { title: "Origins", startSec: 0 },
+      { title: "Global Breakthrough", startSec: 64 },
+    ],
+    socials: engSocials,
+    bibliography: bib,
+    topic: "Burna Boy",
+  });
+  assert.equal(desc, apiDesc);
+  assert.match(desc, /00:00 — Origins/);
+  assert.match(desc, /01:04 — Global Breakthrough/);
+  assert.match(desc, /VERIFIED OFFICIAL SOCIALS & LINKS/);
+  assert.match(desc, /SOURCES & BIBLIOGRAPHY:/);
+
+  const longMeta = sanitizeYouTubeUploadMeta({}, {}, { isLongForm: true });
+  assert.equal(longMeta.title, "QAB Documentary");
+  const longComment = buildEngagementComment({}, {}, { isLongForm: true });
+  assert.match(longComment, /documentary surprised you most/i);
+
+  const mergedDocs = mergeDocumentaries(
+    { items: [{ id: "doc_1", status: "DRAFT", topic: "FTX" }] },
+    { items: [{ id: "doc_2", status: "DRAFT", topic: "NVIDIA" }] },
+    { items: [{ id: "doc_1", status: "PUBLISHED", youtubeUrl: "https://www.youtube.com/watch?v=abc123" }] }
+  );
+  assert.equal(mergedDocs.items.length, 2);
+  const doc1 = mergedDocs.items.find((d) => d.id === "doc_1");
+  assert.equal(doc1.status, "PUBLISHED");
+
+  const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
+  const matches = ghApiSrc.match(/\/contents\/_queue\/documentaries\.json/g) || [];
+  assert.equal(matches.length, 2, "github.js allowlist must permit both GET and PUT on _queue/documentaries.json");
 });
