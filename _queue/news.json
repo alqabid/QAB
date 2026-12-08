@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:59:47.488Z",
+  "updatedAt": "2026-12-08T12:00:03.691Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -253,6 +253,86 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T11:59:30.802Z"
+    },
+    {
+      "id": "wn_d8d073ca86",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
+      "hookHeadline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEM",
+      "viralTitle": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH #shorts",
+      "summary": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
+      "sourceName": "KQEN News Radio",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcEdUV1ZXbWFSYWpqc3RSUHR2djJjYTFPaFBPTGZ2N3BKZXRJcWtOYkxiTzM1V1NpNkI1RERVMnF4VVByOTc0OUlTX09rRzZ3Rl90TGdFWnpRdGgwTGZfSkxDOW9DbHNEa09USVo4bzNoWFFaTHlkQlUyelFpSVA5czRlSmlEMDY0eV95blAybi1ELUFFc21mRXd1TXRiQzZub01jYQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 11:17:36 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T11:59:46.762Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "ROSEBURG HIGH SCHOOL",
+          "role": "Public school in Oregon, United States",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "WINTER CHOIR",
+          "role": "American children's choir in Utah",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/One_Voice_Children%27s_Choir_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#ROSEBURGHIGH",
+        "#WINTERCHOIR",
+        "#THURSDAYDECEMBER",
+        "#fyp"
+      ],
+      "youtubeDescription": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\nROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ROSEBURGHIGH #WINTERCHOIR #THURSDAYDECEMBER #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH.",
+          "speakerName": "ROSEBURG HIGH SCHOOL",
+          "speakerRole": "Public school in Oregon, United States",
+          "subjects": [
+            {
+              "name": "ROSEBURG HIGH SCHOOL",
+              "role": "Public school in Oregon, United States",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "ROSEBURGHIGH",
+        "WINTERCHOIR",
+        "THURSDAYDECEMBER",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-08T12:00:02.012Z"
     },
     {
       "id": "wn_d05830516d",
@@ -2683,69 +2763,6 @@
               "name": "Two Los Angeles",
               "role": "Most populous city in California, US",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/330px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d8d073ca86",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
-      "hookHeadline": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEM",
-      "viralTitle": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH #shorts",
-      "summary": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH",
-      "sourceName": "KQEN News Radio",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcEdUV1ZXbWFSYWpqc3RSUHR2djJjYTFPaFBPTGZ2N3BKZXRJcWtOYkxiTzM1V1NpNkI1RERVMnF4VVByOTc0OUlTX09rRzZ3Rl90TGdFWnpRdGgwTGZfSkxDOW9DbHNEa09USVo4bzNoWFFaTHlkQlUyelFpSVA5czRlSmlEMDY0eV95blAybi1ELUFFc21mRXd1TXRiQzZub01jYQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:17:36 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.762Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "ROSEBURG HIGH SCHOOL",
-          "role": "Public school in Oregon, United States",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "WINTER CHOIR",
-          "role": "American children's choir in Utah",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/One_Voice_Children%27s_Choir_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#ROSEBURGHIGH",
-        "#WINTERCHOIR",
-        "#THURSDAYDECEMBER",
-        "#fyp"
-      ],
-      "youtubeDescription": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH\n\nReported via KQEN News Radio.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ROSEBURGHIGH #WINTERCHOIR #THURSDAYDECEMBER #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "ROSEBURG HIGH SCHOOL WINTER CHOIR CONCERT THURSDAY DECEMBER 10TH.",
-          "speakerName": "ROSEBURG HIGH SCHOOL",
-          "speakerRole": "Public school in Oregon, United States",
-          "subjects": [
-            {
-              "name": "ROSEBURG HIGH SCHOOL",
-              "role": "Public school in Oregon, United States",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg/330px-Roseburg_High_School_%28Roseburg%2C_Oregon%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
