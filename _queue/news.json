@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:21:16.711Z",
+  "updatedAt": "2026-12-08T15:21:21.430Z",
   "stories": [
     {
       "id": "wn_e6fa5f76cb",
@@ -82,6 +82,113 @@
         "Group"
       ],
       "updatedAt": "2026-12-08T15:21:14.879Z"
+    },
+    {
+      "id": "wn_2eaaa01428",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'",
+      "hookHeadline": "TRUMP'S ENTITLED CLAIM GETS HARSH REALITY CHECK",
+      "viralTitle": "Trump's 'entitled' claim gets absolute reality check #shorts",
+      "summary": "Donald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.",
+      "sourceName": "Raw Story",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Z9IBe0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Zw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 03:31:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-08T10:27:44.339Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Trump",
+        "#News",
+        "#Politics",
+        "#RealityCheck",
+        "#QAB",
+        "#USNews",
+        "#DonaldTrump",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "Trump",
+        "News",
+        "Politics",
+        "RealityCheck",
+        "QAB",
+        "USNews",
+        "DonaldTrump",
+        "BreakingNews",
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews"
+      ],
+      "youtubeDescription": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'\n\nDonald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.\n\n#Trump #News #Politics #RealityCheck #QAB #USNews #DonaldTrump #BreakingNews #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Donald Trump speaking publicly",
+        "Trump reality check news report",
+        "Trump press conference speech",
+        "Trump interview speech news",
+        "Trump entitled claim gets harsh news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Donald Trump faces a brutal reality check over an entitled claim he made.",
+          "layout": "full",
+          "videoQuery": "Donald Trump speaking publicly",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold text overlay highlighting Trump claim reality check.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "Critics issued a direct rebuttal declaring that not a single word of this is true.",
+          "layout": "full",
+          "videoQuery": "Trump reality check news report",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphic showing the quote not a single word is true.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T15:21:20.478Z"
     },
     {
       "id": "wn_fa84f6d681",
@@ -2033,117 +2140,6 @@
             }
           ],
           "visualPrompt": "Graphics showing college football draft prospects and team logos.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_2eaaa01428",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'",
-      "hookHeadline": "TRUMP'S ENTITLED CLAIM GETS HARSH REALITY CHECK",
-      "viralTitle": "Trump's 'entitled' claim gets absolute reality check #shorts",
-      "summary": "Donald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.",
-      "sourceName": "Raw Story",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Z9IBe0FVX3lxTE1pNml5LWZGUnJVOGxfSXN6N1pGaThKRFljcGJGT3g3bTNhcGZFRDc2cDNqNzV0bFpLSHl5YWJTOUVUM3otV0p6R0E1LWU5cEdsN2lETVpaUmRUYXpvSmNjci03VkI5ZWhadk93SUFRMDgwMEFZUHdxVXp3Zw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 03:31:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:27:44.339Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Trump",
-        "#News",
-        "#Politics",
-        "#RealityCheck",
-        "#QAB",
-        "#USNews",
-        "#DonaldTrump",
-        "#BreakingNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Trump",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "fyp",
-        "news",
-        "News",
-        "Politics",
-        "RealityCheck",
-        "QAB",
-        "USNews",
-        "DonaldTrump"
-      ],
-      "youtubeDescription": "Trump's 'entitled' claim gets harsh reality check: 'Not a single word of this is true'\nDonald Trump's recent claim faces a harsh reality check with a direct rebuttal stating not a single word of it is true.\nReported via Raw Story.\nFollow @qabid1 for fast daily world news.\n#Trump #News #Politics #RealityCheck #QAB #USNews #DonaldTrump #BreakingNews #shorts #viral #trending #celebritynews",
-      "videoQueries": [
-        "Donald Trump speaking publicly",
-        "Trump reality check news report",
-        "Trump press conference speech",
-        "Trump interview speech news",
-        "Trump entitled claim gets harsh news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Donald Trump faces a brutal reality check over an entitled claim he made.",
-          "layout": "full",
-          "videoQuery": "Donald Trump speaking publicly",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold text overlay highlighting Trump claim reality check.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Critics issued a direct rebuttal declaring that not a single word of this is true.",
-          "layout": "full",
-          "videoQuery": "Trump reality check news report",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphic showing the quote not a single word is true.",
           "transition": "none",
           "sfx": "none"
         }
