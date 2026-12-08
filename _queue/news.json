@@ -1,147 +1,746 @@
 {
-  "updatedAt": "2026-12-08T09:07:41.757Z",
+  "updatedAt": "2026-12-08T09:09:20.987Z",
   "stories": [
     {
-      "id": "wn_f6ccf79cdf",
+      "id": "wn_508d854b71",
       "category": "world",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space",
-      "hookHeadline": "BLAKE LIVELY AND RYAN REYNOLDS' SCULPTURAL GLASS PENDANTS",
-      "viralTitle": "Blake Lively & Ryan Reynolds' Dining Room Trend #shorts",
-      "summary": "Blake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.",
-      "sourceName": "Homes and Gardens",
-      "sourceUrl": "https://www.homesandgardens.com/celebrity-homes/blake-lively-ryan-reynolds-anti-minimalist-pendants",
-      "pubDate": "Mon, 7 Dec 2026 20:40:00 -0800",
+      "headline": "Windy with falling temperatures Monday in Baltimore",
+      "hookHeadline": "BALTIMORE WEATHER WARNING",
+      "viralTitle": "Baltimore Faces Heavy Winds And Falling Temps Monday #shorts",
+      "summary": "Baltimore is experiencing heavy winds and falling temperatures on Monday, according to WBAL-TV.",
+      "sourceName": "WBAL-TV",
+      "sourceUrl": "https://www.wbaltv.com/article/windy-falling-temperatures-monday-baltimore-weather/74628236",
+      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
       "isTrending": true,
-      "createdAt": "2026-12-08T04:57:32.854Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRev1cicgIF5IAizIf39PV1ZckgRugCvGQ4RAINzWX7RtfSlz392SJp697xlik",
+      "createdAt": "2026-12-08T09:03:19.905Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSnmtVylED5VSiAymp3CGuCMuuwaLuc2wQfjvsxDep49G8qYGY_SSHhV5Ii4Xs",
+      "subjects": [],
+      "hashtags": [
+        "#Baltimore",
+        "#Weather",
+        "#Maryland",
+        "#WBALTV",
+        "#WindyDay",
+        "#WeatherUpdate",
+        "#USNews",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Windy",
+        "Monday",
+        "Baltimore",
+        "fyp",
+        "Weather",
+        "Maryland",
+        "WBALTV",
+        "WindyDay"
+      ],
+      "youtubeDescription": "Windy with falling temperatures Monday in Baltimore\nBaltimore is experiencing heavy winds and falling temperatures on Monday, according to WBAL-TV.\nReported via WBAL-TV.\nFollow @qabid1 for fast daily world news.\n#Baltimore #Weather #Maryland #WBALTV #WindyDay #WeatherUpdate #USNews #BreakingNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Baltimore city windy weather Monday",
+        "WBAL TV weather report Baltimore",
+        "Baltimore cold windy weather street",
+        "Baltimore windy weather Monday",
+        "WBAL TV weather forecast Baltimore",
+        "Baltimore street weather falling temperatures"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Baltimore faces heavy winds and falling temperatures across the city this Monday.",
+          "layout": "full",
+          "videoQuery": "Baltimore city windy weather Monday",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "Dramatic shot of Baltimore skyline under overcast sky with trees swaying in wind.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "WBAL TV reports that gusty conditions are actively driving temperatures down throughout the region.",
+          "layout": "full",
+          "videoQuery": "WBAL TV weather report Baltimore",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "Broadcast graphics showing wind patterns and temperature drops over Baltimore.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Residents across Baltimore are advised to prepare for increasingly cold and windy conditions Monday.",
+          "layout": "full",
+          "videoQuery": "Baltimore cold windy weather street",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "People walking on Baltimore streets bundled up against strong gusts of wind.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a5940d9d89",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club",
+      "hookHeadline": "BEZOS CONSORTIUM BUYS LIVERPOOL STAKE",
+      "viralTitle": "Jeff Bezos Consortium Buys 38% Stake In Liverpool! #shorts",
+      "summary": "Liverpool have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a thirty-eight percent stake in the club.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.espn.com/soccer/story/_/id/50713223/liverpool-jeff-bezos",
+      "pubDate": "Tue, 8 Dec 2026 00:20:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:03:43.090Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9JprIxxs6Gs0fZk8N4_rAAWJ39HbmqMWUV5vNCJsfiK87obo0wfWkiFOnj8",
       "subjects": [
         {
-          "name": "Blake Lively",
-          "canonicalTitle": "Blake Lively",
-          "role": "American actress (born 1987)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Ryan Reynolds",
-          "canonicalTitle": "Ryan Reynolds",
-          "role": "Canadian-American actor and entrepreneur (born",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Anti-Minimalist Pendants",
-          "canonicalTitle": "The Life of a Showgirl",
-          "role": "2025 studio album by Taylor Swift",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Jeff Bezos-backed",
+          "canonicalTitle": "Jeff Bezos",
+          "role": "American businessman (born 1964)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#BlakeLively",
-        "#RyanReynolds",
-        "#InteriorDesign",
-        "#HomeDecor",
-        "#DiningRoom",
-        "#DesignTrends",
-        "#CelebrityHomes",
-        "#AntiMinimalist",
-        "#GlassPendants",
+        "#Liverpool",
+        "#JeffBezos",
+        "#PremierLeague",
+        "#FootballNews",
+        "#ESPN",
+        "#LFC",
+        "#SportsNews",
+        "#Bezos",
+        "#LiverpoolFC",
+        "#Football",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Jeff Bezos-backed",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "JeffBezosBacked",
+        "Liverpool",
+        "JeffBezos",
+        "fyp",
+        "PremierLeague",
+        "FootballNews",
+        "ESPN"
+      ],
+      "youtubeDescription": "Liverpool confirm Jeff Bezos-backed consortium to buy 38% of club\nLiverpool have officially confirmed that a consortium backed by American businessman Jeff Bezos is purchasing a thirty-eight percent stake in the club.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Liverpool #JeffBezos #PremierLeague #FootballNews #ESPN #LFC #SportsNews #Bezos #LiverpoolFC #Football #shorts #viral",
+      "videoQueries": [
+        "Jeff Bezos Liverpool club buyout announcement",
+        "Jeff Bezos American businessman press footage",
+        "ESPN Liverpool Bezos deal report",
+        "Jeff Bezos Liverpool FC buyout announcement",
+        "Anfield stadium Liverpool football club exterior",
+        "ESPN sports reporting Liverpool deal"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Liverpool have officially confirmed a consortium backed by Jeff Bezos will buy thirty-eight percent of the club.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos Liverpool club buyout announcement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced broadcast graphics showing Liverpool FC emblem alongside Jeff Bezos image with bold text overlays.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The American businessman, born in nineteen sixty-four, is supporting the group acquiring the massive club share.",
+          "layout": "full",
+          "videoQuery": "Jeff Bezos American businessman press footage",
+          "speakerName": "Sports Reporter",
+          "speakerRole": "Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen with high-resolution footage of Jeff Bezos and wide shots of Liverpool football ground.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "ESPN reported the confirmed transaction following the official takeover announcement from Liverpool executives today.",
+          "layout": "full",
+          "videoQuery": "ESPN Liverpool Bezos deal report",
+          "speakerName": "ESPN Analyst",
+          "speakerRole": "Sports Journalist",
+          "subjects": [
+            {
+              "name": "Jeff Bezos-backed",
+              "role": "American businessman (born 1964)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast news studio setup displaying ESPN logo and headline graphic detailing the 38 percent deal.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d699cebf4a",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix",
+      "hookHeadline": "ZAC EFRON & MICHELLE RANDOLPH STAR IN NETFLIX ROM-COM",
+      "viralTitle": "Zac Efron and Michelle Randolph to Star in Netflix Rom-Com Winter Games #shorts",
+      "summary": "Zac Efron and Landman star Michelle Randolph are set to lead Netflix's upcoming Olympic romantic comedy Winter Games.",
+      "sourceName": "Deadline",
+      "sourceUrl": "https://deadline.com/2026/12/zac-efron-landman-michelle-randolph-winter-games-1237241161/",
+      "pubDate": "Tue, 8 Dec 2026 00:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T09:09:08.334Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTme-I3QAI1FR4MXQMY5p4x6G2XY6KTFCeID5E3CkBAhCPM46fbLMEZ8EX39oM",
+      "subjects": [
+        {
+          "name": "Michelle Randolph",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Winter Games",
+          "canonicalTitle": "Winter Olympic Games",
+          "role": "Major international multi-sport event",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg/3840px-Milan_Cortina_2026_Cauldron_and_Arco_della_Pace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ZacEfron",
+        "#MichelleRandolph",
+        "#Landman",
+        "#WinterGames",
+        "#Netflix",
+        "#RomCom",
+        "#MovieNews",
+        "#EntertainmentNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Michelle Randolph",
+        "Winter Games",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MichelleRandolph",
+        "WinterGames",
+        "Efron",
+        "Landman",
+        "ZacEfron",
+        "Netflix",
+        "RomCom"
+      ],
+      "youtubeDescription": "Zac Efron And ‘Landman’s Michelle Randolph To Star In Olympic Rom-Com ‘Winter Games’ For Netflix\nZac Efron and Landman star Michelle Randolph are set to lead Netflix's upcoming Olympic romantic comedy Winter Games.\nReported via Deadline.\nFollow @qabid1 for fast daily world news.\n#ZacEfron #MichelleRandolph #Landman #WinterGames #Netflix #RomCom #MovieNews #EntertainmentNews #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Zac Efron Michelle Randolph Winter Games",
+        "Zac Efron Netflix movie premiere",
+        "Michelle Randolph Landman red carpet",
+        "Zac Efron Netflix romantic comedy",
+        "Michelle Randolph Landman show",
+        "Winter Games Netflix movie announcement"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Zac Efron and Landman actress Michelle Randolph are starring in Netflix rom-com Winter Games.",
+          "layout": "full",
+          "videoQuery": "Zac Efron Michelle Randolph Winter Games",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Bold broadcast graphic announcing Zac Efron and Michelle Randolph starring in Netflix movie Winter Games",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The upcoming feature film centers its romantic story directly around the high-profile Olympic event.",
+          "layout": "full",
+          "videoQuery": "Zac Efron Netflix movie premiere",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split-screen layout featuring Zac Efron red carpet visuals alongside Olympic winter sports footage",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Netflix officially secured the new project featuring the major comedy pairing of Efron and Randolph.",
+          "layout": "full",
+          "videoQuery": "Michelle Randolph Landman red carpet",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Michelle Randolph",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg/1280px-Legend%27s_Daughter_Judges_Mustache_March_170330-F-NT442-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-impact tabloid visual showing Michelle Randolph from Landman and Zac Efron with Deadline source banner",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2cf797d98d",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Mother of Henry Nowak's killer set for early prison release",
+      "hookHeadline": "KILLER'S MOTHER SET FOR RELEASE AND DEPORTATION",
+      "viralTitle": "Kiran Kaur to Be Released and Deported After Henry Nowak Murder #shorts",
+      "summary": "The government plans to deport Kiran Kaur, mother of Henry Nowak's killer, following her upcoming early prison release.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Tue, 08 Dec 2026 09:00:08 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:09:10.951Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
+      "subjects": [
+        {
+          "name": "Henry Nowak",
+          "canonicalTitle": "Murder of Henry Nowak",
+          "role": "2025 murder in Southampton, England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#HenryNowak",
+        "#KiranKaur",
+        "#UKNews",
+        "#Southampton",
+        "#BBCNews",
+        "#UKPolitics",
+        "#CrimeNews",
+        "#Justice",
+        "#NewsShorts",
         "#QAB",
         "#shorts",
         "#viral"
       ],
       "youtubeTags": [
-        "BlakeLively",
-        "RyanReynolds",
-        "InteriorDesign",
-        "HomeDecor",
-        "DiningRoom",
-        "DesignTrends",
-        "CelebrityHomes",
-        "AntiMinimalist",
-        "GlassPendants",
-        "QAB",
         "shorts",
-        "viral"
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Henry Nowak",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "HenryNowak",
+        "Mother",
+        "fyp",
+        "news",
+        "KiranKaur",
+        "UKNews",
+        "Southampton",
+        "BBCNews"
       ],
-      "youtubeDescription": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space\n\nBlake Lively and Ryan Reynolds are using sculptural glass pendants to warm their dining space with an anti-minimalist design.\n\n#BlakeLively #RyanReynolds #InteriorDesign #HomeDecor #DiningRoom #DesignTrends #CelebrityHomes #AntiMinimalist #GlassPendants #QAB #shorts #viral",
+      "youtubeDescription": "Mother of Henry Nowak's killer set for early prison release\nThe government plans to deport Kiran Kaur, mother of Henry Nowak's killer, following her upcoming early prison release.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#HenryNowak #KiranKaur #UKNews #Southampton #BBCNews #UKPolitics #CrimeNews #Justice #NewsShorts #QAB #shorts #viral",
       "videoQueries": [
-        "Blake Lively and Ryan Reynolds anti minimalist pendants",
-        "Blake Lively dining space architectural design",
-        "Ryan Reynolds sculptural glass pendants",
-        "Blake Lively interview speech news",
-        "Blake Lively and Ryan Reynolds news clip",
-        "Ryan Reynolds news interview"
+        "Kiran Kaur prison release news",
+        "UK government deportation plans",
+        "Henry Nowak Southampton murder",
+        "BBC Politics news update",
+        "Henry Nowak interview speech news",
+        "Mother Henry Nowak killer set news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Blake Lively and Ryan Reynolds are warming up their dining space with anti-minimalist sculptural glass pendants.",
+          "id": "1",
+          "text": "Kiran Kaur, the mother of Henry Nowak's killer, is reportedly set for an early prison release.",
           "layout": "full",
-          "videoQuery": "Blake Lively and Ryan Reynolds anti minimalist pendants",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
+          "videoQuery": "Kiran Kaur prison release news",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Blake Lively",
-              "role": "American actress (born 1987)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ryan Reynolds",
-              "role": "Canadian-American actor and entrepreneur (born",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up on sculptural glass dining room pendant lighting.",
+          "visualPrompt": "Breaking news graphic with text about Kiran Kaur early release.",
           "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
+          "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The celebrity couple's bold lighting choice serves as a masterclass in styling modern dining areas.",
+          "id": "2",
+          "text": "The BBC understands that the government plans to deport Kaur immediately following her release from prison.",
           "layout": "full",
-          "videoQuery": "Blake Lively dining space architectural design",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
+          "videoQuery": "UK government deportation plans",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Blake Lively",
-              "role": "American actress (born 1987)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Henry Nowak",
+              "role": "2025 murder in Southampton, England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Henry_Nowak.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Stylish dining room interior featuring warm glass pendant fixtures.",
+          "visualPrompt": "BBC Politics logo and headline graphic detailing government deportation plans.",
           "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Design experts highlight the fixtures for bringing texture and warmth away from strict minimalism.",
-          "layout": "full",
-          "videoQuery": "Ryan Reynolds sculptural glass pendants",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [
-            {
-              "name": "Ryan Reynolds",
-              "role": "Canadian-American actor and entrepreneur (born",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Detailed shot of anti-minimalist glass pendant lighting in a home.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
+          "sfx": "none"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "updatedAt": "2026-12-08T08:53:01.554Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_471e1f8192",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
+      "hookHeadline": "EX-BLIZZARD VETERAN'S GAME SHUTS DOWN IN 35 DAYS",
+      "viralTitle": "Dev game shuts down 35 days after launch after raising $80 million! #shorts",
+      "summary": "An isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and $80 million raised.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:09:14.007Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Ex-Blizzard Veteran",
+          "canonicalTitle": "Blizzard North",
+          "role": "American video game developer",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Game Will Shut",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/All_shut_up_-_geograph.org.uk_-_1220136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#gaming",
+        "#videogames",
+        "#blizzard",
+        "#battleroyale",
+        "#tech",
+        "#news",
+        "#gamedev",
+        "#industry",
+        "#trending",
+        "#shorts",
+        "#viral",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Ex-Blizzard Veteran",
+        "Game Will Shut",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "ExBlizzardVeteran",
+        "GameWillShut",
+        "BlizzardVeteran",
+        "IsometricBattle",
+        "gaming",
+        "videogames"
+      ],
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game by an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and $80 million raised.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #videogames #blizzard #battleroyale #tech #news #gamedev #industry #trending #shorts #viral #technews",
+      "videoQueries": [
+        "Ex-Blizzard Veteran video game development interview",
+        "Isometric Battle Royale Game gameplay trailer",
+        "Ex-Blizzard Veteran game shutdown announcement",
+        "Ex-Blizzard Veteran interview speech news",
+        "Ex-Blizzard Veteran Isometric Battle Royale news clip",
+        "Game Will Shut news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "An ex-Blizzard veteran's new isometric battle royale game is shutting down just thirty-five days after launch.",
+          "layout": "full",
+          "videoQuery": "Ex-Blizzard Veteran video game development interview",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic news graphic showing the game shutdown announcement.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The massive project spent six years in development before finally hitting the market for players.",
+          "layout": "full",
+          "videoQuery": "Isometric Battle Royale Game gameplay trailer",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Game Will Shut",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/All_shut_up_-_geograph.org.uk_-_1220136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Footage of the isometric battle royale game in action.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "The abrupt failure arrives despite the studio raising a staggering eighty million dollars in funding.",
+          "layout": "full",
+          "videoQuery": "Ex-Blizzard Veteran game shutdown announcement",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Ex-Blizzard Veteran",
+              "role": "American video game developer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/Blizzardnorth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Financial data graphic highlighting the eighty million dollar figure.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b1957b15b",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Playboi Carti - Ahh Yea | MP3 Download",
+      "hookHeadline": "PLAYBOI CARTI FANS HUNT FOR LEAKED 'AHH YEA' AUDIO.",
+      "viralTitle": "Playboi Carti's 'Ahh Yea' track hits the web #shorts",
+      "summary": "Playboi Carti's unreleased track 'Ahh Yea' has surfaced online for fans to download as an MP3.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XZUlhZzF0a3o1WnpZZWs2TEdzT0x0NER3cXAxRVVxNlFiZ3ZaQWkxX19jZ2dyZVQ0Vjc4VjMwU2JlY2FvcW1NOFJaSHJGWXVVTGw5Vk1zUFpHVXVZTFdnME00OEFwaVJ4dHc?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T09:09:18.771Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Playboi Carti",
+          "canonicalTitle": "Playboi Carti",
+          "role": "American rapper (born 1990s)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "MP3 Download",
+          "canonicalTitle": "MP3",
+          "role": "Digital audio format",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/960px-Mp3_format_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#PlayboiCarti",
+        "#Carti",
+        "#Opium",
+        "#NewMusic",
+        "#Leaked",
+        "#HipHopNews",
+        "#RapCulture",
+        "#MusicLeak",
+        "#AhhYea",
+        "#CartiLeaks",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Playboi Carti",
+        "MP3 Download",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "PlayboiCarti",
+        "MP3Download",
+        "Download",
+        "fyp",
+        "Carti",
+        "Opium"
+      ],
+      "youtubeDescription": "Playboi Carti - Ahh Yea | MP3 Download\nPlayboi Carti's unreleased track 'Ahh Yea' has surfaced online for fans to download as an MP3.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#PlayboiCarti #Carti #Opium #NewMusic #Leaked #HipHopNews #RapCulture #MusicLeak #AhhYea #CartiLeaks #shorts #viral",
+      "videoQueries": [
+        "Playboi Carti studio recording sessions",
+        "Playboi Carti fan reaction compilation",
+        "Playboi Carti concert crowd footage",
+        "Playboi Carti music studio session",
+        "Playboi Carti live performance energy",
+        "Playboi Carti viral concert clips"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Playboi Carti is trending after his unreleased track 'Ahh Yea' leaked online in MP3 format.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti studio recording sessions",
+          "speakerName": "N/A",
+          "speakerRole": "N/A",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of Playboi Carti performing live and stylized digital glitch aesthetics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Die-hard fans are already hunting for the digital download across various online music platforms.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti fan reaction compilation",
+          "speakerName": "N/A",
+          "speakerRole": "N/A",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Screenshots of social media fan reactions and waveform visualizations of audio tracks.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The track is currently circulating rapidly as the latest piece of unreleased Carti material.",
+          "layout": "full",
+          "videoQuery": "Playboi Carti concert crowd footage",
+          "speakerName": "N/A",
+          "speakerRole": "N/A",
+          "subjects": [
+            {
+              "name": "Playboi Carti",
+              "role": "American rapper (born 1990s)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Abstract motion graphics featuring dark, moody aesthetic synonymous with the Opium label.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_0bf7671ba6",
@@ -271,44 +870,42 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_956f0762d9",
-      "category": "entertainment",
-      "region": "global",
+      "id": "wn_9d15e5fb06",
+      "category": "sports",
+      "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "GTA 6 Has Taken Over the Music Industry",
-      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
-      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
-      "summary": "GTA 6 has officially taken over the entire music industry.",
-      "sourceName": "Vocal",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T04:57:39.751Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
+      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
+      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
+      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
+      "sourceName": "The Denver Post",
+      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
+      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:51:46.062Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
       "subjects": [
         {
-          "name": "Has Taken",
-          "canonicalTitle": "Taken (film)",
-          "role": "2008 film by Pierre Morel",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Avalanche",
+          "canonicalTitle": "Avalanche",
+          "role": "Rapid flow of a mass of snow down a slope",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Music Industry",
-          "canonicalTitle": "Music industry",
-          "role": "Creation and selling of music",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Ilya Nabokov",
+          "role": ""
         }
       ],
       "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#MusicIndustry",
-        "#Gaming",
-        "#GamingNews",
-        "#GTA6News",
-        "#Entertainment",
-        "#PopCulture",
+        "#ColoradoAvalanche",
+        "#ILYA",
+        "#NHLDebut",
+        "#NHL",
+        "#NewYorkIslanders",
+        "#Hockey",
+        "#SportsNews",
         "#QAB",
+        "#IceHockey",
         "#shorts",
         "#viral",
         "#trending"
@@ -318,66 +915,178 @@
         "viral",
         "trending",
         "breaking news",
-        "entertainment",
+        "sports",
         "daily news",
         "qab",
-        "Has Taken",
-        "Music Industry",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HasTaken",
-        "MusicIndustry",
-        "TakenOver",
-        "fyp",
-        "GTA6",
-        "GrandTheftAuto",
-        "Gaming"
+        "Avalanche",
+        "NHL",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "IlyaNabokov",
+        "Islanders",
+        "ColoradoAvalanche",
+        "ILYA",
+        "NHLDebut",
+        "NewYorkIslanders"
       ],
-      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
       "videoQueries": [
-        "GTA 6 music industry takeover",
-        "Grand Theft Auto 6 game footage",
-        "Music industry news update",
-        "Has Taken interview speech news",
-        "GTA Has Taken Over the news clip",
-        "Music Industry news interview"
+        "Ilya Nabokov Avalanche practice ice",
+        "Colorado Avalanche NHL game action",
+        "New York Islanders stadium arena",
+        "NHL hockey match gameplay",
+        "Avalanche interview speech news",
+        "Avalanche top prospect Ilya Nabokov news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
           "layout": "full",
-          "videoQuery": "GTA 6 music industry takeover",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Ilya Nabokov Avalanche practice ice",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
           "layout": "full",
-          "videoQuery": "Grand Theft Auto 6 game footage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
+          "videoQuery": "Colorado Avalanche NHL game action",
+          "speakerName": "Avalanche",
+          "speakerRole": "News Host",
           "subjects": [
             {
-              "name": "Music Industry",
-              "role": "Creation and selling of music",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Avalanche",
+              "canonicalTitle": "Avalanche",
+              "role": "Rapid flow of a mass of snow down a slope",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Ilya Nabokov",
+              "role": ""
             }
           ],
-          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
+          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1734a107db",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
+      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
+      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
+      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
+      "sourceName": "MLive.com",
+      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
+      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-07T18:52:01.925Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
+      "subjects": [],
+      "hashtags": [
+        "#Michigan",
+        "#MusicFestival",
+        "#2027Lineup",
+        "#LiveMusic",
+        "#FestivalSeason",
+        "#ConcertLife",
+        "#MichiganEvents",
+        "#MusicNews",
+        "#QAB",
+        "#FestivalLineup",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Michigan",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "MusicFestival",
+        "2027Lineup",
+        "LiveMusic",
+        "FestivalSeason",
+        "ConcertLife",
+        "MichiganEvents"
+      ],
+      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
+      "videoQueries": [
+        "Michigan music festival stage crowd",
+        "concert festival lineup announcement screen",
+        "live music festival performance Michigan",
+        "Michigan interview speech news",
+        "Michigan biggest music festival just news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
+          "layout": "full",
+          "videoQuery": "Michigan music festival stage crowd",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
+          "layout": "full",
+          "videoQuery": "concert festival lineup announcement screen",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
+          "layout": "full",
+          "videoQuery": "live music festival performance Michigan",
+          "speakerName": "",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
         }
@@ -500,6 +1209,122 @@
             }
           ],
           "visualPrompt": "Audience and industry titans attending the massive AI economy summit.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_956f0762d9",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "GTA 6 Has Taken Over the Music Industry",
+      "hookHeadline": "GTA 6 TAKES OVER MUSIC INDUSTRY",
+      "viralTitle": "GTA 6 Is Changing The Music Industry Forever! #shorts",
+      "summary": "GTA 6 has officially taken over the entire music industry.",
+      "sourceName": "Vocal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02bEhnZUp2SFBtczNLVnFLVHV1NVZZcnJxT1lVdzBCc0xZRmNTZ3kwWDdYOVJPNmoxMG1GWlpkTHVDUlNoUzd1NXhxMURuZjNVcHVCTzdWSnR2SzZRQ0pJSEgtN2N3cjFSaGlod3ZlTnYySTg0?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 04:25:26 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T04:57:39.751Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Has Taken",
+          "canonicalTitle": "Taken (film)",
+          "role": "2008 film by Pierre Morel",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Taken_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Music Industry",
+          "canonicalTitle": "Music industry",
+          "role": "Creation and selling of music",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#MusicIndustry",
+        "#Gaming",
+        "#GamingNews",
+        "#GTA6News",
+        "#Entertainment",
+        "#PopCulture",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Has Taken",
+        "Music Industry",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "HasTaken",
+        "MusicIndustry",
+        "TakenOver",
+        "fyp",
+        "GTA6",
+        "GrandTheftAuto",
+        "Gaming"
+      ],
+      "youtubeDescription": "GTA 6 Has Taken Over the Music Industry\nGTA 6 has officially taken over the entire music industry.\nReported via Vocal.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #MusicIndustry #Gaming #GamingNews #GTA6News #Entertainment #PopCulture #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "GTA 6 music industry takeover",
+        "Grand Theft Auto 6 game footage",
+        "Music industry news update",
+        "Has Taken interview speech news",
+        "GTA Has Taken Over the news clip",
+        "Music Industry news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Grand Theft Auto 6 has officially taken over the entire music industry.",
+          "layout": "full",
+          "videoQuery": "GTA 6 music industry takeover",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing GTA 6 and music notes.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive gaming blockbuster is reshaping how music is released and consumed today.",
+          "layout": "full",
+          "videoQuery": "Grand Theft Auto 6 game footage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Music Industry",
+              "role": "Creation and selling of music",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Music_Row_Map.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of music production studios and game screens.",
           "transition": "none",
           "sfx": "none"
         }
@@ -748,232 +1573,6 @@
             }
           ],
           "visualPrompt": "Clips of Cardi B performing live on stage",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9d15e5fb06",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders",
-      "hookHeadline": "AVALANCHE TOP PROSPECT ILYA NABOKOV SET FOR NHL DEBUT AGAINS",
-      "viralTitle": "Avalanche Star Ilya Nabokov Makes Historic NHL Debut #shorts",
-      "summary": "Colorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.",
-      "sourceName": "The Denver Post",
-      "sourceUrl": "https://www.denverpost.com/2026/12/07/avalanche-nabokov-nhl-debut-islanders-prospect/",
-      "pubDate": "Mon, 7 Dec 2026 10:10:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:51:46.062Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwzlDuXFn2LamMgXX7nZtiGt4tuaA9sB-2yqdu70acRQEJNL-q18LtOX64HOs",
-      "subjects": [
-        {
-          "name": "Avalanche",
-          "canonicalTitle": "Avalanche",
-          "role": "Rapid flow of a mass of snow down a slope",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Ilya Nabokov",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#ColoradoAvalanche",
-        "#ILYA",
-        "#NHLDebut",
-        "#NHL",
-        "#NewYorkIslanders",
-        "#Hockey",
-        "#SportsNews",
-        "#QAB",
-        "#IceHockey",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Avalanche",
-        "NHL",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "IlyaNabokov",
-        "Islanders",
-        "ColoradoAvalanche",
-        "ILYA",
-        "NHLDebut",
-        "NewYorkIslanders"
-      ],
-      "youtubeDescription": "Avalanche top prospect Ilya Nabokov set for NHL debut against Islanders\nColorado Avalanche top prospect Ilya Nabokov is set to make his NHL debut against the New York Islanders.\nReported via The Denver Post.\nFollow @qabid1 for fast daily world news.\n#ColoradoAvalanche #ILYA #NHLDebut #NHL #NewYorkIslanders #Hockey #SportsNews #QAB #IceHockey #shorts #viral #trending",
-      "videoQueries": [
-        "Ilya Nabokov Avalanche practice ice",
-        "Colorado Avalanche NHL game action",
-        "New York Islanders stadium arena",
-        "NHL hockey match gameplay",
-        "Avalanche interview speech news",
-        "Avalanche top prospect Ilya Nabokov news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Colorado Avalanche top prospect Ilya Nabokov is officially set for his major NHL debut.",
-          "layout": "full",
-          "videoQuery": "Ilya Nabokov Avalanche practice ice",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Close up action shot of Ilya Nabokov in Avalanche gear on the ice.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The highly anticipated professional ice hockey league appearance comes in a matchup against the New York Islanders.",
-          "layout": "full",
-          "videoQuery": "Colorado Avalanche NHL game action",
-          "speakerName": "Avalanche",
-          "speakerRole": "News Host",
-          "subjects": [
-            {
-              "name": "Avalanche",
-              "canonicalTitle": "Avalanche",
-              "role": "Rapid flow of a mass of snow down a slope",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Avalanche_on_Everest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Ilya Nabokov",
-              "role": ""
-            }
-          ],
-          "visualPrompt": "Wide arena view of Colorado Avalanche players skating during a game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1734a107db",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
-      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
-      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
-      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
-      "sourceName": "MLive.com",
-      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:52:01.925Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
-      "subjects": [],
-      "hashtags": [
-        "#Michigan",
-        "#MusicFestival",
-        "#2027Lineup",
-        "#LiveMusic",
-        "#FestivalSeason",
-        "#ConcertLife",
-        "#MichiganEvents",
-        "#MusicNews",
-        "#QAB",
-        "#FestivalLineup",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Michigan",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "fyp",
-        "news",
-        "MusicFestival",
-        "2027Lineup",
-        "LiveMusic",
-        "FestivalSeason",
-        "ConcertLife",
-        "MichiganEvents"
-      ],
-      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
-      "videoQueries": [
-        "Michigan music festival stage crowd",
-        "concert festival lineup announcement screen",
-        "live music festival performance Michigan",
-        "Michigan interview speech news",
-        "Michigan biggest music festival just news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
-          "layout": "full",
-          "videoQuery": "Michigan music festival stage crowd",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
-          "layout": "full",
-          "videoQuery": "concert festival lineup announcement screen",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
-          "layout": "full",
-          "videoQuery": "live music festival performance Michigan",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
         }
@@ -3676,410 +4275,19 @@
       "status": "PENDING",
       "youtubeUrl": "",
       "region": "europe"
-    },
-    {
-      "id": "wn_1e9db7bda7",
-      "category": "tech",
-      "newsStyle": "tabloid-brief",
-      "headline": "Android Auto redesign nears release: supports up to six widgets, quick settings, more [Gallery]",
-      "hookHeadline": "ANDROID AUTO REDESIGN NEARS RELEASE",
-      "viralTitle": "Android Auto Major Redesign Nears Launch! #shorts",
-      "summary": "Google is nearing the release of a major Android Auto redesign featuring support for up to six widgets and quick settings.",
-      "sourceName": "9to5Google",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNDRUTDlpdTZGelVVNk5hU3Q5UzhLUUZ2bjk1UC1kWGw2ZElqaTJQZ19SaFd5amkzTzFZNW83SDh1NkFYZzRDU2o5bHFtTVhRZ19iNUF1Tkp5TXhTUFRGRURnd1hKVVNjWmlZd0puc0Y2eHhoZDZWcXNuTjY5TG1HcFJUTG1oRy1qeWxZ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:20:00 GMT",
-      "createdAt": "2026-12-07T16:43:17.497Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Android Auto",
-          "canonicalTitle": "Android Auto",
-          "role": "Mobile app providing a vehicle-optimized user ",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#AndroidAuto",
-        "#Google",
-        "#TechNews",
-        "#CarTech",
-        "#Android",
-        "#TechUpdates",
-        "#SmartCar",
-        "#Gadgets",
-        "#QAB",
-        "#TechTrends",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Android Auto",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "AndroidAuto",
-        "Gallery",
-        "fyp",
-        "news",
-        "Google",
-        "TechNews",
-        "CarTech"
-      ],
-      "youtubeDescription": "Android Auto redesign nears release: supports up to six widgets, quick settings, more [Gallery]\nGoogle is nearing the release of a major Android Auto redesign featuring support for up to six widgets and quick settings.\nReported via 9to5Google.\nFollow @qabid1 for fast daily world news.\n#AndroidAuto #Google #TechNews #CarTech #Android #TechUpdates #SmartCar #Gadgets #QAB #TechTrends #shorts #viral",
-      "videoQueries": [
-        "Android Auto dashboard display",
-        "Google car screen interface",
-        "Modern vehicle infotainment system",
-        "Smartphone connected to car",
-        "Android Auto interview speech news",
-        "Android Auto redesign nears release news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Google is rolling out a massive Android Auto redesign supporting up to six widgets on screen.",
-          "layout": "full",
-          "videoQuery": "Android Auto dashboard display",
-          "speakerName": "Android Auto",
-          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
-          "subjects": [
-            {
-              "name": "Android Auto",
-              "canonicalTitle": "Android Auto",
-              "role": "Mobile app providing a vehicle-optimized user ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of Android Auto dashboard display",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The upcoming update introduces enhanced quick settings for a much smoother in-car user experience.",
-          "layout": "full",
-          "videoQuery": "Google car screen interface",
-          "speakerName": "Android Auto",
-          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
-          "subjects": [
-            {
-              "name": "Android Auto",
-              "canonicalTitle": "Android Auto",
-              "role": "Mobile app providing a vehicle-optimized user ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Driver interacting with Google car screen interface",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Gallery leaks confirm the feature-packed visual overhaul is entering its final development stages now.",
-          "layout": "full",
-          "videoQuery": "Modern vehicle infotainment system",
-          "speakerName": "Android Auto",
-          "speakerRole": "Mobile app providing a vehicle-optimized user interface",
-          "subjects": [
-            {
-              "name": "Android Auto",
-              "canonicalTitle": "Android Auto",
-              "role": "Mobile app providing a vehicle-optimized user ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/Android_Auto_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Modern vehicle infotainment system showing maps and media",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "global"
-    },
-    {
-      "id": "wn_02ea8cd27b",
-      "category": "entertainment",
-      "headline": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss",
-      "hookHeadline": "MINDY KALING REVEALS SHE’S TAKING A GLP-1 MEDICATION FOR",
-      "viralTitle": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss #shorts",
-      "summary": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss",
-      "sourceName": "TODAY.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPLTR3bi1GLUM2Y2wyLXdLZjdWQ1FnUU5TY3Q0d3pyUWUyZTNQNElabmluamJoWTNtRGtHNjdCWEdNOGlBRUdWMUQwcXJBdjB4TUxzUnJKNkw4dUY4cm8wekphdGl2VXhDMnpJQWIwWHlYbC1NeUNCZTZqRGNJUnN6NVd1NUVoZWxpYTNGa1VFRkg5UE0yM2FVS3dXS0w?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:12:41 GMT",
-      "createdAt": "2026-12-07T17:13:33.385Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mindy_Kaling_at_WWD_Style_Awards_2026.jpg/330px-Mindy_Kaling_at_WWD_Style_Awards_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Mindy Kaling",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#MindyKaling",
-        "#SheTaking",
-        "#GLP1Medication",
-        "#Mindy"
-      ],
-      "youtubeDescription": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss\n\nReported via TODAY.com.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MindyKaling #SheTaking #GLP1Medication #Mindy",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Mindy Kaling Reveals She’s Taking a GLP-1 Medication for Weight Loss.",
-          "speakerName": "Mindy Kaling",
-          "speakerRole": "American actress, comedian, and writer (born",
-          "subjects": [
-            {
-              "name": "Mindy Kaling",
-              "role": ""
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
-    },
-    {
-      "id": "wn_b4abfa9919",
-      "category": "entertainment",
-      "headline": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "hookHeadline": "‘LIVE’: KELLY RIPA & MARK CONSUELOS REVEAL SON MICHAEL I",
-      "viralTitle": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married #shorts",
-      "summary": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2dIaU12a2F5X0J4WkVMUFdGWDFkMW0wRVdOR0pMWmlnbGxERmF6NzJvLXdnRDk1NHB5b0c3bkVhX3phRXJFVmVTXzNkQkNQTEdWR0NaQl9ITlFrUHphZmxIU29lQ1dGeHlFOE8tbGx4U3dwS3V2SnpITDBHRjRmb25uLUVuVk5sVzBWQmZEQ2RyOU1vZ2N2VVJMOWJpc2xFV0E?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:07:17 GMT",
-      "createdAt": "2026-12-07T17:13:33.246Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Kelly Ripa",
-          "role": "American actress and talk show host (born 19",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Mark Consuelos Reveal",
-          "role": "American actor and talk show host (born 1971",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Son Michael",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#KellyRipa",
-        "#MarkConsuelos",
-        "#SonMichael",
-        "#Kelly"
-      ],
-      "youtubeDescription": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KellyRipa #MarkConsuelos #SonMichael #Kelly",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "‘Live’: Kelly Ripa & Mark Consuelos Reveal Son Michael Is Married.",
-          "speakerName": "Kelly Ripa",
-          "speakerRole": "American actress and talk show host (born 19",
-          "subjects": [
-            {
-              "name": "Kelly Ripa",
-              "role": "American actress and talk show host (born 19",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KellyRipa-byPhilipRomano.jpg/330px-KellyRipa-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Mark Consuelos Reveal",
-              "role": "American actor and talk show host (born 1971",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/MarkConsuelos-byPhilipRomano.jpg/330px-MarkConsuelos-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "region": "global",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "celebritynews",
-        "popculture",
-        "entertainment",
-        "musicnews",
-        "celeb",
-        "KellyRipa",
-        "MarkConsuelos",
-        "SonMichael",
-        "Kelly"
-      ],
-      "updatedAt": "2026-12-08T08:57:13.629Z"
-    },
-    {
-      "id": "wn_3bcf7e232d",
-      "category": "entertainment",
-      "headline": "Creed Announce 2027 North American Tour with Shinedown",
-      "hookHeadline": "CREED ANNOUNCE 2027 NORTH AMERICAN TOUR WITH SHINEDOWN",
-      "viralTitle": "Creed Announce 2027 North American Tour with Shinedown #shorts",
-      "summary": "Creed Announce 2027 North American Tour with Shinedown",
-      "sourceName": "Consequence of Sound",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9UaFFBZUtjejQ2S2M0b2xqaVlHeF9TVjV0Rmh3UWRBYkZvWTZWY0N0eWtZOElpNDU1ZlBsZmoxVE1JdkRDMjJBYm5vZVoxTlRvNTZkdUJlbUZUSDExQm9vZTF0dmlxQXpVWFN1VUZlS3FmLWdQVXc1bUEzNWZ2QQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:00:43 GMT",
-      "createdAt": "2026-12-07T17:13:34.185Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Creed-2023.jpg/330px-Creed-2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Creed Announce",
-          "role": "American rock band",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Creed-2023.jpg/330px-Creed-2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#CreedAnnounce",
-        "#NorthAmerican",
-        "#Creed",
-        "#Announce"
-      ],
-      "youtubeDescription": "Creed Announce 2027 North American Tour with Shinedown\n\nReported via Consequence of Sound.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #CreedAnnounce #NorthAmerican #Creed #Announce",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Creed Announce 2027 North American Tour with Shinedown.",
-          "speakerName": "Creed Announce",
-          "speakerRole": "American rock band",
-          "subjects": [
-            {
-              "name": "Creed Announce",
-              "role": "American rock band",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Creed-2023.jpg/330px-Creed-2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "us"
-    },
-    {
-      "id": "wn_76edbfdc7c",
-      "category": "entertainment",
-      "headline": "HBO Boss on New Ownership, ‘Harry Potter’ Plans and A ‘White Lotus’ All-Star Season",
-      "hookHeadline": "HBO BOSS ON NEW OWNERSHIP, ‘HARRY POTTER’ PLANS AND A ‘W",
-      "viralTitle": "HBO Boss on New Ownership, ‘Harry Potter’ Plans and A ‘White Lotus’ All-Star Seaso #shorts",
-      "summary": "HBO Boss on New Ownership, ‘Harry Potter’ Plans and A ‘White Lotus’ All-Star Season",
-      "sourceName": "The Hollywood Reporter",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRVMyUFBCSGh6VnFrMjY5MXZLMHNPS2hSeWE4dFBITlR1UFpJbXctM1FNdk1wYVZfcGk5aFNSNVRULTFBZEhiZzJDejZpbW1tZ1piRWtsb2d5ZzJiaTNITFl3bTlvNjYtQ1lldVZ0ejhTRDB0TzZDdV9FY3VqbE14MGk4QXo4T3lFVVZ1S3pNMjlhVU1wMzhBRjgyMGw0dTZGcF9KS2dMU0d3MkRadzBMRVYzSXA5UkYyRzd6YWdJa2taSmdzQnFZYjBnMUg4Zw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 15:00:41 GMT",
-      "createdAt": "2026-12-07T17:13:33.553Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Welcome_to_derrylogo.svg/330px-Welcome_to_derrylogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "HBO Boss",
-          "role": "American supernatural horror television seri",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Welcome_to_derrylogo.svg/330px-Welcome_to_derrylogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Harry Potter",
-          "role": "Series of fantasy novels by J. K. Rowling",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "White Lotus",
-          "role": ""
-        },
-        {
-          "name": "All-Star Season",
-          "role": ""
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#HBOBoss",
-        "#HarryPotter",
-        "#WhiteLotus",
-        "#Boss"
-      ],
-      "youtubeDescription": "HBO Boss on New Ownership, ‘Harry Potter’ Plans and A ‘White Lotus’ All-Star Season\n\nReported via The Hollywood Reporter.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HBOBoss #HarryPotter #WhiteLotus #Boss",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "HBO Boss on New Ownership, ‘Harry Potter’ Plans and A ‘White Lotus’ All-Star Season.",
-          "speakerName": "HBO Boss",
-          "speakerRole": "American supernatural horror television seri",
-          "subjects": [
-            {
-              "name": "HBO Boss",
-              "role": "American supernatural horror television seri",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Welcome_to_derrylogo.svg/330px-Welcome_to_derrylogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/330px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": "",
-      "region": "global"
     }
   ],
   "history": [
+    {
+      "id": "wn_f6ccf79cdf",
+      "headline": "Blake Lively and Ryan Reynolds’ Anti-Minimalist Pendants Are a Lesson in Using Sculptural Glass to Warm a Dining Space",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/QMuweeOH5n0",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T09:02:40.922Z"
+    },
     {
       "id": "wn_9ca5b48480",
       "headline": "Jacky Liang killing: Youngest suspect set to face murder charge in Brooklyn chef's killing",
