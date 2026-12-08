@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:01:17.172Z",
+  "updatedAt": "2026-12-08T12:01:34.409Z",
   "stories": [
     {
       "id": "wn_4181317fbe",
@@ -681,6 +681,108 @@
       "youtubeUrl": "",
       "videoRefUrl": "",
       "updatedAt": "2026-12-08T12:00:47.331Z"
+    },
+    {
+      "id": "wn_c0e9e756fe",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons",
+      "hookHeadline": "LIL UZI VERT SURPRISES JT WITH A HOME FULL OF ROSES AND ",
+      "viralTitle": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons #shorts",
+      "summary": "The former City Girls rapper turns 34. Continue reading&hellip;",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/lil-uzi-vert-jt-birthday-surprise-roses-balloons/",
+      "pubDate": "Mon, 07 Dec 2026 19:32:37 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-08T12:01:16.859Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-lil-uzi-vert-jt-birthday.jpg?format=natural",
+      "subjects": [
+        {
+          "name": "Lil Uzi Vert",
+          "role": "American rapper and singer (born 1994 or 199",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Surprises JT",
+          "role": "Fictional character from the American CBS so",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Thad_Luckinbill_as_JT_Hellstrom.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#LilUzi",
+        "#SurprisesJT",
+        "#HomeFull",
+        "#Vert"
+      ],
+      "youtubeDescription": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons\n\nThe former City Girls rapper turns 34. Continue reading&hellip;\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #LilUzi #SurprisesJT #HomeFull #Vert",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons.",
+          "speakerName": "Lil Uzi Vert",
+          "speakerRole": "American rapper and singer (born 1994 or 199",
+          "subjects": [
+            {
+              "name": "Lil Uzi Vert",
+              "role": "American rapper and singer (born 1994 or 199",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "The former City Girls rapper turns 34. Continue reading&hellip;",
+          "speakerName": "Surprises JT",
+          "speakerRole": "Fictional character from the American CBS so",
+          "subjects": [
+            {
+              "name": "Lil Uzi Vert",
+              "role": "American rapper and singer (born 1994 or 199",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Surprises JT",
+              "role": "Fictional character from the American CBS so",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Thad_Luckinbill_as_JT_Hellstrom.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "LilUzi",
+        "SurprisesJT",
+        "HomeFull",
+        "Vert"
+      ],
+      "updatedAt": "2026-12-08T12:01:33.315Z"
     },
     {
       "id": "wn_d05830516d",
@@ -5303,90 +5405,6 @@
               "name": "Snoop Dogg Pays",
               "role": "American rapper (born 1971)",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Snoop_Dogg%2C_WrestleMania_XL_%28cropped%29_%28cropped%29.jpg/330px-Snoop_Dogg%2C_WrestleMania_XL_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c0e9e756fe",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons",
-      "hookHeadline": "LIL UZI VERT SURPRISES JT WITH A HOME FULL OF ROSES AND ",
-      "viralTitle": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons #shorts",
-      "summary": "The former City Girls rapper turns 34. Continue reading&hellip;",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/lil-uzi-vert-jt-birthday-surprise-roses-balloons/",
-      "pubDate": "Mon, 07 Dec 2026 19:32:37 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T12:01:16.859Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-lil-uzi-vert-jt-birthday.jpg?format=natural",
-      "subjects": [
-        {
-          "name": "Lil Uzi Vert",
-          "role": "American rapper and singer (born 1994 or 199",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Surprises JT",
-          "role": "Fictional character from the American CBS so",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Thad_Luckinbill_as_JT_Hellstrom.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#LilUzi",
-        "#SurprisesJT",
-        "#HomeFull",
-        "#Vert"
-      ],
-      "youtubeDescription": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons\n\nReported via XXL Mag.\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #LilUzi #SurprisesJT #HomeFull #Vert",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons.",
-          "speakerName": "Lil Uzi Vert",
-          "speakerRole": "American rapper and singer (born 1994 or 199",
-          "subjects": [
-            {
-              "name": "Lil Uzi Vert",
-              "role": "American rapper and singer (born 1994 or 199",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "The former City Girls rapper turns 34. Continue reading&hellip;",
-          "speakerName": "Surprises JT",
-          "speakerRole": "Fictional character from the American CBS so",
-          "subjects": [
-            {
-              "name": "Lil Uzi Vert",
-              "role": "American rapper and singer (born 1994 or 199",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lil_Uzi_Vert_%282018%29.png/330px-Lil_Uzi_Vert_%282018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Surprises JT",
-              "role": "Fictional character from the American CBS so",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Thad_Luckinbill_as_JT_Hellstrom.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "transition": "none",
