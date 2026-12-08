@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:10:38.273Z",
+  "updatedAt": "2026-12-08T12:11:10.485Z",
   "stories": [
     {
       "id": "wn_1677a06307",
@@ -8,15 +8,15 @@
       "newsStyle": "tabloid-brief",
       "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
       "hookHeadline": "JUN MAEDA ANIME RANKED",
-      "viralTitle": "6 Greatest Jun Maeda Anime of All Time Ranked! #shorts",
-      "summary": "FandomWire ranks the six greatest Jun Maeda anime of all time, ranging from Clannad to Charlotte.",
+      "viralTitle": "6 Greatest Jun Maeda Anime Ranked Ever! #shorts",
+      "summary": "FandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.",
       "sourceName": "FandomWire",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
       "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T12:09:30.998Z",
+      "createdAt": "2026-12-08T12:08:05.761Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -31,12 +31,12 @@
         "#Anime",
         "#Clannad",
         "#Charlotte",
-        "#AnimeRanking",
         "#FandomWire",
-        "#AnimeFans",
-        "#Top6",
-        "#Otaku",
-        "#AnimeList",
+        "#AnimeRankings",
+        "#TopAnime",
+        "#WorldNews",
+        "#QAB",
+        "#Animation",
         "#shorts",
         "#viral"
       ],
@@ -62,21 +62,21 @@
         "Anime",
         "Clannad"
       ],
-      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest Jun Maeda anime of all time, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #Charlotte #AnimeRanking #FandomWire #AnimeFans #Top6 #Otaku #AnimeList #shorts #viral",
+      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire ranks the six greatest anime created by Jun Maeda, ranging from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #Charlotte #FandomWire #AnimeRankings #TopAnime #WorldNews #QAB #Animation #shorts #viral",
       "videoQueries": [
-        "Jun Maeda anime ranking FandomWire",
-        "Clannad anime series visual",
-        "Charlotte anime series visual",
-        "All Time Indian film Venkat Prabhu",
+        "Jun Maeda anime ranking interview",
+        "Clannad anime scenes video",
+        "Charlotte anime clips FandomWire",
+        "Venkat Prabhu All Time film",
         "All Time interview speech news",
         "From Clannad Charlotte Greatest Jun news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "FandomWire reveals the six greatest Jun Maeda anime of all time, ranked from top to bottom.",
+          "id": "1",
+          "text": "FandomWire releases its official ranking of the six greatest Jun Maeda anime of all time.",
           "layout": "full",
-          "videoQuery": "Jun Maeda anime ranking FandomWire",
+          "videoQuery": "Jun Maeda anime ranking interview",
           "speakerName": "QAB News Anchor",
           "speakerRole": "Broadcast News Producer",
           "subjects": [
@@ -86,15 +86,15 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Bold graphic text showing FandomWire Jun Maeda anime ranking list.",
+          "visualPrompt": "Bold news graphic displaying 'Jun Maeda Anime Ranked' with striking animation.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The highly anticipated list spans iconic titles ranging from the emotional classic Clannad to Charlotte.",
+          "id": "2",
+          "text": "The highly anticipated countdown features iconic fan favorites ranging from Clannad to Charlotte.",
           "layout": "full",
-          "videoQuery": "Clannad anime series visual",
+          "videoQuery": "Clannad anime scenes video",
           "speakerName": "QAB News Anchor",
           "speakerRole": "Broadcast News Producer",
           "subjects": [
@@ -104,15 +104,15 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Clannad and Charlotte anime character artwork displayed on screen.",
+          "visualPrompt": "Dynamic split screen showing classic character art from Clannad and Charlotte.",
           "transition": "none",
           "sfx": "none"
         },
         {
-          "id": "beat-3",
-          "text": "Fans can now check out the complete breakdown detailing where their favorite series lands on the official ranking.",
+          "id": "3",
+          "text": "Fans can check out the complete curated list directly on FandomWire right now.",
           "layout": "full",
-          "videoQuery": "Charlotte anime series visual",
+          "videoQuery": "Charlotte anime clips FandomWire",
           "speakerName": "QAB News Anchor",
           "speakerRole": "Broadcast News Producer",
           "subjects": [
@@ -122,7 +122,7 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Detailed ranking graphic showing the top six Jun Maeda anime titles.",
+          "visualPrompt": "Clean lower-third graphic highlighting the FandomWire website logo and article link.",
           "transition": "none",
           "sfx": "none"
         }
@@ -138,15 +138,15 @@
       "newsStyle": "tabloid-brief",
       "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
       "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
-      "viralTitle": "Jeremiah Smith Praised As Best NFL Draft Prospect #shorts",
-      "summary": "Football player Jeremiah Smith has been hailed as the absolute best NFL draft prospect with zero hesitation.",
+      "viralTitle": "Jeremiah Smith Named Ultimate NFL Draft Prospect! #shorts",
+      "summary": "Ohio State star Jeremiah Smith has been hailed as the best NFL draft prospect with zero hesitation.",
       "sourceName": "Eleven Warriors",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
       "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Good Tuesday",
-      "createdAt": "2026-12-08T12:09:40.257Z",
+      "createdAt": "2026-12-08T12:08:08.976Z",
       "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
@@ -163,20 +163,19 @@
         },
         {
           "name": "Best NFL Draft",
-          "canonicalTitle": "2012 NFL draft",
-          "role": "Selection of American football players",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/2012_NFL_Draft_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg/1280px-NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
         "#JeremiahSmith",
         "#NFLDraft",
-        "#CollegeFootball",
         "#OhioState",
+        "#CollegeFootball",
+        "#Bucknuts",
         "#SportsNews",
         "#FootballProspect",
         "#ElevenWarriors",
-        "#Gridiron",
         "#QAB",
         "#SportsShorts",
         "#shorts",
@@ -204,22 +203,22 @@
         "Best",
         "NFLDraft"
       ],
-      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nFootball player Jeremiah Smith has been hailed as the absolute best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #OhioState #SportsNews #FootballProspect #ElevenWarriors #Gridiron #QAB #SportsShorts #shorts #viral",
+      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nOhio State star Jeremiah Smith has been hailed as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #OhioState #CollegeFootball #Bucknuts #SportsNews #FootballProspect #ElevenWarriors #QAB #SportsShorts #shorts #viral",
       "videoQueries": [
         "Jeremiah Smith football highlights",
-        "Jeremiah Smith NFL Draft prospect interview",
+        "Jeremiah Smith NFL draft",
         "Ryan Day Nantucket trip",
-        "College football news",
+        "College football news update",
         "Skull Session interview speech news",
         "Skull Session Jeremiah Smith the news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "Jeremiah Smith is named the absolute best NFL draft prospect with zero hesitation.",
+          "text": "Ohio State standout Jeremiah Smith is officially rated as the absolute best NFL draft prospect.",
           "layout": "full",
           "videoQuery": "Jeremiah Smith football highlights",
-          "speakerName": "QAB News",
+          "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
@@ -228,16 +227,16 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Dynamic graphic displaying Jeremiah Smith football stats and headlines.",
+          "visualPrompt": "Dynamic action footage of Jeremiah Smith playing college football on the field.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "The high praise highlights the incredible talent of the young American football player.",
+          "text": "Experts praise the young star for having zero hesitation regarding his massive professional football potential.",
           "layout": "full",
-          "videoQuery": "Jeremiah Smith NFL Draft prospect interview",
-          "speakerName": "QAB News",
+          "videoQuery": "Jeremiah Smith NFL draft",
+          "speakerName": "News Anchor",
           "speakerRole": "Broadcast Producer",
           "subjects": [
             {
@@ -246,7 +245,25 @@
               "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close-up action shot of Jeremiah Smith on the football field.",
+          "visualPrompt": "Close up graphic overlay showing draft prospect rankings and player stats.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Meanwhile, Ohio State head coach Ryan Day recently made a notable trip out to Nantucket.",
+          "layout": "full",
+          "videoQuery": "Ryan Day Nantucket trip",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Best NFL Draft",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg/1280px-NFL_Draft_2008-_Lunch%21_%282443620013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Scenic shots of Nantucket mixed with footage of football head coach Ryan Day.",
           "transition": "none",
           "sfx": "none"
         }
@@ -262,30 +279,30 @@
       "newsStyle": "tabloid-brief",
       "headline": "PvE is returning to Topside: Ceasefire map condition",
       "hookHeadline": "PVE RETURNS TO TOPSIDE",
-      "viralTitle": "PvE Mode Confirmed for Topside Ceasefire Map #shorts",
-      "summary": "PvE gameplay is officially returning to Topside through a new ceasefire map condition.",
+      "viralTitle": "PvE Is Returning To Topside With Ceasefire Map Condition! #shorts",
+      "summary": "PvE is officially returning to Topside with a new ceasefire map condition.",
       "sourceName": "ARC Raiders",
       "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
       "pubDate": "Tue, 8 Dec 2026 03:50:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:09:50.384Z",
+      "createdAt": "2026-12-08T12:08:11.533Z",
       "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
       "subjects": [],
       "hashtags": [
-        "#ARCraiders",
+        "#ARCRaiders",
         "#PvE",
         "#Topside",
         "#GamingNews",
-        "#QAB",
-        "#VideoGames",
-        "#Gaming",
         "#Ceasefire",
-        "#NewUpdate",
-        "#GameNews",
+        "#VideoGames",
+        "#Gamer",
+        "#Update",
+        "#Gaming",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending"
       ],
       "youtubeTags": [
         "shorts",
@@ -303,41 +320,41 @@
         "Ceasefire",
         "fyp",
         "news",
-        "ARCraiders",
+        "ARCRaiders",
         "PvE",
         "GamingNews",
-        "QAB",
-        "VideoGames"
+        "VideoGames",
+        "Gamer"
       ],
-      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE gameplay is officially returning to Topside through a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCraiders #PvE #Topside #GamingNews #QAB #VideoGames #Gaming #Ceasefire #NewUpdate #GameNews #shorts #viral",
+      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is officially returning to Topside with a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #PvE #Topside #GamingNews #Ceasefire #VideoGames #Gamer #Update #Gaming #shorts #viral #trending",
       "videoQueries": [
-        "ARC Raiders PvE Topside ceasefire map",
-        "ARC Raiders gameplay Topside update",
-        "ARC Raiders ceasefire map condition",
+        "ARC Raiders gameplay trailer",
+        "ARC Raiders Topside map",
+        "ARC Raiders PvE announcement",
         "PvE returning Topside Ceasefire map news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "PvE is officially returning to Topside with a brand new ceasefire map condition.",
+          "id": "1",
+          "text": "PvE gameplay is officially returning to Topside according to the latest game updates.",
           "layout": "full",
-          "videoQuery": "ARC Raiders PvE Topside ceasefire map",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "ARC Raiders gameplay trailer",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
           "subjects": [],
-          "visualPrompt": "Bold breaking news graphic showing ARC Raiders Topside update.",
+          "visualPrompt": "Display bold game update graphic showing Topside PvE return.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Players can experience the newly confirmed PvE return directly on the Topside map.",
+          "id": "2",
+          "text": "Players will experience this return through a brand new ceasefire map condition.",
           "layout": "full",
-          "videoQuery": "ARC Raiders gameplay Topside update",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "ARC Raiders Topside map",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
           "subjects": [],
-          "visualPrompt": "In-game footage showcasing the Topside environment in ARC Raiders.",
+          "visualPrompt": "Highlight the ceasefire map condition interface on screen.",
           "transition": "none",
           "sfx": "none"
         }
@@ -352,16 +369,16 @@
       "region": "global",
       "newsStyle": "tabloid-brief",
       "headline": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development",
-      "hookHeadline": "EX-BLIZZARD VETERAN'S $80M BATTLE ROYALE SHUTS DOWN IN 35 DA",
-      "viralTitle": "Devastating 35-Day Shutdown For $80 Million Game #shorts",
-      "summary": "An isometric battle royale game from an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and $80 million raised.",
+      "hookHeadline": "EX-BLIZZARD VETERAN’S $80M GAME DEAD AFTER 35 DAYS",
+      "viralTitle": "Blizzard Veteran’s $80 Million Game Shuts Down After 35 Days #shorts",
+      "summary": "The isometric battle royale game Warhaven, created by an ex-Blizzard veteran, is shutting down just 35 days post-launch after six years of development and $80 million in funding.",
       "sourceName": "Kotaku",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWlRkV3U0a2Q0eDA0R0NpYlk1Zjk2U0hNdXItLXlPY3ZGUF9vS2d5OEZidUY5SjFkUktaMS1GVS1LdXRNZUtxTjJNbk1lRDF2WmlyVG5kdVpUeUlWdGZLZEg3OERiTEhRb2NPTjlUY1k4Nk0zV1liUXFiSWNIcVR0alRUclVpRjM2RVBmM1hIb1h2bEFhMmZPbnE3MVJvekVzT2ktUWNWMGNZUExiVVlDRXZISkVoMmdUOEoyWkxET1NLbUFxZTRxT2RRWE5uNG45cVFLOWFKZjZKNnVlOE51c3pDVGh4ZmFhaWczMGNfVkdTbWtsZVdSeHVRcW9Pbi0yajlubW1Xcmk?oc=5",
       "pubDate": "Tue, 08 Dec 2026 06:29:47 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:10:25.768Z",
+      "createdAt": "2026-12-08T12:10:58.424Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
@@ -371,15 +388,15 @@
         }
       ],
       "hashtags": [
-        "#gaming",
-        "#blizzard",
-        "#battleroyale",
-        "#videogames",
-        "#tech",
-        "#news",
         "#gamingnews",
-        "#fail",
-        "#qab",
+        "#blizzard",
+        "#warhaven",
+        "#techshorts",
+        "#gamingindustry",
+        "#videogames",
+        "#startupfailure",
+        "#techbusiness",
+        "#qabid1",
         "#shorts",
         "#viral",
         "#trending"
@@ -402,26 +419,27 @@
         "BlizzardVeteran",
         "IsometricBattle",
         "RoyaleGame",
-        "gaming",
+        "gamingnews",
         "blizzard",
-        "battleroyale"
+        "warhaven"
       ],
-      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nAn isometric battle royale game from an ex-Blizzard veteran is shutting down just 35 days after launch following six years in development and $80 million raised.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gaming #blizzard #battleroyale #videogames #tech #news #gamingnews #fail #qab #shorts #viral #trending",
+      "youtubeDescription": "Ex-Blizzard Veteran's Isometric Battle Royale Game Will Shut Down Just 35 Days After Launch, Following $80 Million Raised And Six Years In Development\nThe isometric battle royale game Warhaven, created by an ex-Blizzard veteran, is shutting down just 35 days post-launch after six years of development and $80 million in funding.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#gamingnews #blizzard #warhaven #techshorts #gamingindustry #videogames #startupfailure #techbusiness #qabid1 #shorts #viral #trending",
       "videoQueries": [
-        "Game Will Shut battle royale gameplay",
-        "Ex Blizzard veteran game studio",
-        "Isometric battle royale failure trailer",
-        "Game Will Shut interview speech news",
-        "Ex-Blizzard Veteran Isometric Battle Royale news clip"
+        "Ex-Blizzard veteran game development studio",
+        "Isometric battle royale gameplay footage",
+        "Gaming industry market crash analysis",
+        "Ex-Blizzard veteran game development studio footage",
+        "Isometric battle royale gameplay",
+        "Gaming industry failure analysis"
       ],
       "beats": [
         {
-          "id": "1",
-          "text": "An ex-Blizzard veteran's isometric battle royale game will shut down just thirty-five days after launch.",
+          "id": 1,
+          "text": "An ex-Blizzard veteran’s isometric battle royale game is shutting down just thirty-five days after its launch.",
           "layout": "full",
-          "videoQuery": "Game Will Shut battle royale gameplay",
-          "speakerName": "QAB",
-          "speakerRole": "Broadcast News Producer",
+          "videoQuery": "Ex-Blizzard veteran game development studio",
+          "speakerName": "N/A",
+          "speakerRole": "News Producer",
           "subjects": [
             {
               "name": "Game Will Shut",
@@ -429,17 +447,17 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dramatic breaking news broadcast style graphic showing a 35-day shutdown counter.",
+          "visualPrompt": "Close-up of a frustrated game developer in a studio.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "2",
-          "text": "The rapid shutdown follows six years in development and a massive eighty million dollars raised.",
+          "id": 2,
+          "text": "The project collapsed despite securing eighty million dollars in funding and spending six years in active development.",
           "layout": "full",
-          "videoQuery": "Ex Blizzard veteran game studio",
-          "speakerName": "QAB",
-          "speakerRole": "Broadcast News Producer",
+          "videoQuery": "Isometric battle royale gameplay footage",
+          "speakerName": "N/A",
+          "speakerRole": "News Producer",
           "subjects": [
             {
               "name": "Game Will Shut",
@@ -447,53 +465,76 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Isometric game trailer footage highlighting the massive development scale.",
+          "visualPrompt": "Fast-paced montage of high-end isometric battle royale gameplay.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Developers confirmed the swift closure, marking a disastrous end for one of gaming's most expensive flops.",
+          "layout": "full",
+          "videoQuery": "Gaming industry market crash analysis",
+          "speakerName": "N/A",
+          "speakerRole": "News Producer",
+          "subjects": [
+            {
+              "name": "Game Will Shut",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/GAME_unit_in_the_Pentagon_Shopping_Centre.jpg/1280px-GAME_unit_in_the_Pentagon_Shopping_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dramatic stock market crash chart overlaid on game logos.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_7f018a8c7c",
+      "id": "wn_bd468f7f34",
       "category": "genz",
-      "region": "global",
+      "region": "us",
       "newsStyle": "genz-culture",
-      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
-      "hookHeadline": "GTA VI ALBUM TRACKLIST DROPS",
-      "viralTitle": "Grand Theft Auto VI Album Tracklist Revealed #shorts",
-      "summary": "The full tracklist for the upcoming Grand Theft Auto VI album has been officially revealed.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNFZSUm9iVm5OTXpKOHJvb0lrRjIzaklyVnBWQV9yTnRNcUgwQ1JFVEFJXzhsYlJYbjNsTUdvRkFBMG9yZHltZmtxcnoyR0JmRUdONnBPOGVMX1k4WjlSRGY5aEV4bDZZRTYwWmRPRFRUUWtkMFZGeDd2enpjSUx1eGpQRUw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "headline": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime",
+      "hookHeadline": "SAUCE WALKA BREAKS SILENCE FROM JAIL VIA FACETIME",
+      "viralTitle": "Sauce Walka sends message from behind bars #shorts",
+      "summary": "Sauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/sauce-walka-speaks-out-facetime-jail/",
+      "pubDate": "Mon, 07 Dec 2026 20:59:10 GMT",
       "isTrending": false,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:10:35.318Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "createdAt": "2026-12-08T12:11:07.939Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-sauce-walka-call.jpg?format=natural",
       "subjects": [
         {
-          "name": "Grand Theft Auto",
-          "canonicalTitle": "Grand Theft Auto",
-          "role": "Video game series",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Sauce Walka",
+          "canonicalTitle": "Sauce Walka",
+          "role": "American rapper (born 1990)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Believe Nothing",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nothing-something-to-believe-in.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#GamingNews",
-        "#GTAleaks",
-        "#RockstarGames",
-        "#VideoGames",
-        "#MusicNews",
-        "#GenZCulture",
-        "#GamingCommunity",
-        "#NewMusic",
+        "#SauceWalka",
+        "#HipHopNews",
+        "#FreeSauce",
+        "#RapCulture",
+        "#TheSauceFactory",
+        "#StreetNews",
+        "#RapTV",
+        "#ViralUpdate",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#hiphopnews"
       ],
       "youtubeTags": [
         "shorts",
@@ -503,67 +544,68 @@
         "gen z & hip-hop",
         "daily news",
         "qab",
-        "Grand Theft Auto",
+        "Sauce Walka",
+        "Believe Nothing",
         "hiphopnews",
         "rapnews",
         "genznews",
         "popculture",
         "musicnews",
-        "GrandTheftAuto",
-        "GrandTheft",
-        "Auto",
-        "Album",
-        "GTA6",
-        "GamingNews",
-        "GTAleaks"
+        "SauceWalka",
+        "BelieveNothing",
+        "Says",
+        "Hear",
+        "HipHopNews",
+        "FreeSauce"
       ],
-      "youtubeDescription": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)\nThe full tracklist for the upcoming Grand Theft Auto VI album has been officially revealed.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #GTAleaks #RockstarGames #VideoGames #MusicNews #GenZCulture #GamingCommunity #NewMusic #shorts #viral",
+      "youtubeDescription": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime\nSauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#SauceWalka #HipHopNews #FreeSauce #RapCulture #TheSauceFactory #StreetNews #RapTV #ViralUpdate #shorts #viral #trending #hiphopnews",
       "videoQueries": [
-        "Grand Theft Auto video game series",
-        "Rockstar Games GTA VI announcement",
-        "Grand Theft Auto VI gameplay trailer",
-        "Grand Theft Auto interview speech news",
-        "Grand Theft Auto GTA The news clip"
+        "Sauce Walka FaceTime jail message",
+        "Sauce Walka jail update news",
+        "Sauce Walka concert performance",
+        "Sauce Walka interview 2024",
+        "The Sauce Factory news",
+        "Sauce Walka interview speech news"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "The full tracklist for Grand Theft Auto VI the album has officially dropped.",
+          "id": 1,
+          "text": "Sauce Walka just sent a message from behind bars, telling fans not to believe anything they hear.",
           "layout": "full",
-          "videoQuery": "Grand Theft Auto video game series",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
+          "videoQuery": "Sauce Walka FaceTime jail message",
+          "speakerName": "Sauce Walka",
+          "speakerRole": "American rapper",
           "subjects": [
             {
-              "name": "Grand Theft Auto",
-              "role": "Video game series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Sauce Walka",
+              "role": "American rapper (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Bold typography showcasing GTA VI album tracklist release.",
+          "visualPrompt": "Close up shot of a phone screen showing a distorted video call from inside a jail cell.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "Rockstar is building massive hype as fans decode every single song and feature.",
+          "id": 2,
+          "text": "The Houston rapper relayed the warning through his cellmate's girlfriend to address the ongoing rumors online.",
           "layout": "full",
-          "videoQuery": "Rockstar Games GTA VI announcement",
-          "speakerName": "Culture Desk",
-          "speakerRole": "Host",
+          "videoQuery": "Sauce Walka jail update news",
+          "speakerName": "Sauce Walka",
+          "speakerRole": "American rapper",
           "subjects": [
             {
-              "name": "Grand Theft Auto",
-              "role": "Video game series",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Grand_Theft_Auto_logo_series.svg/500px-Grand_Theft_Auto_logo_series.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Sauce Walka",
+              "role": "American rapper (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Gamer reactions and social media feeds scrolling fast.",
+          "visualPrompt": "Fast cuts of Sauce Walka performing on stage mixed with headline text overlays.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -3464,52 +3506,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_c981574019",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
-      "hookHeadline": "GTA 6 ADDS NEW DECEMBER 8 UPDATE ON XBOX, FULL PATCH NOT",
-      "viralTitle": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed #shorts",
-      "summary": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
-      "sourceName": "Pure Xbox",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSmIxbFlIclY3QTIxcDRsR0RTTTFibjVRUUt5S1MwZWU5MDUtUW1mczZZZEJiSzU1aWIxQjR3em4teVNkWVV0eDF2dG1XQ1ZOY1hPSjBMV3FoN3hRd0kwMmN3bVBzM09hN2lndkxiYlN0NkhBUTBrdDdTWm10YS1lNnRESjg3WF9BUGk4ZzJkMW5aellQUkFNbzFUSmgwdzc0MEpodjN6TQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:47:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:46.118Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#AddsNew",
-        "#UpdateOn",
-        "#FullPatch",
-        "#Adds"
-      ],
-      "youtubeDescription": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed\n\nReported via Pure Xbox.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #AddsNew #UpdateOn #FullPatch #Adds",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed.",
-          "speakerName": "",
-          "speakerRole": "Pure Xbox",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_588b9d2e88",
       "category": "tech",
       "region": "global",
@@ -3624,14 +3620,14 @@
   ],
   "history": [
     {
-      "id": "wn_c0e9e756fe",
-      "headline": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons",
+      "id": "wn_7f018a8c7c",
+      "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
       "category": "genz",
       "newsStyle": "tabloid-brief",
       "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/T8-LDHUE1z0",
+      "youtubeUrl": "https://www.youtube.com/shorts/vW90NWbDwco",
       "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:09:18.481Z"
+      "finishedAt": "2026-12-08T12:07:58.924Z"
     },
     {
       "id": "wn_4c13a85af1",
@@ -4257,6 +4253,16 @@
       "youtubeUrl": "https://www.youtube.com/shorts/Jrl3hPQfINE",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T10:36:15.893Z"
+    },
+    {
+      "id": "wn_c0e9e756fe",
+      "headline": "Lil Uzi Vert Surprises JT With a Home Full of Roses and Balloons",
+      "category": "genz",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/T8-LDHUE1z0",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T12:09:18.481Z"
     },
     {
       "id": "wn_d8d073ca86",
