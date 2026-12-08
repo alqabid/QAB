@@ -1,6 +1,59 @@
 {
   "storyboards": [
     {
+      "id": "sb_1796738713934_hne2",
+      "title": "A basketball rookie claims he has all the answer",
+      "style": "saturday-2d",
+      "useHfMotion": false,
+      "scenes": [
+        {
+          "id": "scene-1",
+          "speakerName": "BOON",
+          "dialogue": "A basketball rookie claims he has all the answers while his veteran teammate stares in disbelief",
+          "visualPrompt": "bright stylish animated studio loft with warm lighting and clean depth, context: A basketball rookie claims he has all the answers while his veteran teammate sta",
+          "emotion": "talking",
+          "gesture": "point",
+          "motion": "zoom-in",
+          "transition": "slide",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "scene-2",
+          "speakerName": "BOON",
+          "dialogue": "Wait seriously? Tell me everything right now!",
+          "visualPrompt": "dramatic moody city rooftop at sunset with glowing neon signs, context: Wait seriously? Tell me everything right now!",
+          "emotion": "shocked",
+          "gesture": "peace",
+          "motion": "pan-left",
+          "transition": "wipe",
+          "sfx": "pop"
+        },
+        {
+          "id": "scene-3",
+          "speakerName": "BOON",
+          "dialogue": "I hit the button and the whole studio came alive on autopilot.",
+          "visualPrompt": "futuristic creator desk room glowing cyan and purple in perspective, context: I hit the button and the whole studio came alive on autopilot.",
+          "emotion": "smug",
+          "gesture": "point",
+          "motion": "dramatic-push",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char_1796738695706",
+          "name": "BOON",
+          "visualPrompt": "JUST AS THE IMAGE",
+          "voice": "am_michael",
+          "imageUrl": "https://pin.it/7zF4iaCwD",
+          "accentColor": "#FACC15"
+        }
+      ],
+      "status": "queued",
+      "updatedAt": "2026-12-08T14:05:13.934Z"
+    },
+    {
       "id": "sb_1796627037070_anc9",
       "title": "A basketball rookie claims he has all the answer",
       "style": "saturday-2d",
