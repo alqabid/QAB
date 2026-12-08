@@ -1,291 +1,37 @@
 {
-  "updatedAt": "2026-12-08T12:13:20.220Z",
+  "updatedAt": "2026-12-08T12:13:31.879Z",
   "stories": [
     {
-      "id": "wn_1677a06307",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
-      "hookHeadline": "TOP 6 JUN MAEDA ANIME RANKED",
-      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
-      "summary": "FandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.",
-      "sourceName": "FandomWire",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T12:10:04.039Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "All Time",
-          "canonicalTitle": "The Greatest of All Time",
-          "role": "2024 Indian film by Venkat Prabhu",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JunMaeda",
-        "#Anime",
-        "#Clannad",
-        "#CharlotteAnime",
-        "#FandomWire",
-        "#AnimeRankings",
-        "#Otaku",
-        "#AnimeNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "All Time",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "AllTime",
-        "FromClannad",
-        "Charlotte",
-        "Greatest",
-        "JunMaeda",
-        "Anime",
-        "Clannad"
-      ],
-      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #CharlotteAnime #FandomWire #AnimeRankings #Otaku #AnimeNews #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Jun Maeda Clannad anime ranking",
-        "Clannad anime series Jun Maeda",
-        "Charlotte anime series Jun Maeda",
-        "Jun Maeda anime list compilation",
-        "All Time interview speech news",
-        "From Clannad Charlotte Greatest Jun news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Entertainment outlet FandomWire has officially ranked the six greatest Jun Maeda anime of all time.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda Clannad anime ranking",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic split screen showcasing anime director Jun Maeda alongside FandomWire branding.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The compiled list highlights iconic series spanning from classic hit Clannad all the way to Charlotte.",
-          "layout": "full",
-          "videoQuery": "Clannad anime series Jun Maeda",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-impact visual transition showing scenes from Clannad moving to Charlotte.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The ranking spotlights the acclaimed storyteller's six top-rated anime projects across his career.",
-          "layout": "full",
-          "videoQuery": "Charlotte anime series Jun Maeda",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "All Time",
-              "role": "2024 Indian film by Venkat Prabhu",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold graphic overlay displaying the top 6 anime ranking breakdown.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a39d8eadf6",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
-      "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
-      "viralTitle": "Jeremiah Smith Named Ultimate NFL Draft Prospect! #shorts",
-      "summary": "Football star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.",
-      "sourceName": "Eleven Warriors",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Good Tuesday",
-      "createdAt": "2026-12-08T12:10:32.880Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Skull Session",
-          "canonicalTitle": "Skull Session",
-          "role": "1975 studio album by Oliver Nelson",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Jeremiah Smith",
-          "canonicalTitle": "Jeremiah Smith (American football)",
-          "role": "American football player (born 2005)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Best NFL Draft",
-          "canonicalTitle": "2012 NFL draft",
-          "role": "Selection of American football players",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/2012_NFL_Draft_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JeremiahSmith",
-        "#NFLDraft",
-        "#CollegeFootball",
-        "#SportsNews",
-        "#OhioState",
-        "#FootballProspect",
-        "#Gridiron",
-        "#SportsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Skull Session",
-        "Jeremiah Smith",
-        "Best NFL Draft",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "SkullSession",
-        "JeremiahSmith",
-        "BestNFLDraft",
-        "Best",
-        "NFLDraft"
-      ],
-      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nFootball star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #SportsNews #OhioState #FootballProspect #Gridiron #SportsShorts #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Jeremiah Smith football highlights",
-        "Jeremiah Smith NFL draft prospect",
-        "Skull Session sports interview",
-        "Skull Session interview speech news",
-        "Skull Session Jeremiah Smith the news clip",
-        "Jeremiah Smith news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Jeremiah Smith is officially being hailed as the absolute best NFL draft prospect with zero hesitation.",
-          "layout": "full",
-          "videoQuery": "Jeremiah Smith football highlights",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jeremiah Smith",
-              "role": "American football player (born 2005)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of news anchor delivering sports report with graphic of Jeremiah Smith.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive praise highlights the incredible talent and rare ceiling surrounding the young American football player.",
-          "layout": "full",
-          "videoQuery": "Jeremiah Smith NFL draft prospect",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Jeremiah Smith",
-              "role": "American football player (born 2005)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Action footage of Jeremiah Smith playing football on the field.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_02b0c40fcd",
+      "id": "wn_834de19d51",
       "category": "politics",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "PvE is returning to Topside: Ceasefire map condition",
-      "hookHeadline": "PVE RETURNS TO TOPSIDE",
-      "viralTitle": "PvE Is Finally Returning To Topside! #shorts",
-      "summary": "PvE is officially returning to Topside with a new ceasefire map condition.",
-      "sourceName": "ARC Raiders",
-      "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
-      "pubDate": "Tue, 8 Dec 2026 03:50:00 -0800",
+      "headline": "How a government shutdown could affect holiday travel",
+      "hookHeadline": "GOVERNMENT SHUTDOWN HOLIDAY TRAVEL THREAT",
+      "viralTitle": "Government Shutdown Threatens Holiday Travel Chaos! #shorts",
+      "summary": "A potential government shutdown threatens to disrupt holiday travel for millions of passengers.",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://travel.yahoo.com/advice/article/how-a-government-shutdown-could-affect-holiday-travel-033310915.html",
+      "pubDate": "Tue, 8 Dec 2026 02:20:00 -0800",
       "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:10:51.204Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
+      "createdAt": "2026-12-08T10:41:08.368Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTJSee8flS143GkTFtRus6bHwrGQNSPBE63F2MBQIsS_e_IUBJLajALb0m5uyI",
       "subjects": [],
       "hashtags": [
-        "#ARCRaiders",
-        "#Topside",
-        "#GamingNews",
-        "#PvE",
-        "#VideoGames",
-        "#Gaming",
-        "#Update",
+        "#GovernmentShutdown",
+        "#HolidayTravel",
+        "#TravelNews",
+        "#QAB",
         "#News",
+        "#TravelChaos",
+        "#Politics",
+        "#BreakingNews",
+        "#AirportSecurity",
+        "#USNews",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -299,185 +45,63 @@
         "breakingnews",
         "government",
         "headlines",
-        "Topside",
-        "Ceasefire",
         "fyp",
         "news",
-        "ARCRaiders",
-        "GamingNews",
-        "PvE",
-        "VideoGames",
-        "Gaming"
+        "GovernmentShutdown",
+        "HolidayTravel",
+        "TravelNews",
+        "QAB",
+        "News",
+        "TravelChaos",
+        "Politics"
       ],
-      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is officially returning to Topside with a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #Topside #GamingNews #PvE #VideoGames #Gaming #Update #News #shorts #viral #trending #politics",
+      "youtubeDescription": "How a government shutdown could affect holiday travel\nA potential government shutdown threatens to disrupt holiday travel for millions of passengers.\nReported via Yahoo.\nFollow @qabid1 for fast daily world news.\n#GovernmentShutdown #HolidayTravel #TravelNews #QAB #News #TravelChaos #Politics #BreakingNews #AirportSecurity #USNews #shorts #viral",
       "videoQueries": [
-        "ARC Raiders Topside gameplay",
-        "ARC Raiders ceasefire map condition",
-        "ARC Raiders PvE update",
-        "PvE returning Topside Ceasefire map news clip"
+        "government shutdown holiday travel airport",
+        "federal workers government shutdown news",
+        "holiday travel airport lines security",
+        "government shutdown impact on travel",
+        "How government shutdown could affect news clip"
       ],
       "beats": [
         {
           "id": "beat-1",
-          "text": "PvE is officially returning to Topside according to the latest game update.",
+          "text": "A looming government shutdown threatens to severely disrupt holiday travel plans for millions nationwide.",
           "layout": "full",
-          "videoQuery": "ARC Raiders Topside gameplay",
-          "speakerName": "QAB News",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "government shutdown holiday travel airport",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [],
-          "visualPrompt": "Display title text PvE Returns to Topside with action gameplay footage.",
+          "visualPrompt": "Busy airport terminal with travelers waiting in long lines.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Players will experience this return through a brand new ceasefire map condition.",
+          "text": "Essential federal employees including TSA agents and air traffic controllers could work without immediate pay.",
           "layout": "full",
-          "videoQuery": "ARC Raiders ceasefire map condition",
-          "speakerName": "QAB News",
-          "speakerRole": "Broadcast Producer",
+          "videoQuery": "federal workers government shutdown news",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [],
-          "visualPrompt": "Highlight the ceasefire map condition feature on screen with gameplay background.",
+          "visualPrompt": "TSA security checkpoint at a major commercial airport.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Past funding standoffs have triggered massive security delays and staff shortages across major US airports.",
+          "layout": "full",
+          "videoQuery": "holiday travel airport lines security",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Crowded departure board showing flight delays.",
           "transition": "none",
           "sfx": "none"
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d71adb03a7",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs",
-      "hookHeadline": "YOU’RE LOSING MONEY IN GTA 6",
-      "viralTitle": "You’re Losing Money In GTA 6 If You Skip These Jobs! #shorts",
-      "summary": "GTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSWdMcjNfNXJsV0ZwTHZINHVlSWZZbEhaVmZCNDFNdFpXWmpzZzRMRTREcG05ZXIxT1hnOF9FTGlOSmU4UUs5VWx4cXZFMVFRd0N6ZlNTeEtQYTNvWXJBSFliQ2pSR2wtbVRnb25uRXRYVWttLWRpTVRCWk9mcGZQa2Z2OEMtUTJwWjNBRU5iNDJtUnhsR3ZaZlRXQUNjZw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 00:00:29 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:13:13.813Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Losing Money",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Do Yasmani",
-          "canonicalTitle": "Yasmani Grandal",
-          "role": "Cuban-born American baseball player (born 1988",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GTA6",
-        "#GrandTheftAuto",
-        "#GamingNews",
-        "#Kotaku",
-        "#GTA6Money",
-        "#Yasmani",
-        "#Tyrone",
-        "#GamingShorts",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Losing Money",
-        "Do Yasmani",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "LosingMoney",
-        "DoYasmani",
-        "Yasmani",
-        "Tyrone",
-        "GTA6",
-        "GrandTheftAuto"
-      ],
-      "youtubeDescription": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs\nGTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #Kotaku #GTA6Money #Yasmani #Tyrone #GamingShorts #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "GTA 6 gameplay Yasmani Tyrone jobs",
-        "Kotaku report GTA 6 money jobs",
-        "GTA 6 character missions cash reward",
-        "Grand Theft Auto 6 in game money",
-        "Losing Money interview speech news",
-        "You Losing Money GTA You news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Grand Theft Auto 6 players are losing in-game money by skipping Yasmani and Tyrone's jobs.",
-          "layout": "full",
-          "videoQuery": "GTA 6 gameplay Yasmani Tyrone jobs",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Lead Presenter",
-          "subjects": [
-            {
-              "name": "Losing Money",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "High-impact broadcast screen showing GTA 6 character graphics with bold text highlighting money loss.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Kotaku reports that these specific character assignments are critical for maintaining your cash flow.",
-          "layout": "full",
-          "videoQuery": "Kotaku report GTA 6 money jobs",
-          "speakerName": "Kotaku Gaming Desk",
-          "speakerRole": "Gaming Reporter",
-          "subjects": [
-            {
-              "name": "Do Yasmani",
-              "role": "Cuban-born American baseball player (born 1988",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split-screen presenting the Kotaku headline alongside footage of in-game character mission triggers.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Gamers who pass on Yasmani and Tyrone's work leave valuable earnings on the table.",
-          "layout": "full",
-          "videoQuery": "GTA 6 character missions cash reward",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Lead Presenter",
-          "subjects": [
-            {
-              "name": "Losing Money",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dramatic close-up of in-game cash reward icon on screen with high-energy tabloid news graphics.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -614,392 +238,137 @@
       "updatedAt": "2026-12-08T12:00:47.331Z"
     },
     {
-      "id": "wn_8a6f0f86a8",
-      "category": "politics",
+      "id": "wn_ac6e8056b8",
+      "category": "campus",
       "region": "us",
-      "newsStyle": "direct-clip",
-      "headline": "Booker taps new senior political aide as he weighs 2028 White House run",
-      "hookHeadline": "BOOKER TAPS NEW SENIOR POLITICAL AIDE AS HE WEIGHS 2028 ",
-      "viralTitle": "Booker taps new senior political aide as he weighs 2028 White House run #shorts",
-      "summary": "Booker taps new senior political aide as he weighs 2028 White House run",
-      "sourceName": "Politico",
-      "sourceUrl": "https://www.politico.com/live-updates/2026/12/08/congress/cory-booker-new-aide-2028-01196942",
-      "pubDate": "Tue, 8 Dec 2026 03:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T11:58:45.790Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTKMqY5yWst0TMvSx-WpMZWR2fsQDf9iUMo_m-j2QoSjx1mcw25X7y38mdcAU8",
-      "subjects": [
-        {
-          "name": "White House",
-          "role": "Residence and workplace of the US president",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/330px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#WhiteHouse",
-        "#Booker",
-        "#White",
-        "#House"
-      ],
-      "youtubeDescription": "Booker taps new senior political aide as he weighs 2028 White House run\n\nReported via Politico.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #WhiteHouse #Booker #White #House",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Booker taps new senior political aide as he weighs 2028 White House run.",
-          "speakerName": "White House",
-          "speakerRole": "Residence and workplace of the US president",
-          "subjects": [
-            {
-              "name": "White House",
-              "role": "Residence and workplace of the US president",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/330px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_04d577cfc3",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds",
-      "hookHeadline": "MIGRANTS DEPORTED TO THIRD COUNTRIES REPORT ABUSE AND TR",
-      "viralTitle": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds #shorts",
-      "summary": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://www.nytimes.com/2026/12/07/world/americas/third-country-deportations-trauma.html",
-      "pubDate": "Tue, 8 Dec 2026 03:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T11:58:45.680Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6-8fIMxEJy7Fy8cqfx6LT9pnoetbs6NhPoxrx9bcaNDRxhIxzn4o5kgbzwwA",
-      "subjects": [
-        {
-          "name": "Migrants Deported",
-          "role": "American government policy since 2025",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg/330px-ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#MigrantsDeported",
-        "#CountriesReport",
-        "#StudyFinds",
-        "#Migrants"
-      ],
-      "youtubeDescription": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds\n\nReported via The New York Times.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #MigrantsDeported #CountriesReport #StudyFinds #Migrants",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds.",
-          "speakerName": "Migrants Deported",
-          "speakerRole": "American government policy since 2025",
-          "subjects": [
-            {
-              "name": "Migrants Deported",
-              "role": "American government policy since 2025",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg/330px-ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4d7a242337",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "direct-clip",
-      "headline": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter",
-      "hookHeadline": "LIBERTY'S BREANNA STEWART, MARTA XARGAY ANNOUNCE BIRTHS ",
-      "viralTitle": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter #shorts",
-      "summary": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter",
-      "sourceName": "ESPN",
-      "sourceUrl": "https://www.espn.com/wnba/story/_/id/50715949/new-york-liberty-breanna-stewart-marta-xargay-newborns",
-      "pubDate": "Tue, 8 Dec 2026 03:30:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-08T11:58:45.592Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSURo745FyNBjXWI4FUFfVNRWrg8ujtl4eYbkeoRiMvoimNpjwn7vvxh8kmL5M",
-      "subjects": [
-        {
-          "name": "Breanna Stewart",
-          "role": "American basketball player (born 1994)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG/330px-Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#BreannaStewart",
-        "#MartaXargay",
-        "#Liberty",
-        "#Breanna"
-      ],
-      "youtubeDescription": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter\n\nReported via ESPN.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #BreannaStewart #MartaXargay #Liberty #Breanna",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter.",
-          "speakerName": "Breanna Stewart",
-          "speakerRole": "American basketball player (born 1994)",
-          "subjects": [
-            {
-              "name": "Breanna Stewart",
-              "role": "American basketball player (born 1994)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG/330px-Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_834de19d51",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "How a government shutdown could affect holiday travel",
-      "hookHeadline": "GOVERNMENT SHUTDOWN HOLIDAY TRAVEL THREAT",
-      "viralTitle": "Government Shutdown Threatens Holiday Travel Chaos! #shorts",
-      "summary": "A potential government shutdown threatens to disrupt holiday travel for millions of passengers.",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://travel.yahoo.com/advice/article/how-a-government-shutdown-could-affect-holiday-travel-033310915.html",
-      "pubDate": "Tue, 8 Dec 2026 02:20:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T10:41:08.368Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTJSee8flS143GkTFtRus6bHwrGQNSPBE63F2MBQIsS_e_IUBJLajALb0m5uyI",
-      "subjects": [],
-      "hashtags": [
-        "#GovernmentShutdown",
-        "#HolidayTravel",
-        "#TravelNews",
-        "#QAB",
-        "#News",
-        "#TravelChaos",
-        "#Politics",
-        "#BreakingNews",
-        "#AirportSecurity",
-        "#USNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "fyp",
-        "news",
-        "GovernmentShutdown",
-        "HolidayTravel",
-        "TravelNews",
-        "QAB",
-        "News",
-        "TravelChaos",
-        "Politics"
-      ],
-      "youtubeDescription": "How a government shutdown could affect holiday travel\nA potential government shutdown threatens to disrupt holiday travel for millions of passengers.\nReported via Yahoo.\nFollow @qabid1 for fast daily world news.\n#GovernmentShutdown #HolidayTravel #TravelNews #QAB #News #TravelChaos #Politics #BreakingNews #AirportSecurity #USNews #shorts #viral",
-      "videoQueries": [
-        "government shutdown holiday travel airport",
-        "federal workers government shutdown news",
-        "holiday travel airport lines security",
-        "government shutdown impact on travel",
-        "How government shutdown could affect news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "A looming government shutdown threatens to severely disrupt holiday travel plans for millions nationwide.",
-          "layout": "full",
-          "videoQuery": "government shutdown holiday travel airport",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Busy airport terminal with travelers waiting in long lines.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Essential federal employees including TSA agents and air traffic controllers could work without immediate pay.",
-          "layout": "full",
-          "videoQuery": "federal workers government shutdown news",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "TSA security checkpoint at a major commercial airport.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Past funding standoffs have triggered massive security delays and staff shortages across major US airports.",
-          "layout": "full",
-          "videoQuery": "holiday travel airport lines security",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Crowded departure board showing flight delays.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1b8026673a",
-      "category": "world",
-      "region": "middle-east",
-      "newsStyle": "tabloid-brief",
-      "headline": "\"World wants peace, not war\": Rijiju during visit to Jordan's Dead Sea",
-      "hookHeadline": "RIJIJU VISITS JORDAN",
-      "viralTitle": "World Wants Peace Not War Declares Rijiju in Jordan #shorts",
-      "summary": "During a visit to Jordan's Dead Sea, Rijiju stated that the world wants peace rather than war.",
-      "sourceName": "Big News Network.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSTg3eUVzb3NTLTA5Qjg3cEt0TVlUQzUyZUxxenlVNXhyOTRQZVRPaFRSTnBfMFdYN2JQeDFMUDI0cTdXZmNHNVNDY3dRVE5wZ3ZELWhMeFNxSXVkakM1Q0tVQVVXbmNBQnQxMlRJeV9wd0N4UFJxUFQ0dHlEVHkwTU9ScGJFdmN1dEU0Qm15cy1QUVA5Q1gwZDJ2eXg5em85OXRvUXU4UDhtZ1FibFNB?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:20:00 GMT",
+      "newsStyle": "genz-culture",
+      "headline": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans",
+      "hookHeadline": "REP. RO KHANNA ROASTED FOR 'NO CONNECTIONS' CLAIMS",
+      "viralTitle": "Ro Khanna gets grilled over student loan post #shorts",
+      "summary": "California Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.",
+      "sourceName": "The Nerd Stash",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPTVNkNDNPTUdDOHFmamFFZDFWWVpzQ3IxUDZGZkFRN2ROdlJLQlQ5TkMtTDVDTDdIMGs4c2JmZWhYTkRYX1NsU2IxSnc3QTRrelJCVFRaa0EyLWtTckFxNzc3VW5iYndZdFhFdFNXWTQtNTNEMi1TVFNFQUFpaTFySDdaa3FPdjRlWVVPWVhueHpseS1ORGpLN1VSR2x4eHA1azU3YkZaWUJ6OXQwYlpocWhhbzFDN256bDNyUUF6NDc2YnFwUG04SFdpelNvRlZlbXVfVS16cExhaGRhbkJPUEljbmRUM3RuN3pHbTFrMmM2LWlfalBHdER2NFVfcEtMMThMamRrUTYzZ0xNZkVBQ1FITXZXQUU?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 18:00:00 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:27:11.917Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dead_Sea_beach_00.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "createdAt": "2026-12-08T10:41:35.771Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Dead Sea",
-          "canonicalTitle": "Dead Sea",
-          "role": "Salt lake in the Levant",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dead_Sea_beach_00.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Must Have Been",
+          "canonicalTitle": "It Must Have Been Love",
+          "role": "1987 single by Roxette",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "California Rep",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#KirenRijiju",
-        "#Jordan",
-        "#DeadSea",
-        "#WorldNews",
-        "#Peace",
-        "#GlobalPolitics",
-        "#NewsShorts",
-        "#QAB",
-        "#Diplomacy",
-        "#shorts",
+        "#rokhanna",
+        "#politics",
+        "#studentloans",
+        "#congress",
+        "#california",
         "#viral",
-        "#trending"
+        "#news",
+        "#genz",
+        "#shorts",
+        "#trending",
+        "#campusnews",
+        "#schoolnews"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "world news",
+        "schools & campus",
         "daily news",
         "qab",
-        "Dead Sea",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "DeadSea",
-        "World",
-        "Rijiju",
-        "Jordan",
-        "KirenRijiju",
-        "WorldNews",
-        "Peace"
+        "Must Have Been",
+        "California Rep",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "MustHaveBeen",
+        "CaliforniaRep",
+        "MustHave",
+        "BeenReal",
+        "rokhanna",
+        "politics"
       ],
-      "youtubeDescription": "\"World wants peace, not war\": Rijiju during visit to Jordan's Dead Sea\nDuring a visit to Jordan's Dead Sea, Rijiju stated that the world wants peace rather than war.\nReported via Big News Network.com.\nFollow @qabid1 for fast daily world news.\n#KirenRijiju #Jordan #DeadSea #WorldNews #Peace #GlobalPolitics #NewsShorts #QAB #Diplomacy #shorts #viral #trending",
+      "youtubeDescription": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans\nCalifornia Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.\nReported via The Nerd Stash.\nFollow @qabid1 for fast daily world news.\n#rokhanna #politics #studentloans #congress #california #viral #news #genz #shorts #trending #campusnews #schoolnews",
       "videoQueries": [
-        "Kiren Rijiju Jordan visit Dead Sea",
-        "Kiren Rijiju Dead Sea Jordan background",
-        "Kiren Rijiju speech peace not war",
-        "Kiren Rijiju Jordan international relations",
-        "Dead Sea interview speech news",
-        "World wants peace not war news clip"
+        "Ro Khanna congressional hearing",
+        "Ro Khanna public event",
+        "Ro Khanna student loan comments",
+        "Ro Khanna interview",
+        "Ro Khanna congressional speech",
+        "California politics viral moments"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Indian minister Kiren Rijiju declared the world wants peace, not war, during a visit to Jordan.",
+          "id": 1,
+          "text": "California Rep. Ro Khanna is getting cooked online for claiming he grew up with zero connections.",
           "layout": "full",
-          "videoQuery": "Kiren Rijiju Jordan visit Dead Sea",
-          "speakerName": "Kiren Rijiju",
-          "speakerRole": "Minister",
+          "videoQuery": "Ro Khanna congressional hearing",
+          "speakerName": "Ro Khanna",
+          "speakerRole": "US Representative",
           "subjects": [
             {
-              "name": "Dead Sea",
-              "role": "Salt lake in the Levant",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dead_Sea_beach_00.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Must Have Been",
+              "role": "1987 single by Roxette",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Kiren Rijiju speaking during official visit to Jordan.",
+          "visualPrompt": "A news style graphic showing Ro Khanna's recent social media post with a 'fact check' style overlay.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": "beat-2",
-          "text": "The remarks were delivered by Rijiju directly from the shores of Jordan's famous Dead Sea.",
+          "id": 2,
+          "text": "Critics immediately clapped back, sarcastically noting it must have been tough marrying into a wealthy family.",
           "layout": "full",
-          "videoQuery": "Kiren Rijiju Dead Sea Jordan background",
-          "speakerName": "Kiren Rijiju",
-          "speakerRole": "Minister",
+          "videoQuery": "Ro Khanna public event",
+          "speakerName": "Social Media Critics",
+          "speakerRole": "Online Commentators",
           "subjects": [
             {
-              "name": "Dead Sea",
-              "role": "Salt lake in the Levant",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dead_Sea_beach_00.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "California Rep",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Scenic view of Jordan's Dead Sea landscape.",
+          "visualPrompt": "Quick cuts of Twitter/X replies highlighting the criticism regarding his marriage and personal wealth.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The backlash centered on his claims of struggling with massive student loans despite his current status.",
+          "layout": "full",
+          "videoQuery": "Ro Khanna student loan comments",
+          "speakerName": "Ro Khanna",
+          "speakerRole": "US Representative",
+          "subjects": [
+            {
+              "name": "Must Have Been",
+              "role": "1987 single by Roxette",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Text overlay showing the specific numbers or claims mentioned in his original social media statement.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1299,134 +668,6 @@
           "sfx": "boom"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_167b29b014",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks",
-      "hookHeadline": "NFL FANS REACT TO JERRY JONES",
-      "viralTitle": "Jerry Jones Made Cowboys a National Embarrassment #shorts",
-      "summary": "NFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTWpwcWZrbDE5a1lVLWExQldfNFhSWm94a2pNR1N2RnNRVkE0UXdMN0plMUNTUThHNWJQaWJzTnByQ3NobjVNQTdDcTVWZFcxdGJCTVJUR1ZCS3B3cS1STXVCQTFYNDRiZGk4bGJPa0xNaXExVWw4UERYRzZxczNFVjluR0UwNmlGWHYwczRGenMzY05Dc1FvRTZ3?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 09:04:49 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-08T10:27:14.806Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "National Embarrassment",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JerryJones",
-        "#DallasCowboys",
-        "#NFL",
-        "#Seahawks",
-        "#CowboysNation",
-        "#Football",
-        "#SportsNews",
-        "#NFLFans",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "National Embarrassment",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NationalEmbarrassment",
-        "This",
-        "Doing",
-        "Made",
-        "JerryJones",
-        "DallasCowboys",
-        "NFL"
-      ],
-      "youtubeDescription": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks\nNFL fans reacted strongly after Jerry Jones expressed frustration with the Dallas Cowboys' performance against the Seahawks.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#JerryJones #DallasCowboys #NFL #Seahawks #CowboysNation #Football #SportsNews #NFLFans #shorts #viral #trending #sportsnews",
-      "videoQueries": [
-        "Jerry Jones Dallas Cowboys Seahawks interview",
-        "NFL fans reacting to Jerry Jones",
-        "Dallas Cowboys performance vs Seahawks",
-        "National Embarrassment interview speech news",
-        "This All His Doing Made news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "NFL fans are reacting strongly after Jerry Jones expressed frustration over the Dallas Cowboys performance against the Seahawks.",
-          "layout": "full",
-          "videoQuery": "Jerry Jones Dallas Cowboys Seahawks interview",
-          "speakerName": "Jerry Jones",
-          "speakerRole": "Dallas Cowboys Owner",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Jerry Jones looking frustrated during a game",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "Frustrated fans placed the blame squarely on the owner, stating that this is all his doing.",
-          "layout": "full",
-          "videoQuery": "NFL fans reacting to Jerry Jones",
-          "speakerName": "National Embarrassment",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Football fans reacting in the stadium stands",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Critics went even further online, declaring that his decisions have made the Cowboys a national embarrassment.",
-          "layout": "full",
-          "videoQuery": "Dallas Cowboys performance vs Seahawks",
-          "speakerName": "National Embarrassment",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "National Embarrassment",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/A_time_of_national_embarrassment_%2848730678912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dallas Cowboys players on the field looking down",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1945,128 +1186,6 @@
       "updatedAt": "2026-12-08T10:13:12.008Z"
     },
     {
-      "id": "wn_fc210ccae1",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime",
-      "hookHeadline": "NFL INSIDER ACCUSES COWBOYS OF WASTING DAK PRESCOTT'S PRIME",
-      "viralTitle": "Cowboys Wasting Dak Prescott's Prime? NFL Insider Spills! #shorts",
-      "summary": "An NFL Insider has accused the Dallas Cowboys of wasting the prime of quarterback Dak Prescott.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTHNoVktkWUpaNV96dzlCc01JYU9jaWNrYkNPeGNCLWpoX0hrZWlwdzZ0bGhOUmVEaElQZElJdHI1TW1XQmE3d0VFelZuX3d4OFB5bGk1UndrUjlDXzlOTXM3enpLT2hCWUlPX1JaNVFrRld5YzV4WEswZFpmb0ZHTHd4S1NtZ0ZGakQyd1JPMDlIUQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 07:01:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-08T10:41:02.822Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Chris_Mortensen.jpg/1280px-Chris_Mortensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "NFL Insider",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Chris_Mortensen.jpg/1280px-Chris_Mortensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Dak Prescott",
-          "canonicalTitle": "Dak Prescott",
-          "role": "American football player (born 1993)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dak_Prescott_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#DallasCowboys",
-        "#DakPrescott",
-        "#NFL",
-        "#NFLNews",
-        "#Cowboys",
-        "#SportsNews",
-        "#Football",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "NFL Insider",
-        "Dak Prescott",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NFLInsider",
-        "DakPrescott",
-        "Insider",
-        "Cowboys",
-        "DallasCowboys",
-        "NFL"
-      ],
-      "youtubeDescription": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime\nAn NFL Insider has accused the Dallas Cowboys of wasting the prime of quarterback Dak Prescott.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#shorts #DallasCowboys #DakPrescott #NFL #NFLNews #Cowboys #SportsNews #Football #viral #trending #sportsnews #highlights",
-      "videoQueries": [
-        "NFL Insider Dallas Cowboys interview",
-        "Dak Prescott football training interview",
-        "NFL football stadium broadcast",
-        "NFL Insider interview speech news",
-        "NFL Insider accuses Cowboys wasting news clip",
-        "Dak Prescott news interview"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "An NFL insider accuses the Dallas Cowboys of wasting quarterback Dak Prescott's prime years.",
-          "layout": "full",
-          "videoQuery": "NFL Insider Dallas Cowboys interview",
-          "speakerName": "NFL Insider",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "NFL Insider",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Chris_Mortensen.jpg/1280px-Chris_Mortensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            },
-            {
-              "name": "Dak Prescott",
-              "role": "American football player (born 1993)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dak_Prescott_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold text overlay of the NFL Insider's accusation against the Dallas Cowboys.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The sharp criticism targets the franchise for failing to maximize the American football player's peak performance.",
-          "layout": "full",
-          "videoQuery": "Dak Prescott football training interview",
-          "speakerName": "NFL Insider",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Dak Prescott",
-              "role": "American football player (born 1993)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dak_Prescott_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Action footage of Dak Prescott on the football field during practice.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_0bf7671ba6",
       "category": "sports",
       "region": "us",
@@ -2305,141 +1424,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ac6e8056b8",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans",
-      "hookHeadline": "REP. RO KHANNA ROASTED FOR 'NO CONNECTIONS' CLAIMS",
-      "viralTitle": "Ro Khanna gets grilled over student loan post #shorts",
-      "summary": "California Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.",
-      "sourceName": "The Nerd Stash",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPTVNkNDNPTUdDOHFmamFFZDFWWVpzQ3IxUDZGZkFRN2ROdlJLQlQ5TkMtTDVDTDdIMGs4c2JmZWhYTkRYX1NsU2IxSnc3QTRrelJCVFRaa0EyLWtTckFxNzc3VW5iYndZdFhFdFNXWTQtNTNEMi1TVFNFQUFpaTFySDdaa3FPdjRlWVVPWVhueHpseS1ORGpLN1VSR2x4eHA1azU3YkZaWUJ6OXQwYlpocWhhbzFDN256bDNyUUF6NDc2YnFwUG04SFdpelNvRlZlbXVfVS16cExhaGRhbkJPUEljbmRUM3RuN3pHbTFrMmM2LWlfalBHdER2NFVfcEtMMThMamRrUTYzZ0xNZkVBQ1FITXZXQUU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 18:00:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:41:35.771Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Must Have Been",
-          "canonicalTitle": "It Must Have Been Love",
-          "role": "1987 single by Roxette",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "California Rep",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#rokhanna",
-        "#politics",
-        "#studentloans",
-        "#congress",
-        "#california",
-        "#viral",
-        "#news",
-        "#genz",
-        "#shorts",
-        "#trending",
-        "#campusnews",
-        "#schoolnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "Must Have Been",
-        "California Rep",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "MustHaveBeen",
-        "CaliforniaRep",
-        "MustHave",
-        "BeenReal",
-        "rokhanna",
-        "politics"
-      ],
-      "youtubeDescription": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans\nCalifornia Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.\nReported via The Nerd Stash.\nFollow @qabid1 for fast daily world news.\n#rokhanna #politics #studentloans #congress #california #viral #news #genz #shorts #trending #campusnews #schoolnews",
-      "videoQueries": [
-        "Ro Khanna congressional hearing",
-        "Ro Khanna public event",
-        "Ro Khanna student loan comments",
-        "Ro Khanna interview",
-        "Ro Khanna congressional speech",
-        "California politics viral moments"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "California Rep. Ro Khanna is getting cooked online for claiming he grew up with zero connections.",
-          "layout": "full",
-          "videoQuery": "Ro Khanna congressional hearing",
-          "speakerName": "Ro Khanna",
-          "speakerRole": "US Representative",
-          "subjects": [
-            {
-              "name": "Must Have Been",
-              "role": "1987 single by Roxette",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "A news style graphic showing Ro Khanna's recent social media post with a 'fact check' style overlay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Critics immediately clapped back, sarcastically noting it must have been tough marrying into a wealthy family.",
-          "layout": "full",
-          "videoQuery": "Ro Khanna public event",
-          "speakerName": "Social Media Critics",
-          "speakerRole": "Online Commentators",
-          "subjects": [
-            {
-              "name": "California Rep",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Quick cuts of Twitter/X replies highlighting the criticism regarding his marriage and personal wealth.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The backlash centered on his claims of struggling with massive student loans despite his current status.",
-          "layout": "full",
-          "videoQuery": "Ro Khanna student loan comments",
-          "speakerName": "Ro Khanna",
-          "speakerRole": "US Representative",
-          "subjects": [
-            {
-              "name": "Must Have Been",
-              "role": "1987 single by Roxette",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Text overlay showing the specific numbers or claims mentioned in his original social media statement.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_1734a107db",
       "category": "politics",
       "region": "global",
@@ -2538,375 +1522,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_09e5a8b0bd",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "CM Revanth at Edu Conclave: World's Top Varsities In TG Soon",
-      "hookHeadline": "CM REVANTH AT EDU CONCLAVE: WORLD'S TOP VARSITIES IN TG ",
-      "viralTitle": "CM Revanth at Edu Conclave: World's Top Varsities In TG Soon #shorts",
-      "summary": "CM Revanth at Edu Conclave: World's Top Varsities In TG Soon",
-      "sourceName": "Deccan Chronicle",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPR3pweUh5REdFVFpxbEZ4bENGc2FJbjdOOHNXNGMxVzk4VHM1VktKVEFnNTNwcHlDUGNxQVBNYUZ6cVBWQ2R5RUp4WU91Ymp1S3hlSnhUX0lTR01DUU5mczlDSlZ0UXFxRG53bHJ5UUFzNkhUcXk1Q3d5OFhBVFFWMjVWdnhjd05RSFJJVno5YTFJaTNVYXptZ0ZZb0lMbjZNQ2dvMS0yY1MzWlFQTGFRdlgwQk4zcTU2enliRGxqWk5YVGMtdHFubNIBzgFBVV95cUxORnd4RzZsQ2N3SXZIYXVaNTVUcUY2cV9PUTdqWWZkRnI1TW1wazJqX2NWZzFnNjhFRndXZFV6SjM3dzI2cUhHMk1UX21RV3h3RWRXSlh2bUJDVjNwU2lueDc3azRjOS10a1NMZ2FFWnVnSEl1MnNHUTR6amNmT3FNejlINjUwbEtleUxLczU5OEZ5aUhEM0RfUWlvM3BFTWxnQXBLSzZCUks5UEVLQ2g4dXFDOXVVWTZ6aVJoUHJjNFpkU3dzWmhTM3dCNEZkdw?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:57:03 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.515Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg/330px-Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "CM Revanth",
-          "role": "Chief Minister of Telangana (born 1969)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg/330px-Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Edu Conclave",
-          "role": "Gathering convened to appoint the pope",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Cappella_Sistina_-_2005.jpg/330px-Cappella_Sistina_-_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#CMRevanth",
-        "#EduConclave",
-        "#TopVarsities",
-        "#Revanth"
-      ],
-      "youtubeDescription": "CM Revanth at Edu Conclave: World's Top Varsities In TG Soon\n\nReported via Deccan Chronicle.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #CMRevanth #EduConclave #TopVarsities #Revanth",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "CM Revanth at Edu Conclave: World's Top Varsities In TG Soon.",
-          "speakerName": "CM Revanth",
-          "speakerRole": "Chief Minister of Telangana (born 1969)",
-          "subjects": [
-            {
-              "name": "CM Revanth",
-              "role": "Chief Minister of Telangana (born 1969)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg/330px-Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_eedb5ea2d8",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "College Football Playoff bracket, schedule, rankings, seeds",
-      "hookHeadline": "COLLEGE FOOTBALL PLAYOFF BRACKET, SCHEDULE, RANKINGS, SE",
-      "viralTitle": "College Football Playoff bracket, schedule, rankings, seeds #shorts",
-      "summary": "College Football Playoff bracket, schedule, rankings, seeds",
-      "sourceName": "NCAA.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONUs2d0RiNElTSzk3MjM2WUtZdVp6RDVVX0JncW8yM3VhTjA4VmMzd1VnaXdjQXdEdW1hMWMtREpCTV81NzJYNkhfV1VHRVRqVHdCT2xwYkgxcm1RVmU0MDJqTXlaUlNrUVFGQW5fWlNLZEM0ZzMzbGlJYWNnbHFJQjNIRjVFRDgzQnh2TXFyaWxuLWtNX0FuUFIzRExacTZ3X3JuVF9MLUFzOVdZUVVv0gG0AUFVX3lxTE1GQU9xQjltOXN1dF9OZEtRUllMdW5PbnVyUE5zcW1JVWtYdFpmdzNMZVREaVlrbktJWU1YbGJqckkxRUVIV3NXRXFCRjNnZTFmbEpyTmRfM1VzamE0dzRheFNJdGtZV18yWUpfeXFtaURKM0NNNnpzWFctSW1UUmYwRnU4RlZPUlJraXpJcmY2c3RQN2std3RWSlFWNDRIejl3dkNMajJBMmlOMXc4ZGl6cWF5ZQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:52:05 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.665Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/College_Football_Playoff_Logo_%282026_Update%29.svg/330px-College_Football_Playoff_Logo_%282026_Update%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "College Football Playoff",
-          "role": "Playoff tournament in American college footb",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/College_Football_Playoff_Logo_%282026_Update%29.svg/330px-College_Football_Playoff_Logo_%282026_Update%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#CollegeFootball",
-        "#College",
-        "#Football",
-        "#Playoff"
-      ],
-      "youtubeDescription": "College Football Playoff bracket, schedule, rankings, seeds\n\nReported via NCAA.com.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #CollegeFootball #College #Football #Playoff",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "College Football Playoff bracket, schedule, rankings, seeds.",
-          "speakerName": "College Football Playoff",
-          "speakerRole": "Playoff tournament in American college footb",
-          "subjects": [
-            {
-              "name": "College Football Playoff",
-              "role": "Playoff tournament in American college footb",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/College_Football_Playoff_Logo_%282026_Update%29.svg/330px-College_Football_Playoff_Logo_%282026_Update%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7204c97f94",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "direct-clip",
-      "headline": "A year after hosting Kennedy Center Honors, Trump takes a seat",
-      "hookHeadline": "A YEAR AFTER HOSTING KENNEDY CENTER HONORS, TRUMP TAKES ",
-      "viralTitle": "A year after hosting Kennedy Center Honors, Trump takes a seat #shorts",
-      "summary": "A year after hosting Kennedy Center Honors, Trump takes a seat",
-      "sourceName": "The Washington Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNelk0V1ZxdnR1YWNaS1A2NG52QTJUenJoelRlWkxueHU3SnlrVUN4S28ydUU4ckZVSGJWNVhtcWZ0eFRZSHc2cWs0RHE4Uk5oYU1EUkRFSVh6OVc1Tmo4OHBhd2ttN1lxMG9nTVlUemE2V1BhZkJlcTU0S3h1WUgyZ1BFNWs2djFwenBMbWhyaFQtT1VzR1F5bzNVNllER2EzMXRyMU4wc2hBTkRRTm5WdmMybEs?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:37:37 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.614Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kennedy_center_honors_logo.svg/330px-Kennedy_center_honors_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Kennedy Center Honors",
-          "role": "Annual American honor in the performing arts",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kennedy_center_honors_logo.svg/330px-Kennedy_center_honors_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#KennedyCenter",
-        "#Kennedy",
-        "#Center",
-        "#Honors"
-      ],
-      "youtubeDescription": "A year after hosting Kennedy Center Honors, Trump takes a seat\n\nReported via The Washington Post.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #KennedyCenter #Kennedy #Center #Honors",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "A year after hosting Kennedy Center Honors, Trump takes a seat.",
-          "speakerName": "Kennedy Center Honors",
-          "speakerRole": "Annual American honor in the performing arts",
-          "subjects": [
-            {
-              "name": "Kennedy Center Honors",
-              "role": "Annual American honor in the performing arts",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kennedy_center_honors_logo.svg/330px-Kennedy_center_honors_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7215141c24",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "Australia's civil war rumbles on",
-      "hookHeadline": "AUSTRALIA'S CIVIL WAR RUMBLES ON",
-      "viralTitle": "Australia's civil war rumbles on #shorts",
-      "summary": "Australian cricket continues to wrestle with the ghosts of sandpapergate as the team braces itself to be booed by their own fans, writes Henry Moeran.",
-      "sourceName": "could they really get booed?",
-      "sourceUrl": "https://www.bbc.co.uk/sport/cricket/articles/cr8943l5q9geo?at_medium=RSS&at_campaign=rss",
-      "pubDate": "Tue, 08 Dec 2026 11:25:25 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.532Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c852/live/65a44a40-f2ee-11f1-99b6-a35a62fa4264.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#HenryMoeran",
-        "#Australia",
-        "#fyp"
-      ],
-      "youtubeDescription": "Australia's civil war rumbles on\n\nReported via could they really get booed?.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #HenryMoeran #Australia #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Australia's civil war rumbles on.",
-          "speakerName": "",
-          "speakerRole": "could they really get booed?",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "Australian cricket continues to wrestle with the ghosts of sandpapergate as the team braces itself to be booed by their own fans, writes Henry Moeran.",
-          "speakerName": "",
-          "speakerRole": "could they really get booed?",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_dc173945fd",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "'GTA 6' illegal PC port now reportedly runs on handheld systems",
-      "hookHeadline": "'GTA 6' ILLEGAL PC PORT NOW REPORTEDLY RUNS ON HANDHELD ",
-      "viralTitle": "'GTA 6' illegal PC port now reportedly runs on handheld systems #shorts",
-      "summary": "'GTA 6' illegal PC port now reportedly runs on handheld systems",
-      "sourceName": "Mashable",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMjVwS3ZVcEVIRTUzcFVFYXdUQlNFcGJHVVFkdUYxUlV1emxPendIVjZ4WWNLR1JDQVVVcDJQYmM0YnlLWml5VTJXTGgxdksyRXF4MjhTLXVtVHFJRWxONTFKcmdXQVA4VnBIVGxSNmhJTWh1SUJxc05DYmFoSlpQNjhjekE0YWVVWURic1luTGl6TlgycGc1ZlFhTQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:03:45 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.331Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#fyp"
-      ],
-      "youtubeDescription": "'GTA 6' illegal PC port now reportedly runs on handheld systems\n\nReported via Mashable.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "'GTA 6' illegal PC port now reportedly runs on handheld systems.",
-          "speakerName": "",
-          "speakerRole": "Mashable",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8d742adc37",
-      "category": "entertainment",
-      "region": "uk",
-      "newsStyle": "direct-clip",
-      "headline": "England's schedule for two-match Test series against Bangladesh confirmed",
-      "hookHeadline": "ENGLAND'S SCHEDULE FOR TWO-MATCH TEST SERIES AGAINST BAN",
-      "viralTitle": "England's schedule for two-match Test series against Bangladesh confirmed #shorts",
-      "summary": "England's schedule for their two-Test tour of Bangladesh in February has been confirmed.",
-      "sourceName": "Sky News Sports",
-      "sourceUrl": "https://news.sky.com/story/englands-schedule-for-bangladesh-test-series-in-february-confirmed-13621481",
-      "pubDate": "Tue, 08 Dec 2026 10:56:00 +0000",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:45.332Z",
-      "heroImageUrl": "https://e3.365dm.com/26/09/1920x1080/skysports-joe-root-england_7348978.jpg?20260912125913",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#England",
-        "#Test",
-        "#Bangladesh",
-        "#fyp"
-      ],
-      "youtubeDescription": "England's schedule for two-match Test series against Bangladesh confirmed\n\nReported via Sky News Sports.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #England #Test #Bangladesh #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "England's schedule for two-match Test series against Bangladesh confirmed.",
-          "speakerName": "",
-          "speakerRole": "Sky News Sports",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c981574019",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "direct-clip",
-      "headline": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
-      "hookHeadline": "GTA 6 ADDS NEW DECEMBER 8 UPDATE ON XBOX, FULL PATCH NOT",
-      "viralTitle": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed #shorts",
-      "summary": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed",
-      "sourceName": "Pure Xbox",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSmIxbFlIclY3QTIxcDRsR0RTTTFibjVRUUt5S1MwZWU5MDUtUW1mczZZZEJiSzU1aWIxQjR3em4teVNkWVV0eDF2dG1XQ1ZOY1hPSjBMV3FoN3hRd0kwMmN3bVBzM09hN2lndkxiYlN0NkhBUTBrdDdTWm10YS1lNnRESjg3WF9BUGk4ZzJkMW5aellQUkFNbzFUSmgwdzc0MEpodjN6TQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:47:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:58:46.118Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#AddsNew",
-        "#UpdateOn",
-        "#FullPatch",
-        "#Adds"
-      ],
-      "youtubeDescription": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed\n\nReported via Pure Xbox.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #AddsNew #UpdateOn #FullPatch #Adds",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed.",
-          "speakerName": "",
-          "speakerRole": "Pure Xbox",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -4070,144 +2685,621 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_bd468f7f34",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime",
-      "hookHeadline": "SAUCE WALKA BREAKS SILENCE FROM JAIL VIA FACETIME",
-      "viralTitle": "Sauce Walka sends message from behind bars #shorts",
-      "summary": "Sauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/sauce-walka-speaks-out-facetime-jail/",
-      "pubDate": "Mon, 07 Dec 2026 20:59:10 GMT",
+      "id": "wn_4d00b4344e",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again",
+      "hookHeadline": "EA CONFIRMS IRON MAN GAME AI BLUNDER",
+      "viralTitle": "EA Says Iron Man Game Used AI... Then Takes It Back! #shorts",
+      "summary": "Electronic Arts triggered confusion after stating the new Iron Man game may have been created with AI, before retracting the statement and then reversing themselves again.",
+      "sourceName": "Aftermath",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxTkJnMmdzZHp2U2E1clc3anlFNHpBbmJhVjlldlFkV0V4cllFVy1IRkxlWl9nVEsxOFNtdmxkenVBSGNSLWJCVmRMbWd1c040dWpaQUdySmNZRVowa2o2eVdYRG1mQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 02:46:46 GMT",
       "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T12:11:07.939Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-sauce-walka-call.jpg?format=natural",
+      "createdAt": "2026-12-08T04:57:46.200Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Sauce Walka",
-          "canonicalTitle": "Sauce Walka",
-          "role": "American rapper (born 1990)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Iron Man Game",
+          "canonicalTitle": "Iron Man (video game)",
+          "role": "2008 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
-          "name": "Believe Nothing",
+          "name": "Have Been Created",
           "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nothing-something-to-believe-in.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/You_have_been_warned_-_geograph.org.uk_-_847657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Unsays It",
+          "canonicalTitle": "Datu Unsay",
+          "role": "Municipality in Maguindanao del Sur, Philippin",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Datu_Unsay_Archway.jpg/3840px-Datu_Unsay_Archway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#SauceWalka",
-        "#HipHopNews",
-        "#FreeSauce",
-        "#RapCulture",
-        "#TheSauceFactory",
-        "#StreetNews",
-        "#RapTV",
-        "#ViralUpdate",
+        "#EA",
+        "#IronMan",
+        "#GamingNews",
+        "#ArtificialIntelligence",
+        "#TechNews",
+        "#VideoGames",
+        "#ElectronicArts",
+        "#AIGaming",
+        "#QAB",
+        "#NewsShorts",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
         "breaking news",
-        "gen z & hip-hop",
+        "tech & viral",
         "daily news",
         "qab",
-        "Sauce Walka",
-        "Believe Nothing",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "SauceWalka",
-        "BelieveNothing",
+        "Iron Man Game",
+        "Have Been Created",
+        "Unsays It",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "IronManGame",
+        "HaveBeenCreated",
+        "UnsaysIt",
         "Says",
-        "Hear",
-        "HipHopNews",
-        "FreeSauce"
+        "EA"
       ],
-      "youtubeDescription": "Sauce Walka Says 'Don't Believe Nothing You Hear' in FaceTime\nSauce Walka reached out via his cellmate's girlfriend to tell fans not to believe everything they hear about his current situation.\nReported via XXL Mag.\nFollow @qabid1 for fast daily world news.\n#SauceWalka #HipHopNews #FreeSauce #RapCulture #TheSauceFactory #StreetNews #RapTV #ViralUpdate #shorts #viral #trending #hiphopnews",
+      "youtubeDescription": "EA Says New Iron Man Game ‘May’ Have Been Created With AI, Unsays It, Says It Again\nElectronic Arts triggered confusion after stating the new Iron Man game may have been created with AI, before retracting the statement and then reversing themselves again.\nReported via Aftermath.\nFollow @qabid1 for fast daily world news.\n#EA #IronMan #GamingNews #ArtificialIntelligence #TechNews #VideoGames #ElectronicArts #AIGaming #QAB #NewsShorts #shorts #viral",
       "videoQueries": [
-        "Sauce Walka FaceTime jail message",
-        "Sauce Walka jail update news",
-        "Sauce Walka concert performance",
-        "Sauce Walka interview 2024",
-        "The Sauce Factory news",
-        "Sauce Walka interview speech news"
+        "Iron Man Game development announcement",
+        "Electronic Arts company press conference",
+        "Have Been Created gaming industry interview",
+        "EA Iron Man Game AI controversy",
+        "Electronic Arts development updates",
+        "Iron Man video game announcement"
       ],
       "beats": [
         {
-          "id": 1,
-          "text": "Sauce Walka just sent a message from behind bars, telling fans not to believe anything they hear.",
+          "id": "beat-1",
+          "text": "Electronic Arts dropped a bombshell, claiming the new Iron Man game may have been created using artificial intelligence.",
           "layout": "full",
-          "videoQuery": "Sauce Walka FaceTime jail message",
-          "speakerName": "Sauce Walka",
-          "speakerRole": "American rapper",
+          "videoQuery": "Iron Man Game development announcement",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Sauce Walka",
-              "role": "American rapper (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Iron Man Game",
+              "role": "2008 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Iron_Man_video_game_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Close up shot of a phone screen showing a distorted video call from inside a jail cell.",
+          "visualPrompt": "Bold breaking news graphic showing EA logo and Iron Man game art with a flashing AI warning tag.",
           "transition": "none",
           "sfx": "boom"
         },
         {
-          "id": 2,
-          "text": "The Houston rapper relayed the warning through his cellmate's girlfriend to address the ongoing rumors online.",
+          "id": "beat-2",
+          "text": "The gaming giant immediately walked back the statement, only to flip-flop and suggest artificial intelligence was involved after all.",
           "layout": "full",
-          "videoQuery": "Sauce Walka jail update news",
-          "speakerName": "Sauce Walka",
-          "speakerRole": "American rapper",
+          "videoQuery": "Electronic Arts company press conference",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
           "subjects": [
             {
-              "name": "Sauce Walka",
-              "role": "American rapper (born 1990)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sauce_Walka%2C_August_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Unsays It",
+              "role": "Municipality in Maguindanao del Sur, Philippin",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Datu_Unsay_Archway.jpg/3840px-Datu_Unsay_Archway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Fast cuts of Sauce Walka performing on stage mixed with headline text overlays.",
+          "visualPrompt": "Split screen graphic showing a retracting statement arrow followed by a spinning question mark.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The chaotic messaging leaves players and developers questioning the exact development methods behind the highly anticipated superhero title.",
+          "layout": "full",
+          "videoQuery": "Have Been Created gaming industry interview",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Have Been Created",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/You_have_been_warned_-_geograph.org.uk_-_847657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Gamer silhouette looking at a glowing monitor displaying conflicting press releases.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_a29e748cbc",
+      "id": "wn_52f6be92be",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay",
+      "hookHeadline": "ANANTA REVEALS ENORMOUS OPEN WORLD IN 8 MINUTES OF PS5 GAMEP",
+      "viralTitle": "Ananta Drops 8 Minutes of Massive PS5 Gameplay! #shorts",
+      "summary": "Developer Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.",
+      "sourceName": "Push Square",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUnI0U256ekNtYl9wemhCV0xPYTlvNGkxelYzMzNBYjBzdjQ0dmJSUEc0N3NoQ3k4RmdzbEVYZWw2Z2g2LTdybEZTb19HbVhiT05nMDN5RUMyU1oxOWNpVW1WTGdMYjlTdjA0SGVGc3JXTHdNaTBWeVc3ZEg0SWE0WnMzUkprZExEMUJyMWxvZDlaaUhvMzFOVFNIeEhXNFYyZTIxemNfVzh5TFhtMkpPS1AxN29XQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 02:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:25:56.361Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Open World",
+          "canonicalTitle": "Open world",
+          "role": "Type of video game design",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Ananta",
+        "#PS5",
+        "#PlayStation5",
+        "#GamingNews",
+        "#OpenWorld",
+        "#GTA6",
+        "#VideoGames",
+        "#PlayStation",
+        "#Gaming",
+        "#TechNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Open World",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "OpenWorld",
+        "After",
+        "AnantaReveals",
+        "EnormousOpen",
+        "Ananta",
+        "PS5",
+        "PlayStation5"
+      ],
+      "youtubeDescription": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay\nDeveloper Ananta has revealed eight minutes of PS5 gameplay showcasing an enormous open world following GTA 6.\nReported via Push Square.\nFollow @qabid1 for fast daily world news.\n#Ananta #PS5 #PlayStation5 #GamingNews #OpenWorld #GTA6 #VideoGames #PlayStation #Gaming #TechNews #shorts #viral",
+      "videoQueries": [
+        "Open World Ananta PS5 gameplay",
+        "Ananta PS5 open world gameplay trailer",
+        "Open World video game design PS5",
+        "Open World interview speech news",
+        "After GTA Ananta Reveals Enormous news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Following GTA 6, developer Ananta has revealed eight minutes of massive PS5 gameplay.",
+          "layout": "full",
+          "videoQuery": "Open World Ananta PS5 gameplay",
+          "speakerName": "QAB",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Open World",
+              "role": "Type of video game design",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic news broadcast style showing PS5 gameplay footage and game title graphics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The newly showcased footage highlights an enormous open world running directly on PlayStation 5 hardware.",
+          "layout": "full",
+          "videoQuery": "Ananta PS5 open world gameplay trailer",
+          "speakerName": "QAB",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Open World",
+              "role": "Type of video game design",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Short_Hike_Screenshot_5.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up screen capture of the massive open world environment from the new gameplay reveal.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_79827e26db",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Dame Prue Leith says Welsh cakes dish was the worst thing she has judged on TV",
+      "hookHeadline": "PRUE LEITH SLAMS TV PUDDING",
+      "viralTitle": "Prue Leith Names Worst TV Dish Ever #shorts",
+      "summary": "Great British Bake Off judge Dame Prue Leith revealed a Welsh cakes pudding was the worst thing she has ever judged on television.",
+      "sourceName": "BBC Entertainment",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/crgj30z11l51o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 18:18:45 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:51:54.862Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8645/live/ed9183a0-f253-11f1-ab47-41c52e61b6df.jpg",
+      "subjects": [
+        {
+          "name": "Dame Prue Leith",
+          "canonicalTitle": "Prue Leith",
+          "role": "South African-British chef, broadcaster, and w",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PrueLeith",
+        "#GBBO",
+        "#GreatBritishBakeOff",
+        "#WelshCakes",
+        "#BBCEntertainment",
+        "#TVNews",
+        "#BakingShow",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Dame Prue Leith",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DamePrueLeith",
+        "DamePrue",
+        "Leith",
+        "Welsh",
+        "PrueLeith",
+        "GBBO",
+        "GreatBritishBakeOff",
+        "WelshCakes"
+      ],
+      "youtubeDescription": "Dame Prue Leith says Welsh cakes dish was the worst thing she has judged on TV\nGreat British Bake Off judge Dame Prue Leith revealed a Welsh cakes pudding was the worst thing she has ever judged on television.\nReported via BBC Entertainment.\nFollow @qabid1 for fast daily world news.\n#PrueLeith #GBBO #GreatBritishBakeOff #WelshCakes #BBCEntertainment #TVNews #BakingShow #NewsShorts #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Dame Prue Leith television interview",
+        "traditional Welsh cakes baking",
+        "Angela Hartnett chef interview",
+        "The Great British Bake Off judges set",
+        "Dame Prue Leith interview speech news",
+        "Dame Prue Leith says Welsh news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Great British Bake Off judge Dame Prue Leith exposed the absolute worst dish on TV.",
+          "layout": "full",
+          "videoQuery": "Dame Prue Leith television interview",
+          "speakerName": "Dame Prue Leith",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold text overlay of the headline with footage of Dame Prue Leith.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "She revealed a disastrous Welsh cakes pudding was the worst thing she has ever judged.",
+          "layout": "full",
+          "videoQuery": "traditional Welsh cakes baking",
+          "speakerName": "Dame Prue Leith",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of Welsh cakes being prepared in a kitchen.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Fellow chef Angela Hartnett immediately agreed that the failed dessert was a truly dreadful idea.",
+          "layout": "full",
+          "videoQuery": "Angela Hartnett chef interview",
+          "speakerName": "Dame Prue Leith",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Dame Prue Leith",
+              "canonicalTitle": "Prue Leith",
+              "role": "South African-British chef, broadcaster, and w",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Prue_Leith_20181206.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Show a picture of chef Angela Hartnett alongside the Bake Off logo.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5862e0e8e2",
+      "category": "sports",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "WRU deny using contract clauses to stop criticism",
+      "hookHeadline": "WRU DENIES GAGGING CONTRACTS",
+      "viralTitle": "WRU Denies Using Gagging Clauses To Silence Critics #shorts",
+      "summary": "The Welsh Rugby Union has denied using confidentiality clauses to prevent criticism during a Senedd committee appearance.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/articles/cmx2x6e4pknro?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 17:49:25 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:03:39.192Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4b53/live/4ac3fbe0-f266-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#WRU",
+        "#WelshRugby",
+        "#RugbyUnion",
+        "#Senedd",
+        "#BBCNews",
+        "#RugbyNews",
+        "#WalesRugby",
+        "#SportsNews",
+        "#QAB",
+        "#Rugby",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "fyp",
+        "news",
+        "WRU",
+        "WelshRugby",
+        "RugbyUnion",
+        "Senedd",
+        "BBCNews",
+        "RugbyNews"
+      ],
+      "youtubeDescription": "WRU deny using contract clauses to stop criticism\nThe Welsh Rugby Union has denied using confidentiality clauses to prevent criticism during a Senedd committee appearance.\nReported via BBC Sport.\nFollow @qabid1 for fast daily world news.\n#WRU #WelshRugby #RugbyUnion #Senedd #BBCNews #RugbyNews #WalesRugby #SportsNews #QAB #Rugby #shorts #viral",
+      "videoQueries": [
+        "Welsh Rugby Union Senedd committee hearing",
+        "WRU officials giving evidence parliament",
+        "Senedd building Cardiff exterior",
+        "Welsh rugby club cuts protest",
+        "WRU deny using contract clauses news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Welsh Rugby Union denied using strict contract clauses to stop public criticism.",
+          "layout": "full",
+          "videoQuery": "Welsh Rugby Union Senedd committee hearing",
+          "speakerName": "",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Close up of news anchor reporting in studio with graphic",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Executives appeared before the Senedd to address major financial concerns and upcoming club cuts.",
+          "layout": "full",
+          "videoQuery": "WRU officials giving evidence parliament",
+          "speakerName": "",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Footage of WRU officials speaking at the Senedd committee table",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Lawmakers pressed the governing body over allegations regarding confidentiality agreements in professional rugby.",
+          "layout": "full",
+          "videoQuery": "Senedd building Cardiff exterior",
+          "speakerName": "",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Wide shot of the Senedd building in Cardiff bay",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_268be94de3",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
+      "hookHeadline": "WHITE HOUSE USES $300M IN SETTLEMENT FUNDS FOR TRUMP'S D",
+      "viralTitle": "White House uses $300m in settlement funds for Trump's DC projects, reports say #shorts",
+      "summary": "The White House says the funding strategy was 'thoroughly vetted' by the justice department but some experts are questioning it.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 17:38:53 GMT",
+      "createdAt": "2026-12-07T17:55:33.344Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e5a6/live/efe7a040-f261-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [
+        {
+          "name": "Trump DC",
+          "canonicalTitle": "Old Post Office (Washington, D.C.)",
+          "role": "Hotel in Washington, DC",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Trump",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#WhiteHouse",
+        "#TrumpDC",
+        "#Trump",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "White House",
+        "Trump DC",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "WhiteHouse",
+        "TrumpDC",
+        "Trump",
+        "fyp"
+      ],
+      "youtubeDescription": "White House uses $300m in settlement funds for Trump's DC projects, reports say\n\nReported via BBC World.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #WhiteHouse #TrumpDC #Trump #fyp",
+      "videoQueries": [
+        "White House interview speech news",
+        "White House uses 300m settlement news clip",
+        "Trump DC news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "White House uses $300m in settlement funds for Trump's DC projects, reports say.",
+          "layout": "full",
+          "speakerName": "Trump DC",
+          "speakerRole": "Residence and workplace of the US president",
+          "subjects": [
+            {
+              "name": "Trump DC",
+              "canonicalTitle": "Old Post Office (Washington, D.C.)",
+              "role": "Hotel in Washington, DC",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Trump",
+              "role": ""
+            }
+          ],
+          "videoQuery": "White House news footage",
+          "visualPrompt": "News broadcast footage for White House uses $300m in settlement funds for Trump's DC projects, reports say",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The White House says the funding strategy was 'thoroughly vetted' by the justice department but some experts are questioning it.",
+          "layout": "full",
+          "speakerName": "Trump DC",
+          "speakerRole": "Hotel in Washington, DC",
+          "subjects": [
+            {
+              "name": "Trump DC",
+              "canonicalTitle": "Old Post Office (Washington, D.C.)",
+              "role": "Hotel in Washington, DC",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Waldorf_Astoria_Washington_DC_-_Old_Post_Office_%2853840296568%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Trump",
+              "role": ""
+            }
+          ],
+          "videoQuery": "Trump DC news",
+          "visualPrompt": "Direct news footage showing key figures in White House uses $300m in settlement funds for Trump's DC projects, reports say",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8794410c4f",
       "category": "campus",
       "region": "global",
       "newsStyle": "genz-culture",
-      "headline": "Winter Week 2 Delaware high school sports team rankings",
-      "hookHeadline": "WINTER WEEK 2 DELAWARE HIGH SCHOOL SPORTS TEAM RANKINGS",
-      "viralTitle": "Winter Week 2 Delaware high school sports team rankings #shorts",
-      "summary": "Winter Week 2 Delaware high school sports team rankings",
-      "sourceName": "Delawareonline.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNngxZ2NLSWhOUFpTbDYxZjZnRnRyZUtFaWtQQi1FaF9CeTJ0QzJEOFU1V1EwZFhyRDBycXlEeFZTSW8zUk5hRmtPb0hQeXdfaEFseFMwNG1IQ1JMRl84cGlnS0Q3eWpLbmtiMXFiY0pTdW4tZDFJR0RYempHQkpMUXNvRzE2ZFo4RVE0WHo3bVlWZkpILTJOeHA5VWphQkVQQWV4Mzk5OE9iNThmVk9uWWxpZHZYU1R5UkctY0tNQjFnSzlnN1Q3ekstYVpzTWZ5?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 11:55:00 GMT",
-      "isTrending": false,
-      "createdAt": "2026-12-08T11:59:46.799Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Winter Week",
-          "role": "2012 novel by Maeve Binchy",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
+      "headline": "Campuses report more students are struggling to pay for food, housing, gas",
+      "hookHeadline": "CAMPUSES REPORT MORE STUDENTS ARE STRUGGLING TO PAY FOR ",
+      "viralTitle": "Campuses report more students are struggling to pay for food, housing, gas #shorts",
+      "summary": "Campuses report more students are struggling to pay for food, housing, gas",
+      "sourceName": "The Washington Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ0ozLU5fNWx3UDNtUXZRTkVGdlgySk1SYjMtXzlrQlgxZkFEckRMc204RnNWWXFxYmR1RWJlX3JvcWdfcGxtUU5uZ18xQjU1NzdtNjFIdFZ0Y2UyOGRYUEZZVzhOdWRCNkJhZTN0NnFMc1FsX1NuTnExcFowRTc2V0hveGJ0ZlhuSVEwbktrbFFhelNsYm1HZmtrbmk2eFFHZ3VRdWg1OVF2YXZhSDJnY082RWJENmh3MEJSM0YyZHRfQQ?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:32:19 GMT",
+      "createdAt": "2026-12-07T17:35:55.284Z",
+      "heroImageUrl": "",
+      "subjects": [],
       "hashtags": [
         "#shorts",
         "#viral",
@@ -4217,24 +3309,1326 @@
         "#collegelife",
         "#studentnews",
         "#genz",
-        "#WinterWeek",
-        "#Winter",
-        "#Week",
-        "#Delaware"
+        "#Campuses",
+        "#fyp"
       ],
-      "youtubeDescription": "Winter Week 2 Delaware high school sports team rankings\n\nReported via Delawareonline.com.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #WinterWeek #Winter #Week #Delaware",
+      "youtubeDescription": "Campuses report more students are struggling to pay for food, housing, gas\n\nReported via The Washington Post.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #Campuses #fyp",
       "beats": [
         {
           "id": "beat-1",
           "layout": "full",
-          "text": "Winter Week 2 Delaware high school sports team rankings.",
-          "speakerName": "Winter Week",
-          "speakerRole": "2012 novel by Maeve Binchy",
+          "text": "Campuses report more students are struggling to pay for food, housing, gas.",
+          "speakerName": "",
+          "speakerRole": "The Washington Post",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0158930758",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "deep-brief",
+      "headline": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Bengals?",
+      "hookHeadline": "3 LOSSES SHOOK UP THE AFC 1-SEED RACE: WHAT WENT WRONG F",
+      "viralTitle": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Ben #shorts",
+      "summary": "Were flaws exposed for Jacksonville, Buffalo and Cincinnati in their Week 13 losses? What now for all three teams in a tight race for the AFC's top seed?",
+      "sourceName": "ESPN Top News",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50704266/week-13-afc-top-seed-race-bills-bengals-jaguars-losses",
+      "pubDate": "Mon, 7 Dec 2026 12:30:01 EST",
+      "createdAt": "2026-12-07T17:35:55.276Z",
+      "heroImageUrl": "",
+      "subjects": [
+        {
+          "name": "Jags",
+          "role": ""
+        },
+        {
+          "name": "Bills",
+          "role": ""
+        },
+        {
+          "name": "Bengals",
+          "role": ""
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Jags",
+        "#Bills",
+        "#fyp"
+      ],
+      "youtubeDescription": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Bengals?\n\nReported via ESPN Top News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Jags #Bills #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "3 losses shook up the AFC 1-seed race: What went wrong for the Jags, Bills and Bengals?.",
+          "speakerName": "Jags",
+          "speakerRole": "ESPN Top News",
           "subjects": [
             {
-              "name": "Winter Week",
-              "role": "2012 novel by Maeve Binchy",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/AWeekInWinter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Jags",
+              "role": ""
+            },
+            {
+              "name": "Bills",
+              "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Were flaws exposed for Jacksonville, Buffalo and Cincinnati in their Week 13 losses? What now for all three teams in a tight race for the AFC's top seed?",
+          "speakerName": "Jags",
+          "speakerRole": "ESPN Top News",
+          "subjects": [
+            {
+              "name": "Jags",
+              "role": ""
+            },
+            {
+              "name": "Bills",
+              "role": ""
+            }
+          ],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d71c888145",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Chargers fire OC Mike McDaniel after failed pairing with Jim Harbaugh, Justin Herbert",
+      "hookHeadline": "CHARGERS FIRE OC MIKE MCDANIEL",
+      "viralTitle": "Chargers Fire OC Mike McDaniel After Failed Pairing! #shorts",
+      "summary": "The Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a disappointing season with Jim Harbaugh and Justin Herbert.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPc3dLZXA0RFZNS2ZRaEJVekx6dXpIUjJ2ZXh5ODZfS0ZQSVBaazFnNjlXaWVVcmRUNzZuZUlFX1hOV3pfZGV1UWRfOXlCUGFwcGhVcWpCWDN3VDlsYXBkMVpoeXZwVEpkZ0dndWVPVjhMOTVlNl9nU181SThlVzJZN0stRXhHTTl1Yk1hMFhsU1VHS3VwQVg1NWcxQ0tkR2xzVmtBdmRRcmtxX21wVFlxRzhnRFhuN2JEelVrNUNlZU1KQU45U3pNNzhKaWNubG5hNkFBd3pNTG4xaUNKc2JZeTNkR1Q?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:14:36 GMT",
+      "createdAt": "2026-12-07T17:38:28.458Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "OC Mike McDaniel",
+          "canonicalTitle": "Mike McDaniel",
+          "role": "American football coach (born 1983)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Jim Harbaugh",
+          "canonicalTitle": "Jim Harbaugh",
+          "role": "American football coach (born 1963)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Justin Herbert",
+          "canonicalTitle": "Justin Herbert",
+          "role": "American football player (born 1998)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Justin_Herbert_presnap_against_the_Washington_Commanders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Chargers",
+        "#MikeMcDaniel",
+        "#JimHarbaugh",
+        "#JustinHerbert",
+        "#NFL",
+        "#FootballNews",
+        "#SportsNews",
+        "#NFLUpdate",
+        "#LAChargers",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "OC Mike McDaniel",
+        "Jim Harbaugh",
+        "Justin Herbert",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "OCMikeMcDaniel",
+        "JimHarbaugh",
+        "JustinHerbert",
+        "Chargers",
+        "MikeMcDaniel"
+      ],
+      "youtubeDescription": "Chargers fire OC Mike McDaniel after failed pairing with Jim Harbaugh, Justin Herbert\nThe Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a disappointing season with Jim Harbaugh and Justin Herbert.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#Chargers #MikeMcDaniel #JimHarbaugh #JustinHerbert #NFL #FootballNews #SportsNews #NFLUpdate #LAChargers #QAB #shorts #viral",
+      "videoQueries": [
+        "Los Angeles Chargers stadium exterior",
+        "Jim Harbaugh coaching Chargers",
+        "Justin Herbert throwing football",
+        "Mike McDaniel NFL sideline",
+        "OC Mike McDaniel interview speech news",
+        "Chargers fire Mike McDaniel after news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Los Angeles Chargers have fired offensive coordinator Mike McDaniel following a failed pairing.",
+          "layout": "full",
+          "videoQuery": "Los Angeles Chargers stadium exterior",
+          "speakerName": "OC Mike McDaniel",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior shot of the Los Angeles Chargers stadium with breaking news graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Head coach Jim Harbaugh and quarterback Justin Herbert struggled to find offensive rhythm this season.",
+          "layout": "full",
+          "videoQuery": "Jim Harbaugh coaching Chargers",
+          "speakerName": "OC Mike McDaniel",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Jim Harbaugh on the sideline talking with Justin Herbert.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The franchise is now searching for a new coordinator to salvage their playoff aspirations.",
+          "layout": "full",
+          "videoQuery": "Justin Herbert throwing football",
+          "speakerName": "OC Mike McDaniel",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "OC Mike McDaniel",
+              "canonicalTitle": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Jim Harbaugh",
+              "canonicalTitle": "Jim Harbaugh",
+              "role": "American football coach (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jim_Harbaugh_%28Michigan_Wolverines_football_coach%29_during_Sept._29%2C_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_%28441201710451%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Justin Herbert practicing passes during a Chargers training session.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b7c8e5b96d",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "headline": "Former South African football star found murdered in Johannesburg",
+      "hookHeadline": "FOOTBALL STAR FOUND MURDERED IN JOHANNESBURG",
+      "viralTitle": "Former South Africa Football Star Mngomeni Found Murdered #shorts",
+      "summary": "Former South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.",
+      "sourceName": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
+      "pubDate": "Mon, 07 Dec 2026 17:14:27 GMT",
+      "createdAt": "2026-12-07T17:16:19.644Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d63/live/99961960-f25c-11f1-96a0-edd3735fea89.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#SouthAfrica",
+        "#Johannesburg",
+        "#FootballNews",
+        "#BreakingNews",
+        "#WorldNews",
+        "#CrimeNews",
+        "#SportsNews",
+        "#Mngomeni",
+        "#SkyNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Former South African",
+        "Johannesburg",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "FormerSouthAfrican",
+        "FormerSouth",
+        "African",
+        "SouthAfrica",
+        "FootballNews",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Former South African football star found murdered in Johannesburg\nFormer South African football star Mngomeni has been found murdered in Johannesburg after his wife reported him missing.\nReported via BBC World.\nFollow @qabid1 for fast daily world news.\n#SouthAfrica #Johannesburg #FootballNews #BreakingNews #WorldNews #CrimeNews #SportsNews #Mngomeni #SkyNews #QAB #shorts #viral",
+      "videoQueries": [
+        "Johannesburg police crime scene tape",
+        "South Africa police emergency response",
+        "Forensic investigators searching crime scene",
+        "South African police headquarters Pretoria",
+        "Former South African interview speech news",
+        "Former South African football star news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Former South African football star Mngomeni has been found murdered in Johannesburg.",
+          "layout": "full",
+          "videoQuery": "Johannesburg police crime scene tape",
+          "speakerName": "",
+          "speakerRole": "Presenter",
+          "subjects": [],
+          "visualPrompt": "Dramatic tabloid news visual featuring police tape stretched across a Johannesburg street with breaking news graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "His wife first raised the alarm after she was suddenly unable to reach him.",
+          "layout": "full",
+          "videoQuery": "South Africa police emergency response",
+          "speakerName": "",
+          "speakerRole": "Presenter",
+          "subjects": [],
+          "visualPrompt": "Flashing lights of emergency vehicles responding along a city road at dusk.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Officers located his body following an urgent search across the city.",
+          "layout": "full",
+          "videoQuery": "Forensic investigators searching crime scene",
+          "speakerName": "",
+          "speakerRole": "Presenter",
+          "subjects": [],
+          "visualPrompt": "Forensic team inspecting an urban area in South Africa under police lights.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "South African authorities have now launched a full homicide investigation into the killing.",
+          "layout": "full",
+          "videoQuery": "South African police headquarters Pretoria",
+          "speakerName": "",
+          "speakerRole": "Presenter",
+          "subjects": [],
+          "visualPrompt": "Exterior view of South African law enforcement headquarters with official insignia.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": "",
+      "region": "africa"
+    },
+    {
+      "id": "wn_ca59aeda2b",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "deep-brief",
+      "headline": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotlight",
+      "hookHeadline": "'MZANSI MEETS THE WORLD' TOUR: SOUTH AFRICA’S CULTURAL S",
+      "viralTitle": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotligh #shorts",
+      "summary": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotlight",
+      "sourceName": "thenational.co.za",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUExSM0Qwcjl2ZlFSeGVQeGMzbFNod0FQYlN4MnY0S0NqZ2VPYnA4TG5xZ2F1MU1DSW5zTlhmT1ZkU0toQ202NnJkQTh6cWMzX0M2d1FZNTBJOHlBVl9tSjZxWlZHOEFydTFpSTdwdnB3MG5naEk1M25zU0E3dVBXT2N6b3E1UGJIZy1IMzNtX1UyZWx2eEtpNEdoaHJkTThRdmppQW5Hd05VRkdaajhIU1FVdHV5a2sxamxqekpULU5sODNF?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 17:00:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T19:09:18.914Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/Big_Brother_Mzansi%2C_Bazozwa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#MzansiMeets",
+        "#SouthAfrica",
+        "#Mzansi",
+        "#Meets"
+      ],
+      "youtubeDescription": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotlight\n\nReported via thenational.co.za.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MzansiMeets #SouthAfrica #Mzansi #Meets",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "'Mzansi Meets the World' tour: South Africa’s cultural scene deserves the spotlight.",
+          "speakerName": "",
+          "speakerRole": "Season of television series",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_da8928a080",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’",
+      "hookHeadline": "PHIL COLLINS MAKES SHOCKING HEALTH ADMISSION",
+      "viralTitle": "Phil Collins Makes Shocking Health Admission About Past Medical Struggles #shorts",
+      "summary": "English musician Phil Collins made a shocking health admission after medical struggles left him at death's door.",
+      "sourceName": "Page Six",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQV2Z3Z3pwZm5XNnZqeGp4a25zUTdxQUxKaHVVckNMc3RCS1U1d3lHYzFubWotaWZxT1hzUElBaXZ4Z25WN0pZcEZJTnBLc3BKZVVOem81b3NYQVRDMlZBdGcyY2RtVDl6V1Zac0JXT1pVOFRObVQtYnhlLVhPWTJyWU1fVDJhRE94OW93YXgtWE9aSXhjY3NTeDN2U1p0ZURPUmVVQlZNODNsbjdGa3VWM0RzTkZOVHp0ekkyUHFrZmhkMUx6?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 16:52:00 GMT",
+      "isTrending": false,
+      "createdAt": "2026-12-07T18:03:44.890Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Phil Collins",
+          "canonicalTitle": "Phil Collins",
+          "role": "English musician (born 1951)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PhilCollins",
+        "#MusicNews",
+        "#PageSix",
+        "#EntertainmentNews",
+        "#CelebrityNews",
+        "#MusicLegend",
+        "#HealthUpdate",
+        "#BreakingNews",
+        "#QAB",
+        "#PopCulture",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Phil Collins",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PhilCollins",
+        "fyp",
+        "news",
+        "MusicNews",
+        "PageSix",
+        "EntertainmentNews",
+        "CelebrityNews",
+        "MusicLegend"
+      ],
+      "youtubeDescription": "Phil Collins, 75, makes shocking health admission after medical struggles left him ‘at death’s door’\nEnglish musician Phil Collins made a shocking health admission after medical struggles left him at death's door.\nReported via Page Six.\nFollow @qabid1 for fast daily world news.\n#PhilCollins #MusicNews #PageSix #EntertainmentNews #CelebrityNews #MusicLegend #HealthUpdate #BreakingNews #QAB #PopCulture #shorts #viral",
+      "videoQueries": [
+        "Phil Collins vintage concert performance",
+        "Phil Collins recent public appearance",
+        "Page Six entertainment news studio",
+        "Phil Collins interview speech news",
+        "Phil Collins makes shocking health news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "English musician Phil Collins made a shocking health admission after severe medical struggles.",
+          "layout": "full",
+          "videoQuery": "Phil Collins vintage concert performance",
+          "speakerName": "Phil Collins",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of Phil Collins performing on stage.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The legendary artist revealed that his declining physical condition left him dangerously close to death.",
+          "layout": "full",
+          "videoQuery": "Phil Collins recent public appearance",
+          "speakerName": "Phil Collins",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Phil Collins",
+              "canonicalTitle": "Phil Collins",
+              "role": "English musician (born 1951)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Phil_Collins%2C_2025_for_%22Eras%22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Recent media coverage reporting on the musician's health status.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0efd344e73",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live",
+      "hookHeadline": "NINTENDO MUSIC 2026 YEAR IN REVIEW IS LIVE",
+      "viralTitle": "Nintendo Music Drops Personalised 2026 Year In Review! #shorts",
+      "summary": "Nintendo Music has launched its personalised 2026 Year In Review feature for users.",
+      "sourceName": "Nintendo Life",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUXdEVHlmeXlNSDNPMEpBZWtOMXNvdVBZOEc2dllIZVlCWThuV0tJdmNuQW5TU1NMMjhUOGlBY3ZLMXBhVmp6NWg2azhEeEJ5QlVMRldiZUJPTDE0Z2JkTUZQbWo2YkVJcnhnNW1lN190TG9YVlNLcXBkbE5KX2ZuV3NXWTFwSlpUWC1mYm9FMUFScnNwRHlHQ1RsZzBJZWdTRTNGSg?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 01:30:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T10:40:11.889Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Nintendo Music",
+          "canonicalTitle": "Nintendo Music",
+          "role": "Music streaming service",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Year In Review",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Nintendo",
+        "#NintendoMusic",
+        "#YearInReview",
+        "#GamingNews",
+        "#TechNews",
+        "#VideoGames",
+        "#Streaming",
+        "#QAB",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Nintendo Music",
+        "Year In Review",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "NintendoMusic",
+        "YearInReview",
+        "Personalised",
+        "Year",
+        "Nintendo",
+        "GamingNews"
+      ],
+      "youtubeDescription": "Nintendo Music's Personalised 2026 'Year In Review' Is Now Live\nNintendo Music has launched its personalised 2026 Year In Review feature for users.\nReported via Nintendo Life.\nFollow @qabid1 for fast daily world news.\n#Nintendo #NintendoMusic #YearInReview #GamingNews #TechNews #VideoGames #Streaming #QAB #NewsShorts #shorts #viral #trending",
+      "videoQueries": [
+        "Nintendo Music Year In Review announcement",
+        "Nintendo Music streaming service screen",
+        "Nintendo Music app interface",
+        "Nintendo Music Year In Review 2026",
+        "Nintendo Music interview speech news",
+        "Nintendo Music Personalised 2026 Year news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nintendo Music has officially launched its highly anticipated personalised 2026 Year In Review.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music Year In Review announcement",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic showing Nintendo Music Year In Review",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The new streaming service feature lets users track and review their most played tracks.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music streaming service screen",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of mobile phone showing music streaming app",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The 2026 Year In Review update is live right now across the platform.",
+          "layout": "full",
+          "videoQuery": "Nintendo Music app interface",
+          "speakerName": "QAB News",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Nintendo Music",
+              "role": "Music streaming service",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Nintendo_Music.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Year In Review",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Wikipedia_Year_in_Review_on_iOS_2024_%E2%80%93_Collective_%28English%29_%E2%80%93_Reading_lists.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "User tapping on the Year In Review feature on screen",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1677a06307",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked",
+      "hookHeadline": "TOP 6 JUN MAEDA ANIME RANKED",
+      "viralTitle": "6 Greatest Jun Maeda Anime Ranked From Clannad to Charlotte #shorts",
+      "summary": "FandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.",
+      "sourceName": "FandomWire",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOHAyaWJFTmZPWG5MWFdPc00tTHJvcTdBSmkwTGhfZ01XQUYzNWhYR3JabE5NYlI5YmJjU1dHam5VakF5NVRBZC1oQ01lcTRmRlZFWjRUWG5sYWhPajdMbjlZSEl2LWNSNnhUdWtLQW5JdS1yRUtPM0hGRjZBRGtDRXl4eDRhZDJxNXNTRTl3?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 12:05:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T12:10:04.039Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "All Time",
+          "canonicalTitle": "The Greatest of All Time",
+          "role": "2024 Indian film by Venkat Prabhu",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JunMaeda",
+        "#Anime",
+        "#Clannad",
+        "#CharlotteAnime",
+        "#FandomWire",
+        "#AnimeRankings",
+        "#Otaku",
+        "#AnimeNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "All Time",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AllTime",
+        "FromClannad",
+        "Charlotte",
+        "Greatest",
+        "JunMaeda",
+        "Anime",
+        "Clannad"
+      ],
+      "youtubeDescription": "From Clannad to Charlotte: 6 Greatest Jun Maeda Anime of All Time, Ranked\nFandomWire has released a definitive ranking of the six greatest Jun Maeda anime titles, featuring hits from Clannad to Charlotte.\nReported via FandomWire.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Anime #Clannad #CharlotteAnime #FandomWire #AnimeRankings #Otaku #AnimeNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Jun Maeda Clannad anime ranking",
+        "Clannad anime series Jun Maeda",
+        "Charlotte anime series Jun Maeda",
+        "Jun Maeda anime list compilation",
+        "All Time interview speech news",
+        "From Clannad Charlotte Greatest Jun news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Entertainment outlet FandomWire has officially ranked the six greatest Jun Maeda anime of all time.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda Clannad anime ranking",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic split screen showcasing anime director Jun Maeda alongside FandomWire branding.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The compiled list highlights iconic series spanning from classic hit Clannad all the way to Charlotte.",
+          "layout": "full",
+          "videoQuery": "Clannad anime series Jun Maeda",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact visual transition showing scenes from Clannad moving to Charlotte.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The ranking spotlights the acclaimed storyteller's six top-rated anime projects across his career.",
+          "layout": "full",
+          "videoQuery": "Charlotte anime series Jun Maeda",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "All Time",
+              "role": "2024 Indian film by Venkat Prabhu",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold graphic overlay displaying the top 6 anime ranking breakdown.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a39d8eadf6",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better",
+      "hookHeadline": "JEREMIAH SMITH CALLED BEST NFL DRAFT PROSPECT WITH ZERO HESI",
+      "viralTitle": "Jeremiah Smith Named Ultimate NFL Draft Prospect! #shorts",
+      "summary": "Football star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.",
+      "sourceName": "Eleven Warriors",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQQ29FYWpJdWdoRUxvOG9LaGtIeW5BNW1QcWc1aVlvdzl0aFoxWWFtLXVfUWZNVUxCTFRTUkRmdFlWeTJjYzhPTk8yZlR4ZlB2a2FMZS1iVkJud0QxYktfVTg2Zmg2VWY1Z3c0S2RvVFlwUzdtTFZxTkR2QUdKUDNJMDdUQnpMRWJUQ1ZicmEwZ2I0WW53WXdSOVV0NEpQQ3Uzd0doZkRVd29scDByRFpFdlNsNEM4YUhnOXRmU1duZHg2NnVUR1NPaDd1MEVPRUM2c1c2WVNQa1BtdGpqcmQwa3ZUTl8xclNNZE4yQXFUazdwd21qdEJxTUFLWXloUGRTaHh6RzNFOVRHM21n?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 09:55:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Good Tuesday",
+      "createdAt": "2026-12-08T12:10:32.880Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Skull Session",
+          "canonicalTitle": "Skull Session",
+          "role": "1975 studio album by Oliver Nelson",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Skull_Session.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Jeremiah Smith",
+          "canonicalTitle": "Jeremiah Smith (American football)",
+          "role": "American football player (born 2005)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Best NFL Draft",
+          "canonicalTitle": "2012 NFL draft",
+          "role": "Selection of American football players",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/2012_NFL_Draft_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JeremiahSmith",
+        "#NFLDraft",
+        "#CollegeFootball",
+        "#SportsNews",
+        "#OhioState",
+        "#FootballProspect",
+        "#Gridiron",
+        "#SportsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Skull Session",
+        "Jeremiah Smith",
+        "Best NFL Draft",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "SkullSession",
+        "JeremiahSmith",
+        "BestNFLDraft",
+        "Best",
+        "NFLDraft"
+      ],
+      "youtubeDescription": "Skull Session: Jeremiah Smith Is the Best NFL Draft Prospect “with Zero Hesitation,” Ryan Day Makes a Trip to Nantucket and the Granddaddy of Them All Deserves Better\nFootball star Jeremiah Smith has been described as the best NFL draft prospect with zero hesitation.\nReported via Eleven Warriors.\nFollow @qabid1 for fast daily world news.\n#JeremiahSmith #NFLDraft #CollegeFootball #SportsNews #OhioState #FootballProspect #Gridiron #SportsShorts #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Jeremiah Smith football highlights",
+        "Jeremiah Smith NFL draft prospect",
+        "Skull Session sports interview",
+        "Skull Session interview speech news",
+        "Skull Session Jeremiah Smith the news clip",
+        "Jeremiah Smith news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Jeremiah Smith is officially being hailed as the absolute best NFL draft prospect with zero hesitation.",
+          "layout": "full",
+          "videoQuery": "Jeremiah Smith football highlights",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeremiah Smith",
+              "role": "American football player (born 2005)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of news anchor delivering sports report with graphic of Jeremiah Smith.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive praise highlights the incredible talent and rare ceiling surrounding the young American football player.",
+          "layout": "full",
+          "videoQuery": "Jeremiah Smith NFL draft prospect",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Jeremiah Smith",
+              "role": "American football player (born 2005)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2026-0729_Big_Ten_MD_Jeremiah_Smith.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Action footage of Jeremiah Smith playing football on the field.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_02b0c40fcd",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "PvE is returning to Topside: Ceasefire map condition",
+      "hookHeadline": "PVE RETURNS TO TOPSIDE",
+      "viralTitle": "PvE Is Finally Returning To Topside! #shorts",
+      "summary": "PvE is officially returning to Topside with a new ceasefire map condition.",
+      "sourceName": "ARC Raiders",
+      "sourceUrl": "https://arcraiders.com/news/pve-returns-as-map-condition",
+      "pubDate": "Tue, 8 Dec 2026 03:50:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T12:10:51.204Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSWBtPT0Geeq1CB5HZziGuMDtH6jU20_calyYJtR-E6_GzO5zmm5eyFG8xYpqY",
+      "subjects": [],
+      "hashtags": [
+        "#ARCRaiders",
+        "#Topside",
+        "#GamingNews",
+        "#PvE",
+        "#VideoGames",
+        "#Gaming",
+        "#Update",
+        "#News",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Topside",
+        "Ceasefire",
+        "fyp",
+        "news",
+        "ARCRaiders",
+        "GamingNews",
+        "PvE",
+        "VideoGames",
+        "Gaming"
+      ],
+      "youtubeDescription": "PvE is returning to Topside: Ceasefire map condition\nPvE is officially returning to Topside with a new ceasefire map condition.\nReported via ARC Raiders.\nFollow @qabid1 for fast daily world news.\n#ARCRaiders #Topside #GamingNews #PvE #VideoGames #Gaming #Update #News #shorts #viral #trending #politics",
+      "videoQueries": [
+        "ARC Raiders Topside gameplay",
+        "ARC Raiders ceasefire map condition",
+        "ARC Raiders PvE update",
+        "PvE returning Topside Ceasefire map news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "PvE is officially returning to Topside according to the latest game update.",
+          "layout": "full",
+          "videoQuery": "ARC Raiders Topside gameplay",
+          "speakerName": "QAB News",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Display title text PvE Returns to Topside with action gameplay footage.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Players will experience this return through a brand new ceasefire map condition.",
+          "layout": "full",
+          "videoQuery": "ARC Raiders ceasefire map condition",
+          "speakerName": "QAB News",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Highlight the ceasefire map condition feature on screen with gameplay background.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d71adb03a7",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs",
+      "hookHeadline": "YOU’RE LOSING MONEY IN GTA 6",
+      "viralTitle": "You’re Losing Money In GTA 6 If You Skip These Jobs! #shorts",
+      "summary": "GTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSWdMcjNfNXJsV0ZwTHZINHVlSWZZbEhaVmZCNDFNdFpXWmpzZzRMRTREcG05ZXIxT1hnOF9FTGlOSmU4UUs5VWx4cXZFMVFRd0N6ZlNTeEtQYTNvWXJBSFliQ2pSR2wtbVRnb25uRXRYVWttLWRpTVRCWk9mcGZQa2Z2OEMtUTJwWjNBRU5iNDJtUnhsR3ZaZlRXQUNjZw?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 00:00:29 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-08T12:13:13.813Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Losing Money",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Do Yasmani",
+          "canonicalTitle": "Yasmani Grandal",
+          "role": "Cuban-born American baseball player (born 1988",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GTA6",
+        "#GrandTheftAuto",
+        "#GamingNews",
+        "#Kotaku",
+        "#GTA6Money",
+        "#Yasmani",
+        "#Tyrone",
+        "#GamingShorts",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Losing Money",
+        "Do Yasmani",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LosingMoney",
+        "DoYasmani",
+        "Yasmani",
+        "Tyrone",
+        "GTA6",
+        "GrandTheftAuto"
+      ],
+      "youtubeDescription": "You’re Losing Money In GTA 6 If You Don’t Do Yasmani and Tyrone’s Jobs\nGTA 6 players are losing out on in-game cash by failing to complete jobs for Yasmani and Tyrone, according to Kotaku.\nReported via Kotaku.\nFollow @qabid1 for fast daily world news.\n#GTA6 #GrandTheftAuto #GamingNews #Kotaku #GTA6Money #Yasmani #Tyrone #GamingShorts #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "GTA 6 gameplay Yasmani Tyrone jobs",
+        "Kotaku report GTA 6 money jobs",
+        "GTA 6 character missions cash reward",
+        "Grand Theft Auto 6 in game money",
+        "Losing Money interview speech news",
+        "You Losing Money GTA You news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Grand Theft Auto 6 players are losing in-game money by skipping Yasmani and Tyrone's jobs.",
+          "layout": "full",
+          "videoQuery": "GTA 6 gameplay Yasmani Tyrone jobs",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [
+            {
+              "name": "Losing Money",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-impact broadcast screen showing GTA 6 character graphics with bold text highlighting money loss.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Kotaku reports that these specific character assignments are critical for maintaining your cash flow.",
+          "layout": "full",
+          "videoQuery": "Kotaku report GTA 6 money jobs",
+          "speakerName": "Kotaku Gaming Desk",
+          "speakerRole": "Gaming Reporter",
+          "subjects": [
+            {
+              "name": "Do Yasmani",
+              "role": "Cuban-born American baseball player (born 1988",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Grandalpitt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen presenting the Kotaku headline alongside footage of in-game character mission triggers.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Gamers who pass on Yasmani and Tyrone's work leave valuable earnings on the table.",
+          "layout": "full",
+          "videoQuery": "GTA 6 character missions cash reward",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [
+            {
+              "name": "Losing Money",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg/1280px-Two_episodes_about_Mr._Muff_losing_money_gambling_at_the_rac_Wellcome_V0011580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dramatic close-up of in-game cash reward icon on screen with high-energy tabloid news graphics.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8a6f0f86a8",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "direct-clip",
+      "headline": "Booker taps new senior political aide as he weighs 2028 White House run",
+      "hookHeadline": "BOOKER TAPS NEW SENIOR POLITICAL AIDE AS HE WEIGHS 2028 ",
+      "viralTitle": "Booker taps new senior political aide as he weighs 2028 White House run #shorts",
+      "summary": "Booker taps new senior political aide as he weighs 2028 White House run",
+      "sourceName": "Politico",
+      "sourceUrl": "https://www.politico.com/live-updates/2026/12/08/congress/cory-booker-new-aide-2028-01196942",
+      "pubDate": "Tue, 8 Dec 2026 03:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T11:58:45.790Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTKMqY5yWst0TMvSx-WpMZWR2fsQDf9iUMo_m-j2QoSjx1mcw25X7y38mdcAU8",
+      "subjects": [
+        {
+          "name": "White House",
+          "role": "Residence and workplace of the US president",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/330px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#WhiteHouse",
+        "#Booker",
+        "#White",
+        "#House"
+      ],
+      "youtubeDescription": "Booker taps new senior political aide as he weighs 2028 White House run\n\nReported via Politico.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #WhiteHouse #Booker #White #House",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Booker taps new senior political aide as he weighs 2028 White House run.",
+          "speakerName": "White House",
+          "speakerRole": "Residence and workplace of the US president",
+          "subjects": [
+            {
+              "name": "White House",
+              "role": "Residence and workplace of the US president",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/330px-White_House_north_and_south_sides.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_04d577cfc3",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "direct-clip",
+      "headline": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds",
+      "hookHeadline": "MIGRANTS DEPORTED TO THIRD COUNTRIES REPORT ABUSE AND TR",
+      "viralTitle": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds #shorts",
+      "summary": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/07/world/americas/third-country-deportations-trauma.html",
+      "pubDate": "Tue, 8 Dec 2026 03:40:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T11:58:45.680Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6-8fIMxEJy7Fy8cqfx6LT9pnoetbs6NhPoxrx9bcaNDRxhIxzn4o5kgbzwwA",
+      "subjects": [
+        {
+          "name": "Migrants Deported",
+          "role": "American government policy since 2025",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg/330px-ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#MigrantsDeported",
+        "#CountriesReport",
+        "#StudyFinds",
+        "#Migrants"
+      ],
+      "youtubeDescription": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds\n\nReported via The New York Times.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #MigrantsDeported #CountriesReport #StudyFinds #Migrants",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Migrants Deported to Third Countries Report Abuse and Trauma, Study Finds.",
+          "speakerName": "Migrants Deported",
+          "speakerRole": "American government policy since 2025",
+          "subjects": [
+            {
+              "name": "Migrants Deported",
+              "role": "American government policy since 2025",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg/330px-ICE_Agents_in_Minneapolis_After_Shooting_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4d7a242337",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "direct-clip",
+      "headline": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter",
+      "hookHeadline": "LIBERTY'S BREANNA STEWART, MARTA XARGAY ANNOUNCE BIRTHS ",
+      "viralTitle": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter #shorts",
+      "summary": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.espn.com/wnba/story/_/id/50715949/new-york-liberty-breanna-stewart-marta-xargay-newborns",
+      "pubDate": "Tue, 8 Dec 2026 03:30:00 -0800",
+      "isTrending": true,
+      "createdAt": "2026-12-08T11:58:45.592Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSURo745FyNBjXWI4FUFfVNRWrg8ujtl4eYbkeoRiMvoimNpjwn7vvxh8kmL5M",
+      "subjects": [
+        {
+          "name": "Breanna Stewart",
+          "role": "American basketball player (born 1994)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG/330px-Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#BreannaStewart",
+        "#MartaXargay",
+        "#Liberty",
+        "#Breanna"
+      ],
+      "youtubeDescription": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter\n\nReported via ESPN.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #BreannaStewart #MartaXargay #Liberty #Breanna",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Liberty's Breanna Stewart, Marta Xargay announce births of son, daughter.",
+          "speakerName": "Breanna Stewart",
+          "speakerRole": "American basketball player (born 1994)",
+          "subjects": [
+            {
+              "name": "Breanna Stewart",
+              "role": "American basketball player (born 1994)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG/330px-Breanna_Stewart_12_United_States_20260910_%281%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
@@ -4247,14 +4641,36 @@
   ],
   "history": [
     {
-      "id": "wn_caa299487a",
-      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
-      "category": "entertainment",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/b8wUym0ruJA",
-      "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:08:57.025Z"
+      "id": "wn_1b8026673a",
+      "headline": "\"World wants peace, not war\": Rijiju during visit to Jordan's Dead Sea",
+      "category": "world",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T12:13:30.894Z"
+    },
+    {
+      "id": "wn_fc210ccae1",
+      "headline": "NFL Insider accuses Cowboys of wasting Dak Prescott’s prime",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T12:10:24.533Z"
+    },
+    {
+      "id": "wn_4181317fbe",
+      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
+      "category": "world",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T12:05:35.266Z"
+    },
+    {
+      "id": "wn_167b29b014",
+      "headline": "“This Is All His Doing,” “Made the Cowboys a National Embarrassment”: NFL Fans React to Jerry Jones Being Frustrated With Dallas’ Performance vs. Seahawks",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T12:02:14.479Z"
     },
     {
       "id": "wn_4c13a85af1",
@@ -4882,6 +5298,16 @@
       "finishedAt": "2026-12-08T10:36:15.893Z"
     },
     {
+      "id": "wn_caa299487a",
+      "headline": "Trump Misnames Paul Anka Song at Medal Ceremony",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/b8wUym0ruJA",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-08T12:08:57.025Z"
+    },
+    {
       "id": "wn_7f018a8c7c",
       "headline": "Grand Theft Auto (GTA) – VI: The Album (Full Tracklist)",
       "category": "genz",
@@ -4930,16 +5356,6 @@
       "youtubeUrl": "https://www.youtube.com/shorts/9ViO_E2-zYY",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-08T12:07:29.000Z"
-    },
-    {
-      "id": "wn_4181317fbe",
-      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
-      "category": "world",
-      "newsStyle": "tabloid-brief",
-      "status": "PUBLISHED",
-      "youtubeUrl": "https://www.youtube.com/shorts/yTjfBBUlQ5w",
-      "usedSourceVideoIds": [],
-      "finishedAt": "2026-12-08T12:06:38.904Z"
     },
     {
       "id": "wn_d05830516d",
