@@ -1,6 +1,133 @@
 {
-  "updatedAt": "2026-12-08T11:58:53.703Z",
+  "updatedAt": "2026-12-08T11:58:58.274Z",
   "stories": [
+    {
+      "id": "wn_4181317fbe",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
+      "hookHeadline": "JUN MAEDA DIES AT 51",
+      "viralTitle": "Anime Legend Jun Maeda Passes Away At 51 #shorts",
+      "summary": "Acclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.",
+      "sourceName": "Indiatimes",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUDExQjBfUVBTalJTOW1rb2U2a18wMGZwV1FoNEpEOW9lOXl5QUVZSXF5UTBwM1dRcXhZak1Rc2JfODF3R2t0WmhYdXc4RG8xa09lMTRYZFV5RVY1WWdETFRIeEdCTEZvcVpiWjFocGVONXM1TW9yVWRaRmhSaDFPbTh5MHJLc0lZZ1B5dXUyV1NnY1JYemNSUk9jdU5JMUdNMmJNQkhYeWxtZlQtaFo4TjJxM2YzS01zdWJCZ2JOWjVya0FHMTNLUk9HdTR5cF84SWIybWdXUDBLVHNtODJ4d0RLc3ZHa2hwMWtOTVdyUjB2MFBVSE1TNnUxM3ZnWnl6QmlwRkw3QnhYQdIBjwJBVV95cUxQTEZubEpxZC1mNmxmbzBvX0UwZk5NQ29lOXk4ZFNkd01PcjVXazVSQzlXVTNSS1doNTk5cmsxR1hUZWJUWFlWLUczczR0bGV2Rll4VUl0U2ppNVhTaEo3bFRTWkcyT0NyTmlTTWEwZHFvZFpweXk0WC10R0JuOWctb0NXUFBsMkFTREdxWE9Fa216QnZLNG9LRDhZS2l2YUFOUkNial9kZUlBRkNZd0RySnRGeExrdGV6MjhiUWlWMXpGY3FFUWowU282blpEb1Y0dzJFcWJPdjhBZWxNRURRME1wS0w0bHE5d2p4bWhMY1dPS0xhWGMtTXo4cmZtZHdtWGtjMV9zZHhBbHh2cG5j?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 10:15:05 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Jun Maeda",
+      "createdAt": "2026-12-08T10:39:50.259Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Jun Maeda",
+          "canonicalTitle": "Jun Maeda",
+          "role": "Japanese screenwriter, lyricist, and composer ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JunMaeda",
+        "#Clannad",
+        "#Anime",
+        "#RIP",
+        "#Key",
+        "#VisualNovel",
+        "#Legend",
+        "#BreakingNews",
+        "#JapaneseCulture",
+        "#Otaku",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "JunMaeda",
+        "Clannad",
+        "Anime",
+        "RIP",
+        "Key",
+        "VisualNovel",
+        "Legend",
+        "BreakingNews",
+        "JapaneseCulture",
+        "Otaku",
+        "shorts",
+        "viral"
+      ],
+      "youtubeDescription": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51\n\nAcclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.\n\n#JunMaeda #Clannad #Anime #RIP #Key #VisualNovel #Legend #BreakingNews #JapaneseCulture #Otaku #shorts #viral",
+      "videoQueries": [
+        "Jun Maeda Key Studio interview",
+        "Jun Maeda Clannad visual novel",
+        "Jun Maeda creative work legacy",
+        "Jun Maeda obituary tribute",
+        "Jun Maeda interview speech news",
+        "Who was Jun Maeda Creator news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Legendary Japanese screenwriter and composer Jun Maeda has passed away at the age of 51.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda Key Studio interview",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up archival footage of Jun Maeda smiling in a studio setting.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "Maeda gained global recognition as the mastermind behind the iconic visual novel series Clannad.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda Clannad visual novel",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of iconic scenes from the Clannad visual novel and anime adaptation.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "The influential creator had previously made the difficult decision to refuse active pharyngeal cancer treatment.",
+          "layout": "full",
+          "videoQuery": "Jun Maeda creative work legacy",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Jun Maeda",
+              "role": "Japanese screenwriter, lyricist, and composer ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Respectful black and white portrait of Jun Maeda with text overlay detailing his career.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "videoRefUrl": "",
+      "updatedAt": "2026-12-08T11:58:56.764Z"
+    },
     {
       "id": "wn_d05830516d",
       "category": "world",
@@ -31,7 +158,7 @@
         "#Game",
         "#Officially"
       ],
-      "youtubeDescription": "New ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\nNew ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #GameOfficially #Cyberpunk #Game #Officially",
+      "youtubeDescription": "New ‘Cyberpunk 2077’ Game Officially Confirmed for 2027\n\nReported via Collider.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #GameOfficially #Cyberpunk #Game #Officially",
       "beats": [
         {
           "id": "beat-1",
@@ -41,28 +168,11 @@
           "speakerRole": "Collider",
           "subjects": [],
           "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
+          "sfx": "boom"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "GameOfficially",
-        "Cyberpunk",
-        "Game",
-        "Officially"
-      ],
-      "updatedAt": "2026-12-08T11:58:52.143Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_8a6f0f86a8",
@@ -451,136 +561,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4181317fbe",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51",
-      "hookHeadline": "JUN MAEDA DIES AT 51",
-      "viralTitle": "Anime Legend Jun Maeda Passes Away At 51 #shorts",
-      "summary": "Acclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.",
-      "sourceName": "Indiatimes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUDExQjBfUVBTalJTOW1rb2U2a18wMGZwV1FoNEpEOW9lOXl5QUVZSXF5UTBwM1dRcXhZak1Rc2JfODF3R2t0WmhYdXc4RG8xa09lMTRYZFV5RVY1WWdETFRIeEdCTEZvcVpiWjFocGVONXM1TW9yVWRaRmhSaDFPbTh5MHJLc0lZZ1B5dXUyV1NnY1JYemNSUk9jdU5JMUdNMmJNQkhYeWxtZlQtaFo4TjJxM2YzS01zdWJCZ2JOWjVya0FHMTNLUk9HdTR5cF84SWIybWdXUDBLVHNtODJ4d0RLc3ZHa2hwMWtOTVdyUjB2MFBVSE1TNnUxM3ZnWnl6QmlwRkw3QnhYQdIBjwJBVV95cUxQTEZubEpxZC1mNmxmbzBvX0UwZk5NQ29lOXk4ZFNkd01PcjVXazVSQzlXVTNSS1doNTk5cmsxR1hUZWJUWFlWLUczczR0bGV2Rll4VUl0U2ppNVhTaEo3bFRTWkcyT0NyTmlTTWEwZHFvZFpweXk0WC10R0JuOWctb0NXUFBsMkFTREdxWE9Fa216QnZLNG9LRDhZS2l2YUFOUkNial9kZUlBRkNZd0RySnRGeExrdGV6MjhiUWlWMXpGY3FFUWowU282blpEb1Y0dzJFcWJPdjhBZWxNRURRME1wS0w0bHE5d2p4bWhMY1dPS0xhWGMtTXo4cmZtZHdtWGtjMV9zZHhBbHh2cG5j?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 10:15:05 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Jun Maeda",
-      "createdAt": "2026-12-08T10:39:50.259Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Jun Maeda",
-          "canonicalTitle": "Jun Maeda",
-          "role": "Japanese screenwriter, lyricist, and composer ",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JunMaeda",
-        "#Clannad",
-        "#Anime",
-        "#RIP",
-        "#Key",
-        "#VisualNovel",
-        "#Legend",
-        "#BreakingNews",
-        "#JapaneseCulture",
-        "#Otaku",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Jun Maeda",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "JunMaeda",
-        "Maeda",
-        "Creator",
-        "Clannad",
-        "Anime",
-        "RIP",
-        "Key"
-      ],
-      "youtubeDescription": "Who was Jun Maeda? Creator of Clannad who previously refused active treatment of pharyngeal cancer passes away at 51\nAcclaimed screenwriter and composer Jun Maeda, best known for creating Clannad, has passed away at 51.\nReported via Indiatimes.\nFollow @qabid1 for fast daily world news.\n#JunMaeda #Clannad #Anime #RIP #Key #VisualNovel #Legend #BreakingNews #JapaneseCulture #Otaku #shorts #viral",
-      "videoQueries": [
-        "Jun Maeda Key Studio interview",
-        "Jun Maeda Clannad visual novel",
-        "Jun Maeda creative work legacy",
-        "Jun Maeda obituary tribute",
-        "Jun Maeda interview speech news",
-        "Who was Jun Maeda Creator news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Legendary Japanese screenwriter and composer Jun Maeda has passed away at the age of 51.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda Key Studio interview",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up archival footage of Jun Maeda smiling in a studio setting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Maeda gained global recognition as the mastermind behind the iconic visual novel series Clannad.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda Clannad visual novel",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of iconic scenes from the Clannad visual novel and anime adaptation.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The influential creator had previously made the difficult decision to refuse active pharyngeal cancer treatment.",
-          "layout": "full",
-          "videoQuery": "Jun Maeda creative work legacy",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Jun Maeda",
-              "role": "Japanese screenwriter, lyricist, and composer ",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Jun_Maeda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Respectful black and white portrait of Jun Maeda with text overlay detailing his career.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
