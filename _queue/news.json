@@ -1,213 +1,343 @@
 {
-  "updatedAt": "2026-12-08T16:37:36.933Z",
+  "updatedAt": "2026-12-09T09:31:03.185Z",
   "stories": [
     {
-      "id": "wn_644b4c168f",
-      "category": "genz",
+      "id": "wn_77461e6021",
+      "category": "tech",
       "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’",
-      "hookHeadline": "DON TOLIVER PROJECTED TO MOVE UP TO 170K IN FIRST WEEK S",
-      "viralTitle": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’ #shorts",
-      "summary": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’",
-      "sourceName": "Hip-Hop Wired",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4ySjJVMjl5aU5tRGhsSUUxbThTUTdQSFZBN2wyVU9uRExvV0tXRXBwc1QxYXR0THdQcWRNNlozM3NFcXVrVnRiT3k5bTc1N1ZXZU15YVRSRkRnOU5BOW8yX052SFlFZ2VWYzlQMTFkdUYxQmNZQUJhbQ?oc=5",
-      "pubDate": "Tue, 08 Dec 2026 14:14:52 GMT",
-      "isTrending": false,
+      "newsStyle": "tabloid-brief",
+      "headline": "Nvidia’s troubles could be Broadcom’s gain",
+      "hookHeadline": "NVIDIA’S TROUBLES COULD BE BROADCOM’S GAIN",
+      "viralTitle": "Nvidia’s troubles could be Broadcom’s gain #shorts",
+      "summary": "Nvidia’s troubles could be Broadcom’s gain",
+      "sourceName": "The Economist",
+      "sourceUrl": "https://www.economist.com/the-world-in-brief/2026/12/09/09425fe6-3570-4e7c-a5bc-d98876865d1e",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 9 Dec 2026 00:50:00 -0800",
+      "isTrending": true,
       "isXTrend": false,
       "xTrendTopic": "",
-      "createdAt": "2026-12-08T14:36:09.078Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Don_Toliver_by_Sanchez_Productions.jpg/330px-Don_Toliver_by_Sanchez_Productions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "createdAt": "2026-12-09T09:31:01.503Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ_ekF5_4cYMa-ohYb2DJLfU98dRcVgUnyeH2OggquwHdoAJgGG8JXgH1aAh7A",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Nvidia",
+        "#Broadcom",
+        "#fyp"
+      ],
+      "youtubeDescription": "Nvidia’s troubles could be Broadcom’s gain\n\nReported via The Economist.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Nvidia #Broadcom #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Nvidia’s troubles could be Broadcom’s gain.",
+          "speakerName": "",
+          "speakerRole": "The Economist",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f2275d425d",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Isaiah Stewart outlines how Grizzlies could spend $600,000 NBA Cup championship bonus",
+      "hookHeadline": "ISAIAH STEWART OUTLINES HOW GRIZZLIES COULD SPEND $600,0",
+      "viralTitle": "Isaiah Stewart outlines how Grizzlies could spend $600,000 NBA Cup championship bo #shorts",
+      "summary": "Isaiah Stewart outlines how Grizzlies could spend $600,000 NBA Cup championship bonus",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcFhkVExfUjgyT2xERzJwMm5UOGFyc29WMURrdnVqeXBBVGsycEluOHp5eWdJMmJvQ1ZiYU5IbE5NLXVKZ1VtT05sTlpOZDhSOW9sdkFRLWVjb3RJbUVHUHE4RWxzeWVVcUxvNWZXT25rOFNtemtFeExzUTgwa2pDeE9qUzJaV3VqaURGRklMdVJlWVMzLVBr?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 08:36:55 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Isaiah Stewart",
+      "createdAt": "2026-12-09T09:31:02.133Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Don Toliver Projected",
-          "role": "American rapper and singer-songwriter (born ",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Don_Toliver_by_Sanchez_Productions.jpg/330px-Don_Toliver_by_Sanchez_Productions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Isaiah Stewart",
+          "role": "American basketball player (born 2001)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "Move Up",
-          "role": "2013 Nonfiction book by Dr. Clotaire Rapaill",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Move_Up.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "NBA Cup",
+          "role": "Regular-season tournament of the National Ba",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5f/NBA_Cup_logo.png/330px-NBA_Cup_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
         "#shorts",
         "#viral",
         "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#DonToliver",
-        "#MoveUp",
-        "#Toliver",
-        "#Projected"
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#IsaiahStewart",
+        "#NBACup",
+        "#Isaiah",
+        "#Stewart"
       ],
-      "youtubeDescription": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’\n\nDon Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #DonToliver #MoveUp #Toliver #Projected",
+      "youtubeDescription": "Isaiah Stewart outlines how Grizzlies could spend $600,000 NBA Cup championship bonus\n\nReported via Yahoo Sports.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #IsaiahStewart #NBACup #Isaiah #Stewart",
       "beats": [
         {
           "id": "beat-1",
           "layout": "full",
-          "text": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’.",
-          "speakerName": "Don Toliver Projected",
-          "speakerRole": "American rapper and singer-songwriter (born ",
+          "text": "Isaiah Stewart outlines how Grizzlies could spend $600,000 NBA Cup championship bonus.",
+          "speakerName": "Isaiah Stewart",
+          "speakerRole": "American basketball player (born 2001)",
           "subjects": [
             {
-              "name": "Don Toliver Projected",
-              "role": "American rapper and singer-songwriter (born ",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Don_Toliver_by_Sanchez_Productions.jpg/330px-Don_Toliver_by_Sanchez_Productions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+              "name": "Isaiah Stewart",
+              "role": "American basketball player (born 2001)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
+          "sfx": "boom"
         }
       ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "videoRefUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "DonToliver",
-        "MoveUp",
-        "Toliver",
-        "Projected"
-      ],
-      "updatedAt": "2026-12-08T16:37:27.717Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
-      "id": "wn_a269370c0e",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
-      "hookHeadline": "DESTIN CONRAD TALKS UP & COMING PODCAST",
-      "viralTitle": "Destin Conrad Breaks Down Love On Digital & Grammy Nom #shorts",
-      "summary": "Destin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "videoRefUrl": "https://www.youtube.com/watch?v=aYHeiXw1G3w",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-08T14:00:12+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-08T15:38:42.732Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/aYHeiXw1G3w/hqdefault.jpg",
+      "id": "wn_e0b6a3e0c5",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Isaiah Stewart tossed after viral exchange with referee Tony Brothers in NBA Cup semifinal",
+      "hookHeadline": "ISAIAH STEWART TOSSED AFTER VIRAL EXCHANGE WITH REFEREE ",
+      "viralTitle": "Isaiah Stewart tossed after viral exchange with referee Tony Brothers in NBA Cup s #shorts",
+      "summary": "Isaiah Stewart tossed after viral exchange with referee Tony Brothers in NBA Cup semifinal",
+      "sourceName": "Geo News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSEpnZjQyUmE4NTFhSjZOeUt3bnppRExXeW1TWmtWVXNQaEVERHdRR2M5Smx0eUdxWlIwNTRGLXdUT3lxc1FUMG5fRzhBR2lQcjlfck9HX1pfYzZaSVdPM040VVNBYnBpSjBDNTlzOXY0cEVlSnpEZ0V5NmcyVHB5RXRTT2drOFAtdDdXdjNwWWxzaXVtSkZLWkRMS0Q5Mk5yUW1HRkoyTjlqdVpnWFJCTnB5SWlaYncxSEVJeTk5cU4?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 07:52:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Isaiah Stewart",
+      "createdAt": "2026-12-09T09:31:02.091Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Love On Digital",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+          "name": "Isaiah Stewart",
+          "role": "American basketball player (born 2001)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#DestinConrad",
-        "#LoveOnDigital",
-        "#Billboard",
-        "#UpAndComing",
-        "#GrammyNominated",
-        "#RAndB",
-        "#NewMusic",
-        "#Podcast",
-        "#Viral",
-        "#MusicNews",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#IsaiahStewart",
+        "#TonyBrothers",
+        "#NBACup",
+        "#Isaiah"
       ],
-      "youtubeTags": [
-        "DestinConrad",
-        "LoveOnDigital",
-        "Billboard",
-        "UpAndComing",
-        "GrammyNominated",
-        "RAndB",
-        "NewMusic",
-        "Podcast",
-        "Viral",
-        "MusicNews",
-        "shorts",
-        "viral"
-      ],
-      "youtubeDescription": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming\n\nDestin Conrad joined Billboard's Up & Coming Podcast to discuss his genreless sound, creative freedom, and Grammy nomination.\n\n#DestinConrad #LoveOnDigital #Billboard #UpAndComing #GrammyNominated #RAndB #NewMusic #Podcast #Viral #MusicNews #shorts #viral",
-      "videoQueries": [
-        "Destin Conrad Billboard Up And Coming Podcast interview",
-        "Destin Conrad Grammy nomination interview",
-        "Destin Conrad Love On Digital Roadrunner",
-        "Love On Digital interview speech news",
-        "Destin Conrad Breaks Down the news clip"
-      ],
+      "youtubeDescription": "Isaiah Stewart tossed after viral exchange with referee Tony Brothers in NBA Cup semifinal\n\nReported via Geo News.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #IsaiahStewart #TonyBrothers #NBACup #Isaiah",
       "beats": [
         {
           "id": "beat-1",
-          "text": "Destin Conrad sat down on Billboard's Up And Coming Podcast to break down his genreless sound and building Love On Digital.",
           "layout": "full",
-          "videoQuery": "Destin Conrad Billboard Up And Coming Podcast interview",
-          "speakerName": "Billboard",
-          "speakerRole": "Podcast Host",
+          "text": "Isaiah Stewart tossed after viral exchange with referee Tony Brothers in NBA Cup semifinal.",
+          "speakerName": "Isaiah Stewart",
+          "speakerRole": "American basketball player (born 2001)",
           "subjects": [
             {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+              "name": "Isaiah Stewart",
+              "role": "American basketball player (born 2001)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Destin Conrad speaking on Billboard podcast set",
           "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The singer talked about why creative freedom matters most, going from Vine beginnings straight to a major Grammy nomination.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Grammy nomination interview",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad portrait shot with podcast microphone",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "He also opened up about his first tour nerves and the real stories behind tracks like Roadrunner and Chi Chi.",
-          "layout": "full",
-          "videoQuery": "Destin Conrad Love On Digital Roadrunner",
-          "speakerName": "Destin Conrad",
-          "speakerRole": "Recording Artist",
-          "subjects": [
-            {
-              "name": "Love On Digital",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Don%27t_Hold_Back_On_Love_%28Digital_Single%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Destin Conrad live performance or backstage clip",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
+          "sfx": "boom"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "updatedAt": "2026-12-08T16:37:35.165Z"
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3dd9a71f2d",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
+      "hookHeadline": "ISAIAH STEWART CONFRONTS REFEREE AFTER FLAGRANT FOUL, EJ",
+      "viralTitle": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss  #shorts",
+      "summary": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSHk3cEJKNUlCZm1MU2VaQ0RhdG1PNThSZ3lkQWdFbHVfcGNfVkdaNXRYX1h6aVhNZ3JMRjlJNno3NWFwMHpZN0d0VGNKeFg5em1OanhtQWdsTmN5T200akh5VEtnVnlkNEhBYUFWdlIwcW5WdjU3OEZSYWh5c08wbVQxeG1DYUczVlNRelNSYnZVRkdoMllMb2hJaFVOZ1pQb3lVZ1BZRW1JZ1FORmRkeTBXWE9BVURDWXphNA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 07:27:55 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Isaiah Stewart",
+      "createdAt": "2026-12-09T09:31:01.811Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Isaiah Stewart",
+          "role": "American basketball player (born 2001)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#IsaiahStewart",
+        "#Isaiah",
+        "#Stewart",
+        "#Grizzlies"
+      ],
+      "youtubeDescription": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs\n\nReported via The New York Times.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsaiahStewart #Isaiah #Stewart #Grizzlies",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs.",
+          "speakerName": "Isaiah Stewart",
+          "speakerRole": "American basketball player (born 2001)",
+          "subjects": [
+            {
+              "name": "Isaiah Stewart",
+              "role": "American basketball player (born 2001)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2612a7b346",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "A pool report after the game, Brothers revealed why …",
+      "hookHeadline": "A POOL REPORT AFTER THE GAME, BROTHERS REVEALED WHY …",
+      "viralTitle": "A pool report after the game, Brothers revealed why … #shorts",
+      "summary": "A pool report after the game, Brothers revealed why …",
+      "sourceName": "HoopsHype",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZHR1Uk0tUGZzTmt3V3VxWjdkbXBIWlN6LXR5M18yT2k4SzdOcURROURwS19vZjhMdlB5OENaY29hd2xzTkhzVTBWc0txVldvQWhEcmZ3WjdjbHRaN3dKcFZRLUJEVklpa2ZYVDJfZkNZQkswejh1a0Iwa1BrR2YtRmR1THRSZlF5ck9vcTM3X3lDM1Atc1lxVTBtbVRpYWx6NVhuZzZyS0FuWlF1Y3M2Q1h3dHpwTlNvaTlGckViOWVRQQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 07:14:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Isaiah Stewart",
+      "createdAt": "2026-12-09T09:31:01.506Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#Brothers",
+        "#fyp"
+      ],
+      "youtubeDescription": "A pool report after the game, Brothers revealed why …\n\nReported via HoopsHype.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #Brothers #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "A pool report after the game, Brothers revealed why ….",
+          "speakerName": "",
+          "speakerRole": "HoopsHype",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d255365944",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Marvel fans can watch the new Avengers: Doomsday film for just £5 with unmissable Odeon deal",
+      "hookHeadline": "MARVEL FANS CAN WATCH THE NEW AVENGERS: DOOMSDAY FILM FO",
+      "viralTitle": "Marvel fans can watch the new Avengers: Doomsday film for just £5 with unmissable  #shorts",
+      "summary": "Marvel fans can watch the new Avengers: Doomsday film for just £5 with unmissable Odeon deal",
+      "sourceName": "LADbible",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQmk1VUdRRFlyN1V0VkNEX1BEanctM0I5bFN2eW5rUGNwM29NUW1kemZfZlFQTE9qLTFGMmlRVktMSHlFZlpqTGRfWjF0Ql95X0RwOTJSNXAzam1sM0VQVVU4azZoRWQ3SWhvZFp3NGR0Y0lvQ1ZLQTNta0dQcDZtWnU3VGJidkFlUnpJczdkQ1RpLWg1Um9XZkZGdUVESTVDelc5emFucG9QeGh4N2c?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 08 Dec 2026 16:53:08 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-09T09:31:01.502Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Marvel",
+        "#Avengers",
+        "#Doomsday",
+        "#fyp"
+      ],
+      "youtubeDescription": "Marvel fans can watch the new Avengers: Doomsday film for just £5 with unmissable Odeon deal\n\nReported via LADbible.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Marvel #Avengers #Doomsday #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Marvel fans can watch the new Avengers: Doomsday film for just £5 with unmissable Odeon deal.",
+          "speakerName": "",
+          "speakerRole": "LADbible",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_6f56b77937",
@@ -2278,239 +2408,309 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ac6e8056b8",
-      "category": "campus",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans",
-      "hookHeadline": "REP. RO KHANNA ROASTED FOR 'NO CONNECTIONS' CLAIMS",
-      "viralTitle": "Ro Khanna gets grilled over student loan post #shorts",
-      "summary": "California Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.",
-      "sourceName": "The Nerd Stash",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPTVNkNDNPTUdDOHFmamFFZDFWWVpzQ3IxUDZGZkFRN2ROdlJLQlQ5TkMtTDVDTDdIMGs4c2JmZWhYTkRYX1NsU2IxSnc3QTRrelJCVFRaa0EyLWtTckFxNzc3VW5iYndZdFhFdFNXWTQtNTNEMi1TVFNFQUFpaTFySDdaa3FPdjRlWVVPWVhueHpseS1ORGpLN1VSR2x4eHA1azU3YkZaWUJ6OXQwYlpocWhhbzFDN256bDNyUUF6NDc2YnFwUG04SFdpelNvRlZlbXVfVS16cExhaGRhbkJPUEljbmRUM3RuN3pHbTFrMmM2LWlfalBHdER2NFVfcEtMMThMamRrUTYzZ0xNZkVBQ1FITXZXQUU?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 18:00:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-08T10:41:35.771Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "id": "wn_92d5b48ef9",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "The Confederation of Indian Industry (CII) organizes Global Summit on Technology, Innovation, and Intellectual Property",
+      "hookHeadline": "THE CONFEDERATION OF INDIAN INDUSTRY (CII) ORGANIZES GLO",
+      "viralTitle": "The Confederation of Indian Industry (CII) organizes Global Summit on Technology,  #shorts",
+      "summary": "The Confederation of Indian Industry (CII) organizes Global Summit on Technology, Innovation, and Intellectual Property",
+      "sourceName": "The Tribune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOMWlxSTI2a0pjNmw1TFJWdDVyZkkzNWtNVk9yNnZDYk9kdkZaSlg0dzhUTWZzd0dIcFpuZ00tLTYtNWxOSHpQenpDS1BETWt3X1hOWGY0TThxVG9kZlF2ZWNfalkyY2g5RFgxSWlHTUFxREJLYkRzYmx1ckZQWVhGUno0MWwySEFWV2kzTlJOc0MtMDRWc0RKb0RXbGtRY1FlQkNBNFhWLW16T0xCNkxFSGFzUkg4Rk55V1FRdjctdUZMakc4dGFPdXlYWGtRb2xqbmVsTExDODBXLTZwY3g0OGdnV285c2wwQ1FzeHd1WDRydXl6SEwtTGRFTklJTmtZRUpqNjlLMDhwNzVfTEZ5btIBkAJBVV95cUxOMWlxSTI2a0pjNmw1TFJWdDVyZkkzNWtNVk9yNnZDYk9kdkZaSlg0dzhUTWZzd0dIcFpuZ00tLTYtNWxOSHpQenpDS1BETWt3X1hOWGY0TThxVG9kZlF2ZWNfalkyY2g5RFgxSWlHTUFxREJLYkRzYmx1ckZQWVhGUno0MWwySEFWV2kzTlJOc0MtMDRWc0RKb0RXbGtRY1FlQkNBNFhWLW16T0xCNkxFSGFzUkg4Rk55V1FRdjctdUZMakc4dGFPdXlYWGtRb2xqbmVsTExDODBXLTZwY3g0OGdnV285c2wwQ1FzeHd1WDRydXl6SEwtTGRFTklJTmtZRUpqNjlLMDhwNzVfTEZ5bg?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 09:05:58 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:31:02.019Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/India_film_clapperboard_%28variant%29.svg/330px-India_film_clapperboard_%28variant%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Must Have Been",
-          "canonicalTitle": "It Must Have Been Love",
-          "role": "1987 single by Roxette",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Indian Industry",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/India_film_clapperboard_%28variant%29.svg/330px-India_film_clapperboard_%28variant%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
-          "name": "California Rep",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "name": "Intellectual Property",
+          "role": "Ownership of creative expressions and proces",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Nike%2C_McDonald%E2%80%99s_copyright_infringing_sandals_in_China.jpg/330px-Nike%2C_McDonald%E2%80%99s_copyright_infringing_sandals_in_China.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#rokhanna",
-        "#politics",
-        "#studentloans",
-        "#congress",
-        "#california",
-        "#viral",
-        "#news",
-        "#genz",
         "#shorts",
+        "#viral",
         "#trending",
-        "#campusnews",
-        "#schoolnews"
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#IndianIndustry",
+        "#IntellectualProperty",
+        "#Confederation",
+        "#Indian"
       ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "Must Have Been",
-        "California Rep",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "MustHaveBeen",
-        "CaliforniaRep",
-        "MustHave",
-        "BeenReal",
-        "rokhanna",
-        "politics"
-      ],
-      "youtubeDescription": "‘Must Have Been Real Tough Marrying a Rich Woman’: California Rep. Ro Khanna Faces Mockery After Posting About Growing Up With ‘No Connections’ and Massive Student Loans\nCalifornia Representative Ro Khanna is facing online backlash after claiming he grew up with no connections while managing massive student loans.\nReported via The Nerd Stash.\nFollow @qabid1 for fast daily world news.\n#rokhanna #politics #studentloans #congress #california #viral #news #genz #shorts #trending #campusnews #schoolnews",
-      "videoQueries": [
-        "Ro Khanna congressional hearing",
-        "Ro Khanna public event",
-        "Ro Khanna student loan comments",
-        "Ro Khanna interview",
-        "Ro Khanna congressional speech",
-        "California politics viral moments"
-      ],
+      "youtubeDescription": "The Confederation of Indian Industry (CII) organizes Global Summit on Technology, Innovation, and Intellectual Property\n\nReported via The Tribune.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #IndianIndustry #IntellectualProperty #Confederation #Indian",
       "beats": [
         {
-          "id": 1,
-          "text": "California Rep. Ro Khanna is getting cooked online for claiming he grew up with zero connections.",
+          "id": "beat-1",
           "layout": "full",
-          "videoQuery": "Ro Khanna congressional hearing",
-          "speakerName": "Ro Khanna",
-          "speakerRole": "US Representative",
+          "text": "The Confederation of Indian Industry (CII) organizes Global Summit on Technology, Innovation, and Intellectual Property.",
+          "speakerName": "Indian Industry",
+          "speakerRole": "The Tribune",
           "subjects": [
             {
-              "name": "Must Have Been",
-              "role": "1987 single by Roxette",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Indian Industry",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/India_film_clapperboard_%28variant%29.svg/330px-India_film_clapperboard_%28variant%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "A news style graphic showing Ro Khanna's recent social media post with a 'fact check' style overlay.",
           "transition": "none",
           "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Critics immediately clapped back, sarcastically noting it must have been tough marrying into a wealthy family.",
-          "layout": "full",
-          "videoQuery": "Ro Khanna public event",
-          "speakerName": "Social Media Critics",
-          "speakerRole": "Online Commentators",
-          "subjects": [
-            {
-              "name": "California Rep",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pelosi_meets_with_California_Rep_Maxine_Waters.jpg/1280px-Pelosi_meets_with_California_Rep_Maxine_Waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Quick cuts of Twitter/X replies highlighting the criticism regarding his marriage and personal wealth.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The backlash centered on his claims of struggling with massive student loans despite his current status.",
-          "layout": "full",
-          "videoQuery": "Ro Khanna student loan comments",
-          "speakerName": "Ro Khanna",
-          "speakerRole": "US Representative",
-          "subjects": [
-            {
-              "name": "Must Have Been",
-              "role": "1987 single by Roxette",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/ItMustHaveBeenLove1987.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Text overlay showing the specific numbers or claims mentioned in his original social media statement.",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
     {
-      "id": "wn_1734a107db",
+      "id": "wn_ee617af30d",
       "category": "politics",
-      "region": "global",
+      "region": "africa",
       "newsStyle": "tabloid-brief",
-      "headline": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill",
-      "hookHeadline": "MICHIGAN'S BIGGEST MUSIC FESTIVAL DROPS 2027 LINEUP",
-      "viralTitle": "Michigan's Biggest Festival Just Dropped A Massive 2027 Lineup! #shorts",
-      "summary": "Michigan's biggest music festival has officially released its stacked lineup for the 2027 event.",
-      "sourceName": "MLive.com",
-      "sourceUrl": "https://www.mlive.com/life/2026/12/michigans-biggest-music-festival-just-dropped-a-stacked-2027-lineup-heres-whos-on-the-bill.html",
-      "pubDate": "Mon, 7 Dec 2026 09:40:00 -0800",
-      "isTrending": true,
-      "createdAt": "2026-12-07T18:52:01.925Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTLvgocOpG1ahd1RYgSGOBrm6cfupOm54-JVkfOCRlhl6HThcwpS6kOdfcDMz0",
-      "subjects": [],
+      "headline": "Global cyber crisis specialist to open Security Summit Cape Town 2027",
+      "hookHeadline": "GLOBAL CYBER CRISIS SPECIALIST TO OPEN SECURITY SUMMIT C",
+      "viralTitle": "Global cyber crisis specialist to open Security Summit Cape Town 2027 #shorts",
+      "summary": "Global cyber crisis specialist to open Security Summit Cape Town 2027",
+      "sourceName": "ITWeb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZnFtQ2tmZXcxdm84WDQtOGFmb3hZazFnSHFWc3Zpc3JMZDdNNGlLc2RpMFRGclpxV3JnOUJXVkFJU2ZmckViS0wxQ0dQeWtmR0ViaTFWZk1FMEZHc0c5NzZ2NnpQYVZqR0hKcXc4SFAwekdLdUg3bWdFdnhONTU1eWxUTVhDSWI0WmdldkJiZHp0UTNsdUlSQVNHc0x0ZXBLRWgtbXdVS2ZzaWVuVEhoclA5WmtsZEJJVGc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 09:03:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:31:01.878Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/G20_2025_Logo_SouhtAfrica.png/330px-G20_2025_Logo_SouhtAfrica.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Security Summit Cape",
+          "role": "International summit in South Africa",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/G20_2025_Logo_SouhtAfrica.png/330px-G20_2025_Logo_SouhtAfrica.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
       "hashtags": [
-        "#Michigan",
-        "#MusicFestival",
-        "#2027Lineup",
-        "#LiveMusic",
-        "#FestivalSeason",
-        "#ConcertLife",
-        "#MichiganEvents",
-        "#MusicNews",
-        "#QAB",
-        "#FestivalLineup",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#SecuritySummit",
+        "#Global",
+        "#Security",
+        "#Summit"
       ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Michigan",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "fyp",
-        "news",
-        "MusicFestival",
-        "2027Lineup",
-        "LiveMusic",
-        "FestivalSeason",
-        "ConcertLife",
-        "MichiganEvents"
-      ],
-      "youtubeDescription": "Michigan’s biggest music festival just dropped a stacked 2027 lineup — here’s who’s on the bill\nMichigan's biggest music festival has officially released its stacked lineup for the 2027 event.\nReported via MLive.com.\nFollow @qabid1 for fast daily world news.\n#Michigan #MusicFestival #2027Lineup #LiveMusic #FestivalSeason #ConcertLife #MichiganEvents #MusicNews #QAB #FestivalLineup #shorts #viral",
-      "videoQueries": [
-        "Michigan music festival stage crowd",
-        "concert festival lineup announcement screen",
-        "live music festival performance Michigan",
-        "Michigan interview speech news",
-        "Michigan biggest music festival just news clip"
-      ],
+      "youtubeDescription": "Global cyber crisis specialist to open Security Summit Cape Town 2027\n\nReported via ITWeb.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #SecuritySummit #Global #Security #Summit",
       "beats": [
         {
           "id": "beat-1",
-          "text": "Michigan's biggest music festival just dropped its massive lineup for the twenty twenty-seven event.",
           "layout": "full",
-          "videoQuery": "Michigan music festival stage crowd",
+          "text": "Global cyber crisis specialist to open Security Summit Cape Town 2027.",
+          "speakerName": "Security Summit Cape",
+          "speakerRole": "International summit in South Africa",
+          "subjects": [
+            {
+              "name": "Security Summit Cape",
+              "role": "International summit in South Africa",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/G20_2025_Logo_SouhtAfrica.png/330px-G20_2025_Logo_SouhtAfrica.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_fc5236dd7f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "AI warning from doctors as families blame ChatGPT for sons' deaths",
+      "hookHeadline": "AI WARNING FROM DOCTORS AS FAMILIES BLAME CHATGPT FOR SO",
+      "viralTitle": "AI warning from doctors as families blame ChatGPT for sons' deaths #shorts",
+      "summary": "Families of two teenagers want more awareness of what young people may face if they treat AI as a friend.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 06:45:37 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:31:01.506Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bd73/live/7a4b72f0-f24b-11f1-a094-5fdc692f3e33.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#fyp"
+      ],
+      "youtubeDescription": "AI warning from doctors as families blame ChatGPT for sons' deaths\n\nReported via BBC Technology.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "AI warning from doctors as families blame ChatGPT for sons' deaths.",
           "speakerName": "",
-          "speakerRole": "Broadcast Producer",
+          "speakerRole": "BBC Technology",
           "subjects": [],
-          "visualPrompt": "Dynamic wide shot of a massive music festival crowd in Michigan.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": "beat-2",
-          "text": "Organizers revealed the stacked bill featuring top artists headlining the upcoming festival weekend.",
-          "layout": "full",
-          "videoQuery": "concert festival lineup announcement screen",
+          "layout": "split",
+          "text": "Families of two teenagers want more awareness of what young people may face if they treat AI as a friend.",
           "speakerName": "",
-          "speakerRole": "Broadcast Producer",
+          "speakerRole": "BBC Technology",
           "subjects": [],
-          "visualPrompt": "Close-up of a festival lineup announcement poster or screen.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans across the state are reacting to the heavily anticipated artist roster released by MLive dot com.",
-          "layout": "full",
-          "videoQuery": "live music festival performance Michigan",
-          "speakerName": "",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Energetic live concert stage lights flashing over excited fans.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_81ad73e88d",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "The Protect College Sports Act is nearly dead",
+      "hookHeadline": "THE PROTECT COLLEGE SPORTS ACT IS NEARLY DEAD",
+      "viralTitle": "The Protect College Sports Act is nearly dead #shorts",
+      "summary": "The Protect College Sports Act is nearly dead",
+      "sourceName": "NBC Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS01ickdEcm1EU3FHWk1maW1mUlhtZVkzR01mUWl4bWtnRU5WaEtnaHJEaWFNcEszeG1zV3FoOFhTVTdxWWZ5TGJCX2VOeFA0X0RiNFB2QjRUakxrRElqemQtbTloTGE4MGgtSXNWdm9IYV8zdXRCNGxWZm1fSjE1bUhvTENmRVFwSkg1NFg5aVdpVUlCdjJtRGxkMTVROVVVc2FWTWdzV1M1REU?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 00:36:47 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:31:01.870Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Great_Seal_of_the_United_States_%28obverse%29.svg/330px-Great_Seal_of_the_United_States_%28obverse%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Protect College",
+          "role": "Proposed college sports regulation bill",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Great_Seal_of_the_United_States_%28obverse%29.svg/330px-Great_Seal_of_the_United_States_%28obverse%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#ProtectCollege",
+        "#Protect",
+        "#College",
+        "#fyp"
+      ],
+      "youtubeDescription": "The Protect College Sports Act is nearly dead\n\nReported via NBC Sports.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ProtectCollege #Protect #College #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "The Protect College Sports Act is nearly dead.",
+          "speakerName": "Protect College",
+          "speakerRole": "Proposed college sports regulation bill",
+          "subjects": [
+            {
+              "name": "Protect College",
+              "role": "Proposed college sports regulation bill",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Great_Seal_of_the_United_States_%28obverse%29.svg/330px-Great_Seal_of_the_United_States_%28obverse%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4c9b2fc11d",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Doesn’t matter that it’s his shoe, @IShowSpeed is still copping 😂",
+      "hookHeadline": "DOESN’T MATTER THAT IT’S HIS SHOE, @ISHOWSPEED IS STILL ",
+      "viralTitle": "Doesn’t matter that it’s his shoe, @IShowSpeed is still copping 😂 #shorts",
+      "summary": "Powered by @fanatics LINK IN BIO for full episode Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=HXVbV1w546k",
+      "videoRefUrl": "https://www.youtube.com/watch?v=HXVbV1w546k",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-09T00:00:36+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:31:02.027Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/HXVbV1w546k/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#LINKIN",
+        "#Doesn",
+        "#fyp"
+      ],
+      "youtubeDescription": "Doesn’t matter that it’s his shoe, @IShowSpeed is still copping 😂\n\nReported via Complex.\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #LINKIN #Doesn #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Doesn’t matter that it’s his shoe, @IShowSpeed is still copping 😂.",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Powered by @fanatics LINK IN BIO for full episode Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://ww",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -4799,6 +4999,22 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-08T16:00:16.386Z"
+    },
+    {
+      "id": "wn_644b4c168f",
+      "headline": "Don Toliver Projected To Move Up To 170K In First Week Sales With ‘NITROUS’",
+      "category": "genz",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T16:37:27.717Z"
+    },
+    {
+      "id": "wn_a269370c0e",
+      "headline": "Destin Conrad Breaks Down the Stories Behind 'Love On Digital' & 'Roadrunner' | Up & Coming",
+      "category": "genz",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-08T16:37:35.165Z"
     }
   ]
 }
