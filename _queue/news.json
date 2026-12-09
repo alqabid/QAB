@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:33:09.899Z",
+  "updatedAt": "2026-12-09T09:46:39.319Z",
   "stories": [
     {
       "id": "wn_e0b6a3e0c5",
@@ -78,6 +78,84 @@
         "Isaiah"
       ],
       "updatedAt": "2026-12-09T09:31:23.313Z"
+    },
+    {
+      "id": "wn_3dd9a71f2d",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
+      "hookHeadline": "ISAIAH STEWART CONFRONTS REFEREE AFTER FLAGRANT FOUL, EJ",
+      "viralTitle": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss  #shorts",
+      "summary": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSHk3cEJKNUlCZm1MU2VaQ0RhdG1PNThSZ3lkQWdFbHVfcGNfVkdaNXRYX1h6aVhNZ3JMRjlJNno3NWFwMHpZN0d0VGNKeFg5em1OanhtQWdsTmN5T200akh5VEtnVnlkNEhBYUFWdlIwcW5WdjU3OEZSYWh5c08wbVQxeG1DYUczVlNRelNSYnZVRkdoMllMb2hJaFVOZ1pQb3lVZ1BZRW1JZ1FORmRkeTBXWE9BVURDWXphNA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 07:27:55 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Isaiah Stewart",
+      "createdAt": "2026-12-09T09:31:01.811Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Isaiah Stewart",
+          "role": "American basketball player (born 2001)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#IsaiahStewart",
+        "#Isaiah",
+        "#Stewart",
+        "#Grizzlies"
+      ],
+      "youtubeDescription": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs\n\nIsaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsaiahStewart #Isaiah #Stewart #Grizzlies",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs.",
+          "speakerName": "Isaiah Stewart",
+          "speakerRole": "American basketball player (born 2001)",
+          "subjects": [
+            {
+              "name": "Isaiah Stewart",
+              "role": "American basketball player (born 2001)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "IsaiahStewart",
+        "Isaiah",
+        "Stewart",
+        "Grizzlies"
+      ],
+      "updatedAt": "2026-12-09T09:46:37.909Z"
     },
     {
       "id": "wn_77461e6021",
@@ -297,68 +375,6 @@
               "name": "VP Radhakrishnan",
               "role": "Vice President of India since 2025",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Shri_C_P_Radhakrishnan%2C_Honourable_Vice_President_of_India.jpg/330px-Shri_C_P_Radhakrishnan%2C_Honourable_Vice_President_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3dd9a71f2d",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
-      "hookHeadline": "ISAIAH STEWART CONFRONTS REFEREE AFTER FLAGRANT FOUL, EJ",
-      "viralTitle": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss  #shorts",
-      "summary": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSHk3cEJKNUlCZm1MU2VaQ0RhdG1PNThSZ3lkQWdFbHVfcGNfVkdaNXRYX1h6aVhNZ3JMRjlJNno3NWFwMHpZN0d0VGNKeFg5em1OanhtQWdsTmN5T200akh5VEtnVnlkNEhBYUFWdlIwcW5WdjU3OEZSYWh5c08wbVQxeG1DYUczVlNRelNSYnZVRkdoMllMb2hJaFVOZ1pQb3lVZ1BZRW1JZ1FORmRkeTBXWE9BVURDWXphNA?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 09 Dec 2026 07:27:55 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Isaiah Stewart",
-      "createdAt": "2026-12-09T09:31:01.811Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Isaiah Stewart",
-          "role": "American basketball player (born 2001)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#IsaiahStewart",
-        "#Isaiah",
-        "#Stewart",
-        "#Grizzlies"
-      ],
-      "youtubeDescription": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs\n\nReported via The New York Times.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #IsaiahStewart #Isaiah #Stewart #Grizzlies",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Isaiah Stewart confronts referee after flagrant foul, ejection in Grizzlies’ loss to Spurs.",
-          "speakerName": "Isaiah Stewart",
-          "speakerRole": "American basketball player (born 2001)",
-          "subjects": [
-            {
-              "name": "Isaiah Stewart",
-              "role": "American basketball player (born 2001)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Isaiah_Stewart_2022_%28cropped%29.jpg/330px-Isaiah_Stewart_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
           "transition": "none",
