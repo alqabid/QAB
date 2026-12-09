@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:32:15.268Z",
+  "updatedAt": "2026-12-09T09:32:36.941Z",
   "stories": [
     {
       "id": "wn_e0b6a3e0c5",
@@ -2843,6 +2843,116 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_3a49ff69c9",
+      "category": "campus",
+      "region": "uk",
+      "newsStyle": "genz-culture",
+      "headline": "UK pulls Buckinghamshire University’s visa licence: Why is this a concern to Indian students?",
+      "hookHeadline": "UK PULLS BUCKINGHAMSHIRE UNIVERSITY’S VISA LICENCE: WHY ",
+      "viralTitle": "UK pulls Buckinghamshire University’s visa licence: Why is this a concern to India #shorts",
+      "summary": "UK pulls Buckinghamshire University’s visa licence: Why is this a concern to Indian students?",
+      "sourceName": "شبكة تواصل الإخبارية",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9jS1ctb2NuOVNVWEpIT2xtNXR6MmpmU2tGZkVEUnh4cnVSUU1HcXczcU5VVzZYQXlXMS1iVHNQbGV1bURPWGNOWkdDR25qUm5IS2RR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 07:37:39 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:32:35.639Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Bucks_New_University_New_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Buckinghamshire University",
+          "role": "Multi-campus public university in England",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Bucks_New_University_New_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#BuckinghamshireUniversity",
+        "#University",
+        "#Indian",
+        "#fyp"
+      ],
+      "youtubeDescription": "UK pulls Buckinghamshire University’s visa licence: Why is this a concern to Indian students?\n\nReported via شبكة تواصل الإخبارية.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #BuckinghamshireUniversity #University #Indian #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "UK pulls Buckinghamshire University’s visa licence: Why is this a concern to Indian students?.",
+          "speakerName": "Buckinghamshire University",
+          "speakerRole": "Multi-campus public university in England",
+          "subjects": [
+            {
+              "name": "Buckinghamshire University",
+              "role": "Multi-campus public university in England",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Bucks_New_University_New_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0eac435567",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Homelessness almost bankrupted this seaside town. Now it's fighting back",
+      "hookHeadline": "HOMELESSNESS ALMOST BANKRUPTED THIS SEASIDE TOWN. NOW IT",
+      "viralTitle": "Homelessness almost bankrupted this seaside town. Now it's fighting back #shorts",
+      "summary": "Sky News investigates the battle to banish homelessness in the UK, as charities struggle with the ‘colossal’ number of people without a home. Watch our full film: https://news.sky.com/video/homelessness-almost-bankrupted-this-seaside-town-now-its-fighting-back-running-on-empty-ep",
+      "sourceName": "Sky News",
+      "sourceUrl": "https://www.youtube.com/watch?v=2S0ndpIWiCM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=2S0ndpIWiCM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-09T06:57:15+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:32:35.356Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/2S0ndpIWiCM/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Homelessness",
+        "#fyp"
+      ],
+      "youtubeDescription": "Homelessness almost bankrupted this seaside town. Now it's fighting back\n\nReported via Sky News.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Homelessness #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Homelessness almost bankrupted this seaside town. Now it's fighting back.",
+          "speakerName": "",
+          "speakerRole": "Sky News",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_fc5236dd7f",
       "category": "tech",
       "region": "global",
@@ -2892,6 +3002,94 @@
           "speakerName": "",
           "speakerRole": "BBC Technology",
           "subjects": [],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_caf05bd6be",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Halle Bailey’s Son Halo Is Following in Her Musical Footsteps",
+      "hookHeadline": "HALLE BAILEY’S SON HALO IS FOLLOWING IN HER MUSICAL FOOT",
+      "viralTitle": "Halle Bailey’s Son Halo Is Following in Her Musical Footsteps #shorts",
+      "summary": "It’s basically in his genes! Halle Bailey gushes over 2-year-old son Halo and how he’s already showing an interest in music. 🥹",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=UCbqkL-0F2k",
+      "videoRefUrl": "https://www.youtube.com/watch?v=UCbqkL-0F2k",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-09T03:55:19+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:32:35.630Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/UCbqkL-0F2k/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Halle Bailey",
+          "role": "American singer and actress (born 2000)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Halle_Bailey_in_2023.jpg/330px-Halle_Bailey_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Son Halo",
+          "role": "American singer and actress (born 2000)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Halle_Bailey_in_2023.jpg/330px-Halle_Bailey_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#HalleBailey",
+        "#SonHalo",
+        "#MusicalFootsteps",
+        "#Halle"
+      ],
+      "youtubeDescription": "Halle Bailey’s Son Halo Is Following in Her Musical Footsteps\n\nReported via Entertainment Tonight.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #HalleBailey #SonHalo #MusicalFootsteps #Halle",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Halle Bailey’s Son Halo Is Following in Her Musical Footsteps.",
+          "speakerName": "Halle Bailey",
+          "speakerRole": "American singer and actress (born 2000)",
+          "subjects": [
+            {
+              "name": "Halle Bailey",
+              "role": "American singer and actress (born 2000)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Halle_Bailey_in_2023.jpg/330px-Halle_Bailey_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "It’s basically in his genes! Halle Bailey gushes over 2-year-old son Halo and how he’s already showing an interest in music. 🥹",
+          "speakerName": "Son Halo",
+          "speakerRole": "American singer and actress (born 2000)",
+          "subjects": [
+            {
+              "name": "Halle Bailey",
+              "role": "American singer and actress (born 2000)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Halle_Bailey_in_2023.jpg/330px-Halle_Bailey_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Son Halo",
+              "role": "American singer and actress (born 2000)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Halle_Bailey_in_2023.jpg/330px-Halle_Bailey_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
           "transition": "none",
           "sfx": "none"
         }
