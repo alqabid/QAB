@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:32:36.941Z",
+  "updatedAt": "2026-12-09T09:32:51.248Z",
   "stories": [
     {
       "id": "wn_e0b6a3e0c5",
@@ -2843,6 +2843,84 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_59b7cca274",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Hacking suspects face online curbs in UK cyber crime action plan",
+      "hookHeadline": "HACKING SUSPECTS FACE ONLINE CURBS IN UK CYBER CRIME ACT",
+      "viralTitle": "Hacking suspects face online curbs in UK cyber crime action plan #shorts",
+      "summary": "Cyber Risk Orders could work like Anti-Social Behaviour Orders did, but the government is yet to give details as part of their Cyber Action Plan.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c962prvj77pmo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 08:31:36 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:32:50.492Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/eb9f/live/61e3bd90-f3a3-11f1-b64c-832f19e17473.jpg",
+      "subjects": [
+        {
+          "name": "Cyber Risk Orders",
+          "role": "Use of digital attacks against a state",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg/330px-Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#CyberRisk",
+        "#AntiSocialBehaviour",
+        "#CyberAction",
+        "#Hacking"
+      ],
+      "youtubeDescription": "Hacking suspects face online curbs in UK cyber crime action plan\n\nReported via BBC Technology.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #CyberRisk #AntiSocialBehaviour #CyberAction #Hacking",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Hacking suspects face online curbs in UK cyber crime action plan.",
+          "speakerName": "Cyber Risk Orders",
+          "speakerRole": "Use of digital attacks against a state",
+          "subjects": [
+            {
+              "name": "Cyber Risk Orders",
+              "role": "Use of digital attacks against a state",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg/330px-Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Cyber Risk Orders could work like Anti-Social Behaviour Orders did, but the government is yet to give details as part of their Cyber Action Plan.",
+          "speakerName": "Cyber Risk Orders",
+          "speakerRole": "Use of digital attacks against a state",
+          "subjects": [
+            {
+              "name": "Cyber Risk Orders",
+              "role": "Use of digital attacks against a state",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg/330px-Cyber_support_to_1st_Cavalry_Division_at_National_Training_Center_%2847019434371%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_3a49ff69c9",
       "category": "campus",
       "region": "uk",
@@ -3001,6 +3079,66 @@
           "text": "Families of two teenagers want more awareness of what young people may face if they treat AI as a friend.",
           "speakerName": "",
           "speakerRole": "BBC Technology",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_280133ebcd",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Conservatives to Hold Symbolic Vote on Licence Fee Plans",
+      "hookHeadline": "CONSERVATIVES TO HOLD SYMBOLIC VOTE ON LICENCE FEE PLANS",
+      "viralTitle": "Conservatives to Hold Symbolic Vote on Licence Fee Plans #shorts",
+      "summary": "The Conservatives and Reform UK have branded the idea an unfair 'poll tax'",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/iplayer/episode/l00596xw?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 09 Dec 2026 06:11:59 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-09T09:32:50.664Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/images/ic/240x135/p0ps6xkn.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#HoldSymbolic",
+        "#LicenceFee",
+        "#Conservatives",
+        "#Hold"
+      ],
+      "youtubeDescription": "Conservatives to Hold Symbolic Vote on Licence Fee Plans\n\nReported via BBC Politics.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #HoldSymbolic #LicenceFee #Conservatives #Hold",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Conservatives to Hold Symbolic Vote on Licence Fee Plans.",
+          "speakerName": "",
+          "speakerRole": "BBC Politics",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "The Conservatives and Reform UK have branded the idea an unfair 'poll tax'",
+          "speakerName": "",
+          "speakerRole": "BBC Politics",
           "subjects": [],
           "transition": "none",
           "sfx": "none"
