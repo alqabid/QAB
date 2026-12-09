@@ -3436,17 +3436,151 @@ button {
 
 .doc-thumb-plaque {
   position: absolute;
-  bottom: 10px;
+  bottom: 44px;
   left: 50%;
   transform: translateX(-50%);
-  min-width: 42%;
-  padding: 6px 14px;
+  min-width: 38%;
+  padding: 5px 12px;
   border-radius: 6px;
   background: linear-gradient(180deg, #1f242d 0%, #101318 100%);
   border: 2px solid #334155;
   text-align: center;
   z-index: 6;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+.doc-thumb-topic-pill {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(9, 11, 16, 0.88);
+  border: 1.5px solid #ef4444;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  z-index: 7;
+}
+
+.doc-thumb-title-banner {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  color: #facc15;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 900;
+  font-size: 13.5px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96);
+  z-index: 8;
+}
+
+.doc-modal-card {
+  width: min(760px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.doc-cand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.doc-cand-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.doc-cand-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.doc-cand-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--soft-2);
+}
+
+.doc-cand-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.doc-cand-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.doc-engine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.doc-engine-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--soft-2);
+  color: var(--ink);
+}
+
+.doc-web-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.doc-web-row {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+}
+
+.doc-web-row a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doc-web-row a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .doc-cand-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .doc-thumb-plaque-title {

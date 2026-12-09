@@ -218,6 +218,8 @@ const defaultDocumentaryProps: DocumentaryJobProps = {
 
 const defaultDocumentaryThumbProps: DocumentaryThumbProps = {
   displayWord: "BURNA",
+  topicLabel: "BURNA BOY // CASE FILE",
+  documentaryTitle: "FROM LAGOS TO GLOBAL STADIUMS",
   plaqueTitle: "Burna Boy",
   plaqueSub: "1991 - 2026",
   mood: "mugshot-drama",

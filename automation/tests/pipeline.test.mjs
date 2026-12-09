@@ -19,11 +19,15 @@ import { mergeDocumentaries, mergeNewsDb } from "../scripts/sync-state.mjs";
 import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
 import {
   buildBibliography,
+  decodeDuckDuckGoHref,
+  evaluateDisambiguationNeed,
   extractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription,
 } from "../scripts/lib/doc-researcher.mjs";
 import {
   buildBibliography as apiBuildBibliography,
+  decodeDuckDuckGoHref as apiDecodeDuckDuckGoHref,
+  evaluateDisambiguationNeed as apiEvaluateDisambiguationNeed,
   extractVerifiedSocialsFromClaims as apiExtractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription as apiFormatYouTubeDocumentaryDescription,
 } from "../../docs/api/_doc-researcher.js";
@@ -351,4 +355,30 @@ test("Documentary researcher extracts legit Wikidata socials, formats bibliograp
   const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
   const matches = ghApiSrc.match(/\/contents\/_queue\/documentaries\.json/g) || [];
   assert.equal(matches.length, 2, "github.js allowlist must permit both GET and PUT on _queue/documentaries.json");
+
+  const ddgHref = "//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.bbc.com%2Fnews%2Fworld-123&rut=xyz";
+  assert.equal(decodeDuckDuckGoHref(ddgHref), "https://www.bbc.com/news/world-123");
+  assert.equal(apiDecodeDuckDuckGoHref(ddgHref), "https://www.bbc.com/news/world-123");
+
+  assert.equal(
+    evaluateDisambiguationNeed("Jordan", [
+      { title: "Jordan", isDisambiguation: false },
+      { title: "Michael Jordan", isDisambiguation: false },
+    ]),
+    true
+  );
+  assert.equal(
+    apiEvaluateDisambiguationNeed("Jordan", [
+      { title: "Jordan", isDisambiguation: false },
+      { title: "Michael Jordan", isDisambiguation: false },
+    ]),
+    true
+  );
+  assert.equal(
+    evaluateDisambiguationNeed("Burna Boy", [
+      { title: "Burna Boy", isDisambiguation: false },
+      { title: "Twice as Tall", isDisambiguation: false },
+    ]),
+    false
+  );
 });

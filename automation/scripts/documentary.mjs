@@ -30,7 +30,7 @@ import { transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
-import { writeEngineStatus } from "./lib/engine-status.mjs";
+import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
 
 const DOCS_QUEUE_PATH = path.join(WORKSPACE_ROOT, "_queue", "documentaries.json");
 const FPS = 30;
@@ -317,6 +317,12 @@ async function buildCartoonThumbnailAssets({
 
   return {
     displayWord: String(thumbCfg.displayWord || subjectName.split(" ")[0] || "STORY").toUpperCase(),
+    topicLabel: String(
+      thumbCfg.topicLabel || `${subjectName} // ${doc.subjectType === "person" ? "PROFILE" : "CASE FILE"}`
+    ).slice(0, 34),
+    documentaryTitle: String(
+      thumbCfg.documentaryTitle || doc.youtubeTitle || `The Untold Story of ${subjectName}`
+    ).slice(0, 68),
     plaqueTitle: String(thumbCfg.plaqueTitle || subjectName),
     plaqueSub: String(thumbCfg.plaqueSub || research.bioFacts?.born || "FULL STORY"),
     kicker: doc.tone === "investigative" ? "DOCUMENTARY" : "",
@@ -336,6 +342,8 @@ function buildDemoBlueprint(research) {
     accentColor: "#F97316",
     thumbnail: {
       displayWord: "BURNA",
+      topicLabel: "BURNA BOY // FULL DOCUMENTARY",
+      documentaryTitle: "THE RISE OF BURNA BOY: LAGOS TO STADIUMS",
       plaqueTitle: "Burna Boy",
       plaqueSub: "1991 - 2026",
       mood: "mugshot-drama",
@@ -597,9 +605,12 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
             normOut,
           ]);
           if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
+            const normProbe = await probeMedia(normOut).catch(() => null);
+            const durFrames = Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS));
             clipFiles.push({
               relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
               credit: cand?.uploader || cand?.["owner.screenname"] || "Archival Broadcast",
+              durationFrames: durFrames,
             });
           }
         } catch (clipErr) {
@@ -719,8 +730,12 @@ export async function produceDocumentary(opts = {}) {
   let clipFiles = [];
   if (opts.demo) {
     const demoClip = path.join(publicStageDir, "demo-bg.mp4");
-    await generateDemoAmbientVideo(demoClip, 4.5, "192234");
-    clipFiles.push({ relPath: `doc-assets/${projectId}/demo-bg.mp4`, credit: "QAB Studio Demo Reel" });
+    await generateDemoAmbientVideo(demoClip, 10, "192234");
+    clipFiles.push({
+      relPath: `doc-assets/${projectId}/demo-bg.mp4`,
+      credit: "QAB Studio Demo Reel",
+      durationFrames: 9 * FPS,
+    });
   } else {
     const allQueries = [];
     for (const ch of doc.chapters) {
@@ -836,6 +851,7 @@ export async function produceDocumentary(opts = {}) {
         audioSrc: voRel || undefined,
         captions,
         bgVideoSrc: clipPick?.relPath || undefined,
+        bgVideoDurationFrames: clipPick?.durationFrames || undefined,
         bgImageSrc: imgPick?.relPath || undefined,
         mediaCredit: clipPick?.credit || imgPick?.credit || "",
         onScreenTitle: b.onScreenTitle || ch.title || "",
@@ -970,11 +986,13 @@ export async function produceDocumentary(opts = {}) {
     saveDocsQueue(queueDb);
 
     writeEngineStatus({
-      phase: "documentary",
-      status: statusStr,
-      projectId,
-      youtubeUrl,
-      title: doc.youtubeTitle,
+      state: "healthy",
+      action: "render-documentary",
+      proposalId: projectId,
+      errorSummary: "",
+      diagnosis: "",
+      fixSummary: "",
+      userActionRequired: "",
     });
   }
 
@@ -1005,6 +1023,16 @@ if (isMain) {
     })
     .catch((err) => {
       console.error("[DOC] Fatal error:", err);
+      if (!opts.demo) {
+        try {
+          writeEngineStatus({
+            state: "error",
+            action: "render-documentary",
+            proposalId: opts.docId || "",
+            errorSummary: summarizeError(err),
+          });
+        } catch {}
+      }
       process.exit(1);
     });
 }

@@ -435,6 +435,14 @@ function formatDuration(ms) {
 }
 
 function getExpectedStepDurations(action = "live", format = "clip") {
+  if (action === "render-documentary" || format === "documentary") {
+    return {
+      queued: 8,
+      setup: 40,
+      engine: 420,
+      sync: 15,
+    };
+  }
   const isPropose = action === "propose";
   const isMulti = format === "ranking" || format === "comparison" || format === "cartoon";
   const defaultBuildSec = isPropose
@@ -5024,15 +5032,27 @@ function updateDocThumbPreview() {
     doc?.thumbnail?.plaqueTitle ||
     doc?.canonicalTitle ||
     "Subject";
+  const topicTag =
+    document.getElementById("docThumbTopicInput")?.value?.trim().toUpperCase() ||
+    doc?.thumbnail?.topicLabel ||
+    `${plaqueTitle.toUpperCase()} // CASE FILE`;
+  const thumbDocTitle =
+    document.getElementById("docTitleInput")?.value?.trim().toUpperCase() ||
+    doc?.thumbnail?.documentaryTitle ||
+    "THE UNTOLD STORY";
   const plaqueSub = doc?.thumbnail?.plaqueSub || "FULL STORY";
 
   const wordEl = document.getElementById("docThumbStageWord");
+  const topicEl = document.getElementById("docThumbStageTopic");
+  const docTitleEl = document.getElementById("docThumbStageTitle");
   const titleEl = document.getElementById("docThumbStagePlaqueTitle");
   const subEl = document.getElementById("docThumbStagePlaqueSub");
   const imgEl = document.getElementById("docThumbStageImg");
   const silEl = document.getElementById("docThumbStageSilhouette");
 
   if (wordEl) wordEl.textContent = word;
+  if (topicEl) topicEl.textContent = topicTag;
+  if (docTitleEl) docTitleEl.textContent = thumbDocTitle.slice(0, 56);
   if (titleEl) titleEl.textContent = plaqueTitle;
   if (subEl) subEl.textContent = plaqueSub;
 
@@ -5063,6 +5083,7 @@ function renderDocumentaryDossier() {
   const logEl = document.getElementById("docLoglineInput");
   const provEl = document.getElementById("docProviderBadge");
   const wordIn = document.getElementById("docThumbWordInput");
+  const topicIn = document.getElementById("docThumbTopicInput");
   const plaqueIn = document.getElementById("docThumbPlaqueInput");
   const promptIn = document.getElementById("docThumbPromptInput");
   const metaEl = document.getElementById("docChapterMeta");
@@ -5071,6 +5092,7 @@ function renderDocumentaryDossier() {
   if (logEl) logEl.value = doc.logline || "";
   if (provEl) provEl.textContent = `${doc.durationMinutes || 5}m · ${doc.llmProvider || "Verified"}`;
   if (wordIn) wordIn.value = doc.thumbnail?.displayWord || "";
+  if (topicIn) topicIn.value = doc.thumbnail?.topicLabel || `${doc.canonicalTitle || doc.topic} · Documentary`;
   if (plaqueIn) plaqueIn.value = doc.thumbnail?.plaqueTitle || doc.canonicalTitle || "";
   if (promptIn) promptIn.value = doc.thumbnail?.portraitPrompt || "";
   if (metaEl) {
@@ -5164,6 +5186,9 @@ function syncActiveDocEditsFromDom() {
   d.youtubeTitle = document.getElementById("docTitleInput")?.value?.trim() || d.youtubeTitle;
   d.logline = document.getElementById("docLoglineInput")?.value?.trim() || d.logline;
   d.thumbnail = d.thumbnail || {};
+  d.thumbnail.topicLabel =
+    document.getElementById("docThumbTopicInput")?.value?.trim() || d.thumbnail.topicLabel;
+  d.thumbnail.documentaryTitle = d.youtubeTitle || d.thumbnail.documentaryTitle;
   d.thumbnail.displayWord =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() || d.thumbnail.displayWord;
   d.thumbnail.plaqueTitle =
@@ -5209,7 +5234,76 @@ async function saveDocumentaryToRepo(statusVal = "DRAFT") {
   return doc;
 }
 
-async function handleResearchDocumentary() {
+function closeDocDisambigModal() {
+  document.getElementById("docDisambigModal")?.classList.add("hidden");
+}
+
+function openDocDisambigModal(searchData) {
+  const modal = document.getElementById("docDisambigModal");
+  const candEl = document.getElementById("docCandidatesList");
+  const webEl = document.getElementById("docWebResultsList");
+  const subEl = document.getElementById("docDisambigSub");
+  if (!modal || !candEl || !webEl) return;
+
+  const engines = (searchData?.enginesQueried || []).join(", ") || "Wikipedia, Wikidata, DuckDuckGo, Bing/Google News";
+  if (subEl) subEl.textContent = `Findings for "${searchData?.query || ""}" across: ${engines}`;
+
+  const cands = Array.isArray(searchData?.candidates) ? searchData.candidates : [];
+  candEl.innerHTML =
+    cands.length > 0
+      ? cands
+          .map(
+            (c, idx) => `
+          <button type="button" class="doc-cand-card" data-cand-idx="${idx}">
+            ${c.imageUrl ? `<img src="${escapeHtml(c.imageUrl)}" class="doc-cand-thumb" alt="" />` : `<div class="doc-cand-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">🔎</div>`}
+            <div style="min-width:0; flex:1">
+              <div class="doc-cand-title">${escapeHtml(c.title)}</div>
+              <div class="doc-cand-desc">${escapeHtml(c.description || c.snippet || "Topic match")}</div>
+              <div class="doc-engine-row">
+                ${(c.engines || []).map((e) => `<span class="doc-engine-tag">${escapeHtml(e)}</span>`).join("")}
+                ${c.qid ? `<span class="doc-engine-tag">${escapeHtml(c.qid)}</span>` : ""}
+              </div>
+            </div>
+          </button>
+        `
+          )
+          .join("")
+      : `<div class="empty-msg">No direct encyclopedia matches — click "Use Exact Typed Topic" below to draft from web search results.</div>`;
+
+  candEl.querySelectorAll(".doc-cand-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const picked = cands[Number(btn.dataset.candIdx)];
+      closeDocDisambigModal();
+      if (picked) {
+        const topicInput = document.getElementById("docTopicInput");
+        if (topicInput && picked.title) topicInput.value = picked.title;
+        handleResearchDocumentary({
+          selectedCandidate: picked,
+        });
+      }
+    });
+  });
+
+  const webList = Array.isArray(searchData?.webResults) ? searchData.webResults : [];
+  webEl.innerHTML =
+    webList.length > 0
+      ? webList
+          .map(
+            (w) => `
+          <div class="doc-web-row">
+            <span class="doc-engine-tag" style="margin-right:6px">${escapeHtml(w.engine || "Web")}</span>
+            <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.title)} ↗</a>
+            ${w.snippet ? `<div style="color:var(--muted); margin-top:2px; font-size:11.5px">${escapeHtml(w.snippet)}</div>` : ""}
+          </div>
+        `
+          )
+          .join("")
+      : `<div class="empty-msg">No extra web articles returned.</div>`;
+
+  modal.classList.remove("hidden");
+}
+
+async function handleResearchDocumentary(opts = {}) {
   if (!requireAuth()) return;
   const topic = document.getElementById("docTopicInput")?.value?.trim() || "";
   if (!topic) {
@@ -5218,9 +5312,20 @@ async function handleResearchDocumentary() {
   }
 
   const btn = document.getElementById("docResearchBtn");
+  const browseBtn = document.getElementById("docBrowseSearchBtn");
   const statusEl = document.getElementById("docStatusMsg");
   if (btn) btn.disabled = true;
-  if (statusEl) statusEl.textContent = "Researching Wikipedia, Wikidata legit socials, news & drafting chapters…";
+  if (browseBtn) browseBtn.disabled = true;
+
+  const isBrowseOnly = Boolean(opts?.forcePopup);
+  const selected = opts?.selectedCandidate || null;
+  const autoPick = Boolean(opts?.forceAutoPick) || Boolean(document.getElementById("docAutoPickChk")?.checked);
+
+  if (statusEl) {
+    statusEl.textContent = isBrowseOnly
+      ? "Searching Wikipedia, Wikidata, DuckDuckGo, Google News, Bing News & Reddit…"
+      : "Researching multi-engine sources, verified socials & drafting documentary…";
+  }
 
   try {
     const res = await fetch("/api/documentary", {
@@ -5228,7 +5333,11 @@ async function handleResearchDocumentary() {
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
       body: JSON.stringify({
+        action: isBrowseOnly ? "search" : "research",
         topic,
+        selectedTitle: selected?.wikipediaTitle || selected?.title || "",
+        selectedQid: selected?.qid || "",
+        autoPick,
         subjectType: state.docSubjectType || "auto",
         durationMinutes: state.docDurationMinutes || 5,
         tone: document.getElementById("docToneSelect")?.value || "investigative",
@@ -5237,15 +5346,26 @@ async function handleResearchDocumentary() {
       }),
     });
     const data = await res.json();
-    if (!res.ok || !data?.ok || !data?.doc) {
+    if (!res.ok || !data?.ok) {
       throw new Error(data?.error || `HTTP ${res.status}`);
     }
+
+    if (data.mode === "candidates") {
+      if (statusEl) {
+        statusEl.textContent = `Found ${(data.candidates || []).length} matches & ${(data.webResults || []).length} web results — choose one to continue.`;
+      }
+      openDocDisambigModal(data);
+      return;
+    }
+
+    if (!data?.doc) throw new Error("No documentary draft returned.");
     state.activeDoc = data.doc;
     renderDocumentaryDossier();
     if (statusEl) {
       const sCount = (data.doc.research?.verifiedSocials || []).length;
       const bCount = (data.doc.research?.bibliography || []).length;
-      statusEl.textContent = `Ready — ${sCount} verified socials, ${bCount} bibliography sources.`;
+      const eCount = (data.doc.research?.enginesQueried || []).length || 4;
+      statusEl.textContent = `Ready (${eCount} search engines) — ${sCount} verified socials, ${bCount} bibliography sources.`;
     }
     showToast("Documentary dossier & script drafted!", "success");
   } catch (err) {
@@ -5253,6 +5373,7 @@ async function handleResearchDocumentary() {
     showToast(`Research failed: ${err.message}`, "error");
   } finally {
     if (btn) btn.disabled = false;
+    if (browseBtn) browseBtn.disabled = false;
   }
 }
 
@@ -5363,13 +5484,25 @@ function bindDocumentaryEvents() {
     });
   });
 
-  document.getElementById("docResearchBtn")?.addEventListener("click", handleResearchDocumentary);
+  document.getElementById("docResearchBtn")?.addEventListener("click", () => handleResearchDocumentary());
+  document.getElementById("docBrowseSearchBtn")?.addEventListener("click", () => handleResearchDocumentary({ forcePopup: true }));
+  document.getElementById("closeDocDisambigBtn")?.addEventListener("click", closeDocDisambigModal);
+  document.getElementById("docCancelDisambigBtn")?.addEventListener("click", closeDocDisambigModal);
+  document.getElementById("docUseExactQueryBtn")?.addEventListener("click", () => {
+    closeDocDisambigModal();
+    handleResearchDocumentary({ forceAutoPick: true });
+  });
+  document.getElementById("docDisambigModal")?.addEventListener("click", (e) => {
+    if (e.target?.id === "docDisambigModal") closeDocDisambigModal();
+  });
   document.getElementById("docTopicInput")?.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
       handleResearchDocumentary();
     }
   });
+  document.getElementById("docTitleInput")?.addEventListener("input", updateDocThumbPreview);
+  document.getElementById("docThumbTopicInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbWordInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbPlaqueInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docSaveDraftBtn")?.addEventListener("click", async () => {

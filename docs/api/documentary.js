@@ -3,6 +3,7 @@ import { jsonResponse, verifySessionRequest } from "./_session.js";
 import {
   formatYouTubeDocumentaryDescription,
   researchDocumentaryTopic,
+  searchDocumentaryCandidates,
 } from "./_doc-researcher.js";
 
 function stripJsonFences(text) {
@@ -208,6 +209,8 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
     accentColor,
     thumbnail: {
       displayWord: shortDisplay || "UNTOLD",
+      topicLabel: `${titleSubject} // CASE FILE`.slice(0, 34),
+      documentaryTitle: `The Untold Story of ${titleSubject}`.slice(0, 62),
       plaqueTitle: titleSubject.slice(0, 24),
       plaqueSub: research.bioFacts?.born || research.bioFacts?.founded || "FULL STORY",
       mood: thumbMood,
@@ -233,6 +236,23 @@ export async function POST(request) {
     const subjectType = ["auto", "person", "topic"].includes(body.subjectType)
       ? body.subjectType
       : "auto";
+    const actionMode = String(body.action || "research").toLowerCase();
+    const selectedTitle = String(body.selectedTitle || "").trim();
+    const selectedQid = String(body.selectedQid || "").trim();
+    const forceAutoPick = Boolean(body.autoPick);
+
+    if (actionMode === "search") {
+      const searchRes = await searchDocumentaryCandidates(topic);
+      return jsonResponse({ ok: true, mode: "candidates", ...searchRes }, 200);
+    }
+
+    if (!selectedTitle && !selectedQid && !forceAutoPick) {
+      const searchRes = await searchDocumentaryCandidates(topic);
+      if (searchRes.needsDisambiguation && searchRes.candidates.length > 0) {
+        return jsonResponse({ ok: true, mode: "candidates", ...searchRes }, 200);
+      }
+    }
+
     const durationNum = Number(body.durationMinutes);
     const durationMinutes = durationNum <= 3 ? 3 : durationNum >= 8 ? 8 : 5;
     const tone = ["investigative", "prestige", "rise-and-fall", "tech-empire"].includes(body.tone)
@@ -245,7 +265,11 @@ export async function POST(request) {
       : "mugshot-drama";
     const customNotes = String(body.customNotes || "").trim().slice(0, 600);
 
-    const research = await researchDocumentaryTopic(topic, { subjectType });
+    const research = await researchDocumentaryTopic(topic, {
+      subjectType,
+      selectedTitle,
+      selectedQid,
+    });
 
     const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
     const totalTargetWords = durationMinutes * 145;
@@ -267,7 +291,7 @@ DESCRIPTION: ${research.description || "N/A"}
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS (USE ONLY THESE HANDLES): ${JSON.stringify(research.verifiedSocials)}
 SECTIONS: ${JSON.stringify(research.sections)}
-RECENT NEWS: ${JSON.stringify((research.news || []).slice(0, 6))}
+RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 8))}
 BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title, publisher: b.publisher })))}
 WIKIPEDIA DOSSIER EXTRACT:
 ${(research.extract || "").slice(0, 8000)}
@@ -376,6 +400,10 @@ Return JSON with this exact schema:
         displayWord: String(thumb.displayWord || research.canonicalTitle.split(" ")[0] || "STORY")
           .toUpperCase()
           .slice(0, 14),
+        topicLabel: String(thumb.topicLabel || `${research.canonicalTitle} · Documentary`).slice(0, 36),
+        documentaryTitle: String(
+          blueprint.youtubeTitle || thumb.documentaryTitle || `The Untold Story of ${research.canonicalTitle}`
+        ).slice(0, 68),
         plaqueTitle: String(thumb.plaqueTitle || research.canonicalTitle).slice(0, 28),
         plaqueSub: String(
           thumb.plaqueSub || research.bioFacts?.born || research.bioFacts?.founded || "DOCUMENTARY"
@@ -395,11 +423,13 @@ Return JSON with this exact schema:
         bibliography: research.bibliography,
         images: (research.images || []).slice(0, 8),
         news: (research.news || []).slice(0, 6),
+        webResults: (research.webResults || []).slice(0, 10),
+        enginesQueried: research.enginesQueried || [],
       },
       chapters: cleanChapters,
     };
 
-    return jsonResponse({ ok: true, doc }, 200);
+    return jsonResponse({ ok: true, mode: "draft", doc }, 200);
   } catch (err) {
     console.error("[api/documentary POST]", err);
     return jsonResponse({ error: err?.message || "Failed to research documentary." }, 500);

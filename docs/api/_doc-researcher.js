@@ -282,7 +282,7 @@ async function fetchGoogleNewsForTopic(topic, limit = 8) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(
     topic
   )}&hl=en-US&gl=US&ceid=US:en`;
-  const xml = await fetchTextSafe(url, { timeoutMs: 8000 });
+  const xml = await fetchTextSafe(url, { timeoutMs: 7500 });
   if (!xml) return [];
   const items = [];
   const itemRe = /<item>([\s\S]*?)<\/item>/gi;
@@ -297,12 +297,290 @@ async function fetchGoogleNewsForTopic(topic, limit = 8) {
     items.push({
       title: title.replace(/\s+-\s+[^-]+$/, "").trim() || title,
       link,
-      source: source || "News Report",
+      source: source || "Google News",
       pubDate: pubDate ? new Date(pubDate).toISOString().slice(0, 10) : "",
+      engine: "Google News",
     });
     if (items.length >= limit) break;
   }
   return items;
+}
+
+async function fetchBingNewsForTopic(topic, limit = 6) {
+  const url = `https://www.bing.com/news/search?q=${encodeURIComponent(topic)}&format=rss`;
+  const xml = await fetchTextSafe(url, { timeoutMs: 7000 });
+  if (!xml) return [];
+  const items = [];
+  const itemRe = /<item>([\s\S]*?)<\/item>/gi;
+  let m;
+  while ((m = itemRe.exec(xml)) !== null) {
+    const block = m[1];
+    const title = decodeHtmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
+    const rawLink = decodeHtmlEntities((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || "");
+    const desc = decodeHtmlEntities((block.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || "");
+    const pubDate = decodeHtmlEntities((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "");
+    const source = decodeHtmlEntities((block.match(/<News:Source>([\s\S]*?)<\/News:Source>/i) || [])[1] || "");
+    let link = rawLink;
+    try {
+      const u = new URL(rawLink);
+      const unwrapped = u.searchParams.get("url");
+      if (unwrapped && /^https?:\/\//i.test(unwrapped)) link = unwrapped;
+    } catch {}
+    if (!title || !link) continue;
+    items.push({
+      title,
+      link,
+      snippet: desc.slice(0, 200),
+      source: source || "Bing News",
+      pubDate: pubDate ? new Date(pubDate).toISOString().slice(0, 10) : "",
+      engine: "Bing News",
+    });
+    if (items.length >= limit) break;
+  }
+  return items;
+}
+
+export function decodeDuckDuckGoHref(rawHref = "") {
+  const s = decodeHtmlEntities(rawHref || "");
+  if (!s) return "";
+  try {
+    const u = s.startsWith("//") ? new URL(`https:${s}`) : new URL(s, "https://duckduckgo.com");
+    const uddg = u.searchParams.get("uddg");
+    if (uddg && /^https?:\/\//i.test(uddg)) return uddg;
+    if (/^https?:\/\//i.test(u.href) && !u.hostname.includes("duckduckgo.com")) return u.href;
+  } catch {}
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
+async function searchDuckDuckGoWeb(query, limit = 6) {
+  const htmlUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+  const iaUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_redirect=1&skip_disambig=1`;
+
+  const [html, ia] = await Promise.all([
+    fetchTextSafe(htmlUrl, {
+      timeoutMs: 7500,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+        Accept: "text/html",
+      },
+    }),
+    fetchJsonSafe(iaUrl, { timeoutMs: 6000 }),
+  ]);
+
+  const results = [];
+  const seen = new Set();
+
+  if (ia?.AbstractText && ia?.AbstractURL) {
+    seen.add(ia.AbstractURL.toLowerCase());
+    results.push({
+      title: ia.Heading || query,
+      url: ia.AbstractURL,
+      snippet: String(ia.AbstractText).slice(0, 220),
+      engine: "DuckDuckGo Instant",
+      date: "",
+    });
+  }
+
+  if (html) {
+    const linkRe = /<a[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+    const snipRe = /<a[^>]*class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/a>|<div[^>]*class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+    const snippets = [];
+    let sm;
+    while ((sm = snipRe.exec(html)) !== null) {
+      snippets.push(decodeHtmlEntities(sm[1] || sm[2] || ""));
+    }
+    let lm;
+    let idx = 0;
+    while ((lm = linkRe.exec(html)) !== null) {
+      const url = decodeDuckDuckGoHref(lm[1]);
+      const title = decodeHtmlEntities(lm[2]);
+      const snippet = snippets[idx] || "";
+      idx++;
+      if (!url || !title || seen.has(url.toLowerCase())) continue;
+      seen.add(url.toLowerCase());
+      results.push({ title, url, snippet: snippet.slice(0, 220), engine: "DuckDuckGo Web", date: "" });
+      if (results.length >= limit) break;
+    }
+  }
+
+  return { results };
+}
+
+async function searchRedditTopics(query, limit = 4) {
+  const url = `https://www.reddit.com/search.json?q=${encodeURIComponent(query)}&sort=relevance&limit=${limit}`;
+  const data = await fetchJsonSafe(url, { timeoutMs: 6000 });
+  const children = Array.isArray(data?.data?.children) ? data.data.children : [];
+  return children
+    .map((c) => c?.data)
+    .filter((d) => d && d.title && d.permalink && !d.over_18)
+    .slice(0, limit)
+    .map((d) => ({
+      title: String(d.title).slice(0, 140),
+      url: `https://www.reddit.com${d.permalink}`,
+      snippet: String(d.selftext || "").replace(/\s+/g, " ").trim().slice(0, 180) || `r/${d.subreddit || "all"} discussion`,
+      engine: `Reddit (r/${d.subreddit || "discussion"})`,
+      date: d.created_utc ? new Date(d.created_utc * 1000).toISOString().slice(0, 10) : "",
+    }));
+}
+
+export async function multiEngineWebSearch(query, { maxResults = 12 } = {}) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return { webResults: [], bingNews: [], googleNews: [], enginesQueried: [] };
+
+  const [ddg, googleNews, bingNews, reddit] = await Promise.all([
+    searchDuckDuckGoWeb(cleanQ, 6),
+    fetchGoogleNewsForTopic(cleanQ, 6),
+    fetchBingNewsForTopic(cleanQ, 5),
+    searchRedditTopics(cleanQ, 4),
+  ]);
+
+  const seenUrls = new Set();
+  const webResults = [];
+  const pushWeb = (item) => {
+    const url = String(item?.url || item?.link || "").trim();
+    const title = String(item?.title || "").trim();
+    if (!url || !title || seenUrls.has(url.toLowerCase())) return;
+    seenUrls.add(url.toLowerCase());
+    webResults.push({
+      title: title.slice(0, 150),
+      url,
+      snippet: String(item.snippet || "").slice(0, 220),
+      engine: item.engine || item.source || "Web",
+      date: item.date || item.pubDate || "",
+    });
+  };
+
+  for (const r of ddg.results) pushWeb(r);
+  for (const n of bingNews) pushWeb({ ...n, engine: `Bing News · ${n.source}` });
+  for (const n of googleNews) pushWeb({ ...n, engine: `Google News · ${n.source}` });
+  for (const r of reddit) pushWeb(r);
+
+  return {
+    webResults: webResults.slice(0, maxResults),
+    googleNews,
+    bingNews,
+    enginesQueried: ["DuckDuckGo", "Google News", "Bing News", "Reddit", "Wikipedia", "Wikidata"],
+  };
+}
+
+export function evaluateDisambiguationNeed(query, candidates = []) {
+  const normQ = String(query || "").toLowerCase().trim().replace(/\s+/g, " ");
+  if (!normQ || candidates.length === 0) return false;
+  const top = candidates[0];
+  if (top?.isDisambiguation) return true;
+  if (candidates.length === 1) return false;
+
+  const topTitleNorm = String(top?.title || "").toLowerCase().trim();
+  const isSingleWord = normQ.split(/\s+/).length === 1;
+  if (isSingleWord && candidates.length >= 2) return true;
+  if (topTitleNorm !== normQ) return true;
+
+  const strongCompetitor = candidates.slice(1, 4).some((c) => {
+    const ct = String(c?.title || "").toLowerCase();
+    return ct === normQ || ct.startsWith(`${normQ} (`) || (isSingleWord && ct.includes(normQ));
+  });
+  return strongCompetitor;
+}
+
+export async function searchDocumentaryCandidates(query) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) throw new Error("Search query cannot be empty.");
+
+  const [wikiData, wdData, webBundle] = await Promise.all([
+    fetchJsonSafe(
+      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+        cleanQ
+      )}&gsrlimit=6&prop=pageprops|pageimages|extracts|description|info&inprop=url&exintro=1&exsentences=2&explaintext=1&piprop=thumbnail&pithumbsize=320&format=json`
+    ),
+    fetchJsonSafe(
+      `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(
+        cleanQ
+      )}&language=en&limit=6&format=json`
+    ),
+    multiEngineWebSearch(cleanQ, { maxResults: 10 }),
+  ]);
+
+  const byKey = new Map();
+  const wikiPages = Object.values(wikiData?.query?.pages || {}).sort(
+    (a, b) => (Number(a?.index) || 99) - (Number(b?.index) || 99)
+  );
+
+  for (const p of wikiPages) {
+    const title = String(p?.title || "").trim();
+    if (!title) continue;
+    const qid = p?.pageprops?.wikibase_item || "";
+    const isDisambiguation =
+      Boolean(p?.pageprops?.disambiguation) || /\(disambiguation\)/i.test(title);
+    const key = qid || title.toLowerCase();
+    byKey.set(key, {
+      id: qid || title,
+      title,
+      wikipediaTitle: title,
+      qid,
+      description: String(p?.description || "").trim(),
+      snippet: String(p?.extract || "").replace(/\s+/g, " ").trim().slice(0, 190),
+      imageUrl: p?.thumbnail?.source || "",
+      url: p?.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/\s+/g, "_"))}`,
+      engines: ["Wikipedia", ...(qid ? ["Wikidata"] : [])],
+      isDisambiguation,
+      score: 100 - (Number(p?.index) || 50) - (isDisambiguation ? 40 : 0),
+    });
+  }
+
+  for (let i = 0; i < (wdData?.search || []).length; i++) {
+    const w = wdData.search[i];
+    const qid = String(w?.id || "").trim();
+    const label = String(w?.label || "").trim();
+    if (!qid || !label) continue;
+    const isDisambiguation = /wikimedia disambiguation page/i.test(w?.description || "");
+    const existing = byKey.get(qid) || byKey.get(label.toLowerCase());
+    if (existing) {
+      if (!existing.engines.includes("Wikidata")) existing.engines.push("Wikidata");
+      if (!existing.description && w.description) existing.description = w.description;
+      existing.qid = existing.qid || qid;
+    } else {
+      byKey.set(qid, {
+        id: qid,
+        title: label,
+        wikipediaTitle: "",
+        qid,
+        description: String(w?.description || "").trim(),
+        snippet: String(w?.description || "").trim(),
+        imageUrl: "",
+        url: w?.concepturi || `https://www.wikidata.org/wiki/${qid}`,
+        engines: ["Wikidata"],
+        isDisambiguation,
+        score: 70 - i * 4 - (isDisambiguation ? 45 : 0),
+      });
+    }
+  }
+
+  const candidates = Array.from(byKey.values())
+    .filter((c) => !c.isDisambiguation || byKey.size <= 1)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6);
+
+  for (const cand of candidates) {
+    const low = cand.title.toLowerCase();
+    for (const wr of webBundle.webResults) {
+      const hay = `${wr.title} ${wr.snippet}`.toLowerCase();
+      if (hay.includes(low)) {
+        const engTag = wr.engine.split("·")[0].trim();
+        if (engTag && !cand.engines.includes(engTag)) cand.engines.push(engTag);
+      }
+    }
+  }
+
+  const rawTopIsDisambig = wikiPages[0] && (Boolean(wikiPages[0]?.pageprops?.disambiguation) || /\(disambiguation\)/i.test(wikiPages[0]?.title || ""));
+  const needsDisambiguation = Boolean(rawTopIsDisambig) || evaluateDisambiguationNeed(cleanQ, candidates);
+
+  return {
+    query: cleanQ,
+    needsDisambiguation,
+    candidates,
+    webResults: webBundle.webResults,
+    enginesQueried: webBundle.enginesQueried,
+  };
 }
 
 export function buildBibliography(research = {}) {
@@ -363,6 +641,15 @@ export function buildBibliography(research = {}) {
       publisher: img.license || "Wikimedia Commons",
       url: img.fullUrl || img.url,
       type: "media",
+    });
+  }
+  for (const web of (Array.isArray(research.webResults) ? research.webResults : []).slice(0, 6)) {
+    pushSource({
+      title: web.title,
+      publisher: web.engine || "Web Search",
+      url: web.url,
+      date: web.date || "",
+      type: "news",
     });
   }
   return sources;
@@ -434,15 +721,20 @@ export async function researchDocumentaryTopic(topic, options = {}) {
       : "auto";
   const maxImages = Number(options.maxImages) || 8;
   const maxNews = Number(options.maxNews) || 8;
+  const selectedTitle = String(options.selectedTitle || "").trim();
+  const selectedQid = String(options.selectedQid || "").trim();
 
-  const searchData = await fetchJsonSafe(
-    `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
-      cleanTopic
-    )}&srlimit=3&format=json`
-  );
-  const canonicalTitle = searchData?.query?.search?.[0]?.title || cleanTopic;
+  let canonicalTitle = selectedTitle;
+  if (!canonicalTitle) {
+    const searchData = await fetchJsonSafe(
+      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+        cleanTopic
+      )}&srlimit=3&format=json`
+    );
+    canonicalTitle = searchData?.query?.search?.[0]?.title || cleanTopic;
+  }
 
-  const [pageData, sectionsData, commonsImages, newsArticles] = await Promise.all([
+  const [pageData, sectionsData, commonsImages, webBundle] = await Promise.all([
     fetchJsonSafe(
       `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
         canonicalTitle
@@ -454,12 +746,15 @@ export async function researchDocumentaryTopic(topic, options = {}) {
       )}&prop=sections&format=json`
     ),
     searchWikimediaCommons(canonicalTitle, maxImages),
-    fetchGoogleNewsForTopic(cleanTopic, maxNews),
+    multiEngineWebSearch(canonicalTitle !== cleanTopic ? `${canonicalTitle} ${cleanTopic}` : cleanTopic, {
+      maxResults: 12,
+    }),
   ]);
 
   const pageObj = Object.values(pageData?.query?.pages || {})[0] || null;
   const isMissingPage = !pageObj || Boolean(pageObj.missing);
-  const qid = !isMissingPage ? pageObj?.pageprops?.wikibase_item || "" : "";
+  const qid = (!isMissingPage && pageObj?.pageprops?.wikibase_item) || selectedQid || "";
+  const newsArticles = [...(webBundle.googleNews || []), ...(webBundle.bingNews || [])].slice(0, maxNews);
   const wikipediaUrl = !isMissingPage ? pageObj?.fullurl || "" : "";
   const fullExtract = !isMissingPage ? String(pageObj?.extract || "").trim() : "";
   const leadImageUrl = !isMissingPage
@@ -565,6 +860,8 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     images,
     leadImageUrl,
     news: newsArticles,
+    webResults: webBundle.webResults || [],
+    enginesQueried: webBundle.enginesQueried || [],
   };
   research.bibliography = buildBibliography(research);
   return research;

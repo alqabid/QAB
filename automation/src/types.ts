@@ -506,6 +506,7 @@ export type DocumentaryBeat = {
   captions?: CaptionPage[];
   bgVideoSrc?: string;
   bgVideoStartFrame?: number;
+  bgVideoDurationFrames?: number;
   bgImageSrc?: string;
   mediaCredit?: string;
   onScreenTitle?: string;
@@ -542,6 +543,8 @@ export type DocumentaryJobProps = {
 
 export type DocumentaryThumbProps = {
   displayWord: string;
+  topicLabel?: string;
+  documentaryTitle?: string;
   plaqueTitle: string;
   plaqueSub?: string;
   kicker?: string;

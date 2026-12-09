@@ -48,6 +48,8 @@ const KNOWN_USER_ISSUES = [
 ];
 
 const LOG_TAG_FILE_MAP = [
+  { tag: /\[DOC\]|produceDocumentary|researchDocumentaryTopic/i, file: "automation/scripts/documentary.mjs" },
+  { tag: /doc-researcher|searchDocumentaryCandidates|multiEngineWebSearch/i, file: "automation/scripts/lib/doc-researcher.mjs" },
   { tag: /\[WORLD-NEWS\]|publishWorldNews|scoutWorldwideNews|fetchBeatMatchedVideoClips/i, file: "automation/scripts/world-news.mjs" },
   { tag: /\[AUTH\]|Authenticity gate|assertJobAuthentic|normalizeStreamerKey|isSameStreamer/i, file: "automation/scripts/authenticity.mjs" },
   { tag: /\[CURATE\]|buildSeenTracker|isAlreadyProcessed|normalizeSourceUrl/i, file: "automation/scripts/lib/curation.mjs" },
@@ -73,6 +75,8 @@ const LOG_TAG_FILE_MAP = [
   { tag: /\[ANALYTICS\]/i, file: "automation/scripts/analytics-sync.mjs" },
   { tag: /\[AUTOPILOT\]/i, file: "automation/scripts/autopilot.mjs" },
   { tag: /\[PROPOSE\]/i, file: "automation/scripts/propose.mjs" },
+  { tag: /QabDocumentaryThumb/i, file: "automation/src/QabDocumentaryThumb.tsx" },
+  { tag: /QabDocumentary/i, file: "automation/src/QabDocumentary.tsx" },
   { tag: /QabNewsShort/i, file: "automation/src/QabNewsShort.tsx" },
   { tag: /QabCartoonShort/i, file: "automation/src/QabCartoonShort.tsx" },
   { tag: /QabShort/i, file: "automation/src/QabShort.tsx" },
@@ -88,6 +92,10 @@ const SAFE_SMOKE_IMPORT_FILES = new Set([
   "automation/scripts/lib/layout.mjs",
   "automation/scripts/lib/cutout.mjs",
   "automation/scripts/lib/engine-status.mjs",
+  "automation/scripts/lib/doc-researcher.mjs",
+  "automation/scripts/lib/vision-verify.mjs",
+  "automation/scripts/lib/x-media.mjs",
+  "automation/scripts/lib/x-trends.mjs",
   "automation/scripts/authenticity.mjs",
   "automation/scripts/thumb-styles.mjs",
   "automation/scripts/sync-state.mjs",

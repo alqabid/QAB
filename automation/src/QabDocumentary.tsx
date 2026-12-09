@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -117,6 +118,7 @@ const PlatformGlyph: React.FC<{ platform: VerifiedSocial["platform"]; color: str
 const DocumentaryBackdrop: React.FC<{
   bgVideoSrc?: string;
   bgVideoStartFrame?: number;
+  bgVideoDurationFrames?: number;
   bgImageSrc?: string;
   blur?: boolean;
   dimOpacity?: number;
@@ -124,6 +126,7 @@ const DocumentaryBackdrop: React.FC<{
 }> = ({
   bgVideoSrc,
   bgVideoStartFrame = 0,
+  bgVideoDurationFrames = 300,
   bgImageSrc,
   blur = false,
   dimOpacity = 0.35,
@@ -139,22 +142,25 @@ const DocumentaryBackdrop: React.FC<{
 
   const videoUrl = resolveAsset(bgVideoSrc);
   const imgUrl = resolveAsset(bgImageSrc);
+  const safeLoopFrames = Math.max(60, Math.floor(Number(bgVideoDurationFrames) || 300) - 10);
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#080A0F" }}>
       {videoUrl ? (
-        <OffthreadVideo
-          src={videoUrl}
-          startFrom={Math.max(0, Number(bgVideoStartFrame) || 0)}
-          muted
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `scale(${blur ? 1.08 : scale})`,
-            filter: blur ? "blur(18px) saturate(0.85)" : "contrast(1.04) saturate(0.95)",
-          }}
-        />
+        <Loop durationInFrames={safeLoopFrames} layout="none">
+          <OffthreadVideo
+            src={videoUrl}
+            startFrom={Math.max(0, Number(bgVideoStartFrame) || 0)}
+            muted
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `scale(${blur ? 1.08 : scale})`,
+              filter: blur ? "blur(18px) saturate(0.85)" : "contrast(1.04) saturate(0.95)",
+            }}
+          />
+        </Loop>
       ) : imgUrl ? (
         <Img
           src={imgUrl}
@@ -366,6 +372,7 @@ const BeatSceneView: React.FC<{
         <DocumentaryBackdrop
           bgVideoSrc={beat.bgVideoSrc}
           bgVideoStartFrame={beat.bgVideoStartFrame}
+          bgVideoDurationFrames={beat.bgVideoDurationFrames}
           bgImageSrc={beat.bgImageSrc}
           dimOpacity={0.28}
         />
@@ -373,6 +380,7 @@ const BeatSceneView: React.FC<{
         <DocumentaryBackdrop
           bgVideoSrc={beat.bgVideoSrc}
           bgVideoStartFrame={beat.bgVideoStartFrame}
+          bgVideoDurationFrames={beat.bgVideoDurationFrames}
           bgImageSrc={beat.bgImageSrc}
           blur
           dimOpacity={0.62}
@@ -470,12 +478,17 @@ const BeatSceneView: React.FC<{
             }}
           >
             {beat.bgVideoSrc ? (
-              <OffthreadVideo
-                src={resolveAsset(beat.bgVideoSrc)}
-                startFrom={Math.max(0, Number(beat.bgVideoStartFrame) || 0)}
-                muted
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
+              <Loop
+                durationInFrames={Math.max(60, Math.floor(Number(beat.bgVideoDurationFrames) || 300) - 10)}
+                layout="none"
+              >
+                <OffthreadVideo
+                  src={resolveAsset(beat.bgVideoSrc)}
+                  startFrom={Math.max(0, Number(beat.bgVideoStartFrame) || 0)}
+                  muted
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              </Loop>
             ) : beat.bgImageSrc ? (
               <Img
                 src={resolveAsset(beat.bgImageSrc)}
