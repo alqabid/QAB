@@ -26,7 +26,7 @@ export function recommendClipParts(durationSec = 0, title = "") {
   const isMovieOrLongForm = dur >= 1200 || isMovieHint;
 
   let recommendedParts = 3;
-  let partOptions = [1, 3, 4, 5];
+  let partOptions = [1, 2, 3, 4, 5];
 
   if (dur > 0 && dur < 180) {
     recommendedParts = 1;
@@ -36,10 +36,10 @@ export function recommendClipParts(durationSec = 0, title = "") {
     partOptions = [1, 2, 3, 4];
   } else if (dur >= 600 && dur < 1500) {
     recommendedParts = 4;
-    partOptions = [1, 3, 4, 5];
+    partOptions = [1, 2, 3, 4, 5];
   } else if (dur >= 1500) {
     recommendedParts = 5;
-    partOptions = [1, 3, 4, 5, 6];
+    partOptions = [1, 2, 3, 4, 5, 6];
   }
 
   const durationLabel = formatDurationLabel(dur);

@@ -42,18 +42,28 @@ const TITLE_STOPWORDS = new Set([
   "for",
 ]);
 
-export function normalizeSourceUrl(url) {
+export function normalizeSourceUrl(url, sectionStartSec = null, sectionEndSec = null) {
   const raw = String(url || "").trim();
   if (!raw) return "";
   // Preserve exact YouTube video ID (case-sensitive!) instead of stripping ?v=... into "youtube.com/watch"
   const ytMatch = /(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/.exec(raw);
-  if (ytMatch) {
-    return `youtube:${ytMatch[1]}`;
+  const base = ytMatch
+    ? `youtube:${ytMatch[1]}`
+    : raw
+        .split("?")[0]
+        .replace(/\/+$/, "")
+        .toLowerCase();
+  if (
+    base &&
+    typeof sectionStartSec === "number" &&
+    Number.isFinite(sectionStartSec) &&
+    typeof sectionEndSec === "number" &&
+    Number.isFinite(sectionEndSec) &&
+    sectionEndSec > sectionStartSec
+  ) {
+    return `${base}@${Math.floor(sectionStartSec)}-${Math.ceil(sectionEndSec)}`;
   }
-  return raw
-    .split("?")[0]
-    .replace(/\/+$/, "")
-    .toLowerCase();
+  return base;
 }
 
 export function normalizeTitleKey(streamerName, title) {
@@ -87,16 +97,41 @@ export function buildSeenTracker(processedClips = [], existingProposals = []) {
   const indexRecord = (item) => {
     if (!item || typeof item !== "object") return;
     if (item.clipId) clipIds.add(String(item.clipId));
-    const urlNorm = normalizeSourceUrl(item.sourceUrl);
+    const urlNorm = normalizeSourceUrl(
+      item.sourceUrl,
+      item.sectionStartSec,
+      item.sectionEndSec
+    );
     if (urlNorm) urls.add(urlNorm);
-    for (const b of getVodMomentBuckets(item.videoId, item.vodOffset)) {
-      vodBuckets.add(b);
+    const hasExplicitSlice =
+      typeof item.sectionStartSec === "number" &&
+      Number.isFinite(item.sectionStartSec) &&
+      typeof item.sectionEndSec === "number" &&
+      Number.isFinite(item.sectionEndSec) &&
+      item.sectionEndSec > item.sectionStartSec;
+    if (hasExplicitSlice) {
+      const vid = String(item.videoId || "").trim();
+      const offset =
+        typeof item.vodOffset === "number" && Number.isFinite(item.vodOffset)
+          ? item.vodOffset
+          : item.sectionStartSec;
+      if (vid && Number.isFinite(offset)) {
+        vodBuckets.add(`${vid}:${Math.floor(offset / 45)}`);
+      }
+    } else {
+      for (const b of getVodMomentBuckets(item.videoId, item.vodOffset)) {
+        vodBuckets.add(b);
+      }
     }
-    const tk =
+    const rawTk =
       item.titleKey ||
       (item.streamerName && item.title
         ? normalizeTitleKey(item.streamerName, item.title)
         : "");
+    const tk =
+      rawTk && hasExplicitSlice
+        ? `${rawTk}@${Math.floor(item.sectionStartSec)}-${Math.ceil(item.sectionEndSec)}`
+        : rawTk;
     if (tk) titleKeys.add(tk);
   };
 
@@ -137,15 +172,40 @@ export function buildSeenTracker(processedClips = [], existingProposals = []) {
   const has = (candidate) => {
     if (!candidate) return false;
     if (candidate.clipId && clipIds.has(String(candidate.clipId))) return true;
-    const urlNorm = normalizeSourceUrl(candidate.sourceUrl);
+    const urlNorm = normalizeSourceUrl(
+      candidate.sourceUrl,
+      candidate.sectionStartSec,
+      candidate.sectionEndSec
+    );
     if (urlNorm && urls.has(urlNorm)) return true;
-    const buckets = getVodMomentBuckets(candidate.videoId, candidate.vodOffset);
-    if (buckets.some((b) => vodBuckets.has(b))) return true;
-    const tk =
+    const hasExplicitSlice =
+      typeof candidate.sectionStartSec === "number" &&
+      Number.isFinite(candidate.sectionStartSec) &&
+      typeof candidate.sectionEndSec === "number" &&
+      Number.isFinite(candidate.sectionEndSec) &&
+      candidate.sectionEndSec > candidate.sectionStartSec;
+    if (hasExplicitSlice) {
+      const vid = String(candidate.videoId || "").trim();
+      const offset =
+        typeof candidate.vodOffset === "number" && Number.isFinite(candidate.vodOffset)
+          ? candidate.vodOffset
+          : candidate.sectionStartSec;
+      if (vid && Number.isFinite(offset) && vodBuckets.has(`${vid}:${Math.floor(offset / 45)}`)) {
+        return true;
+      }
+    } else {
+      const buckets = getVodMomentBuckets(candidate.videoId, candidate.vodOffset);
+      if (buckets.some((b) => vodBuckets.has(b))) return true;
+    }
+    const rawTk =
       candidate.titleKey ||
       (candidate.streamerName && candidate.title
         ? normalizeTitleKey(candidate.streamerName, candidate.title)
         : "");
+    const tk =
+      rawTk && hasExplicitSlice
+        ? `${rawTk}@${Math.floor(candidate.sectionStartSec)}-${Math.ceil(candidate.sectionEndSec)}`
+        : rawTk;
     if (tk && titleKeys.has(tk)) return true;
     return false;
   };
@@ -158,6 +218,10 @@ export function buildSeenTracker(processedClips = [], existingProposals = []) {
 }
 
 export function detectMusicOrFiller(candidate, transcript, durationSec = 20) {
+  if (candidate?.isMovieOrLongForm) {
+    return { ok: true, reason: "" };
+  }
+
   const words = transcript?.words || [];
   if (words.length < 7) {
     return {

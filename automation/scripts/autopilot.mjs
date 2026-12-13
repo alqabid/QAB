@@ -72,20 +72,20 @@ const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
 const cartoonConfigFlag = argv.find((a) => a.startsWith("--cartoon-config="));
 const targetStreamers = parseTargetStreamers(
-  streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
+  streamerFlag ? streamerFlag.slice("--streamer=".length) : process.env.TARGET_STREAMER || ""
 );
 const targetYoutubeUrl = (
-  youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+  youtubeUrlFlag ? youtubeUrlFlag.slice("--youtube-url=".length) : process.env.TARGET_YOUTUBE_URL || ""
 ).trim();
 const rankingTopic = (
-  rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
+  rankingTopicFlag ? rankingTopicFlag.slice("--ranking-topic=".length) : process.env.RANKING_TOPIC || ""
 ).trim();
 const preferredTopic = rankingTopic || (targetYoutubeUrl ? "" : "No Gaming");
 const incomingCartoonConfig = parseCartoonConfig(
-  cartoonConfigFlag ? cartoonConfigFlag.split("=").slice(1).join("=") : process.env.CARTOON_CONFIG || ""
+  cartoonConfigFlag ? cartoonConfigFlag.slice("--cartoon-config=".length) : process.env.CARTOON_CONFIG || ""
 );
 const proposalIdArg = (
-  proposalFlag ? proposalFlag.split("=")[1] : process.env.PROPOSAL_ID || ""
+  proposalFlag ? proposalFlag.slice("--proposal-id=".length) : process.env.PROPOSAL_ID || ""
 ).trim();
 const overrideTitle = (process.env.OVERRIDE_TITLE || "").trim();
 const overrideThumbHeadline = (process.env.OVERRIDE_THUMB_HEADLINE || "").trim();
@@ -316,12 +316,13 @@ async function createDemoPool(tempRoot) {
 }
 
 async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}) {
-  const { skipInterestFilter = false } = options;
+  const { skipInterestFilter = false, onSkip = null } = options;
   const safeTag = toKebab(tag) || "clip";
   const clipWorkDir = path.join(workDir, `prep-${safeTag}`);
   fs.mkdirSync(clipWorkDir, { recursive: true });
 
-  const recordSkip = (status) => {
+  const recordSkip = (status, reason = "") => {
+    if (reason && typeof onSkip === "function") onSkip(reason);
     if (isDemo) return;
     recordProcessedClip({
       clipId: candidate.clipId,
@@ -345,7 +346,7 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
     await downloadClipToPath(candidate, rawClipPath);
   } catch (err) {
     console.warn(`[AUTOPILOT] Skipping undownloadable clip "${candidate.title}": ${err.message}`);
-    recordSkip("SKIPPED_DOWNLOAD_ERROR");
+    recordSkip("SKIPPED_DOWNLOAD_ERROR", err.message);
     return null;
   }
 
@@ -358,7 +359,7 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
       console.warn(
         `[AUTOPILOT] Skipping muted/silent clip "${candidate.title}" (${volume.maxVolumeDb} dB).`
       );
-      recordSkip("SKIPPED_MUTED");
+      recordSkip("SKIPPED_MUTED", `Clip audio is muted (${volume.maxVolumeDb} dB)`);
       return null;
     }
 
@@ -380,14 +381,14 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
         console.warn(
           `[AUTOPILOT] Skipping uninteresting/music clip "${candidate.title}": ${fillerCheck.reason}`
         );
-        recordSkip("SKIPPED_LOW_INTEREST");
+        recordSkip("SKIPPED_LOW_INTEREST", fillerCheck.reason);
         return null;
       }
     } else if (transcript.words.length < 4) {
       console.warn(
         `[AUTOPILOT] Skipping clip with <4 spoken words for subtitles ("${candidate.title}").`
       );
-      recordSkip("SKIPPED_NO_SPEECH");
+      recordSkip("SKIPPED_NO_SPEECH", "Clip has fewer than 4 spoken words");
       return null;
     }
 
@@ -400,11 +401,12 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
       preferredTopic
     );
 
-    if (!isDemo && !skipInterestFilter && curation.interestScore < 6) {
+    const minInterest = candidate?.isMovieOrLongForm || candidate?.isCustomYouTubeUrl ? 4 : 6;
+    if (!isDemo && !skipInterestFilter && curation.interestScore < minInterest) {
       console.warn(
         `[AUTOPILOT] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
       );
-      recordSkip("SKIPPED_LOW_INTEREST");
+      recordSkip("SKIPPED_LOW_INTEREST", `Low interest score (${curation.interestScore}/10)`);
       return null;
     }
 
@@ -429,7 +431,7 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
     };
   } catch (err) {
     console.warn(`[AUTOPILOT] Skipping clip "${candidate.title}" due to processing error: ${err.message}`);
-    recordSkip("SKIPPED_PROCESS_ERROR");
+    recordSkip("SKIPPED_PROCESS_ERROR", err.message);
     return null;
   }
 }
@@ -454,6 +456,16 @@ async function prepareBrollClip(candidate, workDir, tag = "broll") {
   };
 }
 
+function buildProjectPartSuffix(candidate) {
+  const partNum = Number(candidate?.partNumber || 0);
+  const totalParts = Number(candidate?.totalParts || 0);
+  if (partNum > 0 && totalParts > 1) return `-p${partNum}`;
+  if (typeof candidate?.sectionStartSec === "number" && Number.isFinite(candidate.sectionStartSec)) {
+    return `-s${Math.floor(candidate.sectionStartSec)}`;
+  }
+  return "";
+}
+
 async function buildClipJob(
   prepared,
   tempRoot,
@@ -475,7 +487,7 @@ async function buildClipJob(
   const titleSlug = isDemo
     ? "demo-clip-test"
     : toKebab(candidate.title).split("-").slice(0, 4).join("-") || "viral-clip";
-  const projectId = `${dateStr}_${streamerSlug}_${titleSlug}`;
+  const projectId = `${dateStr}_${streamerSlug}_${titleSlug}${buildProjectPartSuffix(candidate)}`;
   const workDir = path.join(tempRoot, projectId);
   fs.mkdirSync(workDir, { recursive: true });
 
@@ -676,7 +688,7 @@ async function buildCartoonJob(
   const titleSlug = isDemo
     ? "demo-cartoon-test"
     : toKebab(candidate.title).split("-").slice(0, 4).join("-") || "3d-cartoon";
-  const projectId = `${dateStr}_${streamerSlug}_${titleSlug}-cartoon`;
+  const projectId = `${dateStr}_${streamerSlug}_${titleSlug}${buildProjectPartSuffix(candidate)}-cartoon`;
   const workDir = path.join(tempRoot, projectId);
   fs.mkdirSync(workDir, { recursive: true });
 
@@ -1469,7 +1481,13 @@ async function main() {
 
       maxPosts =
         rawMaxPostsEnv === "auto" && targetYoutubeUrl && clipScout.candidates.length > 0
-          ? Math.max(1, Math.min(6, clipScout.candidates.length))
+          ? Math.max(
+              1,
+              Math.min(
+                6,
+                Number(clipScout.candidates[0]?.requestedParts || clipScout.candidates.length) || 1
+              )
+            )
           : requestedMaxNum > 0
             ? requestedMaxNum
             : 1;
@@ -1502,6 +1520,10 @@ async function main() {
     let clipIndex = 0;
     let newsIndex = 0;
     let publishedCount = 0;
+    let lastPrepareFailureReason = "";
+    const recordFailureReason = (reason) => {
+      if (reason) lastPrepareFailureReason = reason;
+    };
 
     const nextAudibleClip = async (filterFn = null, excludeStreamer = null) => {
       for (let i = 0; i < clipCandidates.length; i++) {
@@ -1510,7 +1532,9 @@ async function main() {
         if (excludeStreamer && isSameStreamer(cand.streamerName, excludeStreamer)) continue;
         if (filterFn && !filterFn(cand)) continue;
         seenTracker.add(cand);
-        const prep = await prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`);
+        const prep = await prepareAudibleClip(cand, tempRoot, `cand-${clipIndex++}`, {
+          onSkip: recordFailureReason,
+        });
         if (prep) {
           preparedPool.push(prep);
           return prep;
@@ -1688,6 +1712,9 @@ async function main() {
             break;
           }
           consumedClipIds.add(prep.candidate.clipId);
+          if (targetYoutubeUrl && maxPosts > 1) {
+            prep.candidate = { ...prep.candidate, partNumber: publishedCount + 1, totalParts: maxPosts };
+          }
           const effectiveCartoon = incomingCartoonConfig.enabled
             ? incomingCartoonConfig
             : parseCartoonConfig({ enabled: true });
@@ -1704,6 +1731,9 @@ async function main() {
             break;
           }
           consumedClipIds.add(prep.candidate.clipId);
+          if (targetYoutubeUrl && maxPosts > 1) {
+            prep.candidate = { ...prep.candidate, partNumber: publishedCount + 1, totalParts: maxPosts };
+          }
           let companionPrep = null;
           const primarySec = (prep.curation?.highlightWindows || []).reduce(
             (acc, w) => acc + Math.max(0, w.endSec - w.startSec),
@@ -1858,6 +1888,21 @@ async function main() {
     }
 
     if (!isDemo && publishedCount === 0) {
+      if (targetYoutubeUrl) {
+        const isCookieOrBotErr =
+          Boolean(lastPrepareFailureReason) &&
+          /bot|cookie|sign in|confirm your age|403|login/i.test(lastPrepareFailureReason);
+        const detail = lastPrepareFailureReason ? ` Last error: ${lastPrepareFailureReason}` : "";
+        throw new Error(
+          isCookieOrBotErr
+            ? `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
+            : `Could not extract/download clips from "${targetYoutubeUrl}".${detail}`
+        );
+      }
+      if (approvedProposal) {
+        const detail = lastPrepareFailureReason ? ` Last error: ${lastPrepareFailureReason}` : "";
+        throw new Error(`Failed to publish approved proposal "${approvedProposal.id}".${detail}`);
+      }
       console.warn("[AUTOPILOT] Checked available candidates, but none produced a Short.");
     }
     writeEngineStatus({

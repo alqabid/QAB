@@ -34,7 +34,7 @@ const KNOWN_USER_ISSUES = [
       /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Sign in to confirm your age/i,
     category: "credentials",
     userActionRequired:
-      "YouTube rejected the session cookies. Export a fresh `cookies.txt` from Chrome and update the `YOUTUBE_COOKIES` secret in GitHub.",
+      "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
   },
   {
     pattern: /API_KEY_INVALID|GEMINI_API_KEY.*missing|PERMISSION_DENIED.*generativelanguage|Quota exceeded.*gemini/i,

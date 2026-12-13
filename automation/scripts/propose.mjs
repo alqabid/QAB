@@ -88,21 +88,21 @@ const youtubeUrlFlag = argv.find((a) => a.startsWith("--youtube-url="));
 const rankingTopicFlag = argv.find((a) => a.startsWith("--ranking-topic="));
 const cartoonConfigFlag = argv.find((a) => a.startsWith("--cartoon-config="));
 const targetStreamers = parseTargetStreamers(
-  streamerFlag ? streamerFlag.split("=")[1] : process.env.TARGET_STREAMER || ""
+  streamerFlag ? streamerFlag.slice("--streamer=".length) : process.env.TARGET_STREAMER || ""
 );
 const targetYoutubeUrl = (
-  youtubeUrlFlag ? youtubeUrlFlag.split("=")[1] : process.env.TARGET_YOUTUBE_URL || ""
+  youtubeUrlFlag ? youtubeUrlFlag.slice("--youtube-url=".length) : process.env.TARGET_YOUTUBE_URL || ""
 ).trim();
 const rankingTopic = (
-  rankingTopicFlag ? rankingTopicFlag.split("=")[1] : process.env.RANKING_TOPIC || ""
+  rankingTopicFlag ? rankingTopicFlag.slice("--ranking-topic=".length) : process.env.RANKING_TOPIC || ""
 ).trim();
 const preferredTopic = rankingTopic || (targetYoutubeUrl ? "" : "No Gaming");
 const incomingCartoonConfig = parseCartoonConfig(
-  cartoonConfigFlag ? cartoonConfigFlag.split("=").slice(1).join("=") : process.env.CARTOON_CONFIG || ""
+  cartoonConfigFlag ? cartoonConfigFlag.slice("--cartoon-config=".length) : process.env.CARTOON_CONFIG || ""
 );
 
 const requestedFormatRaw = (
-  formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
+  formatFlag ? formatFlag.slice("--format=".length) : process.env.AUTOPILOT_FORMAT || "auto"
 )
   .trim()
   .toLowerCase();
@@ -247,12 +247,12 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag, onSkip = null) {
       preferredTopic
     );
 
-    const minInterest = candidate?.isMovieOrLongForm ? 5 : 6;
+    const minInterest = candidate?.isMovieOrLongForm || candidate?.isCustomYouTubeUrl ? 4 : 6;
     if (!isDemo && curation.interestScore < minInterest) {
       console.warn(
         `[PROPOSE] Skipping low-energy clip "${candidate.title}" (interest=${curation.interestScore}/10, vibe=${curation.vibeCategory}).`
       );
-      recordSkip("SKIPPED_LOW_INTEREST");
+      recordSkip("SKIPPED_LOW_INTEREST", `Low interest score (${curation.interestScore}/10)`);
       return null;
     }
 
@@ -418,7 +418,10 @@ async function main() {
       ]);
       clipCandidates = clipScout.candidates;
       if (targetYoutubeUrl && explicitCount === 0 && clipCandidates.length > 0) {
-        targetCount = Math.max(1, Math.min(6, clipCandidates.length));
+        targetCount = Math.max(
+          1,
+          Math.min(6, Number(clipCandidates[0]?.requestedParts || clipCandidates.length) || 1)
+        );
       }
       if (targetStreamers.length > 0) {
         clipCandidates.sort((a, b) => {
@@ -794,6 +797,13 @@ async function main() {
         const v = unused[0] || null;
         if (v) {
           consumedClipIds.add(v.candidate.clipId);
+          if (targetYoutubeUrl && targetCount > 1) {
+            v.candidate = {
+              ...v.candidate,
+              partNumber: newProposals.length + 1,
+              totalParts: targetCount,
+            };
+          }
 
           // Splice a second exciting moment from the same streamer/stream if current windows < 22s (skip for cartoon remake)
           const primarySec = (v.curation?.highlightWindows || []).reduce(

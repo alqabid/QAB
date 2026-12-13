@@ -22,6 +22,8 @@ import {
   sanitizeYouTubeUploadMeta,
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
+import { buildSeenTracker, detectMusicOrFiller } from "../scripts/lib/curation.mjs";
+import { computeMovieSliceCandidateCount, hasUsableYtDlpMetadata } from "../scripts/scout.mjs";
 import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
@@ -657,4 +659,60 @@ test("Conflict marker cleaner resolves Run #228 engine-status conflicts and Self
   });
   assert.equal(syncHeal.healed, true);
   assert.equal(syncHeal.category, "git_repair");
+});
+
+test("Multi-part movie slicing avoids same-URL seen-tracker collision, allows dramatic low-speech scenes, and rejects incomplete yt-dlp stubs", () => {
+  const slice1 = {
+    clipId: "youtube:Qx2KForKF9k:slice0_100",
+    sourceUrl: "https://www.youtube.com/watch?v=Qx2KForKF9k",
+    videoId: "Qx2KForKF9k",
+    vodOffset: 100,
+    sectionStartSec: 100,
+    sectionEndSec: 152,
+    streamerName: "Zabardast Action",
+    title: "Veer (4K) Full Movie",
+  };
+  const slice2 = {
+    clipId: "youtube:Qx2KForKF9k:slice1_420",
+    sourceUrl: "https://www.youtube.com/watch?v=Qx2KForKF9k",
+    videoId: "Qx2KForKF9k",
+    vodOffset: 420,
+    sectionStartSec: 420,
+    sectionEndSec: 472,
+    streamerName: "Zabardast Action",
+    title: "Veer (4K) Full Movie",
+  };
+  const tracker = buildSeenTracker([], []);
+  tracker.add(slice1);
+  assert.equal(tracker.has(slice1), true);
+  assert.equal(tracker.has(slice2), false);
+
+  const fullA = { clipId: "yt:abc", sourceUrl: "https://youtu.be/dQw4w9WgXcQ", videoId: "dQw4w9WgXcQ", streamerName: "Test", title: "Full Clip A" };
+  const fullB = { clipId: "yt:abc2", sourceUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=xyz", videoId: "dQw4w9WgXcQ", streamerName: "Test", title: "Full Clip B" };
+  tracker.add(fullA);
+  assert.equal(tracker.has(fullB), true);
+
+  assert.equal(
+    detectMusicOrFiller(
+      { isMovieOrLongForm: true, title: "Veer (4K) Full Movie" },
+      { words: [{ text: "wait" }], rawCaptionCount: 10, musicTagCount: 8 },
+      45
+    ).ok,
+    true
+  );
+  assert.equal(
+    detectMusicOrFiller(
+      { isMovieOrLongForm: false, title: "Random Stream" },
+      { words: [{ text: "wait" }], rawCaptionCount: 10, musicTagCount: 8 },
+      45
+    ).ok,
+    false
+  );
+
+  assert.equal(hasUsableYtDlpMetadata({ id: "Qx2KForKF9k", duration: null, formats: [] }), false);
+  assert.equal(hasUsableYtDlpMetadata({ id: "Qx2KForKF9k", duration: 10198, formats: [{ format_id: "18" }] }), true);
+
+  assert.equal(computeMovieSliceCandidateCount(2, 1799), 4);
+  assert.equal(computeMovieSliceCandidateCount(3, 10198), 5);
+  assert.equal(computeMovieSliceCandidateCount(6, 10198), 8);
 });

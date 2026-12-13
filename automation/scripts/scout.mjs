@@ -641,9 +641,26 @@ export function recommendClipParts(durationSec = 0, title = "") {
   };
 }
 
+export function hasUsableYtDlpMetadata(meta) {
+  return Boolean(
+    meta &&
+      Number(meta.duration || 0) > 0 &&
+      Array.isArray(meta.formats) &&
+      meta.formats.length > 0
+  );
+}
+
+export function computeMovieSliceCandidateCount(effectiveCount = 1, durationSec = 0) {
+  const req = Math.max(1, Math.min(6, Math.round(Number(effectiveCount) || 1)));
+  if (Number(durationSec || 0) >= 180) {
+    return Math.min(8, req + 2);
+  }
+  return req;
+}
+
 function pickSmartYouTubeSlices(meta, desiredCount = 3) {
   const duration = Number(meta?.duration || 0);
-  const count = Math.max(1, Math.min(6, Math.round(Number(desiredCount) || 3)));
+  const count = Math.max(1, Math.min(8, Math.round(Number(desiredCount) || 3)));
   if (!duration || duration <= 72) {
     return [{ startSec: null, endSec: null, reason: "full video", heatmapScore: 0.78, peakSec: null }];
   }
@@ -697,8 +714,8 @@ function pickSmartYouTubeSlices(meta, desiredCount = 3) {
   }
 
   if (slices.length < count) {
-    const anchors = isMovieOrLongForm
-      ? [0.12, 0.28, 0.46, 0.64, 0.79, 0.88]
+    const anchors = isMovieOrLongForm || count > 6
+      ? [0.10, 0.21, 0.33, 0.45, 0.57, 0.69, 0.80, 0.89]
       : count <= 3
         ? [0.18, 0.48, 0.76]
         : [0.12, 0.28, 0.45, 0.62, 0.76, 0.88];
@@ -826,7 +843,7 @@ async function pickInnovativeYouTubeSlicesWithAI(
   desiredCount = 3
 ) {
   const duration = Number(meta?.duration || 0);
-  const count = Math.max(1, Math.min(6, Math.round(Number(desiredCount) || 3)));
+  const count = Math.max(1, Math.min(8, Math.round(Number(desiredCount) || 3)));
   const heuristic = pickSmartYouTubeSlices(meta, count);
   if (!duration || duration <= 72) return heuristic;
   if (timelineEntries.length === 0) return heuristic;
@@ -982,6 +999,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
   console.log(`[SCOUT] Inspecting custom YouTube link: ${cleanUrl}`);
   try {
     let meta = null;
+    let partialMeta = null;
     let lastInspectErr = null;
     for (const profile of getYtDlpClientProfiles(cleanUrl)) {
       try {
@@ -990,16 +1008,24 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
           [
             ...profile.args,
             "--dump-single-json",
-            "--ignore-no-formats-error",
             "--no-playlist",
             "--no-warnings",
             cleanUrl,
           ],
           { capture: true }
         );
-        meta = JSON.parse(String(stdout || "").replace(/^\uFEFF/, ""));
-        console.log(`[SCOUT] Inspected YouTube link via yt-dlp profile "${profile.label}".`);
-        break;
+        const parsed = JSON.parse(String(stdout || "").replace(/^\uFEFF/, ""));
+        if (hasUsableYtDlpMetadata(parsed)) {
+          meta = parsed;
+          console.log(`[SCOUT] Inspected YouTube link via yt-dlp profile "${profile.label}".`);
+          break;
+        }
+        if (!partialMeta && parsed?.id) {
+          partialMeta = parsed;
+        }
+        console.warn(
+          `[SCOUT] yt-dlp metadata profile "${profile.label}" returned incomplete metadata (duration=${parsed?.duration || 0}, formats=${parsed?.formats?.length || 0}); trying next profile...`
+        );
       } catch (err) {
         lastInspectErr = err;
         console.warn(
@@ -1007,11 +1033,40 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
         );
       }
     }
+    if (!meta && partialMeta) {
+      meta = partialMeta;
+      console.warn("[SCOUT] Falling back to partial yt-dlp metadata after all profiles failed full format probe.");
+    }
     if (!meta) {
       throw lastInspectErr || new Error("All yt-dlp profiles failed for YouTube URL.");
     }
     const videoId = meta.id || "";
-    const duration = Number(meta.duration || 0);
+    let duration = Number(meta.duration || 0);
+    if (!(duration > 0) && videoId) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 6000);
+        const htmlRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+          },
+          signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        if (htmlRes.ok) {
+          const html = await htmlRes.text();
+          const lenMatch = /"lengthSeconds"\s*:\s*"(\d+)"/.exec(html);
+          if (lenMatch) {
+            duration = Number(lenMatch[1]) || 0;
+            meta.duration = duration;
+          }
+        }
+      } catch {
+        // non-fatal duration probe failure
+      }
+    }
     const channelName = String(meta.channel || meta.uploader || "Creator").trim();
     const channelUrl = String(meta.channel_url || meta.uploader_url || "").trim();
     const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
@@ -1019,6 +1074,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
     const reqNum = Number(requestedCount || 0);
     const effectiveCount =
       reqNum >= 1 && reqNum <= 6 ? Math.round(reqNum) : rec.recommendedParts;
+    const candidateSliceCount = computeMovieSliceCandidateCount(effectiveCount, duration);
 
     const timeline =
       duration > 72
@@ -1028,7 +1084,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       meta,
       timeline,
       preferredTopic,
-      effectiveCount
+      candidateSliceCount
     );
     if (slices.length > 1 && rec.isMovieOrLongForm) {
       slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
@@ -1056,7 +1112,8 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       sourceChannelName: channelName,
       sourceChannelUrl: channelUrl,
       partNumber: idx + 1,
-      totalParts: slices.length,
+      requestedParts: effectiveCount,
+      totalParts: Math.min(effectiveCount, slices.length),
       isMovieOrLongForm: rec.isMovieOrLongForm,
       viewCount: meta.view_count || 0,
       durationSec:
@@ -1115,9 +1172,10 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
         const reqNum = Number(requestedCount || 0);
         const effectiveCount =
           reqNum >= 1 && reqNum <= 6 ? Math.round(reqNum) : rec.recommendedParts;
+        const candidateSliceCount = computeMovieSliceCandidateCount(effectiveCount, duration);
 
         if (duration > 72) {
-          let slices = pickSmartYouTubeSlices({ duration, title: oe.title || "" }, effectiveCount);
+          let slices = pickSmartYouTubeSlices({ duration, title: oe.title || "" }, candidateSliceCount);
           if (slices.length > 1 && rec.isMovieOrLongForm) {
             slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
           }
@@ -1140,7 +1198,8 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
             sourceChannelName: channelName,
             sourceChannelUrl: channelUrl,
             partNumber: idx + 1,
-            totalParts: slices.length,
+            requestedParts: effectiveCount,
+            totalParts: Math.min(effectiveCount, slices.length),
             isMovieOrLongForm: rec.isMovieOrLongForm,
             viewCount: 0,
             durationSec:

@@ -1711,9 +1711,13 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
                     ? `<a class="pill-btn pill-dark" href="${escapeHtml(
                         publishedUrl
                       )}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>`
-                    : `<button type="button" class="pill-btn pill-soft tracker-go-news-btn" data-dismiss-track="${escapeHtml(
-                        track?.id || ""
-                      )}">Back to News →</button>`
+                    : String(actionType || "").includes("news")
+                      ? `<button type="button" class="pill-btn pill-soft tracker-go-news-btn" data-dismiss-track="${escapeHtml(
+                          track?.id || ""
+                        )}">Back to News →</button>`
+                      : `<button type="button" class="pill-btn pill-soft tracker-next-btn" data-dismiss-track="${escapeHtml(
+                          track?.id || ""
+                        )}">Back to Create →</button>`
           }
           <button type="button" class="pill-btn pill-soft tracker-next-btn" data-dismiss-track="${escapeHtml(
             track?.id || ""
@@ -4432,7 +4436,8 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     const cartoonCfg = getCartoonConfigPayload();
     const cartoonTopic = getSelectedCartoonTopic();
     const styleMeta = CARTOON_STYLES.find((s) => s.id === cartoonCfg.style);
-    const clipCount = isLinkMode && state.cartoonClipCount === "3" ? "3" : "1";
+    const parsedCartoonCount = Math.max(1, Math.min(6, Math.round(Number(state.cartoonClipCount) || 1)));
+    const clipCount = isLinkMode ? String(parsedCartoonCount) : "1";
 
     try {
       const ok = await triggerWorkflow({
