@@ -356,7 +356,8 @@ async function scoutTwitchForStreamer(
 }
 
 function getYtDlpCommonArgs() {
-  const args = ["--js-runtimes", "node", "--remote-components", "ejs:github"];
+  const jsRuntimes = commandExists("deno") ? "deno,node" : "node";
+  const args = ["--js-runtimes", jsRuntimes, "--remote-components", "ejs:github"];
   if (!commandExists("ffmpeg") && ffmpegPath && ffmpegPath !== "ffmpeg") {
     args.push("--ffmpeg-location", ffmpegPath);
   }
@@ -370,20 +371,112 @@ function shouldSkipYouTubeCookies() {
   );
 }
 
+const YT_AUTH_COOKIE_RE = /\b(?:SAPISID|__Secure-3PSID|__Secure-1PSID|SID)\b/;
+
+export function normalizeNetscapeCookies(rawInput = "") {
+  let text = String(rawInput || "")
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .trim();
+
+  if (!text) {
+    return { text: "", entryCount: 0, hasYouTubeAuth: false };
+  }
+
+  // Decode base64-encoded Netscape or JSON cookie payloads cleanly
+  const looksPlainNetscape = text.includes("# Netscape") || text.includes("\t");
+  const looksJson = text.startsWith("[") || text.startsWith("{");
+  if (!looksPlainNetscape && !looksJson) {
+    try {
+      const decoded = Buffer.from(text, "base64")
+        .toString("utf8")
+        .replace(/^\uFEFF/, "")
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim();
+      if (decoded.includes("# Netscape") || decoded.includes("\t") || decoded.startsWith("[")) {
+        text = decoded;
+      }
+    } catch {
+      // keep raw text if not valid base64
+    }
+  }
+
+  // Convert Cookie-Editor / EditThisCookie JSON array export -> Netscape 7-column format
+  if (text.startsWith("[")) {
+    try {
+      const arr = JSON.parse(text);
+      if (Array.isArray(arr)) {
+        const netscapeRows = [];
+        for (const c of arr) {
+          if (!c || typeof c !== "object" || !c.domain || !c.name) continue;
+          const domain = String(c.domain).trim();
+          const includeSubdomains = domain.startsWith(".") ? "TRUE" : "FALSE";
+          const cookiePath = String(c.path || "/").trim() || "/";
+          const secure = c.secure ? "TRUE" : "FALSE";
+          const rawExp = Number(c.expirationDate ?? c.expires ?? 0);
+          const expiry = Number.isFinite(rawExp) && rawExp > 0 ? Math.floor(rawExp) : 0;
+          const name = String(c.name).replace(/[\t\r\n]/g, "");
+          const value = String(c.value ?? "").replace(/[\r\n]/g, "");
+          netscapeRows.push(
+            `${domain}\t${includeSubdomains}\t${cookiePath}\t${secure}\t${expiry}\t${name}\t${value}`
+          );
+        }
+        const body = netscapeRows.join("\n");
+        return {
+          text: `# Netscape HTTP Cookie File\n${body}\n`,
+          entryCount: netscapeRows.length,
+          hasYouTubeAuth: YT_AUTH_COOKIE_RE.test(body),
+        };
+      }
+    } catch {
+      // fall through to Netscape line sanitizer
+    }
+  }
+
+  const lines = text.split("\n").map((l) => l.trimEnd());
+  const dataLines = lines.filter((l) => l.trim() && !l.trim().startsWith("#"));
+  const hasHeader = /^#\s*(?:Netscape|HTTP)\s+Cookie\s+File/i.test(lines[0] || "");
+  const outText = hasHeader
+    ? `${lines.join("\n")}\n`
+    : `# Netscape HTTP Cookie File\n${lines.join("\n")}\n`;
+
+  return {
+    text: outText,
+    entryCount: dataLines.length,
+    hasYouTubeAuth: YT_AUTH_COOKIE_RE.test(dataLines.join("\n")),
+  };
+}
+
+let loggedCookieFileOnce = false;
+function ensureNormalizedYouTubeCookieFile(cookiesContent) {
+  const norm = normalizeNetscapeCookies(cookiesContent);
+  if (!norm.text || norm.entryCount === 0) return "";
+  const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
+  fs.writeFileSync(cookieFile, norm.text, "utf8");
+  if (!loggedCookieFileOnce) {
+    loggedCookieFileOnce = true;
+    console.log(
+      `[SCOUT] Loaded YOUTUBE_COOKIES (${norm.entryCount} entries, ytAuth=${norm.hasYouTubeAuth ? "yes" : "no"}).`
+    );
+  }
+  return cookieFile;
+}
+
 function getYtDlpBaseArgs(targetUrl = "") {
   const args = getYtDlpCommonArgs();
   const cookiesContent = shouldSkipYouTubeCookies() ? "" : process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
-    const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
-    if (!fs.existsSync(cookieFile)) {
-      fs.writeFileSync(cookieFile, cookiesContent, "utf8");
+    const cookieFile = ensureNormalizedYouTubeCookieFile(cookiesContent);
+    if (cookieFile) {
+      args.push("--cookies", cookieFile);
     }
-    args.push("--cookies", cookieFile);
   }
   return args;
 }
 
-function getYtDlpClientProfiles(targetUrl = "") {
+export function getYtDlpClientProfiles(targetUrl = "") {
   const isYt = /youtube\.com|youtu\.be/i.test(String(targetUrl || ""));
   if (!isYt) {
     return [{ label: "default", args: getYtDlpBaseArgs(targetUrl) }];
@@ -392,23 +485,27 @@ function getYtDlpClientProfiles(targetUrl = "") {
   const common = getYtDlpCommonArgs();
   const profiles = [];
   const cookiesContent = shouldSkipYouTubeCookies() ? "" : process.env.YOUTUBE_COOKIES?.trim();
-  if (cookiesContent) {
-    const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
-    if (!fs.existsSync(cookieFile)) {
-      fs.writeFileSync(cookieFile, cookiesContent, "utf8");
-    }
-    // Use cookies with yt-dlp's native 2026 default client chain (full 1080p60 formats)
+  const cookieFile = cookiesContent ? ensureNormalizedYouTubeCookieFile(cookiesContent) : "";
+  if (cookieFile) {
+    profiles.push({
+      label: "cookies+web",
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=web"],
+    });
     profiles.push({
       label: "cookies+default",
       args: [...common, "--cookies", cookieFile],
     });
     profiles.push({
+      label: "cookies+tv",
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=tv"],
+    });
+    profiles.push({
       label: "cookies+mweb",
-      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=mweb,web_embedded"],
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=mweb"],
     });
   }
 
-  // Cookieless native 2026 default bypasses stale/expired cookies while keeping full HD streams
+  // Cookieless fallbacks when running on unflagged IPs or when cookies aren't needed
   profiles.push({
     label: "default-cookieless",
     args: [...common],
@@ -420,10 +517,6 @@ function getYtDlpClientProfiles(targetUrl = "") {
   profiles.push({
     label: "android_vr-fallback",
     args: [...common, "--extractor-args", "youtube:player_client=android_vr,mweb"],
-  });
-  profiles.push({
-    label: "tv_simply-fallback",
-    args: [...common, "--extractor-args", "youtube:player_client=tv_simply"],
   });
   return profiles;
 }
@@ -1266,6 +1359,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
   try {
     let meta = null;
     let partialMeta = null;
+    let primaryInspectErr = null;
     let lastInspectErr = null;
     for (const profile of getYtDlpClientProfiles(cleanUrl)) {
       try {
@@ -1293,6 +1387,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
           `[SCOUT] yt-dlp metadata profile "${profile.label}" returned incomplete metadata (duration=${parsed?.duration || 0}, formats=${parsed?.formats?.length || 0}); trying next profile...`
         );
       } catch (err) {
+        if (!primaryInspectErr) primaryInspectErr = err;
         lastInspectErr = err;
         console.warn(
           `[SCOUT] yt-dlp metadata profile "${profile.label}" failed (${err.message}); trying next profile...`
@@ -1304,7 +1399,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       console.warn("[SCOUT] Falling back to partial yt-dlp metadata after all profiles failed full format probe.");
     }
     if (!meta) {
-      throw lastInspectErr || new Error("All yt-dlp profiles failed for YouTube URL.");
+      throw primaryInspectErr || lastInspectErr || new Error("All yt-dlp profiles failed for YouTube URL.");
     }
     const videoId = meta.id || "";
     let duration = Number(meta.duration || 0);

@@ -28,7 +28,9 @@ import {
   buildYouTubeUrlError,
   computeMovieSliceCandidateCount,
   extractSliceSubtitleCues,
+  getYtDlpClientProfiles,
   hasUsableYtDlpMetadata,
+  normalizeNetscapeCookies,
   pickBestSubtitleLang,
 } from "../scripts/scout.mjs";
 import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
@@ -769,4 +771,44 @@ test("Multi-language watch-first subtitle selector & slice cue builder handle En
   assert.equal(transcript.words[0].text, "Speak");
   assert.equal(transcript.words[1].text, "up!");
   assert.ok(transcript.words[0].startMs >= 2000 && transcript.words[1].endMs <= 6200);
+});
+
+test("Cookie normalizer converts JSON/base64/CRLF cookies to Netscape and profiles include authenticated clients", () => {
+  const crlfRaw = "\uFEFF.youtube.com\tTRUE\t/\tTRUE\t1893456000\tSAPISID\tdummy\r\n";
+  const norm1 = normalizeNetscapeCookies(crlfRaw);
+  assert.match(norm1.text, /^# Netscape HTTP Cookie File\n\.youtube\.com\tTRUE\t\/\tTRUE\t1893456000\tSAPISID\tdummy\n$/);
+  assert.equal(norm1.entryCount, 1);
+  assert.equal(norm1.hasYouTubeAuth, true);
+
+  const jsonCookies = JSON.stringify([
+    { domain: ".youtube.com", path: "/", secure: true, expirationDate: 1893456000.5, name: "__Secure-3PSID", value: "tok123" },
+    { domain: ".youtube.com", path: "/", secure: false, expirationDate: 1893456000, name: "PREF", value: "tz=UTC" },
+  ]);
+  const norm2 = normalizeNetscapeCookies(jsonCookies);
+  assert.equal(norm2.entryCount, 2);
+  assert.equal(norm2.hasYouTubeAuth, true);
+  assert.match(norm2.text, /\.youtube\.com\tTRUE\t\/\tTRUE\t1893456000\t__Secure-3PSID\ttok123/);
+
+  const b64 = Buffer.from(norm1.text, "utf8").toString("base64");
+  const norm3 = normalizeNetscapeCookies(b64);
+  assert.equal(norm3.entryCount, 1);
+  assert.equal(norm3.hasYouTubeAuth, true);
+
+  const prevCookies = process.env.YOUTUBE_COOKIES;
+  const prevIgnore = process.env.QAB_IGNORE_YT_COOKIES;
+  const cookiePath = path.join(AUTOMATION_ROOT, ".yt-cookies.txt");
+  try {
+    process.env.YOUTUBE_COOKIES = norm1.text;
+    delete process.env.QAB_IGNORE_YT_COOKIES;
+    const profiles = getYtDlpClientProfiles("https://www.youtube.com/watch?v=-5VYaTepAQA");
+    const labels = profiles.map((p) => p.label);
+    assert.deepEqual(labels.slice(0, 4), ["cookies+web", "cookies+default", "cookies+tv", "cookies+mweb"]);
+    assert.equal(labels.includes("tv_simply-fallback"), false);
+  } finally {
+    if (prevCookies === undefined) delete process.env.YOUTUBE_COOKIES;
+    else process.env.YOUTUBE_COOKIES = prevCookies;
+    if (prevIgnore === undefined) delete process.env.QAB_IGNORE_YT_COOKIES;
+    else process.env.QAB_IGNORE_YT_COOKIES = prevIgnore;
+    if (fs.existsSync(cookiePath)) fs.unlinkSync(cookiePath);
+  }
 });

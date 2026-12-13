@@ -26,6 +26,7 @@
     "propose": "node scripts/propose.mjs",
     "propose:demo": "node scripts/propose.mjs --demo",
     "auth:youtube": "node scripts/auth-youtube.mjs",
+    "cookies:export": "node scripts/export-cookies.mjs",
     "upload:check": "node scripts/upload-youtube.mjs --check-auth",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit"

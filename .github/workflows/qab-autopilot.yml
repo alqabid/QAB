@@ -181,6 +181,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Setup Deno (yt-dlp JS challenge runtime)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Install Linux build & headless Chromium dependencies
         run: |
           sudo apt-get update
