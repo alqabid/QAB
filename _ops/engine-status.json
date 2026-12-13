@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "publish-news",
+  "state": "needs_user_action",
+  "action": "autopilot-news",
   "proposalId": "",
-  "runNumber": 189,
-  "runId": 47988936021,
-  "attempt": 0,
+  "runNumber": 221,
+  "runId": 49113688636,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "skipped_no_video",
-  "errorSummary": "",
-  "diagnosis": "No verified current video footage found for \"Jane Street Invests an Additional $3 Billion in CoreWeave\". Paste a YouTube clip URL or pick another story with live video coverage.",
+  "category": "credentials",
+  "errorSummary": "error: undefined,",
+  "diagnosis": "error: undefined,",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "YouTube OAuth token is expired or revoked. Re-run `npm run auth:youtube` locally and update the `YOUTUBE_TOKEN_JSON` secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-08T16:00:11.354Z"
+  "updatedAt": "2026-12-13T13:19:11.944Z"
 }
