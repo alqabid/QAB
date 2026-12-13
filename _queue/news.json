@@ -1,6 +1,84 @@
 {
-  "updatedAt": "2026-12-13T13:04:01.114Z",
+  "updatedAt": "2026-12-13T13:04:06.979Z",
   "stories": [
+    {
+      "id": "wn_dff57d486f",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Anthony Joshua heath update issued after fractured jaw fear",
+      "hookHeadline": "ANTHONY JOSHUA HEATH UPDATE ISSUED AFTER FRACTURED JAW F",
+      "viralTitle": "Anthony Joshua heath update issued after fractured jaw fear #shorts",
+      "summary": "Anthony Joshua heath update issued after fractured jaw fear",
+      "sourceName": "AOL.co.uk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbnpuRVJpYjYxRXdWTFk2WExFX3AwX3FRdE1uaWw2Z2JvVm5JSURiSW1uR25YaXdOYnhUZXpiTS12V1p2U2dsWFJfZHpWcGRKRGhqMDVfLUktcWVOa21Ncmx2enJ4dzIzdlZfckt5OExsSHlZdGRuODE4WkI0RkpjVGxKVTVMQ1dlZzYw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 12:38:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#FuryJoshua",
+      "createdAt": "2026-12-13T13:04:01.581Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Anthony Joshua",
+          "role": "British boxer (born 1989)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#AnthonyJoshua",
+        "#Anthony",
+        "#Joshua",
+        "#fyp"
+      ],
+      "youtubeDescription": "Anthony Joshua heath update issued after fractured jaw fear\n\nAnthony Joshua heath update issued after fractured jaw fear\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #AnthonyJoshua #Anthony #Joshua #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Anthony Joshua heath update issued after fractured jaw fear.",
+          "speakerName": "Anthony Joshua",
+          "speakerRole": "British boxer (born 1989)",
+          "subjects": [
+            {
+              "name": "Anthony Joshua",
+              "role": "British boxer (born 1989)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "AnthonyJoshua",
+        "Anthony",
+        "Joshua",
+        "fyp"
+      ],
+      "updatedAt": "2026-12-13T13:04:06.491Z"
+    },
     {
       "id": "wn_121c5a8985",
       "category": "politics",
@@ -44,68 +122,6 @@
           "speakerName": "",
           "speakerRole": "The Guardian",
           "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_dff57d486f",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Anthony Joshua heath update issued after fractured jaw fear",
-      "hookHeadline": "ANTHONY JOSHUA HEATH UPDATE ISSUED AFTER FRACTURED JAW F",
-      "viralTitle": "Anthony Joshua heath update issued after fractured jaw fear #shorts",
-      "summary": "Anthony Joshua heath update issued after fractured jaw fear",
-      "sourceName": "AOL.co.uk",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbnpuRVJpYjYxRXdWTFk2WExFX3AwX3FRdE1uaWw2Z2JvVm5JSURiSW1uR25YaXdOYnhUZXpiTS12V1p2U2dsWFJfZHpWcGRKRGhqMDVfLUktcWVOa21Ncmx2enJ4dzIzdlZfckt5OExsSHlZdGRuODE4WkI0RkpjVGxKVTVMQ1dlZzYw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 12:38:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#FuryJoshua",
-      "createdAt": "2026-12-13T13:04:01.581Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Anthony Joshua",
-          "role": "British boxer (born 1989)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#AnthonyJoshua",
-        "#Anthony",
-        "#Joshua",
-        "#fyp"
-      ],
-      "youtubeDescription": "Anthony Joshua heath update issued after fractured jaw fear\n\nReported via AOL.co.uk.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #AnthonyJoshua #Anthony #Joshua #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Anthony Joshua heath update issued after fractured jaw fear.",
-          "speakerName": "Anthony Joshua",
-          "speakerRole": "British boxer (born 1989)",
-          "subjects": [
-            {
-              "name": "Anthony Joshua",
-              "role": "British boxer (born 1989)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Anthony_Joshua_Press_Conference_%28cropped%29.jpg/330px-Anthony_Joshua_Press_Conference_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
           "transition": "none",
           "sfx": "boom"
         }
