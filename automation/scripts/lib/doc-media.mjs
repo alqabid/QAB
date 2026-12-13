@@ -1,11 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ffmpegPath, runCommand } from "./env.mjs";
+import { ffmpegPath, probeMedia, runCommand } from "./env.mjs";
 
 const UA = "QABDocumentaryEngine/1.0 (https://qab-studio-sage.vercel.app)";
 
 const MUSICIAN_RE =
   /\b(singer|rapper|musician|songwriter|record producer|music producer|disc jockey|dj|vocalist|composer|recording artist|afrobeats artist|pop star|hip hop artist)\b/i;
+
+const LEADING_PREFIX_RE =
+  /^(?:the\s+)?(?:complete\s+|full\s+|secret\s+|true\s+|untold\s+)?(?:history|story|tale|biography|chronicle|rise|fall|rise\s+and\s+fall|evolution|origins|truth)\s+(?:of|about|behind)\s+/i;
+
+const GENERIC_CLICHE_RE =
+  /^(?:the\s+)?(?:untold\s+story|story)\s+of\b/i;
 
 const QUERY_STOPWORDS = new Set([
   "The",
@@ -35,7 +41,7 @@ const QUERY_STOPWORDS = new Set([
   "Early",
   "Full",
   "Story",
-  "Inside",
+  "History",
   "Rise",
   "Fall",
   "Born",
@@ -68,6 +74,114 @@ const QUERY_STOPWORDS = new Set([
 ]);
 
 /**
+ * Strips redundant framing prefixes like "History of" cleanly to uncover the real subject.
+ */
+export function extractCoreSubject(rawInput = "") {
+  let clean = String(rawInput || "").replace(/\s+/g, " ").trim();
+  for (let i = 0; i < 3; i++) {
+    const stripped = clean.replace(LEADING_PREFIX_RE, "").trim();
+    if (!stripped || stripped === clean) break;
+    clean = stripped;
+  }
+  return clean.replace(/^the\s+(?=[A-Z0-9])/i, (m) => (clean.split(/\s+/).length >= 3 ? "" : m)).trim() || String(rawInput || "").trim();
+}
+
+/**
+ * Generates sharp, natural editorial YouTube titles & clean hook words tailored to user intent
+ * (never outputting "Untold Story of History of ...").
+ */
+export function craftSmartDocumentaryPackaging({
+  topic = "",
+  canonicalTitle = "",
+  subjectType = "topic",
+  research = {},
+  tone = "investigative",
+} = {}) {
+  const rawTopic = String(topic || "").trim();
+  const rawCanonical = String(canonicalTitle || "").trim();
+  const baseSubject = extractCoreSubject(rawCanonical || rawTopic) || extractCoreSubject(rawTopic) || "This Subject";
+  const isMusician = detectMusicianSubject(research, `${rawTopic} ${baseSubject}`);
+
+  let intent = "general";
+  if (/\bhistory\b|\bevolution\b|\borigin/i.test(rawTopic)) intent = "history";
+  else if (/\brise\b|\bfall\b/i.test(rawTopic)) intent = "chronicle";
+  else if (isMusician) intent = "musician";
+  else if (subjectType === "person") intent = "person";
+  else if (tone === "tech-empire") intent = "tech";
+
+  const hashSeed = `${rawTopic}:${baseSubject}`;
+  let h = 0;
+  for (let i = 0; i < hashSeed.length; i++) h = (h * 31 + hashSeed.charCodeAt(i)) >>> 0;
+
+  const templates = {
+    history: [
+      `How ${baseSubject} Changed Everything`,
+      `${baseSubject}: How It Actually Started`,
+      `Why ${baseSubject} Was Never Supposed to Work`,
+      `Inside the Creation of ${baseSubject}`,
+    ],
+    chronicle: [
+      `How ${baseSubject} Took Over — And What Happened Next`,
+      `${baseSubject}: The Turning Points Nobody Expected`,
+      `Inside the Era That Defined ${baseSubject}`,
+    ],
+    musician: [
+      `How ${baseSubject} Changed the Sound Forever`,
+      `${baseSubject}: From Zero to Sold-Out Stadiums`,
+      `Inside ${baseSubject}'s Global Takeover`,
+    ],
+    person: [
+      `How ${baseSubject} Built an Empire Nobody Believed In`,
+      `${baseSubject}: The Decisions That Changed Everything`,
+      `Inside the Mind of ${baseSubject}`,
+    ],
+    tech: [
+      `How ${baseSubject} Disrupted an Entire Industry`,
+      `${baseSubject}: Code, Ambition & Global Scale`,
+      `Why ${baseSubject} Beat Every Competitor`,
+    ],
+    general: [
+      `How ${baseSubject} Reshaped the Modern World`,
+      `Why ${baseSubject} Still Matters More Than Ever`,
+      `${baseSubject}: What Actually Happened`,
+    ],
+  };
+
+  const choices = templates[intent] || templates.general;
+  const youtubeTitle = choices[h % choices.length];
+
+  const subjectTokens = baseSubject
+    .replace(/[^A-Za-z0-9\s-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length >= 2);
+  const displayWord =
+    subjectTokens.length >= 2 && (subjectTokens[0].length + subjectTokens[1].length) <= 13
+      ? `${subjectTokens[0]} ${subjectTokens[1]}`.toLowerCase()
+      : (subjectTokens[0] || "story").toLowerCase();
+
+  return {
+    coreSubject: baseSubject,
+    youtubeTitle,
+    displayWord,
+    thumbHeadline: baseSubject.slice(0, 32),
+  };
+}
+
+/**
+ * Ensures any LLM-supplied documentary title avoids repetitive clichés or duplicated "History of" phrasing.
+ */
+export function sanitizeDocumentaryTitle(rawTitle = "", opts = {}) {
+  const clean = String(rawTitle || "").replace(/#shorts/gi, "").replace(/\s+/g, " ").trim();
+  const crafted = craftSmartDocumentaryPackaging(opts);
+  if (!clean || clean.length < 10) return crafted.youtubeTitle;
+  if (GENERIC_CLICHE_RE.test(clean) || /\bhistory of\s+(?:the\s+)?history of\b/i.test(clean) || /untold story of.*history of/i.test(clean)) {
+    return crafted.youtubeTitle;
+  }
+  return clean.slice(0, 72);
+}
+
+/**
  * Returns true if the documentary subject is primarily a musician, singer, rapper, or producer.
  */
 export function detectMusicianSubject(research = {}, topic = "") {
@@ -83,19 +197,80 @@ export function detectMusicianSubject(research = {}, topic = "") {
 }
 
 /**
+ * Reads image pixel dimensions natively from PNG, JPEG, or WebP headers without spawning external tools.
+ */
+export function readImageDimensions(filePath) {
+  try {
+    if (!filePath || !fs.existsSync(filePath)) return null;
+    const buf = fs.readFileSync(filePath);
+    if (buf.length < 24) return null;
+
+    // PNG signature + IHDR chunk
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      const width = buf.readUInt32BE(16);
+      const height = buf.readUInt32BE(20);
+      if (width > 0 && height > 0) return { width, height, aspectRatio: Number((width / height).toFixed(3)) };
+    }
+
+    // JPEG SOF0..SOF3 scan
+    if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) {
+          i++;
+          continue;
+        }
+        const marker = buf[i + 1];
+        if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+          i += 2;
+          continue;
+        }
+        const segLen = buf.readUInt16BE(i + 2);
+        if ((marker >= 0xc0 && marker <= 0xc3) || (marker >= 0xc5 && marker <= 0xc7)) {
+          const height = buf.readUInt16BE(i + 5);
+          const width = buf.readUInt16BE(i + 7);
+          if (width > 0 && height > 0) return { width, height, aspectRatio: Number((width / height).toFixed(3)) };
+        }
+        if (segLen < 2) break;
+        i += 2 + segLen;
+      }
+    }
+
+    // WebP RIFF container
+    if (buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP" && buf.length >= 30) {
+      const chunk = buf.toString("ascii", 12, 16);
+      if (chunk === "VP8 " && buf.length >= 30) {
+        const width = buf.readUInt16LE(26) & 0x3fff;
+        const height = buf.readUInt16LE(28) & 0x3fff;
+        if (width > 0 && height > 0) return { width, height, aspectRatio: Number((width / height).toFixed(3)) };
+      } else if (chunk === "VP8L" && buf.length >= 25) {
+        const b = buf.readUInt32LE(21);
+        const width = (b & 0x3fff) + 1;
+        const height = ((b >> 14) & 0x3fff) + 1;
+        if (width > 0 && height > 0) return { width, height, aspectRatio: Number((width / height).toFixed(3)) };
+      } else if (chunk === "VP8X" && buf.length >= 30) {
+        const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+        if (width > 0 && height > 0) return { width, height, aspectRatio: Number((width / height).toFixed(3)) };
+      }
+    }
+  } catch {}
+  return null;
+}
+
+/**
  * Extracts entity/location/event-specific visual search queries from a beat's spoken narration
  * so visuals match what is actually mentioned in that beat.
  */
 export function extractBeatVisualQueries(beat = {}, canonicalTitle = "", research = {}) {
   const narration = String(beat?.narration || "").trim();
   const title = String(beat?.onScreenTitle || "").trim();
-  const subject = String(canonicalTitle || research?.canonicalTitle || "").trim();
+  const subject = extractCoreSubject(canonicalTitle || research?.canonicalTitle || "");
   const subjectWords = new Set(subject.toLowerCase().split(/\s+/).filter(Boolean));
 
   const entities = [];
   const seen = new Set();
 
-  // Multi-word and single capitalized phrases (excluding sentence-initial stopwords)
   const capRe = /\b([A-Z][A-Za-z0-9'’.-]+(?:\s+(?:of|the|for|and|in|at|de|la)?\s*[A-Z][A-Za-z0-9'’.-]+){0,3})\b/g;
   const textPool = `${title}. ${narration}`;
   for (const m of textPool.matchAll(capRe)) {
@@ -128,10 +303,136 @@ export function extractBeatVisualQueries(beat = {}, canonicalTitle = "", researc
 }
 
 /**
- * Downloads a verified editorial image for an entity or place mentioned in a narration beat
- * via Wikipedia REST Summary / OpenSearch (zero API keys).
+ * Queries Wikimedia Commons API for real CC/Public-Domain archival videos (.webm / .mp4)
+ * as a zero-key, bot-wall-free video source alongside YouTube and Dailymotion.
  */
-export async function fetchBeatEntityImage(query, outPath) {
+export async function searchWikimediaVideos(query, limit = 4) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const url =
+      `https://commons.wikimedia.org/w/api.php?action=query&generator=search` +
+      `&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${cleanQ} filetype:video`)}` +
+      `&gsrlimit=${Math.min(10, Math.max(2, limit * 2))}&prop=imageinfo&iiprop=url|mime|size|extmetadata&format=json`;
+    const res = await fetch(url, {
+      headers: { "User-Agent": UA, Accept: "application/json" },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const pages = Object.values(data?.query?.pages || {});
+    const out = [];
+    for (const p of pages) {
+      const ii = p?.imageinfo?.[0];
+      if (!ii?.url || !/^https?:\/\//i.test(ii.url)) continue;
+      const mime = String(ii.mime || "").toLowerCase();
+      if (!mime.startsWith("video/") && !/\.(webm|mp4|ogv)(\?|$)/i.test(ii.url)) continue;
+      if (Number(ii.size || 0) > 75_000_000) continue; // skip huge multi-GB raw dumps
+      const author = String(ii.extmetadata?.Artist?.value || "")
+        .replace(/<[^>]+>/g, "")
+        .trim()
+        .slice(0, 42);
+      out.push({
+        url: ii.url,
+        width: Number(ii.width || 0),
+        height: Number(ii.height || 0),
+        title: String(p.title || "").replace(/^File:/i, "").slice(0, 80),
+        credit: author ? `Wikimedia Commons · ${author}` : "Wikimedia Commons",
+      });
+      if (out.length >= limit) break;
+    }
+    return out;
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Generates an original 16:9 cinema B-roll video clip using free Hugging Face router video models
+ * (Wan2.1 / LTX-Video / CogVideoX) when HF_TOKEN is configured, normalized to 1920x1080 H.264 MP4.
+ */
+export async function generateFreeAiVideo({ prompt, outMp4Path, hfToken = process.env.HF_TOKEN } = {}) {
+  const token = String(hfToken || "").trim();
+  const cleanPrompt = String(prompt || "").trim();
+  if (!token || !cleanPrompt || !outMp4Path) return null;
+
+  const models = [
+    "Lightricks/LTX-Video",
+    "Wan-AI/Wan2.1-T2V-14B",
+    "THUDM/CogVideoX-5b",
+  ];
+  const fullPrompt = `${cleanPrompt}, 35mm documentary film cinematography, natural realistic motion, moody ambient lighting, shallow depth of field, zero text, no watermarks`;
+
+  for (const model of models) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 45_000);
+    try {
+      const res = await fetch(`https://router.huggingface.co/hf-inference/models/${model}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          inputs: fullPrompt,
+          parameters: { num_frames: 49, width: 768, height: 432 },
+        }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const ctype = String(res.headers.get("content-type") || "").toLowerCase();
+      if (ctype.includes("json") || ctype.includes("text")) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 40_000) continue;
+
+      const rawPath = `${outMp4Path}.raw.mp4`;
+      fs.mkdirSync(path.dirname(outMp4Path), { recursive: true });
+      fs.writeFileSync(rawPath, buf);
+
+      await runCommand(ffmpegPath, [
+        "-y",
+        "-i",
+        rawPath,
+        "-vf",
+        "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "21",
+        "-pix_fmt",
+        "yuv420p",
+        "-an",
+        outMp4Path,
+      ]);
+      if (fs.existsSync(rawPath)) fs.unlinkSync(rawPath);
+      if (fs.existsSync(outMp4Path) && fs.statSync(outMp4Path).size > 25_000) {
+        const probe = await probeMedia(outMp4Path).catch(() => null);
+        return {
+          path: outMp4Path,
+          model,
+          durationSec: probe?.durationSec || 3,
+          credit: `AI Cinema (${model.split("/")[0]})`,
+        };
+      }
+    } catch {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+/**
+ * Downloads a verified editorial image for an entity or place mentioned in a narration beat
+ * via Wikipedia REST Summary + Wikimedia Commons Search (preferring landscape photos for 16:9).
+ */
+export async function fetchBeatEntityImage(query, outPath, { preferLandscape = true } = {}) {
   const cleanQ = String(query || "").trim();
   if (!cleanQ) return null;
 
@@ -152,7 +453,32 @@ export async function fetchBeatEntityImage(query, outPath) {
     }
   };
 
+  const candidates = [];
+
   try {
+    // 1. Wikimedia Commons bitmap search (returns exact pixel width/height)
+    const commonsUrl =
+      `https://commons.wikimedia.org/w/api.php?action=query&generator=search` +
+      `&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${cleanQ} filetype:bitmap`)}` +
+      `&gsrlimit=6&prop=imageinfo&iiprop=url|mime|dimensions&format=json`;
+    const cRes = await fetchJson(commonsUrl);
+    for (const p of Object.values(cRes?.query?.pages || {})) {
+      const ii = p?.imageinfo?.[0];
+      const w = Number(ii?.width || 0);
+      const h = Number(ii?.height || 0);
+      if (!ii?.url || !w || !h || w < 640 || h < 420) continue;
+      const mime = String(ii.mime || "").toLowerCase();
+      if (!mime.startsWith("image/") || mime.includes("svg") || /\.svg(\?|$)/i.test(ii.url)) continue;
+      const ar = w / h;
+      const score = (ar >= 1.25 && preferLandscape ? 100 : 10) + Math.min(w, 2400) / 100;
+      candidates.push({
+        url: ii.url,
+        credit: String(p.title || cleanQ).replace(/^File:/i, "").slice(0, 48),
+        score,
+      });
+    }
+
+    // 2. Wikipedia article lead image fallback
     const searchUrl =
       `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(cleanQ)}` +
       `&limit=3&namespace=0&format=json`;
@@ -164,13 +490,23 @@ export async function fetchBeatEntityImage(query, outPath) {
         String(pageTitle).replace(/\s+/g, "_")
       )}`;
       const summary = await fetchJson(summaryUrl);
-      const imgUrl = summary?.originalimage?.source || summary?.thumbnail?.source || "";
+      const orig = summary?.originalimage || summary?.thumbnail;
+      const imgUrl = orig?.source || "";
       if (!imgUrl || !/^https?:\/\//i.test(imgUrl) || /\.svg(\?|$)/i.test(imgUrl)) continue;
+      const w = Number(orig?.width || 800);
+      const h = Number(orig?.height || 600);
+      const ar = w / Math.max(1, h);
+      const score = (ar >= 1.25 && preferLandscape ? 90 : 15) + Math.min(w, 2000) / 100;
+      candidates.push({ url: imgUrl, credit: String(pageTitle), score });
+    }
 
+    candidates.sort((a, b) => b.score - a.score);
+
+    for (const cand of candidates.slice(0, 4)) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 9000);
       try {
-        const imgRes = await fetch(imgUrl, {
+        const imgRes = await fetch(cand.url, {
           headers: { "User-Agent": UA, Accept: "image/*" },
           signal: ctrl.signal,
         });
@@ -181,7 +517,14 @@ export async function fetchBeatEntityImage(query, outPath) {
         if (buf.length < 14_000) continue;
         fs.mkdirSync(path.dirname(outPath), { recursive: true });
         fs.writeFileSync(outPath, buf);
-        return { path: outPath, credit: `Archive · ${pageTitle}` };
+        const dims = readImageDimensions(outPath) || { width: 1280, height: 720, aspectRatio: 1.778 };
+        return {
+          path: outPath,
+          credit: cand.credit,
+          width: dims.width,
+          height: dims.height,
+          aspectRatio: dims.aspectRatio,
+        };
       } catch {
         continue;
       } finally {
@@ -264,10 +607,8 @@ export async function fetchArtistMusicSnippets({
 
   const usedTrackIds = new Set();
 
-  // First pair tracks explicitly mentioned by name in beat narration, then fill top tracks
-  const orderedTracks = [...tracks];
   for (let pass = 0; pass < 2 && results.length < maxSnippets; pass++) {
-    for (const track of orderedTracks) {
+    for (const track of tracks) {
       if (results.length >= maxSnippets) break;
       const trackId = String(track.trackId || track.trackName);
       if (usedTrackIds.has(trackId)) continue;

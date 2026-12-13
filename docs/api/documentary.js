@@ -129,8 +129,21 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
   return null;
 }
 
-function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir" }) {
-  const titleSubject = research.canonicalTitle || research.topic;
+const LEADING_PREFIX_RE =
+  /^(?:the\s+)?(?:complete\s+|full\s+|secret\s+|true\s+|untold\s+)?(?:history|story|tale|biography|chronicle|rise|fall|rise\s+and\s+fall|evolution|origins|truth)\s+(?:of|about|behind)\s+/i;
+
+function extractCoreSubjectApi(rawInput = "") {
+  let clean = String(rawInput || "").replace(/\s+/g, " ").trim();
+  for (let i = 0; i < 3; i++) {
+    const stripped = clean.replace(LEADING_PREFIX_RE, "").trim();
+    if (!stripped || stripped === clean) break;
+    clean = stripped;
+  }
+  return clean.replace(/^the\s+(?=[A-Z0-9])/i, (m) => (clean.split(/\s+/).length >= 3 ? "" : m)).trim() || String(rawInput || "").trim();
+}
+
+function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir" }) {
+  const titleSubject = extractCoreSubjectApi(research.canonicalTitle || research.topic || topic);
   const paragraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
@@ -147,19 +160,18 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
   const accentColor = accentMap[tone] || "#EF4444";
 
   const chapterTemplates = [
-    { title: "The Hook & Enigma", eraLabel: "PROLOGUE", layout: "cinematic-video" },
-    { title: "Origins & Early Foundation", eraLabel: research.bioFacts?.born || research.bioFacts?.founded || "ORIGINS", layout: "paper-dossier" },
-    { title: "The Breakthrough Moment", eraLabel: "TURNING POINT", layout: "timeline-arc" },
-    { title: "Influence, Scale & Digital Reach", eraLabel: "PUBLIC FOOTPRINT", layout: research.verifiedSocials?.length ? "social-spotlight" : "stat-impact" },
-    { title: "Turning Points & Defining Chapters", eraLabel: "IMPACT", layout: "cinematic-video" },
-    { title: "Where Everything Stands Today", eraLabel: "PRESENT DAY", layout: "stat-impact" },
+    { title: "The Catalyst", eraLabel: "PROLOGUE", layout: "narrative-flow" },
+    { title: "How It Started", eraLabel: research.bioFacts?.born || research.bioFacts?.founded || "ORIGINS", layout: "cinema-broll" },
+    { title: "The Breakthrough", eraLabel: "TURNING POINT", layout: "impact-word" },
+    { title: "Global Impact", eraLabel: "SCALE", layout: "narrative-flow" },
+    { title: "Defining Moments", eraLabel: "SHIFT", layout: "cinema-broll" },
+    { title: "What Comes Next", eraLabel: "TODAY", layout: "impact-word" },
   ].slice(0, chapterCount);
 
   const chapters = chapterTemplates.map((tpl, idx) => {
     const startSec = idx * secsPerChapter;
-    const p1 = paragraphs[idx * 2] || research.summary || `${titleSubject} became one of the defining stories of its era.`;
+    const p1 = paragraphs[idx * 2] || research.summary || `${titleSubject} reshaped an entire generation.`;
     const p2 = paragraphs[idx * 2 + 1] || (research.news?.[idx]?.title ? `Recent reporting noted: ${research.news[idx].title}.` : p1);
-    const primarySocial = research.verifiedSocials?.[0] || null;
 
     return {
       id: `ch-${idx + 1}`,
@@ -171,23 +183,21 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
       beats: [
         {
           id: `ch-${idx + 1}-b1`,
-          layout: idx === 0 ? "cinematic-video" : tpl.layout,
+          layout: tpl.layout,
           narration: p1.slice(0, 420),
-          visualQuery: `${titleSubject} ${tpl.title} interview documentary`,
-          visualPrompt: `Atmospheric cinematic documentary scene depicting ${titleSubject} during ${tpl.title}`,
+          visualQuery: `${titleSubject} ${tpl.title} documentary footage`,
+          aiVideoPrompt: `35mm cinema film frame depicting ${titleSubject}: ${tpl.title}`,
           onScreenTitle: tpl.title,
-          statValue: research.bioFacts?.born || research.bioFacts?.founded || `#${idx + 1}`,
+          statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${idx + 1}`,
           statLabel: research.description || titleSubject,
-          socialPlatform: primarySocial?.platform || "",
-          socialHandle: primarySocial?.handle || "",
           citationIds: [1, 2],
         },
         {
           id: `ch-${idx + 1}-b2`,
-          layout: idx % 2 === 0 ? "paper-dossier" : "cinematic-video",
+          layout: idx % 2 === 0 ? "cinema-broll" : "narrative-flow",
           narration: p2.slice(0, 420),
-          visualQuery: `${titleSubject} archive footage`,
-          visualPrompt: `Clean editorial documentary archive frame of ${titleSubject}`,
+          visualQuery: `${titleSubject} archival video`,
+          aiVideoPrompt: `Atmospheric documentary b-roll of ${titleSubject}`,
           onScreenTitle: research.sections?.[idx] || tpl.title,
           citationIds: [1, Math.min(3, research.bibliography?.length || 1)],
         },
@@ -195,27 +205,30 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
     };
   });
 
-  const shortDisplay = titleSubject
-    .toUpperCase()
-    .replace(/[^A-Z0-9\s]/g, "")
+  const isHistory = /\bhistory\b|\bevolution\b/i.test(String(topic || ""));
+  const draftedTitle = isHistory
+    ? `How ${titleSubject} Changed Everything`
+    : subjectType === "person"
+      ? `Inside the Mind of ${titleSubject}`
+      : `${titleSubject}: How It Actually Started`;
+
+  const displayWord = titleSubject
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .join(" ");
 
   return {
-    youtubeTitle: `The Untold Story of ${titleSubject}`,
-    logline: research.summary?.slice(0, 220) || `A deep-dive verified documentary examining ${titleSubject}.`,
+    youtubeTitle: draftedTitle,
+    logline: research.summary?.slice(0, 220) || `An editorial deep dive into ${titleSubject}.`,
     accentColor,
     thumbnail: {
-      displayWord: shortDisplay || "UNTOLD",
-      topicLabel: `${titleSubject} // CASE FILE`.slice(0, 34),
-      documentaryTitle: `The Untold Story of ${titleSubject}`.slice(0, 62),
-      plaqueTitle: titleSubject.slice(0, 24),
-      plaqueSub: research.bioFacts?.born || research.bioFacts?.founded || "FULL STORY",
-      mood: thumbMood,
-      portraitPrompt: `Semi-realistic GTA / SunnyV2 painted cartoon illustration portrait of ${titleSubject}, expressive detailed likeness, dramatic overhead rim lighting, stylized digital painting, clean neutral studio backdrop, sharp focus`,
-      scenePrompt: `Moody atmospheric cinematic ${thumbMood.replace(/-/g, " ")} documentary backdrop matching ${titleSubject}, dramatic volumetric overhead lighting, dark edge vignette, no text`,
+      displayWord: displayWord || "story",
+      topicLabel: "A DOCUMENTARY",
+      mood: thumbMood || "empire-noir",
+      scenePrompt: `Widescreen 35mm documentary photograph capturing the world of ${titleSubject}, natural light, clean negative space on left for bold minimal white title, zero text`,
     },
     chapters,
   };
@@ -275,17 +288,18 @@ export async function POST(request) {
     const totalTargetWords = durationMinutes * 145;
     const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
 
-    const systemPrompt = `You are an elite Netflix / SunnyV2 / Vox documentary director and investigative researcher.
-Write a captivating, factual, zero-fluff YouTube documentary blueprint.
+    const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and filmmaker.
+Write a captivating, factual, human-feeling YouTube documentary blueprint.
 STRICT RULES:
-1. Rely ONLY on verified facts in the supplied research dossier + reputable common knowledge confirmed in the dossier. Never invent fake quotes, fake numbers, or fake social media handles.
-2. Storytelling MUST hook first-time viewers in the first 15 seconds with tension, curiosity, and vivid pacing — never dry Wikipedia reading.
-3. Vary beat layouts across: "cinematic-video", "paper-dossier", "social-spotlight", "timeline-arc", "stat-impact", "music-moment" (use "music-moment" on signature musical hits if the subject is a musician).
-4. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words across all narration beats, capped for a <= ${durationMinutes}-minute runtime).
-5. Return STRICT JSON ONLY (no markdown fences).`;
+1. Rely ONLY on verified facts in the supplied research dossier. Never invent fake quotes, numbers, or handles.
+2. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".
+3. Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") matching minimal cinema posters.
+4. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
+5. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
+6. Return STRICT JSON ONLY (no markdown fences).`;
 
     const userPrompt = `TOPIC: ${topic}
-CANONICAL TITLE: ${research.canonicalTitle} (${research.subjectType})
+CORE SUBJECT: ${extractCoreSubjectApi(research.canonicalTitle || topic)} (${research.subjectType})
 WIKIDATA QID: ${research.qid || "N/A"}
 DESCRIPTION: ${research.description || "N/A"}
 FACTS: ${JSON.stringify(research.bioFacts)}
@@ -297,21 +311,19 @@ WIKIPEDIA DOSSIER EXTRACT:
 ${(research.extract || "").slice(0, 8000)}
 
 TONE: ${tone}
-THUMBNAIL MOOD: ${thumbMood}
+THUMBNAIL STYLE: ${thumbMood}
 TARGET RUNTIME: ${durationMinutes} minutes (${chapterCount} chapters, ~${secsPerChapter}s per chapter)
 ${customNotes ? `CREATOR DIRECTION NOTES: ${customNotes}` : ""}
 
 Return JSON with this exact schema:
 {
-  "youtubeTitle": "Compelling 45-70 char documentary title (NO #shorts)",
+  "youtubeTitle": "Sharp 40-66 char editorial documentary title (NEVER 'Untold Story of', NO #shorts)",
   "logline": "2-sentence gripping description",
   "accentColor": "#EF4444",
   "thumbnail": {
-    "displayWord": "1-2 UPPERCASE WORDS max 12 chars rendered huge behind subject head",
-    "plaqueTitle": "Short crisp name or 2-3 word label on placard",
-    "plaqueSub": "Year span or case tag (e.g. 2012 - 2026)",
-    "portraitPrompt": "Detailed GTA / SunnyV2 semi-realistic painted cartoon illustration portrait prompt of subject",
-    "scenePrompt": "Moody painted cinematic environment prompt matching story & ${thumbMood}, NO text"
+    "displayWord": "1-2 short lowercase words (e.g. bitcoin, startups)",
+    "topicLabel": "A DOCUMENTARY",
+    "scenePrompt": "Widescreen 35mm documentary photograph matching subject & ${thumbMood}, clean open negative space on left for white minimal typography, NO text"
   },
   "chapters": [
     {
@@ -324,15 +336,14 @@ Return JSON with this exact schema:
       "beats": [
         {
           "id": "ch-1-b1",
-          "layout": "cinematic-video",
+          "layout": "narrative-flow",
           "narration": "Engaging spoken narration paragraph (35-65 words)...",
-          "visualQuery": "specific YouTube/archive video search query for real footage",
-          "visualPrompt": "clean editorial visual description",
-          "onScreenTitle": "Short 2-5 word lower third title",
-          "statValue": "optional big stat like 94M or 2021",
+          "visualQuery": "specific YouTube/archive video search query matching what is spoken",
+          "aiVideoPrompt": "16:9 35mm film visual prompt for this beat",
+          "emphasisWords": ["1-2 key words or numbers"],
+          "onScreenTitle": "Short 2-5 word title",
+          "statValue": "optional bold stat like 94M or 2021",
           "statLabel": "optional label for stat",
-          "socialPlatform": "optional x|instagram|youtube|tiktok|website matching verifiedSocials",
-          "socialHandle": "optional handle from verifiedSocials only",
           "citationIds": [1, 2]
         }
       ]
@@ -341,8 +352,11 @@ Return JSON with this exact schema:
 }`;
 
     const llmRes = await generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt);
-    const blueprint =
-      llmRes?.data || buildFallbackBlueprint(research, { durationMinutes, tone, thumbMood });
+    const fallbackBp = buildFallbackBlueprint(research, { topic, subjectType, durationMinutes, tone, thumbMood });
+    const blueprint = llmRes?.data || fallbackBp;
+    if (/^(?:the\s+)?(?:untold\s+story|story)\s+of\b|history of\s+(?:the\s+)?history of/i.test(String(blueprint.youtubeTitle || ""))) {
+      blueprint.youtubeTitle = fallbackBp.youtubeTitle;
+    }
 
     const cleanChapters = (Array.isArray(blueprint.chapters) ? blueprint.chapters : []).map((ch, idx) => ({
       id: ch.id || `ch-${idx + 1}`,
@@ -354,21 +368,24 @@ Return JSON with this exact schema:
       beats: (Array.isArray(ch.beats) ? ch.beats : []).map((b, bIdx) => ({
         id: b.id || `ch-${idx + 1}-b${bIdx + 1}`,
         layout: [
+          "narrative-flow",
+          "cinema-broll",
+          "impact-word",
+          "black-breath",
+          "timeline-arc",
+          "music-moment",
           "cinematic-video",
           "paper-dossier",
           "dossier-split",
           "social-spotlight",
-          "timeline-arc",
           "stat-impact",
-          "music-moment",
         ].includes(b.layout)
-          ? b.layout === "dossier-split"
-            ? "paper-dossier"
-            : b.layout
-          : "cinematic-video",
+          ? b.layout
+          : "narrative-flow",
         narration: String(b.narration || "").trim(),
         visualQuery: String(b.visualQuery || `${research.canonicalTitle} ${ch.title}`).trim(),
-        visualPrompt: String(b.visualPrompt || "").trim(),
+        aiVideoPrompt: String(b.aiVideoPrompt || "").trim(),
+        emphasisWords: Array.isArray(b.emphasisWords) ? b.emphasisWords : [],
         onScreenTitle: String(b.onScreenTitle || ch.title || "").trim(),
         statValue: String(b.statValue || "").trim(),
         statLabel: String(b.statLabel || "").trim(),

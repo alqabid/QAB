@@ -17,12 +17,17 @@ import {
   researchDocumentaryTopic,
 } from "./lib/doc-researcher.mjs";
 import {
+  craftSmartDocumentaryPackaging,
   detectMusicianSubject,
   extractBeatVisualQueries,
   fetchArtistMusicSnippets,
   fetchBeatEntityImage,
+  generateFreeAiVideo,
   pickCleanEditorialHighlight,
   pickDocumentaryScore,
+  readImageDimensions,
+  sanitizeDocumentaryTitle,
+  searchWikimediaVideos,
 } from "./lib/doc-media.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { generateFreeAiImage } from "./lib/free-image.mjs";
@@ -268,13 +273,20 @@ async function buildCartoonThumbnailAssets({
   demoMode,
 }) {
   const thumbCfg = doc.thumbnail || {};
-  const mood = thumbCfg.mood || doc.thumbMood || "mugshot-drama";
-  const subjectName = doc.canonicalTitle || doc.topic;
+  const mood = thumbCfg.mood || doc.thumbMood || "empire-noir";
+  const pkg = craftSmartDocumentaryPackaging({
+    topic: doc.topic,
+    canonicalTitle: doc.canonicalTitle,
+    subjectType: doc.subjectType,
+    research,
+    tone: doc.tone,
+  });
+  const subjectName = pkg.coreSubject || doc.canonicalTitle || doc.topic;
   let bgRel = "";
   let cutoutRel = "";
   let fallbackRel = "";
 
-  // 1. Download verified lead photo if available
+  // 1. Download verified landscape photo if available (never stretch narrow portrait thumbnails)
   const leadPhotoPath = path.join(workDir, "lead-photo.jpg");
   let hasLeadPhoto = false;
   if (!demoMode && research.leadImageUrl) {
@@ -288,11 +300,11 @@ async function buildCartoonThumbnailAssets({
   }
 
   if (!demoMode) {
-    // 2. Painted cinematic mood backdrop (1280x720)
+    // 2. Full-bleed 16:9 35mm cinema still backdrop framed with open space for minimal Inter hook word
     const bgRaw = path.join(workDir, "thumb-bg.png");
     const scenePrompt =
       thumbCfg.scenePrompt ||
-      `Moody painted illustration ${mood.replace(/-/g, " ")} documentary scene for ${subjectName}, overhead fluorescent light, dark dramatic vignette, zero text`;
+      `Widescreen 35mm documentary photograph capturing the world of ${subjectName}, atmospheric twilight natural lighting, clear clean negative space on the left third for bold minimal white title typography, cinematic depth of field, zero text, no words`;
     const bgRes = await generateFreeAiImage({
       prompt: scenePrompt,
       outPath: bgRaw,
@@ -306,81 +318,49 @@ async function buildCartoonThumbnailAssets({
       bgRel = `doc-assets/${doc.projectId}/${bgName}`;
     }
 
-    // 3. Painted cartoon portrait -> transparent PNG cutout layered over displayWord
-    const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
-    const portraitPrompt =
-      thumbCfg.portraitPrompt ||
-      `semi-realistic GTA V / SunnyV2 painted cartoon illustration waist-up portrait of ${subjectName}, expressive crisp facial likeness, dramatic overhead rim light, clean solid neutral background, zero text`;
-
-    let paintedPath = null;
-    if (hasLeadPhoto) {
-      paintedPath = await stylizePortraitWithGemini(leadPhotoPath, portraitPrompt, rawPortrait);
-    }
-    if (!paintedPath) {
-      const aiPortrait = await generateFreeAiImage({
-        prompt: portraitPrompt,
-        outPath: rawPortrait,
-        width: 768,
-        height: 1024,
-        seed: 202,
-      });
-      if (aiPortrait?.path) paintedPath = aiPortrait.path;
-    }
-
-    if (paintedPath && fs.existsSync(paintedPath)) {
-      const cutoutPng = path.join(workDir, "thumb-cutout.png");
-      const cutRes = await removeBackgroundToPng(paintedPath, cutoutPng);
+    // 3. Only extract a portrait cutout when using mugshot-drama portrait mode
+    if (mood === "mugshot-drama" && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
+      const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
+      const paintedPath = await stylizePortraitWithGemini(
+        leadPhotoPath,
+        thumbCfg.portraitPrompt || `dramatic 35mm editorial portrait photograph of ${subjectName}, chiaroscuro studio light, zero text`,
+        rawPortrait
+      );
+      const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
+      const cutPng = path.join(workDir, "thumb-cutout.png");
+      const cutRes = await removeBackgroundToPng(cutSource, cutPng);
       if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
-        const cutName = "thumb-cutout.png";
-        fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, cutName));
-        cutoutRel = `doc-assets/${doc.projectId}/${cutName}`;
-      } else if (!fallbackRel) {
-        const fbName = "thumb-painted.png";
-        fs.copyFileSync(paintedPath, path.join(publicStageDir, fbName));
-        fallbackRel = `doc-assets/${doc.projectId}/${fbName}`;
-      }
-    }
-
-    if (!cutoutRel && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
-      const leadCutPng = path.join(workDir, "thumb-cutout-lead.png");
-      const leadCutRes = await removeBackgroundToPng(leadPhotoPath, leadCutPng);
-      if (leadCutRes?.ok && leadCutRes.pngPath && fs.existsSync(leadCutRes.pngPath)) {
-        const cutName = "thumb-cutout.png";
-        fs.copyFileSync(leadCutRes.pngPath, path.join(publicStageDir, cutName));
-        cutoutRel = `doc-assets/${doc.projectId}/${cutName}`;
+        fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, "thumb-cutout.png"));
+        cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
       }
     }
   }
 
   return {
-    displayWord: String(thumbCfg.displayWord || subjectName.split(" ")[0] || "STORY").toUpperCase(),
-    topicLabel: String(
-      thumbCfg.topicLabel || `${subjectName} // ${doc.subjectType === "person" ? "PROFILE" : "CASE FILE"}`
-    ).slice(0, 34),
-    documentaryTitle: String(
-      thumbCfg.documentaryTitle || doc.youtubeTitle || `The Untold Story of ${subjectName}`
-    ).slice(0, 68),
+    displayWord: String(thumbCfg.displayWord || pkg.displayWord || "story").slice(0, 18),
+    topicLabel: String(thumbCfg.topicLabel || "A DOCUMENTARY").slice(0, 34),
+    documentaryTitle: String(doc.youtubeTitle || pkg.youtubeTitle).slice(0, 72),
     plaqueTitle: String(thumbCfg.plaqueTitle || subjectName),
-    plaqueSub: String(thumbCfg.plaqueSub || research.bioFacts?.born || "FULL STORY"),
-    kicker: doc.tone === "investigative" ? "DOCUMENTARY" : "",
+    plaqueSub: String(thumbCfg.plaqueSub || research.bioFacts?.born || ""),
     mood,
     accentColor: doc.accentColor || "#EF4444",
     bgImageSrc: bgRel || undefined,
     subjectCutoutSrc: cutoutRel || undefined,
     subjectPhotoFallbackSrc: fallbackRel || undefined,
-    showPlaque: true,
+    showPlaque: mood === "mugshot-drama",
+    mode: "generated",
   };
 }
 
 function buildDemoBlueprint(research) {
   return {
-    youtubeTitle: "The Rise of Burna Boy — From Lagos to Global Stadiums",
+    youtubeTitle: "How Burna Boy Took Afrobeats to Sold-Out Stadiums",
     logline: research.summary,
     accentColor: "#F97316",
     thumbnail: {
-      displayWord: "BURNA BOY",
-      topicLabel: "BURNA BOY // FULL DOCUMENTARY",
-      documentaryTitle: "THE RISE OF BURNA BOY: LAGOS TO STADIUMS",
+      displayWord: "burna boy",
+      topicLabel: "A DOCUMENTARY",
+      documentaryTitle: "How Burna Boy Took Afrobeats to Sold-Out Stadiums",
       plaqueTitle: "Burna Boy",
       plaqueSub: "1991 - 2026",
       mood: "empire-noir",
@@ -395,21 +375,24 @@ function buildDemoBlueprint(research) {
         beats: [
           {
             id: "ch-1-b1",
-            layout: "cinematic-video",
-            narration: "Few predicted a Port Harcourt breakout would redefine global stadium tours.",
+            layout: "narrative-flow",
+            narration: "Few predicted a Port Harcourt breakout would sell out stadiums across the world.",
+            emphasisWords: ["Port Harcourt", "stadiums"],
             onScreenTitle: "The 2012 Spark",
             citationIds: [1],
           },
           {
             id: "ch-1-b2",
-            layout: "paper-dossier",
-            narration: "Verified archives trace his rise from early club hits to international acclaim.",
+            layout: "black-breath",
+            narration: "And yet, everything shifted in one night.",
+            onScreenTitle: "And yet, everything shifted in one night.",
+            citationIds: [1],
+          },
+          {
+            id: "ch-1-b3",
+            layout: "cinema-broll",
+            narration: "Verified archives trace his rise from club hits to international arenas.",
             onScreenTitle: "Like to Party Changed Everything",
-            bullets: [
-              "Born July 2, 1991 in Port Harcourt.",
-              "Breakthrough single: Like to Party (2012).",
-              "Won Grammy Award for Twice as Tall (2021).",
-            ],
             citationIds: [1, 2],
           },
         ],
@@ -419,30 +402,22 @@ function buildDemoBlueprint(research) {
         number: 2,
         title: "The Sound That Conquered Arenas",
         eraLabel: "GLOBAL REACH",
-        summary: "How official music and direct fan reach filled stadiums worldwide.",
+        summary: "How official music and global touring transformed Afrobeats.",
         beats: [
           {
             id: "ch-2-b1",
             layout: "music-moment",
             narration: "Signature Afro-fusion records turned global playlists into sold-out arenas.",
-            onScreenTitle: "Afro-Fusion Goes Worldwide",
+            onScreenTitle: "Afro-Fusion Worldwide",
             citationIds: [1],
           },
           {
             id: "ch-2-b2",
-            layout: "social-spotlight",
-            narration: "Official verified channels became the direct bridge to millions of listeners.",
-            onScreenTitle: "Direct Global Reach",
-            socialPlatform: "x",
-            socialHandle: "@burnaboy",
-            citationIds: [2],
-          },
-          {
-            id: "ch-2-b3",
-            layout: "stat-impact",
+            layout: "impact-word",
             narration: "Twice as Tall cemented a historic Grammy milestone in 2021.",
             statValue: "2021",
-            statLabel: "Grammy Winner — Best Global Music Album",
+            statLabel: "Best Global Music Album — Grammy Winner",
+            onScreenTitle: "2021 Grammy Milestone",
             citationIds: [1, 2],
           },
         ],
@@ -452,55 +427,65 @@ function buildDemoBlueprint(research) {
 }
 
 async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone, thumbMood, research }) {
+  const pkg = craftSmartDocumentaryPackaging({
+    topic,
+    canonicalTitle: research.canonicalTitle,
+    subjectType,
+    research,
+    tone,
+  });
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const totalTargetWords = durationMinutes * 145;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
 
-  const systemPrompt = `You are an elite Netflix / SunnyV2 / Vox documentary director.
-Write a captivating, factual, zero-fluff ${durationMinutes}-minute YouTube documentary script strictly grounded in the research dossier.
-Never invent fake facts, fake quotes, or fake social media handles. Only reference handles from VERIFIED OFFICIAL SOCIALS.
+  const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and director.
+Write a gripping, natural, zero-cliche ${durationMinutes}-minute YouTube documentary script grounded strictly in the dossier.
+CRITICAL TITLE RULES:
+- NEVER write lazy titles like "The Untold Story of...", "The Story of...", or duplicate words like "The Untold Story of History of Bitcoin".
+- Frame the title naturally around WHY the subject matters, how it started, or the turning point (e.g. "How Bitcoin Rewrote Money", "Inside the Creation of ${pkg.coreSubject}").
+- Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") for a clean cinema thumbnail.
+- Use cinematic visual layouts: "narrative-flow" (kinetic word-by-word typography over real footage), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (single bold number/word over footage), "black-breath" (short 4-8 word dramatic pause on black), "timeline-arc".
 Return STRICT JSON ONLY.`;
 
-  const userPrompt = `TOPIC: ${topic} (${research.canonicalTitle}, ${subjectType})
+  const userPrompt = `USER TOPIC: ${topic}
+CORE SUBJECT: ${pkg.coreSubject} (${subjectType})
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS: ${JSON.stringify(research.verifiedSocials)}
 RECENT NEWS: ${JSON.stringify((research.news || []).slice(0, 6))}
 BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title })))}
 EXTRACT: ${(research.extract || "").slice(0, 8000)}
 
-TONE: ${tone} | THUMB MOOD: ${thumbMood}
+TONE: ${tone} | THUMB STYLE: ${thumbMood}
 TARGET: ${chapterCount} chapters (~${totalTargetWords} spoken words total, <= ${durationMinutes} min).
 
 Return JSON:
 {
-  "youtubeTitle": "45-70 char compelling documentary title (NO #shorts)",
+  "youtubeTitle": "Sharp 40-66 char editorial title (NO Untold Story of, NO #shorts)",
   "logline": "2-sentence description",
   "accentColor": "#EF4444",
   "thumbnail": {
-    "displayWord": "1-2 UPPERCASE WORDS max 12 chars rendered huge behind head",
-    "plaqueTitle": "Short subject nameplate",
-    "plaqueSub": "Year span or case tag",
-    "portraitPrompt": "GTA / SunnyV2 painted cartoon illustration portrait prompt",
-    "scenePrompt": "Moody painted documentary environment prompt, no text"
+    "displayWord": "1-2 short lowercase words (e.g. bitcoin, musk)",
+    "topicLabel": "A DOCUMENTARY",
+    "scenePrompt": "Widescreen 35mm documentary still photograph of ${pkg.coreSubject} with clean negative space for white title text, zero text"
   },
   "chapters": [
     {
       "id": "ch-1",
       "number": 1,
-      "title": "Chapter Title",
-      "eraLabel": "YEAR",
+      "title": "Clean Sharp Chapter Title",
+      "eraLabel": "YEAR OR ERA",
       "startSec": 0,
       "beats": [
         {
           "id": "ch-1-b1",
-          "layout": "cinematic-video|dossier-split|social-spotlight|timeline-arc|stat-impact",
+          "layout": "narrative-flow|cinema-broll|impact-word|black-breath|timeline-arc",
           "narration": "35-65 word engaging spoken paragraph",
-          "visualQuery": "real footage YouTube search query",
-          "onScreenTitle": "Short crisp title",
-          "bullets": ["optional 2-3 crisp facts for dossier-split"],
-          "statValue": "optional short stat",
-          "statLabel": "optional stat label",
-          "socialPlatform": "optional verified platform",
+          "visualQuery": "specific YouTube/archive video search query matching what is spoken",
+          "aiVideoPrompt": "short 16:9 35mm cinema visual prompt depicting this exact scene",
+          "emphasisWords": ["1-2 key words or numbers to enlarge"],
+          "onScreenTitle": "Short crisp title or pause sentence",
+          "statValue": "optional bold short stat/year",
+          "statLabel": "optional short stat label",
           "citationIds": [1]
         }
       ]
@@ -510,50 +495,50 @@ Return JSON:
 
   const llmRes = await generateFreeLlmJson({ systemPrompt, userPrompt });
   if (llmRes?.data && Array.isArray(llmRes.data.chapters) && llmRes.data.chapters.length > 0) {
+    llmRes.data.youtubeTitle = sanitizeDocumentaryTitle(llmRes.data.youtubeTitle, {
+      topic,
+      canonicalTitle: research.canonicalTitle,
+      subjectType,
+      research,
+      tone,
+    });
     return llmRes.data;
   }
 
-  // Deterministic fallback grounded directly in Wikipedia extract & Wikidata facts
   const paragraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
     .filter((s) => s.length > 50);
 
-  const shortWord = research.canonicalTitle
-    .toUpperCase()
-    .replace(/[^A-Z0-9\s]/g, "")
-    .split(/\s+/)
-    .slice(0, 1)
-    .join("");
-
   const chapters = [];
   for (let i = 0; i < chapterCount; i++) {
-    const p1 = paragraphs[i * 2] || research.summary || `${research.canonicalTitle} reshaped its field.`;
+    const p1 = paragraphs[i * 2] || research.summary || `${pkg.coreSubject} reshaped its entire field.`;
     const p2 = paragraphs[i * 2 + 1] || research.news?.[i]?.title || p1;
+    const rawSec = research.sections?.[i] || (i === 0 ? "The Beginning" : `Turning Point ${i + 1}`);
     chapters.push({
       id: `ch-${i + 1}`,
       number: i + 1,
-      title: research.sections?.[i] || `Chapter ${i + 1}`,
+      title: rawSec,
       eraLabel: i === 0 ? "ORIGINS" : `PART ${i + 1}`,
       startSec: i * secsPerChapter,
       beats: [
         {
           id: `ch-${i + 1}-b1`,
-          layout: i === 2 && research.verifiedSocials?.length ? "social-spotlight" : "cinematic-video",
+          layout: i === 0 ? "narrative-flow" : i % 2 === 0 ? "cinema-broll" : "narrative-flow",
           narration: p1.slice(0, 420),
-          visualQuery: `${research.canonicalTitle} documentary interview`,
-          onScreenTitle: research.sections?.[i] || research.canonicalTitle,
-          socialPlatform: research.verifiedSocials?.[0]?.platform || "",
+          visualQuery: `${pkg.coreSubject} ${rawSec} documentary footage`,
+          aiVideoPrompt: `Widescreen 35mm documentary scene illustrating ${pkg.coreSubject}: ${rawSec}`,
+          onScreenTitle: rawSec,
           citationIds: [1],
         },
         {
           id: `ch-${i + 1}-b2`,
-          layout: i % 2 === 0 ? "dossier-split" : "stat-impact",
+          layout: i === 1 ? "impact-word" : i % 2 === 0 ? "narrative-flow" : "cinema-broll",
           narration: p2.slice(0, 420),
-          visualQuery: `${research.canonicalTitle} live speech`,
-          onScreenTitle: research.sections?.[i] || "Key Developments",
+          visualQuery: `${pkg.coreSubject} archival footage`,
+          onScreenTitle: rawSec,
           statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${i + 1}`,
-          statLabel: research.description || research.canonicalTitle,
+          statLabel: research.description || pkg.coreSubject,
           citationIds: [1, 2],
         },
       ],
@@ -561,14 +546,13 @@ Return JSON:
   }
 
   return {
-    youtubeTitle: `The Story of ${research.canonicalTitle}`,
-    logline: research.summary?.slice(0, 220) || `Documentary exploring ${research.canonicalTitle}.`,
+    youtubeTitle: pkg.youtubeTitle,
+    logline: research.summary?.slice(0, 220) || `An editorial deep dive into ${pkg.coreSubject}.`,
     accentColor: "#EF4444",
     thumbnail: {
-      displayWord: shortWord || "UNTOLD",
-      plaqueTitle: research.canonicalTitle.slice(0, 26),
-      plaqueSub: research.bioFacts?.born || research.bioFacts?.founded || "FULL STORY",
-      mood: thumbMood,
+      displayWord: pkg.displayWord,
+      topicLabel: "A DOCUMENTARY",
+      mood: thumbMood || "empire-noir",
     },
     chapters,
   };
@@ -588,15 +572,15 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
   const tempRawDir = path.join(workDir, "raw-clips");
   fs.mkdirSync(tempRawDir, { recursive: true });
 
-  const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 6);
-  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < 8; qi++) {
+  const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 8);
+  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < 12; qi++) {
     const q = uniqueQueries[qi];
     try {
       const ytRows = await searchYouTubePersonAppearances(q, { limit: 4 });
       const dmRows = ytRows.length === 0 ? await searchDailymotionPersonAppearances(q, { limit: 4 }) : [];
       const candidates = [...ytRows, ...dmRows].slice(0, 4);
 
-      for (let ci = 0; ci < candidates.length && clipFiles.length < 8; ci++) {
+      for (let ci = 0; ci < candidates.length && clipFiles.length < 12; ci++) {
         const cand = candidates[ci];
         const videoUrl = resolveCandidateVideoUrl(cand);
         if (!videoUrl) continue;
@@ -651,16 +635,66 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
           if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
             const normProbe = await probeMedia(normOut).catch(() => null);
             const durFrames = Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS));
+            const uploader = cand?.uploader || cand?.["owner.screenname"] || "";
             clipFiles.push({
               relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
               query: q,
               title: String(cand?.title || "").trim(),
-              credit: cand?.uploader || cand?.["owner.screenname"] || "Archival Broadcast",
+              credit: uploader ? `Footage: ${uploader}` : "",
               durationFrames: durFrames,
             });
           }
         } catch (clipErr) {
           console.warn(`[DOC:MEDIA] Clip skipped:`, String(clipErr?.message || clipErr).slice(0, 90));
+        }
+      }
+
+      // 3rd source: Wikimedia Commons real archival videos (zero API key, zero bot wall)
+      if (clipFiles.length < 12 && qi < 4) {
+        const wikiVids = await searchWikimediaVideos(q, 3);
+        for (let wi = 0; wi < wikiVids.length && clipFiles.length < 12; wi++) {
+          const wv = wikiVids[wi];
+          const rawWiki = path.join(tempRawDir, `wiki-${qi}-${wi}.webm`);
+          const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 14_000);
+            const res = await fetch(wv.url, { headers: { "User-Agent": "QABDocumentary/1.0" }, signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const buf = Buffer.from(await res.arrayBuffer());
+            if (buf.length < 25_000) continue;
+            fs.writeFileSync(rawWiki, buf);
+            await runCommand(ffmpegPath, [
+              "-y",
+              "-i",
+              rawWiki,
+              "-t",
+              "14",
+              "-vf",
+              "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+              "-c:v",
+              "libx264",
+              "-preset",
+              "veryfast",
+              "-crf",
+              "21",
+              "-pix_fmt",
+              "yuv420p",
+              "-an",
+              normOut,
+            ]);
+            if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
+              const normProbe = await probeMedia(normOut).catch(() => null);
+              clipFiles.push({
+                relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
+                query: q,
+                title: wv.title,
+                credit: wv.credit || "Wikimedia Commons",
+                durationFrames: Math.max(90, Math.floor(((normProbe?.durationSec || 10) - 0.3) * FPS)),
+              });
+            }
+          } catch {}
         }
       }
     } catch {}
@@ -825,7 +859,7 @@ export async function produceDocumentary(opts = {}) {
     console.log(`[DOC:THUMB] Rendered 1280x720 pro documentary thumbnail -> ${thumbOutPath}`);
   }
 
-  // 5. Gather beat-matched real footage, entity archival photos, & musician song snippets
+  // 5. Gather real 16:9 video clips, bespoke AI cinema video clips, landscape entity stills, & musician songs
   const isMusician = opts.demo ? true : detectMusicianSubject(research, topic);
   const localImages = [];
   if (!opts.demo) {
@@ -834,9 +868,11 @@ export async function produceDocumentary(opts = {}) {
       const dst = path.join(publicStageDir, `img-${i + 1}.jpg`);
       const got = await downloadImageSafe(imgUrl, dst);
       if (got) {
+        const dims = readImageDimensions(got) || { width: 1280, height: 720, aspectRatio: 1.778 };
         localImages.push({
           relPath: `doc-assets/${projectId}/img-${i + 1}.jpg`,
-          credit: research.images[i]?.license || "Wikimedia Commons",
+          aspectRatio: dims.aspectRatio,
+          credit: "",
         });
       }
     }
@@ -848,6 +884,7 @@ export async function produceDocumentary(opts = {}) {
   }
 
   let clipFiles = [];
+  const beatAiVideos = new Map();
   const beatEntityImages = new Map();
   const beatMusicSnippets = new Map();
 
@@ -858,7 +895,7 @@ export async function produceDocumentary(opts = {}) {
       relPath: `doc-assets/${projectId}/demo-bg.mp4`,
       query: doc.canonicalTitle,
       title: "Demo Showcase Reel",
-      credit: "QAB Studio Demo Reel",
+      credit: "",
       durationFrames: 9 * FPS,
     });
     const soulBed = path.join(PATHS.automation, "public", "audio", "music", "doc-soul-lofi.mp3");
@@ -880,24 +917,63 @@ export async function produceDocumentary(opts = {}) {
     clipFiles = await harvestRealVideoClips(
       topic,
       doc.canonicalTitle,
-      allQueries.length ? allQueries : [`${doc.canonicalTitle} interview`, `${doc.canonicalTitle} documentary`],
+      allQueries.length ? allQueries : [`${doc.canonicalTitle} documentary`, `${doc.canonicalTitle} interview`],
       workDir,
       publicStageDir,
       projectId
     );
 
-    // Fetch entity-matched photos for spoken concepts in each beat (so mentioned subjects appear visually!)
+    // Generate up to 3 bespoke 16:9 AI cinema video clips when HF_TOKEN is configured
+    let aiVidCount = 0;
+    for (let bi = 0; bi < flatBeats.length && aiVidCount < 3; bi++) {
+      if (bi !== 0 && bi % 3 !== 2) continue;
+      const b = flatBeats[bi];
+      const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
+      const outMp4 = path.join(publicStageDir, `ai-clip-${aiVidCount + 1}.mp4`);
+      const genVid = await generateFreeAiVideo({ prompt, outMp4Path: outMp4 });
+      if (genVid?.path) {
+        const entry = {
+          relPath: `doc-assets/${projectId}/ai-clip-${aiVidCount + 1}.mp4`,
+          query: prompt,
+          title: b.onScreenTitle || doc.canonicalTitle,
+          credit: genVid.credit,
+          durationFrames: Math.max(60, Math.floor((genVid.durationSec || 3) * FPS)),
+        };
+        beatAiVideos.set(b.id || `idx-${bi}`, entry);
+        clipFiles.push(entry);
+        aiVidCount++;
+      }
+    }
+
+    // Fetch landscape-preferred entity stills + generate 16:9 cinema still when needed
     for (let bi = 0; bi < Math.min(12, flatBeats.length); bi++) {
       const b = flatBeats[bi];
       const bQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
-      if (bQueries.length === 0) continue;
       const entityImgPath = path.join(publicStageDir, `entity-${bi + 1}.jpg`);
-      const fetched = await fetchBeatEntityImage(bQueries[0], entityImgPath);
+      let fetched = bQueries.length ? await fetchBeatEntityImage(bQueries[0], entityImgPath, { preferLandscape: true }) : null;
       if (fetched) {
         beatEntityImages.set(b.id || `idx-${bi}`, {
           relPath: `doc-assets/${projectId}/entity-${bi + 1}.jpg`,
-          credit: fetched.credit,
+          aspectRatio: fetched.aspectRatio || 1.778,
+          credit: "",
         });
+      } else if (bi < 5 && b.aiVideoPrompt) {
+        const aiStillPath = path.join(workDir, `still-${bi + 1}.png`);
+        const stillRes = await generateFreeAiImage({
+          prompt: `${b.aiVideoPrompt}, 35mm documentary still photograph, wide 16:9 composition, realistic lighting, no text`,
+          outPath: aiStillPath,
+          width: 1280,
+          height: 720,
+          seed: 300 + bi,
+        });
+        if (stillRes?.path && fs.existsSync(stillRes.path)) {
+          fs.copyFileSync(stillRes.path, path.join(publicStageDir, `still-${bi + 1}.png`));
+          beatEntityImages.set(b.id || `idx-${bi}`, {
+            relPath: `doc-assets/${projectId}/still-${bi + 1}.png`,
+            aspectRatio: 1.778,
+            credit: "",
+          });
+        }
       }
     }
 
@@ -995,7 +1071,8 @@ export async function produceDocumentary(opts = {}) {
       }
 
       const beatQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
-      const clipPick = matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1);
+      const aiVidPick = beatAiVideos.get(b.id) || beatAiVideos.get(`idx-${globalBeatIdx - 1}`) || null;
+      const clipPick = aiVidPick || matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1);
       const secondaryClip =
         clipFiles.length > 1
           ? clipFiles.find((c) => c.relPath !== clipPick?.relPath) || null
@@ -1010,19 +1087,25 @@ export async function produceDocumentary(opts = {}) {
           kind: "video",
           src: clipPick.relPath,
           videoDurationFrames: clipPick.durationFrames,
+          aspectRatio: 1.778,
+          credit: clipPick.credit || "",
         });
       }
       if (imgPick?.relPath) {
         visualCues.push({
           kind: "photo",
           src: imgPick.relPath,
+          aspectRatio: imgPick.aspectRatio || 1.778,
+          credit: imgPick.credit || "",
         });
       }
-      if (beatFrames >= 210 && secondaryClip?.relPath) {
+      if (beatFrames >= 200 && secondaryClip?.relPath) {
         visualCues.push({
           kind: "video",
           src: secondaryClip.relPath,
           videoDurationFrames: secondaryClip.durationFrames,
+          aspectRatio: 1.778,
+          credit: secondaryClip.credit || "",
         });
       }
 
@@ -1038,8 +1121,7 @@ export async function produceDocumentary(opts = {}) {
           ? "[1] Wikipedia"
           : "";
 
-      let resolvedLayout = snippetPick ? "music-moment" : b.layout || "cinematic-video";
-      if (resolvedLayout === "dossier-split") resolvedLayout = "paper-dossier";
+      const resolvedLayout = snippetPick ? "music-moment" : b.layout || "narrative-flow";
       const cleanHighlight = pickCleanEditorialHighlight(narration, b.onScreenTitle);
 
       renderedBeats.push({
@@ -1056,6 +1138,9 @@ export async function produceDocumentary(opts = {}) {
         bgVideoSrc: clipPick?.relPath || undefined,
         bgVideoDurationFrames: clipPick?.durationFrames || undefined,
         bgImageSrc: imgPick?.relPath || undefined,
+        bgImageAspect: imgPick?.aspectRatio || 1.778,
+        emphasisWords: Array.isArray(b.emphasisWords) ? b.emphasisWords : undefined,
+        sourceCredit: clipPick?.credit || imgPick?.credit || "",
         visualCues: visualCues.length ? visualCues : undefined,
         mediaCredit: clipPick?.credit || imgPick?.credit || "",
         onScreenTitle: b.onScreenTitle || ch.title || "",
@@ -1068,13 +1153,7 @@ export async function produceDocumentary(opts = {}) {
         timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
         musicSnippet: snippetPick,
         citationLabel,
-        sfx: isChapterOpener
-          ? "boom"
-          : resolvedLayout === "paper-dossier"
-            ? "paper"
-            : bIdx % 2 === 1
-              ? "whoosh"
-              : "none",
+        sfx: isChapterOpener ? "boom" : bIdx % 2 === 1 ? "whoosh" : "none",
       });
 
       cursorFrames += beatFrames - 14;

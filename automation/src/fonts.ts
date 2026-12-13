@@ -15,6 +15,11 @@ export const loadBrandFonts = (): void => {
     weight: string;
     style: "normal" | "italic";
   }> = [
+    { family: "Inter", file: "fonts/Inter-Regular.ttf", weight: "400", style: "normal" },
+    { family: "Inter", file: "fonts/Inter-Medium.ttf", weight: "500", style: "normal" },
+    { family: "Inter", file: "fonts/Inter-SemiBold.ttf", weight: "600", style: "normal" },
+    { family: "Inter", file: "fonts/Inter-Bold.ttf", weight: "700", style: "normal" },
+    { family: "Inter", file: "fonts/Inter-ExtraBold.ttf", weight: "800", style: "normal" },
     { family: "DM Serif Display", file: "fonts/DMSerifDisplay-Regular.ttf", weight: "400", style: "normal" },
     { family: "Anton", file: "fonts/Anton-Regular.ttf", weight: "400", style: "normal" },
     { family: "Archivo Black", file: "fonts/ArchivoBlack-Regular.ttf", weight: "400", style: "normal" },

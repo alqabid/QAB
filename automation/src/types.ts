@@ -461,6 +461,11 @@ export type WorldNewsJobProps = {
 export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
 export type DocumentaryThumbMood = "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
 export type DocumentaryBeatLayout =
+  | "narrative-flow"
+  | "cinema-broll"
+  | "impact-word"
+  | "black-breath"
+  | "framed-portrait"
   | "cinematic-video"
   | "paper-dossier"
   | "dossier-split"
@@ -474,6 +479,8 @@ export type DocumentaryVisualCue = {
   src?: string;
   videoStartFrame?: number;
   videoDurationFrames?: number;
+  aspectRatio?: number;
+  credit?: string;
   headline?: string;
   highlightText?: string;
   sourceLabel?: string;
@@ -529,6 +536,9 @@ export type DocumentaryBeat = {
   bgVideoStartFrame?: number;
   bgVideoDurationFrames?: number;
   bgImageSrc?: string;
+  bgImageAspect?: number;
+  emphasisWords?: string[];
+  sourceCredit?: string;
   mediaCredit?: string;
   onScreenTitle?: string;
   bullets?: string[];

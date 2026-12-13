@@ -24,10 +24,13 @@ import {
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
+  craftSmartDocumentaryPackaging,
   detectMusicianSubject,
   extractBeatVisualQueries,
   pickCleanEditorialHighlight,
   pickDocumentaryScore,
+  readImageDimensions,
+  sanitizeDocumentaryTitle,
 } from "../scripts/lib/doc-media.mjs";
 import {
   normalizeOAuthTokenData,
@@ -592,4 +595,29 @@ test("Documentary musician detector, beat entity query extractor, smooth score p
 
   const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
   assert.match(ghApiSrc, /doc-thumbs/);
+});
+
+test("Documentary smart creative title engine avoids redundant Untold Story of History of clichés and Inter font is bundled", () => {
+  const pkg = craftSmartDocumentaryPackaging({
+    topic: "History of Bitcoin",
+    canonicalTitle: "History of Bitcoin",
+    subjectType: "topic",
+    tone: "tech-empire",
+  });
+  assert.equal(pkg.coreSubject, "Bitcoin");
+  assert.equal(pkg.displayWord, "bitcoin");
+  assert.ok(!/untold story/i.test(pkg.youtubeTitle));
+  assert.ok(!/history of.*history of/i.test(pkg.youtubeTitle));
+
+  const fixedTitle = sanitizeDocumentaryTitle("The Untold Story of History of Bitcoin", {
+    topic: "History of Bitcoin",
+    canonicalTitle: "Bitcoin",
+  });
+  assert.ok(!/untold story/i.test(fixedTitle));
+  assert.match(fixedTitle, /Bitcoin/);
+
+  const fontsSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "src", "fonts.ts"), "utf8");
+  assert.match(fontsSrc, /family:\s*"Inter"/);
+  assert.equal(fs.existsSync(path.join(AUTOMATION_ROOT, "public", "fonts", "Inter-Bold.ttf")), true);
+  assert.equal(typeof readImageDimensions, "function");
 });
