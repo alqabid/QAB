@@ -67,6 +67,84 @@ export function getAuthenticatedClient() {
   return oauth2Client;
 }
 
+export function formatGoogleApiError(err) {
+  const status = Number(err?.code || err?.status || err?.response?.status || 0) || 0;
+  const data = err?.response?.data;
+  const errObj = data?.error && typeof data.error === "object" ? data.error : null;
+  const reason = String(
+    errObj?.errors?.[0]?.reason ||
+      (typeof data?.error === "string" ? data.error : "") ||
+      err?.code ||
+      ""
+  ).trim();
+  const description = String(
+    data?.error_description ||
+      errObj?.message ||
+      err?.message ||
+      "Unknown YouTube API error"
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const rawCombo = `${reason} ${description}`;
+  const isInvalidGrant =
+    /invalid_grant|expired or revoked|token has been expired/i.test(rawCombo);
+  const isQuotaExceeded =
+    /uploadLimitExceeded|quotaExceeded|dailyLimitExceeded|exceeded the number of videos they may upload/i.test(
+      rawCombo
+    );
+  const isTransient =
+    !isInvalidGrant &&
+    !isQuotaExceeded &&
+    ([408, 429, 500, 502, 503, 504].includes(status) ||
+      /ETIMEDOUT|ECONNRESET|EAI_AGAIN|ENOTFOUND|socket hang up|EPIPE/i.test(rawCombo));
+
+  const codeLabel = status ? `HTTP ${status}` : reason || "ERR";
+  const reasonPart = reason && !description.toLowerCase().includes(reason.toLowerCase()) ? ` (${reason})` : "";
+  const message = `${codeLabel}${reasonPart}: ${description}`.slice(0, 320);
+
+  return {
+    status,
+    reason,
+    message,
+    isInvalidGrant,
+    isQuotaExceeded,
+    isTransient,
+  };
+}
+
+export async function verifyYouTubeAuthLive() {
+  const status = checkYouTubeAuthFiles();
+  if (!status.ready) {
+    return {
+      ok: false,
+      isInvalidGrant: true,
+      isTransient: false,
+      message: `YouTube OAuth not configured (client_secret=${status.secretSource}, token=${status.tokenSource}).`,
+    };
+  }
+  const auth = getAuthenticatedClient();
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const tok = await auth.getAccessToken();
+      if (tok?.token) return { ok: true, isInvalidGrant: false, isTransient: false, message: "OK" };
+    } catch (err) {
+      const info = formatGoogleApiError(err);
+      if (attempt < 2 && info.isTransient) {
+        await new Promise((r) => setTimeout(r, 2500));
+        continue;
+      }
+      return {
+        ok: false,
+        isInvalidGrant: info.isInvalidGrant,
+        isTransient: info.isTransient,
+        message: info.message,
+      };
+    }
+  }
+  return { ok: false, isInvalidGrant: false, isTransient: false, message: "Empty OAuth access token returned." };
+}
+
 async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {
   const deadline = Date.now() + maxWaitMs;
   while (Date.now() < deadline) {
@@ -200,24 +278,45 @@ export async function uploadShortToYouTube({
   const safeMeta = sanitizeYouTubeUploadMeta(direction, candidate, { isLongForm });
 
   console.log(`[UPLOAD] Uploading ${path.basename(videoPath)} (requested: ${privacyStatus})...`);
-  const res = await youtube.videos.insert({
-    part: ["snippet", "status"],
-    requestBody: {
-      snippet: {
-        title: safeMeta.title,
-        description: safeMeta.description,
-        tags: safeMeta.tags,
-        categoryId,
-      },
-      status: {
-        privacyStatus,
-        selfDeclaredMadeForKids: false,
-      },
-    },
-    media: {
-      body: fs.createReadStream(videoPath),
-    },
-  });
+  let res = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      res = await youtube.videos.insert({
+        part: ["snippet", "status"],
+        requestBody: {
+          snippet: {
+            title: safeMeta.title,
+            description: safeMeta.description,
+            tags: safeMeta.tags,
+            categoryId,
+          },
+          status: {
+            privacyStatus,
+            selfDeclaredMadeForKids: false,
+          },
+        },
+        media: {
+          body: fs.createReadStream(videoPath),
+        },
+      });
+      break;
+    } catch (uploadErr) {
+      const info = formatGoogleApiError(uploadErr);
+      if (attempt < 3 && info.isTransient) {
+        const waitMs = attempt * 4000;
+        console.warn(`[UPLOAD] Transient upload error on attempt ${attempt}/3 (${info.message}); retrying in ${waitMs / 1000}s...`);
+        await new Promise((r) => setTimeout(r, waitMs));
+        continue;
+      }
+      if (info.isInvalidGrant) {
+        throw new Error(`[UPLOAD] YouTube OAuth invalid_grant (${info.message})`);
+      }
+      if (info.isQuotaExceeded) {
+        throw new Error(`[UPLOAD] YouTube daily upload/quota limit reached (YOUTUBE_QUOTA_EXCEEDED: ${info.message})`);
+      }
+      throw new Error(`[UPLOAD] YouTube upload failed (${info.message})`);
+    }
+  }
 
   const videoId = res.data.id;
   const actualPrivacy = res.data.status?.privacyStatus || privacyStatus;

@@ -16,7 +16,12 @@ import * as apiNews from "../../docs/api/news.js";
 import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
 import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
 import { mergeDocumentaries, mergeNewsDb } from "../scripts/sync-state.mjs";
-import { buildEngagementComment, sanitizeYouTubeUploadMeta } from "../scripts/upload-youtube.mjs";
+import {
+  buildEngagementComment,
+  formatGoogleApiError,
+  sanitizeYouTubeUploadMeta,
+} from "../scripts/upload-youtube.mjs";
+import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import {
   buildBibliography,
   decodeDuckDuckGoHref,
@@ -423,4 +428,66 @@ test("GitHub Actions workflow_dispatch stays <= 25 inputs and matches every Stud
       assert.ok(definedInputs.has(k), `Studio triggerWorkflow passes undeclared input "${k}"`);
     }
   }
+});
+
+test("Self-heal parses GaxiosError cleanly without 'error: undefined' and covers Remotion, Quota & Documentary playbooks", () => {
+  const gaxiosLog = `
+[UPLOAD] Uploading demo_FINAL.mp4 (requested: public)...
+GaxiosError: invalid_grant
+    at Gaxios._request (file:///app/node_modules/gaxios/build/src/gaxios.js:142:23) {
+  response: {
+    status: 400,
+    data: {
+      error: 'invalid_grant',
+      error_description: 'Token has been expired or revoked.'
+    }
+  },
+  error: undefined,
+  status: 400
+}
+`;
+  const ctx = extractErrorContext(gaxiosLog);
+  assert.ok(!/error:\s*undefined/i.test(ctx.errorSummary), `Summary must not contain 'error: undefined', got: ${ctx.errorSummary}`);
+  assert.match(ctx.errorSummary, /invalid_grant/i);
+  assert.match(ctx.errorSummary, /Token has been expired or revoked/i);
+
+  const gAuth = formatGoogleApiError({
+    response: { status: 400, data: { error: "invalid_grant", error_description: "Token has been expired or revoked." } },
+  });
+  assert.equal(gAuth.isInvalidGrant, true);
+  assert.equal(gAuth.isTransient, false);
+
+  const gQuota = formatGoogleApiError({
+    response: {
+      status: 400,
+      data: { error: { message: "The user has exceeded the number of videos they may upload.", errors: [{ reason: "uploadLimitExceeded" }] } },
+    },
+  });
+  assert.equal(gQuota.isQuotaExceeded, true);
+  assert.equal(gQuota.reason, "uploadLimitExceeded");
+
+  const gTransient = formatGoogleApiError({ status: 503, message: "Service Unavailable" });
+  assert.equal(gTransient.isTransient, true);
+
+  const pb12 = tryDeterministicHeal({
+    errorSummary: "Compositor error: No frame found at position 54272",
+    dryRun: true,
+  });
+  assert.equal(pb12.healed, true);
+  assert.equal(pb12.category, "remotion_repair");
+
+  const pb13 = tryDeterministicHeal({
+    errorSummary: "[UPLOAD] YouTube daily upload/quota limit reached (YOUTUBE_QUOTA_EXCEEDED: uploadLimitExceeded)",
+    dryRun: true,
+  });
+  assert.equal(pb13.healed, true);
+  assert.equal(pb13.category, "quota_paused");
+  assert.equal(pb13.recoveryMode, "already_done");
+
+  const pb15 = tryDeterministicHeal({
+    errorSummary: 'Documentary "doc_123" not found in _queue/documentaries.json',
+    dryRun: true,
+  });
+  assert.equal(pb15.healed, true);
+  assert.equal(pb15.category, "queue_recovery");
 });

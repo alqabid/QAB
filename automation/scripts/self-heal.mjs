@@ -12,6 +12,7 @@ import {
   redactSecrets,
   summarizeError,
 } from "./lib/engine-status.mjs";
+import { verifyYouTubeAuthLive } from "./upload-youtube.mjs";
 
 const ALLOWED_EDIT_PREFIXES = [
   "automation/scripts/",
@@ -21,10 +22,11 @@ const ALLOWED_EDIT_PREFIXES = [
 
 const KNOWN_USER_ISSUES = [
   {
-    pattern: /invalid_grant|YouTube OAuth|youtube-token\.json|Refresh token.*revoked/i,
+    id: "youtube_oauth",
+    pattern: /invalid_grant|token has been expired or revoked|YouTube OAuth.*(?:missing|expired|revoked)|youtube-token\.json/i,
     category: "credentials",
     userActionRequired:
-      "YouTube OAuth token is expired or revoked. Re-run `npm run auth:youtube` locally and update the `YOUTUBE_TOKEN_JSON` secret in GitHub.",
+      "YouTube OAuth token is expired or revoked. 1) Run `npm run auth:youtube` locally inside `automation/` and update `YOUTUBE_TOKEN_JSON` in GitHub Secrets. 2) To prevent 7-day token expiry permanently, open Google Cloud Console -> APIs & Services -> OAuth consent screen -> set Publishing status to 'In production'.",
   },
   {
     pattern:
@@ -196,19 +198,45 @@ function getPreviousSelfHealDiff(attempt) {
 
 export function extractErrorContext(logText) {
   const lines = String(logText || "").split(/\r?\n/);
-  const tail = lines.slice(-180).join("\n");
+  const tail = lines.slice(-200).join("\n");
 
-  const fatalIdx = lines.findLastIndex((l) =>
-    /Fatal error:|ReferenceError:|TypeError:|SyntaxError:|RangeError:|Error:/i.test(l)
+  const isNoiseLine = (l) => /^\s*(?:error|cause|status|headers|config|data):\s*(?:undefined|null|false|true|\{\}|\[Object\]),?$/i.test(l);
+  let fatalIdx = lines.findLastIndex(
+    (l) => !isNoiseLine(l) && /\[(?:WORLD-NEWS|AUTOPILOT|PROPOSE|DOC|UPLOAD|STORYBOARD|RENDER)\]\s*(?:Fatal error|Google API Error|YouTube .*failed):/i.test(l)
   );
+  if (fatalIdx < 0) {
+    fatalIdx = lines.findLastIndex(
+      (l) => !isNoiseLine(l) && /\b(?:GaxiosError|SymbolicateableError|ReferenceError|TypeError|SyntaxError|RangeError|URIError):/.test(l)
+    );
+  }
+  if (fatalIdx < 0) {
+    fatalIdx = lines.findLastIndex(
+      (l) => !isNoiseLine(l) && /\bError:\s+\S/.test(l)
+    );
+  }
+
   const focalLines =
     fatalIdx >= 0
       ? lines.slice(Math.max(0, fatalIdx - 20), Math.min(lines.length, fatalIdx + 45)).join("\n")
       : lines.slice(-80).join("\n");
 
-  const summaryLine =
-    (fatalIdx >= 0 ? lines[fatalIdx] : lines.slice(-8).find((l) => l.trim())) ||
-    "Workflow step failed";
+  const fallbackLine = [...lines].reverse().find((l) => l.trim() && !isNoiseLine(l)) || "Workflow step failed";
+  let rawSummary = (fatalIdx >= 0 && !isNoiseLine(lines[fatalIdx]) ? lines[fatalIdx] : fallbackLine)
+    .replace(/^\[(?:AUTOPILOT|PROPOSE|WORLD-NEWS|DOC|UPLOAD|STORYBOARD)\]\s*(?:Fatal error|Error):\s*/i, "")
+    .trim();
+
+  // Enrich terse Gaxios / OAuth errors with embedded error_description or Google API reason
+  const errDescMatch = focalLines.match(/error_description:\s*['"]([^'"]+)['"]/i);
+  const gErrorMatch = focalLines.match(/\berror:\s*['"]([a-z0-9_.-]+)['"]/i);
+  const gReasonMatch = focalLines.match(/\breason:\s*['"]([a-zA-Z0-9_.-]+)['"]/i);
+  const extraParts = [];
+  if (gErrorMatch && !rawSummary.toLowerCase().includes(gErrorMatch[1].toLowerCase())) extraParts.push(gErrorMatch[1]);
+  if (gReasonMatch && !rawSummary.toLowerCase().includes(gReasonMatch[1].toLowerCase())) extraParts.push(gReasonMatch[1]);
+  if (errDescMatch && !rawSummary.toLowerCase().includes(errDescMatch[1].toLowerCase())) extraParts.push(errDescMatch[1]);
+  if (extraParts.length > 0) {
+    rawSummary = `${rawSummary} (${extraParts.join(" — ")})`;
+  }
+  const summaryLine = rawSummary;
 
   const fileRefs = new Map();
   const addRef = (rel, lineNum = null) => {
@@ -242,6 +270,8 @@ export function extractErrorContext(logText) {
       addRef("automation/scripts/world-news.mjs");
     } else if (action === "render-storyboard") {
       addRef("automation/scripts/storyboard.mjs");
+    } else if (action === "render-documentary") {
+      addRef("automation/scripts/documentary.mjs");
     } else if (action === "propose") {
       addRef("automation/scripts/propose.mjs");
     } else {
@@ -258,7 +288,7 @@ export function extractErrorContext(logText) {
   return {
     tail: redactSecrets(tail),
     focal: redactSecrets(focalLines),
-    errorSummary: summarizeError(summaryLine.replace(/^\[(?:AUTOPILOT|PROPOSE)\]\s*Fatal error:\s*/i, "")),
+    errorSummary: summarizeError(summaryLine),
     fileRefs,
   };
 }
@@ -544,6 +574,13 @@ export function verifyModifiedFiles(relFiles = []) {
       if (/\t/.test(raw)) {
         return { ok: false, reason: `YAML syntax error in ${norm}: tabs are not allowed in YAML.` };
       }
+      if (raw.includes("workflow_dispatch:")) {
+        const inputsSec = raw.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+        const cnt = [...inputsSec.matchAll(/^\s{6}([a-z0-9_]+):\s*$/gm)].length;
+        if (cnt > 25) {
+          return { ok: false, reason: `GitHub Actions workflow_dispatch allows at most 25 inputs, ${norm} has ${cnt}.` };
+        }
+      }
       const pyBin = fs.existsSync(PATHS.venvPython) ? PATHS.venvPython : "python3";
       const pyCheck = spawnSync(
         pyBin,
@@ -556,6 +593,23 @@ export function verifyModifiedFiles(relFiles = []) {
           reason: `YAML parse failed for ${norm}: ${(pyCheck.stderr || pyCheck.stdout).trim()}`,
         };
       }
+    }
+  }
+
+  // Run full unit test suite whenever automation/ files are patched (skip during unit tests to avoid recursion)
+  const touchedAutomation = relFiles.some((r) => String(r || "").replace(/\\/g, "/").startsWith("automation/"));
+  if (touchedAutomation && !process.env.NODE_TEST_CONTEXT) {
+    const testRun = spawnSync(process.execPath, ["--test", "tests/*.test.mjs"], {
+      cwd: AUTOMATION_ROOT,
+      encoding: "utf8",
+      timeout: 30_000,
+      windowsHide: true,
+    });
+    if (testRun.status !== 0) {
+      return {
+        ok: false,
+        reason: `Unit tests failed after patch: ${(testRun.stderr || testRun.stdout).trim().slice(-400)}`,
+      };
     }
   }
 
@@ -774,6 +828,8 @@ export function tryDeterministicHeal({
       { rel: "_queue/news.json", fallback: '{"stories":[],"history":[]}\n' },
       { rel: "_queue/proposals.json", fallback: "[]\n" },
       { rel: "_queue/storyboards.json", fallback: "[]\n" },
+      { rel: "_queue/documentaries.json", fallback: '{"updatedAt":"","items":[]}\n' },
+      { rel: "_queue/characters.json", fallback: '{"characters":[]}\n' },
       { rel: "_queue/jobs.json", fallback: "[]\n" },
       { rel: "_ops/processed-clips.json", fallback: "[]\n" },
       { rel: "_ops/engine-status.json", fallback: "{}\n" },
@@ -1019,6 +1075,77 @@ export function tryDeterministicHeal({
     };
   }
 
+  // Playbook 12: Remotion Compositor frame-seek / out-of-range asset recovery
+  if (!isJsRuntimeError && /No frame found at position|Compositor error|Could not extract frame from compositor/i.test(combined)) {
+    if (!dryRun) {
+      purgeTempBuildDirs({ includeWork: false });
+      sleepSyncMs(3000);
+    }
+    return {
+      healed: true,
+      category: "remotion_repair",
+      recoveryMode: "retry",
+      diagnosis: "Remotion compositor failed while decoding an asset frame position.",
+      fixSummary: "Purged cached Remotion bundle & temporary media assets before retrying render.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 13: YouTube daily upload or API quota limit reached (graceful pause, preserve artifacts)
+  if (!isJsRuntimeError && /YOUTUBE_QUOTA_EXCEEDED|uploadLimitExceeded|quotaExceeded|exceeded the number of videos they may upload/i.test(combined)) {
+    return {
+      healed: true,
+      category: "quota_paused",
+      recoveryMode: "already_done",
+      diagnosis: "YouTube daily upload or API quota limit reached; rendered artifacts are preserved for upload after quota reset.",
+      fixSummary: "Paused YouTube upload gracefully until daily quota resets at midnight PT.",
+      fixedFiles: [],
+    };
+  }
+
+  // Playbook 15: Missing Documentary or Storyboard queue item recovery
+  const docOrSbMatch = combined.match(/(Documentary|Storyboard)\s+"([^"]+)"\s+not found/i);
+  if (docOrSbMatch) {
+    const kind = docOrSbMatch[1].toLowerCase();
+    const targetId = docOrSbMatch[2];
+    const relQueue = kind === "documentary" ? "_queue/documentaries.json" : "_queue/storyboards.json";
+    if (dryRun) {
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `${docOrSbMatch[1]} "${targetId}" was missing from ${relQueue}.`,
+        fixSummary: `Syncing or restoring "${targetId}" from git history into ${relQueue}.`,
+        fixedFiles: [relQueue],
+      };
+    }
+    runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+    const restored = findItemInGitHistory(
+      relQueue,
+      (parsed) => {
+        const list = Array.isArray(parsed?.items) ? parsed.items : Array.isArray(parsed?.storyboards) ? parsed.storyboards : Array.isArray(parsed) ? parsed : [];
+        return list.find((x) => x?.id === targetId);
+      },
+      20
+    );
+    if (restored) {
+      const absQueue = path.join(WORKSPACE_ROOT, relQueue);
+      let cur = {};
+      try { cur = JSON.parse(fs.readFileSync(absQueue, "utf8")); } catch {}
+      const key = kind === "documentary" ? "items" : "storyboards";
+      const existing = Array.isArray(cur?.[key]) ? cur[key].filter((x) => x?.id !== targetId) : [];
+      fs.writeFileSync(absQueue, JSON.stringify({ ...cur, updatedAt: new Date().toISOString(), [key]: [restored, ...existing] }, null, 2) + "\n", "utf8");
+      return {
+        healed: true,
+        category: "queue_recovery",
+        recoveryMode: "retry",
+        diagnosis: `Restored missing ${kind} "${targetId}" from git history.`,
+        fixSummary: `Restored "${targetId}" into ${relQueue} prior to retry.`,
+        fixedFiles: [relQueue],
+      };
+    }
+  }
+
   return { healed: false };
 }
 
@@ -1159,10 +1286,10 @@ async function callDoctorModel(prompt) {
     if (hit) return hit;
   }
 
-  // 5. Hugging Face Router
+  // 5. Hugging Face Router (Qwen 4 + Qwen 3.8 + Llama 3.3)
   const hfToken = process.env.HF_TOKEN?.trim();
   if (hfToken) {
-    for (const model of ["Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.3-70B-Instruct"]) {
+    for (const model of ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3.8-27B", "meta-llama/Llama-3.3-70B-Instruct"]) {
       const hit = await callOpenAiCompatibleDoctor({
         url: "https://router.huggingface.co/v1/chat/completions",
         apiKey: hfToken,
@@ -1175,10 +1302,10 @@ async function callDoctorModel(prompt) {
     }
   }
 
-  // 6. OpenRouter Free Fallback
+  // 6. OpenRouter Free Fallback (Gemma 4 + Llama 3.3)
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
   if (orKey) {
-    for (const model of ["meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen-2.5-72b-instruct:free"]) {
+    for (const model of ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free"]) {
       const hit = await callOpenAiCompatibleDoctor({
         url: "https://openrouter.ai/api/v1/chat/completions",
         apiKey: orKey,
@@ -1201,12 +1328,17 @@ function buildDoctorPrompt({
   codeSnippets,
   previousFeedback = "",
   previousAttemptDiff = "",
+  recentCommits = "",
   attempt = 1,
 }) {
   return `You are the QAB Backend Self-Healing Doctor (Attempt ${attempt}/2).
 A Node.js / Remotion / TypeScript backend automation job just failed on GitHub Actions.
 Analyze the error, stack trace, and source code snippets, and return a JSON object with a surgical fix if it is a code bug.
 ${
+  recentCommits
+    ? `\nRECENT COMMITS (check if a recent change introduced the bug):\n${recentCommits}\n`
+    : ""
+}${
   previousAttemptDiff
     ? `\nPREVIOUS SELF-HEAL ATTEMPT ALREADY APPLIED THIS PATCH (do NOT undo or repeat it — fix the remaining root cause):\n${previousAttemptDiff}\n`
     : ""
@@ -1338,6 +1470,40 @@ async function main() {
   if (!isFatalCodeError && !isBuildOrToolError) {
     for (const rule of KNOWN_USER_ISSUES) {
       if (rule.pattern.test(fatalText)) {
+        // Playbook 17: Live OAuth check — recover automatically if OAuth was just a transient blip
+        if (rule.id === "youtube_oauth" && process.env.YOUTUBE_CLIENT_SECRET_JSON && process.env.YOUTUBE_TOKEN_JSON) {
+          const liveAuth = await verifyYouTubeAuthLive().catch(() => ({ ok: false, message: "live check errored" }));
+          if (liveAuth.ok) {
+            writeEngineStatus({
+              ...baseMeta,
+              state: "healed_retrying",
+              category: "oauth_transient_retry",
+              diagnosis: "OAuth refresh succeeded on live verification probe; prior upload error was transient.",
+              fixSummary: "Verified live YouTube OAuth token refresh and retrying publish cleanly.",
+              userActionRequired: "",
+              fixedFiles: [],
+            });
+            pushEngineStatus("chore(self-heal): OAuth transient probe succeeded");
+            writeGhOutput("healed", "true");
+            writeGhOutput("recovery_mode", "retry");
+            console.log("[SELF-HEAL] YouTube OAuth live probe succeeded; retrying transient failure.");
+            process.exit(0);
+          }
+          const diagMsg = `${errorSummary} (Live OAuth probe: ${liveAuth.message})`;
+          writeEngineStatus({
+            ...baseMeta,
+            state: "needs_user_action",
+            category: rule.category,
+            diagnosis: diagMsg,
+            fixSummary: "",
+            userActionRequired: rule.userActionRequired,
+          });
+          pushEngineStatus("chore(self-heal): report user action required");
+          writeGhOutput("healed", "false");
+          console.log(`[SELF-HEAL] User action required (${rule.category}): ${rule.userActionRequired}`);
+          process.exit(2);
+        }
+
         writeEngineStatus({
           ...baseMeta,
           state: "needs_user_action",
@@ -1366,6 +1532,7 @@ async function main() {
 
   const codeSnippets = buildCodeSnippets(fileRefs, focal);
   const previousAttemptDiff = getPreviousSelfHealDiff(attempt);
+  const recentCommits = redactSecrets(runGit(["log", "-5", "--oneline"]).stdout || "").slice(0, 600);
   let previousFeedback = "";
 
   for (let pass = 1; pass <= 3; pass++) {
@@ -1378,6 +1545,7 @@ async function main() {
         codeSnippets,
         previousFeedback,
         previousAttemptDiff,
+        recentCommits,
         attempt,
       });
       plan = await callDoctorModel(prompt);

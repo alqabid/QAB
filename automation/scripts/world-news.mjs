@@ -40,7 +40,7 @@ import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
 import { downloadClipToPath, downloadNewsVideoClip, queryYtDlpPlaylist } from "./scout.mjs";
 import { buildCaptionPages } from "./direct.mjs";
 import { getBundleUrl } from "./render-short.mjs";
-import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
+import { checkYouTubeAuthFiles, formatGoogleApiError, uploadShortToYouTube } from "./upload-youtube.mjs";
 
 const NEWS_QUEUE_PATH = path.join(PATHS.root || PATHS.workspace, "_queue", "news.json");
 const FPS = 30;
@@ -4005,37 +4005,45 @@ if (isMain) {
       "1"
   );
 
-  if (xUrlArg && !isScout && !isAutopilot && !idArg) {
-    const xStory = await createStoryFromXUrl(xUrlArg, {
-      category: catArg,
-      region: regionArg,
-      newsStyle: styleArg,
-    });
-    await publishWorldNews({
-      newsId: xStory.id,
-      newsStyle: styleArg,
-      allowPhotoFallback: true,
-      isDemo,
-      isDry,
-    });
-  } else if (isScout) {
-    await scoutWorldwideNews({ category: catArg, region: regionArg, newsStyle: styleArg, limit: 8 });
-  } else if (isAutopilot) {
-    await runWorldNewsAutopilot({
-      category: catArg,
-      region: regionArg,
-      maxPosts: maxPostsArg,
-      newsStyle: styleArg,
-      isDemo,
-      isDry,
-    });
-  } else {
-    await publishWorldNews({
-      newsId: idArg,
-      newsStyle: styleArg,
-      allowPhotoFallback: Boolean(idArg),
-      isDemo,
-      isDry,
-    });
+  try {
+    if (xUrlArg && !isScout && !isAutopilot && !idArg) {
+      const xStory = await createStoryFromXUrl(xUrlArg, {
+        category: catArg,
+        region: regionArg,
+        newsStyle: styleArg,
+      });
+      await publishWorldNews({
+        newsId: xStory.id,
+        newsStyle: styleArg,
+        allowPhotoFallback: true,
+        isDemo,
+        isDry,
+      });
+    } else if (isScout) {
+      await scoutWorldwideNews({ category: catArg, region: regionArg, newsStyle: styleArg, limit: 8 });
+    } else if (isAutopilot) {
+      await runWorldNewsAutopilot({
+        category: catArg,
+        region: regionArg,
+        maxPosts: maxPostsArg,
+        newsStyle: styleArg,
+        isDemo,
+        isDry,
+      });
+    } else {
+      await publishWorldNews({
+        newsId: idArg,
+        newsStyle: styleArg,
+        allowPhotoFallback: Boolean(idArg),
+        isDemo,
+        isDry,
+      });
+    }
+  } catch (err) {
+    const gInfo = formatGoogleApiError(err);
+    const cleanMsg = gInfo?.reason || gInfo?.status ? gInfo.message : String(err?.message || err || "Unknown error");
+    console.error(`[WORLD-NEWS] Fatal error: ${cleanMsg}`);
+    if (err?.stack) console.error(String(err.stack).split(/\r?\n/).slice(0, 6).join("\n"));
+    process.exit(1);
   }
 }
