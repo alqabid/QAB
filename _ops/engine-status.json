@@ -1,5 +1,5 @@
 {
-  "state": "healed_retrying",
+  "state": "healthy",
   "action": "render-documentary",
   "proposalId": "doc_mxfxd2l7_6943",
   "runNumber": 223,
@@ -7,11 +7,11 @@
   "attempt": 2,
   "maxAttempts": 2,
   "category": "remotion_repair",
-  "errorSummary": "Error: [UPLOAD] YouTube OAuth invalid_grant (HTTP 400 (invalid_grant): Token has been expired or revoked.)",
-  "diagnosis": "Remotion headless browser or bundle server crashed during render.",
-  "fixSummary": "Purged temporary Remotion/Chromium caches and prepared clean render retry.",
+  "errorSummary": "",
+  "diagnosis": "",
+  "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T14:53:52.579Z"
+  "updatedAt": "2026-12-13T16:44:58.529Z"
 }
