@@ -887,11 +887,7 @@ export async function resolveSliceTranscript(candidate, durationSec, runWhisperF
 async function fetchYouTubeTranscriptTimeline(cleanUrl, meta = null) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "qab-subs-"));
   const chosen = pickBestSubtitleLang(meta);
-  const subLangsArg = chosen.lang
-    ? chosen.isEnglish
-      ? `${chosen.lang},en.*,en`
-      : `${chosen.lang},en.*,en`
-    : "en.*,en,hi,es,fr,pt,ar,ko,ja";
+  const subLangsArg = chosen.lang ? chosen.lang : "en";
 
   try {
     let files = [];
@@ -916,11 +912,11 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl, meta = null) {
           ],
           { capture: true }
         );
-        files = fs.readdirSync(tmpDir).filter((f) => f.endsWith(".vtt"));
-        if (files.length > 0) break;
       } catch {
-        // try next yt-dlp profile
+        // yt-dlp may exit non-zero on a secondary subtitle track even if primary .vtt saved
       }
+      files = fs.readdirSync(tmpDir).filter((f) => f.endsWith(".vtt"));
+      if (files.length > 0) break;
     }
     if (files.length === 0) {
       return { entries: [], cues: [], lang: chosen.lang || "", isEnglish: Boolean(chosen.isEnglish) };
@@ -1021,6 +1017,10 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl, meta = null) {
         .sort((a, b) => a.sec - b.sec)
         .slice(0, 130);
     }
+
+    console.log(
+      `[SCOUT] Loaded ${cues.length} subtitle cues (${entries.length} timeline buckets, lang=${detectedLang || "unknown"}) behind the scenes (0 MB video downloaded).`
+    );
 
     return {
       entries,

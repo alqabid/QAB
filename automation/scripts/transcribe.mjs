@@ -237,14 +237,30 @@ export async function transcribeClip(videoPath, workDir) {
 
   const { whisperFolder, model } = await ensureWhisperReady();
 
-  const whisperCppOutput = await transcribe({
-    inputPath: wavPath,
-    whisperPath: whisperFolder,
-    whisperCppVersion: WHISPER_CPP_VERSION,
-    model,
-    tokenLevelTimestamps: true,
-    tokensPerItem: 1,
-  });
+  let whisperCppOutput;
+  try {
+    whisperCppOutput = await transcribe({
+      inputPath: wavPath,
+      whisperPath: whisperFolder,
+      whisperCppVersion: WHISPER_CPP_VERSION,
+      model,
+      tokenLevelTimestamps: true,
+      tokensPerItem: 1,
+    });
+  } catch (err) {
+    if (!/unknown argument:\s*--dtw/i.test(String(err?.message || ""))) {
+      throw err;
+    }
+    console.warn("[TRANSCRIBE] Cached whisper.cpp binary lacks --dtw; retrying with tokenLevelTimestamps=false.");
+    whisperCppOutput = await transcribe({
+      inputPath: wavPath,
+      whisperPath: whisperFolder,
+      whisperCppVersion: WHISPER_CPP_VERSION,
+      model,
+      tokenLevelTimestamps: false,
+      tokensPerItem: 1,
+    });
+  }
 
   const { captions } = toCaptions({ whisperCppOutput });
 
