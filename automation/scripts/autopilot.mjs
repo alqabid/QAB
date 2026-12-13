@@ -28,6 +28,7 @@ import { detectStreamLayout } from "./lib/layout.mjs";
 import { writeEngineStatus, summarizeError } from "./lib/engine-status.mjs";
 import { detectComedySfxAndStickers } from "./lib/comedy-fx.mjs";
 import {
+  buildYouTubeUrlError,
   downloadClipToPath,
   findAuthenticBrollForStreamer,
   findClipCandidates,
@@ -1473,6 +1474,9 @@ async function main() {
       ]);
 
       if (clipScout.clearedCount === 0 && clipScout.candidates.length === 0) {
+        if (targetYoutubeUrl) {
+          throw buildYouTubeUrlError(targetYoutubeUrl, clipScout.lastError || "");
+        }
         console.log("");
         console.log("[AUTOPILOT] Stopped safely: 0 streamers are cleared in _ops/streamer-permissions.csv.");
         console.log("            Change Policy_Status to OPEN_WITH_CREDIT and re-run, or test with 'npm run autopilot:demo'.");
@@ -1889,15 +1893,7 @@ async function main() {
 
     if (!isDemo && publishedCount === 0) {
       if (targetYoutubeUrl) {
-        const isCookieOrBotErr =
-          Boolean(lastPrepareFailureReason) &&
-          /bot|cookie|sign in|confirm your age|403|login/i.test(lastPrepareFailureReason);
-        const detail = lastPrepareFailureReason ? ` Last error: ${lastPrepareFailureReason}` : "";
-        throw new Error(
-          isCookieOrBotErr
-            ? `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
-            : `Could not extract/download clips from "${targetYoutubeUrl}".${detail}`
-        );
+        throw buildYouTubeUrlError(targetYoutubeUrl, lastPrepareFailureReason);
       }
       if (approvedProposal) {
         const detail = lastPrepareFailureReason ? ` Last error: ${lastPrepareFailureReason}` : "";

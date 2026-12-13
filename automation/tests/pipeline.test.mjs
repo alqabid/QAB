@@ -23,7 +23,7 @@ import {
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import { buildSeenTracker, detectMusicOrFiller } from "../scripts/lib/curation.mjs";
-import { computeMovieSliceCandidateCount, hasUsableYtDlpMetadata } from "../scripts/scout.mjs";
+import { buildYouTubeUrlError, computeMovieSliceCandidateCount, hasUsableYtDlpMetadata } from "../scripts/scout.mjs";
 import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
@@ -715,4 +715,13 @@ test("Multi-part movie slicing avoids same-URL seen-tracker collision, allows dr
   assert.equal(computeMovieSliceCandidateCount(2, 1799), 4);
   assert.equal(computeMovieSliceCandidateCount(3, 10198), 5);
   assert.equal(computeMovieSliceCandidateCount(6, 10198), 8);
+
+  const botErr = buildYouTubeUrlError(
+    "https://youtu.be/Qx2KForKF9k",
+    "Sign in to confirm you're not a bot"
+  );
+  assert.match(botErr.message, /YOUTUBE_COOKIES/);
+
+  const apSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "autopilot.mjs"), "utf8");
+  assert.match(apSrc, /if\s*\(\s*targetYoutubeUrl\s*\)\s*\{\s*throw\s+buildYouTubeUrlError\(targetYoutubeUrl,\s*clipScout\.lastError/);
 });

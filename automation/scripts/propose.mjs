@@ -57,6 +57,7 @@ function buildDurationOptions(format, clipDurationsSec = []) {
   return opts.filter((o, i, arr) => arr.findIndex((x) => x.totalSec === o.totalSec) === i);
 }
 import {
+  buildYouTubeUrlError,
   downloadClipToPath,
   findAuthenticBrollForStreamer,
   findClipCandidates,
@@ -319,6 +320,7 @@ async function main() {
   try {
     let clipCandidates = [];
     let newsCandidates = [];
+    let scoutFailureReason = "";
 
     if (isDemo) {
       const clipA = path.join(tempRoot, "demo-a.mp4");
@@ -417,6 +419,9 @@ async function main() {
         targetYoutubeUrl ? Promise.resolve({ candidates: [] }) : findNewsCandidates(),
       ]);
       clipCandidates = clipScout.candidates;
+      if (clipScout.lastError) {
+        scoutFailureReason = clipScout.lastError;
+      }
       if (targetYoutubeUrl && explicitCount === 0 && clipCandidates.length > 0) {
         targetCount = Math.max(
           1,
@@ -458,7 +463,7 @@ async function main() {
     const consumedClipIds = new Set();
     let candCursor = 0;
     let verifyCounter = 0;
-    let lastVerifyFailureReason = "";
+    let lastVerifyFailureReason = scoutFailureReason;
     const recordFailureReason = (reason) => {
       if (reason) lastVerifyFailureReason = reason;
     };
@@ -901,15 +906,7 @@ async function main() {
 
     if (newProposals.length === 0) {
       if (targetYoutubeUrl) {
-        const isCookieOrBotErr =
-          Boolean(lastVerifyFailureReason) &&
-          /bot|cookie|sign in|confirm your age|403|login/i.test(lastVerifyFailureReason);
-        const detail = lastVerifyFailureReason ? ` Last error: ${lastVerifyFailureReason}` : "";
-        throw new Error(
-          isCookieOrBotErr
-            ? `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
-            : `Could not extract/download clips from "${targetYoutubeUrl}".${detail}`
-        );
+        throw buildYouTubeUrlError(targetYoutubeUrl, lastVerifyFailureReason);
       }
       console.log("[PROPOSE] No new verified proposals could be created right now.");
       return;

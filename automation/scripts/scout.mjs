@@ -1250,8 +1250,22 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
     } catch {
       // Non-fatal
     }
-    return [];
+    const empty = [];
+    empty.lastError = err?.message || "YouTube link inspection failed";
+    return empty;
   }
+}
+
+export function buildYouTubeUrlError(targetYoutubeUrl, lastReason = "") {
+  const isCookieOrBotErr =
+    Boolean(lastReason) &&
+    /bot|cookie|sign in|confirm your age|403|login/i.test(lastReason);
+  const detail = lastReason ? ` Last error: ${lastReason}` : "";
+  return new Error(
+    isCookieOrBotErr
+      ? `Could not extract/download clips from "${targetYoutubeUrl}". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets.${detail}`
+      : `Could not extract/download clips from "${targetYoutubeUrl}".${detail}`
+  );
 }
 
 export function deduplicateAndInterleave(rawCandidates, preferredTopic = "No Gaming") {
@@ -1368,6 +1382,7 @@ export async function findClipCandidates({
       candidates: urlCandidates,
       clearedCount: urlCandidates.length > 0 ? 1 : 0,
       totalStreamers: 1,
+      lastError: urlCandidates?.lastError || "",
     };
   }
   const targets = parseTargetStreamers(targetStreamers);
