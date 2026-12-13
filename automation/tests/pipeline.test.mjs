@@ -22,6 +22,7 @@ import {
   sanitizeYouTubeUploadMeta,
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
+import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
   craftSmartDocumentaryPackaging,
@@ -620,4 +621,40 @@ test("Documentary smart creative title engine avoids redundant Untold Story of H
   assert.match(fontsSrc, /family:\s*"Inter"/);
   assert.equal(fs.existsSync(path.join(AUTOMATION_ROOT, "public", "fonts", "Inter-Bold.ttf")), true);
   assert.equal(typeof readImageDimensions, "function");
+});
+
+test("Conflict marker cleaner resolves Run #228 engine-status conflicts and Self-Heal recovers Run #228 cookie & sync-state failures", () => {
+  const conflictedStatus = `{
+<<<<<<< HEAD
+  "state": "healthy",
+  "action": "publish-news",
+  "runNumber": 223,
+=======
+  "state": "needs_user_action",
+  "action": "propose",
+  "runNumber": 228,
+>>>>>>> eb28c20 (chore(self-heal): report user action required [skip ci])
+  "fixedFiles": []
+}`;
+  const cleaned = stripGitConflictMarkers(conflictedStatus, "theirs");
+  const parsed = JSON.parse(cleaned);
+  assert.equal(parsed.state, "needs_user_action");
+  assert.equal(parsed.runNumber, 228);
+
+  const ytErr = 'Error: Could not extract/download clips from "https://youtu.be/-5VYaTepAQA". Requires fresh YOUTUBE_COOKIES in GitHub Secrets.';
+  const healAttempt1 = tryDeterministicHeal({ errorSummary: ytErr, attempt: 1, dryRun: true });
+  assert.equal(healAttempt1.healed, true);
+  assert.equal(healAttempt1.category, "ytdlp_cookie_recovery");
+  assert.equal(healAttempt1.recoveryMode, "retry");
+
+  const healAttempt2 = tryDeterministicHeal({ errorSummary: ytErr, attempt: 2, dryRun: true });
+  assert.equal(healAttempt2.healed, false);
+
+  const syncHeal = tryDeterministicHeal({
+    errorSummary: "Fatal error: Failed to sync state after 5 attempts: non-fast-forward",
+    attempt: 1,
+    dryRun: true,
+  });
+  assert.equal(syncHeal.healed, true);
+  assert.equal(syncHeal.category, "git_repair");
 });

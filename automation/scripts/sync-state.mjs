@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { WORKSPACE_ROOT } from "./lib/env.mjs";
+import { stripGitConflictMarkers } from "./lib/engine-status.mjs";
 
 const TRACKED_FILES = [
   "_queue/proposals.json",
@@ -15,12 +16,33 @@ const TRACKED_FILES = [
 ];
 
 function safeJsonParse(text, fallback) {
+  const src = String(text || "");
+  if (!src.trim()) return fallback;
+  if (src.includes("<<<<<<<")) {
+    for (const side of ["theirs", "ours"]) {
+      try {
+        const parsed = JSON.parse(stripGitConflictMarkers(src, side));
+        if (parsed !== null && parsed !== undefined) return parsed;
+      } catch {}
+    }
+  }
   try {
-    const parsed = JSON.parse(String(text || ""));
+    const parsed = JSON.parse(src);
     return parsed ?? fallback;
   } catch {
     return fallback;
   }
+}
+
+function cleanGitWorkspaceState() {
+  const lockAbs = path.join(WORKSPACE_ROOT, ".git", "index.lock");
+  if (fs.existsSync(lockAbs)) {
+    try {
+      fs.unlinkSync(lockAbs);
+    } catch {}
+  }
+  runGit(["rebase", "--abort"]);
+  runGit(["merge", "--abort"]);
 }
 
 function normalizeCsvProjectId(line) {
@@ -406,16 +428,18 @@ async function syncStateMain() {
 
   runGit(["config", "user.name", "qab-autopilot-bot"]);
   runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
+  cleanGitWorkspaceState();
 
   let lastErr = "";
-  for (let attempt = 1; attempt <= 5; attempt++) {
+  for (let attempt = 1; attempt <= 8; attempt++) {
+    cleanGitWorkspaceState();
     const fetched = runGit(["fetch", "origin", "main"]);
     if (!fetched.ok) {
       lastErr = fetched.stderr || "git fetch failed";
     } else {
-      const reset = runGit(["reset", "--hard", "origin/main"]);
-      if (!reset.ok) {
-        lastErr = reset.stderr || "git reset failed";
+      const checkout = runGit(["checkout", "-B", "main", "origin/main"]);
+      if (!checkout.ok) {
+        lastErr = checkout.stderr || "git checkout -B main origin/main failed";
       } else {
         const remoteProposals = safeJsonParse(readWorkspaceFile("_queue/proposals.json"), []);
         const baseProposals = safeJsonParse(baseSnap["_queue/proposals.json"], []);
@@ -495,13 +519,13 @@ async function syncStateMain() {
       }
     }
 
-    if (attempt < 5) {
-      const waitMs = 1000 + Math.floor(Math.random() * 2000);
+    if (attempt < 8) {
+      const waitMs = Math.min(7000, 1200 * attempt + Math.floor(Math.random() * 1500));
       await new Promise((r) => setTimeout(r, waitMs));
     }
   }
 
-  throw new Error(`Failed to sync state after 5 attempts: ${lastErr}`);
+  throw new Error(`Failed to sync state after 8 attempts: ${lastErr}`);
 }
 
 const isDirectRun =

@@ -363,9 +363,16 @@ function getYtDlpCommonArgs() {
   return args;
 }
 
+function shouldSkipYouTubeCookies() {
+  return (
+    process.env.QAB_IGNORE_YT_COOKIES === "1" ||
+    fs.existsSync(path.join(PATHS.automation, ".tmp-autopilot", ".skip-yt-cookies"))
+  );
+}
+
 function getYtDlpBaseArgs(targetUrl = "") {
   const args = getYtDlpCommonArgs();
-  const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
+  const cookiesContent = shouldSkipYouTubeCookies() ? "" : process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
     const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
     if (!fs.existsSync(cookieFile)) {
@@ -384,7 +391,7 @@ function getYtDlpClientProfiles(targetUrl = "") {
 
   const common = getYtDlpCommonArgs();
   const profiles = [];
-  const cookiesContent = process.env.YOUTUBE_COOKIES?.trim();
+  const cookiesContent = shouldSkipYouTubeCookies() ? "" : process.env.YOUTUBE_COOKIES?.trim();
   if (cookiesContent) {
     const cookieFile = path.join(PATHS.automation, ".yt-cookies.txt");
     if (!fs.existsSync(cookieFile)) {

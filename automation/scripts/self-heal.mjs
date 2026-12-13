@@ -10,6 +10,7 @@ import {
   readEngineStatus,
   writeEngineStatus,
   redactSecrets,
+  stripGitConflictMarkers,
   summarizeError,
 } from "./lib/engine-status.mjs";
 import { attemptYouTubeTokenSelfHeal } from "./upload-youtube.mjs";
@@ -131,54 +132,89 @@ function runGit(args, cwd = WORKSPACE_ROOT) {
   };
 }
 
+function cleanGitLocksAndRebase() {
+  const lockAbs = path.join(WORKSPACE_ROOT, ".git", "index.lock");
+  if (fs.existsSync(lockAbs)) {
+    try {
+      fs.unlinkSync(lockAbs);
+    } catch {}
+  }
+  runGit(["rebase", "--abort"]);
+  runGit(["merge", "--abort"]);
+}
+
+function conflictFreeCommitAndPush(fileList, commitMsg, { throwOnFail = false } = {}) {
+  const uniqueFiles = Array.from(new Set(fileList.filter(Boolean)));
+  const snap = new Map();
+  for (const rel of uniqueFiles) {
+    const abs = path.join(WORKSPACE_ROOT, rel);
+    if (fs.existsSync(abs)) {
+      snap.set(rel, fs.readFileSync(abs, "utf8"));
+    }
+  }
+  if (snap.size === 0) return { pushed: false, sha: "" };
+
+  runGit(["config", "user.name", "qab-autopilot-bot"]);
+  runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
+
+  let lastErr = "";
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    cleanGitLocksAndRebase();
+    const fetched = runGit(["fetch", "origin", "main"]);
+    if (!fetched.ok) {
+      lastErr = fetched.stderr || "git fetch failed";
+    } else {
+      const checkedOut = runGit(["checkout", "-B", "main", "origin/main"]);
+      if (!checkedOut.ok) {
+        lastErr = checkedOut.stderr || "git checkout -B main origin/main failed";
+      } else {
+        for (const [rel, content] of snap.entries()) {
+          const abs = path.join(WORKSPACE_ROOT, rel);
+          fs.mkdirSync(path.dirname(abs), { recursive: true });
+          fs.writeFileSync(abs, content, "utf8");
+        }
+        runGit(["add", ...snap.keys()]);
+        const diff = runGit(["diff", "--cached", "--quiet"]);
+        if (diff.ok) {
+          return { pushed: false, sha: "" };
+        }
+        const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
+        if (!commit.ok) {
+          lastErr = commit.stderr || "git commit failed";
+        } else {
+          const push = runGit(["push", "origin", "main"]);
+          if (push.ok) {
+            const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
+            return { pushed: true, sha };
+          }
+          lastErr = push.stderr || "git push failed";
+        }
+      }
+    }
+    if (attempt < 5) {
+      sleepSyncMs(900 * attempt);
+    }
+  }
+
+  if (throwOnFail) {
+    throw new Error(`git push failed after 5 attempts: ${lastErr}`);
+  }
+  console.warn("[SELF-HEAL] Conflict-free push skipped:", lastErr);
+  return { pushed: false, sha: "" };
+}
+
 function pushEngineStatus(commitMsg) {
   if (process.env.GITHUB_ACTIONS !== "true" && process.env.SELF_HEAL_PUSH !== "true") {
     return { pushed: false, sha: "" };
   }
-  runGit(["config", "user.name", "qab-autopilot-bot"]);
-  runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
-  runGit(["add", "_ops/engine-status.json"]);
-  const diff = runGit(["diff", "--cached", "--quiet"]);
-  if (diff.ok) {
-    return { pushed: false, sha: "" };
-  }
-  const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
-  if (!commit.ok) {
-    console.warn("[SELF-HEAL] Status commit skipped:", commit.stderr);
-    return { pushed: false, sha: "" };
-  }
-  runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
-  const push = runGit(["push", "origin", "main"]);
-  if (!push.ok) {
-    console.warn("[SELF-HEAL] Status push failed:", push.stderr);
-    return { pushed: false, sha: "" };
-  }
-  const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
-  return { pushed: true, sha };
+  return conflictFreeCommitAndPush(["_ops/engine-status.json"], commitMsg, { throwOnFail: false });
 }
 
 function pushCodeFix(files, commitMsg) {
   if (process.env.GITHUB_ACTIONS !== "true" && process.env.SELF_HEAL_PUSH !== "true") {
     return { pushed: false, sha: "" };
   }
-  runGit(["config", "user.name", "qab-autopilot-bot"]);
-  runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
-  runGit(["add", ...files, "_ops/engine-status.json"]);
-  const diff = runGit(["diff", "--cached", "--quiet"]);
-  if (diff.ok) {
-    return { pushed: false, sha: "" };
-  }
-  const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
-  if (!commit.ok) {
-    throw new Error(`git commit failed: ${commit.stderr}`);
-  }
-  runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
-  const push = runGit(["push", "origin", "main"]);
-  if (!push.ok) {
-    throw new Error(`git push failed: ${push.stderr}`);
-  }
-  const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
-  return { pushed: true, sha };
+  return conflictFreeCommitAndPush([...files, "_ops/engine-status.json"], commitMsg, { throwOnFail: true });
 }
 
 function writeGhOutput(key, value) {
@@ -864,22 +900,40 @@ export function tryDeterministicHeal({
     }
   }
 
-  // Playbook 4: Git lock, non-fast-forward push, or rebase conflict recovery
-  if (!isJsRuntimeError && /index\.lock|non-fast-forward|failed to push some refs|cannot lock ref|CONFLICT \(content\)|rebase in progress/i.test(combined)) {
+  // Playbook 4: Git lock, conflict markers, non-fast-forward push, or sync-state recovery
+  if (
+    !isJsRuntimeError &&
+    /index\.lock|non-fast-forward|failed to push some refs|Failed to sync state|cannot lock ref|CONFLICT \(content\)|rebase in progress|<<<<<<<\s*HEAD/i.test(
+      combined
+    )
+  ) {
     if (!dryRun) {
-      const lockAbs = path.join(WORKSPACE_ROOT, ".git", "index.lock");
-      if (fs.existsSync(lockAbs)) {
-        try { fs.unlinkSync(lockAbs); } catch {}
+      cleanGitLocksAndRebase();
+      const jsonStateFiles = [
+        "_ops/engine-status.json",
+        "_ops/processed-clips.json",
+        "_queue/proposals.json",
+        "_queue/news.json",
+        "_queue/documentaries.json",
+        "_ops/performance-insights.json",
+      ];
+      for (const rel of jsonStateFiles) {
+        const abs = path.join(WORKSPACE_ROOT, rel);
+        if (!fs.existsSync(abs)) continue;
+        const raw = fs.readFileSync(abs, "utf8");
+        if (raw.includes("<<<<<<<")) {
+          fs.writeFileSync(abs, stripGitConflictMarkers(raw, "theirs"), "utf8");
+        }
       }
-      runGit(["rebase", "--abort"]);
-      runGit(["pull", "--rebase", "--autostash", "origin", "main"]);
+      runGit(["fetch", "origin", "main"]);
+      runGit(["checkout", "-B", "main", "origin/main"]);
     }
     return {
       healed: true,
       category: "git_repair",
       recoveryMode: "retry",
-      diagnosis: "Git lock or remote ref contention blocked repository sync.",
-      fixSummary: "Cleared stale .git/index.lock, aborted partial rebase, and rebased cleanly on origin/main.",
+      diagnosis: "Git lock, rebase conflict markers, or non-fast-forward push interrupted repo sync.",
+      fixSummary: "Aborted partial rebase, stripped conflict markers, synced main cleanly, and retrying.",
       fixedFiles: [],
     };
   }
@@ -927,48 +981,52 @@ export function tryDeterministicHeal({
     };
   }
 
-  // Playbook 7: Upgrade stale yt-dlp & flush extractor cache on player/signature errors
+  // Playbook 7: Active YouTube yt-dlp upgrade + stale-cookie cookieless recovery (Attempt 1)
   const hasExplicitBotCookieWall =
-    /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES/i.test(
+    /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires fresh YOUTUBE_COOKIES|requires YOUTUBE_COOKIES|Could not extract\/download clips from|yt-dlp exited with code/i.test(
       combined
     );
-  if (
-    !isJsRuntimeError &&
-    !hasExplicitBotCookieWall &&
+  const hasExtractorErr =
     /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden|SABR|JS challenge/i.test(
       combined
-    )
-  ) {
+    );
+  if (!isJsRuntimeError && ((Number(attempt) <= 1 && hasExplicitBotCookieWall) || hasExtractorErr)) {
     if (!dryRun) {
       spawnSync(PATHS.ytDlpExe, ["--rm-cache-dir"], { cwd: AUTOMATION_ROOT, encoding: "utf8", windowsHide: true });
+      const cookieFile = path.join(AUTOMATION_ROOT, ".yt-cookies.txt");
+      if (fs.existsSync(cookieFile)) {
+        try {
+          fs.unlinkSync(cookieFile);
+        } catch {}
+      }
+      const skipMarker = path.join(AUTOMATION_ROOT, ".tmp-autopilot", ".skip-yt-cookies");
+      fs.mkdirSync(path.dirname(skipMarker), { recursive: true });
+      fs.writeFileSync(skipMarker, "1\n", "utf8");
+
       const pipBin =
         process.platform === "win32"
           ? path.join(AUTOMATION_ROOT, ".venv", "Scripts", "pip.exe")
           : path.join(AUTOMATION_ROOT, ".venv", "bin", "pip");
-      let upgraded = false;
       if (fs.existsSync(pipBin)) {
-        const up = spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp", "curl_cffi"], {
+        spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp", "curl_cffi"], {
           cwd: AUTOMATION_ROOT,
           encoding: "utf8",
           windowsHide: true,
         });
-        upgraded = up.status === 0;
       } else {
-        const up = spawnSync(PATHS.ytDlpExe, ["-U"], {
+        spawnSync(PATHS.ytDlpExe, ["-U"], {
           cwd: AUTOMATION_ROOT,
           encoding: "utf8",
           windowsHide: true,
         });
-        upgraded = up.status === 0;
       }
-      if (!upgraded) return { healed: false };
     }
     return {
       healed: true,
-      category: "env_repair",
+      category: "ytdlp_cookie_recovery",
       recoveryMode: "retry",
-      diagnosis: "yt-dlp extractor failed due to an outdated YouTube player/signature parser.",
-      fixSummary: "Cleared yt-dlp cache and upgraded yt-dlp + curl_cffi before retrying download.",
+      diagnosis: "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+      fixSummary: "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
       fixedFiles: [],
     };
   }

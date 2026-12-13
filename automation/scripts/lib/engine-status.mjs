@@ -38,12 +38,35 @@ export function summarizeError(err) {
   return firstLine.trim().slice(0, 240);
 }
 
+/**
+ * Strips git conflict markers (`<<<<<<< ... ======= ... >>>>>>>`) from text, keeping
+ * either the incoming ("theirs") or current ("ours") side cleanly.
+ */
+export function stripGitConflictMarkers(rawText, prefer = "theirs") {
+  const src = String(rawText || "");
+  if (!src.includes("<<<<<<<")) return src;
+  return src.replace(
+    /<<<<<<<[^\r\n]*\r?\n([\s\S]*?)=======\r?\n([\s\S]*?)>>>>>>>[^\r\n]*(?:\r?\n)?/g,
+    (_, ours, theirs) => (prefer === "ours" ? ours : theirs)
+  );
+}
+
 export function readEngineStatus() {
   try {
     if (!fs.existsSync(PATHS.engineStatusJson)) {
       return { ...DEFAULT_STATUS };
     }
-    const parsed = JSON.parse(fs.readFileSync(PATHS.engineStatusJson, "utf8"));
+    const raw = fs.readFileSync(PATHS.engineStatusJson, "utf8");
+    let parsed = null;
+    if (raw.includes("<<<<<<<")) {
+      try {
+        parsed = JSON.parse(stripGitConflictMarkers(raw, "theirs"));
+      } catch {
+        parsed = JSON.parse(stripGitConflictMarkers(raw, "ours"));
+      }
+    } else {
+      parsed = JSON.parse(raw);
+    }
     return { ...DEFAULT_STATUS, ...(parsed && typeof parsed === "object" ? parsed : {}) };
   } catch {
     return { ...DEFAULT_STATUS };

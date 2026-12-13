@@ -892,7 +892,7 @@ async function main() {
     if (newProposals.length === 0) {
       if (targetYoutubeUrl) {
         const isCookieOrBotErr =
-          !lastVerifyFailureReason ||
+          Boolean(lastVerifyFailureReason) &&
           /bot|cookie|sign in|confirm your age|403|login/i.test(lastVerifyFailureReason);
         const detail = lastVerifyFailureReason ? ` Last error: ${lastVerifyFailureReason}` : "";
         throw new Error(
