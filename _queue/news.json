@@ -1,6 +1,1104 @@
 {
-  "updatedAt": "2026-12-13T19:13:49.505Z",
+  "updatedAt": "2026-12-13T19:31:23.270Z",
   "stories": [
+    {
+      "id": "wn_f3ba75bd85",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout",
+      "hookHeadline": "REDKNAPP PROVEN WRONG IN 6-0 ROUT",
+      "viralTitle": "Redknapp Proven Wrong as Aston Villa Cruise to 6-0 Rout #shorts",
+      "summary": "Three Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.",
+      "sourceName": "TEAMtalk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMHFJdi1iU0RzYWdma2M0VE5hcG9NR21UZGFoTTF5M1JSdGg4Y1l1TVoyS19UanIwRFIySFBQRjRjNXFkMzFuNFBLclRBaUpJYVRTVnp1TjIxZU1TSVliNzRaODVXc0hJd2ZGeWhuZEpfZmRNanJYcjFSY1lBd0pQa04tU1F4SXh5Zm9uOWJJVWI4dWw1MHFoMzBYSVdCVEhFeWtOTU9nWV9JOUlYdHNKU2FkSGh0T2hidmM5RWJuN1BDOGNjUUE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:19:50 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Nicolas Jackson",
+      "createdAt": "2026-12-13T19:26:35.694Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "THREE Aston Villa",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#AstonVilla",
+        "#AVFC",
+        "#Redknapp",
+        "#PremierLeague",
+        "#FootballNews",
+        "#TransferNews",
+        "#SoccerShorts",
+        "#SkySports",
+        "#FootballDaily",
+        "#ViralFootball",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "THREE Aston Villa",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "THREEAstonVilla",
+        "Redknapp",
+        "AstonVilla",
+        "fyp",
+        "AVFC",
+        "PremierLeague",
+        "FootballNews"
+      ],
+      "youtubeDescription": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout\nThree Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.\nReported via TEAMtalk.\nFollow @qabid1 for fast daily world news.\n#AstonVilla #AVFC #Redknapp #PremierLeague #FootballNews #TransferNews #SoccerShorts #SkySports #FootballDaily #ViralFootball #shorts #viral",
+      "videoQueries": [
+        "Aston Villa players celebrate rout",
+        "Redknapp football pundit studio reaction",
+        "Aston Villa summer signings match action",
+        "Aston Villa summer signings 6-0",
+        "Redknapp football pundit interview",
+        "Aston Villa players celebrating goal"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Three Aston Villa summer signings stunned on the pitch during a dominant six-nil rout.",
+          "layout": "full",
+          "videoQuery": "Aston Villa players celebrate rout",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "THREE Aston Villa",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic broadcast footage of Aston Villa players celebrating an emphatic goal on the pitch.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The massive performance has officially proven football pundit Redknapp completely wrong.",
+          "layout": "full",
+          "videoQuery": "Redknapp football pundit studio reaction",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "THREE Aston Villa",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing pundit Redknapp speaking in a television studio alongside match graphics.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The club's new summer recruits delivered immediate results to silence all outside doubts.",
+          "layout": "full",
+          "videoQuery": "Aston Villa summer signings match action",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "THREE Aston Villa",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-energy match highlights of Aston Villa's new signings dominating play during the six-nil win.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_47e2bbeae9",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Tampa Bay Buccaneers linebacker Josiah Trotter recovers fumble coughed up by Ravens wide receiver Zay Flowers",
+      "hookHeadline": "BUCS SECURE HUGE TURNOVER",
+      "viralTitle": "Josiah Trotter RECOVERS Zay Flowers Fumble! #shorts",
+      "summary": "Tampa Bay Buccaneers linebacker Josiah Trotter recovered a fumble coughed up by Baltimore Ravens wide receiver Zay Flowers.",
+      "sourceName": "NFL.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0VJSmdCM3Y2c2J2eUJVRHZMdFBkMGppUnZFNWNNNWN5TERSX3l0TWs0V0lmNVhLcUpOUi1vVmMxdDQwa3N1blJJRXdpVlhqQkVNbUpVY2FEaEQ2bWZrYTlEdHFuamxWdlhvdktGVF9PbE52OERZWEFQRjBveDlJak1fSElsVlhEd0ZJ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:22:15 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "zay flowers",
+      "createdAt": "2026-12-13T19:28:02.696Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Tampa_Bay_Buccaneers_logo.svg/330px-Tampa_Bay_Buccaneers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Tampa Bay Buccaneers",
+          "canonicalTitle": "Tampa Bay Buccaneers",
+          "role": "NFL team in Tampa, Florida",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Tampa_Bay_Buccaneers_logo.svg/330px-Tampa_Bay_Buccaneers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Josiah Trotter",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg/1280px-De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Zay Flowers",
+          "canonicalTitle": "Zay Flowers",
+          "role": "American football player (born 2000)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Zay_Flowers_JUL2024_%2853880447586%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NFL",
+        "#Buccaneers",
+        "#Ravens",
+        "#JosiahTrotter",
+        "#ZayFlowers",
+        "#NFLHighlights",
+        "#TampaBayBuccaneers",
+        "#BaltimoreRavens",
+        "#NFLTurnover",
+        "#FootballShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Tampa Bay Buccaneers",
+        "Josiah Trotter",
+        "Zay Flowers",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "TampaBayBuccaneers",
+        "JosiahTrotter",
+        "ZayFlowers",
+        "Tampa",
+        "NFL"
+      ],
+      "youtubeDescription": "Tampa Bay Buccaneers linebacker Josiah Trotter recovers fumble coughed up by Ravens wide receiver Zay Flowers\nTampa Bay Buccaneers linebacker Josiah Trotter recovered a fumble coughed up by Baltimore Ravens wide receiver Zay Flowers.\nReported via NFL.com.\nFollow @qabid1 for fast daily world news.\n#NFL #Buccaneers #Ravens #JosiahTrotter #ZayFlowers #NFLHighlights #TampaBayBuccaneers #BaltimoreRavens #NFLTurnover #FootballShorts #shorts #viral",
+      "videoQueries": [
+        "Josiah Trotter Buccaneers fumble recovery",
+        "Zay Flowers Ravens fumble",
+        "Josiah Trotter Tampa Bay defense",
+        "Zay Flowers Ravens fumble turnover",
+        "Zay Flowers Baltimore Ravens highlights",
+        "Tampa Bay Buccaneers interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Tampa Bay Buccaneers linebacker Josiah Trotter recovered a fumble against the Baltimore Ravens.",
+          "layout": "full",
+          "videoQuery": "Josiah Trotter Buccaneers fumble recovery",
+          "speakerName": "Newsroom Anchor",
+          "speakerRole": "QAB Sports Presenter",
+          "subjects": [
+            {
+              "name": "Josiah Trotter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg/1280px-De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            {
+              "name": "Tampa Bay Buccaneers",
+              "role": "NFL team in Tampa, Florida",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Tampa_Bay_Buccaneers_logo.svg/330px-Tampa_Bay_Buccaneers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Broadcast footage of Tampa Bay Buccaneers linebacker Josiah Trotter tracking the play on the field",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Ravens wide receiver Zay Flowers coughed up the football during the NFL matchup.",
+          "layout": "full",
+          "videoQuery": "Zay Flowers Ravens fumble",
+          "speakerName": "Newsroom Anchor",
+          "speakerRole": "QAB Sports Presenter",
+          "subjects": [
+            {
+              "name": "Zay Flowers",
+              "role": "American football player (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Zay_Flowers_JUL2024_%2853880447586%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up action angle of Baltimore Ravens wide receiver Zay Flowers losing possession of the ball",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Linebacker Josiah Trotter pounced to complete the turnover for the Tampa Bay defense.",
+          "layout": "full",
+          "videoQuery": "Josiah Trotter Tampa Bay defense",
+          "speakerName": "Newsroom Anchor",
+          "speakerRole": "QAB Sports Presenter",
+          "subjects": [
+            {
+              "name": "Josiah Trotter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg/1280px-De_heksen_verschijnen_aan_Macbeth_and_Banquo%2C_RP-P-2011-67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            {
+              "name": "Tampa Bay Buccaneers",
+              "role": "NFL team in Tampa, Florida",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Tampa_Bay_Buccaneers_logo.svg/330px-Tampa_Bay_Buccaneers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Tight broadcast shot of Josiah Trotter securing the loose football on the turf",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_74b2113aa3",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint",
+      "hookHeadline": "PRAKASH RAJ BOOKED",
+      "viralTitle": "Actor Prakash Raj Booked After BJP Leader Files Complaint #shorts",
+      "summary": "Actor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.",
+      "sourceName": "The Hindu",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQcmowZDVxVTVIazkteFhsdzM1X1hwYXF2UkxoUEpnRzFVdGIwcGhCZnl5ODhpLWZmbGZrR1hEM1ltZ0E2MVM5bG9LQjUyLWNPTDhrWTZxazk3VGZvU1pTRFFQNmtPaElYUkJTbm1kWHh1XzBEZ1hJcWFiU29CZkN2V29rWTdJcWxuekFNSG0xU1NadWZOSVlaWExCWll3enYzLWxhUlRKMk9yN0o2YWdEOU5JTnhlVENGdDItQmxtZVlLYk4zNDlIb1hzYzExZmpRM0xvWEhyUkhqTGVUaVgtQXFlYVZuempLSFQ0dkN6Si11Y1Vq0gH0AUFVX3lxTFByajBkNXFVNUhrOS14WGx3MzVfWHBhcXZSTGhQSmdHMVV0YjBwaEJmeXk4OGktZmZsZmtHWEQzWW1nQTYxUzlsb0tCNTItY09MOGtZNnFrOTdUZm9TWlNEUVA2a09oSVhSQlNubWRYeHVfMERnWElxYWJTb0JmQ3ZXb2tZN0lxbG56QU1IbTFTU1p1Zk5JWVpYTEJaWXd6djMtbGFSVEoyT3I3SjZhZ0Q5TklOeGVUQ0Z0Mi1CbG1lWUtiTjM0OUhvWHNjMTFmalEzTG9YSHJSSGpMZVRpWC1BcWVhVm56aktIVDR2Q3pKLXVjVWo?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 16:57:17 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-13T19:29:08.672Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Prakash Raj",
+          "canonicalTitle": "Prakash Raj",
+          "role": "Indian actor (born 1965)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PrakashRaj",
+        "#Kothagudem",
+        "#BJP",
+        "#EntertainmentNews",
+        "#IndianCinema",
+        "#BreakingNews",
+        "#IndiaNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Prakash Raj",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PrakashRaj",
+        "ActorPrakash",
+        "Kothagudem",
+        "fyp",
+        "BJP",
+        "EntertainmentNews",
+        "IndianCinema",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint\nActor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.\nReported via The Hindu.\nFollow @qabid1 for fast daily world news.\n#PrakashRaj #Kothagudem #BJP #EntertainmentNews #IndianCinema #BreakingNews #IndiaNews #shorts #viral #trending #celebritynews #popculture",
+      "videoQueries": [
+        "Prakash Raj actor public appearance",
+        "BJP leader press statement Telangana",
+        "Prakash Raj actor interview statement",
+        "Prakash Raj actor speaking interview",
+        "Prakash Raj actor press conference",
+        "Kothagudem police station Telangana"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Actor Prakash Raj has been booked by police in Kothagudem following a political complaint.",
+          "layout": "full",
+          "videoQuery": "Prakash Raj actor public appearance",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic broadcast headline graphic showing actor Prakash Raj with breaking news banner text",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The legal action was officially triggered after a local BJP leader lodged formal allegations against him.",
+          "layout": "full",
+          "videoQuery": "BJP leader press statement Telangana",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing news coverage of police station file and political party logo",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Prakash Raj immediately struck back against the move, dismissing the case as a completely false complaint.",
+          "layout": "full",
+          "videoQuery": "Prakash Raj actor interview statement",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of actor Prakash Raj speaking out aggressively against the allegations",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4d9461add7",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ten-year plan will repair 'social vandalism' of austerity, says PM",
+      "hookHeadline": "PM TARGETS AUSTERITY DAMAGE",
+      "viralTitle": "PM Unveils 10-Year Plan To Repair Austerity #shorts",
+      "summary": "The Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:18:57 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:29:44.594Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6527/live/04171bc0-f700-11f1-8356-f92457f632dc.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#UKPolitics",
+        "#PrimeMinister",
+        "#DowningStreet",
+        "#BBCPolitics",
+        "#UKNews",
+        "#Austerity",
+        "#LocalCouncils",
+        "#BritishPolitics",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "UKPolitics",
+        "PrimeMinister",
+        "DowningStreet",
+        "BBCPolitics",
+        "UKNews",
+        "Austerity",
+        "LocalCouncils"
+      ],
+      "youtubeDescription": "Ten-year plan will repair 'social vandalism' of austerity, says PM\nThe Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKPolitics #PrimeMinister #DowningStreet #BBCPolitics #UKNews #Austerity #LocalCouncils #BritishPolitics #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Prime Minister Downing Street speech",
+        "UK Prime Minister press briefing",
+        "Downing Street spokesperson press conference",
+        "UK Prime Minister speech Downing Street",
+        "Downing Street Number 10 press briefing",
+        "UK high street empty shops"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "According to BBC Politics, the Prime Minister announced a ten-year plan targeting austerity's social vandalism.",
+          "layout": "full",
+          "videoQuery": "Prime Minister Downing Street speech",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Close-up of the UK Prime Minister speaking at an official government podium inside Number 10.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Downing Street says next week's blueprint will give local councils fresh powers to tax empty shops.",
+          "layout": "full",
+          "videoQuery": "UK Prime Minister press briefing",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "A busy British high street showing closed, shuttered storefronts with a graphic overlay displaying council tax policy.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The government's upcoming blueprint will also introduce dedicated plans to fund and open more public libraries.",
+          "layout": "full",
+          "videoQuery": "Downing Street spokesperson press conference",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Exterior view of 10 Downing Street, cutting to a community public library building with visitors entering.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_aed93175e1",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "[1.0] Chaos Trapper Chayula League Starter",
+      "hookHeadline": "CHAOS TRAPPER CHAYULA 1.0",
+      "viralTitle": "Mobalytics Drops 1.0 Chaos Trapper Chayula Guide #shorts",
+      "summary": "Mobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.",
+      "sourceName": "Mobalytics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wUWhsbUMyQTY2bXdEQ2lDVV9TeVRDOU13TklPUlhHdm5UNTBmZ1dzNTFNbFZ6SHFGT01nMTRyQTRyajUwdEx0c1FYajJjc3NtN1RKX1pubjlsWWlvd1VjNHpya3VwSW9jaXBnVzU3dDdCckc2UFByTVdsTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 17:52:43 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:30:33.121Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "League Starter",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#gaming",
+        "#mobalytics",
+        "#gamernews",
+        "#gamingcommunity",
+        "#leaguestarter",
+        "#chaostrapper",
+        "#chayula",
+        "#gamers",
+        "#gamingnews",
+        "#patchupdate",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "League Starter",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LeagueStarter",
+        "ChaosTrapper",
+        "ChayulaLeague",
+        "Starter",
+        "gaming",
+        "mobalytics",
+        "gamernews"
+      ],
+      "youtubeDescription": "[1.0] Chaos Trapper Chayula League Starter\nMobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.\nReported via Mobalytics.\nFollow @qabid1 for fast daily world news.\n#gaming #mobalytics #gamernews #gamingcommunity #leaguestarter #chaostrapper #chayula #gamers #gamingnews #patchupdate #shorts #viral",
+      "videoQueries": [
+        "Mobalytics Chaos Trapper Chayula League Starter",
+        "Mobalytics Chayula chaos trapper reveal",
+        "League Starter Chaos Trapper Chayula gameplay",
+        "Mobalytics Chaos Trapper Chayula guide",
+        "League Starter Chaos Trapper Chayula update",
+        "Mobalytics gaming build reveal 1.0"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Mobalytics has revealed the 1.0 Chaos Trapper Chayula release featuring figure League Starter.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Chaos Trapper Chayula League Starter",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced broadcast graphics displaying Mobalytics headline for 1.0 Chaos Trapper Chayula with sharp bold text overlays.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The platform confirmed the 1.0 Chayula chaos trapper details in its official update.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Chayula chaos trapper reveal",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split-screen tech analysis showing the Mobalytics 1.0 build interface alongside detailed system specs.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Public figure League Starter adopts the fresh 1.0 Chaos Trapper Chayula build today.",
+          "layout": "full",
+          "videoQuery": "League Starter Chaos Trapper Chayula gameplay",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic footage highlighting figure League Starter with high-energy broadcast graphics celebrating the 1.0 launch.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_15d083854a",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab",
+      "hookHeadline": "JHENÉ AIKO ON KENDRICK COLLAB",
+      "viralTitle": "How Kendrick Lamar Gave Jhené Aiko Their Collab #shorts",
+      "summary": "Jhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
+      "sourceName": "HotNewHipHop",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeUxyYmdnTWFSZlZkLVBacDAyeDJFRHRvU0NmX0pYLWoxdmh3QnA1QktQYk94bGxFS3pPb2lDa0wwQjFMX1h0ZmVOV1Z0T3Z6UFpnNGQ0NmlCNmlzYVVXLXNHQTBLbFU3cW9OUThDZklUcExmeGk3VWxUSVZHdnEta2xwc2dKVGNXQXc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:31:21.528Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "So Good",
+          "canonicalTitle": "So Far, So Good... So What!",
+          "role": "1988 studio album by Megadeth",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#jheneaiko",
+        "#kendricklamar",
+        "#sogood",
+        "#hiphopnews",
+        "#rnbmusic",
+        "#raptv",
+        "#musiccollab",
+        "#hotnewhiphop",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "So Good",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "SoGood",
+        "Jhen",
+        "AikoReveals",
+        "KendrickLamar",
+        "jheneaiko",
+        "kendricklamar",
+        "sogood"
+      ],
+      "youtubeDescription": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab\nJhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'\nReported via HotNewHipHop.\nFollow @qabid1 for fast daily world news.\n#jheneaiko #kendricklamar #sogood #hiphopnews #rnbmusic #raptv #musiccollab #hotnewhiphop #shorts #viral #trending #rapnews",
+      "videoQueries": [
+        "Jhene Aiko interview press conference",
+        "Kendrick Lamar concert performance mic",
+        "Jhene Aiko performing live stage",
+        "Jhene Aiko interview talking",
+        "Kendrick Lamar live concert performance",
+        "Jhene Aiko music video singing"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Jhené Aiko officially revealed the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
+          "layout": "full",
+          "videoQuery": "Jhene Aiko interview press conference",
+          "speakerName": "Jhené Aiko",
+          "speakerRole": "R&B Singer",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up camera shot of Jhené Aiko speaking during a modern studio interview setting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The singer broke down the backstory of how the Compton rap icon handed over the record.",
+          "layout": "full",
+          "videoQuery": "Kendrick Lamar concert performance mic",
+          "speakerName": "Kendrick Lamar",
+          "speakerRole": "Rapper",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing Kendrick Lamar performing under dramatic concert lights alongside Jhené Aiko.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Hip-hop and R&B fans are now revisiting the classic team-up after hearing how it happened.",
+          "layout": "full",
+          "videoQuery": "Jhene Aiko performing live stage",
+          "speakerName": "Narrator",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic cut of Jhené Aiko singing on stage with atmospheric lighting and audience reaction.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f910e82b39",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "The Six Million Dollar Man",
+      "hookHeadline": "THE SIX MILLION DOLLAR MAN",
+      "viralTitle": "The Six Million Dollar Man #shorts",
+      "summary": "The Six Million Dollar Man",
+      "sourceName": "IGN Pakistan",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBad3pGNTlLXzJUSGxlUzdkeWdmVXRCTzFaVnRZaDZTY094bmo5T2Q5NEZWUHVtcTlnc2RuQzY0TmpEaFYwelVHU2dJMkUwd3Rtb25oZ0NUMGs?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:46:30 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "The Six Million Dollar Man",
+      "createdAt": "2026-12-13T18:49:22.630Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Dollar Man",
+          "role": "American sci-fi action-adventure television ",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#DollarMan",
+        "#Million",
+        "#fyp"
+      ],
+      "youtubeDescription": "The Six Million Dollar Man\n\nReported via IGN Pakistan.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #DollarMan #Million #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "The Six Million Dollar Man.",
+          "speakerName": "Dollar Man",
+          "speakerRole": "American sci-fi action-adventure television ",
+          "subjects": [
+            {
+              "name": "Dollar Man",
+              "role": "American sci-fi action-adventure television ",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0177e9ad02",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’",
+      "hookHeadline": "LEE MAJORS REMEMBERED: HIS 5 MOST ICONIC ROLES FROM ‘THE",
+      "viralTitle": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall  #shorts",
+      "summary": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’",
+      "sourceName": "Gold Derby",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OMkJSMmJtY3owdksxbU1FbGFoWDE1ZWVSajdIR0Y1bDM0dEFtMHB6WE9aQVR5aHVGNzV4OHdsNmliU2xVTDZmOWNSSGpWWVlRREhkTHpTWm5ETEhHMnhlOURKQVptWk8zMVhvY1o4NXV5T1lkajQxWg?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:45:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Lee Majors",
+      "createdAt": "2026-12-13T18:49:22.905Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Lee Majors",
+          "role": "American actor (1939–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Big Valley",
+          "role": "American Western television series (1965–196",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/The_Big_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#LeeMajors",
+        "#BigValley",
+        "#FallGuy",
+        "#Majors"
+      ],
+      "youtubeDescription": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’\n\nReported via Gold Derby.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LeeMajors #BigValley #FallGuy #Majors",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’.",
+          "speakerName": "Lee Majors",
+          "speakerRole": "American actor (1939–2026)",
+          "subjects": [
+            {
+              "name": "Lee Majors",
+              "role": "American actor (1939–2026)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3bd7e35953",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
+      "hookHeadline": "VIDEO HOLLYWOOD MOURNS PASSING OF LEE MAJORS AT AGE 87 -",
+      "viralTitle": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News #shorts",
+      "summary": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
+      "sourceName": "ABC News - Breaking News, Latest News and Videos",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVnFqWGFEaUs4bV9SUHN2SUVJc0xkSnZJekJTWWwyblRWYlZjWDFaNnJfWTdzWUYwaGpSSHI0dVFzT2Uwc3dPUnRab2Vkb2h1bnlNS2M4V3ZkSTQ1UmRGQVgydnlUdDlSNi1ZR1JLcEhyVC1IaTlqR3UtWVBDMHpRcUxfZXRtYUVwVDVETF9PbW4zdmdqNzdR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:44:02 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Lee Majors",
+      "createdAt": "2026-12-13T18:49:22.602Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Video Hollywood",
+          "role": "Defunct American video rental company (1988–",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lee Majors",
+          "role": "American actor (1939–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#VideoHollywood",
+        "#LeeMajors",
+        "#Video",
+        "#Hollywood"
+      ],
+      "youtubeDescription": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News\n\nReported via ABC News - Breaking News, Latest News and Videos.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #VideoHollywood #LeeMajors #Video #Hollywood",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News.",
+          "speakerName": "Video Hollywood",
+          "speakerRole": "Defunct American video rental company (1988–",
+          "subjects": [
+            {
+              "name": "Video Hollywood",
+              "role": "Defunct American video rental company (1988–",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e0466b9f05",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks",
+      "hookHeadline": "ARSENAL PLAYERS HOLD MEETING BEFORE BOURNEMOUTH WIN AS M",
+      "viralTitle": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressi #shorts",
+      "summary": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks",
+      "sourceName": "roundtable.io",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNQzBEcGxPampWUE9iLXNvSC12N0gzU0RXMEljX3JOUklqMGFNbDdnNlNYNUl3NzYxQ1FYNUxpYWpIRHpoRlhOZEh5MlhKMHM0aG5vX0tXUkdzMUNVUHBIYkVKR2cxaF84bHE2T2dxTnNNUklJLTdSc2t6TFZTdTN5eWpfRXFROUFxOXlmRTVnRFpHWDZ6MUlpUTJvN1RSYk5TUVRSZWNVMzVUVFZ6Wk43VFhMcFZJYmZaTUs4bEdlNzdCVlFqNVhYemRjdXpSQWE2bGRhMDJVcVlicXRHNGF1ZFFrYjczM09DdGQwLUhDSzhZTlR4bWFv?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:41:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Bournemouth",
+      "createdAt": "2026-12-13T18:49:22.598Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Arsenal Players Hold",
+          "role": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Meeting Before Bournemouth",
+          "role": "Town in Dorset, England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bournemouth_-_Seafront_-_geograph.org.uk_-_838983.jpg/330px-Bournemouth_-_Seafront_-_geograph.org.uk_-_838983.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#ArsenalPlayers",
+        "#MeetingBefore",
+        "#MikelArteta",
+        "#Arsenal"
+      ],
+      "youtubeDescription": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks\n\nReported via roundtable.io.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ArsenalPlayers #MeetingBefore #MikelArteta #Arsenal",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks.",
+          "speakerName": "Arsenal Players Hold",
+          "speakerRole": "roundtable.io",
+          "subjects": [
+            {
+              "name": "Arsenal Players Hold",
+              "role": "",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d48ed0fce3",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Preview: Arsenal v Bournemouth",
+      "hookHeadline": "PREVIEW: ARSENAL V BOURNEMOUTH",
+      "viralTitle": "Preview: Arsenal v Bournemouth #shorts",
+      "summary": "Preview: Arsenal v Bournemouth",
+      "sourceName": "Arsenal.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBXOVZobm5WOWlJbVI1eTFkSnpPbFluVy1YZ1dUYzBjampuUHJYWGs0dGVIaW5YaTZjQkwxOE0zZHBsTkVITUVkWGNBMlFUN2lGMU9xUW8xU2NKUXd4eDlnSjhiOXlfSTlCQ2dlb2NxNm92X0l0a3NoR1B4VQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:28:33 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Bournemouth",
+      "createdAt": "2026-12-13T18:49:22.198Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Preview",
+        "#Arsenal",
+        "#Bournemouth",
+        "#fyp"
+      ],
+      "youtubeDescription": "Preview: Arsenal v Bournemouth\n\nReported via Arsenal.com.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Preview #Arsenal #Bournemouth #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Preview: Arsenal v Bournemouth.",
+          "speakerName": "",
+          "speakerRole": "Arsenal.com",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_85dbdc93f8",
       "category": "sports",
@@ -643,89 +1741,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_5ac3507081",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses",
-      "hookHeadline": "ELON MUSK'S BROTHER CASHED OUT HIS LAST $375,000 IN APPL",
-      "viralTitle": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While th #shorts",
-      "summary": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/elon-musks-brother-cashed-last-193010270.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 05:50:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T14:17:08.679Z",
-      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTnbr1i7oayLK6E16GIiR39tZn29exYIAfYTxtlBsmoLQWj-FgM8pBom6FtQF8",
-      "subjects": [
-        {
-          "name": "Elon Musk",
-          "role": "Industrialist (born 1971)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Brother Cashed",
-          "role": "American country singer (1932–2003)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Johnny_Cash_1977.jpg/330px-Johnny_Cash_1977.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#ElonMusk",
-        "#BrotherCashed",
-        "#AppleStock",
-        "#Elon"
-      ],
-      "youtubeDescription": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses\n\nElon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #ElonMusk #BrotherCashed #AppleStock #Elon",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses.",
-          "speakerName": "Elon Musk",
-          "speakerRole": "Industrialist (born 1971)",
-          "subjects": [
-            {
-              "name": "Elon Musk",
-              "role": "Industrialist (born 1971)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "ElonMusk",
-        "BrotherCashed",
-        "AppleStock",
-        "Elon"
-      ],
-      "updatedAt": "2026-12-13T18:49:37.340Z"
-    },
-    {
       "id": "wn_46eb54eda6",
       "category": "entertainment",
       "region": "global",
@@ -950,6 +1965,73 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_6714ebbec6",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College",
+      "hookHeadline": "INDIAN OFFICERS WIN TOP AWARDS AT SRI LANKA’S DEFENCE SE",
+      "viralTitle": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff C #shorts",
+      "summary": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College",
+      "sourceName": "Social News XYZ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNY0YzT21EbUU4ZEtTckVfbjNHcF8yY3VqejBHQk9tTUtYQ2dybkRTNzdSQ3FEM0w3TF9UOVVEeWtycFNkenZuRWZJakhxaEgtNnA2LWFncGJxT1YwRkY4UTA5U1MwMWpLY0o3RUlvMWFYY1RUemJTLTVrNVhPeHAzeVlHMHhSVERmZDU0a1VzSXZVYXQ1UUVIaUJWeWhwMHZpbUZGQTlzbURQY3Nwa0xjZzh5ME1EOVlSUm1ZbVdNbm1CMFFv0gHEAUFVX3lxTE1jRjNPbURtRThkS1NyRV9uM0dwXzJjdWp6MEdCT21NS1hDZ3JuRFM3N1JDcUQzTDdMX1Q5VUR5a3JwU2R6dm5FZklqSHFoSC02cDYtYWdwYnFPVjBGRjhRMDlTUzAxaktjSjdFSW8xYVhjVFR6YlMtNWs1WE94cDN5WUcweFJURGZkNTRrVXNJdlVhdDVRRUhpQlZ5aHAwdmltRkZBOXNtRFBjc3BrTGNnOHkwTUQ5WVJSbVltV01ubUIwUW8?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 02:35:53 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-13T18:49:22.599Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Sri Lanka",
+          "role": "Country in South Asia",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Defence Services Command",
+          "role": "British military academic establishment",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Ministry_of_Defence_Emblem.svg/330px-Ministry_of_Defence_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#SriLanka",
+        "#DefenceServices",
+        "#StaffCollege",
+        "#Indian"
+      ],
+      "youtubeDescription": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College\n\nReported via Social News XYZ.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #SriLanka #DefenceServices #StaffCollege #Indian",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College.",
+          "speakerName": "Sri Lanka",
+          "speakerRole": "Country in South Asia",
+          "subjects": [
+            {
+              "name": "Sri Lanka",
+              "role": "Country in South Asia",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_cdac269173",
       "category": "entertainment",
       "region": "global",
@@ -994,6 +2076,242 @@
           "subjects": [],
           "transition": "none",
           "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_19c8e3ff20",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
+      "hookHeadline": "[1.0] SSF FIRE SPIN2WIN SMITH OF KITAVA - CAMPAIGN & END",
+      "viralTitle": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide #shorts",
+      "summary": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
+      "sourceName": "Mobalytics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOY2w0OXVUWHp1S0JJTnFSOHE4NmZ3WTVJdFRqVzU3aWFjYWM3eGYwQmszUk4taFZScmdjdFNQUTlVQXVwX1pqckNaSG1SeXZJbXItWThtVHhvckR2S29Fdm92XzdrM25TM0ZkcXRPb3JqODNUbzFHdHFkUlF3XzlydGNiZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 18:38:51 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T13:04:01.691Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Endgame Build Guide",
+          "role": "2019 Marvel Studios film",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SSFFire",
+        "#EndgameBuild",
+        "#Fire",
+        "#Smith"
+      ],
+      "youtubeDescription": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide\n\nReported via Mobalytics.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SSFFire #EndgameBuild #Fire #Smith",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide.",
+          "speakerName": "Endgame Build Guide",
+          "speakerRole": "2019 Marvel Studios film",
+          "subjects": [
+            {
+              "name": "Endgame Build Guide",
+              "role": "2019 Marvel Studios film",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e3486f30b4",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Sunday Preview – Astartes II is nearly here!",
+      "hookHeadline": "SUNDAY PREVIEW – ASTARTES II IS NEARLY HERE!",
+      "viralTitle": "Sunday Preview – Astartes II is nearly here! #shorts",
+      "summary": "Sunday Preview – Astartes II is nearly here!",
+      "sourceName": "Warhammer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMHhhZTQyZnJxMXQxZW5BdFdKUDNON2hBQ2FiUDVRS3BJdkxxekQtZjVVV1JqcTZTRHg5ZHlVbTBYVjJEODBEeVNXQ05BcHJhc19yZUtsYnN1YWNpT0stVkpnU0ZXakhkN3BBNzZrWDgxMTBhVlRoaTF6ZWZUVHR0bTBxd2ROWElpWU11eVIxb1BCVmdqdVpxVXdDbzhhR1NCTkFnTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 17:56:04 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T18:49:22.418Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Sunday Preview",
+          "role": "1985 American TV series or program",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Astartes II",
+          "role": "Middle Eastern goddess, worshipped from the ",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Astarte_-_7th_cent_AD_-_Museo_Arqueol%C3%B3gico_de_Sevilla-2.jpg/330px-Astarte_-_7th_cent_AD_-_Museo_Arqueol%C3%B3gico_de_Sevilla-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SundayPreview",
+        "#AstartesII",
+        "#Preview",
+        "#Astartes"
+      ],
+      "youtubeDescription": "Sunday Preview – Astartes II is nearly here!\n\nReported via Warhammer Community.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SundayPreview #AstartesII #Preview #Astartes",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Sunday Preview – Astartes II is nearly here!.",
+          "speakerName": "Sunday Preview",
+          "speakerRole": "1985 American TV series or program",
+          "subjects": [
+            {
+              "name": "Sunday Preview",
+              "role": "1985 American TV series or program",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d11bd7d044",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "South Florida steps up security as world leaders arrive for G20 summit",
+      "hookHeadline": "SOUTH FLORIDA STEPS UP SECURITY AS WORLD LEADERS ARRIVE ",
+      "viralTitle": "South Florida steps up security as world leaders arrive for G20 summit #shorts",
+      "summary": "South Florida steps up security as world leaders arrive for G20 summit",
+      "sourceName": "Anadolu Ajansı",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcU9sTVYwRTNzZ1Y0b2pNbHNHMkRuRVZlR3VGdmFGdVhpeDExZS1MUzZhVk5vb2pSR292eTAydFRnNF9zcDd3X2lhZ1RaZDRzUTFtbF9qbGVPalllU2JTZk1EX3MwYXhKMWNVbmxOSk9INF9wT2FadF9YUHlBSVgxYkg3c0trQm1KOFB2VWVuRGJWcGRhLUcxSWlrbmp4YzRGZjd2eTF1OGstQ2Ux?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 17:48:46 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T18:49:22.194Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#South",
+        "#Florida",
+        "#fyp"
+      ],
+      "youtubeDescription": "South Florida steps up security as world leaders arrive for G20 summit\n\nReported via Anadolu Ajansı.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #South #Florida #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "South Florida steps up security as world leaders arrive for G20 summit.",
+          "speakerName": "",
+          "speakerRole": "Anadolu Ajansı",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bb78dcc1c3",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Such a special moment 🥹",
+      "hookHeadline": "SUCH A SPECIAL MOMENT 🥹",
+      "viralTitle": "Such a special moment 🥹 #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX i",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=oYOM79i7ndY",
+      "videoRefUrl": "https://www.youtube.com/watch?v=oYOM79i7ndY",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-13T17:00:18+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T18:49:22.195Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/oYOM79i7ndY/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#Such",
+        "#fyp"
+      ],
+      "youtubeDescription": "Such a special moment 🥹\n\nReported via Complex.\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #Such #fyp",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Such a special moment 🥹.",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "layout": "split",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "transition": "none",
+          "sfx": "none"
         }
       ],
       "status": "PENDING",
@@ -1052,68 +2370,6 @@
               "name": "PM Modi",
               "role": "Prime Minister of India since 2014",
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/The_official_portrait_of_Shri_Narendra_Modi%2C_the_Prime_Minister_of_the_Republic_of_India.jpg/330px-The_official_portrait_of_Shri_Narendra_Modi%2C_the_Prime_Minister_of_the_Republic_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_19c8e3ff20",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
-      "hookHeadline": "[1.0] SSF FIRE SPIN2WIN SMITH OF KITAVA - CAMPAIGN & END",
-      "viralTitle": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide #shorts",
-      "summary": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
-      "sourceName": "Mobalytics",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOY2w0OXVUWHp1S0JJTnFSOHE4NmZ3WTVJdFRqVzU3aWFjYWM3eGYwQmszUk4taFZScmdjdFNQUTlVQXVwX1pqckNaSG1SeXZJbXItWThtVHhvckR2S29Fdm92XzdrM25TM0ZkcXRPb3JqODNUbzFHdHFkUlF3XzlydGNiZw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 15:35:02 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T13:04:01.691Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Endgame Build Guide",
-          "role": "2019 Marvel Studios film",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#SSFFire",
-        "#EndgameBuild",
-        "#Fire",
-        "#Smith"
-      ],
-      "youtubeDescription": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide\n\nReported via Mobalytics.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SSFFire #EndgameBuild #Fire #Smith",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide.",
-          "speakerName": "Endgame Build Guide",
-          "speakerRole": "2019 Marvel Studios film",
-          "subjects": [
-            {
-              "name": "Endgame Build Guide",
-              "role": "2019 Marvel Studios film",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
             }
           ],
           "transition": "none",
@@ -1446,562 +2702,19 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f910e82b39",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "The Six Million Dollar Man",
-      "hookHeadline": "THE SIX MILLION DOLLAR MAN",
-      "viralTitle": "The Six Million Dollar Man #shorts",
-      "summary": "The Six Million Dollar Man",
-      "sourceName": "IGN Pakistan",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBad3pGNTlLXzJUSGxlUzdkeWdmVXRCTzFaVnRZaDZTY094bmo5T2Q5NEZWUHVtcTlnc2RuQzY0TmpEaFYwelVHU2dJMkUwd3Rtb25oZ0NUMGs?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:46:30 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "The Six Million Dollar Man",
-      "createdAt": "2026-12-13T18:49:22.630Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Dollar Man",
-          "role": "American sci-fi action-adventure television ",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#DollarMan",
-        "#Million",
-        "#fyp"
-      ],
-      "youtubeDescription": "The Six Million Dollar Man\n\nReported via IGN Pakistan.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #DollarMan #Million #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "The Six Million Dollar Man.",
-          "speakerName": "Dollar Man",
-          "speakerRole": "American sci-fi action-adventure television ",
-          "subjects": [
-            {
-              "name": "Dollar Man",
-              "role": "American sci-fi action-adventure television ",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Six_Million_Dollar_Man_-_NBC_logo.svg/330px-The_Six_Million_Dollar_Man_-_NBC_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0177e9ad02",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’",
-      "hookHeadline": "LEE MAJORS REMEMBERED: HIS 5 MOST ICONIC ROLES FROM ‘THE",
-      "viralTitle": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall  #shorts",
-      "summary": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’",
-      "sourceName": "Gold Derby",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1OMkJSMmJtY3owdksxbU1FbGFoWDE1ZWVSajdIR0Y1bDM0dEFtMHB6WE9aQVR5aHVGNzV4OHdsNmliU2xVTDZmOWNSSGpWWVlRREhkTHpTWm5ETEhHMnhlOURKQVptWk8zMVhvY1o4NXV5T1lkajQxWg?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:45:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Lee Majors",
-      "createdAt": "2026-12-13T18:49:22.905Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Lee Majors",
-          "role": "American actor (1939–2026)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Big Valley",
-          "role": "American Western television series (1965–196",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/The_Big_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#LeeMajors",
-        "#BigValley",
-        "#FallGuy",
-        "#Majors"
-      ],
-      "youtubeDescription": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’\n\nReported via Gold Derby.\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LeeMajors #BigValley #FallGuy #Majors",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Lee Majors remembered: His 5 most iconic roles from ‘The Big Valley’ to ‘The Fall Guy’.",
-          "speakerName": "Lee Majors",
-          "speakerRole": "American actor (1939–2026)",
-          "subjects": [
-            {
-              "name": "Lee Majors",
-              "role": "American actor (1939–2026)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3bd7e35953",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
-      "hookHeadline": "VIDEO HOLLYWOOD MOURNS PASSING OF LEE MAJORS AT AGE 87 -",
-      "viralTitle": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News #shorts",
-      "summary": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
-      "sourceName": "ABC News - Breaking News, Latest News and Videos",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVnFqWGFEaUs4bV9SUHN2SUVJc0xkSnZJekJTWWwyblRWYlZjWDFaNnJfWTdzWUYwaGpSSHI0dVFzT2Uwc3dPUnRab2Vkb2h1bnlNS2M4V3ZkSTQ1UmRGQVgydnlUdDlSNi1ZR1JLcEhyVC1IaTlqR3UtWVBDMHpRcUxfZXRtYUVwVDVETF9PbW4zdmdqNzdR?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:44:02 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Lee Majors",
-      "createdAt": "2026-12-13T18:49:22.602Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Video Hollywood",
-          "role": "Defunct American video rental company (1988–",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lee Majors",
-          "role": "American actor (1939–2026)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#VideoHollywood",
-        "#LeeMajors",
-        "#Video",
-        "#Hollywood"
-      ],
-      "youtubeDescription": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News\n\nReported via ABC News - Breaking News, Latest News and Videos.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #VideoHollywood #LeeMajors #Video #Hollywood",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News.",
-          "speakerName": "Video Hollywood",
-          "speakerRole": "Defunct American video rental company (1988–",
-          "subjects": [
-            {
-              "name": "Video Hollywood",
-              "role": "Defunct American video rental company (1988–",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e0466b9f05",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks",
-      "hookHeadline": "ARSENAL PLAYERS HOLD MEETING BEFORE BOURNEMOUTH WIN AS M",
-      "viralTitle": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressi #shorts",
-      "summary": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks",
-      "sourceName": "roundtable.io",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNQzBEcGxPampWUE9iLXNvSC12N0gzU0RXMEljX3JOUklqMGFNbDdnNlNYNUl3NzYxQ1FYNUxpYWpIRHpoRlhOZEh5MlhKMHM0aG5vX0tXUkdzMUNVUHBIYkVKR2cxaF84bHE2T2dxTnNNUklJLTdSc2t6TFZTdTN5eWpfRXFROUFxOXlmRTVnRFpHWDZ6MUlpUTJvN1RSYk5TUVRSZWNVMzVUVFZ6Wk43VFhMcFZJYmZaTUs4bEdlNzdCVlFqNVhYemRjdXpSQWE2bGRhMDJVcVlicXRHNGF1ZFFrYjczM09DdGQwLUhDSzhZTlR4bWFv?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:41:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Bournemouth",
-      "createdAt": "2026-12-13T18:49:22.598Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Arsenal Players Hold",
-          "role": "",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Meeting Before Bournemouth",
-          "role": "Town in Dorset, England",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bournemouth_-_Seafront_-_geograph.org.uk_-_838983.jpg/330px-Bournemouth_-_Seafront_-_geograph.org.uk_-_838983.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#ArsenalPlayers",
-        "#MeetingBefore",
-        "#MikelArteta",
-        "#Arsenal"
-      ],
-      "youtubeDescription": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks\n\nReported via roundtable.io.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ArsenalPlayers #MeetingBefore #MikelArteta #Arsenal",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Arsenal Players Hold Meeting Before Bournemouth Win as Mikel Arteta Reveals Dressing-Room Talks.",
-          "speakerName": "Arsenal Players Hold",
-          "speakerRole": "roundtable.io",
-          "subjects": [
-            {
-              "name": "Arsenal Players Hold",
-              "role": "",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/David_O%27Leary_%281981%29.jpg/330px-David_O%27Leary_%281981%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d48ed0fce3",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Preview: Arsenal v Bournemouth",
-      "hookHeadline": "PREVIEW: ARSENAL V BOURNEMOUTH",
-      "viralTitle": "Preview: Arsenal v Bournemouth #shorts",
-      "summary": "Preview: Arsenal v Bournemouth",
-      "sourceName": "Arsenal.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBXOVZobm5WOWlJbVI1eTFkSnpPbFluVy1YZ1dUYzBjampuUHJYWGs0dGVIaW5YaTZjQkwxOE0zZHBsTkVITUVkWGNBMlFUN2lGMU9xUW8xU2NKUXd4eDlnSjhiOXlfSTlCQ2dlb2NxNm92X0l0a3NoR1B4VQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:28:33 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Bournemouth",
-      "createdAt": "2026-12-13T18:49:22.198Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#Preview",
-        "#Arsenal",
-        "#Bournemouth",
-        "#fyp"
-      ],
-      "youtubeDescription": "Preview: Arsenal v Bournemouth\n\nReported via Arsenal.com.\n\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Preview #Arsenal #Bournemouth #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Preview: Arsenal v Bournemouth.",
-          "speakerName": "",
-          "speakerRole": "Arsenal.com",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6714ebbec6",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College",
-      "hookHeadline": "INDIAN OFFICERS WIN TOP AWARDS AT SRI LANKA’S DEFENCE SE",
-      "viralTitle": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff C #shorts",
-      "summary": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College",
-      "sourceName": "Social News XYZ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNY0YzT21EbUU4ZEtTckVfbjNHcF8yY3VqejBHQk9tTUtYQ2dybkRTNzdSQ3FEM0w3TF9UOVVEeWtycFNkenZuRWZJakhxaEgtNnA2LWFncGJxT1YwRkY4UTA5U1MwMWpLY0o3RUlvMWFYY1RUemJTLTVrNVhPeHAzeVlHMHhSVERmZDU0a1VzSXZVYXQ1UUVIaUJWeWhwMHZpbUZGQTlzbURQY3Nwa0xjZzh5ME1EOVlSUm1ZbVdNbm1CMFFv0gHEAUFVX3lxTE1jRjNPbURtRThkS1NyRV9uM0dwXzJjdWp6MEdCT21NS1hDZ3JuRFM3N1JDcUQzTDdMX1Q5VUR5a3JwU2R6dm5FZklqSHFoSC02cDYtYWdwYnFPVjBGRjhRMDlTUzAxaktjSjdFSW8xYVhjVFR6YlMtNWs1WE94cDN5WUcweFJURGZkNTRrVXNJdlVhdDVRRUhpQlZ5aHAwdmltRkZBOXNtRFBjc3BrTGNnOHkwTUQ5WVJSbVltV01ubUIwUW8?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 02:35:53 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-13T18:49:22.599Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Sri Lanka",
-          "role": "Country in South Asia",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Defence Services Command",
-          "role": "British military academic establishment",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Ministry_of_Defence_Emblem.svg/330px-Ministry_of_Defence_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#SriLanka",
-        "#DefenceServices",
-        "#StaffCollege",
-        "#Indian"
-      ],
-      "youtubeDescription": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College\n\nReported via Social News XYZ.\n\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #SriLanka #DefenceServices #StaffCollege #Indian",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Indian officers win top awards at Sri Lanka’s Defence Services Command and Staff College.",
-          "speakerName": "Sri Lanka",
-          "speakerRole": "Country in South Asia",
-          "subjects": [
-            {
-              "name": "Sri Lanka",
-              "role": "Country in South Asia",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e3486f30b4",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Sunday Preview – Astartes II is nearly here!",
-      "hookHeadline": "SUNDAY PREVIEW – ASTARTES II IS NEARLY HERE!",
-      "viralTitle": "Sunday Preview – Astartes II is nearly here! #shorts",
-      "summary": "Sunday Preview – Astartes II is nearly here!",
-      "sourceName": "Warhammer Community",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMHhhZTQyZnJxMXQxZW5BdFdKUDNON2hBQ2FiUDVRS3BJdkxxekQtZjVVV1JqcTZTRHg5ZHlVbTBYVjJEODBEeVNXQ05BcHJhc19yZUtsYnN1YWNpT0stVkpnU0ZXakhkN3BBNzZrWDgxMTBhVlRoaTF6ZWZUVHR0bTBxd2ROWElpWU11eVIxb1BCVmdqdVpxVXdDbzhhR1NCTkFnTQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 17:56:04 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T18:49:22.418Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Sunday Preview",
-          "role": "1985 American TV series or program",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Astartes II",
-          "role": "Middle Eastern goddess, worshipped from the ",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Astarte_-_7th_cent_AD_-_Museo_Arqueol%C3%B3gico_de_Sevilla-2.jpg/330px-Astarte_-_7th_cent_AD_-_Museo_Arqueol%C3%B3gico_de_Sevilla-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#SundayPreview",
-        "#AstartesII",
-        "#Preview",
-        "#Astartes"
-      ],
-      "youtubeDescription": "Sunday Preview – Astartes II is nearly here!\n\nReported via Warhammer Community.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SundayPreview #AstartesII #Preview #Astartes",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Sunday Preview – Astartes II is nearly here!.",
-          "speakerName": "Sunday Preview",
-          "speakerRole": "1985 American TV series or program",
-          "subjects": [
-            {
-              "name": "Sunday Preview",
-              "role": "1985 American TV series or program",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Sunday_NFL_Countdown_logo.svg/330px-Sunday_NFL_Countdown_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d11bd7d044",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "South Florida steps up security as world leaders arrive for G20 summit",
-      "hookHeadline": "SOUTH FLORIDA STEPS UP SECURITY AS WORLD LEADERS ARRIVE ",
-      "viralTitle": "South Florida steps up security as world leaders arrive for G20 summit #shorts",
-      "summary": "South Florida steps up security as world leaders arrive for G20 summit",
-      "sourceName": "Anadolu Ajansı",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcU9sTVYwRTNzZ1Y0b2pNbHNHMkRuRVZlR3VGdmFGdVhpeDExZS1MUzZhVk5vb2pSR292eTAydFRnNF9zcDd3X2lhZ1RaZDRzUTFtbF9qbGVPalllU2JTZk1EX3MwYXhKMWNVbmxOSk9INF9wT2FadF9YUHlBSVgxYkg3c0trQm1KOFB2VWVuRGJWcGRhLUcxSWlrbmp4YzRGZjd2eTF1OGstQ2Ux?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 17:48:46 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T18:49:22.194Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#South",
-        "#Florida",
-        "#fyp"
-      ],
-      "youtubeDescription": "South Florida steps up security as world leaders arrive for G20 summit\n\nReported via Anadolu Ajansı.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #South #Florida #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "South Florida steps up security as world leaders arrive for G20 summit.",
-          "speakerName": "",
-          "speakerRole": "Anadolu Ajansı",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_bb78dcc1c3",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Such a special moment 🥹",
-      "hookHeadline": "SUCH A SPECIAL MOMENT 🥹",
-      "viralTitle": "Such a special moment 🥹 #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX i",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=oYOM79i7ndY",
-      "videoRefUrl": "https://www.youtube.com/watch?v=oYOM79i7ndY",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-13T17:00:18+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T18:49:22.195Z",
-      "heroImageUrl": "https://i4.ytimg.com/vi/oYOM79i7ndY/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#Such",
-        "#fyp"
-      ],
-      "youtubeDescription": "Such a special moment 🥹\n\nReported via Complex.\n\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #Such #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Such a special moment 🥹.",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "layout": "split",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_5ac3507081",
+      "headline": "Elon Musk's Brother Cashed Out His Last $375,000 in Apple Stock for Tesla While the Bank Threatened to Take Both Houses",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/gYbTdC5HvRg",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-13T19:25:37.086Z"
+    },
     {
       "id": "wn_fca83d9c5a",
       "headline": "Rajinikanth thanks film fraternity, political leaders and fans on 76th birthday",

@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "render-documentary",
-  "proposalId": "doc_mxm6lhtz_3f0f",
+  "action": "publish-news",
+  "proposalId": "doc_mxm3uie2_4d15",
   "runNumber": 223,
   "runId": 49120605192,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "remotion_repair",
+  "category": "published",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T19:13:47.448Z"
+  "updatedAt": "2026-12-13T19:25:37.088Z"
 }
