@@ -1,17 +1,17 @@
 {
-  "state": "healing",
+  "state": "needs_user_action",
   "action": "live",
   "proposalId": "",
   "runNumber": 232,
   "runId": 49168581780,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "diagnosing",
+  "category": "credentials",
   "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/Qx2KForKF9k?si=iVMw1ZLDuGTU4zKh\". Last error: yt-dlp exited with code 1: ERROR: [youtube] Qx2KForKF9k: No player URL available; please report this issue on  https://github.com/y",
-  "diagnosis": "Attempt 2/2: Inspecting stack trace and preparing an automatic fix…",
+  "diagnosis": "YouTube blocked extraction on the GitHub Actions cloud runner because the video owner disabled embedding/third-party playback and YouTube requires authenticated cookies on datacenter IPs.",
   "fixSummary": "",
-  "userActionRequired": "",
+  "userActionRequired": "Export fresh YouTube cookies from your browser (using an extension like 'Get cookies.txt LOCALLY') and update the YOUTUBE_COOKIES secret in your GitHub repository secrets, or use a YouTube video that allows embedding.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T21:52:21.895Z"
+  "updatedAt": "2026-12-13T21:53:17.274Z"
 }
