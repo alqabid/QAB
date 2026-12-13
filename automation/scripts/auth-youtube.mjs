@@ -14,7 +14,12 @@ const SCOPES = [
 
 function openBrowser(url) {
   if (process.platform === "win32") {
-    spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore" }).unref();
+    const safeUrl = String(url || "").replace(/'/g, "''");
+    spawn(
+      "powershell.exe",
+      ["-NoProfile", "-Command", `Start-Process '${safeUrl}'`],
+      { detached: true, stdio: "ignore", windowsHide: true }
+    ).unref();
   }
 }
 
@@ -59,8 +64,14 @@ const server = http.createServer(async (req, res) => {
     if (errParam) {
       res.writeHead(400, { "Content-Type": "text/plain" });
       res.end(`Authorization failed: ${errParam}`);
-      server.close();
-      process.exit(1);
+      return;
+    }
+    if (!code) {
+      res.writeHead(400, { "Content-Type": "text/html" });
+      res.end(
+        `<h2>Waiting for Google Authorization</h2><p>Missing <code>?code=...</code> parameter. Please complete sign-in via the terminal authorization URL.</p>`
+      );
+      return;
     }
 
     const { tokens: oauthTokens } = await oauth2Client.getToken(code);
