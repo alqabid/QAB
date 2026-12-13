@@ -1,17 +1,17 @@
 {
-  "state": "running",
+  "state": "healed_retrying",
   "action": "live",
   "proposalId": "",
-  "runNumber": 231,
-  "runId": 49167093442,
-  "attempt": 0,
+  "runNumber": 232,
+  "runId": 49168581780,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
-  "fixSummary": "",
+  "category": "ytdlp_cookie_recovery",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/Qx2KForKF9k?si=iVMw1ZLDuGTU4zKh\". Last error: yt-dlp exited with code 1: ERROR: [youtube] Qx2KForKF9k: No player URL available; please report this issue on  https://github.com/y",
+  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T21:37:42.211Z"
+  "updatedAt": "2026-12-13T21:52:12.153Z"
 }
