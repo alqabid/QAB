@@ -4,7 +4,7 @@
   "proposalId": "doc_mxfxd2l7_6943",
   "runNumber": 223,
   "runId": 49120605192,
-  "attempt": 1,
+  "attempt": 2,
   "maxAttempts": 2,
   "category": "remotion_repair",
   "errorSummary": "Error: [UPLOAD] YouTube OAuth invalid_grant (HTTP 400 (invalid_grant): Token has been expired or revoked.)",
@@ -13,5 +13,5 @@
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T14:37:03.147Z"
+  "updatedAt": "2026-12-13T14:53:52.579Z"
 }
