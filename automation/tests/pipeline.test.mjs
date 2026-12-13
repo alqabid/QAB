@@ -382,3 +382,45 @@ test("Documentary researcher extracts legit Wikidata socials, formats bibliograp
     false
   );
 });
+
+test("GitHub Actions workflow_dispatch stays <= 25 inputs and matches every Studio triggerWorkflow key", async () => {
+  const wfPath = path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml");
+  const wfText = fs.readFileSync(wfPath, "utf8");
+  const inputsSection = wfText.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+  const definedInputs = new Set(
+    [...inputsSection.matchAll(/^      ([a-z0-9_]+):\s*$/gm)].map((m) => m[1])
+  );
+  assert.ok(definedInputs.size > 0, "Expected workflow_dispatch inputs to be parsed");
+  assert.ok(
+    definedInputs.size <= 25,
+    `GitHub Actions allows at most 25 workflow_dispatch inputs, found ${definedInputs.size}: ${[...definedInputs].join(", ")}`
+  );
+  assert.ok(definedInputs.has("doc_config"), "Expected consolidated doc_config input");
+
+  const { parseCliArgs } = await import("../scripts/documentary.mjs");
+  const parsedJson = parseCliArgs([], {
+    DOC_CONFIG: JSON.stringify({
+      doc_id: "doc_123",
+      topic: "Burna Boy",
+      duration: 8,
+      tone: "prestige",
+      thumb_mood: "spotlight-stage",
+    }),
+  });
+  assert.equal(parsedJson.docId, "doc_123");
+  assert.equal(parsedJson.topic, "Burna Boy");
+  assert.equal(parsedJson.durationMinutes, 8);
+  assert.equal(parsedJson.tone, "prestige");
+  assert.equal(parsedJson.thumbMood, "spotlight-stage");
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  const dispatchBlocks = [...appJs.matchAll(/triggerWorkflow\(\{([\s\S]*?)\n\s*\}\);/g)];
+  assert.ok(dispatchBlocks.length >= 6, "Expected triggerWorkflow dispatch blocks in docs/app.js");
+  for (const m of dispatchBlocks) {
+    const topBody = m[1].replace(/JSON\.stringify\(\{[\s\S]*?\}\)/g, '""');
+    for (const km of topBody.matchAll(/^\s*([a-z0-9_]+):/gm)) {
+      const k = km[1];
+      assert.ok(definedInputs.has(k), `Studio triggerWorkflow passes undeclared input "${k}"`);
+    }
+  }
+});

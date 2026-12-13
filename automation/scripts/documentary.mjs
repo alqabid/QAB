@@ -36,17 +36,34 @@ const DOCS_QUEUE_PATH = path.join(WORKSPACE_ROOT, "_queue", "documentaries.json"
 const FPS = 30;
 const MAX_DOC_FRAMES = 480 * FPS; // 8 minutes hard ceiling
 
-function parseCliArgs(argv = process.argv.slice(2)) {
+export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
+  let cfg = {};
+  const rawCfg = String(env.DOC_CONFIG || "").trim();
+  if (rawCfg) {
+    if (rawCfg.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(rawCfg);
+        if (parsed && typeof parsed === "object") cfg = parsed;
+      } catch {}
+    } else if (/^doc_/i.test(rawCfg)) {
+      cfg.doc_id = rawCfg;
+    } else {
+      cfg.topic = rawCfg;
+    }
+  }
+
   const out = {
     demo: false,
     dryRun: false,
     skipUpload: false,
-    docId: process.env.DOC_ID?.trim() || "",
-    topic: process.env.DOC_TOPIC?.trim() || "",
-    durationMinutes: Number(process.env.DOC_DURATION || 5) || 5,
-    subjectType: "auto",
-    tone: process.env.DOC_TONE?.trim() || "investigative",
-    thumbMood: process.env.DOC_THUMB_MOOD?.trim() || "mugshot-drama",
+    docId: String(cfg.doc_id || cfg.docId || env.DOC_ID || "").trim(),
+    topic: String(cfg.topic || cfg.doc_topic || env.DOC_TOPIC || "").trim(),
+    durationMinutes: Number(cfg.duration || cfg.durationMinutes || env.DOC_DURATION || 5) || 5,
+    subjectType: String(cfg.subject_type || cfg.subjectType || "auto").trim() || "auto",
+    tone: String(cfg.tone || cfg.doc_tone || env.DOC_TONE || "investigative").trim() || "investigative",
+    thumbMood:
+      String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "mugshot-drama").trim() ||
+      "mugshot-drama",
   };
   for (const arg of argv) {
     if (arg === "--demo") out.demo = true;

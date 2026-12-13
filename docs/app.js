@@ -5387,11 +5387,13 @@ async function handlePublishDocumentary() {
     const privacy = document.getElementById("docPrivacySelect")?.value || "public";
     const ok = await triggerWorkflow({
       action: "render-documentary",
-      doc_id: saved.id,
-      doc_topic: saved.topic,
-      doc_duration: String(saved.durationMinutes || 5),
-      doc_tone: saved.tone || "investigative",
-      doc_thumb_mood: saved.thumbMood || "mugshot-drama",
+      doc_config: JSON.stringify({
+        doc_id: saved.id,
+        topic: saved.topic,
+        duration: saved.durationMinutes || 5,
+        tone: saved.tone || "investigative",
+        thumb_mood: saved.thumbMood || "mugshot-drama",
+      }),
       privacy_status: privacy,
     });
     if (ok) {
