@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-news",
-  "proposalId": "doc_mxm3uie2_4d15",
-  "runNumber": 223,
-  "runId": 49120605192,
-  "attempt": 2,
+  "action": "live",
+  "proposalId": "",
+  "runNumber": 230,
+  "runId": 49158640447,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-13T20:01:39.110Z"
+  "updatedAt": "2026-12-13T20:19:28.845Z"
 }
