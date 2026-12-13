@@ -1,136 +1,88 @@
 {
-  "updatedAt": "2026-12-13T19:31:23.270Z",
+  "updatedAt": "2026-12-13T19:52:13.729Z",
   "stories": [
     {
-      "id": "wn_f3ba75bd85",
-      "category": "world",
-      "region": "global",
+      "id": "wn_3bd7e35953",
+      "category": "entertainment",
+      "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout",
-      "hookHeadline": "REDKNAPP PROVEN WRONG IN 6-0 ROUT",
-      "viralTitle": "Redknapp Proven Wrong as Aston Villa Cruise to 6-0 Rout #shorts",
-      "summary": "Three Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.",
-      "sourceName": "TEAMtalk",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMHFJdi1iU0RzYWdma2M0VE5hcG9NR21UZGFoTTF5M1JSdGg4Y1l1TVoyS19UanIwRFIySFBQRjRjNXFkMzFuNFBLclRBaUpJYVRTVnp1TjIxZU1TSVliNzRaODVXc0hJd2ZGeWhuZEpfZmRNanJYcjFSY1lBd0pQa04tU1F4SXh5Zm9uOWJJVWI4dWw1MHFoMzBYSVdCVEhFeWtOTU9nWV9JOUlYdHNKU2FkSGh0T2hidmM5RWJuN1BDOGNjUUE?oc=5",
+      "headline": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
+      "hookHeadline": "VIDEO HOLLYWOOD MOURNS PASSING OF LEE MAJORS AT AGE 87 -",
+      "viralTitle": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News #shorts",
+      "summary": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
+      "sourceName": "ABC News - Breaking News, Latest News and Videos",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVnFqWGFEaUs4bV9SUHN2SUVJc0xkSnZJekJTWWwyblRWYlZjWDFaNnJfWTdzWUYwaGpSSHI0dVFzT2Uwc3dPUnRab2Vkb2h1bnlNS2M4V3ZkSTQ1UmRGQVgydnlUdDlSNi1ZR1JLcEhyVC1IaTlqR3UtWVBDMHpRcUxfZXRtYUVwVDVETF9PbW4zdmdqNzdR?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:19:50 GMT",
+      "pubDate": "Sun, 13 Dec 2026 18:44:02 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "Nicolas Jackson",
-      "createdAt": "2026-12-13T19:26:35.694Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "xTrendTopic": "Lee Majors",
+      "createdAt": "2026-12-13T18:49:22.602Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "THREE Aston Villa",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "name": "Video Hollywood",
+          "role": "Defunct American video rental company (1988–",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lee Majors",
+          "role": "American actor (1939–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#AstonVilla",
-        "#AVFC",
-        "#Redknapp",
-        "#PremierLeague",
-        "#FootballNews",
-        "#TransferNews",
-        "#SoccerShorts",
-        "#SkySports",
-        "#FootballDaily",
-        "#ViralFootball",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#VideoHollywood",
+        "#LeeMajors",
+        "#Video",
+        "#Hollywood"
       ],
+      "youtubeDescription": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News\n\nVideo Hollywood mourns passing of Lee Majors at age 87 - ABC News\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #VideoHollywood #LeeMajors #Video #Hollywood",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News.",
+          "speakerName": "Video Hollywood",
+          "speakerRole": "Defunct American video rental company (1988–",
+          "subjects": [
+            {
+              "name": "Video Hollywood",
+              "role": "Defunct American video rental company (1988–",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "THREE Aston Villa",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "THREEAstonVilla",
-        "Redknapp",
-        "AstonVilla",
-        "fyp",
-        "AVFC",
-        "PremierLeague",
-        "FootballNews"
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "VideoHollywood",
+        "LeeMajors",
+        "Video",
+        "Hollywood"
       ],
-      "youtubeDescription": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout\nThree Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.\nReported via TEAMtalk.\nFollow @qabid1 for fast daily world news.\n#AstonVilla #AVFC #Redknapp #PremierLeague #FootballNews #TransferNews #SoccerShorts #SkySports #FootballDaily #ViralFootball #shorts #viral",
-      "videoQueries": [
-        "Aston Villa players celebrate rout",
-        "Redknapp football pundit studio reaction",
-        "Aston Villa summer signings match action",
-        "Aston Villa summer signings 6-0",
-        "Redknapp football pundit interview",
-        "Aston Villa players celebrating goal"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Three Aston Villa summer signings stunned on the pitch during a dominant six-nil rout.",
-          "layout": "full",
-          "videoQuery": "Aston Villa players celebrate rout",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "THREE Aston Villa",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Dynamic broadcast footage of Aston Villa players celebrating an emphatic goal on the pitch.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The massive performance has officially proven football pundit Redknapp completely wrong.",
-          "layout": "full",
-          "videoQuery": "Redknapp football pundit studio reaction",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "THREE Aston Villa",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing pundit Redknapp speaking in a television studio alongside match graphics.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The club's new summer recruits delivered immediate results to silence all outside doubts.",
-          "layout": "full",
-          "videoQuery": "Aston Villa summer signings match action",
-          "speakerName": "News Anchor",
-          "speakerRole": "Presenter",
-          "subjects": [
-            {
-              "name": "THREE Aston Villa",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "High-energy match highlights of Aston Villa's new signings dominating play during the six-nil win.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
+      "updatedAt": "2026-12-13T19:52:12.974Z"
     },
     {
       "id": "wn_47e2bbeae9",
@@ -286,281 +238,42 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_74b2113aa3",
-      "category": "entertainment",
+      "id": "wn_f3ba75bd85",
+      "category": "world",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint",
-      "hookHeadline": "PRAKASH RAJ BOOKED",
-      "viralTitle": "Actor Prakash Raj Booked After BJP Leader Files Complaint #shorts",
-      "summary": "Actor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.",
-      "sourceName": "The Hindu",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQcmowZDVxVTVIazkteFhsdzM1X1hwYXF2UkxoUEpnRzFVdGIwcGhCZnl5ODhpLWZmbGZrR1hEM1ltZ0E2MVM5bG9LQjUyLWNPTDhrWTZxazk3VGZvU1pTRFFQNmtPaElYUkJTbm1kWHh1XzBEZ1hJcWFiU29CZkN2V29rWTdJcWxuekFNSG0xU1NadWZOSVlaWExCWll3enYzLWxhUlRKMk9yN0o2YWdEOU5JTnhlVENGdDItQmxtZVlLYk4zNDlIb1hzYzExZmpRM0xvWEhyUkhqTGVUaVgtQXFlYVZuempLSFQ0dkN6Si11Y1Vq0gH0AUFVX3lxTFByajBkNXFVNUhrOS14WGx3MzVfWHBhcXZSTGhQSmdHMVV0YjBwaEJmeXk4OGktZmZsZmtHWEQzWW1nQTYxUzlsb0tCNTItY09MOGtZNnFrOTdUZm9TWlNEUVA2a09oSVhSQlNubWRYeHVfMERnWElxYWJTb0JmQ3ZXb2tZN0lxbG56QU1IbTFTU1p1Zk5JWVpYTEJaWXd6djMtbGFSVEoyT3I3SjZhZ0Q5TklOeGVUQ0Z0Mi1CbG1lWUtiTjM0OUhvWHNjMTFmalEzTG9YSHJSSGpMZVRpWC1BcWVhVm56aktIVDR2Q3pKLXVjVWo?oc=5",
+      "headline": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout",
+      "hookHeadline": "REDKNAPP PROVEN WRONG IN 6-0 ROUT",
+      "viralTitle": "Redknapp Proven Wrong as Aston Villa Cruise to 6-0 Rout #shorts",
+      "summary": "Three Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.",
+      "sourceName": "TEAMtalk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMHFJdi1iU0RzYWdma2M0VE5hcG9NR21UZGFoTTF5M1JSdGg4Y1l1TVoyS19UanIwRFIySFBQRjRjNXFkMzFuNFBLclRBaUpJYVRTVnp1TjIxZU1TSVliNzRaODVXc0hJd2ZGeWhuZEpfZmRNanJYcjFSY1lBd0pQa04tU1F4SXh5Zm9uOWJJVWI4dWw1MHFoMzBYSVdCVEhFeWtOTU9nWV9JOUlYdHNKU2FkSGh0T2hidmM5RWJuN1BDOGNjUUE?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 16:57:17 GMT",
+      "pubDate": "Sun, 13 Dec 2026 19:19:50 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-13T19:29:08.672Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "xTrendTopic": "Nicolas Jackson",
+      "createdAt": "2026-12-13T19:26:35.694Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Prakash Raj",
-          "canonicalTitle": "Prakash Raj",
-          "role": "Indian actor (born 1965)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#PrakashRaj",
-        "#Kothagudem",
-        "#BJP",
-        "#EntertainmentNews",
-        "#IndianCinema",
-        "#BreakingNews",
-        "#IndiaNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Prakash Raj",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "PrakashRaj",
-        "ActorPrakash",
-        "Kothagudem",
-        "fyp",
-        "BJP",
-        "EntertainmentNews",
-        "IndianCinema",
-        "BreakingNews"
-      ],
-      "youtubeDescription": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint\nActor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.\nReported via The Hindu.\nFollow @qabid1 for fast daily world news.\n#PrakashRaj #Kothagudem #BJP #EntertainmentNews #IndianCinema #BreakingNews #IndiaNews #shorts #viral #trending #celebritynews #popculture",
-      "videoQueries": [
-        "Prakash Raj actor public appearance",
-        "BJP leader press statement Telangana",
-        "Prakash Raj actor interview statement",
-        "Prakash Raj actor speaking interview",
-        "Prakash Raj actor press conference",
-        "Kothagudem police station Telangana"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Actor Prakash Raj has been booked by police in Kothagudem following a political complaint.",
-          "layout": "full",
-          "videoQuery": "Prakash Raj actor public appearance",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Host",
-          "subjects": [
-            {
-              "name": "Prakash Raj",
-              "role": "Indian actor (born 1965)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dramatic broadcast headline graphic showing actor Prakash Raj with breaking news banner text",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The legal action was officially triggered after a local BJP leader lodged formal allegations against him.",
-          "layout": "full",
-          "videoQuery": "BJP leader press statement Telangana",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Host",
-          "subjects": [
-            {
-              "name": "Prakash Raj",
-              "role": "Indian actor (born 1965)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing news coverage of police station file and political party logo",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Prakash Raj immediately struck back against the move, dismissing the case as a completely false complaint.",
-          "layout": "full",
-          "videoQuery": "Prakash Raj actor interview statement",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Host",
-          "subjects": [
-            {
-              "name": "Prakash Raj",
-              "role": "Indian actor (born 1965)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up shot of actor Prakash Raj speaking out aggressively against the allegations",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4d9461add7",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Ten-year plan will repair 'social vandalism' of austerity, says PM",
-      "hookHeadline": "PM TARGETS AUSTERITY DAMAGE",
-      "viralTitle": "PM Unveils 10-Year Plan To Repair Austerity #shorts",
-      "summary": "The Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:18:57 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T19:29:44.594Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6527/live/04171bc0-f700-11f1-8356-f92457f632dc.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#UKPolitics",
-        "#PrimeMinister",
-        "#DowningStreet",
-        "#BBCPolitics",
-        "#UKNews",
-        "#Austerity",
-        "#LocalCouncils",
-        "#BritishPolitics",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "fyp",
-        "news",
-        "UKPolitics",
-        "PrimeMinister",
-        "DowningStreet",
-        "BBCPolitics",
-        "UKNews",
-        "Austerity",
-        "LocalCouncils"
-      ],
-      "youtubeDescription": "Ten-year plan will repair 'social vandalism' of austerity, says PM\nThe Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKPolitics #PrimeMinister #DowningStreet #BBCPolitics #UKNews #Austerity #LocalCouncils #BritishPolitics #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Prime Minister Downing Street speech",
-        "UK Prime Minister press briefing",
-        "Downing Street spokesperson press conference",
-        "UK Prime Minister speech Downing Street",
-        "Downing Street Number 10 press briefing",
-        "UK high street empty shops"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "According to BBC Politics, the Prime Minister announced a ten-year plan targeting austerity's social vandalism.",
-          "layout": "full",
-          "videoQuery": "Prime Minister Downing Street speech",
-          "speakerName": "News Reporter",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Close-up of the UK Prime Minister speaking at an official government podium inside Number 10.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Downing Street says next week's blueprint will give local councils fresh powers to tax empty shops.",
-          "layout": "full",
-          "videoQuery": "UK Prime Minister press briefing",
-          "speakerName": "News Reporter",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "A busy British high street showing closed, shuttered storefronts with a graphic overlay displaying council tax policy.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The government's upcoming blueprint will also introduce dedicated plans to fund and open more public libraries.",
-          "layout": "full",
-          "videoQuery": "Downing Street spokesperson press conference",
-          "speakerName": "News Reporter",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Exterior view of 10 Downing Street, cutting to a community public library building with visitors entering.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_aed93175e1",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "[1.0] Chaos Trapper Chayula League Starter",
-      "hookHeadline": "CHAOS TRAPPER CHAYULA 1.0",
-      "viralTitle": "Mobalytics Drops 1.0 Chaos Trapper Chayula Guide #shorts",
-      "summary": "Mobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.",
-      "sourceName": "Mobalytics",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wUWhsbUMyQTY2bXdEQ2lDVV9TeVRDOU13TklPUlhHdm5UNTBmZ1dzNTFNbFZ6SHFGT01nMTRyQTRyajUwdEx0c1FYajJjc3NtN1RKX1pubjlsWWlvd1VjNHpya3VwSW9jaXBnVzU3dDdCckc2UFByTVdsTQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 17:52:43 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T19:30:33.121Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "League Starter",
+          "name": "THREE Aston Villa",
           "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#gaming",
-        "#mobalytics",
-        "#gamernews",
-        "#gamingcommunity",
-        "#leaguestarter",
-        "#chaostrapper",
-        "#chayula",
-        "#gamers",
-        "#gamingnews",
-        "#patchupdate",
+        "#AstonVilla",
+        "#AVFC",
+        "#Redknapp",
+        "#PremierLeague",
+        "#FootballNews",
+        "#TransferNews",
+        "#SoccerShorts",
+        "#SkySports",
+        "#FootballDaily",
+        "#ViralFootball",
         "#shorts",
         "#viral"
       ],
@@ -569,221 +282,89 @@
         "viral",
         "trending",
         "breaking news",
-        "tech & viral",
+        "world news",
         "daily news",
         "qab",
-        "League Starter",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "LeagueStarter",
-        "ChaosTrapper",
-        "ChayulaLeague",
-        "Starter",
-        "gaming",
-        "mobalytics",
-        "gamernews"
+        "THREE Aston Villa",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "THREEAstonVilla",
+        "Redknapp",
+        "AstonVilla",
+        "fyp",
+        "AVFC",
+        "PremierLeague",
+        "FootballNews"
       ],
-      "youtubeDescription": "[1.0] Chaos Trapper Chayula League Starter\nMobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.\nReported via Mobalytics.\nFollow @qabid1 for fast daily world news.\n#gaming #mobalytics #gamernews #gamingcommunity #leaguestarter #chaostrapper #chayula #gamers #gamingnews #patchupdate #shorts #viral",
+      "youtubeDescription": "Redknapp ‘proven wrong’ as THREE Aston Villa summer signings stun in 6-0 rout\nThree Aston Villa summer signings proved pundit Redknapp wrong after starring in a dominant six-nil victory.\nReported via TEAMtalk.\nFollow @qabid1 for fast daily world news.\n#AstonVilla #AVFC #Redknapp #PremierLeague #FootballNews #TransferNews #SoccerShorts #SkySports #FootballDaily #ViralFootball #shorts #viral",
       "videoQueries": [
-        "Mobalytics Chaos Trapper Chayula League Starter",
-        "Mobalytics Chayula chaos trapper reveal",
-        "League Starter Chaos Trapper Chayula gameplay",
-        "Mobalytics Chaos Trapper Chayula guide",
-        "League Starter Chaos Trapper Chayula update",
-        "Mobalytics gaming build reveal 1.0"
+        "Aston Villa players celebrate rout",
+        "Redknapp football pundit studio reaction",
+        "Aston Villa summer signings match action",
+        "Aston Villa summer signings 6-0",
+        "Redknapp football pundit interview",
+        "Aston Villa players celebrating goal"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Mobalytics has revealed the 1.0 Chaos Trapper Chayula release featuring figure League Starter.",
+          "text": "Three Aston Villa summer signings stunned on the pitch during a dominant six-nil rout.",
           "layout": "full",
-          "videoQuery": "Mobalytics Chaos Trapper Chayula League Starter",
-          "speakerName": "News Reporter",
-          "speakerRole": "QAB News Anchor",
+          "videoQuery": "Aston Villa players celebrate rout",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "League Starter",
+              "name": "THREE Aston Villa",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Fast-paced broadcast graphics displaying Mobalytics headline for 1.0 Chaos Trapper Chayula with sharp bold text overlays.",
+          "visualPrompt": "Dynamic broadcast footage of Aston Villa players celebrating an emphatic goal on the pitch.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "The platform confirmed the 1.0 Chayula chaos trapper details in its official update.",
+          "text": "The massive performance has officially proven football pundit Redknapp completely wrong.",
           "layout": "full",
-          "videoQuery": "Mobalytics Chayula chaos trapper reveal",
-          "speakerName": "News Reporter",
-          "speakerRole": "QAB News Anchor",
+          "videoQuery": "Redknapp football pundit studio reaction",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "League Starter",
+              "name": "THREE Aston Villa",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Split-screen tech analysis showing the Mobalytics 1.0 build interface alongside detailed system specs.",
+          "visualPrompt": "Split screen showing pundit Redknapp speaking in a television studio alongside match graphics.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Public figure League Starter adopts the fresh 1.0 Chaos Trapper Chayula build today.",
+          "text": "The club's new summer recruits delivered immediate results to silence all outside doubts.",
           "layout": "full",
-          "videoQuery": "League Starter Chaos Trapper Chayula gameplay",
-          "speakerName": "News Reporter",
-          "speakerRole": "QAB News Anchor",
+          "videoQuery": "Aston Villa summer signings match action",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
           "subjects": [
             {
-              "name": "League Starter",
+              "name": "THREE Aston Villa",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg/1280px-Old_postcard_of_Aston_Villa_1912-13_English_Association_Cup_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Dynamic footage highlighting figure League Starter with high-energy broadcast graphics celebrating the 1.0 launch.",
+          "visualPrompt": "High-energy match highlights of Aston Villa's new signings dominating play during the six-nil win.",
           "transition": "none",
           "sfx": "none"
         }
       ],
       "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_15d083854a",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab",
-      "hookHeadline": "JHENÉ AIKO ON KENDRICK COLLAB",
-      "viralTitle": "How Kendrick Lamar Gave Jhené Aiko Their Collab #shorts",
-      "summary": "Jhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
-      "sourceName": "HotNewHipHop",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeUxyYmdnTWFSZlZkLVBacDAyeDJFRHRvU0NmX0pYLWoxdmh3QnA1QktQYk94bGxFS3pPb2lDa0wwQjFMX1h0ZmVOV1Z0T3Z6UFpnNGQ0NmlCNmlzYVVXLXNHQTBLbFU3cW9OUThDZklUcExmeGk3VWxUSVZHdnEta2xwc2dKVGNXQXc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 16:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T19:31:21.528Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "So Good",
-          "canonicalTitle": "So Far, So Good... So What!",
-          "role": "1988 studio album by Megadeth",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#jheneaiko",
-        "#kendricklamar",
-        "#sogood",
-        "#hiphopnews",
-        "#rnbmusic",
-        "#raptv",
-        "#musiccollab",
-        "#hotnewhiphop",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#rapnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "So Good",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "SoGood",
-        "Jhen",
-        "AikoReveals",
-        "KendrickLamar",
-        "jheneaiko",
-        "kendricklamar",
-        "sogood"
-      ],
-      "youtubeDescription": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab\nJhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'\nReported via HotNewHipHop.\nFollow @qabid1 for fast daily world news.\n#jheneaiko #kendricklamar #sogood #hiphopnews #rnbmusic #raptv #musiccollab #hotnewhiphop #shorts #viral #trending #rapnews",
-      "videoQueries": [
-        "Jhene Aiko interview press conference",
-        "Kendrick Lamar concert performance mic",
-        "Jhene Aiko performing live stage",
-        "Jhene Aiko interview talking",
-        "Kendrick Lamar live concert performance",
-        "Jhene Aiko music video singing"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Jhené Aiko officially revealed the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
-          "layout": "full",
-          "videoQuery": "Jhene Aiko interview press conference",
-          "speakerName": "Jhené Aiko",
-          "speakerRole": "R&B Singer",
-          "subjects": [
-            {
-              "name": "So Good",
-              "role": "1988 studio album by Megadeth",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up camera shot of Jhené Aiko speaking during a modern studio interview setting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The singer broke down the backstory of how the Compton rap icon handed over the record.",
-          "layout": "full",
-          "videoQuery": "Kendrick Lamar concert performance mic",
-          "speakerName": "Kendrick Lamar",
-          "speakerRole": "Rapper",
-          "subjects": [
-            {
-              "name": "So Good",
-              "role": "1988 studio album by Megadeth",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing Kendrick Lamar performing under dramatic concert lights alongside Jhené Aiko.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Hip-hop and R&B fans are now revisiting the classic team-up after hearing how it happened.",
-          "layout": "full",
-          "videoQuery": "Jhene Aiko performing live stage",
-          "speakerName": "Narrator",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "So Good",
-              "role": "1988 studio album by Megadeth",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic cut of Jhené Aiko singing on stage with atmospheric lighting and audience reaction.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.7-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -916,73 +497,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_3bd7e35953",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
-      "hookHeadline": "VIDEO HOLLYWOOD MOURNS PASSING OF LEE MAJORS AT AGE 87 -",
-      "viralTitle": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News #shorts",
-      "summary": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",
-      "sourceName": "ABC News - Breaking News, Latest News and Videos",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVnFqWGFEaUs4bV9SUHN2SUVJc0xkSnZJekJTWWwyblRWYlZjWDFaNnJfWTdzWUYwaGpSSHI0dVFzT2Uwc3dPUnRab2Vkb2h1bnlNS2M4V3ZkSTQ1UmRGQVgydnlUdDlSNi1ZR1JLcEhyVC1IaTlqR3UtWVBDMHpRcUxfZXRtYUVwVDVETF9PbW4zdmdqNzdR?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 18:44:02 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Lee Majors",
-      "createdAt": "2026-12-13T18:49:22.602Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Video Hollywood",
-          "role": "Defunct American video rental company (1988–",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lee Majors",
-          "role": "American actor (1939–2026)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#VideoHollywood",
-        "#LeeMajors",
-        "#Video",
-        "#Hollywood"
-      ],
-      "youtubeDescription": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News\n\nReported via ABC News - Breaking News, Latest News and Videos.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #VideoHollywood #LeeMajors #Video #Hollywood",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News.",
-          "speakerName": "Video Hollywood",
-          "speakerRole": "Defunct American video rental company (1988–",
-          "subjects": [
-            {
-              "name": "Video Hollywood",
-              "role": "Defunct American video rental company (1988–",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/Hollywoodvideo_logo.jpg/330px-Hollywoodvideo_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_e0466b9f05",
       "category": "sports",
       "region": "global",
@@ -1096,6 +610,138 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_74b2113aa3",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint",
+      "hookHeadline": "PRAKASH RAJ BOOKED",
+      "viralTitle": "Actor Prakash Raj Booked After BJP Leader Files Complaint #shorts",
+      "summary": "Actor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.",
+      "sourceName": "The Hindu",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQcmowZDVxVTVIazkteFhsdzM1X1hwYXF2UkxoUEpnRzFVdGIwcGhCZnl5ODhpLWZmbGZrR1hEM1ltZ0E2MVM5bG9LQjUyLWNPTDhrWTZxazk3VGZvU1pTRFFQNmtPaElYUkJTbm1kWHh1XzBEZ1hJcWFiU29CZkN2V29rWTdJcWxuekFNSG0xU1NadWZOSVlaWExCWll3enYzLWxhUlRKMk9yN0o2YWdEOU5JTnhlVENGdDItQmxtZVlLYk4zNDlIb1hzYzExZmpRM0xvWEhyUkhqTGVUaVgtQXFlYVZuempLSFQ0dkN6Si11Y1Vq0gH0AUFVX3lxTFByajBkNXFVNUhrOS14WGx3MzVfWHBhcXZSTGhQSmdHMVV0YjBwaEJmeXk4OGktZmZsZmtHWEQzWW1nQTYxUzlsb0tCNTItY09MOGtZNnFrOTdUZm9TWlNEUVA2a09oSVhSQlNubWRYeHVfMERnWElxYWJTb0JmQ3ZXb2tZN0lxbG56QU1IbTFTU1p1Zk5JWVpYTEJaWXd6djMtbGFSVEoyT3I3SjZhZ0Q5TklOeGVUQ0Z0Mi1CbG1lWUtiTjM0OUhvWHNjMTFmalEzTG9YSHJSSGpMZVRpWC1BcWVhVm56aktIVDR2Q3pKLXVjVWo?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 16:57:17 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-13T19:29:08.672Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Prakash Raj",
+          "canonicalTitle": "Prakash Raj",
+          "role": "Indian actor (born 1965)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#PrakashRaj",
+        "#Kothagudem",
+        "#BJP",
+        "#EntertainmentNews",
+        "#IndianCinema",
+        "#BreakingNews",
+        "#IndiaNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Prakash Raj",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "PrakashRaj",
+        "ActorPrakash",
+        "Kothagudem",
+        "fyp",
+        "BJP",
+        "EntertainmentNews",
+        "IndianCinema",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Actor Prakash Raj booked on BJP leader’s complaint in Kothagudem, actor terms it false complaint\nActor Prakash Raj has been booked in Kothagudem following a complaint by a BJP leader, which the actor has labeled completely false.\nReported via The Hindu.\nFollow @qabid1 for fast daily world news.\n#PrakashRaj #Kothagudem #BJP #EntertainmentNews #IndianCinema #BreakingNews #IndiaNews #shorts #viral #trending #celebritynews #popculture",
+      "videoQueries": [
+        "Prakash Raj actor public appearance",
+        "BJP leader press statement Telangana",
+        "Prakash Raj actor interview statement",
+        "Prakash Raj actor speaking interview",
+        "Prakash Raj actor press conference",
+        "Kothagudem police station Telangana"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Actor Prakash Raj has been booked by police in Kothagudem following a political complaint.",
+          "layout": "full",
+          "videoQuery": "Prakash Raj actor public appearance",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dramatic broadcast headline graphic showing actor Prakash Raj with breaking news banner text",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The legal action was officially triggered after a local BJP leader lodged formal allegations against him.",
+          "layout": "full",
+          "videoQuery": "BJP leader press statement Telangana",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing news coverage of police station file and political party logo",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Prakash Raj immediately struck back against the move, dismissing the case as a completely false complaint.",
+          "layout": "full",
+          "videoQuery": "Prakash Raj actor interview statement",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Host",
+          "subjects": [
+            {
+              "name": "Prakash Raj",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prakash_Raj_at_KLF_18_kozhikode_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shot of actor Prakash Raj speaking out aggressively against the allegations",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2082,6 +1728,113 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_4d9461add7",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ten-year plan will repair 'social vandalism' of austerity, says PM",
+      "hookHeadline": "PM TARGETS AUSTERITY DAMAGE",
+      "viralTitle": "PM Unveils 10-Year Plan To Repair Austerity #shorts",
+      "summary": "The Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:18:57 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:29:44.594Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6527/live/04171bc0-f700-11f1-8356-f92457f632dc.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#UKPolitics",
+        "#PrimeMinister",
+        "#DowningStreet",
+        "#BBCPolitics",
+        "#UKNews",
+        "#Austerity",
+        "#LocalCouncils",
+        "#BritishPolitics",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "fyp",
+        "news",
+        "UKPolitics",
+        "PrimeMinister",
+        "DowningStreet",
+        "BBCPolitics",
+        "UKNews",
+        "Austerity",
+        "LocalCouncils"
+      ],
+      "youtubeDescription": "Ten-year plan will repair 'social vandalism' of austerity, says PM\nThe Prime Minister has announced a ten-year plan to reverse what Downing Street calls the social vandalism of austerity.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKPolitics #PrimeMinister #DowningStreet #BBCPolitics #UKNews #Austerity #LocalCouncils #BritishPolitics #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Prime Minister Downing Street speech",
+        "UK Prime Minister press briefing",
+        "Downing Street spokesperson press conference",
+        "UK Prime Minister speech Downing Street",
+        "Downing Street Number 10 press briefing",
+        "UK high street empty shops"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "According to BBC Politics, the Prime Minister announced a ten-year plan targeting austerity's social vandalism.",
+          "layout": "full",
+          "videoQuery": "Prime Minister Downing Street speech",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Close-up of the UK Prime Minister speaking at an official government podium inside Number 10.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Downing Street says next week's blueprint will give local councils fresh powers to tax empty shops.",
+          "layout": "full",
+          "videoQuery": "UK Prime Minister press briefing",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "A busy British high street showing closed, shuttered storefronts with a graphic overlay displaying council tax policy.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The government's upcoming blueprint will also introduce dedicated plans to fund and open more public libraries.",
+          "layout": "full",
+          "videoQuery": "Downing Street spokesperson press conference",
+          "speakerName": "News Reporter",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Exterior view of 10 Downing Street, cutting to a community public library building with visitors entering.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_19c8e3ff20",
       "category": "tech",
       "region": "global",
@@ -2207,6 +1960,137 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_aed93175e1",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "[1.0] Chaos Trapper Chayula League Starter",
+      "hookHeadline": "CHAOS TRAPPER CHAYULA 1.0",
+      "viralTitle": "Mobalytics Drops 1.0 Chaos Trapper Chayula Guide #shorts",
+      "summary": "Mobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.",
+      "sourceName": "Mobalytics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wUWhsbUMyQTY2bXdEQ2lDVV9TeVRDOU13TklPUlhHdm5UNTBmZ1dzNTFNbFZ6SHFGT01nMTRyQTRyajUwdEx0c1FYajJjc3NtN1RKX1pubjlsWWlvd1VjNHpya3VwSW9jaXBnVzU3dDdCckc2UFByTVdsTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 17:52:43 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:30:33.121Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "League Starter",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#gaming",
+        "#mobalytics",
+        "#gamernews",
+        "#gamingcommunity",
+        "#leaguestarter",
+        "#chaostrapper",
+        "#chayula",
+        "#gamers",
+        "#gamingnews",
+        "#patchupdate",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "League Starter",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LeagueStarter",
+        "ChaosTrapper",
+        "ChayulaLeague",
+        "Starter",
+        "gaming",
+        "mobalytics",
+        "gamernews"
+      ],
+      "youtubeDescription": "[1.0] Chaos Trapper Chayula League Starter\nMobalytics has officially revealed the 1.0 Chaos Trapper Chayula setup featuring public figure League Starter.\nReported via Mobalytics.\nFollow @qabid1 for fast daily world news.\n#gaming #mobalytics #gamernews #gamingcommunity #leaguestarter #chaostrapper #chayula #gamers #gamingnews #patchupdate #shorts #viral",
+      "videoQueries": [
+        "Mobalytics Chaos Trapper Chayula League Starter",
+        "Mobalytics Chayula chaos trapper reveal",
+        "League Starter Chaos Trapper Chayula gameplay",
+        "Mobalytics Chaos Trapper Chayula guide",
+        "League Starter Chaos Trapper Chayula update",
+        "Mobalytics gaming build reveal 1.0"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Mobalytics has revealed the 1.0 Chaos Trapper Chayula release featuring figure League Starter.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Chaos Trapper Chayula League Starter",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced broadcast graphics displaying Mobalytics headline for 1.0 Chaos Trapper Chayula with sharp bold text overlays.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The platform confirmed the 1.0 Chayula chaos trapper details in its official update.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Chayula chaos trapper reveal",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split-screen tech analysis showing the Mobalytics 1.0 build interface alongside detailed system specs.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Public figure League Starter adopts the fresh 1.0 Chaos Trapper Chayula build today.",
+          "layout": "full",
+          "videoQuery": "League Starter Chaos Trapper Chayula gameplay",
+          "speakerName": "News Reporter",
+          "speakerRole": "QAB News Anchor",
+          "subjects": [
+            {
+              "name": "League Starter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Legends_Football_League_%2811373644793%29.jpg/1280px-Legends_Football_League_%2811373644793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Dynamic footage highlighting figure League Starter with high-energy broadcast graphics celebrating the 1.0 launch.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2376,6 +2260,138 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_15d083854a",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab",
+      "hookHeadline": "JHENÉ AIKO ON KENDRICK COLLAB",
+      "viralTitle": "How Kendrick Lamar Gave Jhené Aiko Their Collab #shorts",
+      "summary": "Jhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
+      "sourceName": "HotNewHipHop",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeUxyYmdnTWFSZlZkLVBacDAyeDJFRHRvU0NmX0pYLWoxdmh3QnA1QktQYk94bGxFS3pPb2lDa0wwQjFMX1h0ZmVOV1Z0T3Z6UFpnNGQ0NmlCNmlzYVVXLXNHQTBLbFU3cW9OUThDZklUcExmeGk3VWxUSVZHdnEta2xwc2dKVGNXQXc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T19:31:21.528Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "So Good",
+          "canonicalTitle": "So Far, So Good... So What!",
+          "role": "1988 studio album by Megadeth",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#jheneaiko",
+        "#kendricklamar",
+        "#sogood",
+        "#hiphopnews",
+        "#rnbmusic",
+        "#raptv",
+        "#musiccollab",
+        "#hotnewhiphop",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "So Good",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "SoGood",
+        "Jhen",
+        "AikoReveals",
+        "KendrickLamar",
+        "jheneaiko",
+        "kendricklamar",
+        "sogood"
+      ],
+      "youtubeDescription": "Jhené Aiko Reveals How Kendrick Lamar Gave Her Their \"So Good\" Collab\nJhené Aiko opened up about the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'\nReported via HotNewHipHop.\nFollow @qabid1 for fast daily world news.\n#jheneaiko #kendricklamar #sogood #hiphopnews #rnbmusic #raptv #musiccollab #hotnewhiphop #shorts #viral #trending #rapnews",
+      "videoQueries": [
+        "Jhene Aiko interview press conference",
+        "Kendrick Lamar concert performance mic",
+        "Jhene Aiko performing live stage",
+        "Jhene Aiko interview talking",
+        "Kendrick Lamar live concert performance",
+        "Jhene Aiko music video singing"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Jhené Aiko officially revealed the story behind how Kendrick Lamar gave her their collaboration track 'So Good.'",
+          "layout": "full",
+          "videoQuery": "Jhene Aiko interview press conference",
+          "speakerName": "Jhené Aiko",
+          "speakerRole": "R&B Singer",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up camera shot of Jhené Aiko speaking during a modern studio interview setting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The singer broke down the backstory of how the Compton rap icon handed over the record.",
+          "layout": "full",
+          "videoQuery": "Kendrick Lamar concert performance mic",
+          "speakerName": "Kendrick Lamar",
+          "speakerRole": "Rapper",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing Kendrick Lamar performing under dramatic concert lights alongside Jhené Aiko.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Hip-hop and R&B fans are now revisiting the classic team-up after hearing how it happened.",
+          "layout": "full",
+          "videoQuery": "Jhene Aiko performing live stage",
+          "speakerName": "Narrator",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "So Good",
+              "role": "1988 studio album by Megadeth",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Megadeth-SoFar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic cut of Jhené Aiko singing on stage with atmospheric lighting and audience reaction.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
