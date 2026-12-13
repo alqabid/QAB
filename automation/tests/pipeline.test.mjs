@@ -22,6 +22,7 @@ import {
   sanitizeYouTubeUploadMeta,
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
+import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
   normalizeOAuthTokenData,
   hasSecretsWritePermission,
@@ -529,4 +530,27 @@ test("OAuth token normalizer handles BOM/quotes/base64, Run #223 regression skip
   const backupMatches = yml.match(/YOUTUBE_TOKEN_JSON_BACKUP:\s*\$\{\{\s*secrets\.YOUTUBE_TOKEN_JSON_BACKUP\s*\}\}/g) || [];
   assert.equal(patMatches.length, 5);
   assert.equal(backupMatches.length, 5);
+});
+
+test("Documentary candidate URL resolver preserves Dailymotion URLs and calls downloadNewsVideoClip positionally", () => {
+  assert.equal(
+    resolveCandidateVideoUrl({ id: "x8zy123", url: "https://www.dailymotion.com/video/x8zy123" }),
+    "https://www.dailymotion.com/video/x8zy123"
+  );
+  assert.equal(
+    resolveCandidateVideoUrl({
+      id: "abc123",
+      url: "https://old.example/video",
+      webpage_url: "https://www.youtube.com/watch?v=abc123",
+    }),
+    "https://www.youtube.com/watch?v=abc123"
+  );
+  assert.equal(
+    resolveCandidateVideoUrl({ id: "dQw4w9WgXcQ" }),
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  );
+  assert.equal(resolveCandidateVideoUrl({}), "");
+
+  const docSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /await downloadNewsVideoClip\(videoUrl,\s*rawOut,/);
 });

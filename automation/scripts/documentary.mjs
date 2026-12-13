@@ -243,7 +243,9 @@ async function stylizePortraitWithGemini(sourceImgPath, prompt, outPath) {
           return outPath;
         }
       } catch (err) {
-        console.warn(`[DOC:THUMB] Gemini stylize ${model} skipped:`, String(err?.message || err).slice(0, 100));
+        const msg = String(err?.message || err);
+        console.warn(`[DOC:THUMB] Gemini stylize ${model} skipped:`, msg.slice(0, 100));
+        if (/429|RESOURCE_EXHAUSTED|Quota exceeded/i.test(msg)) break;
       }
     }
   } catch {}
@@ -328,6 +330,16 @@ async function buildCartoonThumbnailAssets({
         const fbName = "thumb-painted.png";
         fs.copyFileSync(paintedPath, path.join(publicStageDir, fbName));
         fallbackRel = `doc-assets/${doc.projectId}/${fbName}`;
+      }
+    }
+
+    if (!cutoutRel && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
+      const leadCutPng = path.join(workDir, "thumb-cutout-lead.png");
+      const leadCutRes = await removeBackgroundToPng(leadPhotoPath, leadCutPng);
+      if (leadCutRes?.ok && leadCutRes.pngPath && fs.existsSync(leadCutRes.pngPath)) {
+        const cutName = "thumb-cutout.png";
+        fs.copyFileSync(leadCutRes.pngPath, path.join(publicStageDir, cutName));
+        cutoutRel = `doc-assets/${doc.projectId}/${cutName}`;
       }
     }
   }
@@ -554,6 +566,15 @@ Return JSON:
   };
 }
 
+export function resolveCandidateVideoUrl(cand) {
+  const webpage = String(cand?.webpage_url || "").trim();
+  if (/^https?:\/\//i.test(webpage)) return webpage;
+  const direct = String(cand?.url || "").trim();
+  if (/^https?:\/\//i.test(direct)) return direct;
+  const id = String(cand?.id || "").trim();
+  return id ? `https://www.youtube.com/watch?v=${id}` : "";
+}
+
 async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, publicStageDir, projectId) {
   const clipFiles = [];
   const tempRawDir = path.join(workDir, "raw-clips");
@@ -569,14 +590,12 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
 
       for (let ci = 0; ci < candidates.length && clipFiles.length < 3; ci++) {
         const cand = candidates[ci];
-        const videoUrl = cand?.webpage_url || (cand?.id ? `https://www.youtube.com/watch?v=${cand.id}` : cand?.url);
+        const videoUrl = resolveCandidateVideoUrl(cand);
         if (!videoUrl) continue;
         const rawOut = path.join(tempRawDir, `clip-${qi}-${ci}.mp4`);
         const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
         try {
-          await downloadNewsVideoClip({
-            url: videoUrl,
-            destMp4Path: rawOut,
+          await downloadNewsVideoClip(videoUrl, rawOut, {
             startSec: 12,
             endSec: 32,
           });

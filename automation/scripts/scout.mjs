@@ -1692,19 +1692,36 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
     throw new Error(`yt-dlp not found (${ytDlpCmd})`);
   }
 
-  const url = String(sourceUrl || "").trim();
-  if (!url) throw new Error("Missing sourceUrl");
+  let resolvedUrl = "";
+  let resolvedDest = destMp4Path;
+  let resolvedOpts = opts && typeof opts === "object" ? { ...opts } : {};
 
-  const startSec = Math.max(0, Math.floor(Number(opts.startSec ?? 2)));
-  const endSec = Math.max(startSec + 4, Math.ceil(Number(opts.endSec ?? startSec + 20)));
-  const totalDurationSec = Number(opts.totalDurationSec ?? 60);
-  const useImpersonate = Boolean(opts.useImpersonate);
-  const dateAfterYmd = formatDateAfterYmd(opts.maxAgeDays);
+  if (sourceUrl && typeof sourceUrl === "object") {
+    const { url, sourceUrl: altUrl, destMp4Path: objDest, ...rest } = sourceUrl;
+    resolvedUrl = String(url || altUrl || "").trim();
+    if (!resolvedDest && objDest) resolvedDest = objDest;
+    resolvedOpts = { ...rest, ...resolvedOpts };
+  } else {
+    resolvedUrl = String(sourceUrl || "").trim();
+  }
 
-  const isYt = /youtube\.com|youtu\.be/i.test(url);
+  if (!/^https?:\/\//i.test(resolvedUrl)) {
+    throw new Error(`Invalid sourceUrl: ${resolvedUrl || "(empty)"}`);
+  }
+  if (!resolvedDest || typeof resolvedDest !== "string") {
+    throw new Error("Missing destMp4Path");
+  }
+
+  const startSec = Math.max(0, Math.floor(Number(resolvedOpts.startSec ?? 2)));
+  const endSec = Math.max(startSec + 4, Math.ceil(Number(resolvedOpts.endSec ?? startSec + 20)));
+  const totalDurationSec = Number(resolvedOpts.totalDurationSec ?? 60);
+  const useImpersonate = Boolean(resolvedOpts.useImpersonate);
+  const dateAfterYmd = formatDateAfterYmd(resolvedOpts.maxAgeDays);
+
+  const isYt = /youtube\.com|youtu\.be/i.test(resolvedUrl);
   const profiles = [];
   if (isYt) {
-    const ytProfiles = getYtDlpClientProfiles(url);
+    const ytProfiles = getYtDlpClientProfiles(resolvedUrl);
     const cookielessFirst = ytProfiles.find((p) => p.label === "default-cookieless");
     if (cookielessFirst) profiles.push(cookielessFirst);
     for (const p of ytProfiles) {
@@ -1717,7 +1734,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
         args: [...getYtDlpCommonArgs(), "--impersonate", "chrome"],
       });
     }
-    profiles.push({ label: "default", args: getYtDlpBaseArgs(url) });
+    profiles.push({ label: "default", args: getYtDlpBaseArgs(resolvedUrl) });
   }
 
   const fmtSelector =
@@ -1732,7 +1749,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       "--no-playlist",
       ...(dateAfterYmd ? ["--dateafter", dateAfterYmd] : []),
     ];
-    const fullTemp = `${destMp4Path}.full.mp4`;
+    const fullTemp = `${resolvedDest}.full.mp4`;
     try {
       try {
         await runCommand(ytDlpCmd, [
@@ -1740,11 +1757,11 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
           "--download-sections",
           `*${startSec}-${endSec}`,
           "-o",
-          destMp4Path,
-          url,
+          resolvedDest,
+          resolvedUrl,
         ]);
-        if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 25_000) {
-          return destMp4Path;
+        if (fs.existsSync(resolvedDest) && fs.statSync(resolvedDest).size > 25_000) {
+          return resolvedDest;
         }
       } catch (secErr) {
         if (totalDurationSec > 360) {
@@ -1754,7 +1771,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       }
 
       if (totalDurationSec <= 360) {
-        await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, url]);
+        await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, resolvedUrl]);
         await runCommand(ffmpegPath, [
           "-y",
           "-ss",
@@ -1770,17 +1787,17 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
           "veryfast",
           "-crf",
           "19",
-          destMp4Path,
+          resolvedDest,
         ]);
         if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
-        if (fs.existsSync(destMp4Path) && fs.statSync(destMp4Path).size > 25_000) {
-          return destMp4Path;
+        if (fs.existsSync(resolvedDest) && fs.statSync(resolvedDest).size > 25_000) {
+          return resolvedDest;
         }
       }
       throw new Error("Downloaded clip missing or too small");
     } catch (err) {
       lastErr = err;
-      for (const p of [destMp4Path, fullTemp]) {
+      for (const p of [resolvedDest, fullTemp]) {
         if (fs.existsSync(p)) {
           try {
             fs.unlinkSync(p);
@@ -1791,7 +1808,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
     }
   }
 
-  throw lastErr || new Error(`yt-dlp news video download failed for ${url}`);
+  throw lastErr || new Error(`yt-dlp news video download failed for ${resolvedUrl}`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
