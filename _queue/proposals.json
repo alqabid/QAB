@@ -1,5 +1,274 @@
 [
   {
+    "id": "prop_mxmfyvvm_0251",
+    "createdAt": "2026-12-13T22:55:04.930Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "MYM: Million Youth Media",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "MYM: Million Youth Media"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:-5VYaTepAQA:slice0_100",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+      "watchUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+      "videoId": "-5VYaTepAQA",
+      "vodOffset": 100,
+      "sectionStartSec": 100,
+      "sectionEndSec": 152,
+      "totalDurationSec": 1799,
+      "titleKey": "mym-million-youth-media::orphan-2026-crime-drama-award-winning-film-mym-0",
+      "streamerName": "MYM: Million Youth Media",
+      "streamerHandle": "@MYMMILLIONYOUTHMEDIA",
+      "platform": "YOUTUBE",
+      "title": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
+      "sourceVideoTitle": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
+      "sourceChannelName": "MYM: Million Youth Media",
+      "sourceChannelUrl": "https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg",
+      "partNumber": 1,
+      "requestedParts": 2,
+      "totalParts": 2,
+      "isMovieOrLongForm": true,
+      "viewCount": 2156260,
+      "durationSec": 52,
+      "thumbnailUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "most-replayed peak (71%)",
+      "sceneSummary": "",
+      "subtitleLang": "",
+      "sliceSubtitleCues": [],
+      "heatmapScore": 0.7096691390740434,
+      "heatmapPeakSec": 108,
+      "videoDescription": "Winner of the Royal Television Society East Award for Best Scripted Single.\n\nMakai Fray won Best Performance in a Leading Role at the BIFA Qualifying Mansfield Town Film Festival\n\nWhen a vulnerable teenager searching for belonging is groomed by a dangerous street figure, he’s pulled into the violent world of County Lines, forcing him to confront a past that refuses to stay buried.\n\nA gripping, raw"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "He refused to give up his dad's watch... 💔 (Part 1/2) #shorts",
+      "hookHeadline": "HE REFUSED TO SURRENDER IT",
+      "thumbKicker": "CRIME DRAMA",
+      "thumbHeadline": "OVER A WATCH",
+      "thumbPill": "PART ONE",
+      "thumbScenePrompt": "Dark cinematic urban alleyway at night with deep dramatic shadows, a vintage watch lying shattered on wet pavement, and moody blue rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "MYM MILLION YOUTH MEDIA",
+        "mainTitle": "FATAL CHOICE",
+        "bottomLine": "OVER A WATCH",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "A distressed young man gripping an old vintage wristwatch tightly in a gritty dimly lit London alleyway under cold rain and moody streetlamp glow."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 2,
+          "endSec": 21,
+          "reason": "tense watch mugging escalates"
+        },
+        {
+          "startSec": 29.3,
+          "endSec": 49.5,
+          "reason": "heartbreaking revelation that father died"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "A robbery over a watch turns completely fatal.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 99,
+      "heatmapPeakSec": 108,
+      "sliceReason": "most-replayed peak (71%)",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "OVER A WATCH"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "OVER A WATCH"
+        }
+      ],
+      "hookReason": "The rapid escalation from a street robbery to a tragic loss of life delivers immediate emotional tension that keeps viewers watching to the ",
+      "youtubeDescription": "🎬 Watch the Full Movie on MYM: Million Youth Media: https://www.youtube.com/watch?v=-5VYaTepAQA\n📌 Part 1 of 2 · \"The Orphan (2026) Crime Drama Award-winning Short Film | MYM\"\n📺 Creator Channel: MYM: Million Youth Media (https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg)\n\nA heartbreaking robbery turns fatal over a family heirloom. Watch the full crime drama short film 'The Orphan' on @MYMMILLIONYOUTHMEDIA on YouTube.\n\n#TheOrphan #MillionYouthMedia #CrimeDrama #ShortFilm #Shorts"
+    }
+  },
+  {
+    "id": "prop_mxmfzo2z_f2db",
+    "createdAt": "2026-12-13T22:55:41.483Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "MYM: Million Youth Media",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "MYM: Million Youth Media"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "youtube:-5VYaTepAQA:slice1_730",
+      "sourceType": "url",
+      "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+      "watchUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
+      "videoId": "-5VYaTepAQA",
+      "vodOffset": 730,
+      "sectionStartSec": 730,
+      "sectionEndSec": 782,
+      "totalDurationSec": 1799,
+      "titleKey": "mym-million-youth-media::orphan-2026-crime-drama-award-winning-film-mym-1",
+      "streamerName": "MYM: Million Youth Media",
+      "streamerHandle": "@MYMMILLIONYOUTHMEDIA",
+      "platform": "YOUTUBE",
+      "title": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
+      "sourceVideoTitle": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
+      "sourceChannelName": "MYM: Million Youth Media",
+      "sourceChannelUrl": "https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg",
+      "partNumber": 2,
+      "requestedParts": 2,
+      "totalParts": 2,
+      "isMovieOrLongForm": true,
+      "viewCount": 2156260,
+      "durationSec": 52,
+      "thumbnailUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "User-submitted YouTube URL",
+      "templateHint": "split",
+      "isCustomYouTubeUrl": true,
+      "sliceReason": "most-replayed peak (74%)",
+      "sceneSummary": "",
+      "subtitleLang": "",
+      "sliceSubtitleCues": [],
+      "heatmapScore": 0.7405255790119171,
+      "heatmapPeakSec": 738,
+      "videoDescription": "Winner of the Royal Television Society East Award for Best Scripted Single.\n\nMakai Fray won Best Performance in a Leading Role at the BIFA Qualifying Mansfield Town Film Festival\n\nWhen a vulnerable teenager searching for belonging is groomed by a dangerous street figure, he’s pulled into the violent world of County Lines, forcing him to confront a past that refuses to stay buried.\n\nA gripping, raw"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "When a street encounter goes completely wrong... (Part 2) | MYM #shorts",
+      "hookHeadline": "STREET ENCOUNTER ESCALATES IN SECONDS",
+      "thumbKicker": "MYM: MILLION YOUTH MEDIA",
+      "thumbHeadline": "HE PULLED UP",
+      "thumbPill": "WATCH FULL FILM",
+      "thumbScenePrompt": "Cinematic gritty UK crime drama aesthetic with high-contrast shadows, a tense young man in a dark hoodie looking over his shoulder under flickering London streetlights.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "MYM MILLION YOUTH MEDIA",
+        "mainTitle": "HE GOT",
+        "bottomLine": "NO WAY OUT",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Intense cinematic UK alleyway standoff, shadows stretching across wet pavement, a hooded figure in streetwear staring down an approaching target."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 30.5,
+          "endSec": 51.8,
+          "reason": "intense drill soundtrack builds as characters spot their tar"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "This street encounter took an immediate dark turn.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": 738,
+      "sliceReason": "most-replayed peak (74%)",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "HE PULLED UP"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HE PULLED UP"
+        }
+      ],
+      "hookReason": "The immediate escalation from casual street banter to spotting an armed target creates instant tension that hooks viewers until the confront",
+      "youtubeDescription": "🎬 Watch the Full Movie on MYM: Million Youth Media: https://www.youtube.com/watch?v=-5VYaTepAQA\n📌 Part 2 of 2 · \"The Orphan (2026) Crime Drama Award-winning Short Film | MYM\"\n📺 Creator Channel: MYM: Million Youth Media (https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg)\n\nWatch Part 2 of the award-winning short film 'The Orphan' by @MYMMILLIONYOUTHMEDIA on YouTube. Full film streaming on MYM: Million Youth Media! #TheOrphan #CrimeDrama #UKFilm #Shorts"
+    }
+  },
+  {
     "id": "prop_mxe81hmf_a346",
     "createdAt": "2026-12-08T04:51:00.087Z",
     "status": "PUBLISHED",
