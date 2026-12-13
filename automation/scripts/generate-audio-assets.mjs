@@ -168,6 +168,84 @@ async function buildRecordScratch(outDir) {
   return mp3;
 }
 
+async function buildPaperFlip(outDir) {
+  const wav = path.join(outDir, "paper-flip.tmp.wav");
+  const mp3 = path.join(outDir, "paper-flip.mp3");
+  const dur = 0.28;
+  const rand = createNoiseGen(505);
+  let lp1 = 0;
+  let lp2 = 0;
+
+  writeStereoWav(wav, dur, (t) => {
+    const p = t / dur;
+    const env = Math.sin(Math.PI * p) ** 1.3 * (0.65 + 0.35 * Math.sin(p * Math.PI * 5));
+    const n = rand();
+    lp1 += 0.28 * (n - lp1);
+    lp2 += 0.14 * (lp1 - lp2);
+    const paperAir = (lp1 - lp2 * 0.72) * env * 0.95;
+    const thump = Math.exp(-t * 32) * Math.sin(2 * Math.PI * 145 * t) * 0.18;
+    const s = softSat(paperAir + thump);
+    return [s * 0.92, s];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=240,lowpass=f=5200,loudnorm=I=-18:TP=-1.5:LRA=7");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
+async function buildCameraShutter(outDir) {
+  const wav = path.join(outDir, "camera-shutter.tmp.wav");
+  const mp3 = path.join(outDir, "camera-shutter.mp3");
+  const dur = 0.18;
+  const rand = createNoiseGen(606);
+
+  writeStereoWav(wav, dur, (t) => {
+    const click1 = Math.exp(-t * 140) * (Math.sin(2 * Math.PI * 980 * t) * 0.45 + rand() * 0.45);
+    const dt2 = Math.max(0, t - 0.045);
+    const click2 =
+      t >= 0.045
+        ? Math.exp(-dt2 * 130) * (Math.sin(2 * Math.PI * 1240 * dt2) * 0.35 + rand() * 0.35)
+        : 0;
+    const body = Math.exp(-t * 48) * Math.sin(2 * Math.PI * 165 * t) * 0.32;
+    const s = softSat((click1 + click2 + body) * 0.9);
+    return [s, s * 0.96];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=120,lowpass=f=6800,loudnorm=I=-16:TP=-1.5:LRA=7");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
+async function buildBellChime(outDir) {
+  const wav = path.join(outDir, "bell-chime.tmp.wav");
+  const mp3 = path.join(outDir, "bell-chime.mp3");
+  const dur = 0.65;
+
+  writeStereoWav(wav, dur, (t) => {
+    const env1 = Math.exp(-t * 6.5);
+    const env2 = t >= 0.08 ? Math.exp(-(t - 0.08) * 7.2) : 0;
+    const f1 = 1046.5; // C6
+    const f2 = 1318.5; // E6
+    const strike1 =
+      (Math.sin(2 * Math.PI * f1 * t) * 0.45 +
+        Math.sin(2 * Math.PI * f1 * 2 * t) * 0.16 +
+        Math.sin(2 * Math.PI * f1 * 3.01 * t) * 0.06) *
+      env1;
+    const strike2 =
+      t >= 0.08
+        ? (Math.sin(2 * Math.PI * f2 * (t - 0.08)) * 0.42 +
+            Math.sin(2 * Math.PI * f2 * 2 * (t - 0.08)) * 0.14) *
+          env2
+        : 0;
+    const s = softSat((strike1 + strike2) * 0.72);
+    return [s, s * 0.97];
+  });
+
+  await encodeMp3(wav, mp3, "highpass=f=220,loudnorm=I=-16:TP=-1.5:LRA=7");
+  fs.unlinkSync(wav);
+  return mp3;
+}
+
 async function buildMusicBed(musicDir, filename, seed, sampleLoopFn) {
   const wav = path.join(musicDir, `${filename}.tmp.wav`);
   const mp3 = path.join(musicDir, filename);
@@ -286,6 +364,130 @@ async function generateMusicBeds(musicDir) {
         return [nextLp + heart, nextLp * 1.05 + heart, nextLp];
       },
     },
+    {
+      // Documentary Noir Felt Piano — slow minor 9th felt-piano voicings + soft warm cello sub
+      file: "doc-noir-piano.mp3",
+      seed: 2021,
+      fn: (t, _localT, _rand, lp) => {
+        const barSec = 3.75;
+        const barIdx = Math.floor(t / barSec) % 4;
+        const barT = t % barSec;
+        const chords = [
+          [130.81, 155.56, 196.0, 233.08, 293.66], // Cm9
+          [103.83, 130.81, 155.56, 196.0, 233.08], // Abmaj9
+          [87.31, 103.83, 130.81, 155.56, 196.0],  // Fm9
+          [98.0, 116.54, 146.83, 174.61, 220.0],   // Gm9
+        ];
+        const notes = chords[barIdx];
+        let piano = 0;
+        for (let i = 0; i < notes.length; i++) {
+          const hitT = barT - i * 0.18;
+          if (hitT >= 0) {
+            const env = (1 - Math.exp(-hitT * 28)) * Math.exp(-hitT * 0.95);
+            piano += (Math.sin(2 * Math.PI * notes[i] * t) * 0.11 + Math.sin(2 * Math.PI * notes[i] * 2 * t) * 0.018) * env;
+          }
+        }
+        const subCello = Math.sin(2 * Math.PI * (notes[0] * 0.5) * t) * (0.12 + 0.04 * Math.sin(2 * Math.PI * 0.133 * t));
+        const warm = lp + 0.08 * (piano - lp);
+        return [warm + subCello, warm * 0.94 + piano * 0.12 + subCello, warm];
+      },
+    },
+    {
+      // Warm Biography — gentle major7/add9 Rhodes keys + airy warm pad
+      file: "doc-warm-biography.mp3",
+      seed: 2022,
+      fn: (t, _localT, _rand, lp) => {
+        const barSec = 3.75;
+        const barIdx = Math.floor(t / barSec) % 4;
+        const barT = t % barSec;
+        const chords = [
+          [146.83, 185.0, 220.0, 277.18, 329.63],  // Dmaj9
+          [123.47, 146.83, 185.0, 220.0, 277.18],  // Bm9
+          [98.0, 123.47, 146.83, 185.0, 220.0],    // Gmaj9
+          [110.0, 138.59, 164.81, 196.0, 246.94],  // Aadd9/sus
+        ];
+        const notes = chords[barIdx];
+        let keys = 0;
+        for (let i = 0; i < notes.length; i++) {
+          const hitT = barT - i * 0.11;
+          if (hitT >= 0) {
+            const env = (1 - Math.exp(-hitT * 22)) * Math.exp(-hitT * 0.72);
+            keys += Math.sin(2 * Math.PI * notes[i] * t) * 0.095 * env;
+          }
+        }
+        const air = Math.sin(2 * Math.PI * notes[0] * t) * 0.08 + Math.sin(2 * Math.PI * notes[2] * t) * 0.04;
+        const warm = lp + 0.09 * (keys - lp);
+        return [warm + air * 0.9, warm * 1.04 + air, warm];
+      },
+    },
+    {
+      // Tech Empire Ambient — deep analog pad + subtle muted sonar breath
+      file: "doc-tech-ambient.mp3",
+      seed: 2023,
+      fn: (t, _localT, _rand, lp) => {
+        const chordIdx = Math.floor(t / 5.0) % 3;
+        const roots = [65.41, 73.42, 58.27]; // C2, D2, Bb1
+        const r = roots[chordIdx];
+        const breath = 0.5 + 0.5 * Math.sin(2 * Math.PI * 0.1 * t);
+        const pad =
+          (Math.sin(2 * Math.PI * r * t) * 0.24 +
+            Math.sin(2 * Math.PI * r * 2 * t) * 0.14 +
+            Math.sin(2 * Math.PI * r * 3 * t) * 0.07 +
+            Math.sin(2 * Math.PI * r * 4.5 * t) * 0.04 * breath);
+        const sonarPos = t % 2.5;
+        const sonar = Math.sin(2 * Math.PI * r * 6 * t) * Math.exp(-sonarPos * 2.2) * 0.055;
+        const nextLp = lp + 0.06 * (pad + sonar - lp);
+        return [nextLp, nextLp * 0.96 + sonar * 0.4, nextLp];
+      },
+    },
+    {
+      // Rise & Fall Tension — slow warm low string swell + quiet pulse
+      file: "doc-rise-tension.mp3",
+      seed: 2024,
+      fn: (t, _localT, _rand, lp) => {
+        const barIdx = Math.floor(t / 3.75) % 4;
+        const roots = [82.41, 92.5, 73.42, 82.41]; // E2, F#2, D2, E2
+        const f = roots[barIdx];
+        const swell = 0.6 + 0.4 * Math.sin(2 * Math.PI * (1 / 7.5) * t);
+        const cello =
+          (Math.sin(2 * Math.PI * f * t) * 0.22 +
+            Math.sin(2 * Math.PI * f * 1.498 * t) * 0.13 +
+            Math.sin(2 * Math.PI * f * 2.0 * t) * 0.08 +
+            Math.sin(2 * Math.PI * f * 2.378 * t) * 0.05) *
+          swell;
+        const pulsePos = t % 1.875;
+        const softThump = Math.sin(2 * Math.PI * 55 * t) * Math.exp(-pulsePos * 5.2) * 0.16;
+        const nextLp = lp + 0.075 * (cello - lp);
+        return [nextLp + softThump, nextLp * 1.04 + softThump, nextLp];
+      },
+    },
+    {
+      // Musician / Culture Soul Lo-Fi — silky Rhodes minor11 chords + warm dusty air
+      file: "doc-soul-lofi.mp3",
+      seed: 2025,
+      fn: (t, _localT, rand, lp) => {
+        const barSec = 3.75;
+        const barIdx = Math.floor(t / barSec) % 4;
+        const barT = t % barSec;
+        const chords = [
+          [110.0, 164.81, 196.0, 246.94, 293.66], // Am11
+          [87.31, 130.81, 164.81, 196.0, 246.94], // Fmaj9
+          [98.0, 146.83, 174.61, 220.0, 261.63],  // Gm11
+          [130.81, 164.81, 196.0, 246.94, 293.66],// Cmaj9
+        ];
+        const notes = chords[barIdx];
+        const barEnv = (1 - Math.exp(-barT * 10)) * Math.exp(-barT * 0.55);
+        let rhodes = 0;
+        for (let i = 0; i < notes.length; i++) {
+          const flutter = 1 + 0.0018 * Math.sin(2 * Math.PI * 1.8 * t);
+          rhodes += Math.sin(2 * Math.PI * notes[i] * flutter * t) * 0.085;
+        }
+        const sub = Math.sin(2 * Math.PI * (notes[0] * 0.5) * t) * 0.14 * barEnv;
+        const dust = rand() * 0.009;
+        const nextLp = lp + 0.085 * (rhodes * barEnv + dust - lp);
+        return [nextLp + sub, nextLp * 0.95 + dust * 0.5 + sub, nextLp];
+      },
+    },
   ];
 
   const outFiles = [];
@@ -307,6 +509,9 @@ async function main() {
     await buildVineBoom(outDir),
     await buildPopDing(outDir),
     await buildRecordScratch(outDir),
+    await buildPaperFlip(outDir),
+    await buildCameraShutter(outDir),
+    await buildBellChime(outDir),
   ];
 
   console.log("[AUDIO] Generating 5 mood-matched broadcast music beds...");

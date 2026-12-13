@@ -24,6 +24,12 @@ import {
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
+  detectMusicianSubject,
+  extractBeatVisualQueries,
+  pickCleanEditorialHighlight,
+  pickDocumentaryScore,
+} from "../scripts/lib/doc-media.mjs";
+import {
   normalizeOAuthTokenData,
   hasSecretsWritePermission,
 } from "../scripts/lib/github-secrets.mjs";
@@ -553,4 +559,37 @@ test("Documentary candidate URL resolver preserves Dailymotion URLs and calls do
 
   const docSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
   assert.match(docSrc, /await downloadNewsVideoClip\(videoUrl,\s*rawOut,/);
+});
+
+test("Documentary musician detector, beat entity query extractor, smooth score picker, and custom thumb route work cleanly", () => {
+  assert.equal(
+    detectMusicianSubject({ bioFacts: { occupations: ["singer", "songwriter"] } }, "Burna Boy"),
+    true
+  );
+  assert.equal(
+    detectMusicianSubject({ bioFacts: { occupations: ["entrepreneur", "engineer"] } }, "Elon Musk"),
+    false
+  );
+
+  const queries = extractBeatVisualQueries(
+    { narration: "After studying in Pretoria and founding Zip2 and SpaceX, he launched Falcon rockets." },
+    "Elon Musk",
+    {}
+  );
+  assert.ok(queries.some((q) => /Pretoria|Zip2|SpaceX/i.test(q)));
+
+  const clean = pickCleanEditorialHighlight(
+    "Born in Pretoria, South Africa in 1971. He moved to Canada before launching multiple companies worldwide."
+  );
+  assert.ok(!clean.endsWith(" was"));
+  assert.match(clean, /1971\./);
+
+  const musicDir = path.join(AUTOMATION_ROOT, "public", "audio", "music");
+  const musScore = pickDocumentaryScore({ tone: "prestige", isMusician: true, topic: "Burna Boy", musicDir });
+  const techScore = pickDocumentaryScore({ tone: "tech-empire", isMusician: false, topic: "Elon Musk", musicDir });
+  assert.match(musScore, /^audio\/music\/doc-/);
+  assert.equal(techScore, "audio/music/doc-tech-ambient.mp3");
+
+  const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
+  assert.match(ghApiSrc, /doc-thumbs/);
 });

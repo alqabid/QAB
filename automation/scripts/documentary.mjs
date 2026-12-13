@@ -16,6 +16,14 @@ import {
   formatYouTubeDocumentaryDescription,
   researchDocumentaryTopic,
 } from "./lib/doc-researcher.mjs";
+import {
+  detectMusicianSubject,
+  extractBeatVisualQueries,
+  fetchArtistMusicSnippets,
+  fetchBeatEntityImage,
+  pickCleanEditorialHighlight,
+  pickDocumentaryScore,
+} from "./lib/doc-media.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { generateFreeAiImage } from "./lib/free-image.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
@@ -370,12 +378,12 @@ function buildDemoBlueprint(research) {
     logline: research.summary,
     accentColor: "#F97316",
     thumbnail: {
-      displayWord: "BURNA",
+      displayWord: "BURNA BOY",
       topicLabel: "BURNA BOY // FULL DOCUMENTARY",
       documentaryTitle: "THE RISE OF BURNA BOY: LAGOS TO STADIUMS",
       plaqueTitle: "Burna Boy",
       plaqueSub: "1991 - 2026",
-      mood: "mugshot-drama",
+      mood: "empire-noir",
     },
     chapters: [
       {
@@ -394,13 +402,13 @@ function buildDemoBlueprint(research) {
           },
           {
             id: "ch-1-b2",
-            layout: "dossier-split",
+            layout: "paper-dossier",
             narration: "Verified archives trace his rise from early club hits to international acclaim.",
-            onScreenTitle: "Verified Milestones",
+            onScreenTitle: "Like to Party Changed Everything",
             bullets: [
-              "Born July 2, 1991 in Port Harcourt",
-              "Breakthrough single: Like to Party (2012)",
-              "Won Grammy Award for Twice as Tall (2021)",
+              "Born July 2, 1991 in Port Harcourt.",
+              "Breakthrough single: Like to Party (2012).",
+              "Won Grammy Award for Twice as Tall (2021).",
             ],
             citationIds: [1, 2],
           },
@@ -409,12 +417,19 @@ function buildDemoBlueprint(research) {
       {
         id: "ch-2",
         number: 2,
-        title: "Verified Digital Footprint",
+        title: "The Sound That Conquered Arenas",
         eraLabel: "GLOBAL REACH",
-        summary: "How his official channels connected fans worldwide.",
+        summary: "How official music and direct fan reach filled stadiums worldwide.",
         beats: [
           {
             id: "ch-2-b1",
+            layout: "music-moment",
+            narration: "Signature Afro-fusion records turned global playlists into sold-out arenas.",
+            onScreenTitle: "Afro-Fusion Goes Worldwide",
+            citationIds: [1],
+          },
+          {
+            id: "ch-2-b2",
             layout: "social-spotlight",
             narration: "Official verified channels became the direct bridge to millions of listeners.",
             onScreenTitle: "Direct Global Reach",
@@ -423,18 +438,11 @@ function buildDemoBlueprint(research) {
             citationIds: [2],
           },
           {
-            id: "ch-2-b2",
-            layout: "timeline-arc",
-            narration: "Each album expanded Afrobeats across major European and American arenas.",
-            onScreenTitle: "Decade Trajectory",
-            citationIds: [1],
-          },
-          {
             id: "ch-2-b3",
             layout: "stat-impact",
             narration: "Twice as Tall cemented a historic Grammy milestone in 2021.",
-            statValue: "GRAMMY 2021",
-            statLabel: "Best Global Music Album — Twice as Tall",
+            statValue: "2021",
+            statLabel: "Grammy Winner — Best Global Music Album",
             citationIds: [1, 2],
           },
         ],
@@ -580,15 +588,15 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
   const tempRawDir = path.join(workDir, "raw-clips");
   fs.mkdirSync(tempRawDir, { recursive: true });
 
-  const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 4);
-  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < 3; qi++) {
+  const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 6);
+  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < 8; qi++) {
     const q = uniqueQueries[qi];
     try {
       const ytRows = await searchYouTubePersonAppearances(q, { limit: 4 });
       const dmRows = ytRows.length === 0 ? await searchDailymotionPersonAppearances(q, { limit: 4 }) : [];
       const candidates = [...ytRows, ...dmRows].slice(0, 4);
 
-      for (let ci = 0; ci < candidates.length && clipFiles.length < 3; ci++) {
+      for (let ci = 0; ci < candidates.length && clipFiles.length < 8; ci++) {
         const cand = candidates[ci];
         const videoUrl = resolveCandidateVideoUrl(cand);
         if (!videoUrl) continue;
@@ -645,6 +653,8 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
             const durFrames = Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS));
             clipFiles.push({
               relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
+              query: q,
+              title: String(cand?.title || "").trim(),
               credit: cand?.uploader || cand?.["owner.screenname"] || "Archival Broadcast",
               durationFrames: durFrames,
             });
@@ -656,6 +666,69 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
     } catch {}
   }
   return clipFiles;
+}
+
+function matchBestClipForBeat(clipFiles = [], beatQueries = [], beatText = "", fallbackIdx = 0) {
+  if (!Array.isArray(clipFiles) || clipFiles.length === 0) return null;
+  const targetTokens = new Set(
+    `${beatQueries.join(" ")} ${beatText}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4)
+  );
+  let bestScore = -1;
+  let bestClip = null;
+  for (const clip of clipFiles) {
+    const hay = `${clip.query || ""} ${clip.title || ""}`.toLowerCase();
+    let score = 0;
+    for (const tok of targetTokens) {
+      if (hay.includes(tok)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestClip = clip;
+    }
+  }
+  return bestScore > 0 ? bestClip : clipFiles[fallbackIdx % clipFiles.length];
+}
+
+async function tryWriteCustomThumbnail({ doc, workDir, thumbOutPath }) {
+  const thumbCfg = doc?.thumbnail || {};
+  if (thumbCfg.mode !== "custom") return false;
+
+  let rawSrcPath = "";
+  const repoRel = String(thumbCfg.customThumbRepoPath || "").trim();
+  if (repoRel) {
+    const abs = path.resolve(WORKSPACE_ROOT, repoRel);
+    if (fs.existsSync(abs)) rawSrcPath = abs;
+  }
+
+  if (!rawSrcPath && typeof thumbCfg.customThumbDataUrl === "string") {
+    const m = thumbCfg.customThumbDataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/i);
+    if (m) {
+      const ext = m[1].toLowerCase() === "png" ? "png" : "jpg";
+      const tmpIn = path.join(workDir, `custom-thumb-upload.${ext}`);
+      fs.mkdirSync(path.dirname(tmpIn), { recursive: true });
+      fs.writeFileSync(tmpIn, Buffer.from(m[2], "base64"));
+      rawSrcPath = tmpIn;
+    }
+  }
+
+  if (!rawSrcPath || !fs.existsSync(rawSrcPath)) return false;
+
+  await runCommand(ffmpegPath, [
+    "-y",
+    "-i",
+    rawSrcPath,
+    "-vf",
+    "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "2",
+    thumbOutPath,
+  ]);
+  return fs.existsSync(thumbOutPath) && fs.statSync(thumbOutPath).size > 10_000;
 }
 
 export async function produceDocumentary(opts = {}) {
@@ -723,34 +796,40 @@ export async function produceDocumentary(opts = {}) {
   const publicStageDir = path.join(serveUrl, "public", "doc-assets", projectId);
   fs.mkdirSync(publicStageDir, { recursive: true });
 
-  // 4. Generate 16:9 Painted-Cartoon Thumbnail & render still
-  const thumbProps = await buildCartoonThumbnailAssets({
-    doc,
-    research,
-    workDir,
-    publicStageDir,
-    demoMode: Boolean(opts.demo),
-  });
+  // 4. Custom user thumbnail OR 16:9 High-CTR Documentary Thumbnail
   const thumbOutPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
-  const thumbComposition = await selectComposition({
-    serveUrl,
-    id: "QabDocumentaryThumb",
-    inputProps: thumbProps,
-  });
-  await renderStill({
-    composition: thumbComposition,
-    serveUrl,
-    output: thumbOutPath,
-    imageFormat: "jpeg",
-    jpegQuality: 90,
-    inputProps: thumbProps,
-  });
-  console.log(`[DOC:THUMB] Rendered 1280x720 cartoon thumbnail -> ${thumbOutPath}`);
+  const usedCustomThumb = await tryWriteCustomThumbnail({ doc, workDir, thumbOutPath });
+  if (usedCustomThumb) {
+    console.log(`[DOC:THUMB] Used uploaded custom 1280x720 thumbnail -> ${thumbOutPath}`);
+  } else {
+    const thumbProps = await buildCartoonThumbnailAssets({
+      doc,
+      research,
+      workDir,
+      publicStageDir,
+      demoMode: Boolean(opts.demo),
+    });
+    const thumbComposition = await selectComposition({
+      serveUrl,
+      id: "QabDocumentaryThumb",
+      inputProps: thumbProps,
+    });
+    await renderStill({
+      composition: thumbComposition,
+      serveUrl,
+      output: thumbOutPath,
+      imageFormat: "jpeg",
+      jpegQuality: 90,
+      inputProps: thumbProps,
+    });
+    console.log(`[DOC:THUMB] Rendered 1280x720 pro documentary thumbnail -> ${thumbOutPath}`);
+  }
 
-  // 5. Gather real footage & editorial images (or demo ambient clip)
+  // 5. Gather beat-matched real footage, entity archival photos, & musician song snippets
+  const isMusician = opts.demo ? true : detectMusicianSubject(research, topic);
   const localImages = [];
   if (!opts.demo) {
-    for (let i = 0; i < Math.min(6, (research.images || []).length); i++) {
+    for (let i = 0; i < Math.min(8, (research.images || []).length); i++) {
       const imgUrl = research.images[i]?.url;
       const dst = path.join(publicStageDir, `img-${i + 1}.jpg`);
       const got = await downloadImageSafe(imgUrl, dst);
@@ -763,21 +842,40 @@ export async function produceDocumentary(opts = {}) {
     }
   }
 
+  const flatBeats = [];
+  for (const ch of doc.chapters) {
+    for (const b of ch.beats || []) flatBeats.push(b);
+  }
+
   let clipFiles = [];
+  const beatEntityImages = new Map();
+  const beatMusicSnippets = new Map();
+
   if (opts.demo) {
     const demoClip = path.join(publicStageDir, "demo-bg.mp4");
     await generateDemoAmbientVideo(demoClip, 10, "192234");
     clipFiles.push({
       relPath: `doc-assets/${projectId}/demo-bg.mp4`,
+      query: doc.canonicalTitle,
+      title: "Demo Showcase Reel",
       credit: "QAB Studio Demo Reel",
       durationFrames: 9 * FPS,
     });
+    const soulBed = path.join(PATHS.automation, "public", "audio", "music", "doc-soul-lofi.mp3");
+    if (fs.existsSync(soulBed)) {
+      const demoSnippetRel = `doc-assets/${projectId}/demo-song.mp3`;
+      fs.copyFileSync(soulBed, path.join(publicStageDir, "demo-song.mp3"));
+      beatMusicSnippets.set("ch-2-b1", {
+        audioSrc: demoSnippetRel,
+        trackName: "Like to Party / Stadium Fusion",
+        artistName: "Burna Boy",
+        releaseYear: "2021",
+      });
+    }
   } else {
     const allQueries = [];
-    for (const ch of doc.chapters) {
-      for (const b of ch.beats || []) {
-        if (b.visualQuery) allQueries.push(b.visualQuery);
-      }
+    for (const b of flatBeats) {
+      allQueries.push(...extractBeatVisualQueries(b, doc.canonicalTitle, research));
     }
     clipFiles = await harvestRealVideoClips(
       topic,
@@ -787,6 +885,42 @@ export async function produceDocumentary(opts = {}) {
       publicStageDir,
       projectId
     );
+
+    // Fetch entity-matched photos for spoken concepts in each beat (so mentioned subjects appear visually!)
+    for (let bi = 0; bi < Math.min(12, flatBeats.length); bi++) {
+      const b = flatBeats[bi];
+      const bQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
+      if (bQueries.length === 0) continue;
+      const entityImgPath = path.join(publicStageDir, `entity-${bi + 1}.jpg`);
+      const fetched = await fetchBeatEntityImage(bQueries[0], entityImgPath);
+      if (fetched) {
+        beatEntityImages.set(b.id || `idx-${bi}`, {
+          relPath: `doc-assets/${projectId}/entity-${bi + 1}.jpg`,
+          credit: fetched.credit,
+        });
+      }
+    }
+
+    if (isMusician) {
+      const snippets = await fetchArtistMusicSnippets({
+        artistName: doc.canonicalTitle,
+        beats: flatBeats,
+        workDir,
+        publicStageDir,
+        projectId,
+        maxSnippets: 2,
+      });
+      for (const sn of snippets) {
+        const bKey = flatBeats[sn.matchedBeatIndex]?.id || `idx-${sn.matchedBeatIndex}`;
+        beatMusicSnippets.set(bKey, {
+          audioSrc: sn.audioRel,
+          coverSrc: sn.coverRel,
+          trackName: sn.trackName,
+          artistName: sn.artistName,
+          releaseYear: sn.releaseYear,
+        });
+      }
+    }
   }
 
   // 6. Synthesize VO + Word Timestamps + Compute exact chapter timestamps (capped at 8m / 14,400 frames)
@@ -855,13 +989,42 @@ export async function produceDocumentary(opts = {}) {
       const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.6) : 0.45;
       const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
 
-      if (cursorFrames + beatFrames + 120 > MAX_DOC_FRAMES) {
+      if (cursorFrames + beatFrames + 300 > MAX_DOC_FRAMES) {
         console.warn("[DOC] Reached 8-minute runtime ceiling (480s); closing chapters cleanly.");
         break;
       }
 
-      const clipPick = clipFiles.length > 0 ? clipFiles[(globalBeatIdx - 1) % clipFiles.length] : null;
-      const imgPick = localImages.length > 0 ? localImages[(globalBeatIdx - 1) % localImages.length] : null;
+      const beatQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
+      const clipPick = matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1);
+      const secondaryClip =
+        clipFiles.length > 1
+          ? clipFiles.find((c) => c.relPath !== clipPick?.relPath) || null
+          : null;
+      const entityImg = beatEntityImages.get(b.id) || beatEntityImages.get(`idx-${globalBeatIdx - 1}`);
+      const imgPick = entityImg || (localImages.length > 0 ? localImages[(globalBeatIdx - 1) % localImages.length] : null);
+      const snippetPick = beatMusicSnippets.get(b.id) || beatMusicSnippets.get(`idx-${globalBeatIdx - 1}`) || undefined;
+
+      const visualCues = [];
+      if (clipPick?.relPath) {
+        visualCues.push({
+          kind: "video",
+          src: clipPick.relPath,
+          videoDurationFrames: clipPick.durationFrames,
+        });
+      }
+      if (imgPick?.relPath) {
+        visualCues.push({
+          kind: "photo",
+          src: imgPick.relPath,
+        });
+      }
+      if (beatFrames >= 210 && secondaryClip?.relPath) {
+        visualCues.push({
+          kind: "video",
+          src: secondaryClip.relPath,
+          videoDurationFrames: secondaryClip.durationFrames,
+        });
+      }
 
       const matchedSocial =
         (research.verifiedSocials || []).find((s) => s.platform === b.socialPlatform) ||
@@ -875,13 +1038,17 @@ export async function produceDocumentary(opts = {}) {
           ? "[1] Wikipedia"
           : "";
 
+      let resolvedLayout = snippetPick ? "music-moment" : b.layout || "cinematic-video";
+      if (resolvedLayout === "dossier-split") resolvedLayout = "paper-dossier";
+      const cleanHighlight = pickCleanEditorialHighlight(narration, b.onScreenTitle);
+
       renderedBeats.push({
         id: b.id || `doc-beat-${globalBeatIdx}`,
         chapterIndex: cIdx + 1,
         chapterTitle: ch.title || `Chapter ${cIdx + 1}`,
         chapterEra: ch.eraLabel || "",
         isChapterOpener,
-        layout: b.layout || "cinematic-video",
+        layout: resolvedLayout,
         narration,
         durationInFrames: beatFrames,
         audioSrc: voRel || undefined,
@@ -889,25 +1056,40 @@ export async function produceDocumentary(opts = {}) {
         bgVideoSrc: clipPick?.relPath || undefined,
         bgVideoDurationFrames: clipPick?.durationFrames || undefined,
         bgImageSrc: imgPick?.relPath || undefined,
+        visualCues: visualCues.length ? visualCues : undefined,
         mediaCredit: clipPick?.credit || imgPick?.credit || "",
         onScreenTitle: b.onScreenTitle || ch.title || "",
+        pressHeadline: String(b.onScreenTitle || ch.title || "").slice(0, 56),
+        highlightText: cleanHighlight,
         bullets: Array.isArray(b.bullets) ? b.bullets : undefined,
         statValue: b.statValue || undefined,
         statLabel: b.statLabel || undefined,
-        social: b.layout === "social-spotlight" ? matchedSocial : undefined,
-        timelineNodes: b.layout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
+        social: resolvedLayout === "social-spotlight" ? matchedSocial : undefined,
+        timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
+        musicSnippet: snippetPick,
         citationLabel,
-        sfx: isChapterOpener ? "boom" : bIdx % 2 === 1 ? "whoosh" : "none",
+        sfx: isChapterOpener
+          ? "boom"
+          : resolvedLayout === "paper-dossier"
+            ? "paper"
+            : bIdx % 2 === 1
+              ? "whoosh"
+              : "none",
       });
 
       cursorFrames += beatFrames - 14;
     }
-    if (cursorFrames + 180 >= MAX_DOC_FRAMES) break;
+    if (cursorFrames + 360 >= MAX_DOC_FRAMES) break;
   }
 
-  // 7. Music bed resolution (cinema-drama-bed.mp3 bundled in automation/public/audio/music/)
-  const dramaBedPath = path.join(PATHS.automation, "public", "audio", "music", "cinema-drama-bed.mp3");
-  const musicSrc = fs.existsSync(dramaBedPath) ? "audio/music/cinema-drama-bed.mp3" : undefined;
+  // 7. Distinct Smooth Ambient Score tailored to tone / musician subject
+  const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+  const musicSrc = pickDocumentaryScore({
+    tone: doc.tone,
+    isMusician,
+    topic: doc.canonicalTitle || topic,
+    musicDir,
+  });
 
   const jobProps = {
     projectId,
@@ -920,13 +1102,13 @@ export async function produceDocumentary(opts = {}) {
     brandName: "QAB",
     brandHandle: "@qabid1",
     fps: FPS,
-    durationInFrames: Math.min(MAX_DOC_FRAMES, Math.max(90, cursorFrames + 105)),
+    durationInFrames: Math.min(MAX_DOC_FRAMES, Math.max(90, cursorFrames + 300)),
     showCaptions: true,
     beats: renderedBeats,
     verifiedSocials: research.verifiedSocials || [],
     bibliography: research.bibliography || [],
     musicSrc,
-    musicBaseVolume: 0.11,
+    musicBaseVolume: 0.085,
   };
 
   // 8. Render Full 16:9 1080p MP4

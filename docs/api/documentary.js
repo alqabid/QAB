@@ -129,7 +129,7 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
   return null;
 }
 
-function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investigative", thumbMood = "mugshot-drama" }) {
+function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir" }) {
   const titleSubject = research.canonicalTitle || research.topic;
   const paragraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
@@ -148,7 +148,7 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
 
   const chapterTemplates = [
     { title: "The Hook & Enigma", eraLabel: "PROLOGUE", layout: "cinematic-video" },
-    { title: "Origins & Early Foundation", eraLabel: research.bioFacts?.born || research.bioFacts?.founded || "ORIGINS", layout: "dossier-split" },
+    { title: "Origins & Early Foundation", eraLabel: research.bioFacts?.born || research.bioFacts?.founded || "ORIGINS", layout: "paper-dossier" },
     { title: "The Breakthrough Moment", eraLabel: "TURNING POINT", layout: "timeline-arc" },
     { title: "Influence, Scale & Digital Reach", eraLabel: "PUBLIC FOOTPRINT", layout: research.verifiedSocials?.length ? "social-spotlight" : "stat-impact" },
     { title: "Turning Points & Defining Chapters", eraLabel: "IMPACT", layout: "cinematic-video" },
@@ -184,7 +184,7 @@ function buildFallbackBlueprint(research, { durationMinutes = 5, tone = "investi
         },
         {
           id: `ch-${idx + 1}-b2`,
-          layout: idx % 2 === 0 ? "dossier-split" : "cinematic-video",
+          layout: idx % 2 === 0 ? "paper-dossier" : "cinematic-video",
           narration: p2.slice(0, 420),
           visualQuery: `${titleSubject} archive footage`,
           visualPrompt: `Clean editorial documentary archive frame of ${titleSubject}`,
@@ -280,7 +280,7 @@ Write a captivating, factual, zero-fluff YouTube documentary blueprint.
 STRICT RULES:
 1. Rely ONLY on verified facts in the supplied research dossier + reputable common knowledge confirmed in the dossier. Never invent fake quotes, fake numbers, or fake social media handles.
 2. Storytelling MUST hook first-time viewers in the first 15 seconds with tension, curiosity, and vivid pacing — never dry Wikipedia reading.
-3. Vary beat layouts across: "cinematic-video", "dossier-split", "social-spotlight", "timeline-arc", "stat-impact".
+3. Vary beat layouts across: "cinematic-video", "paper-dossier", "social-spotlight", "timeline-arc", "stat-impact", "music-moment" (use "music-moment" on signature musical hits if the subject is a musician).
 4. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words across all narration beats, capped for a <= ${durationMinutes}-minute runtime).
 5. Return STRICT JSON ONLY (no markdown fences).`;
 
@@ -353,10 +353,18 @@ Return JSON with this exact schema:
       summary: String(ch.summary || "").trim(),
       beats: (Array.isArray(ch.beats) ? ch.beats : []).map((b, bIdx) => ({
         id: b.id || `ch-${idx + 1}-b${bIdx + 1}`,
-        layout: ["cinematic-video", "dossier-split", "social-spotlight", "timeline-arc", "stat-impact"].includes(
-          b.layout
-        )
-          ? b.layout
+        layout: [
+          "cinematic-video",
+          "paper-dossier",
+          "dossier-split",
+          "social-spotlight",
+          "timeline-arc",
+          "stat-impact",
+          "music-moment",
+        ].includes(b.layout)
+          ? b.layout === "dossier-split"
+            ? "paper-dossier"
+            : b.layout
           : "cinematic-video",
         narration: String(b.narration || "").trim(),
         visualQuery: String(b.visualQuery || `${research.canonicalTitle} ${ch.title}`).trim(),

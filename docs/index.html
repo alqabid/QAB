@@ -713,12 +713,12 @@
                 </select>
               </div>
               <div class="field-wrap" style="flex: 1; min-width: 200px;">
-                <label for="docThumbMoodSelect">Painted-Cartoon Thumbnail Mood</label>
+                <label for="docThumbMoodSelect">Thumbnail Style Preset</label>
                 <select id="docThumbMoodSelect" class="field-input">
-                  <option value="mugshot-drama" selected>Mugshot / Dramatic Spotlight ★</option>
-                  <option value="spotlight-stage">Stage Spotlight</option>
-                  <option value="empire-noir">Empire Noir</option>
-                  <option value="scandal-files">Scandal &amp; Files</option>
+                  <option value="empire-noir" selected>Empire Noir (MagnatesMedia) ★</option>
+                  <option value="spotlight-stage">Golden Spotlight (Prestige)</option>
+                  <option value="scandal-files">Crimson Files (Investigative)</option>
+                  <option value="mugshot-drama">Painted Mugshot Drama</option>
                 </select>
               </div>
               <div class="field-wrap" style="flex: 1.4; min-width: 220px;">
@@ -776,38 +776,63 @@
 
                 <div class="doc-panel">
                   <div class="doc-panel-head">
-                    <h3>Painted-Cartoon 16:9 Thumbnail Preview</h3>
-                    <span class="doc-mini-badge">Text Behind Subject</span>
-                  </div>
-                  <div id="docThumbPreview" class="doc-thumb-stage">
-                    <div class="doc-thumb-overhead"></div>
-                    <div id="docThumbStageTopic" class="doc-thumb-topic-pill">TOPIC // CASE FILE</div>
-                    <div id="docThumbStageWord" class="doc-thumb-behind-word">UNTOLD</div>
-                    <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
-                    <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
-                    <div class="doc-thumb-plaque">
-                      <div id="docThumbStagePlaqueTitle" class="doc-thumb-plaque-title">Subject</div>
-                      <div id="docThumbStagePlaqueSub" class="doc-thumb-plaque-sub">FULL STORY</div>
-                    </div>
-                    <div id="docThumbStageTitle" class="doc-thumb-title-banner">THE UNTOLD STORY</div>
-                  </div>
-                  <div class="doc-form-row" style="margin-top: 10px;">
-                    <div class="field-wrap" style="flex: 1;">
-                      <label for="docThumbTopicInput">Top Topic / Name Tag</label>
-                      <input id="docThumbTopicInput" type="text" class="field-input" maxlength="34" />
-                    </div>
-                    <div class="field-wrap" style="flex: 1;">
-                      <label for="docThumbWordInput">Huge Text Behind Head</label>
-                      <input id="docThumbWordInput" type="text" class="field-input" maxlength="14" />
-                    </div>
-                    <div class="field-wrap" style="flex: 1;">
-                      <label for="docThumbPlaqueInput">Placard Nameplate</label>
-                      <input id="docThumbPlaqueInput" type="text" class="field-input" maxlength="28" />
+                    <h3>Documentary 16:9 Thumbnail</h3>
+                    <div class="doc-thumb-mode-tabs">
+                      <button id="docThumbModeGen" type="button" class="doc-thumb-mode-btn active">
+                        ✨ Pro Generated
+                      </button>
+                      <button id="docThumbModeCustom" type="button" class="doc-thumb-mode-btn">
+                        📤 Upload My Own
+                      </button>
                     </div>
                   </div>
-                  <div class="field-wrap" style="margin-top: 8px;">
-                    <label for="docThumbPromptInput">Cartoon Portrait Style Prompt</label>
-                    <textarea id="docThumbPromptInput" class="field-input" rows="2"></textarea>
+
+                  <!-- Generated High-CTR Preview -->
+                  <div id="docThumbGenPanel">
+                    <div id="docThumbPreview" class="doc-thumb-stage">
+                      <div class="doc-thumb-overhead"></div>
+                      <div id="docThumbStageWord" class="doc-thumb-behind-word">UNTOLD</div>
+                      <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
+                      <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
+                    </div>
+                    <div class="doc-form-row" style="margin-top: 10px;">
+                      <div class="field-wrap" style="flex: 1;">
+                        <label for="docThumbWordInput">Hook Words (2–3 Words Max)</label>
+                        <input id="docThumbWordInput" type="text" class="field-input" maxlength="20" placeholder="e.g. THE REAL STORY" />
+                      </div>
+                      <div class="field-wrap" style="flex: 1;">
+                        <label for="docThumbPlaqueInput">Subject / Mugshot Nameplate</label>
+                        <input id="docThumbPlaqueInput" type="text" class="field-input" maxlength="28" />
+                      </div>
+                    </div>
+                    <div class="field-wrap" style="margin-top: 8px;">
+                      <label for="docThumbPromptInput">Art Direction Prompt</label>
+                      <textarea id="docThumbPromptInput" class="field-input" rows="2"></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Upload Custom 16:9 Thumbnail -->
+                  <div id="docThumbCustomPanel" class="hidden">
+                    <div id="docThumbDropzone" class="doc-thumb-dropzone">
+                      <input id="docCustomThumbFile" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                      <img id="docCustomThumbImg" class="doc-thumb-custom-img hidden" alt="Custom Thumbnail Preview" />
+                      <div id="docThumbDropPlaceholder" class="doc-thumb-drop-inner">
+                        <span class="doc-thumb-drop-icon">🖼️</span>
+                        <strong>Drop your designed 16:9 thumbnail here or click to browse</strong>
+                        <span class="doc-social-meta">PNG, JPG, or WebP · Auto-normalized cleanly to 1280×720</span>
+                      </div>
+                    </div>
+                    <div class="doc-form-row" style="margin-top: 10px; justify-content: space-between; align-items: center;">
+                      <span id="docCustomThumbMeta" class="doc-social-meta">No custom image uploaded yet</span>
+                      <div style="display: flex; gap: 8px;">
+                        <button id="docCustomThumbBrowseBtn" type="button" class="pill-btn pill-soft">
+                          Choose Image
+                        </button>
+                        <button id="docCustomThumbClearBtn" type="button" class="pill-btn pill-outline hidden">
+                          Remove
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

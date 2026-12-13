@@ -3372,12 +3372,80 @@ button {
   aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 22%, #29323f 0%, #12161e 55%, #07090d 100%);
+  background: radial-gradient(ellipse at 68% 36%, rgba(56, 189, 248, 0.22) 0%, #0f1a2b 45%, #06080d 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  padding: 0 28px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.72);
+}
+
+.doc-thumb-mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.doc-thumb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.doc-thumb-mode-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.doc-thumb-dropzone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 2px dashed rgba(100, 116, 139, 0.45);
+  background: rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.doc-thumb-dropzone:hover,
+.doc-thumb-dropzone.drag-over {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.doc-thumb-drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px;
+}
+
+.doc-thumb-drop-icon {
+  font-size: 28px;
+}
+
+.doc-thumb-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .doc-thumb-overhead {
@@ -3398,22 +3466,23 @@ button {
   z-index: 3;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 900;
-  font-size: clamp(36px, 6.2vw, 68px);
-  letter-spacing: 0.03em;
-  color: rgba(241, 245, 249, 0.88);
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
   user-select: none;
-  padding-bottom: 14px;
+  max-width: 58%;
 }
 
 .doc-thumb-subject-img {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 72%;
   transform: translateX(-50%);
-  height: 86%;
+  height: 90%;
   width: auto;
-  max-width: 54%;
+  max-width: 48%;
   object-fit: cover;
   object-position: top center;
   border-radius: 50% 50% 0 0;
@@ -3424,13 +3493,13 @@ button {
 .doc-thumb-silhouette {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 72%;
   transform: translateX(-50%);
   width: 28%;
-  height: 74%;
+  height: 78%;
   border-radius: 50% 50% 10px 10px;
-  background: linear-gradient(180deg, rgba(249, 115, 22, 0.55) 0%, rgba(15, 23, 42, 0.96) 100%);
-  border-top: 2px solid rgba(224, 242, 254, 0.7);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.45) 0%, rgba(15, 23, 42, 0.96) 100%);
+  border-top: 2px solid rgba(56, 189, 248, 0.75);
   z-index: 4;
 }
 

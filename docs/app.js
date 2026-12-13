@@ -5021,40 +5021,90 @@ async function handleFullReset(triggerBtn) {
   bindDocumentaryEvents();
 }
 
+function setDocThumbMode(mode) {
+  const nextMode = mode === "custom" ? "custom" : "generated";
+  if (state.activeDoc) {
+    state.activeDoc.thumbnail = state.activeDoc.thumbnail || {};
+    state.activeDoc.thumbnail.mode = nextMode;
+  }
+  document.getElementById("docThumbModeGen")?.classList.toggle("active", nextMode === "generated");
+  document.getElementById("docThumbModeCustom")?.classList.toggle("active", nextMode === "custom");
+  document.getElementById("docThumbGenPanel")?.classList.toggle("hidden", nextMode === "custom");
+  document.getElementById("docThumbCustomPanel")?.classList.toggle("hidden", nextMode !== "custom");
+  updateDocThumbPreview();
+}
+
+function renderCustomThumbPreview() {
+  const thumb = state.activeDoc?.thumbnail || {};
+  const customImgEl = document.getElementById("docCustomThumbImg");
+  const placeholderEl = document.getElementById("docThumbDropPlaceholder");
+  const metaEl = document.getElementById("docCustomThumbMeta");
+  const clearBtn = document.getElementById("docCustomThumbClearBtn");
+  const srcUrl =
+    thumb.customThumbDataUrl ||
+    (thumb.customThumbRepoPath
+      ? `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${thumb.customThumbRepoPath}`
+      : "");
+
+  if (customImgEl && placeholderEl) {
+    if (srcUrl) {
+      customImgEl.src = srcUrl;
+      customImgEl.classList.remove("hidden");
+      placeholderEl.classList.add("hidden");
+      if (clearBtn) clearBtn.classList.remove("hidden");
+      if (metaEl) metaEl.textContent = "Custom 1280×720 thumbnail ready for YouTube";
+    } else {
+      customImgEl.classList.add("hidden");
+      placeholderEl.classList.remove("hidden");
+      if (clearBtn) clearBtn.classList.add("hidden");
+      if (metaEl) metaEl.textContent = "No custom image uploaded yet";
+    }
+  }
+}
+
+function handleCustomThumbFile(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    showToast("Please select a valid PNG, JPG, or WebP image.", "error");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext("2d");
+      const scale = Math.max(1280 / img.width, 720 / img.height);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      ctx.drawImage(img, (1280 - drawW) / 2, (720 - drawH) / 2, drawW, drawH);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+      if (state.activeDoc) {
+        state.activeDoc.thumbnail = state.activeDoc.thumbnail || {};
+        state.activeDoc.thumbnail.mode = "custom";
+        state.activeDoc.thumbnail.customThumbDataUrl = dataUrl;
+      }
+      renderCustomThumbPreview();
+      showToast("Custom 1280×720 thumbnail attached!", "success");
+    };
+    img.src = String(reader.result || "");
+  };
+  reader.readAsDataURL(file);
+}
+
 function updateDocThumbPreview() {
   const doc = state.activeDoc;
   const word =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() ||
     doc?.thumbnail?.displayWord ||
     "UNTOLD";
-  const plaqueTitle =
-    document.getElementById("docThumbPlaqueInput")?.value?.trim() ||
-    doc?.thumbnail?.plaqueTitle ||
-    doc?.canonicalTitle ||
-    "Subject";
-  const topicTag =
-    document.getElementById("docThumbTopicInput")?.value?.trim().toUpperCase() ||
-    doc?.thumbnail?.topicLabel ||
-    `${plaqueTitle.toUpperCase()} // CASE FILE`;
-  const thumbDocTitle =
-    document.getElementById("docTitleInput")?.value?.trim().toUpperCase() ||
-    doc?.thumbnail?.documentaryTitle ||
-    "THE UNTOLD STORY";
-  const plaqueSub = doc?.thumbnail?.plaqueSub || "FULL STORY";
 
   const wordEl = document.getElementById("docThumbStageWord");
-  const topicEl = document.getElementById("docThumbStageTopic");
-  const docTitleEl = document.getElementById("docThumbStageTitle");
-  const titleEl = document.getElementById("docThumbStagePlaqueTitle");
-  const subEl = document.getElementById("docThumbStagePlaqueSub");
   const imgEl = document.getElementById("docThumbStageImg");
   const silEl = document.getElementById("docThumbStageSilhouette");
 
   if (wordEl) wordEl.textContent = word;
-  if (topicEl) topicEl.textContent = topicTag;
-  if (docTitleEl) docTitleEl.textContent = thumbDocTitle.slice(0, 56);
-  if (titleEl) titleEl.textContent = plaqueTitle;
-  if (subEl) subEl.textContent = plaqueSub;
 
   const portraitUrl = doc?.research?.leadImageUrl || doc?.research?.images?.[0]?.url || "";
   if (imgEl && silEl) {
@@ -5067,6 +5117,7 @@ function updateDocThumbPreview() {
       silEl.classList.remove("hidden");
     }
   }
+  renderCustomThumbPreview();
 }
 
 function renderDocumentaryDossier() {
@@ -5083,7 +5134,6 @@ function renderDocumentaryDossier() {
   const logEl = document.getElementById("docLoglineInput");
   const provEl = document.getElementById("docProviderBadge");
   const wordIn = document.getElementById("docThumbWordInput");
-  const topicIn = document.getElementById("docThumbTopicInput");
   const plaqueIn = document.getElementById("docThumbPlaqueInput");
   const promptIn = document.getElementById("docThumbPromptInput");
   const metaEl = document.getElementById("docChapterMeta");
@@ -5092,7 +5142,6 @@ function renderDocumentaryDossier() {
   if (logEl) logEl.value = doc.logline || "";
   if (provEl) provEl.textContent = `${doc.durationMinutes || 5}m · ${doc.llmProvider || "Verified"}`;
   if (wordIn) wordIn.value = doc.thumbnail?.displayWord || "";
-  if (topicIn) topicIn.value = doc.thumbnail?.topicLabel || `${doc.canonicalTitle || doc.topic} · Documentary`;
   if (plaqueIn) plaqueIn.value = doc.thumbnail?.plaqueTitle || doc.canonicalTitle || "";
   if (promptIn) promptIn.value = doc.thumbnail?.portraitPrompt || "";
   if (metaEl) {
@@ -5100,7 +5149,7 @@ function renderDocumentaryDossier() {
     metaEl.textContent = `${chCount} chapters · max ${doc.durationMinutes || 5} min`;
   }
 
-  updateDocThumbPreview();
+  setDocThumbMode(doc.thumbnail?.mode === "custom" ? "custom" : "generated");
 
   const socialsEl = document.getElementById("docSocialsList");
   const socials = doc.research?.verifiedSocials || [];
@@ -5186,8 +5235,7 @@ function syncActiveDocEditsFromDom() {
   d.youtubeTitle = document.getElementById("docTitleInput")?.value?.trim() || d.youtubeTitle;
   d.logline = document.getElementById("docLoglineInput")?.value?.trim() || d.logline;
   d.thumbnail = d.thumbnail || {};
-  d.thumbnail.topicLabel =
-    document.getElementById("docThumbTopicInput")?.value?.trim() || d.thumbnail.topicLabel;
+  d.thumbnail.mode = d.thumbnail.mode === "custom" ? "custom" : "generated";
   d.thumbnail.documentaryTitle = d.youtubeTitle || d.thumbnail.documentaryTitle;
   d.thumbnail.displayWord =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() || d.thumbnail.displayWord;
@@ -5195,7 +5243,7 @@ function syncActiveDocEditsFromDom() {
     document.getElementById("docThumbPlaqueInput")?.value?.trim() || d.thumbnail.plaqueTitle;
   d.thumbnail.portraitPrompt =
     document.getElementById("docThumbPromptInput")?.value?.trim() || d.thumbnail.portraitPrompt;
-  d.thumbMood = document.getElementById("docThumbMoodSelect")?.value || d.thumbMood;
+  d.thumbMood = document.getElementById("docThumbMoodSelect")?.value || d.thumbMood || "empire-noir";
   d.thumbnail.mood = d.thumbMood;
   d.tone = document.getElementById("docToneSelect")?.value || d.tone;
   d.updatedAt = new Date().toISOString();
@@ -5207,6 +5255,32 @@ async function saveDocumentaryToRepo(statusVal = "DRAFT") {
   const doc = syncActiveDocEditsFromDom();
   if (!doc) return null;
   doc.status = statusVal;
+
+  // Upload custom 1280x720 thumbnail asset if attached in browser memory
+  if (doc.thumbnail?.mode === "custom" && typeof doc.thumbnail.customThumbDataUrl === "string") {
+    const m = doc.thumbnail.customThumbDataUrl.match(/^data:image\/[^;]+;base64,(.+)$/);
+    if (m) {
+      const safeId = String(doc.id || "doc").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      const thumbPath = `_queue/doc-thumbs/${safeId}.jpg`;
+      let existingSha = null;
+      try {
+        const cur = await ghApi(`/contents/${thumbPath}?ref=${CONFIG.branch}`);
+        existingSha = cur?.sha || null;
+      } catch {}
+      await ghApi(`/contents/${thumbPath}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: `chore(studio): upload custom documentary thumbnail for ${safeId} [skip ci]`,
+          content: m[1],
+          ...(existingSha ? { sha: existingSha } : {}),
+          branch: CONFIG.branch,
+        }),
+      });
+      doc.thumbnail.customThumbRepoPath = thumbPath;
+      delete doc.thumbnail.customThumbDataUrl;
+    }
+  }
 
   const latest = await readRepoFile("_queue/documentaries.json").catch(() => ({
     text: "{\"items\":[]}",
@@ -5341,7 +5415,7 @@ async function handleResearchDocumentary(opts = {}) {
         subjectType: state.docSubjectType || "auto",
         durationMinutes: state.docDurationMinutes || 5,
         tone: document.getElementById("docToneSelect")?.value || "investigative",
-        thumbMood: document.getElementById("docThumbMoodSelect")?.value || "mugshot-drama",
+        thumbMood: document.getElementById("docThumbMoodSelect")?.value || "empire-noir",
         customNotes: document.getElementById("docNotesInput")?.value?.trim() || "",
       }),
     });
@@ -5392,7 +5466,7 @@ async function handlePublishDocumentary() {
         topic: saved.topic,
         duration: saved.durationMinutes || 5,
         tone: saved.tone || "investigative",
-        thumb_mood: saved.thumbMood || "mugshot-drama",
+        thumb_mood: saved.thumbMood || "empire-noir",
       }),
       privacy_status: privacy,
     });
@@ -5504,9 +5578,37 @@ function bindDocumentaryEvents() {
     }
   });
   document.getElementById("docTitleInput")?.addEventListener("input", updateDocThumbPreview);
-  document.getElementById("docThumbTopicInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbWordInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbPlaqueInput")?.addEventListener("input", updateDocThumbPreview);
+  document.getElementById("docThumbModeGen")?.addEventListener("click", () => setDocThumbMode("generated"));
+  document.getElementById("docThumbModeCustom")?.addEventListener("click", () => setDocThumbMode("custom"));
+  const fileIn = document.getElementById("docCustomThumbFile");
+  const dropzone = document.getElementById("docThumbDropzone");
+  document.getElementById("docCustomThumbBrowseBtn")?.addEventListener("click", () => fileIn?.click());
+  dropzone?.addEventListener("click", () => fileIn?.click());
+  fileIn?.addEventListener("change", (e) => {
+    const f = e.target?.files?.[0];
+    if (f) handleCustomThumbFile(f);
+  });
+  dropzone?.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("drag-over");
+  });
+  dropzone?.addEventListener("dragleave", () => dropzone.classList.remove("drag-over"));
+  dropzone?.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("drag-over");
+    const f = e.dataTransfer?.files?.[0];
+    if (f) handleCustomThumbFile(f);
+  });
+  document.getElementById("docCustomThumbClearBtn")?.addEventListener("click", () => {
+    if (state.activeDoc?.thumbnail) {
+      delete state.activeDoc.thumbnail.customThumbDataUrl;
+      delete state.activeDoc.thumbnail.customThumbRepoPath;
+    }
+    if (fileIn) fileIn.value = "";
+    renderCustomThumbPreview();
+  });
   document.getElementById("docSaveDraftBtn")?.addEventListener("click", async () => {
     try {
       await saveDocumentaryToRepo("DRAFT");

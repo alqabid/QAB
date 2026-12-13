@@ -18,6 +18,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_ops/processed-clips.json" ||
       pathname === "/contents/_ops/engine-status.json" ||
       pathname === "/contents/_ops/performance-insights.json" ||
+      /^\/contents\/_queue\/doc-thumbs\/[a-z0-9_-]+\.(?:jpg|jpeg|png)$/i.test(pathname) ||
       pathname === `/actions/workflows/${WORKFLOW_FILE}/runs` ||
       /^\/actions\/runs\/\d+\/jobs$/.test(pathname)
     );
@@ -29,6 +30,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_queue/characters.json" ||
       pathname === "/contents/_queue/news.json" ||
       pathname === "/contents/_queue/documentaries.json" ||
+      /^\/contents\/_queue\/doc-thumbs\/[a-z0-9_-]+\.(?:jpg|jpeg|png)$/i.test(pathname) ||
       pathname === "/contents/_ops/processed-clips.json"
     );
   }

@@ -462,10 +462,31 @@ export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "
 export type DocumentaryThumbMood = "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
 export type DocumentaryBeatLayout =
   | "cinematic-video"
+  | "paper-dossier"
   | "dossier-split"
   | "social-spotlight"
   | "timeline-arc"
-  | "stat-impact";
+  | "stat-impact"
+  | "music-moment";
+
+export type DocumentaryVisualCue = {
+  kind: "video" | "photo" | "clipping";
+  src?: string;
+  videoStartFrame?: number;
+  videoDurationFrames?: number;
+  headline?: string;
+  highlightText?: string;
+  sourceLabel?: string;
+  durationFraction?: number;
+};
+
+export type DocumentaryMusicSnippet = {
+  audioSrc: string;
+  coverSrc?: string;
+  trackName: string;
+  artistName: string;
+  releaseYear?: string;
+};
 
 export type VerifiedSocial = {
   platform: "x" | "instagram" | "youtube" | "tiktok" | "facebook" | "spotify" | "website";
@@ -518,7 +539,11 @@ export type DocumentaryBeat = {
   social?: VerifiedSocial;
   timelineNodes?: DocumentaryTimelineNode[];
   citationLabel?: string;
-  sfx?: "whoosh" | "boom" | "pop" | "none";
+  visualCues?: DocumentaryVisualCue[];
+  highlightText?: string;
+  pressHeadline?: string;
+  musicSnippet?: DocumentaryMusicSnippet;
+  sfx?: "whoosh" | "boom" | "pop" | "paper" | "shutter" | "none";
 };
 
 export type DocumentaryJobProps = {
@@ -554,5 +579,7 @@ export type DocumentaryThumbProps = {
   subjectCutoutSrc?: string;
   subjectPhotoFallbackSrc?: string;
   showPlaque?: boolean;
+  mode?: "generated" | "custom";
+  customThumbSrc?: string;
 };
 
