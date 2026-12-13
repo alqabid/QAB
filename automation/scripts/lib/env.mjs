@@ -54,6 +54,7 @@ export const PATHS = {
   secretsDir: path.join(AUTOMATION_ROOT, "secrets"),
   clientSecretJson: path.join(AUTOMATION_ROOT, "secrets", "client_secret.json"),
   youtubeTokenJson: path.join(AUTOMATION_ROOT, "secrets", "youtube-token.json"),
+  youtubeTokenHealedJson: path.join(AUTOMATION_ROOT, "secrets", "youtube-token.healed.json"),
   venvPython: resolveBinary("python"),
   ytDlpExe: resolveBinary("yt-dlp"),
   edgeTtsExe: resolveBinary("edge-tts"),
@@ -67,18 +68,36 @@ export const ffprobePath = ffprobeStatic.path;
 
 export const tokens = JSON.parse(fs.readFileSync(PATHS.tokensJson, "utf8"));
 
+function unwrapJsonString(raw) {
+  let cleaned = String(raw || "").replace(/^\uFEFF/, "").trim();
+  if (
+    (cleaned.startsWith("'") && cleaned.endsWith("'")) ||
+    (cleaned.startsWith('"') && cleaned.endsWith('"'))
+  ) {
+    const inner = cleaned.slice(1, -1).trim();
+    if (inner.startsWith("{") || inner.startsWith("[")) {
+      cleaned = inner;
+    }
+  }
+  return cleaned;
+}
+
 export function parseJsonSecret(envVarName, fallbackFilePath) {
+  if (envVarName === "YOUTUBE_TOKEN_JSON" && fs.existsSync(PATHS.youtubeTokenHealedJson)) {
+    const healedRaw = unwrapJsonString(fs.readFileSync(PATHS.youtubeTokenHealedJson, "utf8"));
+    return { data: JSON.parse(healedRaw), source: "FILE:healed-token" };
+  }
   const envVal = process.env[envVarName]?.trim();
   if (envVal) {
-    const cleaned = envVal.replace(/^\uFEFF/, "");
+    const cleaned = unwrapJsonString(envVal);
     if (cleaned.startsWith("{") || cleaned.startsWith("[")) {
       return { data: JSON.parse(cleaned), source: `ENV:${envVarName}` };
     }
-    const decoded = Buffer.from(cleaned, "base64").toString("utf8").replace(/^\uFEFF/, "").trim();
+    const decoded = unwrapJsonString(Buffer.from(cleaned, "base64").toString("utf8"));
     return { data: JSON.parse(decoded), source: `ENV:${envVarName}(b64)` };
   }
   if (fallbackFilePath && fs.existsSync(fallbackFilePath)) {
-    const raw = fs.readFileSync(fallbackFilePath, "utf8").replace(/^\uFEFF/, "");
+    const raw = unwrapJsonString(fs.readFileSync(fallbackFilePath, "utf8"));
     return { data: JSON.parse(raw), source: `FILE:${fallbackFilePath}` };
   }
   return null;

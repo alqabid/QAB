@@ -8,6 +8,16 @@ import {
   parseJsonSecret,
   recordProcessedClip,
 } from "./lib/env.mjs";
+import {
+  hasSecretsWritePermission,
+  normalizeOAuthTokenData,
+  updateGithubActionsSecret,
+} from "./lib/github-secrets.mjs";
+
+function writeSecretJsonFile(filePath, data) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf8");
+}
 
 export function checkYouTubeAuthFiles() {
   let clientSecret = null;
@@ -36,9 +46,11 @@ export function checkYouTubeAuthFiles() {
   };
 }
 
-export function getAuthenticatedClient() {
+export function getAuthenticatedClient({ tokenDataOverride = null, syncOnRotate = true } = {}) {
   const secretEntry = parseJsonSecret("YOUTUBE_CLIENT_SECRET_JSON", PATHS.clientSecretJson);
-  const tokenEntry = parseJsonSecret("YOUTUBE_TOKEN_JSON", PATHS.youtubeTokenJson);
+  const tokenEntry = tokenDataOverride
+    ? { data: tokenDataOverride, source: "OVERRIDE" }
+    : parseJsonSecret("YOUTUBE_TOKEN_JSON", PATHS.youtubeTokenJson);
 
   if (!secretEntry || !tokenEntry) {
     throw new Error("YouTube OAuth credentials are missing.");
@@ -59,9 +71,28 @@ export function getAuthenticatedClient() {
   oauth2Client.setCredentials(savedTokens);
 
   oauth2Client.on("tokens", (newTokens) => {
-    if (fs.existsSync(PATHS.youtubeTokenJson)) {
-      const merged = { ...savedTokens, ...newTokens };
-      fs.writeFileSync(PATHS.youtubeTokenJson, JSON.stringify(merged, null, 2), "utf8");
+    const merged = {
+      ...savedTokens,
+      ...newTokens,
+      refresh_token: newTokens.refresh_token || savedTokens.refresh_token,
+    };
+    if (!tokenDataOverride && fs.existsSync(PATHS.youtubeTokenJson)) {
+      writeSecretJsonFile(PATHS.youtubeTokenJson, merged);
+    }
+    if (
+      !tokenDataOverride &&
+      syncOnRotate &&
+      newTokens.refresh_token &&
+      newTokens.refresh_token !== savedTokens.refresh_token &&
+      hasSecretsWritePermission()
+    ) {
+      writeSecretJsonFile(PATHS.youtubeTokenHealedJson, merged);
+      const syncRes = updateGithubActionsSecret("YOUTUBE_TOKEN_JSON", JSON.stringify(merged));
+      if (syncRes.ok) {
+        console.log("[AUTH] Auto-synced rotated YouTube refresh token to GitHub Secret YOUTUBE_TOKEN_JSON.");
+      } else {
+        console.warn(`[AUTH] Could not auto-sync rotated refresh token to GitHub Secret: ${syncRes.reason}`);
+      }
     }
   });
   return oauth2Client;
@@ -143,6 +174,131 @@ export async function verifyYouTubeAuthLive() {
     }
   }
   return { ok: false, isInvalidGrant: false, isTransient: false, message: "Empty OAuth access token returned." };
+}
+
+/**
+ * Attempts automated YouTube OAuth recovery without leaking secret material:
+ * 1) Normalizes & forces a clean refresh of primary YOUTUBE_TOKEN_JSON (stripping stale access_token).
+ * 2) Fails over to YOUTUBE_TOKEN_JSON_BACKUP if available and valid.
+ * 3) Persists the healed token locally for engine_resume and syncs YOUTUBE_TOKEN_JSON via QAB_SECRETS_PAT.
+ */
+export async function attemptYouTubeTokenSelfHeal({ persistToGithub = true } = {}) {
+  const hasBackup = Boolean(String(process.env.YOUTUBE_TOKEN_JSON_BACKUP || "").trim());
+  const hasWritePat = hasSecretsWritePermission();
+
+  let secretEntry = null;
+  try {
+    secretEntry = parseJsonSecret("YOUTUBE_CLIENT_SECRET_JSON", PATHS.clientSecretJson);
+  } catch {
+    secretEntry = null;
+  }
+  const creds = secretEntry?.data?.installed || secretEntry?.data?.web;
+  if (!creds?.client_id || !creds?.client_secret) {
+    return {
+      healed: false,
+      isInvalidGrant: true,
+      hasBackup,
+      hasWritePat,
+      message: "Missing or invalid YOUTUBE_CLIENT_SECRET_JSON.",
+    };
+  }
+
+  async function probeAndRefreshToken(rawCandidate) {
+    const norm = normalizeOAuthTokenData(rawCandidate);
+    if (!norm.ok) {
+      return { ok: false, isInvalidGrant: true, isTransient: false, message: norm.reason };
+    }
+    const data = norm.data;
+    const freshCreds = data.refresh_token ? { refresh_token: data.refresh_token } : { ...data };
+    const oauth2Client = new google.auth.OAuth2(
+      creds.client_id,
+      creds.client_secret,
+      "http://localhost:3849/oauth2callback"
+    );
+    oauth2Client.setCredentials(freshCreds);
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const tok = await oauth2Client.getAccessToken();
+        if (tok?.token) {
+          const mergedToken = {
+            ...data,
+            ...oauth2Client.credentials,
+            refresh_token: oauth2Client.credentials.refresh_token || data.refresh_token,
+          };
+          return { ok: true, mergedToken };
+        }
+      } catch (err) {
+        const info = formatGoogleApiError(err);
+        if (attempt < 2 && info.isTransient) {
+          await new Promise((r) => setTimeout(r, 2500));
+          continue;
+        }
+        return {
+          ok: false,
+          isInvalidGrant: info.isInvalidGrant,
+          isTransient: info.isTransient,
+          message: info.message,
+        };
+      }
+    }
+    return { ok: false, isInvalidGrant: false, isTransient: false, message: "Empty OAuth access token returned." };
+  }
+
+  const primaryCandidate =
+    String(process.env.YOUTUBE_TOKEN_JSON || "").trim() ||
+    (fs.existsSync(PATHS.youtubeTokenJson) ? fs.readFileSync(PATHS.youtubeTokenJson, "utf8") : "");
+
+  const primaryRes = primaryCandidate
+    ? await probeAndRefreshToken(primaryCandidate)
+    : { ok: false, isInvalidGrant: true, isTransient: false, message: "Primary YOUTUBE_TOKEN_JSON is missing." };
+
+  if (primaryRes.ok) {
+    writeSecretJsonFile(PATHS.youtubeTokenHealedJson, primaryRes.mergedToken);
+    if (fs.existsSync(PATHS.youtubeTokenJson)) {
+      writeSecretJsonFile(PATHS.youtubeTokenJson, primaryRes.mergedToken);
+    }
+    const syncRes =
+      persistToGithub && hasWritePat
+        ? updateGithubActionsSecret("YOUTUBE_TOKEN_JSON", JSON.stringify(primaryRes.mergedToken))
+        : null;
+    return {
+      healed: true,
+      mode: "primary_refreshed",
+      syncedToGithub: Boolean(syncRes?.ok),
+      hasWritePat,
+      message: "Refreshed primary YouTube OAuth token cleanly.",
+    };
+  }
+
+  if (hasBackup) {
+    const backupRes = await probeAndRefreshToken(process.env.YOUTUBE_TOKEN_JSON_BACKUP);
+    if (backupRes.ok) {
+      writeSecretJsonFile(PATHS.youtubeTokenHealedJson, backupRes.mergedToken);
+      if (fs.existsSync(PATHS.youtubeTokenJson)) {
+        writeSecretJsonFile(PATHS.youtubeTokenJson, backupRes.mergedToken);
+      }
+      const syncRes =
+        persistToGithub && hasWritePat
+          ? updateGithubActionsSecret("YOUTUBE_TOKEN_JSON", JSON.stringify(backupRes.mergedToken))
+          : null;
+      return {
+        healed: true,
+        mode: "backup_promoted",
+        syncedToGithub: Boolean(syncRes?.ok),
+        hasWritePat,
+        message: "Primary token failed; promoted healthy YOUTUBE_TOKEN_JSON_BACKUP.",
+      };
+    }
+  }
+
+  return {
+    healed: false,
+    isInvalidGrant: Boolean(primaryRes.isInvalidGrant),
+    hasBackup,
+    hasWritePat,
+    message: primaryRes.message || "YouTube OAuth token refresh failed.",
+  };
 }
 
 async function waitForYouTubeProcessing(youtube, videoId, maxWaitMs = 120_000) {

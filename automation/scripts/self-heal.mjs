@@ -12,7 +12,7 @@ import {
   redactSecrets,
   summarizeError,
 } from "./lib/engine-status.mjs";
-import { verifyYouTubeAuthLive } from "./upload-youtube.mjs";
+import { attemptYouTubeTokenSelfHeal } from "./upload-youtube.mjs";
 
 const ALLOWED_EDIT_PREFIXES = [
   "automation/scripts/",
@@ -672,6 +672,10 @@ export function tryDeterministicHeal({
   const isJsRuntimeError =
     /\b(?:ReferenceError|TypeError|SyntaxError|RangeError|URIError|EvalError)\b/.test(combined) &&
     !/JSON/i.test(combined);
+  const hasPermanentAuthErr =
+    /API_KEY_INVALID|invalid_grant|401 Unauthorized|PERMISSION_DENIED|YouTube OAuth invalid_grant|Token has been expired or revoked/i.test(
+      combined
+    );
 
   // Playbook 1: Missing or concurrently-clobbered News Story in _queue/news.json
   const newsMissingMatch = combined.match(/News story "([^"]+)" not found in _queue\/news\.json/i);
@@ -883,6 +887,7 @@ export function tryDeterministicHeal({
   // Playbook 5: Remotion / Headless Chromium / Bundle Crash Recovery
   if (
     !isJsRuntimeError &&
+    !hasPermanentAuthErr &&
     /Target closed|Protocol error|Navigation failed|Browser has been closed|Timeout.*remotion|Timed out.*waiting|ECONNREFUSED.*(?:127\.0\.0\.1|localhost)|Could not find Chrome|webpack.*bundle/i.test(
       combined
     )
@@ -904,6 +909,7 @@ export function tryDeterministicHeal({
   // Playbook 6: FFmpeg / Corrupt Temp Clip / Media Decode Recovery
   if (
     !isJsRuntimeError &&
+    !hasPermanentAuthErr &&
     /Invalid data found when processing input|moov atom not found|Error while decoding stream|Output file does not contain any stream|ffmpeg.*exited with code/i.test(
       combined
     )
@@ -1035,7 +1041,6 @@ export function tryDeterministicHeal({
   }
 
   // Playbook 10b: Transient network / API rate limit (429 / 5xx / ETIMEDOUT) backoff
-  const hasPermanentAuthErr = /API_KEY_INVALID|invalid_grant|401 Unauthorized|PERMISSION_DENIED/i.test(combined);
   if (
     !isJsRuntimeError &&
     !hasPermanentAuthErr &&
@@ -1076,7 +1081,11 @@ export function tryDeterministicHeal({
   }
 
   // Playbook 12: Remotion Compositor frame-seek / out-of-range asset recovery
-  if (!isJsRuntimeError && /No frame found at position|Compositor error|Could not extract frame from compositor/i.test(combined)) {
+  if (
+    !isJsRuntimeError &&
+    !hasPermanentAuthErr &&
+    /No frame found at position|Compositor error|Could not extract frame from compositor/i.test(combined)
+  ) {
     if (!dryRun) {
       purgeTempBuildDirs({ includeWork: false });
       sleepSyncMs(3000);
@@ -1467,43 +1476,60 @@ async function main() {
       fatalText
     );
 
+  const youtubeOAuthRule = KNOWN_USER_ISSUES.find((r) => r.id === "youtube_oauth");
+  if (!isFatalCodeError && youtubeOAuthRule && youtubeOAuthRule.pattern.test(fatalText)) {
+    const tokenHeal = await attemptYouTubeTokenSelfHeal({ persistToGithub: true }).catch((err) => ({
+      healed: false,
+      hasBackup: Boolean(String(process.env.YOUTUBE_TOKEN_JSON_BACKUP || "").trim()),
+      hasWritePat: false,
+      message: err?.message || "OAuth self-heal errored",
+    }));
+    if (tokenHeal.healed) {
+      const category =
+        tokenHeal.mode === "backup_promoted" ? "oauth_backup_failover" : "oauth_token_refreshed";
+      const fixSummary = tokenHeal.syncedToGithub
+        ? `${tokenHeal.message} Auto-updated GitHub Secret YOUTUBE_TOKEN_JSON via QAB_SECRETS_PAT.`
+        : `${tokenHeal.message} Applied repaired token locally for this run's retry${tokenHeal.hasWritePat ? " (GitHub Secret sync failed)" : " (add QAB_SECRETS_PAT secret to sync across runs)"}.`;
+      writeEngineStatus({
+        ...baseMeta,
+        state: "healed_retrying",
+        category,
+        diagnosis: tokenHeal.message,
+        fixSummary,
+        userActionRequired: "",
+        fixedFiles: [],
+      });
+      pushEngineStatus("chore(self-heal): auto-recovered YouTube OAuth token");
+      writeGhOutput("healed", "true");
+      writeGhOutput("recovery_mode", "retry");
+      console.log(`[SELF-HEAL] ${category}: ${fixSummary}`);
+      process.exit(0);
+    }
+
+    const userActionRequired =
+      `YouTube OAuth recovery failed (${tokenHeal.hasBackup ? "primary & backup" : "primary"} refresh token expired/revoked). ` +
+      "Run `npm run auth:youtube` locally inside `automation/` (auto-syncs `YOUTUBE_TOKEN_JSON` when `QAB_SECRETS_PAT` or `gh` auth is configured)." +
+      (!tokenHeal.hasWritePat
+        ? " Also add `QAB_SECRETS_PAT` (Secrets: Read & write) and optional `YOUTUBE_TOKEN_JSON_BACKUP` (`npm run auth:youtube -- --backup`) in GitHub Secrets."
+        : "");
+    writeEngineStatus({
+      ...baseMeta,
+      state: "needs_user_action",
+      category: "credentials",
+      diagnosis: `${errorSummary} (OAuth self-heal: ${tokenHeal.message})`,
+      fixSummary: "",
+      userActionRequired,
+    });
+    pushEngineStatus("chore(self-heal): report user action required");
+    writeGhOutput("healed", "false");
+    console.log(`[SELF-HEAL] User action required (credentials): ${userActionRequired}`);
+    process.exit(2);
+  }
+
   if (!isFatalCodeError && !isBuildOrToolError) {
     for (const rule of KNOWN_USER_ISSUES) {
+      if (rule.id === "youtube_oauth") continue;
       if (rule.pattern.test(fatalText)) {
-        // Playbook 17: Live OAuth check — recover automatically if OAuth was just a transient blip
-        if (rule.id === "youtube_oauth" && process.env.YOUTUBE_CLIENT_SECRET_JSON && process.env.YOUTUBE_TOKEN_JSON) {
-          const liveAuth = await verifyYouTubeAuthLive().catch(() => ({ ok: false, message: "live check errored" }));
-          if (liveAuth.ok) {
-            writeEngineStatus({
-              ...baseMeta,
-              state: "healed_retrying",
-              category: "oauth_transient_retry",
-              diagnosis: "OAuth refresh succeeded on live verification probe; prior upload error was transient.",
-              fixSummary: "Verified live YouTube OAuth token refresh and retrying publish cleanly.",
-              userActionRequired: "",
-              fixedFiles: [],
-            });
-            pushEngineStatus("chore(self-heal): OAuth transient probe succeeded");
-            writeGhOutput("healed", "true");
-            writeGhOutput("recovery_mode", "retry");
-            console.log("[SELF-HEAL] YouTube OAuth live probe succeeded; retrying transient failure.");
-            process.exit(0);
-          }
-          const diagMsg = `${errorSummary} (Live OAuth probe: ${liveAuth.message})`;
-          writeEngineStatus({
-            ...baseMeta,
-            state: "needs_user_action",
-            category: rule.category,
-            diagnosis: diagMsg,
-            fixSummary: "",
-            userActionRequired: rule.userActionRequired,
-          });
-          pushEngineStatus("chore(self-heal): report user action required");
-          writeGhOutput("healed", "false");
-          console.log(`[SELF-HEAL] User action required (${rule.category}): ${rule.userActionRequired}`);
-          process.exit(2);
-        }
-
         writeEngineStatus({
           ...baseMeta,
           state: "needs_user_action",

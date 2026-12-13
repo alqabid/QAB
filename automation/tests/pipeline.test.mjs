@@ -23,6 +23,10 @@ import {
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import {
+  normalizeOAuthTokenData,
+  hasSecretsWritePermission,
+} from "../scripts/lib/github-secrets.mjs";
+import {
   buildBibliography,
   decodeDuckDuckGoHref,
   evaluateDisambiguationNeed,
@@ -490,4 +494,39 @@ GaxiosError: invalid_grant
   });
   assert.equal(pb15.healed, true);
   assert.equal(pb15.category, "queue_recovery");
+});
+
+test("OAuth token normalizer handles BOM/quotes/base64, Run #223 regression skips Remotion repair on invalid_grant, and workflow wires secrets permission", () => {
+  const sampleObj = { refresh_token: "1//sample-refresh-only", token_type: "Bearer" };
+  assert.equal(normalizeOAuthTokenData(sampleObj).ok, true);
+  assert.equal(normalizeOAuthTokenData(`\uFEFF  ${JSON.stringify(sampleObj)}  `).cleanedFrom, "json");
+  assert.equal(normalizeOAuthTokenData(`'${JSON.stringify(sampleObj)}'`).cleanedFrom, "quoted_json");
+  const b64 = Buffer.from(JSON.stringify(sampleObj), "utf8").toString("base64");
+  const b64Res = normalizeOAuthTokenData(b64);
+  assert.equal(b64Res.ok, true);
+  assert.equal(b64Res.cleanedFrom, "base64_json");
+  assert.equal(normalizeOAuthTokenData("{}").ok, false);
+  assert.equal(normalizeOAuthTokenData("not-valid-token").ok, false);
+
+  const run223Heal = tryDeterministicHeal({
+    errorSummary: "Error: [UPLOAD] YouTube OAuth invalid_grant (HTTP 400 (invalid_grant): Token has been expired or revoked.)",
+    focal: "Remotion Timed out waiting for webpack bundle earlier in render",
+    logText: "Remotion Target closed earlier during render\nError: [UPLOAD] YouTube OAuth invalid_grant (HTTP 400 (invalid_grant): Token has been expired or revoked.)",
+    dryRun: true,
+  });
+  assert.equal(run223Heal.healed, false);
+
+  const prevPat = process.env.QAB_SECRETS_PAT;
+  delete process.env.QAB_SECRETS_PAT;
+  assert.equal(hasSecretsWritePermission(), false);
+  process.env.QAB_SECRETS_PAT = "ghp_test_placeholder_flag";
+  assert.equal(hasSecretsWritePermission(), true);
+  if (prevPat === undefined) delete process.env.QAB_SECRETS_PAT;
+  else process.env.QAB_SECRETS_PAT = prevPat;
+
+  const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  const patMatches = yml.match(/QAB_SECRETS_PAT:\s*\$\{\{\s*secrets\.QAB_SECRETS_PAT\s*\}\}/g) || [];
+  const backupMatches = yml.match(/YOUTUBE_TOKEN_JSON_BACKUP:\s*\$\{\{\s*secrets\.YOUTUBE_TOKEN_JSON_BACKUP\s*\}\}/g) || [];
+  assert.equal(patMatches.length, 5);
+  assert.equal(backupMatches.length, 5);
 });

@@ -234,6 +234,8 @@ jobs:
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -322,6 +324,8 @@ jobs:
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -351,6 +355,8 @@ jobs:
           SELF_HEAL_RETRY: "true"
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -429,6 +435,8 @@ jobs:
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -456,6 +464,8 @@ jobs:
           SELF_HEAL_RETRY: "true"
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

@@ -1,8 +1,16 @@
 import fs from "node:fs";
+import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { google } from "googleapis";
 import { PATHS, tokens } from "./lib/env.mjs";
+import { updateGithubActionsSecret } from "./lib/github-secrets.mjs";
+
+const isBackup = process.argv.includes("--backup");
+const targetSecretName = isBackup ? "YOUTUBE_TOKEN_JSON_BACKUP" : "YOUTUBE_TOKEN_JSON";
+const targetTokenPath = isBackup
+  ? path.join(PATHS.secretsDir, "youtube-token-backup.json")
+  : PATHS.youtubeTokenJson;
 
 const REDIRECT_URI = "http://localhost:3849/oauth2callback";
 const SCOPES = [
@@ -76,7 +84,8 @@ const server = http.createServer(async (req, res) => {
 
     const { tokens: oauthTokens } = await oauth2Client.getToken(code);
     oauth2Client.setCredentials(oauthTokens);
-    fs.writeFileSync(PATHS.youtubeTokenJson, JSON.stringify(oauthTokens, null, 2), "utf8");
+    fs.mkdirSync(path.dirname(targetTokenPath), { recursive: true });
+    fs.writeFileSync(targetTokenPath, JSON.stringify(oauthTokens, null, 2), "utf8");
 
     const yt = google.youtube({ version: "v3", auth: oauth2Client });
     const me = await yt.channels.list({ part: ["snippet"], mine: true });
@@ -88,7 +97,7 @@ const server = http.createServer(async (req, res) => {
     );
 
     console.log("");
-    console.log(`[AUTH] Saved YouTube OAuth token to ${PATHS.youtubeTokenJson}`);
+    console.log(`[AUTH] Saved YouTube OAuth token to ${targetTokenPath}`);
     if (ch) {
       console.log(`[AUTH] Signed in as: ${ch.snippet?.title} (${ch.id})`);
       if (ch.id !== tokens.channel.channelId) {
@@ -96,6 +105,14 @@ const server = http.createServer(async (req, res) => {
           `[AUTH] WARNING: Signed-in channel (${ch.id}) differs from configured QAB channel (${tokens.channel.channelId}).`
         );
       }
+    }
+    const syncRes = updateGithubActionsSecret(targetSecretName, JSON.stringify(oauthTokens), {
+      allowLocalGhAuth: true,
+    });
+    if (syncRes.ok) {
+      console.log(`[AUTH] Auto-synced ${targetSecretName} to GitHub Actions Secrets (${syncRes.method}).`);
+    } else {
+      console.log(`[AUTH] Local token saved. GitHub Secret ${targetSecretName} not auto-synced: ${syncRes.reason}`);
     }
     server.close();
     process.exit(0);
@@ -110,7 +127,9 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(3849, () => {
   console.log("");
-  console.log("[AUTH] Opening browser to authorize QAB (@qabid1) YouTube uploads...");
+  console.log(
+    `[AUTH] Opening browser to authorize ${isBackup ? "backup token for " : ""}QAB (@qabid1) YouTube uploads...`
+  );
   console.log(`[AUTH] If browser does not open, visit:\n${authUrl}`);
   openBrowser(authUrl);
 });
