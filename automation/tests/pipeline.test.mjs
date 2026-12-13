@@ -23,7 +23,14 @@ import {
 } from "../scripts/upload-youtube.mjs";
 import { extractErrorContext, tryDeterministicHeal } from "../scripts/self-heal.mjs";
 import { buildSeenTracker, detectMusicOrFiller } from "../scripts/lib/curation.mjs";
-import { buildYouTubeUrlError, computeMovieSliceCandidateCount, hasUsableYtDlpMetadata } from "../scripts/scout.mjs";
+import {
+  buildTranscriptFromTimedCues,
+  buildYouTubeUrlError,
+  computeMovieSliceCandidateCount,
+  extractSliceSubtitleCues,
+  hasUsableYtDlpMetadata,
+  pickBestSubtitleLang,
+} from "../scripts/scout.mjs";
 import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
@@ -724,4 +731,42 @@ test("Multi-part movie slicing avoids same-URL seen-tracker collision, allows dr
 
   const apSrc = fs.readFileSync(path.join(AUTOMATION_ROOT, "scripts", "autopilot.mjs"), "utf8");
   assert.match(apSrc, /if\s*\(\s*targetYoutubeUrl\s*\)\s*\{\s*throw\s+buildYouTubeUrlError\(targetYoutubeUrl,\s*clipScout\.lastError/);
+});
+
+test("Multi-language watch-first subtitle selector & slice cue builder handle English and Hindi/foreign movies cleanly", () => {
+  assert.deepEqual(
+    pickBestSubtitleLang({
+      subtitles: { live_chat: [], hi: [{ ext: "vtt" }], "en-US": [{ ext: "vtt" }] },
+    }),
+    { lang: "en-US", isEnglish: true }
+  );
+  assert.deepEqual(
+    pickBestSubtitleLang({
+      subtitles: { live_chat: [], hi: [{ ext: "vtt" }] },
+      automatic_captions: { hi: [{ ext: "vtt" }] },
+    }),
+    { lang: "hi", isEnglish: false }
+  );
+
+  const sliced = extractSliceSubtitleCues(
+    [
+      { startSec: 95, endSec: 99, text: "[संगीत]" },
+      { startSec: 102, endSec: 106, text: "[संगीत] Speak up!" },
+      { startSec: 102, endSec: 106, text: "Speak up!" },
+      { startSec: 160, endSec: 165, text: "Outside slice" },
+    ],
+    100,
+    150
+  );
+  assert.equal(sliced.length, 1);
+  assert.equal(sliced[0].text, "Speak up!");
+  assert.equal(sliced[0].startSec, 2);
+  assert.equal(sliced[0].endSec, 6);
+
+  const transcript = buildTranscriptFromTimedCues(sliced, 48);
+  assert.equal(transcript.fullTranscript, "Speak up!");
+  assert.equal(transcript.words.length, 2);
+  assert.equal(transcript.words[0].text, "Speak");
+  assert.equal(transcript.words[1].text, "up!");
+  assert.ok(transcript.words[0].startMs >= 2000 && transcript.words[1].endMs <= 6200);
 });

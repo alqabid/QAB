@@ -753,8 +753,146 @@ function formatSecClock(sec) {
   return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 
-async function fetchYouTubeTranscriptTimeline(cleanUrl) {
+const LIVE_CHAT_RE = /^live_chat$/i;
+const EN_SUB_RE = /^en(?:\b|-|_|$)/i;
+
+export function pickBestSubtitleLang(meta = null) {
+  const fromSubs = Object.keys(meta?.subtitles || {}).filter((k) => !LIVE_CHAT_RE.test(k));
+  const fromAuto = Object.keys(meta?.automatic_captions || {}).filter((k) => !LIVE_CHAT_RE.test(k));
+  const candidates = fromSubs.length > 0 ? fromSubs : fromAuto;
+  if (candidates.length === 0) {
+    const metaLang = String(meta?.language || "").trim();
+    return { lang: metaLang, isEnglish: EN_SUB_RE.test(metaLang) };
+  }
+  const enExact = candidates.find((k) => /^en$/i.test(k));
+  if (enExact) return { lang: enExact, isEnglish: true };
+  const enAny = candidates.find((k) => EN_SUB_RE.test(k));
+  if (enAny) return { lang: enAny, isEnglish: true };
+
+  const metaLang = String(meta?.language || "").trim();
+  if (metaLang) {
+    const base = metaLang.split(/[-_]/)[0].toLowerCase();
+    const metaMatch = candidates.find(
+      (k) => k.toLowerCase() === metaLang.toLowerCase() || k.toLowerCase().startsWith(`${base}-`) || k.toLowerCase() === base
+    );
+    if (metaMatch) return { lang: metaMatch, isEnglish: false };
+  }
+  const origTrack = candidates.find((k) => /-orig$/i.test(k));
+  if (origTrack) return { lang: origTrack, isEnglish: false };
+  return { lang: candidates[0], isEnglish: false };
+}
+
+export function extractSliceSubtitleCues(cues = [], startSec = 0, endSec = 45) {
+  const s = Number(startSec || 0);
+  const e = Math.max(s + 1, Number(endSec || s + 45));
+  const maxLocal = Math.max(1, e - s);
+  const out = [];
+  let prevText = "";
+
+  for (const cue of cues || []) {
+    const cStart = Number(cue?.startSec);
+    const cEnd = Number(cue?.endSec);
+    if (!Number.isFinite(cStart) || !Number.isFinite(cEnd)) continue;
+    if (cEnd <= s || cStart >= e) continue;
+
+    const cleanedText = String(cue?.text || "")
+      .replace(/\[[^\]]{1,32}\]/g, " ")
+      .replace(/\((?:music|संगीत|applause|laughter|singing)\)/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleanedText || cleanedText.length < 2) continue;
+    if (cleanedText === prevText) continue;
+    prevText = cleanedText;
+
+    const localStart = Math.max(0, Math.min(maxLocal - 0.3, cStart - s));
+    const localEnd = Math.max(localStart + 0.35, Math.min(maxLocal, cEnd - s));
+    out.push({
+      startSec: Number(localStart.toFixed(2)),
+      endSec: Number(localEnd.toFixed(2)),
+      text: cleanedText,
+    });
+  }
+  return out;
+}
+
+export function buildTranscriptFromTimedCues(cues = [], durationSec = 45) {
+  const maxMs = Math.max(4000, Math.round((Number(durationSec) || 45) * 1000));
+  const words = [];
+
+  for (const cue of cues || []) {
+    const rawLine = String(cue?.text || "").trim();
+    if (!rawLine) continue;
+    const tokens = rawLine
+      .split(/\s+/)
+      .map((t) => t.replace(/[.,]+$/g, "").trim())
+      .filter((t) => t && t !== "-");
+    if (tokens.length === 0) continue;
+
+    const startMs = Math.max(0, Math.min(maxMs - 160, Math.round((Number(cue.startSec) || 0) * 1000)));
+    const endMs = Math.max(
+      startMs + Math.max(240, tokens.length * 90),
+      Math.min(maxMs, Math.round((Number(cue.endSec) || Number(cue.startSec || 0) + 2) * 1000))
+    );
+    const spanMs = Math.max(80 * tokens.length, endMs - startMs);
+    const stepMs = spanMs / tokens.length;
+
+    for (let i = 0; i < tokens.length; i++) {
+      const wStart = Math.round(startMs + i * stepMs);
+      const wEnd = Math.max(wStart + 80, Math.round(startMs + (i + 1) * stepMs));
+      words.push({
+        text: tokens[i],
+        startMs: wStart,
+        endMs: Math.min(maxMs + 200, wEnd),
+      });
+    }
+  }
+
+  return {
+    fullTranscript: words.map((w) => w.text).join(" ").trim(),
+    words,
+    rawCaptionCount: (cues || []).length,
+    musicTagCount: 0,
+    engine: "youtube:subtitles-translated",
+  };
+}
+
+export async function resolveSliceTranscript(candidate, durationSec, runWhisperFn) {
+  const cues = Array.isArray(candidate?.sliceSubtitleCues) ? candidate.sliceSubtitleCues : [];
+  const lang = String(candidate?.subtitleLang || "").trim();
+  const isNonEnglishSub = Boolean(lang && !EN_SUB_RE.test(lang));
+
+  if (isNonEnglishSub && cues.length >= 2) {
+    const built = buildTranscriptFromTimedCues(cues, durationSec);
+    if (built.words.length >= 2) {
+      console.log(
+        `[SCOUT] Using translated English movie subtitles (${built.words.length} words from ${lang} captions).`
+      );
+      return built;
+    }
+  }
+
+  const whispered = await runWhisperFn();
+  if ((whispered?.words?.length || 0) < 4 && cues.length >= 2) {
+    const fallbackBuilt = buildTranscriptFromTimedCues(cues, durationSec);
+    if (fallbackBuilt.words.length > (whispered?.words?.length || 0)) {
+      console.log(
+        `[SCOUT] Supplementing sparse speech with YouTube subtitles (${fallbackBuilt.words.length} words).`
+      );
+      return fallbackBuilt;
+    }
+  }
+  return whispered;
+}
+
+async function fetchYouTubeTranscriptTimeline(cleanUrl, meta = null) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "qab-subs-"));
+  const chosen = pickBestSubtitleLang(meta);
+  const subLangsArg = chosen.lang
+    ? chosen.isEnglish
+      ? `${chosen.lang},en.*,en`
+      : `${chosen.lang},en.*,en`
+    : "en.*,en,hi,es,fr,pt,ar,ko,ja";
+
   try {
     let files = [];
     for (const profile of getYtDlpClientProfiles(cleanUrl)) {
@@ -767,7 +905,7 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl) {
             "--write-auto-subs",
             "--write-subs",
             "--sub-langs",
-            "en.*,en",
+            subLangsArg,
             "--sub-format",
             "vtt",
             "--no-playlist",
@@ -784,64 +922,189 @@ async function fetchYouTubeTranscriptTimeline(cleanUrl) {
         // try next yt-dlp profile
       }
     }
-    if (files.length === 0) return [];
-    const raw = fs.readFileSync(path.join(tmpDir, files[0]), "utf8");
+    if (files.length === 0) {
+      return { entries: [], cues: [], lang: chosen.lang || "", isEnglish: Boolean(chosen.isEnglish) };
+    }
+
+    const chosenFile =
+      files.find((f) => /\.en(?:[.-]|$)/i.test(f)) ||
+      (chosen.lang ? files.find((f) => f.includes(`.${chosen.lang}.`)) : null) ||
+      files[0];
+    const langMatch = /\.([^.]+)\.vtt$/i.exec(chosenFile);
+    const detectedLang = langMatch ? langMatch[1] : chosen.lang || "";
+    const raw = fs.readFileSync(path.join(tmpDir, chosenFile), "utf8");
     const lines = raw.split(/\r?\n/);
 
     const buckets = new Map();
+    const cues = [];
     let curStart = null;
-    let lastText = "";
-    for (const line of lines) {
-      const timeMatch = /^(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})\s+-->\s+(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})/.exec(
-        line.trim()
-      );
-      if (timeMatch) {
-        curStart = parseVttTimeToSec(timeMatch[1]);
-        continue;
-      }
-      if (curStart == null) continue;
-      const trimmed = line.trim();
-      if (!trimmed) {
+    let curEnd = null;
+    let curLines = [];
+    let lastBucketText = "";
+
+    const flushCue = () => {
+      if (curStart == null || curLines.length === 0) {
         curStart = null;
-        continue;
+        curEnd = null;
+        curLines = [];
+        return;
       }
-      const clean = trimmed
+      const joined = curLines
+        .join(" ")
         .replace(/<[^>]+>/g, " ")
         .replace(/&amp;/g, "&")
         .replace(/&gt;/g, ">")
         .replace(/&lt;/g, "<")
         .replace(/\s+/g, " ")
         .trim();
-      if (!clean || clean === lastText) continue;
-      lastText = clean;
-
-      const bucketKey = Math.floor(curStart / 12) * 12;
-      const prev = buckets.get(bucketKey) || "";
-      if (!prev.includes(clean)) {
-        buckets.set(bucketKey, prev ? `${prev} ${clean}` : clean);
+      if (joined) {
+        const endVal = curEnd != null && curEnd > curStart ? curEnd : curStart + 2.5;
+        cues.push({ startSec: curStart, endSec: endVal, text: joined });
+        if (joined !== lastBucketText) {
+          lastBucketText = joined;
+          const bucketKey = Math.floor(curStart / 12) * 12;
+          const prev = buckets.get(bucketKey) || "";
+          if (!prev.includes(joined)) {
+            buckets.set(bucketKey, prev ? `${prev} ${joined}` : joined);
+          }
+        }
       }
-    }
+      curStart = null;
+      curEnd = null;
+      curLines = [];
+    };
 
-    const entries = Array.from(buckets.entries())
+    for (const line of lines) {
+      const trimmed = line.trim();
+      const timeMatch = /^(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})\s+-->\s+(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})/.exec(
+        trimmed
+      );
+      if (timeMatch) {
+        flushCue();
+        curStart = parseVttTimeToSec(timeMatch[1]);
+        curEnd = parseVttTimeToSec(timeMatch[2]);
+        continue;
+      }
+      if (curStart == null) continue;
+      if (!trimmed) {
+        flushCue();
+        continue;
+      }
+      curLines.push(trimmed);
+    }
+    flushCue();
+
+    const allEntries = Array.from(buckets.entries())
       .sort((a, b) => a[0] - b[0])
       .map(([sec, text]) => ({ sec, text: text.slice(0, 220) }));
 
-    if (entries.length <= 110) return entries;
-    const step = Math.ceil(entries.length / 110);
-    return entries.filter((_, i) => i % step === 0);
+    let entries = allEntries;
+    if (allEntries.length > 130) {
+      const topPeaks = Array.isArray(meta?.heatmap)
+        ? [...meta.heatmap]
+            .filter((h) => typeof h?.start_time === "number" && typeof h?.value === "number")
+            .sort((a, b) => b.value - a.value)
+            .slice(0, 8)
+            .map((h) => h.start_time)
+        : [];
+      const selected = new Map();
+      for (const e of allEntries) {
+        if (topPeaks.some((p) => Math.abs(e.sec - p) <= 60)) {
+          selected.set(e.sec, e);
+        }
+      }
+      const step = Math.max(1, Math.ceil(allEntries.length / 130));
+      for (let i = 0; i < allEntries.length && selected.size < 130; i += step) {
+        selected.set(allEntries[i].sec, allEntries[i]);
+      }
+      entries = Array.from(selected.values())
+        .sort((a, b) => a.sec - b.sec)
+        .slice(0, 130);
+    }
+
+    return {
+      entries,
+      cues,
+      lang: detectedLang,
+      isEnglish: EN_SUB_RE.test(detectedLang),
+    };
   } catch {
-    return [];
+    return { entries: [], cues: [], lang: chosen.lang || "", isEnglish: Boolean(chosen.isEnglish) };
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
+async function translateSliceCuesToEnglish(cues = [], sourceLang = "", movieTitle = "", sceneSummary = "") {
+  if (!Array.isArray(cues) || cues.length === 0) return cues;
+  if (EN_SUB_RE.test(String(sourceLang || ""))) return cues;
+
+  const trimmedCues = cues.slice(0, 28);
+  const numbered = trimmedCues.map((c, idx) => `${idx}: ${c.text}`).join("\n");
+  const systemPrompt = `You are a cinematic movie subtitle translator.
+Translate each numbered line from language "${sourceLang || "foreign"}" into natural, punchy, viewer-friendly English subtitles for a vertical movie Short.
+Rules:
+- Keep every single line concise, idiomatic, and emotional (matching the original speaker tone).
+- Preserve the EXACT number of lines (${trimmedCues.length}) in the exact order.
+- Return strict JSON ONLY (no markdown fences): { "lines": ["translated line 0", "translated line 1", ...] }`;
+  const userPrompt = `Movie: ${movieTitle || "Film"}
+${sceneSummary ? `Scene Context: ${sceneSummary}\n` : ""}Lines to translate:
+${numbered}`;
+
+  const mapTranslated = (arr) => {
+    if (!Array.isArray(arr) || arr.length === 0) return null;
+    return trimmedCues.map((c, idx) => ({
+      ...c,
+      text: String(arr[idx] || c.text).trim() || c.text,
+    }));
+  };
+
+  try {
+    const llm = await generateFreeLlmJson({ systemPrompt, userPrompt });
+    const mapped = mapTranslated(llm?.data?.lines);
+    if (mapped) return mapped;
+  } catch {
+    // fallback to direct Gemini below
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (apiKey) {
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const models = await getGeminiTextModels(apiKey);
+      for (const model of models) {
+        try {
+          const res = await ai.models.generateContent({
+            model,
+            contents: `${systemPrompt}\n\n${userPrompt}`,
+          });
+          const raw = (res.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+          const parsed = JSON.parse(raw);
+          const mapped = mapTranslated(parsed?.lines);
+          if (mapped) return mapped;
+        } catch {
+          // try next model
+        }
+      }
+    } catch {
+      // return original cues below
+    }
+  }
+  return trimmedCues;
+}
+
 async function pickInnovativeYouTubeSlicesWithAI(
   meta,
-  timelineEntries,
+  timelineInput,
   preferredTopic = "",
   desiredCount = 3
 ) {
+  const timelineEntries = Array.isArray(timelineInput)
+    ? timelineInput
+    : Array.isArray(timelineInput?.entries)
+      ? timelineInput.entries
+      : [];
+  const subtitleLang = Array.isArray(timelineInput) ? "en" : String(timelineInput?.lang || "unknown");
   const duration = Number(meta?.duration || 0);
   const count = Math.max(1, Math.min(8, Math.round(Number(desiredCount) || 3)));
   const heuristic = pickSmartYouTubeSlices(meta, count);
@@ -881,23 +1144,25 @@ async function pickInnovativeYouTubeSlicesWithAI(
 
   const systemPrompt = isMovieMode
     ? `You are an expert Movie & Long-Form YouTube Shorts Director.
-Select ${count} gripping, high-retention 40-52 second scenes spread across this movie/film/long video so viewers get hooked and tap to watch the full video on the original creator's channel.
+Watch this entire movie from behind the scenes via its timestamped subtitles (in ANY language — Hindi, English, Spanish, French, Arabic, Korean, etc.) and Viewer Most-Replayed Heatmap peaks.
+Select ${count} gripping, high-retention 40-52 second scenes so viewers get hooked and tap to watch the full video on the original creator's channel.
 Rules:
-- Pick ${count} distinct, non-overlapping scenes spanning from early-story through rising climax (avoid opening logos/credits and avoid spoiling the final 7% ending!).
-- Prioritize dramatic confrontations, shocking reveals, hilarious comedy exchanges, plot twists, or emotional cliffhangers where dialogue is clear.
+- Read and understand the subtitles even if they are not in English, and combine them with the Most-Replayed Heatmap peaks (where real audiences focus most).
+- Pick ${count} distinct, non-overlapping scenes spanning dramatic confrontations, emotional twists, badass dialogues, or comedic clashes (skip channel subscribe promos, opening logos/credits, pure filler songs, and avoid spoiling the final 7% ending!).
 - Each slice MUST have endSec - startSec between 38 and 52 seconds.
-- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy hook reason"}] }`
+- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy English hook reason", "sceneSummary": "1 concise English sentence describing what happens in this scene"}] }`
     : `You are an innovative viral YouTube Shorts producer.
-Pick the ${count} FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts.
+Pick the ${count} FUNNIEST, WILDEST, OR MOST INTERESTING 40-52 second moments to clip into Shorts (read subtitles in any language + viewer heatmap).
 Rules:
 - Pick up to ${count} non-overlapping moments ranked best-first anywhere in the timeline.
 - Each slice MUST have endSec - startSec between 38 and 52 seconds.
 - Avoid boring intros, sponsor reads, or dead air. Prioritize comedy, chaos, wild reactions, punchlines, or gripping storytelling.
-- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy reason"}] }`;
+- Return strict JSON ONLY (no markdown fences): { "slices": [{"startSec": number, "endSec": number, "reason": "short punchy English reason", "sceneSummary": "1 concise English sentence describing the moment"}] }`;
 
   const userPrompt = `Video Title: ${meta.title || ""}
 Creator / Channel: ${meta.channel || meta.uploader || ""}
 Total Duration: ${Math.round(duration)}s (${formatSecClock(duration)})
+Subtitle Language: ${subtitleLang}
 Viewer Most-Replayed Peaks: ${peaksText}
 Chapters: ${chaptersText}${topicHintLine}
 
@@ -931,6 +1196,7 @@ ${transcriptText}`;
         startSec: s,
         endSec: e,
         reason: String(item.reason || (isMovieMode ? "Gripping movie scene" : "AI funny/interesting peak")).slice(0, 80),
+        sceneSummary: String(item.sceneSummary || item.reason || "").trim().slice(0, 200),
         heatmapScore: nearbyHeatmap || 0.72,
         peakSec: Math.round((s + e) / 2),
       });
@@ -1078,8 +1344,8 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
 
     const timeline =
       duration > 72
-        ? await fetchYouTubeTranscriptTimeline(cleanUrl)
-        : [];
+        ? await fetchYouTubeTranscriptTimeline(cleanUrl, meta)
+        : { entries: [], cues: [], lang: "", isEnglish: false };
     let slices = await pickInnovativeYouTubeSlicesWithAI(
       meta,
       timeline,
@@ -1089,11 +1355,30 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
     if (slices.length > 1 && rec.isMovieOrLongForm) {
       slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
     }
+    const maxTranslated = Math.min(slices.length, effectiveCount + 1);
+    const enrichedSlices = await Promise.all(
+      slices.map(async (sl, idx) => {
+        if (!timeline.cues?.length || sl.startSec == null || sl.endSec == null) {
+          return { ...sl, cues: [] };
+        }
+        const rawCues = extractSliceSubtitleCues(timeline.cues, sl.startSec, sl.endSec);
+        const finalCues =
+          idx < maxTranslated && !timeline.isEnglish && rawCues.length > 0
+            ? await translateSliceCuesToEnglish(
+                rawCues,
+                timeline.lang,
+                meta.title || "",
+                sl.sceneSummary || sl.reason || ""
+              )
+            : rawCues;
+        return { ...sl, cues: finalCues };
+      })
+    );
     const canonicalUrl = videoId
       ? `https://www.youtube.com/watch?v=${videoId}`
       : cleanUrl;
 
-    return slices.map((sl, idx) => ({
+    return enrichedSlices.map((sl, idx) => ({
       clipId: `youtube:${videoId || Date.now()}:slice${idx}_${sl.startSec ?? 0}`,
       sourceType: "url",
       sourceUrl: canonicalUrl,
@@ -1113,7 +1398,7 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       sourceChannelUrl: channelUrl,
       partNumber: idx + 1,
       requestedParts: effectiveCount,
-      totalParts: Math.min(effectiveCount, slices.length),
+      totalParts: Math.min(effectiveCount, enrichedSlices.length),
       isMovieOrLongForm: rec.isMovieOrLongForm,
       viewCount: meta.view_count || 0,
       durationSec:
@@ -1127,6 +1412,9 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       templateHint: "split",
       isCustomYouTubeUrl: true,
       sliceReason: sl.reason,
+      sceneSummary: sl.sceneSummary || "",
+      subtitleLang: timeline.lang || "",
+      sliceSubtitleCues: Array.isArray(sl.cues) ? sl.cues : [],
       heatmapScore: sl.heatmapScore ?? 0.65,
       heatmapPeakSec: sl.peakSec ?? sl.startSec ?? null,
       videoDescription: String(meta.description || "").slice(0, 400),

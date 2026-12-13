@@ -63,6 +63,7 @@ import {
   findClipCandidates,
   matchesTargetStreamer,
   parseTargetStreamers,
+  resolveSliceTranscript,
 } from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
 import { filterStrictlyMatchingBroll, isSameStreamer } from "./authenticity.mjs";
@@ -225,7 +226,9 @@ async function verifyAudibleCandidate(candidate, tempRoot, tag, onSkip = null) {
     );
     const mediaInfo = await probeMedia(compatPath);
     const durationSec = Math.max(4, mediaInfo.durationSec || 12);
-    const transcript = await transcribeClip(compatPath, workDir);
+    const transcript = await resolveSliceTranscript(candidate, durationSec, () =>
+      transcribeClip(compatPath, workDir)
+    );
 
     if (!isDemo) {
       const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);

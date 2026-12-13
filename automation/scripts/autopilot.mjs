@@ -34,6 +34,7 @@ import {
   findClipCandidates,
   matchesTargetStreamer,
   parseTargetStreamers,
+  resolveSliceTranscript,
 } from "./scout.mjs";
 import { findNewsCandidates } from "./news.mjs";
 import {
@@ -369,12 +370,14 @@ async function prepareAudibleClip(candidate, workDir, tag = "clip", options = {}
       path.join(clipWorkDir, "compat-clip.mp4")
     );
 
-    console.log("[AUTOPILOT] Running local Whisper transcription + audio peak detection...");
-    const transcript = await transcribeClip(compatPath, clipWorkDir);
-    console.log(`[AUTOPILOT] Whisper detected ${transcript.words.length} spoken words.`);
-
     const mediaInfo = await probeMedia(compatPath);
     const durationSec = Math.max(4, mediaInfo.durationSec || 10);
+
+    console.log("[AUTOPILOT] Preparing dialogue transcript + audio peak detection...");
+    const transcript = await resolveSliceTranscript(candidate, durationSec, () =>
+      transcribeClip(compatPath, clipWorkDir)
+    );
+    console.log(`[AUTOPILOT] Transcript ready: ${transcript.words.length} spoken words.`);
 
     if (!isDemo && !skipInterestFilter) {
       const fillerCheck = detectMusicOrFiller(candidate, transcript, durationSec);

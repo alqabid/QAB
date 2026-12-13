@@ -697,7 +697,7 @@ Streamer: ${candidate.streamerName} (${candidate.streamerHandle})
 Platform: ${candidate.platform}
 Game / Category: ${gameName || "Just Chatting / IRL"}
 Original title: ${candidate.title}
-Mean Audio Level: ${audioStats?.meanVolumeDb ?? -18} dB
+Mean Audio Level: ${audioStats?.meanVolumeDb ?? -18} dB${candidate.sceneSummary ? `\nScene Context (from full-movie subtitle & audience-focus analysis): ${candidate.sceneSummary}` : ""}
 Transcript: ${fullTranscript || "(no dialogue detected)"}`;
 
     const rawText = await callGeminiText(ai, prompt);
