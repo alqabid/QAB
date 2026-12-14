@@ -43,6 +43,23 @@ function cleanGitWorkspaceState() {
   }
   runGit(["rebase", "--abort"]);
   runGit(["merge", "--abort"]);
+  runGit(["cherry-pick", "--abort"]);
+}
+
+export function resetBranchToOriginMain(gitRunner = runGit) {
+  const fetched = gitRunner(["fetch", "origin", "main"]);
+  if (!fetched.ok) {
+    return { ok: false, stderr: fetched.stderr || "git fetch failed" };
+  }
+  gitRunner(["reset", "--hard", "HEAD"]);
+  const checkout = gitRunner(["checkout", "-f", "-B", "main", "origin/main"]);
+  if (!checkout.ok) {
+    return {
+      ok: false,
+      stderr: checkout.stderr || "git checkout -f -B main origin/main failed",
+    };
+  }
+  return { ok: true, stderr: "" };
 }
 
 function normalizeCsvProjectId(line) {
@@ -433,14 +450,10 @@ async function syncStateMain() {
   let lastErr = "";
   for (let attempt = 1; attempt <= 8; attempt++) {
     cleanGitWorkspaceState();
-    const fetched = runGit(["fetch", "origin", "main"]);
-    if (!fetched.ok) {
-      lastErr = fetched.stderr || "git fetch failed";
+    const reset = resetBranchToOriginMain(runGit);
+    if (!reset.ok) {
+      lastErr = reset.stderr;
     } else {
-      const checkout = runGit(["checkout", "-B", "main", "origin/main"]);
-      if (!checkout.ok) {
-        lastErr = checkout.stderr || "git checkout -B main origin/main failed";
-      } else {
         const remoteProposals = safeJsonParse(readWorkspaceFile("_queue/proposals.json"), []);
         const baseProposals = safeJsonParse(baseSnap["_queue/proposals.json"], []);
         const localProposals = safeJsonParse(localSnap["_queue/proposals.json"], []);
@@ -494,29 +507,35 @@ async function syncStateMain() {
           `${JSON.stringify(mergePerformanceInsights(localInsights, remoteInsights), null, 2)}\n`
         );
 
-        runGit(["add", ...TRACKED_FILES]);
-        const diff = runGit(["diff", "--cached", "--quiet"]);
-        if (diff.ok) {
-          console.log("No ops or proposal state changes to commit after merge.");
-          return;
-        }
-
-        const commit = runGit([
-          "commit",
-          "-m",
-          "chore(autopilot): sync proposals, processed clips, and calendar [skip ci]",
-        ]);
-        if (!commit.ok) {
-          lastErr = commit.stderr || "git commit failed";
+        const existingFiles = TRACKED_FILES.filter((relPath) =>
+          fs.existsSync(path.join(WORKSPACE_ROOT, relPath))
+        );
+        const add = existingFiles.length > 0 ? runGit(["add", ...existingFiles]) : { ok: true };
+        if (!add.ok) {
+          lastErr = add.stderr || "git add failed";
         } else {
-          const push = runGit(["push", "origin", "main"]);
-          if (push.ok) {
-            console.log(`[SYNC] Pushed merged state cleanly on attempt ${attempt}.`);
+          const diff = runGit(["diff", "--cached", "--quiet"]);
+          if (diff.ok) {
+            console.log("No ops or proposal state changes to commit after merge.");
             return;
           }
-          lastErr = push.stderr || "git push failed";
+
+          const commit = runGit([
+            "commit",
+            "-m",
+            "chore(autopilot): sync proposals, processed clips, and calendar [skip ci]",
+          ]);
+          if (!commit.ok) {
+            lastErr = commit.stderr || "git commit failed";
+          } else {
+            const push = runGit(["push", "origin", "main"]);
+            if (push.ok) {
+              console.log(`[SYNC] Pushed merged state cleanly on attempt ${attempt}.`);
+              return;
+            }
+            lastErr = push.stderr || "git push failed";
+          }
         }
-      }
     }
 
     if (attempt < 8) {

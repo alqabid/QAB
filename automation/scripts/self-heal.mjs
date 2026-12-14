@@ -141,6 +141,7 @@ function cleanGitLocksAndRebase() {
   }
   runGit(["rebase", "--abort"]);
   runGit(["merge", "--abort"]);
+  runGit(["cherry-pick", "--abort"]);
 }
 
 function conflictFreeCommitAndPush(fileList, commitMsg, { throwOnFail = false } = {}) {
@@ -154,45 +155,72 @@ function conflictFreeCommitAndPush(fileList, commitMsg, { throwOnFail = false } 
   }
   if (snap.size === 0) return { pushed: false, sha: "" };
 
+  const otherDirtySnap = new Map();
+  const dirtyList = runGit(["diff", "--name-only"]);
+  if (dirtyList.ok && dirtyList.stdout) {
+    for (const rel of dirtyList.stdout.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)) {
+      if (snap.has(rel)) continue;
+      const abs = path.join(WORKSPACE_ROOT, rel);
+      if (fs.existsSync(abs)) {
+        otherDirtySnap.set(rel, fs.readFileSync(abs, "utf8"));
+      }
+    }
+  }
+
   runGit(["config", "user.name", "qab-autopilot-bot"]);
   runGit(["config", "user.email", "qab-autopilot-bot@users.noreply.github.com"]);
 
   let lastErr = "";
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    cleanGitLocksAndRebase();
-    const fetched = runGit(["fetch", "origin", "main"]);
-    if (!fetched.ok) {
-      lastErr = fetched.stderr || "git fetch failed";
-    } else {
-      const checkedOut = runGit(["checkout", "-B", "main", "origin/main"]);
-      if (!checkedOut.ok) {
-        lastErr = checkedOut.stderr || "git checkout -B main origin/main failed";
+  try {
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      cleanGitLocksAndRebase();
+      const fetched = runGit(["fetch", "origin", "main"]);
+      if (!fetched.ok) {
+        lastErr = fetched.stderr || "git fetch failed";
       } else {
-        for (const [rel, content] of snap.entries()) {
-          const abs = path.join(WORKSPACE_ROOT, rel);
-          fs.mkdirSync(path.dirname(abs), { recursive: true });
-          fs.writeFileSync(abs, content, "utf8");
-        }
-        runGit(["add", ...snap.keys()]);
-        const diff = runGit(["diff", "--cached", "--quiet"]);
-        if (diff.ok) {
-          return { pushed: false, sha: "" };
-        }
-        const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
-        if (!commit.ok) {
-          lastErr = commit.stderr || "git commit failed";
+        runGit(["reset", "--hard", "HEAD"]);
+        const checkedOut = runGit(["checkout", "-f", "-B", "main", "origin/main"]);
+        if (!checkedOut.ok) {
+          lastErr = checkedOut.stderr || "git checkout -f -B main origin/main failed";
         } else {
-          const push = runGit(["push", "origin", "main"]);
-          if (push.ok) {
-            const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
-            return { pushed: true, sha };
+          for (const [rel, content] of snap.entries()) {
+            const abs = path.join(WORKSPACE_ROOT, rel);
+            fs.mkdirSync(path.dirname(abs), { recursive: true });
+            fs.writeFileSync(abs, content, "utf8");
           }
-          lastErr = push.stderr || "git push failed";
+          const add = runGit(["add", ...snap.keys()]);
+          if (!add.ok) {
+            lastErr = add.stderr || "git add failed";
+          } else {
+            const diff = runGit(["diff", "--cached", "--quiet"]);
+            if (diff.ok) {
+              return { pushed: false, sha: "" };
+            }
+            const commit = runGit(["commit", "-m", `${commitMsg} [skip ci]`]);
+            if (!commit.ok) {
+              lastErr = commit.stderr || "git commit failed";
+            } else {
+              const push = runGit(["push", "origin", "main"]);
+              if (push.ok) {
+                const sha = runGit(["rev-parse", "--short", "HEAD"]).stdout;
+                return { pushed: true, sha };
+              }
+              lastErr = push.stderr || "git push failed";
+            }
+          }
         }
       }
+      if (attempt < 5) {
+        sleepSyncMs(900 * attempt);
+      }
     }
-    if (attempt < 5) {
-      sleepSyncMs(900 * attempt);
+  } finally {
+    for (const [rel, content] of otherDirtySnap.entries()) {
+      const abs = path.join(WORKSPACE_ROOT, rel);
+      try {
+        fs.mkdirSync(path.dirname(abs), { recursive: true });
+        fs.writeFileSync(abs, content, "utf8");
+      } catch {}
     }
   }
 

@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -15,7 +17,7 @@ import {
 import * as apiNews from "../../docs/api/news.js";
 import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
 import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
-import { mergeDocumentaries, mergeNewsDb } from "../scripts/sync-state.mjs";
+import { mergeDocumentaries, mergeNewsDb, resetBranchToOriginMain } from "../scripts/sync-state.mjs";
 import {
   buildEngagementComment,
   formatGoogleApiError,
@@ -1111,4 +1113,63 @@ test("Speech normalizer distinguishes dates from quantities, strips research noi
     deduped[1].beats[0].narration,
     "Later he won five NBA championships with the Lakers."
   );
+});
+
+test("sync-state resetBranchToOriginMain and self-heal overwrite dirty local ops files cleanly instead of aborting checkout", () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "qab-sync-test-"));
+  const runIn = (cwd, args) => {
+    const r = spawnSync("git", args, { cwd, encoding: "utf8", windowsHide: true });
+    return { ok: r.status === 0, stdout: (r.stdout || "").trim(), stderr: (r.stderr || "").trim() };
+  };
+  try {
+    const bareDir = path.join(tmpRoot, "remote.git");
+    const seedDir = path.join(tmpRoot, "seed");
+    const localDir = path.join(tmpRoot, "local");
+    const otherDir = path.join(tmpRoot, "other");
+    fs.mkdirSync(bareDir);
+
+    assert.equal(runIn(bareDir, ["init", "--bare", "-b", "main"]).ok, true);
+    assert.equal(runIn(tmpRoot, ["clone", bareDir, seedDir]).ok, true);
+    runIn(seedDir, ["config", "user.name", "test-bot"]);
+    runIn(seedDir, ["config", "user.email", "test@example.com"]);
+    runIn(seedDir, ["checkout", "-b", "main"]);
+    fs.mkdirSync(path.join(seedDir, "_ops"), { recursive: true });
+    fs.mkdirSync(path.join(seedDir, "_queue"), { recursive: true });
+    fs.writeFileSync(path.join(seedDir, "_ops", "engine-status.json"), '{"state":"healthy"}\n');
+    fs.writeFileSync(path.join(seedDir, "_queue", "news.json"), '{"stories":[]}\n');
+    assert.equal(runIn(seedDir, ["add", "."]).ok, true);
+    assert.equal(runIn(seedDir, ["commit", "-m", "init"]).ok, true);
+    assert.equal(runIn(seedDir, ["push", "-u", "origin", "main"]).ok, true);
+
+    assert.equal(runIn(tmpRoot, ["clone", "-b", "main", bareDir, localDir]).ok, true);
+    assert.equal(runIn(tmpRoot, ["clone", "-b", "main", bareDir, otherDir]).ok, true);
+    runIn(otherDir, ["config", "user.name", "other-bot"]);
+    runIn(otherDir, ["config", "user.email", "other@example.com"]);
+    fs.writeFileSync(path.join(otherDir, "_ops", "engine-status.json"), '{"state":"remote_update"}\n');
+    fs.writeFileSync(path.join(otherDir, "_queue", "news.json"), '{"stories":[{"id":"remote1"}]}\n');
+    assert.equal(runIn(otherDir, ["add", "."]).ok, true);
+    assert.equal(runIn(otherDir, ["commit", "-m", "remote advance"]).ok, true);
+    assert.equal(runIn(otherDir, ["push", "origin", "main"]).ok, true);
+
+    // Dirty local ops/queue files on outdated local HEAD (exact CI failure scenario)
+    fs.writeFileSync(path.join(localDir, "_ops", "engine-status.json"), '{"state":"local_dirty"}\n');
+    fs.writeFileSync(path.join(localDir, "_queue", "news.json"), '{"stories":[{"id":"local1"}]}\n');
+    runIn(localDir, ["fetch", "origin", "main"]);
+    const rawCheckout = runIn(localDir, ["checkout", "-B", "main", "origin/main"]);
+    assert.equal(rawCheckout.ok, false, "Reproduce CI bug: bare checkout -B fails on dirty tracked files");
+    assert.match(rawCheckout.stderr, /overwritten by checkout/i);
+
+    const fixedCheckout = resetBranchToOriginMain((args) => runIn(localDir, args));
+    assert.equal(fixedCheckout.ok, true, `resetBranchToOriginMain should succeed: ${fixedCheckout.stderr}`);
+    assert.equal(
+      fs.readFileSync(path.join(localDir, "_ops", "engine-status.json"), "utf8").replace(/\r\n/g, "\n"),
+      '{"state":"remote_update"}\n'
+    );
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+
+  const selfHealSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "self-heal.mjs"), "utf8");
+  assert.match(selfHealSrc, /runGit\(\["checkout", "-f", "-B", "main", "origin\/main"\]\)/);
+  assert.match(selfHealSrc, /runGit\(\["reset", "--hard", "HEAD"\]\)/);
 });
