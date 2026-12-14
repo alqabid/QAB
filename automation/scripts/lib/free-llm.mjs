@@ -3,34 +3,51 @@ import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { getGeminiTextModels } from "./gemini.mjs";
 
-function stripJsonFences(text) {
-  return String(text || "")
+export function parseRobustLlmJson(text) {
+  let cleaned = String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/gi, "")
     .trim()
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
+  if (!cleaned) return null;
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    throw new SyntaxError("Invalid JSON response from LLM");
+  }
 }
 
 async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userPrompt, timeoutMs = 20_000, tag = "LLM" }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const payload = {
+      model,
+      temperature: 0.7,
+      max_tokens: 2048,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    };
+    if (/api\.groq\.com/i.test(url)) {
+      payload.response_format = { type: "json_object" };
+    }
     const res = await fetch(url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        model,
-        temperature: 0.7,
-        max_tokens: 2048,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      }),
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
     if (!res.ok) {
@@ -41,7 +58,7 @@ async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userProm
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
     if (!content) return null;
-    return JSON.parse(stripJsonFences(content));
+    return parseRobustLlmJson(content);
   } catch (err) {
     console.warn(`[${tag}] ${model} failed: ${err?.name === "AbortError" ? `timeout (${timeoutMs}ms)` : err?.message || "error"}`);
     return null;
@@ -78,7 +95,7 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
             model,
             contents: [{ text: `${systemPrompt}\n\n${userPrompt}` }],
           });
-          const parsed = JSON.parse(stripJsonFences(res.text || ""));
+          const parsed = parseRobustLlmJson(res.text || "");
           if (parsed) return { data: parsed, provider: `gemini:${model}` };
         } catch (err) {
           console.warn(`[LLM:Gemini] ${model} failed: ${err?.message || "error"}`);
@@ -171,7 +188,7 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
       if (res.ok) {
         const data = await res.json();
         const text = data?.content?.[0]?.text || "";
-        const parsed = JSON.parse(stripJsonFences(text));
+        const parsed = parseRobustLlmJson(text);
         if (parsed) return { data: parsed, provider: "anthropic:claude-3.5-sonnet" };
       }
     } catch {
@@ -227,7 +244,7 @@ async function callOpenAiVision({
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
     if (!content) return null;
-    return JSON.parse(stripJsonFences(content));
+    return parseRobustLlmJson(content);
   } catch (err) {
     console.warn(`[${tag}] ${model} failed: ${err?.name === "AbortError" ? `timeout (${timeoutMs}ms)` : err?.message || "error"}`);
     return null;
@@ -306,7 +323,7 @@ export async function generateFreeVisionJson({
       for (const model of models.slice(0, 2)) {
         try {
           const res = await ai.models.generateContent({ model, contents: [{ parts }] });
-          const parsed = JSON.parse(stripJsonFences(res.text || ""));
+          const parsed = parseRobustLlmJson(res.text || "");
           if (parsed) return { data: parsed, provider: `gemini:${model}` };
         } catch (err) {
           console.warn(`[VISION:Gemini] ${model} failed: ${err?.message || "error"}`);

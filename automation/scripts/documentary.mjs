@@ -13,6 +13,7 @@ import {
 } from "./lib/env.mjs";
 import {
   buildDemoDocumentaryResearch,
+  extractEntityQueryFromTitle,
   formatYouTubeDocumentaryDescription,
   researchDocumentaryTopic,
 } from "./lib/doc-researcher.mjs";
@@ -429,39 +430,96 @@ function buildDemoBlueprint(research) {
   };
 }
 
-async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone, thumbMood, research }) {
+export async function analyzeDocumentaryTitle(
+  topic,
+  { subjectType = "auto", durationMinutes = 5, tone = "investigative" } = {}
+) {
+  const clean = String(topic || "").trim();
+  const heuristicEntity = extractEntityQueryFromTitle(clean) || clean;
+  const fallback = {
+    coreSubject: heuristicEntity,
+    subjectType: subjectType === "person" || subjectType === "topic" ? subjectType : "topic",
+    centralQuestion: clean,
+    wikiQueries: [heuristicEntity],
+    webQueries: [clean],
+    chapterOutline: [],
+    provider: "heuristic",
+  };
+  if (!clean) return fallback;
+
+  const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
+  const systemPrompt = `You are a documentary research director.
+Given ONLY a documentary title, extract the exact subject and focus angle BEFORE searching Wikipedia or the web.
+RULES:
+- Strip question/framing wrappers ("What happened to", "Why did", "Where is", "How", "The dark side of") so "WHAT HAPPENED TO KOBE BRYANT?" maps to "Kobe Bryant", NEVER an unrelated album/song sharing those words.
+- Every search query and chapter title must focus strictly on answering the exact title.
+Return STRICT JSON ONLY:
+{
+  "coreSubject": "Exact canonical entity name",
+  "subjectType": "person" | "topic",
+  "centralQuestion": "1 sentence defining the exact documentary focus",
+  "wikiQueries": ["Primary Wikipedia article title", "Optional 2nd specific Wikipedia article for the event/angle"],
+  "webQueries": ["Focused web search query", "2nd focused search query"],
+  "chapterOutline": ["${chapterCount} short chapter titles in story order"]
+}`;
+  const userPrompt = `DOCUMENTARY TITLE: ${clean}\nTYPE: ${subjectType} | TONE: ${tone} | CHAPTERS: ${chapterCount}`;
+  const res = await generateFreeLlmJson({ systemPrompt, userPrompt }).catch(() => null);
+  const d = res?.data;
+  if (!d || typeof d.coreSubject !== "string" || !d.coreSubject.trim()) return fallback;
+  return {
+    coreSubject: String(d.coreSubject || heuristicEntity).trim(),
+    subjectType:
+      subjectType !== "auto" && (subjectType === "person" || subjectType === "topic")
+        ? subjectType
+        : d.subjectType === "person" || d.subjectType === "topic"
+          ? d.subjectType
+          : "topic",
+    centralQuestion: String(d.centralQuestion || clean).trim(),
+    wikiQueries: Array.isArray(d.wikiQueries) ? d.wikiQueries.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 2) : [heuristicEntity],
+    webQueries: Array.isArray(d.webQueries) ? d.webQueries.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 2) : [clean],
+    chapterOutline: Array.isArray(d.chapterOutline) ? d.chapterOutline.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 6) : [],
+    provider: res.provider || "llm",
+  };
+}
+
+async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone, thumbMood, research, titlePlan = null }) {
+  const activePlan = titlePlan || research?.titleBreakdown || null;
   const pkg = craftSmartDocumentaryPackaging({
     topic,
-    canonicalTitle: research.canonicalTitle,
+    canonicalTitle: activePlan?.coreSubject || research.canonicalTitle,
     subjectType,
     research,
     tone,
   });
   const lockedTitle = isExplicitDocumentaryTitle(topic) ? formatUserDocumentaryTitle(topic) : "";
+  const focusTitle = lockedTitle || topic;
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const totalTargetWords = durationMinutes * 145;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
 
   const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and director.
 Write a gripping, natural, zero-cliche ${durationMinutes}-minute YouTube documentary script grounded strictly in the dossier.
-CRITICAL TITLE RULES:
+CRITICAL TITLE & FOCUS RULES:
+- EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${activePlan?.centralQuestion || focusTitle}). Never drift into an unrelated album, song, or generic filler.
 ${
   lockedTitle
     ? `- The creator explicitly supplied this exact documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting or adding clichés.`
     : `- NEVER write lazy titles like "The Untold Story of...", "The Story of...", or duplicate words like "The Untold Story of History of Bitcoin".
 - Frame the title naturally around WHY the subject matters, how it started, or the turning point (e.g. "How Bitcoin Rewrote Money", "Inside the Creation of ${pkg.coreSubject}").`
 }
-- Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") for a clean cinema thumbnail.
+- Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "kobe", "musk") for a clean cinema thumbnail.
 - Use cinematic visual layouts: "narrative-flow" (kinetic word-by-word typography over real footage), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (single bold number/word over footage), "black-breath" (short 4-8 word dramatic pause on black), "timeline-arc".
 Return STRICT JSON ONLY.`;
 
-  const userPrompt = `USER TOPIC: ${topic}
-CORE SUBJECT: ${pkg.coreSubject} (${subjectType})
+  const userPrompt = `EXACT DOCUMENTARY TITLE TO FOCUS ON: ${focusTitle}
+CORE SUBJECT: ${activePlan?.coreSubject || pkg.coreSubject} (${subjectType})
+CENTRAL QUESTION / ANGLE: ${activePlan?.centralQuestion || focusTitle}
+SUGGESTED CHAPTER ARC FOR THIS TITLE: ${JSON.stringify(activePlan?.chapterOutline || [])}
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS: ${JSON.stringify(research.verifiedSocials)}
-RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 8))}
+RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 10))}
 BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title })))}
-EXTRACT: ${(research.extract || "").slice(0, 8000)}
+EXTRACT: ${(research.extract || "").slice(0, 9000)}
 
 TONE: ${tone} | THUMB STYLE: ${thumbMood}
 TARGET: ${chapterCount} chapters (~${totalTargetWords} spoken words total, <= ${durationMinutes} min).
@@ -517,18 +575,35 @@ Return JSON:
   const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 50);
+    .filter((s) => s.length > 50 && !/^===/.test(s));
   const webParagraphs = [
     ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
     ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
   ].filter((s) => s.length > 35);
-  const paragraphs = [...rawParagraphs, ...webParagraphs];
+  const angleKeywords = `${topic} ${activePlan?.centralQuestion || ""} ${(activePlan?.webQueries || []).join(" ")}`
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 4);
+  const allParagraphs = [...webParagraphs, ...rawParagraphs];
+  const scoredParagraphs = allParagraphs
+    .map((p, idx) => {
+      const low = p.toLowerCase();
+      let score = 0;
+      for (const kw of angleKeywords) {
+        if (low.includes(kw)) score += 2;
+      }
+      return { p, score, idx };
+    })
+    .sort((a, b) => b.score - a.score || a.idx - b.idx)
+    .map((x) => x.p);
+  const paragraphs = scoredParagraphs.length ? scoredParagraphs : allParagraphs;
 
+  const outline = Array.isArray(activePlan?.chapterOutline) ? activePlan.chapterOutline : [];
   const chapters = [];
   for (let i = 0; i < chapterCount; i++) {
     const p1 = paragraphs[i * 2] || research.summary || `${pkg.coreSubject} reshaped its entire field.`;
     const p2 = paragraphs[i * 2 + 1] || research.news?.[i]?.title || p1;
-    const rawSec = research.sections?.[i] || (i === 0 ? "The Beginning" : `Turning Point ${i + 1}`);
+    const rawSec = outline[i] || research.sections?.[i] || (i === 0 ? "The Beginning" : `Turning Point ${i + 1}`);
     chapters.push({
       id: `ch-${i + 1}`,
       number: i + 1,
@@ -799,7 +874,16 @@ export async function produceDocumentary(opts = {}) {
 
   console.log(`\n[DOC] === Starting Documentary Engine | project=${projectId} | demo=${opts.demo} ===`);
 
-  // 1. Research + Dossier
+  // 1. AI Title Breakdown + Research + Dossier
+  let titlePlan = queuedDoc?.research?.titleBreakdown || null;
+  if (!opts.demo && !queuedDoc?.research?.bibliography?.length && !titlePlan) {
+    titlePlan = await analyzeDocumentaryTitle(topic, {
+      subjectType: opts.subjectType,
+      durationMinutes: opts.durationMinutes,
+      tone: opts.tone,
+    });
+  }
+
   const research = opts.demo
     ? buildDemoDocumentaryResearch()
     : queuedDoc?.research?.bibliography?.length
@@ -809,7 +893,10 @@ export async function produceDocumentary(opts = {}) {
           subjectType: queuedDoc.subjectType || "topic",
           ...queuedDoc.research,
         }
-      : await researchDocumentaryTopic(topic, { subjectType: opts.subjectType });
+      : await researchDocumentaryTopic(topic, {
+          subjectType: opts.subjectType === "auto" ? (titlePlan?.subjectType || "auto") : opts.subjectType,
+          titlePlan,
+        });
 
   // 2. Plan / Blueprint
   const blueprint = opts.demo
@@ -823,6 +910,7 @@ export async function produceDocumentary(opts = {}) {
           tone: opts.tone,
           thumbMood: opts.thumbMood,
           research,
+          titlePlan: titlePlan || research.titleBreakdown || null,
         });
 
   const doc = {

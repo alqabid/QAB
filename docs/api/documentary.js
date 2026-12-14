@@ -1,54 +1,116 @@
 import crypto from "node:crypto";
 import { jsonResponse, verifySessionRequest } from "./_session.js";
 import {
+  extractEntityQueryFromTitle,
   formatYouTubeDocumentaryDescription,
   researchDocumentaryTopic,
   searchDocumentaryCandidates,
 } from "./_doc-researcher.js";
 
-function stripJsonFences(text) {
-  return String(text || "")
+function parseRobustLlmJson(text) {
+  let cleaned = String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/gi, "")
     .trim()
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
+  if (!cleaned) return null;
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    return null;
+  }
 }
 
-async function callOpenAiJson({ url, apiKey, model, systemPrompt, userPrompt, timeoutMs = 24_000 }) {
+async function callOpenAiJson({
+  url,
+  apiKey,
+  model,
+  systemPrompt,
+  userPrompt,
+  timeoutMs = 14_000,
+  maxTokens = 2800,
+  jsonObject = false,
+  tag = "LLM",
+}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const payload = {
+      model,
+      temperature: 0.55,
+      max_tokens: maxTokens,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    };
+    if (jsonObject) {
+      payload.response_format = { type: "json_object" };
+    }
+    const headers = { "Content-Type": "application/json" };
+    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+
     const res = await fetch(url, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.6,
-        max_tokens: 3400,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      }),
+      headers,
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const errTxt = await res.text().catch(() => "");
+      console.warn(`[DOC:${tag}] ${model} HTTP ${res.status}: ${errTxt.slice(0, 120)}`);
+      return null;
+    }
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
     if (!content) return null;
-    return JSON.parse(stripJsonFences(content));
-  } catch {
+    return parseRobustLlmJson(content);
+  } catch (err) {
+    console.warn(`[DOC:${tag}] ${model} skipped: ${err?.name === "AbortError" ? `timeout (${timeoutMs}ms)` : String(err?.message || err).slice(0, 100)}`);
     return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
+async function callFastFreeLlmJson(
+  systemPrompt,
+  userPrompt,
+  {
+    maxTokens = 2800,
+    timeoutMs = 14_000,
+    allowPollinations = true,
+    validate = (d) => Boolean(d && typeof d === "object"),
+  } = {}
+) {
+  // 1. Groq Free Tier FIRST (~1-2s, structured json_object)
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (groqKey) {
+    for (const model of ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
+      const parsed = await callOpenAiJson({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        apiKey: groqKey,
+        model,
+        systemPrompt,
+        userPrompt,
+        timeoutMs: Math.min(timeoutMs, 14_000),
+        maxTokens,
+        jsonObject: true,
+        tag: "Groq",
+      });
+      if (validate(parsed)) return { data: parsed, provider: `groq:${model}` };
+    }
+  }
+
+  // 2. Hugging Face Router SECOND (Qwen4 / Qwen3.8 / Llama 3.3)
   const hfToken = process.env.HF_TOKEN?.trim();
   if (hfToken) {
     for (const model of ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3.8-27B", "meta-llama/Llama-3.3-70B-Instruct"]) {
@@ -58,32 +120,20 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
         model,
         systemPrompt,
         userPrompt,
+        timeoutMs: Math.min(timeoutMs, 12_000),
+        maxTokens,
+        tag: "HF",
       });
-      if (parsed && Array.isArray(parsed.chapters)) {
-        return { data: parsed, provider: `huggingface:${model}` };
-      }
+      if (validate(parsed)) return { data: parsed, provider: `huggingface:${model}` };
     }
   }
 
-  const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (groqKey) {
-    const parsed = await callOpenAiJson({
-      url: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: groqKey,
-      model: "llama-3.3-70b-versatile",
-      systemPrompt,
-      userPrompt,
-    });
-    if (parsed && Array.isArray(parsed.chapters)) {
-      return { data: parsed, provider: "groq:llama-3.3-70b" };
-    }
-  }
-
+  // 3. Google Gemini Flash THIRD
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 24_000);
+      const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, 14_000));
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
           geminiKey
@@ -93,7 +143,7 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
-            generationConfig: { temperature: 0.6 },
+            generationConfig: { temperature: 0.5, responseMimeType: "application/json" },
           }),
           signal: controller.signal,
         }
@@ -102,14 +152,17 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
       if (res.ok) {
         const payload = await res.json();
         const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const parsed = JSON.parse(stripJsonFences(text));
-        if (parsed && Array.isArray(parsed.chapters)) {
-          return { data: parsed, provider: "gemini:gemini-2.5-flash" };
-        }
+        const parsed = parseRobustLlmJson(text);
+        if (validate(parsed)) return { data: parsed, provider: "gemini:gemini-2.5-flash" };
+      } else {
+        console.warn(`[DOC:Gemini] HTTP ${res.status}`);
       }
-    } catch {}
+    } catch (err) {
+      console.warn(`[DOC:Gemini] skipped: ${String(err?.message || err).slice(0, 100)}`);
+    }
   }
 
+  // 4. OpenRouter Free Tier FOURTH
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
   if (orKey) {
     for (const model of ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free"]) {
@@ -119,14 +172,101 @@ async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
         model,
         systemPrompt,
         userPrompt,
+        timeoutMs: Math.min(timeoutMs, 12_000),
+        maxTokens,
+        tag: "OpenRouter",
       });
-      if (parsed && Array.isArray(parsed.chapters)) {
-        return { data: parsed, provider: `openrouter:${model}` };
-      }
+      if (validate(parsed)) return { data: parsed, provider: `openrouter:${model}` };
     }
   }
 
+  // 5. Keyless Pollinations fallback (last resort for final blueprint)
+  if (allowPollinations) {
+    const parsed = await callOpenAiJson({
+      url: "https://text.pollinations.ai/openai",
+      apiKey: "",
+      model: "openai",
+      systemPrompt,
+      userPrompt,
+      timeoutMs: Math.min(timeoutMs, 15_000),
+      maxTokens,
+      jsonObject: true,
+      tag: "Pollinations",
+    });
+    if (validate(parsed)) return { data: parsed, provider: "pollinations:openai" };
+  }
+
   return null;
+}
+
+async function generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt) {
+  return callFastFreeLlmJson(systemPrompt, userPrompt, {
+    maxTokens: 3200,
+    timeoutMs: 14_000,
+    allowPollinations: true,
+    validate: (d) => Boolean(d && Array.isArray(d.chapters) && d.chapters.length > 0),
+  });
+}
+
+async function analyzeDocumentaryTitleApi(
+  topic,
+  { subjectType = "auto", durationMinutes = 5, tone = "investigative", customNotes = "" } = {}
+) {
+  const clean = String(topic || "").trim();
+  const heuristicEntity = extractEntityQueryFromTitle(clean) || clean;
+  const fallbackPlan = {
+    coreSubject: heuristicEntity,
+    subjectType: subjectType === "person" || subjectType === "topic" ? subjectType : "topic",
+    centralQuestion: clean,
+    wikiQueries: [heuristicEntity],
+    webQueries: [clean],
+    chapterOutline: [],
+    provider: "heuristic",
+  };
+
+  const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
+  const systemPrompt = `You are a documentary research director.
+Given ONLY a user's documentary title, identify the exact primary subject and research angle BEFORE searching the web or Wikipedia.
+CRITICAL RULES:
+- Strip framing words ("What happened to", "Why did", "Where is", "How", "The dark side of") to find the real person/company/event ("WHAT HAPPENED TO KOBE BRYANT?" -> coreSubject: "Kobe Bryant", NEVER an album/song sharing those words).
+- Every query and chapter outline item MUST focus strictly on answering the exact documentary title.
+- Return STRICT JSON ONLY:
+{
+  "coreSubject": "Exact canonical Wikipedia/entity name (e.g. Kobe Bryant)",
+  "subjectType": "person" | "topic",
+  "centralQuestion": "1 sentence explaining the exact focus/question of the title",
+  "wikiQueries": ["Exact primary Wikipedia article title", "Optional 2nd specific Wikipedia article for the title's key event/angle (e.g. 2020 Calabasas helicopter crash)"],
+  "webQueries": ["Focused web search query capturing the title's angle", "2nd focused search query"],
+  "chapterOutline": ["${chapterCount} short specific chapter titles answering the documentary title in story order"]
+}`;
+
+  const userPrompt = `DOCUMENTARY TITLE: ${clean}
+REQUESTED TYPE: ${subjectType} | TONE: ${tone} | CHAPTERS: ${chapterCount}
+${customNotes ? `CREATOR NOTES: ${customNotes}` : ""}`;
+
+  const res = await callFastFreeLlmJson(systemPrompt, userPrompt, {
+    maxTokens: 550,
+    timeoutMs: 9_000,
+    allowPollinations: false,
+    validate: (d) => Boolean(d && typeof d.coreSubject === "string" && d.coreSubject.trim()),
+  });
+
+  if (!res?.data) return fallbackPlan;
+  const d = res.data;
+  return {
+    coreSubject: String(d.coreSubject || heuristicEntity).trim(),
+    subjectType:
+      subjectType !== "auto"
+        ? subjectType
+        : d.subjectType === "person" || d.subjectType === "topic"
+          ? d.subjectType
+          : "topic",
+    centralQuestion: String(d.centralQuestion || clean).trim(),
+    wikiQueries: Array.isArray(d.wikiQueries) ? d.wikiQueries.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 2) : [heuristicEntity],
+    webQueries: Array.isArray(d.webQueries) ? d.webQueries.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 2) : [clean],
+    chapterOutline: Array.isArray(d.chapterOutline) ? d.chapterOutline.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 6) : [],
+    provider: res.provider,
+  };
 }
 
 const LEADING_PREFIX_RE =
@@ -171,17 +311,34 @@ function formatUserDocumentaryTitleApi(raw = "") {
     .slice(0, 100);
 }
 
-function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir" }) {
-  const titleSubject = extractCoreSubjectApi(research.canonicalTitle || research.topic || topic);
+function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir", titlePlan = null }) {
+  const titleSubject = extractCoreSubjectApi(titlePlan?.coreSubject || research.canonicalTitle || research.topic || topic);
   const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 50);
+    .filter((s) => s.length > 50 && !/^===/.test(s));
   const webParagraphs = [
     ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
     ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
   ].filter((s) => s.length > 35);
-  const paragraphs = [...rawParagraphs, ...webParagraphs];
+
+  const angleKeywords = `${topic} ${titlePlan?.centralQuestion || ""} ${(titlePlan?.webQueries || []).join(" ")}`
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 4);
+  const allParagraphs = [...webParagraphs, ...rawParagraphs];
+  const scoredParagraphs = allParagraphs
+    .map((p, idx) => {
+      const low = p.toLowerCase();
+      let score = 0;
+      for (const kw of angleKeywords) {
+        if (low.includes(kw)) score += 2;
+      }
+      return { p, score, idx };
+    })
+    .sort((a, b) => b.score - a.score || a.idx - b.idx)
+    .map((x) => x.p);
+  const paragraphs = scoredParagraphs.length ? scoredParagraphs : allParagraphs;
 
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
@@ -193,14 +350,20 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
   };
   const accentColor = accentMap[tone] || "#EF4444";
 
-  const chapterTemplates = [
+  const outline = Array.isArray(titlePlan?.chapterOutline) ? titlePlan.chapterOutline : [];
+  const defaultTemplates = [
     { title: "The Catalyst", eraLabel: "PROLOGUE", layout: "narrative-flow" },
     { title: "How It Started", eraLabel: research.bioFacts?.born || research.bioFacts?.founded || "ORIGINS", layout: "cinema-broll" },
-    { title: "The Breakthrough", eraLabel: "TURNING POINT", layout: "impact-word" },
+    { title: "The Turning Point", eraLabel: "TURNING POINT", layout: "impact-word" },
     { title: "Global Impact", eraLabel: "SCALE", layout: "narrative-flow" },
     { title: "Defining Moments", eraLabel: "SHIFT", layout: "cinema-broll" },
-    { title: "What Comes Next", eraLabel: "TODAY", layout: "impact-word" },
-  ].slice(0, chapterCount);
+    { title: "What Comes Next", eraLabel: "LEGACY", layout: "impact-word" },
+  ];
+  const chapterTemplates = Array.from({ length: chapterCount }, (_, i) => ({
+    title: outline[i] || defaultTemplates[i].title,
+    eraLabel: defaultTemplates[i].eraLabel,
+    layout: defaultTemplates[i].layout,
+  }));
 
   const chapters = chapterTemplates.map((tpl, idx) => {
     const startSec = idx * secsPerChapter;
@@ -259,7 +422,9 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
 
   return {
     youtubeTitle: draftedTitle,
-    logline: research.summary?.slice(0, 220) || `An editorial deep dive into ${titleSubject}.`,
+    logline: titlePlan?.centralQuestion && titlePlan.centralQuestion !== draftedTitle
+      ? `${draftedTitle}: ${titlePlan.centralQuestion}`.slice(0, 220)
+      : research.summary?.slice(0, 220) || `An investigative documentary exploring ${draftedTitle}.`,
     accentColor,
     thumbnail: {
       displayWord: displayWord || "story",
@@ -315,10 +480,18 @@ export async function POST(request) {
       : "mugshot-drama";
     const customNotes = String(body.customNotes || "").trim().slice(0, 600);
 
-    const research = await researchDocumentaryTopic(topic, {
+    const titlePlan = await analyzeDocumentaryTitleApi(topic, {
       subjectType,
+      durationMinutes,
+      tone,
+      customNotes,
+    });
+
+    const research = await researchDocumentaryTopic(topic, {
+      subjectType: subjectType === "auto" ? (titlePlan.subjectType || "auto") : subjectType,
       selectedTitle,
       selectedQid,
+      titlePlan,
     });
 
     const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
@@ -326,32 +499,36 @@ export async function POST(request) {
     const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
 
     const lockedTitle = isExplicitDocumentaryTitleApi(topic) ? formatUserDocumentaryTitleApi(topic) : "";
+    const focusTitle = lockedTitle || topic;
 
     const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and filmmaker.
 Write a captivating, factual, human-feeling YouTube documentary blueprint.
 STRICT RULES:
-1. Rely ONLY on verified facts in the supplied research dossier. Never invent fake quotes, numbers, or handles.
+1. EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${titlePlan.centralQuestion}). Never drift into a generic biography or unrelated album/song.
+2. Rely ONLY on verified facts in the supplied research dossier. Never invent fake quotes, numbers, or handles.
 ${
   lockedTitle
-    ? `2. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
-    : `2. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
+    ? `3. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
+    : `3. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
 }
-3. Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") matching minimal cinema posters.
-4. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
-5. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
-6. Return STRICT JSON ONLY (no markdown fences).`;
+4. Keep "displayWord" to 1-2 short lowercase words (like "kobe", "bitcoin", "startups") matching minimal cinema posters.
+5. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
+6. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
+7. Return STRICT JSON ONLY (no markdown fences).`;
 
-    const userPrompt = `TOPIC: ${topic}
-CORE SUBJECT: ${extractCoreSubjectApi(research.canonicalTitle || topic)} (${research.subjectType})
+    const userPrompt = `EXACT DOCUMENTARY TITLE TO FOCUS ON: ${focusTitle}
+CORE SUBJECT: ${titlePlan.coreSubject || extractCoreSubjectApi(research.canonicalTitle || topic)} (${research.subjectType})
+CENTRAL QUESTION / ANGLE: ${titlePlan.centralQuestion || focusTitle}
+SUGGESTED CHAPTER ARC FOR THIS TITLE: ${JSON.stringify(titlePlan.chapterOutline || [])}
 WIKIDATA QID: ${research.qid || "N/A"}
 DESCRIPTION: ${research.description || "N/A"}
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS (USE ONLY THESE HANDLES): ${JSON.stringify(research.verifiedSocials)}
 SECTIONS: ${JSON.stringify(research.sections)}
-RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 8))}
+RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 10))}
 BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title, publisher: b.publisher })))}
-WIKIPEDIA DOSSIER EXTRACT:
-${(research.extract || "").slice(0, 8000)}
+WIKIPEDIA & ANGLE DOSSIER EXTRACT:
+${(research.extract || "").slice(0, 9000)}
 
 TONE: ${tone}
 THUMBNAIL STYLE: ${thumbMood}
@@ -395,7 +572,7 @@ Return JSON with this exact schema:
 }`;
 
     const llmRes = await generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt);
-    const fallbackBp = buildFallbackBlueprint(research, { topic, subjectType, durationMinutes, tone, thumbMood });
+    const fallbackBp = buildFallbackBlueprint(research, { topic, subjectType, durationMinutes, tone, thumbMood, titlePlan });
     const blueprint = llmRes?.data || fallbackBp;
     if (lockedTitle) {
       blueprint.youtubeTitle = lockedTitle;
@@ -495,6 +672,7 @@ Return JSON with this exact schema:
         news: (research.news || []).slice(0, 6),
         webResults: (research.webResults || []).slice(0, 10),
         enginesQueried: research.enginesQueried || [],
+        titleBreakdown: titlePlan,
       },
       chapters: cleanChapters,
     };

@@ -469,18 +469,36 @@ const WIKI_TITLE_STOPWORDS = new Set([
   "how", "why", "what", "when", "who", "was", "were", "are", "his", "her",
   "their", "its", "your", "our", "all", "new", "real", "true", "story", "history",
   "rise", "fall", "collapse", "inside", "behind", "actually", "became", "changed",
+  "happened", "happen", "happening", "killed", "death", "died", "dead", "secret",
+  "secrets", "truth", "dark", "side", "life", "career", "crazy", "insane", "never",
+  "ever", "will", "does", "did", "could", "would", "should", "world", "people",
+  "money", "years", "million", "billion", "now", "today", "really", "whatever",
+  "where", "everything", "forever", "went", "wrong", "downfall", "mystery",
+  "tragedy", "explained", "untold",
 ]);
 
+function escapeRegExp(str = "") {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function extractEntityQueryFromTitle(rawTitle = "") {
-  let s = String(rawTitle || "").trim();
+  let s = String(rawTitle || "").trim().replace(/^["'“”]+|["'“”]+$/g, "");
   if (!s) return "";
-  s = s.split(/[:|—–]/)[0].trim();
-  s = s
-    .replace(
-      /^(?:the\s+)?(?:real\s+|true\s+|untold\s+)?(?:rise\s+and\s+fall\s+of|rise\s+of|fall\s+of|collapse\s+of|downfall\s+of|history\s+of|evolution\s+of|story\s+of|biography\s+of|documentary\s+(?:on|about)|inside\s+(?:the\s+(?:mind|world|rise|collapse|empire)\s+of)?|how\s+to\s+|how\s+|why\s+|what\s+happened\s+to\s+|who\s+is\s+)\s+/i,
-      ""
-    )
-    .trim();
+  s = s.split(/[:|—–]/)[0].replace(/[?!.…]+$/g, "").trim();
+  const leadRe =
+    /^(?:the\s+)?(?:real\s+|true\s+|untold\s+|dark\s+)?(?:what\s+(?:really\s+|actually\s+)?happened\s+to|whatever\s+happened\s+to|where\s+is|who\s+(?:is|was|killed)|why\s+(?:did|does|is|was)|how\s+(?:did|does|to)|how|why|the\s+truth\s+(?:about|behind)|truth\s+(?:about|behind)|dark\s+side\s+of|rise\s+and\s+fall\s+of|rise\s+of|fall\s+of|collapse\s+of|downfall\s+of|death\s+of|tragedy\s+of|mystery\s+of|history\s+of|evolution\s+of|story\s+of|biography\s+of|documentary\s+(?:on|about)|inside\s+(?:the\s+(?:mind|world|rise|collapse|empire|death|life)\s+of)?|behind\s+(?:the\s+scenes\s+of)?)\s+/i;
+  for (let i = 0; i < 2; i++) {
+    const next = s.replace(leadRe, "").trim();
+    if (!next || next === s) break;
+    s = next;
+  }
+  const tailRe =
+    /\s+(?:now|today|actually|really|die|died|dead|die\s+from|collapse|collapsed|fail|failed|happen|happened|explained)\s*$/i;
+  for (let i = 0; i < 2; i++) {
+    const next = s.replace(tailRe, "").trim();
+    if (!next || next === s) break;
+    s = next;
+  }
   const tokens = s.split(/\s+/).filter(Boolean);
   if (tokens.length >= 4) {
     const stopVerbs = new Set([
@@ -496,7 +514,7 @@ export function extractEntityQueryFromTitle(rawTitle = "") {
   return s.trim() || String(rawTitle || "").trim();
 }
 
-export function isRelevantWikipediaMatch(query = "", candidateTitle = "") {
+export function isRelevantWikipediaMatch(query = "", candidateTitle = "", entityHint = "") {
   const qClean = String(query || "").toLowerCase().trim();
   const cClean = String(candidateTitle || "").toLowerCase().trim();
   if (!qClean || !cClean) return false;
@@ -504,13 +522,55 @@ export function isRelevantWikipediaMatch(query = "", candidateTitle = "") {
   if (/^(?:list|index)\s+of\b/i.test(cClean) && !/^(?:list|index)\s+of\b/i.test(qClean)) {
     return false;
   }
-  const derived = extractEntityQueryFromTitle(qClean).toLowerCase();
-  const qTokens = `${qClean} ${derived}`
+  if (
+    /\((?:album|song|ep|mixtape|single|film|movie|tv series|television series|video game|novel|book)\)/i.test(cClean) &&
+    !/\b(?:album|song|music|track|single|film|movie|series|show|game|novel|book)\b/i.test(qClean)
+  ) {
+    return false;
+  }
+  const sourceText = String(entityHint || extractEntityQueryFromTitle(qClean) || qClean).toLowerCase();
+  const entityTokens = [
+    ...new Set(
+      sourceText
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 3 && !WIKI_TITLE_STOPWORDS.has(t))
+    ),
+  ];
+  const cWords = cClean.split(/[^a-z0-9]+/).filter(Boolean);
+  if (entityTokens.length === 0) return cClean === qClean || cClean.includes(qClean);
+
+  let matched = 0;
+  for (const tok of entityTokens) {
+    const stem = tok.length >= 4 && tok.endsWith("s") ? tok.slice(0, -1) : tok;
+    const tokRe = new RegExp(`\\b${escapeRegExp(stem)}`, "i");
+    const hit =
+      tokRe.test(cClean) ||
+      cWords.some(
+        (w) =>
+          w === tok ||
+          w === stem ||
+          (tok.length >= 4 && w.startsWith(tok)) ||
+          (stem.length >= 4 && w.startsWith(stem))
+      );
+    if (hit) matched++;
+  }
+  if (entityTokens.length === 1) return matched === 1;
+  if (entityTokens.length === 2) return matched === 2;
+  if (matched >= Math.ceil(entityTokens.length * 0.65)) return true;
+
+  const cBaseWords = cClean
+    .replace(/\([^)]*\)/g, " ")
     .split(/[^a-z0-9]+/)
-    .filter((t) => t.length >= 3 && !WIKI_TITLE_STOPWORDS.has(t));
-  if (qTokens.length === 0) return cClean === qClean || cClean.includes(qClean);
-  const uniqueTokens = [...new Set(qTokens)];
-  return uniqueTokens.some((tok) => cClean.includes(tok));
+    .filter((w) => w.length >= 2 && !WIKI_TITLE_STOPWORDS.has(w));
+  if (cBaseWords.length === 1) {
+    const firstTok = entityTokens[0];
+    const firstStem = firstTok.length >= 4 && firstTok.endsWith("s") ? firstTok.slice(0, -1) : firstTok;
+    const cw = cBaseWords[0];
+    if (cw === firstTok || cw === firstStem || (firstTok.length >= 4 && cw.startsWith(firstTok))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function evaluateDisambiguationNeed(query, candidates = []) {
@@ -670,6 +730,14 @@ export function buildBibliography(research = {}) {
       type: "encyclopedia",
     });
   }
+  if (research.secondaryWikipediaUrl && research.secondaryWikipediaTitle) {
+    pushSource({
+      title: `${research.secondaryWikipediaTitle} — Wikipedia`,
+      publisher: "Wikipedia",
+      url: research.secondaryWikipediaUrl,
+      type: "encyclopedia",
+    });
+  }
 
   if (research.wikidataUrl) {
     pushSource({
@@ -795,23 +863,52 @@ export async function researchDocumentaryTopic(topic, options = {}) {
   const maxNews = Number(options.maxNews) || 8;
   const selectedTitle = String(options.selectedTitle || "").trim();
   const selectedQid = String(options.selectedQid || "").trim();
+  const titlePlan = options.titlePlan && typeof options.titlePlan === "object" ? options.titlePlan : null;
 
-  const entityQuery = extractEntityQueryFromTitle(cleanTopic);
+  const entityQuery = String(titlePlan?.coreSubject || extractEntityQueryFromTitle(cleanTopic)).trim();
   let matchedWikiTitle = selectedTitle;
   if (!matchedWikiTitle) {
-    const wikiQuery = entityQuery || cleanTopic;
-    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
-      wikiQuery
-    )}&srlimit=5&format=json`;
-    const searchData = await fetchJsonSafe(searchUrl);
-    const hits = searchData?.query?.search || [];
-    const relevant = hits.find((h) => isRelevantWikipediaMatch(cleanTopic, h?.title));
-    matchedWikiTitle = relevant?.title || "";
+    const wikiQueue = [];
+    const seenWq = new Set();
+    for (const q of [
+      ...(Array.isArray(titlePlan?.wikiQueries) ? titlePlan.wikiQueries : []),
+      entityQuery,
+      extractEntityQueryFromTitle(cleanTopic),
+      cleanTopic,
+    ]) {
+      const val = String(q || "").trim();
+      const key = val.toLowerCase();
+      if (val && !seenWq.has(key)) {
+        seenWq.add(key);
+        wikiQueue.push(val);
+      }
+    }
+    for (const wq of wikiQueue) {
+      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+        wq
+      )}&srlimit=5&format=json`;
+      const searchData = await fetchJsonSafe(searchUrl);
+      const hits = searchData?.query?.search || [];
+      const relevant = hits.find((h) => isRelevantWikipediaMatch(cleanTopic, h?.title, wq));
+      if (relevant?.title) {
+        matchedWikiTitle = relevant.title;
+        break;
+      }
+    }
   }
   const hasWikiMatch = Boolean(matchedWikiTitle);
-  const canonicalTitle = matchedWikiTitle || cleanTopic;
+  const canonicalTitle = matchedWikiTitle || entityQuery || cleanTopic;
 
-  const [pageData, sectionsData, commonsImages, webBundle] = await Promise.all([
+  const angleWebQuery = Array.isArray(titlePlan?.webQueries) ? String(titlePlan.webQueries[0] || "").trim() : "";
+  const runAngleWeb = Boolean(angleWebQuery && angleWebQuery.toLowerCase() !== cleanTopic.toLowerCase());
+  const secondaryWikiQuery =
+    Array.isArray(titlePlan?.wikiQueries) &&
+    titlePlan.wikiQueries[1] &&
+    String(titlePlan.wikiQueries[1]).trim().toLowerCase() !== canonicalTitle.toLowerCase()
+      ? String(titlePlan.wikiQueries[1]).trim()
+      : "";
+
+  const [pageData, sectionsData, commonsImages, webBundle, angleWebBundle, secondaryWikiSearch] = await Promise.all([
     hasWikiMatch
       ? fetchJsonSafe(
           `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
@@ -830,23 +927,85 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     multiEngineWebSearch(cleanTopic, {
       maxResults: 12,
     }),
+    runAngleWeb
+      ? multiEngineWebSearch(angleWebQuery, {
+          maxResults: 8,
+        })
+      : Promise.resolve(null),
+    secondaryWikiQuery
+      ? fetchJsonSafe(
+          `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+            secondaryWikiQuery
+          )}&srlimit=3&format=json`
+        )
+      : Promise.resolve(null),
   ]);
+
+  let secondaryWikipediaTitle = "";
+  let secondaryWikipediaUrl = "";
+  let secondaryExtract = "";
+  const secHit = (secondaryWikiSearch?.query?.search || []).find(
+    (h) =>
+      h?.title &&
+      h.title.toLowerCase() !== canonicalTitle.toLowerCase() &&
+      isRelevantWikipediaMatch(secondaryWikiQuery, h.title, secondaryWikiQuery)
+  );
+  if (secHit?.title) {
+    const secPageData = await fetchJsonSafe(
+      `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
+        secHit.title
+      )}&prop=extracts|info&inprop=url&explaintext=1&exchars=7000&format=json`
+    );
+    const secObj = Object.values(secPageData?.query?.pages || {})[0] || null;
+    if (secObj && !secObj.missing && String(secObj.extract || "").trim().length > 120) {
+      secondaryWikipediaTitle = secObj.title || secHit.title;
+      secondaryWikipediaUrl = secObj.fullurl || "";
+      secondaryExtract = String(secObj.extract || "").trim();
+    }
+  }
+
+  const mergedWebResults = [];
+  const seenWebUrls = new Set();
+  for (const w of [...(angleWebBundle?.webResults || []), ...(webBundle.webResults || [])]) {
+    const uKey = String(w?.url || "").trim().toLowerCase();
+    if (uKey && !seenWebUrls.has(uKey)) {
+      seenWebUrls.add(uKey);
+      mergedWebResults.push(w);
+    }
+  }
+  const mergedNewsMap = new Map();
+  for (const n of [
+    ...(angleWebBundle?.googleNews || []),
+    ...(angleWebBundle?.bingNews || []),
+    ...(webBundle.googleNews || []),
+    ...(webBundle.bingNews || []),
+  ]) {
+    const k = String(n?.title || "").toLowerCase().trim();
+    if (k && !mergedNewsMap.has(k)) mergedNewsMap.set(k, n);
+  }
 
   const pageObj = Object.values(pageData?.query?.pages || {})[0] || null;
   const isMissingPage = !hasWikiMatch || !pageObj || Boolean(pageObj.missing);
   const qid = (!isMissingPage && pageObj?.pageprops?.wikibase_item) || selectedQid || "";
-  const newsArticles = [...(webBundle.googleNews || []), ...(webBundle.bingNews || [])].slice(0, maxNews);
+  const newsArticles = Array.from(mergedNewsMap.values()).slice(0, maxNews);
   const wikipediaUrl = !isMissingPage ? pageObj?.fullurl || "" : "";
   const rawWikiExtract = !isMissingPage ? String(pageObj?.extract || "").trim() : "";
   const webFallbackNotes = [
+    ...(angleWebBundle?.instantTopics || []),
     ...(webBundle.instantTopics || []),
-    ...(webBundle.webResults || []).map((w) => [w.title, w.snippet].filter(Boolean).join(": ")),
+    ...mergedWebResults.map((w) => [w.title, w.snippet].filter(Boolean).join(": ")),
     ...newsArticles.map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
   ]
     .filter(Boolean)
     .slice(0, 10)
     .join("\n\n");
-  const fullExtract = rawWikiExtract || webFallbackNotes;
+  const combinedWikiExtract = [
+    rawWikiExtract,
+    secondaryExtract ? `=== ANGLE DOSSIER: ${secondaryWikipediaTitle} ===\n${secondaryExtract}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const fullExtract = combinedWikiExtract || webFallbackNotes;
   const leadImageUrl = !isMissingPage
     ? pageObj?.original?.source || pageObj?.thumbnail?.source || ""
     : "";
@@ -948,6 +1107,8 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     qid,
     description,
     wikipediaUrl,
+    secondaryWikipediaTitle,
+    secondaryWikipediaUrl,
     wikidataUrl: qid ? `https://www.wikidata.org/wiki/${qid}` : "",
     summary: fullExtract.split("\n\n").slice(0, 2).join(" ").trim(),
     extract: fullExtract,
@@ -957,8 +1118,9 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     images,
     leadImageUrl,
     news: newsArticles,
-    webResults: webBundle.webResults || [],
+    webResults: mergedWebResults.slice(0, 14),
     enginesQueried: webBundle.enginesQueried || [],
+    titleBreakdown: titlePlan,
   };
 
   research.bibliography = buildBibliography(research);

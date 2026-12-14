@@ -81,7 +81,7 @@ import {
   matchesEntityInFilename,
   extractArticleVideosFromHtml,
 } from "../scripts/lib/media-researcher.mjs";
-import { generateFreeVisionJson } from "../scripts/lib/free-llm.mjs";
+import { generateFreeVisionJson, parseRobustLlmJson } from "../scripts/lib/free-llm.mjs";
 import {
   parseXPostUrl,
   extractEmbeddedXUrlsFromHtml,
@@ -925,4 +925,37 @@ test("Wan2.2 open-source integration exposes ZeroGPU & HF provider targets, aspe
     if (prevDisable === undefined) delete process.env.ENABLE_WAN22;
     else process.env.ENABLE_WAN22 = prevDisable;
   }
+});
+
+test("Documentary title entity extraction, strict Wikipedia matching, and robust LLM JSON parser prevent Kobe Bryant hijack", () => {
+  // Exact regression for user's bug: "WHAT HAPPENED TO KOBE BRYANT?" -> "KOBE BRYANT", never 21 Savage album
+  assert.equal(extractEntityQueryFromTitle("WHAT HAPPENED TO KOBE BRYANT?"), "KOBE BRYANT");
+  assert.equal(apiExtractEntityQueryFromTitle("WHAT HAPPENED TO KOBE BRYANT?"), "KOBE BRYANT");
+
+  assert.equal(extractEntityQueryFromTitle("Why Did Silicon Valley Bank Collapse?"), "Silicon Valley Bank");
+  assert.equal(apiExtractEntityQueryFromTitle("Why Did Silicon Valley Bank Collapse?"), "Silicon Valley Bank");
+
+  assert.equal(extractEntityQueryFromTitle("Where is Chris Tucker Now?"), "Chris Tucker");
+  assert.equal(apiExtractEntityQueryFromTitle("Where is Chris Tucker Now?"), "Chris Tucker");
+
+  assert.equal(isRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "What Happened to the Streets?"), false);
+  assert.equal(apiIsRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "What Happened to the Streets?"), false);
+  assert.equal(isRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "Kobe"), false);
+  assert.equal(apiIsRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "Kobe"), false);
+  assert.equal(isRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "Kobe Bryant"), true);
+  assert.equal(apiIsRelevantWikipediaMatch("WHAT HAPPENED TO KOBE BRYANT?", "Kobe Bryant"), true);
+
+  assert.equal(isRelevantWikipediaMatch("How Drake Took Over Hip Hop", "Take Care (album)"), false);
+  assert.equal(apiIsRelevantWikipediaMatch("How Drake Took Over Hip Hop", "Take Care (album)"), false);
+  assert.equal(isRelevantWikipediaMatch("How Drake Took Over Hip Hop", "Drake (musician)"), true);
+  assert.equal(apiIsRelevantWikipediaMatch("How Drake Took Over Hip Hop", "Drake (musician)"), true);
+
+  const wrappedQwen = `<think>Let me analyze the documentary title Kobe Bryant carefully.</think>
+Here is the JSON output:
+\`\`\`json
+{"coreSubject":"Kobe Bryant","subjectType":"person","centralQuestion":"Investigating the life, career, and 2020 tragedy of Kobe Bryant."}
+\`\`\``;
+  const parsed = parseRobustLlmJson(wrappedQwen);
+  assert.equal(parsed.coreSubject, "Kobe Bryant");
+  assert.equal(parsed.subjectType, "person");
 });
