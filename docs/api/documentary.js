@@ -142,12 +142,46 @@ function extractCoreSubjectApi(rawInput = "") {
   return clean.replace(/^the\s+(?=[A-Z0-9])/i, (m) => (clean.split(/\s+/).length >= 3 ? "" : m)).trim() || String(rawInput || "").trim();
 }
 
+const SMALL_TITLE_WORDS_API = new Set([
+  "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into",
+  "nor", "of", "on", "or", "over", "per", "the", "to", "via", "vs", "with",
+]);
+
+function isExplicitDocumentaryTitleApi(raw = "") {
+  const clean = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!clean) return false;
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length >= 3) return true;
+  if (/[:?!]/.test(clean) && words.length >= 2) return true;
+  return false;
+}
+
+function formatUserDocumentaryTitleApi(raw = "") {
+  const clean = String(raw || "").replace(/#shorts/gi, "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  if (/[A-Z]/.test(clean)) return clean.slice(0, 100);
+  const words = clean.split(/\s+/);
+  return words
+    .map((word, idx) => {
+      const lower = word.toLowerCase();
+      if (idx > 0 && idx < words.length - 1 && SMALL_TITLE_WORDS_API.has(lower)) return lower;
+      return lower.replace(/^[a-z]/, (c) => c.toUpperCase());
+    })
+    .join(" ")
+    .slice(0, 100);
+}
+
 function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir" }) {
   const titleSubject = extractCoreSubjectApi(research.canonicalTitle || research.topic || topic);
-  const paragraphs = String(research.extract || research.summary || "")
+  const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 60);
+    .filter((s) => s.length > 50);
+  const webParagraphs = [
+    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
+    ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
+  ].filter((s) => s.length > 35);
+  const paragraphs = [...rawParagraphs, ...webParagraphs];
 
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
@@ -205,12 +239,15 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
     };
   });
 
+  const hasExplicitTitle = isExplicitDocumentaryTitleApi(topic);
   const isHistory = /\bhistory\b|\bevolution\b/i.test(String(topic || ""));
-  const draftedTitle = isHistory
-    ? `How ${titleSubject} Changed Everything`
-    : subjectType === "person"
-      ? `Inside the Mind of ${titleSubject}`
-      : `${titleSubject}: How It Actually Started`;
+  const draftedTitle = hasExplicitTitle
+    ? formatUserDocumentaryTitleApi(topic)
+    : isHistory
+      ? `How ${titleSubject} Changed Everything`
+      : subjectType === "person"
+        ? `Inside the Mind of ${titleSubject}`
+        : `${titleSubject}: How It Actually Started`;
 
   const displayWord = titleSubject
     .toLowerCase()
@@ -288,11 +325,17 @@ export async function POST(request) {
     const totalTargetWords = durationMinutes * 145;
     const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
 
+    const lockedTitle = isExplicitDocumentaryTitleApi(topic) ? formatUserDocumentaryTitleApi(topic) : "";
+
     const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and filmmaker.
 Write a captivating, factual, human-feeling YouTube documentary blueprint.
 STRICT RULES:
 1. Rely ONLY on verified facts in the supplied research dossier. Never invent fake quotes, numbers, or handles.
-2. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".
+${
+  lockedTitle
+    ? `2. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
+    : `2. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
+}
 3. Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") matching minimal cinema posters.
 4. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
 5. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
@@ -354,7 +397,9 @@ Return JSON with this exact schema:
     const llmRes = await generateDocBlueprintWithFreeLlm(systemPrompt, userPrompt);
     const fallbackBp = buildFallbackBlueprint(research, { topic, subjectType, durationMinutes, tone, thumbMood });
     const blueprint = llmRes?.data || fallbackBp;
-    if (/^(?:the\s+)?(?:untold\s+story|story)\s+of\b|history of\s+(?:the\s+)?history of/i.test(String(blueprint.youtubeTitle || ""))) {
+    if (lockedTitle) {
+      blueprint.youtubeTitle = lockedTitle;
+    } else if (/^(?:the\s+)?(?:untold\s+story|story)\s+of\b|history of\s+(?:the\s+)?history of/i.test(String(blueprint.youtubeTitle || ""))) {
       blueprint.youtubeTitle = fallbackBp.youtubeTitle;
     }
 
@@ -413,7 +458,7 @@ Return JSON with this exact schema:
       durationMinutes,
       tone,
       thumbMood,
-      youtubeTitle: String(blueprint.youtubeTitle || `The Untold Story of ${research.canonicalTitle}`).slice(0, 100),
+      youtubeTitle: String(lockedTitle || blueprint.youtubeTitle || fallbackBp.youtubeTitle).slice(0, 100),
       logline: String(blueprint.logline || research.summary || "").slice(0, 320),
       youtubeDescription,
       accentColor: blueprint.accentColor || "#EF4444",
@@ -427,7 +472,7 @@ Return JSON with this exact schema:
           .slice(0, 14),
         topicLabel: String(thumb.topicLabel || `${research.canonicalTitle} · Documentary`).slice(0, 36),
         documentaryTitle: String(
-          blueprint.youtubeTitle || thumb.documentaryTitle || `The Untold Story of ${research.canonicalTitle}`
+          lockedTitle || blueprint.youtubeTitle || thumb.documentaryTitle || fallbackBp.youtubeTitle
         ).slice(0, 68),
         plaqueTitle: String(thumb.plaqueTitle || research.canonicalTitle).slice(0, 28),
         plaqueSub: String(

@@ -5355,7 +5355,10 @@ function openDocDisambigModal(searchData) {
       closeDocDisambigModal();
       if (picked) {
         const topicInput = document.getElementById("docTopicInput");
-        if (topicInput && picked.title) topicInput.value = picked.title;
+        const typedWords = String(topicInput?.value || "").trim().split(/\s+/).filter(Boolean);
+        if (topicInput && picked.title && typedWords.length < 3) {
+          topicInput.value = picked.title;
+        }
         handleResearchDocumentary({
           selectedCandidate: picked,
         });

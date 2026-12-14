@@ -677,12 +677,12 @@
           <div class="doc-setup-card">
             <div class="doc-form-row">
               <div class="field-wrap" style="flex: 2; min-width: 240px;">
-                <label for="docTopicInput">Person, Empire, or Documentary Topic</label>
+                <label for="docTopicInput">Documentary Title or Subject</label>
                 <input
                   id="docTopicInput"
                   type="text"
                   class="field-input"
-                  placeholder="e.g. Burna Boy, Elon Musk, The Collapse of FTX, History of Bitcoin…"
+                  placeholder="e.g. How Bitcoin Rewrote Money, The Collapse of FTX, Elon Musk…"
                   autocomplete="off"
                 />
               </div>
@@ -737,14 +737,14 @@
 
             <div class="doc-actions-bar">
               <button id="docResearchBtn" type="button" class="pill-btn pill-dark">
-                🔍 Search &amp; Research
+                🔍 Search &amp; Draft Documentary
               </button>
               <button id="docBrowseSearchBtn" type="button" class="pill-btn pill-outline">
-                🌐 Pop Up All Web Findings
+                🌐 Browse Web Findings
               </button>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer">
-                <input id="docAutoPickChk" type="checkbox" />
-                Carry on if exact match
+                <input id="docAutoPickChk" type="checkbox" checked />
+                Use my exact title directly (skip popup)
               </label>
               <span id="docStatusMsg" class="doc-status-msg"></span>
             </div>

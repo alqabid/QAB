@@ -181,6 +181,70 @@ export function sanitizeDocumentaryTitle(rawTitle = "", opts = {}) {
   return clean.slice(0, 72);
 }
 
+const SMALL_TITLE_WORDS = new Set([
+  "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into",
+  "nor", "of", "on", "or", "over", "per", "the", "to", "via", "vs", "with",
+]);
+
+/**
+ * Returns true when the user typed a descriptive multi-word documentary title (>= 3 words)
+ * or contains title punctuation (colon, question mark, year/number context) rather than just a bare name.
+ */
+export function isExplicitDocumentaryTitle(raw = "") {
+  const clean = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!clean) return false;
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length >= 3) return true;
+  if (/[:?!]/.test(clean) && words.length >= 2) return true;
+  return false;
+}
+
+/**
+ * Lightly formats a user-typed title: preserves explicit casing if mixed-case,
+ * or converts all-lowercase inputs into clean Title Case without rewriting words.
+ */
+export function formatUserDocumentaryTitle(raw = "") {
+  const clean = String(raw || "").replace(/#shorts/gi, "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const hasUpper = /[A-Z]/.test(clean);
+  if (hasUpper) return clean.slice(0, 100);
+  const words = clean.split(/\s+/);
+  const titled = words.map((word, idx) => {
+    const lower = word.toLowerCase();
+    if (idx > 0 && idx < words.length - 1 && SMALL_TITLE_WORDS.has(lower)) {
+      return lower;
+    }
+    return lower.replace(/^[a-z]/, (c) => c.toUpperCase());
+  });
+  return titled.join(" ").slice(0, 100);
+}
+
+/**
+ * Resolves the final documentary title:
+ * - If the user typed an explicit multi-word title, keep it locked verbatim (with optional Title Case if all lowercase).
+ * - Otherwise preserve valid non-cliché LLM titles or fall back to smart packaging.
+ */
+export function resolveDocumentaryTitle({
+  topic = "",
+  llmTitle = "",
+  canonicalTitle = "",
+  subjectType = "topic",
+  research = null,
+  tone = "investigative",
+} = {}) {
+  const cleanTopic = String(topic || "").replace(/\s+/g, " ").trim();
+  if (isExplicitDocumentaryTitle(cleanTopic)) {
+    return formatUserDocumentaryTitle(cleanTopic);
+  }
+  return sanitizeDocumentaryTitle(llmTitle, {
+    topic: cleanTopic,
+    canonicalTitle,
+    subjectType,
+    research,
+    tone,
+  });
+}
+
 /**
  * Returns true if the documentary subject is primarily a musician, singer, rapper, or producer.
  */

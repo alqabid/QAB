@@ -22,10 +22,13 @@ import {
   extractBeatVisualQueries,
   fetchArtistMusicSnippets,
   fetchBeatEntityImage,
+  formatUserDocumentaryTitle,
   generateFreeAiVideo,
+  isExplicitDocumentaryTitle,
   pickCleanEditorialHighlight,
   pickDocumentaryScore,
   readImageDimensions,
+  resolveDocumentaryTitle,
   sanitizeDocumentaryTitle,
   searchWikimediaVideos,
 } from "./lib/doc-media.mjs";
@@ -434,6 +437,7 @@ async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone,
     research,
     tone,
   });
+  const lockedTitle = isExplicitDocumentaryTitle(topic) ? formatUserDocumentaryTitle(topic) : "";
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const totalTargetWords = durationMinutes * 145;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
@@ -441,8 +445,12 @@ async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone,
   const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and director.
 Write a gripping, natural, zero-cliche ${durationMinutes}-minute YouTube documentary script grounded strictly in the dossier.
 CRITICAL TITLE RULES:
-- NEVER write lazy titles like "The Untold Story of...", "The Story of...", or duplicate words like "The Untold Story of History of Bitcoin".
-- Frame the title naturally around WHY the subject matters, how it started, or the turning point (e.g. "How Bitcoin Rewrote Money", "Inside the Creation of ${pkg.coreSubject}").
+${
+  lockedTitle
+    ? `- The creator explicitly supplied this exact documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting or adding clichés.`
+    : `- NEVER write lazy titles like "The Untold Story of...", "The Story of...", or duplicate words like "The Untold Story of History of Bitcoin".
+- Frame the title naturally around WHY the subject matters, how it started, or the turning point (e.g. "How Bitcoin Rewrote Money", "Inside the Creation of ${pkg.coreSubject}").`
+}
 - Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "startups", "musk") for a clean cinema thumbnail.
 - Use cinematic visual layouts: "narrative-flow" (kinetic word-by-word typography over real footage), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (single bold number/word over footage), "black-breath" (short 4-8 word dramatic pause on black), "timeline-arc".
 Return STRICT JSON ONLY.`;
@@ -451,7 +459,7 @@ Return STRICT JSON ONLY.`;
 CORE SUBJECT: ${pkg.coreSubject} (${subjectType})
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS: ${JSON.stringify(research.verifiedSocials)}
-RECENT NEWS: ${JSON.stringify((research.news || []).slice(0, 6))}
+RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 8))}
 BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title })))}
 EXTRACT: ${(research.extract || "").slice(0, 8000)}
 
@@ -495,8 +503,9 @@ Return JSON:
 
   const llmRes = await generateFreeLlmJson({ systemPrompt, userPrompt });
   if (llmRes?.data && Array.isArray(llmRes.data.chapters) && llmRes.data.chapters.length > 0) {
-    llmRes.data.youtubeTitle = sanitizeDocumentaryTitle(llmRes.data.youtubeTitle, {
+    llmRes.data.youtubeTitle = resolveDocumentaryTitle({
       topic,
+      llmTitle: llmRes.data.youtubeTitle,
       canonicalTitle: research.canonicalTitle,
       subjectType,
       research,
@@ -505,10 +514,15 @@ Return JSON:
     return llmRes.data;
   }
 
-  const paragraphs = String(research.extract || research.summary || "")
+  const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
     .filter((s) => s.length > 50);
+  const webParagraphs = [
+    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
+    ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
+  ].filter((s) => s.length > 35);
+  const paragraphs = [...rawParagraphs, ...webParagraphs];
 
   const chapters = [];
   for (let i = 0; i < chapterCount; i++) {
@@ -546,7 +560,7 @@ Return JSON:
   }
 
   return {
-    youtubeTitle: pkg.youtubeTitle,
+    youtubeTitle: lockedTitle || pkg.youtubeTitle,
     logline: research.summary?.slice(0, 220) || `An editorial deep dive into ${pkg.coreSubject}.`,
     accentColor: "#EF4444",
     thumbnail: {
@@ -819,7 +833,14 @@ export async function produceDocumentary(opts = {}) {
     tone: queuedDoc?.tone || opts.tone || "investigative",
     thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
     accentColor: blueprint.accentColor || "#EF4444",
-    youtubeTitle: blueprint.youtubeTitle || `The Story of ${research.canonicalTitle || topic}`,
+    youtubeTitle: resolveDocumentaryTitle({
+      topic,
+      llmTitle: blueprint.youtubeTitle,
+      canonicalTitle: research.canonicalTitle,
+      subjectType: research.subjectType || "topic",
+      research,
+      tone: queuedDoc?.tone || opts.tone || "investigative",
+    }),
     logline: blueprint.logline || research.summary || "",
     thumbnail: blueprint.thumbnail || {},
     chapters: Array.isArray(blueprint.chapters) ? blueprint.chapters : [],

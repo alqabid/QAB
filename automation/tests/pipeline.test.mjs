@@ -39,9 +39,12 @@ import {
   craftSmartDocumentaryPackaging,
   detectMusicianSubject,
   extractBeatVisualQueries,
+  formatUserDocumentaryTitle,
+  isExplicitDocumentaryTitle,
   pickCleanEditorialHighlight,
   pickDocumentaryScore,
   readImageDimensions,
+  resolveDocumentaryTitle,
   sanitizeDocumentaryTitle,
 } from "../scripts/lib/doc-media.mjs";
 import {
@@ -52,15 +55,19 @@ import {
   buildBibliography,
   decodeDuckDuckGoHref,
   evaluateDisambiguationNeed,
+  extractEntityQueryFromTitle,
   extractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription,
+  isRelevantWikipediaMatch,
 } from "../scripts/lib/doc-researcher.mjs";
 import {
   buildBibliography as apiBuildBibliography,
   decodeDuckDuckGoHref as apiDecodeDuckDuckGoHref,
   evaluateDisambiguationNeed as apiEvaluateDisambiguationNeed,
+  extractEntityQueryFromTitle as apiExtractEntityQueryFromTitle,
   extractVerifiedSocialsFromClaims as apiExtractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription as apiFormatYouTubeDocumentaryDescription,
+  isRelevantWikipediaMatch as apiIsRelevantWikipediaMatch,
 } from "../../docs/api/_doc-researcher.js";
 import {
   matchesEntityInFilename,
@@ -811,4 +818,67 @@ test("Cookie normalizer converts JSON/base64/CRLF cookies to Netscape and profil
     else process.env.QAB_IGNORE_YT_COOKIES = prevIgnore;
     if (fs.existsSync(cookiePath)) fs.unlinkSync(cookiePath);
   }
+});
+
+test("Documentary title locking preserves explicit user titles and researcher parity avoids irrelevant Wikipedia hijacks", () => {
+  assert.equal(isExplicitDocumentaryTitle("How Bitcoin Rewrote Global Finance"), true);
+  assert.equal(isExplicitDocumentaryTitle("FTX: The Fall"), true);
+  assert.equal(isExplicitDocumentaryTitle("Burna Boy"), false);
+  assert.equal(isExplicitDocumentaryTitle("Bitcoin"), false);
+
+  assert.equal(
+    formatUserDocumentaryTitle("why silicon valley banks fail"),
+    "Why Silicon Valley Banks Fail"
+  );
+  assert.equal(
+    resolveDocumentaryTitle({
+      topic: "How Bitcoin Rewrote Global Finance",
+      llmTitle: "The Untold Story of Bitcoin",
+      canonicalTitle: "Bitcoin",
+      subjectType: "topic",
+    }),
+    "How Bitcoin Rewrote Global Finance"
+  );
+  assert.equal(
+    resolveDocumentaryTitle({
+      topic: "why silicon valley banks fail",
+      llmTitle: "Inside the Mind of Banks",
+      canonicalTitle: "Silicon Valley Bank",
+      subjectType: "topic",
+    }),
+    "Why Silicon Valley Banks Fail"
+  );
+  const bareResolved = resolveDocumentaryTitle({
+    topic: "Bitcoin",
+    llmTitle: "The Untold Story of Bitcoin",
+    canonicalTitle: "Bitcoin",
+    subjectType: "topic",
+  });
+  assert.ok(!/untold story/i.test(bareResolved));
+
+  const entityA = extractEntityQueryFromTitle("How Bitcoin Rewrote Global Finance");
+  const entityB = apiExtractEntityQueryFromTitle("How Bitcoin Rewrote Global Finance");
+  assert.equal(entityA, entityB);
+  assert.match(entityA, /Bitcoin/i);
+
+  assert.equal(isRelevantWikipediaMatch("Why Silicon Valley Banks Fail", "Silicon Valley Bank"), true);
+  assert.equal(apiIsRelevantWikipediaMatch("Why Silicon Valley Banks Fail", "Silicon Valley Bank"), true);
+  assert.equal(isRelevantWikipediaMatch("Why Silicon Valley Banks Fail", "List of banks in Mongolia"), false);
+  assert.equal(apiIsRelevantWikipediaMatch("Why Silicon Valley Banks Fail", "List of banks in Mongolia"), false);
+  assert.equal(isRelevantWikipediaMatch("How Bitcoin Rewrote Money", "Quantum chromodynamics"), false);
+  assert.equal(apiIsRelevantWikipediaMatch("How Bitcoin Rewrote Money", "Quantum chromodynamics"), false);
+
+  const cands = [
+    { title: "Bitcoin", isDisambiguation: false },
+    { title: "Bitcoin Cash", isDisambiguation: false },
+  ];
+  assert.equal(evaluateDisambiguationNeed("How Bitcoin Rewrote Global Finance", cands), false);
+  assert.equal(apiEvaluateDisambiguationNeed("How Bitcoin Rewrote Global Finance", cands), false);
+  assert.equal(
+    evaluateDisambiguationNeed("How Bitcoin Rewrote Global Finance", [{ title: "Bitcoin (disambiguation)", isDisambiguation: true }]),
+    true
+  );
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /id="docAutoPickChk"\s+type="checkbox"\s+checked/i);
 });

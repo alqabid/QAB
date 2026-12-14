@@ -464,15 +464,67 @@ export async function multiEngineWebSearch(query, { maxResults = 12 } = {}) {
   };
 }
 
+const WIKI_TITLE_STOPWORDS = new Set([
+  "the", "and", "for", "with", "from", "that", "this", "into", "over", "about",
+  "how", "why", "what", "when", "who", "was", "were", "are", "his", "her",
+  "their", "its", "your", "our", "all", "new", "real", "true", "story", "history",
+  "rise", "fall", "collapse", "inside", "behind", "actually", "became", "changed",
+]);
+
+export function extractEntityQueryFromTitle(rawTitle = "") {
+  let s = String(rawTitle || "").trim();
+  if (!s) return "";
+  s = s.split(/[:|—–]/)[0].trim();
+  s = s
+    .replace(
+      /^(?:the\s+)?(?:real\s+|true\s+|untold\s+)?(?:rise\s+and\s+fall\s+of|rise\s+of|fall\s+of|collapse\s+of|downfall\s+of|history\s+of|evolution\s+of|story\s+of|biography\s+of|documentary\s+(?:on|about)|inside\s+(?:the\s+(?:mind|world|rise|collapse|empire)\s+of)?|how\s+to\s+|how\s+|why\s+|what\s+happened\s+to\s+|who\s+is\s+)\s+/i,
+      ""
+    )
+    .trim();
+  const tokens = s.split(/\s+/).filter(Boolean);
+  if (tokens.length >= 4) {
+    const stopVerbs = new Set([
+      "became", "changed", "built", "destroyed", "collapsed", "failed", "dominated",
+      "took", "over", "made", "won", "lost", "created", "invented", "revolutionized",
+      "everything", "forever", "actually", "secretly", "really", "billion", "million",
+    ]);
+    const filtered = tokens.filter(
+      (t, i) => !(i > 0 && stopVerbs.has(t.toLowerCase().replace(/[^a-z]/g, "")))
+    );
+    if (filtered.length >= 1) s = filtered.slice(0, 4).join(" ");
+  }
+  return s.trim() || String(rawTitle || "").trim();
+}
+
+export function isRelevantWikipediaMatch(query = "", candidateTitle = "") {
+  const qClean = String(query || "").toLowerCase().trim();
+  const cClean = String(candidateTitle || "").toLowerCase().trim();
+  if (!qClean || !cClean) return false;
+  if (/\(disambiguation\)/i.test(cClean)) return false;
+  if (/^(?:list|index)\s+of\b/i.test(cClean) && !/^(?:list|index)\s+of\b/i.test(qClean)) {
+    return false;
+  }
+  const derived = extractEntityQueryFromTitle(qClean).toLowerCase();
+  const qTokens = `${qClean} ${derived}`
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 3 && !WIKI_TITLE_STOPWORDS.has(t));
+  if (qTokens.length === 0) return cClean === qClean || cClean.includes(qClean);
+  const uniqueTokens = [...new Set(qTokens)];
+  return uniqueTokens.some((tok) => cClean.includes(tok));
+}
+
 export function evaluateDisambiguationNeed(query, candidates = []) {
   const normQ = String(query || "").toLowerCase().trim().replace(/\s+/g, " ");
   if (!normQ || candidates.length === 0) return false;
   const top = candidates[0];
   if (top?.isDisambiguation) return true;
+  const wordCount = normQ.split(/\s+/).length;
+  // Explicit multi-word documentary titles (3+ words) proceed directly unless the top match is a disambiguation page
+  if (wordCount >= 3) return false;
   if (candidates.length === 1) return false;
 
   const topTitleNorm = String(top?.title || "").toLowerCase().trim();
-  const isSingleWord = normQ.split(/\s+/).length === 1;
+  const isSingleWord = wordCount === 1;
   // Single-word queries like "Jordan", "Apple", "Tesla", "Drake" frequently have multiple famous meanings
   if (isSingleWord && candidates.length >= 2) return true;
 
@@ -744,38 +796,57 @@ export async function researchDocumentaryTopic(topic, options = {}) {
   const selectedTitle = String(options.selectedTitle || "").trim();
   const selectedQid = String(options.selectedQid || "").trim();
 
-  let canonicalTitle = selectedTitle;
-  if (!canonicalTitle) {
+  const entityQuery = extractEntityQueryFromTitle(cleanTopic);
+  let matchedWikiTitle = selectedTitle;
+  if (!matchedWikiTitle) {
+    const wikiQuery = entityQuery || cleanTopic;
     const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
-      cleanTopic
-    )}&srlimit=3&format=json`;
+      wikiQuery
+    )}&srlimit=5&format=json`;
     const searchData = await fetchJsonSafe(searchUrl);
-    canonicalTitle = searchData?.query?.search?.[0]?.title || cleanTopic;
+    const hits = searchData?.query?.search || [];
+    const relevant = hits.find((h) => isRelevantWikipediaMatch(cleanTopic, h?.title));
+    matchedWikiTitle = relevant?.title || "";
   }
+  const hasWikiMatch = Boolean(matchedWikiTitle);
+  const canonicalTitle = matchedWikiTitle || cleanTopic;
 
   const [pageData, sectionsData, commonsImages, webBundle] = await Promise.all([
-    fetchJsonSafe(
-      `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
-        canonicalTitle
-      )}&prop=pageprops|pageimages|extracts|info&inprop=url&explaintext=1&exchars=14000&piprop=original|thumbnail&pithumbsize=1200&format=json`
-    ),
-    fetchJsonSafe(
-      `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(
-        canonicalTitle
-      )}&prop=sections&format=json`
-    ),
-    searchWikimediaCommons(canonicalTitle, maxImages),
-    multiEngineWebSearch(canonicalTitle !== cleanTopic ? `${canonicalTitle} ${cleanTopic}` : cleanTopic, {
+    hasWikiMatch
+      ? fetchJsonSafe(
+          `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
+            matchedWikiTitle
+          )}&prop=pageprops|pageimages|extracts|info&inprop=url&explaintext=1&exchars=14000&piprop=original|thumbnail&pithumbsize=1200&format=json`
+        )
+      : Promise.resolve(null),
+    hasWikiMatch
+      ? fetchJsonSafe(
+          `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(
+            matchedWikiTitle
+          )}&prop=sections&format=json`
+        )
+      : Promise.resolve(null),
+    searchWikimediaCommons(hasWikiMatch ? matchedWikiTitle : entityQuery || cleanTopic, maxImages),
+    multiEngineWebSearch(cleanTopic, {
       maxResults: 12,
     }),
   ]);
 
   const pageObj = Object.values(pageData?.query?.pages || {})[0] || null;
-  const isMissingPage = !pageObj || Boolean(pageObj.missing);
+  const isMissingPage = !hasWikiMatch || !pageObj || Boolean(pageObj.missing);
   const qid = (!isMissingPage && pageObj?.pageprops?.wikibase_item) || selectedQid || "";
   const newsArticles = [...(webBundle.googleNews || []), ...(webBundle.bingNews || [])].slice(0, maxNews);
   const wikipediaUrl = !isMissingPage ? pageObj?.fullurl || "" : "";
-  const fullExtract = !isMissingPage ? String(pageObj?.extract || "").trim() : "";
+  const rawWikiExtract = !isMissingPage ? String(pageObj?.extract || "").trim() : "";
+  const webFallbackNotes = [
+    ...(webBundle.instantTopics || []),
+    ...(webBundle.webResults || []).map((w) => [w.title, w.snippet].filter(Boolean).join(": ")),
+    ...newsArticles.map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
+  ]
+    .filter(Boolean)
+    .slice(0, 10)
+    .join("\n\n");
+  const fullExtract = rawWikiExtract || webFallbackNotes;
   const leadImageUrl = !isMissingPage
     ? pageObj?.original?.source || pageObj?.thumbnail?.source || ""
     : "";
