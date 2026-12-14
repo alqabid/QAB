@@ -1,236 +1,6 @@
 {
-  "updatedAt": "2026-12-14T09:59:10.535Z",
+  "updatedAt": "2026-12-14T10:12:02.570Z",
   "stories": [
-    {
-      "id": "wn_49fe3a66fc",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
-      "hookHeadline": "WHO IS LINDSAY WAGNER? THE BIONIC WOMAN STAR, 77, SAYS S",
-      "viralTitle": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' #shorts",
-      "summary": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
-      "sourceName": "Nacionale",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeVZQWGRYdG9nR2xaa3RWVGt2d2ZqUTRMbDh4amI1OFJfWnJoUloxeFVLSVBsSGt6Vy12U09Velk1YnliMVZzUUNNQnI3b3ZkeVpicDhtcDRsWkVwck5tWXhUY1NDV2k0OXh5b2NNVzlybDd5QVB2YTNROG5qWVFmRkNNc1lZem54UHFkbzktT2k2Ul9hWXhsOENGa1BMOGV4TTU0?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 16:40:24 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Lee Majors",
-      "createdAt": "2026-12-13T16:47:27.438Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Lindsay Wagner",
-          "role": "American actress (born 1949)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lee Majors",
-          "role": "American actor (1939–2026)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#LindsayWagner",
-        "#LeeMajors",
-        "#Lindsay",
-        "#Wagner"
-      ],
-      "youtubeDescription": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\nWho is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LindsayWagner #LeeMajors #Lindsay #Wagner",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death.",
-          "speakerName": "Lindsay Wagner",
-          "speakerRole": "American actress (born 1949)",
-          "subjects": [
-            {
-              "name": "Lindsay Wagner",
-              "role": "American actress (born 1949)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "LindsayWagner",
-        "LeeMajors",
-        "Lindsay",
-        "Wagner"
-      ],
-      "updatedAt": "2026-12-14T09:58:37.576Z"
-    },
-    {
-      "id": "wn_ad0d37e2bf",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s",
-      "hookHeadline": "TRAVIS SCOTT GIFTS VINICIUS JR GTA 6 AF1S",
-      "viralTitle": "Travis Scott Gifts Vinicius Jr Ultra-Rare GTA 6 AF1s #shorts",
-      "summary": "Travis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.",
-      "sourceName": "Thick Accent – Football",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTmExZ014QjZxMHlqLUVSSjZDbHZwcTBfVmRmR2tLS2k3bUdMaUpJUWdIYlViUWZWeVl4eDBYS2hIb2t4XzMzWDhSR2ZUaUdjc0RIblZVM0cwZHZrZDZxZUZ0Y1IyUDM0dzh2Z2tCSWlfYWFEb2xlQ0Q3RDR6Y0lfUXBOTDNKVDNuRTRkSWN0Smo3a3JGUTg1TndqVjhiQk9vQXdYX3g1c3VQdl9XSV9KQ2k5U1M?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 15:23:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T20:05:07.010Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TravisScott",
-        "#ViniciusJr",
-        "#Nike",
-        "#GTA6",
-        "#AirForce1",
-        "#Sneakerhead",
-        "#RapTV",
-        "#Complex",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "TravisScott",
-        "ViniciusJr",
-        "Nike",
-        "GTA6",
-        "AirForce1",
-        "Sneakerhead",
-        "RapTV",
-        "Complex",
-        "shorts",
-        "viral",
-        "trending",
-        "hiphopnews"
-      ],
-      "youtubeDescription": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s\n\nTravis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.\n\n#TravisScott #ViniciusJr #Nike #GTA6 #AirForce1 #Sneakerhead #RapTV #Complex #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Travis Scott gifting Vinicius Junior sneakers",
-        "Nike Air Force 1 GTA 6 edition sneaker reveal",
-        "Limited edition Nike GTA 6 AF1s 600 pairs display",
-        "Vinicius Junior Travis Scott posing with GTA 6 AF1",
-        "Travis Scott Vinicius Junior Nike GTA 6 AF1s",
-        "Vinicius Jr holding Travis Scott Nike Air Force 1"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott just pulled up and gifted Vinicius Junior an ultra-exclusive pair of Nike Air Force 1s.",
-          "layout": "full",
-          "videoQuery": "Travis Scott gifting Vinicius Junior sneakers",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic close-up video of Travis Scott handing rare sneakers to football star Vinicius Junior.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The custom sneakers feature a special design officially themed around the upcoming GTA 6 game.",
-          "layout": "full",
-          "videoQuery": "Nike Air Force 1 GTA 6 edition sneaker reveal",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-detail macro shot showcasing the Nike Air Force 1 GTA 6 design and custom details.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Nike only manufactured 600 pairs of these exact shoes worldwide for this limited drop.",
-          "layout": "full",
-          "videoQuery": "Limited edition Nike GTA 6 AF1s 600 pairs display",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Crisp display angle of the ultra-exclusive Nike GTA 6 Air Force 1 sneaker box and shoe.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-4",
-          "text": "Vinicius now secures one of the rarest pairs on Earth straight from Travis Scott himself.",
-          "layout": "full",
-          "videoQuery": "Vinicius Junior Travis Scott posing with GTA 6 AF1",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Vinicius Junior smiling while holding the ultra-rare pair beside Travis Scott.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "updatedAt": "2026-12-14T09:59:09.815Z"
-    },
     {
       "id": "wn_7426bfe3f5",
       "category": "world",
@@ -627,6 +397,377 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_a49efbc6f2",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+      "hookHeadline": "VIETNAM INKS BOEING DEALS AND TRUMP TOWER APPROVAL",
+      "viralTitle": "Vietnam approves Boeing deals and Trump Tower #shorts",
+      "summary": "Reuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 06:05:02 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:27.035Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump Tower",
+          "canonicalTitle": "Trump Tower",
+          "role": "Skyscraper in Manhattan, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Vietnam",
+        "#Boeing",
+        "#TrumpTower",
+        "#USTrade",
+        "#WorldNews",
+        "#BreakingNews",
+        "#Reuters",
+        "#AviationNews",
+        "#GlobalTrade",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump Tower",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "TrumpTower",
+        "Vietnam",
+        "Boeing",
+        "fyp",
+        "USTrade",
+        "WorldNews",
+        "BreakingNews",
+        "Reuters"
+      ],
+      "youtubeDescription": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement\nReuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Vietnam #Boeing #TrumpTower #USTrade #WorldNews #BreakingNews #Reuters #AviationNews #GlobalTrade #shorts #viral #trending",
+      "videoQueries": [
+        "Boeing airplane tarmac delivery Vietnam",
+        "Trump Tower skyscraper New York exterior",
+        "Vietnam US bilateral trade meeting",
+        "Boeing commercial aircraft flying",
+        "Trump Tower exterior Manhattan",
+        "Vietnam US trade agreement signing"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Reuters reports Vietnam has officially announced commercial aircraft deals with aerospace giant Boeing.",
+          "layout": "full",
+          "videoQuery": "Boeing airplane tarmac delivery Vietnam",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Commercial Boeing passenger jets parked on an airport tarmac with ground crew.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Vietnamese authorities have also granted official government approval for a Trump Tower development.",
+          "layout": "full",
+          "videoQuery": "Trump Tower skyscraper New York exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior tracking shot of the iconic Trump Tower building facade.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Both headline announcements come directly ahead of an upcoming bilateral United States trade agreement.",
+          "layout": "full",
+          "videoQuery": "Vietnam US bilateral trade meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Diplomatic conference table with American and Vietnamese flags ahead of trade negotiations.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_218176c23e",
+      "category": "tech",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Anthropic boss says 'we don't know how' AI models work",
+      "hookHeadline": "ANTHROPIC BOSS: 'WE DON'T KNOW HOW AI WORKS'",
+      "viralTitle": "Anthropic Boss Admits We Don't Know How AI Works #shorts",
+      "summary": "Anthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 04:45:19 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:57.208Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#AI",
+        "#Anthropic",
+        "#DarioAmodei",
+        "#TechNews",
+        "#ArtificialIntelligence",
+        "#CBSNews",
+        "#Tech",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Anthropic",
+        "fyp",
+        "news",
+        "AI",
+        "DarioAmodei",
+        "TechNews",
+        "ArtificialIntelligence",
+        "CBSNews"
+      ],
+      "youtubeDescription": "Anthropic boss says 'we don't know how' AI models work\nAnthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#AI #Anthropic #DarioAmodei #TechNews #ArtificialIntelligence #CBSNews #Tech #BreakingNews #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Dario Amodei Anthropic CBS interview",
+        "Dario Amodei CBS News interview",
+        "Dario Amodei speaking on AI development",
+        "Dario Amodei CBS News AI interview",
+        "Anthropic CEO AI model explanation",
+        "Anthropic boss says don know news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Anthropic chief Dario Amodei has revealed that experts do not know how AI models work.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei Anthropic CBS interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei appearing on camera during a broadcast news interview discussing artificial intelligence.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Speaking to news outlet CBS, the tech boss stated that building AI is like growing a plant.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei CBS News interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Close-up of Dario Amodei during his television appearance explaining artificial intelligence development.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Amodei explained that creating advanced artificial intelligence is completely unlike designing a bridge.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei speaking on AI development",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei making a point during an interview about artificial intelligence engineering.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ff748e101",
+      "category": "genz",
+      "region": "africa",
+      "newsStyle": "genz-culture",
+      "headline": "Burna Boy – Bigger - Voxtrendy",
+      "hookHeadline": "BURNA BOY DROPS NEW TRACK BIGGER",
+      "viralTitle": "Burna Boy Drops Brand New Song Bigger #shorts",
+      "summary": "Nigerian singer-songwriter Burna Boy releases his latest track titled Bigger.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DVDR4dzhCeXVBbU43dUg3OHQ5cVdjdHktOWwyS0Z5Q2hfT3hiNlJMQnVGLUNUbEQzeHdyWGhHcjlsckdNNnh2VHZPTURDcE5wQ3BRMEtqbE9mUWFlUVE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:14:12.654Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Burna Boy",
+          "canonicalTitle": "Burna Boy",
+          "role": "Nigerian singer-songwriter (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BurnaBoy",
+        "#Bigger",
+        "#Afrobeats",
+        "#NigerianMusic",
+        "#MusicNews",
+        "#HipHopCulture",
+        "#Voxtrendy",
+        "#NewMusic",
+        "#RapTV",
+        "#GenZNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Burna Boy",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "BurnaBoy",
+        "Burna",
+        "Bigger",
+        "Voxtrendy",
+        "Afrobeats",
+        "NigerianMusic",
+        "MusicNews"
+      ],
+      "youtubeDescription": "Burna Boy – Bigger - Voxtrendy\nNigerian singer-songwriter Burna Boy releases his latest track titled Bigger.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#BurnaBoy #Bigger #Afrobeats #NigerianMusic #MusicNews #HipHopCulture #Voxtrendy #NewMusic #RapTV #GenZNews #shorts #viral",
+      "videoQueries": [
+        "Burna Boy Bigger music track",
+        "Burna Boy live stage performance",
+        "Burna Boy Nigerian singer footage",
+        "Burna Boy music video clips",
+        "Burna Boy interview speech news",
+        "Burna Boy Bigger Voxtrendy news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nigerian singer-songwriter Burna Boy just landed on Voxtrendy with his track titled Bigger.",
+          "layout": "full",
+          "videoQuery": "Burna Boy Bigger music track",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced dynamic shot of Burna Boy performing on stage with bright neon stage lights.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The 1991-born artist continues building his global catalog with the official release of Bigger.",
+          "layout": "full",
+          "videoQuery": "Burna Boy live stage performance",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen featuring Burna Boy in the studio alongside cover art for the track Bigger.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Burna Boy solidifies his status as a premier Nigerian singer-songwriter with this newest track.",
+          "layout": "full",
+          "videoQuery": "Burna Boy Nigerian singer footage",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-energy crowd footage at a Burna Boy concert with full production lights.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_b4936cb730",
       "category": "world",
       "region": "global",
@@ -761,6 +902,372 @@
       "llmProvider": "gemini:gemini-3.7-flash",
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_788b7d7805",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "‘NRB World Summit 2026’ to Be Held in Dhaka to Attract Expatriate Investment",
+      "hookHeadline": "NRB WORLD SUMMIT 2026 TO BE HELD IN DHAKA",
+      "viralTitle": "NRB World Summit 2026 Set For Dhaka To Boost Investment #shorts",
+      "summary": "The NRB World Summit 2026 is scheduled to take place in Dhaka to attract expatriate investment.",
+      "sourceName": "সাউথ এশিয়ান টাইমস",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rYU45VGhhampoU19TT3ZmWWE0TTBGUlFubWVmVXZqTG5nU3NNMlRtRTg4bGZMaDNiOU1JSTRFUFVzRnpKQ3lvWkJZQjA5WUxPMHI0UVd0Q2JxeHlLQW5HMldpZTJTZ2M?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:27:41 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T20:03:25.437Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Be Held",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#NRBWorldSummit2026",
+        "#Dhaka",
+        "#ExpatriateInvestment",
+        "#BusinessNews",
+        "#Bangladesh",
+        "#InvestmentSummit",
+        "#GlobalBangladesh",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Be Held",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "BeHeld",
+        "WorldSummit",
+        "Held",
+        "Dhaka",
+        "NRBWorldSummit2026",
+        "ExpatriateInvestment",
+        "BusinessNews",
+        "Bangladesh"
+      ],
+      "youtubeDescription": "‘NRB World Summit 2026’ to Be Held in Dhaka to Attract Expatriate Investment\nThe NRB World Summit 2026 is scheduled to take place in Dhaka to attract expatriate investment.\nReported via সাউথ এশিয়ান টাইমস.\nFollow @qabid1 for fast daily world news.\n#NRBWorldSummit2026 #Dhaka #ExpatriateInvestment #BusinessNews #Bangladesh #InvestmentSummit #GlobalBangladesh #NewsShorts #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Dhaka city skyline and buildings",
+        "Business conference presentation hall",
+        "Dhaka city aerial view",
+        "Business summit meeting room",
+        "Expatriate investment conference",
+        "Bangladesh financial district"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The NRB World Summit 2026 is officially set to be held in Dhaka.",
+          "layout": "full",
+          "videoQuery": "Dhaka city skyline and buildings",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Be Held",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A dynamic shot of Dhaka city with bold breaking news text overlay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The major conference aims to actively attract foreign expatriate investment into the country.",
+          "layout": "full",
+          "videoQuery": "Business conference presentation hall",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Be Held",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Professional business investors in a modern conference center.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1c6400f91c",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "[1.0] Woolie's SWORDSPINNER (BIG UPDATE)",
+      "hookHeadline": "WOOLIE'S SWORDSPINNER 1.0 UPDATE LIVE",
+      "viralTitle": "Woolie's Swordspinner Receives Huge 1.0 Update on Mobalytics #shorts",
+      "summary": "Mobalytics has released a major version 1.0 update featuring Woolie's Swordspinner build.",
+      "sourceName": "Mobalytics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nb0RkRk1MWkc5Sk1IekVXMUR4ZHcySmVCY2FQcDdKdkhTOXp4aDI0WTUzandiaWpQczBHV3RHNlhaa2g0WkU5LXJJaDlxNkUzeUtwRlB4b09mRlVwUmlrcm96LUN3bzZj?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 19:21:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T20:04:43.310Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Mobalytics",
+        "#Woolie",
+        "#Swordspinner",
+        "#GamingUpdate",
+        "#Patch10",
+        "#Gaming",
+        "#BuildGuide",
+        "#GamingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Woolie",
+        "fyp",
+        "news",
+        "Mobalytics",
+        "Swordspinner",
+        "GamingUpdate",
+        "Patch10",
+        "Gaming"
+      ],
+      "youtubeDescription": "[1.0] Woolie's SWORDSPINNER (BIG UPDATE)\nMobalytics has released a major version 1.0 update featuring Woolie's Swordspinner build.\nReported via Mobalytics.\nFollow @qabid1 for fast daily world news.\n#Mobalytics #Woolie #Swordspinner #GamingUpdate #Patch10 #Gaming #BuildGuide #GamingNews #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Mobalytics Woolie Swordspinner 1.0 update",
+        "Woolie Swordspinner gameplay strategy update",
+        "Mobalytics Woolie build setup guide",
+        "Woolie Swordspinner patch 1.0 release",
+        "Woolie SWORDSPINNER BIG UPDATE news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Mobalytics has released a major version 1.0 update for Woolie's Swordspinner build.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Woolie Swordspinner 1.0 update",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Gaming Anchor",
+          "subjects": [],
+          "visualPrompt": "Bold graphic banner highlighting Mobalytics 1.0 update for Woolie's Swordspinner build.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The new release features key gameplay adjustments for the updated Swordspinner strategy.",
+          "layout": "full",
+          "videoQuery": "Woolie Swordspinner gameplay strategy update",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Gaming Anchor",
+          "subjects": [],
+          "visualPrompt": "Dynamic gaming gameplay clip showing Swordspinner build mechanics in action.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Full build details and setup guides are available right now on Mobalytics.",
+          "layout": "full",
+          "videoQuery": "Mobalytics Woolie build setup guide",
+          "speakerName": "QAB Presenter",
+          "speakerRole": "Gaming Anchor",
+          "subjects": [],
+          "visualPrompt": "Screen overview of Mobalytics website displaying the updated 1.0 Swordspinner build page.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ad0d37e2bf",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s",
+      "hookHeadline": "TRAVIS SCOTT GIFTS VINICIUS JR GTA 6 AF1S",
+      "viralTitle": "Travis Scott Gifts Vinicius Jr Ultra-Rare GTA 6 AF1s #shorts",
+      "summary": "Travis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.",
+      "sourceName": "Thick Accent – Football",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTmExZ014QjZxMHlqLUVSSjZDbHZwcTBfVmRmR2tLS2k3bUdMaUpJUWdIYlViUWZWeVl4eDBYS2hIb2t4XzMzWDhSR2ZUaUdjc0RIblZVM0cwZHZrZDZxZUZ0Y1IyUDM0dzh2Z2tCSWlfYWFEb2xlQ0Q3RDR6Y0lfUXBOTDNKVDNuRTRkSWN0Smo3a3JGUTg1TndqVjhiQk9vQXdYX3g1c3VQdl9XSV9KQ2k5U1M?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 15:23:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-13T20:05:07.010Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#TravisScott",
+        "#ViniciusJr",
+        "#Nike",
+        "#GTA6",
+        "#AirForce1",
+        "#Sneakerhead",
+        "#RapTV",
+        "#Complex",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "TravisScott",
+        "ViniciusJr",
+        "Nike",
+        "GTA6",
+        "AirForce1",
+        "Sneakerhead",
+        "RapTV",
+        "Complex",
+        "shorts",
+        "viral",
+        "trending",
+        "hiphopnews"
+      ],
+      "youtubeDescription": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s\n\nTravis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.\n\n#TravisScott #ViniciusJr #Nike #GTA6 #AirForce1 #Sneakerhead #RapTV #Complex #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Travis Scott gifting Vinicius Junior sneakers",
+        "Nike Air Force 1 GTA 6 edition sneaker reveal",
+        "Limited edition Nike GTA 6 AF1s 600 pairs display",
+        "Vinicius Junior Travis Scott posing with GTA 6 AF1",
+        "Travis Scott Vinicius Junior Nike GTA 6 AF1s",
+        "Vinicius Jr holding Travis Scott Nike Air Force 1"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott just pulled up and gifted Vinicius Junior an ultra-exclusive pair of Nike Air Force 1s.",
+          "layout": "full",
+          "videoQuery": "Travis Scott gifting Vinicius Junior sneakers",
+          "speakerName": "Host",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic close-up video of Travis Scott handing rare sneakers to football star Vinicius Junior.",
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-2",
+          "text": "The custom sneakers feature a special design officially themed around the upcoming GTA 6 game.",
+          "layout": "full",
+          "videoQuery": "Nike Air Force 1 GTA 6 edition sneaker reveal",
+          "speakerName": "Host",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-detail macro shot showcasing the Nike Air Force 1 GTA 6 design and custom details.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-3",
+          "text": "Nike only manufactured 600 pairs of these exact shoes worldwide for this limited drop.",
+          "layout": "full",
+          "videoQuery": "Limited edition Nike GTA 6 AF1s 600 pairs display",
+          "speakerName": "Host",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Crisp display angle of the ultra-exclusive Nike GTA 6 Air Force 1 sneaker box and shoe.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        },
+        {
+          "id": "beat-4",
+          "text": "Vinicius now secures one of the rarest pairs on Earth straight from Travis Scott himself.",
+          "layout": "full",
+          "videoQuery": "Vinicius Junior Travis Scott posing with GTA 6 AF1",
+          "speakerName": "Host",
+          "speakerRole": "Culture Reporter",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of Vinicius Junior smiling while holding the ultra-rare pair beside Travis Scott.",
+          "transition": "none",
+          "sfx": "none",
+          "motion": "zoom-in"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "updatedAt": "2026-12-14T09:59:09.815Z"
     },
     {
       "id": "wn_47e2bbeae9",
@@ -1472,6 +1979,89 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_49fe3a66fc",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
+      "hookHeadline": "WHO IS LINDSAY WAGNER? THE BIONIC WOMAN STAR, 77, SAYS S",
+      "viralTitle": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' #shorts",
+      "summary": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
+      "sourceName": "Nacionale",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeVZQWGRYdG9nR2xaa3RWVGt2d2ZqUTRMbDh4amI1OFJfWnJoUloxeFVLSVBsSGt6Vy12U09Velk1YnliMVZzUUNNQnI3b3ZkeVpicDhtcDRsWkVwck5tWXhUY1NDV2k0OXh5b2NNVzlybDd5QVB2YTNROG5qWVFmRkNNc1lZem54UHFkbzktT2k2Ul9hWXhsOENGa1BMOGV4TTU0?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 13 Dec 2026 16:40:24 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Lee Majors",
+      "createdAt": "2026-12-13T16:47:27.438Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Lindsay Wagner",
+          "role": "American actress (born 1949)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Lee Majors",
+          "role": "American actor (1939–2026)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#LindsayWagner",
+        "#LeeMajors",
+        "#Lindsay",
+        "#Wagner"
+      ],
+      "youtubeDescription": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\nWho is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LindsayWagner #LeeMajors #Lindsay #Wagner",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death.",
+          "speakerName": "Lindsay Wagner",
+          "speakerRole": "American actress (born 1949)",
+          "subjects": [
+            {
+              "name": "Lindsay Wagner",
+              "role": "American actress (born 1949)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "LindsayWagner",
+        "LeeMajors",
+        "Lindsay",
+        "Wagner"
+      ],
+      "updatedAt": "2026-12-14T09:58:37.576Z"
     },
     {
       "id": "wn_318d4777ed",
@@ -2285,596 +2875,6 @@
           "sfx": "boom"
         }
       ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a49efbc6f2",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
-      "hookHeadline": "VIETNAM INKS BOEING DEALS AND TRUMP TOWER APPROVAL",
-      "viralTitle": "Vietnam approves Boeing deals and Trump Tower #shorts",
-      "summary": "Reuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 06:05:02 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-14T06:13:27.035Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump Tower",
-          "canonicalTitle": "Trump Tower",
-          "role": "Skyscraper in Manhattan, New York",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Vietnam",
-        "#Boeing",
-        "#TrumpTower",
-        "#USTrade",
-        "#WorldNews",
-        "#BreakingNews",
-        "#Reuters",
-        "#AviationNews",
-        "#GlobalTrade",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Trump Tower",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "TrumpTower",
-        "Vietnam",
-        "Boeing",
-        "fyp",
-        "USTrade",
-        "WorldNews",
-        "BreakingNews",
-        "Reuters"
-      ],
-      "youtubeDescription": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement\nReuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Vietnam #Boeing #TrumpTower #USTrade #WorldNews #BreakingNews #Reuters #AviationNews #GlobalTrade #shorts #viral #trending",
-      "videoQueries": [
-        "Boeing airplane tarmac delivery Vietnam",
-        "Trump Tower skyscraper New York exterior",
-        "Vietnam US bilateral trade meeting",
-        "Boeing commercial aircraft flying",
-        "Trump Tower exterior Manhattan",
-        "Vietnam US trade agreement signing"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Reuters reports Vietnam has officially announced commercial aircraft deals with aerospace giant Boeing.",
-          "layout": "full",
-          "videoQuery": "Boeing airplane tarmac delivery Vietnam",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Commercial Boeing passenger jets parked on an airport tarmac with ground crew.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Vietnamese authorities have also granted official government approval for a Trump Tower development.",
-          "layout": "full",
-          "videoQuery": "Trump Tower skyscraper New York exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior tracking shot of the iconic Trump Tower building facade.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Both headline announcements come directly ahead of an upcoming bilateral United States trade agreement.",
-          "layout": "full",
-          "videoQuery": "Vietnam US bilateral trade meeting",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Diplomatic conference table with American and Vietnamese flags ahead of trade negotiations.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.7-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_218176c23e",
-      "category": "tech",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Anthropic boss says 'we don't know how' AI models work",
-      "hookHeadline": "ANTHROPIC BOSS: 'WE DON'T KNOW HOW AI WORKS'",
-      "viralTitle": "Anthropic Boss Admits We Don't Know How AI Works #shorts",
-      "summary": "Anthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 04:45:19 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-14T06:13:57.208Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#AI",
-        "#Anthropic",
-        "#DarioAmodei",
-        "#TechNews",
-        "#ArtificialIntelligence",
-        "#CBSNews",
-        "#Tech",
-        "#BreakingNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Anthropic",
-        "fyp",
-        "news",
-        "AI",
-        "DarioAmodei",
-        "TechNews",
-        "ArtificialIntelligence",
-        "CBSNews"
-      ],
-      "youtubeDescription": "Anthropic boss says 'we don't know how' AI models work\nAnthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#AI #Anthropic #DarioAmodei #TechNews #ArtificialIntelligence #CBSNews #Tech #BreakingNews #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Dario Amodei Anthropic CBS interview",
-        "Dario Amodei CBS News interview",
-        "Dario Amodei speaking on AI development",
-        "Dario Amodei CBS News AI interview",
-        "Anthropic CEO AI model explanation",
-        "Anthropic boss says don know news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Anthropic chief Dario Amodei has revealed that experts do not know how AI models work.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei Anthropic CBS interview",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Dario Amodei appearing on camera during a broadcast news interview discussing artificial intelligence.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Speaking to news outlet CBS, the tech boss stated that building AI is like growing a plant.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei CBS News interview",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Close-up of Dario Amodei during his television appearance explaining artificial intelligence development.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Amodei explained that creating advanced artificial intelligence is completely unlike designing a bridge.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei speaking on AI development",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Dario Amodei making a point during an interview about artificial intelligence engineering.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8ff748e101",
-      "category": "genz",
-      "region": "africa",
-      "newsStyle": "genz-culture",
-      "headline": "Burna Boy – Bigger - Voxtrendy",
-      "hookHeadline": "BURNA BOY DROPS NEW TRACK BIGGER",
-      "viralTitle": "Burna Boy Drops Brand New Song Bigger #shorts",
-      "summary": "Nigerian singer-songwriter Burna Boy releases his latest track titled Bigger.",
-      "sourceName": "Voxtrendy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DVDR4dzhCeXVBbU43dUg3OHQ5cVdjdHktOWwyS0Z5Q2hfT3hiNlJMQnVGLUNUbEQzeHdyWGhHcjlsckdNNnh2VHZPTURDcE5wQ3BRMEtqbE9mUWFlUVE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-14T06:14:12.654Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Burna Boy",
-          "canonicalTitle": "Burna Boy",
-          "role": "Nigerian singer-songwriter (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#BurnaBoy",
-        "#Bigger",
-        "#Afrobeats",
-        "#NigerianMusic",
-        "#MusicNews",
-        "#HipHopCulture",
-        "#Voxtrendy",
-        "#NewMusic",
-        "#RapTV",
-        "#GenZNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Burna Boy",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "BurnaBoy",
-        "Burna",
-        "Bigger",
-        "Voxtrendy",
-        "Afrobeats",
-        "NigerianMusic",
-        "MusicNews"
-      ],
-      "youtubeDescription": "Burna Boy – Bigger - Voxtrendy\nNigerian singer-songwriter Burna Boy releases his latest track titled Bigger.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#BurnaBoy #Bigger #Afrobeats #NigerianMusic #MusicNews #HipHopCulture #Voxtrendy #NewMusic #RapTV #GenZNews #shorts #viral",
-      "videoQueries": [
-        "Burna Boy Bigger music track",
-        "Burna Boy live stage performance",
-        "Burna Boy Nigerian singer footage",
-        "Burna Boy music video clips",
-        "Burna Boy interview speech news",
-        "Burna Boy Bigger Voxtrendy news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Nigerian singer-songwriter Burna Boy just landed on Voxtrendy with his track titled Bigger.",
-          "layout": "full",
-          "videoQuery": "Burna Boy Bigger music track",
-          "speakerName": "Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced dynamic shot of Burna Boy performing on stage with bright neon stage lights.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The 1991-born artist continues building his global catalog with the official release of Bigger.",
-          "layout": "full",
-          "videoQuery": "Burna Boy live stage performance",
-          "speakerName": "Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen featuring Burna Boy in the studio alongside cover art for the track Bigger.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Burna Boy solidifies his status as a premier Nigerian singer-songwriter with this newest track.",
-          "layout": "full",
-          "videoQuery": "Burna Boy Nigerian singer footage",
-          "speakerName": "Host",
-          "speakerRole": "Culture Desk Anchor",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-energy crowd footage at a Burna Boy concert with full production lights.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_788b7d7805",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "‘NRB World Summit 2026’ to Be Held in Dhaka to Attract Expatriate Investment",
-      "hookHeadline": "NRB WORLD SUMMIT 2026 TO BE HELD IN DHAKA",
-      "viralTitle": "NRB World Summit 2026 Set For Dhaka To Boost Investment #shorts",
-      "summary": "The NRB World Summit 2026 is scheduled to take place in Dhaka to attract expatriate investment.",
-      "sourceName": "সাউথ এশিয়ান টাইমস",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rYU45VGhhampoU19TT3ZmWWE0TTBGUlFubWVmVXZqTG5nU3NNMlRtRTg4bGZMaDNiOU1JSTRFUFVzRnpKQ3lvWkJZQjA5WUxPMHI0UVd0Q2JxeHlLQW5HMldpZTJTZ2M?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:27:41 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T20:03:25.437Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Be Held",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NRBWorldSummit2026",
-        "#Dhaka",
-        "#ExpatriateInvestment",
-        "#BusinessNews",
-        "#Bangladesh",
-        "#InvestmentSummit",
-        "#GlobalBangladesh",
-        "#NewsShorts",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Be Held",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "BeHeld",
-        "WorldSummit",
-        "Held",
-        "Dhaka",
-        "NRBWorldSummit2026",
-        "ExpatriateInvestment",
-        "BusinessNews",
-        "Bangladesh"
-      ],
-      "youtubeDescription": "‘NRB World Summit 2026’ to Be Held in Dhaka to Attract Expatriate Investment\nThe NRB World Summit 2026 is scheduled to take place in Dhaka to attract expatriate investment.\nReported via সাউথ এশিয়ান টাইমস.\nFollow @qabid1 for fast daily world news.\n#NRBWorldSummit2026 #Dhaka #ExpatriateInvestment #BusinessNews #Bangladesh #InvestmentSummit #GlobalBangladesh #NewsShorts #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Dhaka city skyline and buildings",
-        "Business conference presentation hall",
-        "Dhaka city aerial view",
-        "Business summit meeting room",
-        "Expatriate investment conference",
-        "Bangladesh financial district"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The NRB World Summit 2026 is officially set to be held in Dhaka.",
-          "layout": "full",
-          "videoQuery": "Dhaka city skyline and buildings",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Be Held",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "A dynamic shot of Dhaka city with bold breaking news text overlay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The major conference aims to actively attract foreign expatriate investment into the country.",
-          "layout": "full",
-          "videoQuery": "Business conference presentation hall",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Be Held",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Anna_Held_I.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Professional business investors in a modern conference center.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1c6400f91c",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "[1.0] Woolie's SWORDSPINNER (BIG UPDATE)",
-      "hookHeadline": "WOOLIE'S SWORDSPINNER 1.0 UPDATE LIVE",
-      "viralTitle": "Woolie's Swordspinner Receives Huge 1.0 Update on Mobalytics #shorts",
-      "summary": "Mobalytics has released a major version 1.0 update featuring Woolie's Swordspinner build.",
-      "sourceName": "Mobalytics",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nb0RkRk1MWkc5Sk1IekVXMUR4ZHcySmVCY2FQcDdKdkhTOXp4aDI0WTUzandiaWpQczBHV3RHNlhaa2g0WkU5LXJJaDlxNkUzeUtwRlB4b09mRlVwUmlrcm96LUN3bzZj?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:21:07 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T20:04:43.310Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Mobalytics",
-        "#Woolie",
-        "#Swordspinner",
-        "#GamingUpdate",
-        "#Patch10",
-        "#Gaming",
-        "#BuildGuide",
-        "#GamingNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Woolie",
-        "fyp",
-        "news",
-        "Mobalytics",
-        "Swordspinner",
-        "GamingUpdate",
-        "Patch10",
-        "Gaming"
-      ],
-      "youtubeDescription": "[1.0] Woolie's SWORDSPINNER (BIG UPDATE)\nMobalytics has released a major version 1.0 update featuring Woolie's Swordspinner build.\nReported via Mobalytics.\nFollow @qabid1 for fast daily world news.\n#Mobalytics #Woolie #Swordspinner #GamingUpdate #Patch10 #Gaming #BuildGuide #GamingNews #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Mobalytics Woolie Swordspinner 1.0 update",
-        "Woolie Swordspinner gameplay strategy update",
-        "Mobalytics Woolie build setup guide",
-        "Woolie Swordspinner patch 1.0 release",
-        "Woolie SWORDSPINNER BIG UPDATE news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Mobalytics has released a major version 1.0 update for Woolie's Swordspinner build.",
-          "layout": "full",
-          "videoQuery": "Mobalytics Woolie Swordspinner 1.0 update",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Gaming Anchor",
-          "subjects": [],
-          "visualPrompt": "Bold graphic banner highlighting Mobalytics 1.0 update for Woolie's Swordspinner build.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The new release features key gameplay adjustments for the updated Swordspinner strategy.",
-          "layout": "full",
-          "videoQuery": "Woolie Swordspinner gameplay strategy update",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Gaming Anchor",
-          "subjects": [],
-          "visualPrompt": "Dynamic gaming gameplay clip showing Swordspinner build mechanics in action.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Full build details and setup guides are available right now on Mobalytics.",
-          "layout": "full",
-          "videoQuery": "Mobalytics Woolie build setup guide",
-          "speakerName": "QAB Presenter",
-          "speakerRole": "Gaming Anchor",
-          "subjects": [],
-          "visualPrompt": "Screen overview of Mobalytics website displaying the updated 1.0 Swordspinner build page.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
