@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ffmpegPath, probeMedia, runCommand } from "./env.mjs";
+import { ffmpegPath, runCommand } from "./env.mjs";
+import { generateWan22Video } from "./wan-video.mjs";
 
 const UA = "QABDocumentaryEngine/1.0 (https://qab-studio-sage.vercel.app)";
 
@@ -416,80 +417,27 @@ export async function searchWikimediaVideos(query, limit = 4) {
 }
 
 /**
- * Generates an original 16:9 cinema B-roll video clip using free Hugging Face router video models
- * (Wan2.1 / LTX-Video / CogVideoX) when HF_TOKEN is configured, normalized to 1920x1080 H.264 MP4.
+ * Generates an original 16:9 cinema B-roll video clip powered by open-source Wan2.2
+ * (ZeroGPU Wan2.2-14B I2V Spaces + Hugging Face Inference Providers Wan2.2-TI2V-5B / T2V-A14B),
+ * normalized to 1920x1080 H.264 MP4.
  */
-export async function generateFreeAiVideo({ prompt, outMp4Path, hfToken = process.env.HF_TOKEN } = {}) {
-  const token = String(hfToken || "").trim();
-  const cleanPrompt = String(prompt || "").trim();
-  if (!token || !cleanPrompt || !outMp4Path) return null;
-
-  const models = [
-    "Lightricks/LTX-Video",
-    "Wan-AI/Wan2.1-T2V-14B",
-    "THUDM/CogVideoX-5b",
-  ];
-  const fullPrompt = `${cleanPrompt}, 35mm documentary film cinematography, natural realistic motion, moody ambient lighting, shallow depth of field, zero text, no watermarks`;
-
-  for (const model of models) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 45_000);
-    try {
-      const res = await fetch(`https://router.huggingface.co/hf-inference/models/${model}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          inputs: fullPrompt,
-          parameters: { num_frames: 49, width: 768, height: 432 },
-        }),
-        signal: ctrl.signal,
-      });
-      clearTimeout(timer);
-      if (!res.ok) continue;
-      const ctype = String(res.headers.get("content-type") || "").toLowerCase();
-      if (ctype.includes("json") || ctype.includes("text")) continue;
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length < 40_000) continue;
-
-      const rawPath = `${outMp4Path}.raw.mp4`;
-      fs.mkdirSync(path.dirname(outMp4Path), { recursive: true });
-      fs.writeFileSync(rawPath, buf);
-
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-i",
-        rawPath,
-        "-vf",
-        "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "21",
-        "-pix_fmt",
-        "yuv420p",
-        "-an",
-        outMp4Path,
-      ]);
-      if (fs.existsSync(rawPath)) fs.unlinkSync(rawPath);
-      if (fs.existsSync(outMp4Path) && fs.statSync(outMp4Path).size > 25_000) {
-        const probe = await probeMedia(outMp4Path).catch(() => null);
-        return {
-          path: outMp4Path,
-          model,
-          durationSec: probe?.durationSec || 3,
-          credit: `AI Cinema (${model.split("/")[0]})`,
-        };
-      }
-    } catch {
-      clearTimeout(timer);
-    }
-  }
-  return null;
+export async function generateFreeAiVideo({
+  prompt,
+  outMp4Path,
+  inputImagePath = "",
+  aspect = "16:9",
+  durationSec = 3.5,
+  seed = 42,
+} = {}) {
+  return generateWan22Video({
+    prompt,
+    outMp4Path,
+    inputImagePath,
+    aspect,
+    style: "documentary",
+    durationSec,
+    seed,
+  });
 }
 
 /**

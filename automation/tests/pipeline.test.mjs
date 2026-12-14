@@ -40,6 +40,7 @@ import {
   detectMusicianSubject,
   extractBeatVisualQueries,
   formatUserDocumentaryTitle,
+  generateFreeAiVideo,
   isExplicitDocumentaryTitle,
   pickCleanEditorialHighlight,
   pickDocumentaryScore,
@@ -47,6 +48,13 @@ import {
   resolveDocumentaryTitle,
   sanitizeDocumentaryTitle,
 } from "../scripts/lib/doc-media.mjs";
+import {
+  WAN22_PROVIDER_MODELS,
+  WAN22_ZEROGPU_SPACES,
+  buildWan22CinemaPrompt,
+  generateWan22Video,
+  resolveWan22TargetDims,
+} from "../scripts/lib/wan-video.mjs";
 import {
   normalizeOAuthTokenData,
   hasSecretsWritePermission,
@@ -881,4 +889,40 @@ test("Documentary title locking preserves explicit user titles and researcher pa
 
   const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
   assert.match(indexHtml, /id="docAutoPickChk"\s+type="checkbox"\s+checked/i);
+});
+
+test("Wan2.2 open-source integration exposes ZeroGPU & HF provider targets, aspect dims, and clean disable toggle", async () => {
+  assert.ok(WAN22_ZEROGPU_SPACES.includes("zerogpu-aoti/wan2-2-fp8da-aoti-faster"));
+  assert.ok(WAN22_ZEROGPU_SPACES.length >= 4);
+  assert.ok(WAN22_PROVIDER_MODELS.includes("Wan-AI/Wan2.2-TI2V-5B"));
+  assert.ok(WAN22_PROVIDER_MODELS.includes("Wan-AI/Wan2.2-T2V-A14B"));
+
+  const dims169 = resolveWan22TargetDims("16:9");
+  assert.deepEqual(dims169, { width: 1920, height: 1080, keyframeWidth: 1280, keyframeHeight: 720 });
+  const dims916 = resolveWan22TargetDims("9:16");
+  assert.deepEqual(dims916, { width: 1080, height: 1920, keyframeWidth: 768, keyframeHeight: 1344 });
+
+  const docPrompt = buildWan22CinemaPrompt("Wall Street trading floor at dusk", { aspect: "16:9", style: "documentary" });
+  assert.match(docPrompt, /16:9 35mm film framing/i);
+  assert.match(docPrompt, /zero text, no watermarks/i);
+  const newsPrompt = buildWan22CinemaPrompt("Breaking press briefing", { aspect: "9:16", style: "news" });
+  assert.match(newsPrompt, /vertical 9:16 editorial composition/i);
+
+  const prevDisable = process.env.ENABLE_WAN22;
+  try {
+    process.env.ENABLE_WAN22 = "false";
+    const res1 = await generateWan22Video({
+      prompt: "test shot",
+      outMp4Path: path.join(AUTOMATION_ROOT, ".tmp-wan-disabled.mp4"),
+    });
+    assert.equal(res1, null);
+    const res2 = await generateFreeAiVideo({
+      prompt: "test documentary shot",
+      outMp4Path: path.join(AUTOMATION_ROOT, ".tmp-wan-disabled2.mp4"),
+    });
+    assert.equal(res2, null);
+  } finally {
+    if (prevDisable === undefined) delete process.env.ENABLE_WAN22;
+    else process.env.ENABLE_WAN22 = prevDisable;
+  }
 });

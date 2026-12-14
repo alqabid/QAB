@@ -29,6 +29,7 @@ import {
 import { buildXNewsFeedSpecs } from "./lib/x-trends.mjs";
 import { downloadDirectXVideo, fetchFreeXPost, parseXPostUrl } from "./lib/x-media.mjs";
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
+import { generateWan22Video } from "./lib/wan-video.mjs";
 import {
   CATEGORY_META,
   buildViralHashtagsAndTags,
@@ -3098,6 +3099,7 @@ export async function publishWorldNews({
           mediaFiles[fname] = abs;
           editorialPhotos.push({
             rel: `work/${projectId}/${fname}`,
+            filePath: abs,
             credit: item.credit || story.sourceName || "Editorial Photo",
           });
         }
@@ -3113,6 +3115,7 @@ export async function publishWorldNews({
         if (editorialPhotos.length === 0) {
           editorialPhotos.push({
             rel: sharedHeroBgRel,
+            filePath: heroAbs,
             credit: story.sourceName || "Editorial Photo",
           });
         }
@@ -3150,9 +3153,52 @@ export async function publishWorldNews({
       editorialPhotos.length > 0 &&
       (allowPhotoFallback || Boolean(story.xPostUrl) || !requireRealVideo);
     if (allowEditorialFallback) {
-      console.log(
-        `[WORLD-NEWS] Compiling AI Editorial Research broadcast Short from ${editorialPhotos.length} verified open-web photo(s).`
-      );
+      if (!isDemo && process.env.ENABLE_WAN22_NEWS !== "false") {
+        const photosToAnimate = editorialPhotos.filter((p) => p?.filePath && fs.existsSync(p.filePath)).slice(0, 2);
+        for (let pi = 0; pi < photosToAnimate.length; pi++) {
+          const photo = photosToAnimate[pi];
+          const fname = `wan-news-${pi + 1}.mp4`;
+          const absMp4 = path.join(workDir, fname);
+          try {
+            const wanRes = await generateWan22Video({
+              prompt: rawBeats[pi]?.videoQuery || story.headline,
+              inputImagePath: photo.filePath,
+              outMp4Path: absMp4,
+              aspect: "9:16",
+              style: "news",
+              durationSec: 3.5,
+              seed: 100 + pi,
+            });
+            if (wanRes?.path && fs.existsSync(absMp4)) {
+              mediaFiles[fname] = absMp4;
+              const clipObj = {
+                filename: fname,
+                filePath: absMp4,
+                relPath: `work/${projectId}/${fname}`,
+                durationSec: wanRes.durationSec || 3.5,
+                credit: `Wan2.2 AI Motion · ${photo.credit || story.sourceName || "News"}`,
+                suggestedStartSec: 0,
+              };
+              videoClips.push(clipObj);
+              console.log(`[WORLD-NEWS:WAN2.2] Animated editorial photo #${pi + 1} (${wanRes.provider || wanRes.model}) -> ${fname}`);
+            }
+          } catch {
+            // Non-fatal: continue with static editorial photo fallback
+          }
+        }
+        if (videoClips.length > 0) {
+          for (let bi = 0; bi < rawBeats.length; bi++) {
+            if (!beatClipMap[bi]) {
+              beatClipMap[bi] = videoClips[bi % videoClips.length];
+            }
+          }
+        }
+      }
+      if (videoClips.length === 0) {
+        console.log(
+          `[WORLD-NEWS] Compiling AI Editorial Research broadcast Short from ${editorialPhotos.length} verified open-web photo(s).`
+        );
+      }
     }
 
     if (requireRealVideo && !isDemo && videoClips.length === 0 && !allowEditorialFallback) {

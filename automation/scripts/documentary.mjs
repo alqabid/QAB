@@ -944,29 +944,8 @@ export async function produceDocumentary(opts = {}) {
       projectId
     );
 
-    // Generate up to 3 bespoke 16:9 AI cinema video clips when HF_TOKEN is configured
-    let aiVidCount = 0;
-    for (let bi = 0; bi < flatBeats.length && aiVidCount < 3; bi++) {
-      if (bi !== 0 && bi % 3 !== 2) continue;
-      const b = flatBeats[bi];
-      const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
-      const outMp4 = path.join(publicStageDir, `ai-clip-${aiVidCount + 1}.mp4`);
-      const genVid = await generateFreeAiVideo({ prompt, outMp4Path: outMp4 });
-      if (genVid?.path) {
-        const entry = {
-          relPath: `doc-assets/${projectId}/ai-clip-${aiVidCount + 1}.mp4`,
-          query: prompt,
-          title: b.onScreenTitle || doc.canonicalTitle,
-          credit: genVid.credit,
-          durationFrames: Math.max(60, Math.floor((genVid.durationSec || 3) * FPS)),
-        };
-        beatAiVideos.set(b.id || `idx-${bi}`, entry);
-        clipFiles.push(entry);
-        aiVidCount++;
-      }
-    }
-
-    // Fetch landscape-preferred entity stills + generate 16:9 cinema still when needed
+    // Fetch landscape-preferred entity stills first so Wan2.2 can animate real documentary frames (I2V)
+    const beatImageAbsPaths = new Map();
     for (let bi = 0; bi < Math.min(12, flatBeats.length); bi++) {
       const b = flatBeats[bi];
       const bQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
@@ -978,6 +957,7 @@ export async function produceDocumentary(opts = {}) {
           aspectRatio: fetched.aspectRatio || 1.778,
           credit: "",
         });
+        beatImageAbsPaths.set(bi, entityImgPath);
       } else if (bi < 5 && b.aiVideoPrompt) {
         const aiStillPath = path.join(workDir, `still-${bi + 1}.png`);
         const stillRes = await generateFreeAiImage({
@@ -988,13 +968,48 @@ export async function produceDocumentary(opts = {}) {
           seed: 300 + bi,
         });
         if (stillRes?.path && fs.existsSync(stillRes.path)) {
-          fs.copyFileSync(stillRes.path, path.join(publicStageDir, `still-${bi + 1}.png`));
+          const stagedStillPath = path.join(publicStageDir, `still-${bi + 1}.png`);
+          fs.copyFileSync(stillRes.path, stagedStillPath);
           beatEntityImages.set(b.id || `idx-${bi}`, {
             relPath: `doc-assets/${projectId}/still-${bi + 1}.png`,
             aspectRatio: 1.778,
             credit: "",
           });
+          beatImageAbsPaths.set(bi, stagedStillPath);
         }
+      }
+    }
+
+    // Generate up to 3 bespoke 16:9 Wan2.2 AI cinema video clips (ZeroGPU I2V or HF Inference Providers)
+    let aiVidCount = 0;
+    for (let bi = 0; bi < flatBeats.length && aiVidCount < 3; bi++) {
+      if (bi !== 0 && bi % 3 !== 2) continue;
+      const b = flatBeats[bi];
+      const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
+      const outMp4 = path.join(publicStageDir, `ai-clip-${aiVidCount + 1}.mp4`);
+      const inputImagePath = beatImageAbsPaths.get(bi) || "";
+      const genVid = await generateFreeAiVideo({
+        prompt,
+        outMp4Path: outMp4,
+        inputImagePath,
+        aspect: "16:9",
+        durationSec: 3.5,
+        seed: 42 + bi,
+      });
+      if (genVid?.path) {
+        console.log(
+          `[DOC:WAN2.2] Generated beat ${bi + 1} cinema clip (${genVid.provider || genVid.model}) -> ${path.basename(outMp4)}`
+        );
+        const entry = {
+          relPath: `doc-assets/${projectId}/ai-clip-${aiVidCount + 1}.mp4`,
+          query: prompt,
+          title: b.onScreenTitle || doc.canonicalTitle,
+          credit: genVid.credit,
+          durationFrames: Math.max(60, Math.floor((genVid.durationSec || 3.5) * FPS)),
+        };
+        beatAiVideos.set(b.id || `idx-${bi}`, entry);
+        clipFiles.push(entry);
+        aiVidCount++;
       }
     }
 
