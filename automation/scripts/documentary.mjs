@@ -52,6 +52,8 @@ import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
 
 const DOCS_QUEUE_PATH = path.join(WORKSPACE_ROOT, "_queue", "documentaries.json");
 const FPS = 30;
+const COLD_OPEN_FRAMES = 105;
+const TRANSITION_FRAMES = 12;
 const MAX_DOC_FRAMES = 480 * FPS; // 8 minutes hard ceiling
 
 export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
@@ -511,7 +513,7 @@ ${
 - Frame the title naturally around WHY the subject matters, how it started, or the turning point (e.g. "How Bitcoin Rewrote Money", "Inside the Creation of ${pkg.coreSubject}").`
 }
 - Keep "displayWord" to 1-2 short lowercase words (like "bitcoin", "kobe", "musk") for a clean cinema thumbnail.
-- Use cinematic visual layouts: "narrative-flow" (kinetic word-by-word typography over real footage), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (single bold number/word over footage), "black-breath" (short 4-8 word dramatic pause on black), "timeline-arc".
+- Use cinematic visual layouts: "narrative-flow" (kinetic word-by-word typography over real footage), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (single animated stat/number over footage), "quote-spotlight" (pure editorial serif quote focus), "black-breath" (short 4-8 word dramatic pause on black), "timeline-arc".
 Return STRICT JSON ONLY.`;
 
   const userPrompt = `EXACT DOCUMENTARY TITLE TO FOCUS ON: ${focusTitle}
@@ -558,7 +560,7 @@ Return JSON:
       "beats": [
         {
           "id": "ch-1-b1",
-          "layout": "narrative-flow|cinema-broll|impact-word|black-breath|timeline-arc",
+          "layout": "narrative-flow|cinema-broll|impact-word|quote-spotlight|black-breath|timeline-arc",
           "narration": "35-65 word engaging spoken paragraph",
           "visualQuery": "specific YouTube/archive video search query matching what is spoken",
           "aiVideoPrompt": "short 16:9 35mm cinema visual prompt depicting this exact scene",
@@ -1184,9 +1186,12 @@ export async function produceDocumentary(opts = {}) {
   doc.chapters = deduplicateDocumentaryChapters(doc.chapters);
   const renderedBeats = [];
   const chapterTimestamps = [];
-  let cursorFrames = 0;
+  let cursorFrames = Math.max(0, COLD_OPEN_FRAMES - TRANSITION_FRAMES);
   let globalBeatIdx = 0;
   let lastClipRelPath = "";
+  let lastResolvedLayout = "";
+  let sameLayoutStreak = 0;
+  const rhythmCycle = ["cinema-broll", "narrative-flow", "impact-word", "quote-spotlight", "timeline-arc"];
   const clipCursorMap = new Map();
 
   const timelineSummary = (research.sections || [])
@@ -1282,6 +1287,7 @@ export async function produceDocumentary(opts = {}) {
         visualCues.push({
           kind: "video",
           src: clipPick.relPath,
+          videoStartFrame: bgVideoStartFrame,
           videoDurationFrames: clipPick.durationFrames,
           aspectRatio: 1.778,
           credit: clipPick.credit || "",
@@ -1295,7 +1301,7 @@ export async function produceDocumentary(opts = {}) {
           credit: imgPick.credit || "",
         });
       }
-      if (beatFrames >= 200 && secondaryClip?.relPath) {
+      if (beatFrames >= 135 && secondaryClip?.relPath) {
         visualCues.push({
           kind: "video",
           src: secondaryClip.relPath,
@@ -1303,6 +1309,16 @@ export async function produceDocumentary(opts = {}) {
           aspectRatio: 1.778,
           credit: secondaryClip.credit || "",
         });
+      } else if (beatFrames >= 135 && localImages.length > 0) {
+        const altImg = localImages.find((im) => im.relPath !== imgPick?.relPath);
+        if (altImg?.relPath) {
+          visualCues.push({
+            kind: "photo",
+            src: altImg.relPath,
+            aspectRatio: altImg.aspectRatio || 1.778,
+            credit: altImg.credit || "",
+          });
+        }
       }
 
       const matchedSocial =
@@ -1317,7 +1333,19 @@ export async function produceDocumentary(opts = {}) {
           ? "[1] Wikipedia"
           : "";
 
-      const resolvedLayout = snippetPick ? "music-moment" : b.layout || "narrative-flow";
+      let resolvedLayout = snippetPick ? "music-moment" : b.layout || "narrative-flow";
+      if (!snippetPick && resolvedLayout === lastResolvedLayout) {
+        sameLayoutStreak++;
+        if (sameLayoutStreak >= 2) {
+          const alt = rhythmCycle[(globalBeatIdx + cIdx) % rhythmCycle.length];
+          resolvedLayout = alt === resolvedLayout ? rhythmCycle[(globalBeatIdx + cIdx + 1) % rhythmCycle.length] : alt;
+          sameLayoutStreak = 0;
+        }
+      } else {
+        sameLayoutStreak = 0;
+      }
+      lastResolvedLayout = resolvedLayout;
+
       const cleanHighlight = pickCleanEditorialHighlight(narration, b.onScreenTitle);
 
       renderedBeats.push({
@@ -1343,6 +1371,8 @@ export async function produceDocumentary(opts = {}) {
         onScreenTitle: b.onScreenTitle || ch.title || "",
         pressHeadline: String(b.onScreenTitle || ch.title || "").slice(0, 56),
         highlightText: cleanHighlight,
+        quoteText: resolvedLayout === "quote-spotlight" ? (b.quoteText || cleanHighlight || b.onScreenTitle) : undefined,
+        quoteAuthor: resolvedLayout === "quote-spotlight" ? (b.quoteAuthor || doc.canonicalTitle) : undefined,
         bullets: Array.isArray(b.bullets) ? b.bullets : undefined,
         statValue: b.statValue || undefined,
         statLabel: b.statLabel || undefined,
@@ -1353,7 +1383,7 @@ export async function produceDocumentary(opts = {}) {
         sfx: isChapterOpener ? "whoosh" : "none",
       });
 
-      cursorFrames += beatFrames - 14;
+      cursorFrames += Math.max(30, beatFrames - TRANSITION_FRAMES);
     }
     if (cursorFrames + 360 >= MAX_DOC_FRAMES) break;
   }
@@ -1366,6 +1396,8 @@ export async function produceDocumentary(opts = {}) {
     topic: doc.canonicalTitle || topic,
     musicDir,
   });
+
+  const heroImageSrc = localImages[0]?.relPath || renderedBeats[0]?.bgImageSrc || undefined;
 
   const jobProps = {
     projectId,
@@ -1385,6 +1417,7 @@ export async function produceDocumentary(opts = {}) {
     bibliography: research.bibliography || [],
     musicSrc,
     musicBaseVolume: 0.085,
+    heroImageSrc,
   };
 
   // 8. Render Full 16:9 1080p MP4

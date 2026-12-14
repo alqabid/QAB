@@ -15,7 +15,6 @@ import {
 } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
-import { slide } from "@remotion/transitions/slide";
 import { loadBrandFonts } from "./fonts";
 import type {
   BibliographySource,
@@ -28,7 +27,11 @@ import type {
 } from "./types";
 
 const INTER_FONT = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-const TRANSITION_FRAMES = 10;
+const SERIF_FONT = "'DM Serif Display', Georgia, serif";
+const MONO_FONT = "'JetBrains Mono', monospace";
+
+const COLD_OPEN_FRAMES = 105; // 3.5s theatrical cold open title sequence
+const TRANSITION_FRAMES = 12; // 0.4s cinema cross-dissolve
 const CHAPTER_AUDIO_DELAY_FRAMES = 32; // ~1.07s breathing room so chapter title card clears before narration starts
 const CREDITS_FRAMES = 300; // 10s closing archive + Subscribe End-Screen Outro
 
@@ -47,12 +50,86 @@ function resolveAsset(src?: string): string {
 }
 
 export function computeDocumentaryTotalFrames(beats: DocumentaryBeat[] = []): number {
-  if (!Array.isArray(beats) || beats.length === 0) return CREDITS_FRAMES + 90;
+  if (!Array.isArray(beats) || beats.length === 0) {
+    return COLD_OPEN_FRAMES + CREDITS_FRAMES + 90;
+  }
   const totalBeats = beats.reduce((acc, b) => acc + Math.max(45, Number(b.durationInFrames) || 120), 0);
-  const transitions = Math.max(0, beats.length) * TRANSITION_FRAMES;
-  const rawTotal = totalBeats + CREDITS_FRAMES - transitions;
+  const transitions = Math.max(0, beats.length + 1) * TRANSITION_FRAMES;
+  const rawTotal = COLD_OPEN_FRAMES + totalBeats + CREDITS_FRAMES - transitions;
   // Cap at 8 minutes (480s @ 30fps = 14,400 frames)
   return Math.min(14400, Math.max(90, rawTotal));
+}
+
+function getToneColorGrade(tone?: DocumentaryTone): { filter: string; tint: string } {
+  switch (tone) {
+    case "prestige":
+      return {
+        filter: "contrast(1.07) saturate(0.92) sepia(0.06)",
+        tint: "rgba(30, 20, 10, 0.16)",
+      };
+    case "rise-and-fall":
+      return {
+        filter: "contrast(1.12) saturate(0.88) brightness(0.95)",
+        tint: "rgba(22, 10, 12, 0.18)",
+      };
+    case "tech-empire":
+      return {
+        filter: "contrast(1.08) saturate(0.86) hue-rotate(-4deg)",
+        tint: "rgba(8, 22, 34, 0.20)",
+      };
+    case "investigative":
+    default:
+      return {
+        filter: "contrast(1.09) saturate(0.84) brightness(0.96)",
+        tint: "rgba(8, 18, 32, 0.22)",
+      };
+  }
+}
+
+function getCameraTransform(
+  beatIdx: number,
+  cueIdx: number,
+  localFrame: number,
+  segLen: number,
+  isVideo: boolean
+): string {
+  const safeLen = Math.max(2, segLen);
+  const p = interpolate(localFrame, [0, safeLen], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+  });
+
+  if (isVideo) {
+    const vidScale = beatIdx % 2 === 0 ? 1.01 + p * 0.028 : 1.038 - p * 0.024;
+    return `scale(${vidScale.toFixed(4)})`;
+  }
+
+  const move = Math.abs(beatIdx * 3 + cueIdx) % 6;
+  switch (move) {
+    case 0: // Slow push-in
+      return `scale(${(1.0 + p * 0.075).toFixed(4)})`;
+    case 1: // Slow pull-out reveal
+      return `scale(${(1.085 - p * 0.075).toFixed(4)})`;
+    case 2: { // Ken Burns pan left -> right
+      const tx = -18 + p * 36;
+      return `scale(1.07) translateX(${tx.toFixed(2)}px)`;
+    }
+    case 3: { // Ken Burns pan right -> left
+      const tx = 18 - p * 36;
+      return `scale(1.07) translateX(${tx.toFixed(2)}px)`;
+    }
+    case 4: { // Subtle crane tilt upward
+      const ty = 14 - p * 26;
+      return `scale(1.065) translateY(${ty.toFixed(2)}px)`;
+    }
+    case 5:
+    default: { // Gentle diagonal float
+      const tx = -10 + p * 20;
+      const ty = 8 - p * 16;
+      return `scale(1.06) translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
+    }
+  }
 }
 
 function resolveVisualCues(beat: DocumentaryBeat): DocumentaryVisualCue[] {
@@ -105,10 +182,37 @@ function isHeroPunchWord(word: string, emphasisList: string[] = []): boolean {
   return false;
 }
 
+function parseAnimatedStat(rawVal: string, frame: number): string {
+  const str = String(rawVal || "").trim();
+  if (!str) return "";
+  const m = str.match(/^([^0-9-]*)(-?\d[\d,]*(?:\.\d+)?)(.*)$/);
+  if (!m) return str;
+  const [, prefix, numPart, suffix] = m;
+  const hasComma = numPart.includes(",");
+  const target = Number(numPart.replace(/,/g, ""));
+  if (!Number.isFinite(target) || Math.abs(target) > 1e12) return str;
+
+  const decimals = numPart.includes(".") ? numPart.split(".")[1].length : 0;
+  const startVal = target >= 1800 && target <= 2099 && decimals === 0 ? target - 12 : 0;
+  const progress = interpolate(frame, [4, 28], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const current = startVal + (target - startVal) * progress;
+  const formatted =
+    decimals > 0
+      ? current.toFixed(decimals)
+      : hasComma
+        ? Math.round(current).toLocaleString("en-US")
+        : String(Math.round(current));
+  return `${prefix}${formatted}${suffix}`;
+}
+
 /**
- * 35mm Cinema Atmosphere: subtle 12fps fine film grain + dark cinema vignette (no boxes or dust clutter)
+ * 35mm Cinema Atmosphere: subtle 12fps fine film grain + lens vignette + subtle cinema matte bars on widescreen beats
  */
-const CinemaAtmosphereOverlay: React.FC = () => {
+const CinemaAtmosphereOverlay: React.FC<{ letterboxHeight?: number }> = ({ letterboxHeight = 0 }) => {
   const frame = useCurrentFrame();
   const grainSeed = (Math.floor(frame / 2) % 24) + 1;
 
@@ -117,7 +221,7 @@ const CinemaAtmosphereOverlay: React.FC = () => {
       <svg
         width="100%"
         height="100%"
-        style={{ position: "absolute", inset: 0, opacity: 0.048, mixBlendMode: "overlay" }}
+        style={{ position: "absolute", inset: 0, opacity: 0.042, mixBlendMode: "overlay" }}
       >
         <filter id={`docFilmGrain-${grainSeed}`}>
           <feTurbulence
@@ -130,24 +234,154 @@ const CinemaAtmosphereOverlay: React.FC = () => {
         </filter>
         <rect width="100%" height="100%" filter={`url(#docFilmGrain-${grainSeed})`} />
       </svg>
+
+      {/* Subtle 35mm optical lens vignette */}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,0,0,0) 54%, rgba(4,5,8,0.48) 100%)",
+        }}
+      />
+
+      {letterboxHeight > 0 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: letterboxHeight,
+              backgroundColor: "#040507",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: letterboxHeight,
+              backgroundColor: "#040507",
+            }}
+          />
+        </>
+      )}
     </AbsoluteFill>
   );
 };
 
+const BackdropCueMediaLayer: React.FC<{
+  cue: DocumentaryVisualCue;
+  beat: DocumentaryBeat;
+  cameraTransform: string;
+  filterCss: string;
+  forceBlurBg: boolean;
+}> = ({ cue, beat, cameraTransform, filterCss, forceBlurBg }) => {
+  const mediaUrl = resolveAsset(cue.src);
+  if (!mediaUrl) return null;
+
+  const isPortraitPhoto = cue.kind === "photo" && Number(cue.aspectRatio || 1.778) < 1.22;
+  const safeLoopFrames = Math.max(
+    60,
+    Math.floor(Number(cue.videoDurationFrames || beat.bgVideoDurationFrames || 300)) - 10
+  );
+
+  if (cue.kind === "video") {
+    return (
+      <Loop durationInFrames={safeLoopFrames} layout="none">
+        <OffthreadVideo
+          src={mediaUrl}
+          startFrom={Math.max(0, Number(cue.videoStartFrame || beat.bgVideoStartFrame || 0))}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: forceBlurBg ? "scale(1.06)" : cameraTransform,
+            filter: forceBlurBg ? "blur(26px) brightness(0.42) contrast(1.06)" : filterCss,
+          }}
+        />
+      </Loop>
+    );
+  }
+
+  if (isPortraitPhoto) {
+    return (
+      <AbsoluteFill>
+        <Img
+          src={mediaUrl}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: "scale(1.12)",
+            filter: "blur(36px) brightness(0.28) saturate(0.85)",
+          }}
+        />
+        {!forceBlurBg && (
+          <div
+            style={{
+              position: "absolute",
+              top: "10%",
+              right: 76,
+              width: "42%",
+              height: "80%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Img
+              src={mediaUrl}
+              style={{
+                maxWidth: "100%",
+                maxHeight: "100%",
+                objectFit: "contain",
+                borderRadius: 6,
+                boxShadow: "0 24px 64px rgba(0,0,0,0.78)",
+                transform: cameraTransform,
+                filter: filterCss,
+              }}
+            />
+          </div>
+        )}
+      </AbsoluteFill>
+    );
+  }
+
+  return (
+    <Img
+      src={mediaUrl}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "center 24%",
+        transform: forceBlurBg ? "scale(1.08)" : cameraTransform,
+        filter: forceBlurBg ? "blur(26px) brightness(0.4)" : filterCss,
+      }}
+    />
+  );
+};
+
 /**
- * Multi-shot aspect-ratio-safe cinema backdrop:
- * - Videos & landscape photos (>= 1.25 aspect ratio): clean full-bleed with gentle 1.0 -> 1.045 push
- * - Portrait/square photos (< 1.25): blurred atmospheric background + sharp uncropped frame on right half
+ * Multi-shot aspect-ratio-safe cinema backdrop with true dual-layer cross-dissolves
+ * (zero dip-to-black flashes between B-roll cuts) and tone-calibrated film color grading.
  */
 const SmartCinemaBackdrop: React.FC<{
   beat: DocumentaryBeat;
+  beatIndex?: number;
+  tone?: DocumentaryTone;
   dimOpacity?: number;
   forceBlurBg?: boolean;
-}> = ({ beat, dimOpacity = 0.36, forceBlurBg = false }) => {
+}> = ({ beat, beatIndex = 0, tone = "investigative", dimOpacity = 0.36, forceBlurBg = false }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
   const cues = resolveVisualCues(beat);
+  const grade = getToneColorGrade(tone);
+
   if (cues.length === 0) {
     return (
       <AbsoluteFill
@@ -163,104 +397,69 @@ const SmartCinemaBackdrop: React.FC<{
   const activeIdx = Math.min(cues.length - 1, Math.floor(frame / segLen));
   const localFrame = frame - activeIdx * segLen;
   const activeCue = cues[activeIdx];
-  const crossFade = cues.length > 1 ? interpolate(localFrame, [0, 6], [0, 1], { extrapolateRight: "clamp" }) : 1;
+  const prevCue = activeIdx > 0 ? cues[activeIdx - 1] : null;
+  const dissolveFrames = 10;
+  const crossFade =
+    prevCue && localFrame < dissolveFrames
+      ? interpolate(localFrame, [0, dissolveFrames], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
 
-  const isPortraitPhoto = activeCue.kind === "photo" && Number(activeCue.aspectRatio || 1.778) < 1.22;
-  const gentleZoom = interpolate(localFrame, [0, segLen], [1.0, 1.045], {
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.25, 0.1, 0.25, 1),
-  });
-
-  const mediaUrl = resolveAsset(activeCue.src);
-  const safeLoopFrames = Math.max(
-    60,
-    Math.floor(Number(activeCue.videoDurationFrames || beat.bgVideoDurationFrames || 300)) - 10
+  const isPortraitPhoto =
+    activeCue.kind === "photo" && Number(activeCue.aspectRatio || 1.778) < 1.22;
+  const activeTransform = getCameraTransform(
+    beatIndex,
+    activeIdx,
+    localFrame,
+    segLen,
+    activeCue.kind === "video"
   );
+  const prevTransform = prevCue
+    ? getCameraTransform(beatIndex, activeIdx - 1, segLen + localFrame, segLen, prevCue.kind === "video")
+    : "";
   const creditLabel = activeCue.credit || beat.sourceCredit || beat.mediaCredit || "";
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050608" }}>
-      <AbsoluteFill style={{ opacity: crossFade }}>
-        {activeCue.kind === "video" && mediaUrl ? (
-          <Loop durationInFrames={safeLoopFrames} layout="none">
-            <OffthreadVideo
-              src={mediaUrl}
-              startFrom={Math.max(0, Number(activeCue.videoStartFrame || beat.bgVideoStartFrame || 0))}
-              muted
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: `scale(${forceBlurBg ? 1.06 : gentleZoom})`,
-                filter: forceBlurBg
-                  ? "blur(24px) brightness(0.45) contrast(1.06)"
-                  : "contrast(1.06) saturate(0.94)",
-              }}
-            />
-          </Loop>
-        ) : mediaUrl && isPortraitPhoto ? (
-          /* Uncropped portrait/square photo on blurred cinema bed so heads & details are never sliced */
-          <AbsoluteFill>
-            <Img
-              src={mediaUrl}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: "scale(1.12)",
-                filter: "blur(34px) brightness(0.28) saturate(0.85)",
-              }}
-            />
-            {!forceBlurBg && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "10%",
-                  right: 76,
-                  width: "42%",
-                  height: "80%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Img
-                  src={mediaUrl}
-                  style={{
-                    maxWidth: "100%",
-                    maxHeight: "100%",
-                    objectFit: "contain",
-                    borderRadius: 6,
-                    boxShadow: "0 24px 64px rgba(0,0,0,0.78)",
-                    transform: `scale(${gentleZoom})`,
-                  }}
-                />
-              </div>
-            )}
-          </AbsoluteFill>
-        ) : mediaUrl ? (
-          <Img
-            src={mediaUrl}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 24%",
-              transform: `scale(${forceBlurBg ? 1.08 : gentleZoom})`,
-              filter: forceBlurBg
-                ? "blur(26px) brightness(0.42)"
-                : "contrast(1.06) saturate(0.94)",
-            }}
+      {prevCue && crossFade < 0.999 && (
+        <AbsoluteFill style={{ opacity: 1 }}>
+          <BackdropCueMediaLayer
+            cue={prevCue}
+            beat={beat}
+            cameraTransform={prevTransform}
+            filterCss={grade.filter}
+            forceBlurBg={forceBlurBg}
           />
-        ) : null}
+        </AbsoluteFill>
+      )}
+
+      <AbsoluteFill style={{ opacity: crossFade }}>
+        <BackdropCueMediaLayer
+          cue={activeCue}
+          beat={beat}
+          cameraTransform={activeTransform}
+          filterCss={grade.filter}
+          forceBlurBg={forceBlurBg}
+        />
       </AbsoluteFill>
 
-      {/* Subtle directional readability scrim (left & bottom, zero hard edges) */}
+      {/* Tone-calibrated color grade tint */}
+      <AbsoluteFill
+        style={{
+          backgroundColor: grade.tint,
+          mixBlendMode: "multiply",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Directional cinema readability scrim (left & bottom, zero boxed edges) */}
       <AbsoluteFill
         style={{
           background: isPortraitPhoto
             ? "linear-gradient(90deg, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.68) 48%, rgba(5,6,8,0.16) 100%)"
-            : `linear-gradient(180deg, rgba(5,6,8,${dimOpacity * 0.6}) 0%, rgba(5,6,8,${dimOpacity * 0.45}) 50%, rgba(5,6,8,${Math.min(0.88, dimOpacity + 0.34)}) 100%)`,
+            : `linear-gradient(180deg, rgba(5,6,8,${dimOpacity * 0.58}) 0%, rgba(5,6,8,${dimOpacity * 0.42}) 48%, rgba(5,6,8,${Math.min(0.9, dimOpacity + 0.36)}) 100%)`,
         }}
       />
 
@@ -271,12 +470,12 @@ const SmartCinemaBackdrop: React.FC<{
             position: "absolute",
             bottom: 24,
             right: 36,
-            fontFamily: INTER_FONT,
-            fontWeight: 500,
-            fontSize: 13.5,
-            letterSpacing: "0.01em",
-            color: "rgba(255, 255, 255, 0.44)",
-            textShadow: "0 1px 8px rgba(0,0,0,0.9)",
+            fontFamily: MONO_FONT,
+            fontWeight: 700,
+            fontSize: 12,
+            letterSpacing: "0.06em",
+            color: "rgba(255, 255, 255, 0.42)",
+            textShadow: "0 1px 8px rgba(0,0,0,0.92)",
             zIndex: 24,
           }}
         >
@@ -288,7 +487,188 @@ const SmartCinemaBackdrop: React.FC<{
 };
 
 /**
- * Illuminated-Style Pure Movie Subtitles (small Inter Medium white text, zero boxes, zero karaoke yellow)
+ * 3.5-Second Theatrical Cold Open Title Sequence
+ */
+const CinematicColdOpen: React.FC<{
+  title: string;
+  subtitle: string;
+  brandName: string;
+  accentColor: string;
+  tone?: DocumentaryTone;
+  heroImageSrc?: string;
+  fallbackBeat?: DocumentaryBeat;
+}> = ({ title, subtitle, brandName, accentColor, tone = "investigative", heroImageSrc, fallbackBeat }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const reveal = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 24, stiffness: 95 } });
+  const subReveal = spring({ frame: Math.max(0, frame - 22), fps, config: { damping: 24, stiffness: 90 } });
+  const barWidth = interpolate(frame, [10, 42], [0, 110], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const bgScale = interpolate(frame, [0, COLD_OPEN_FRAMES], [1.02, 1.09], {
+    extrapolateRight: "clamp",
+  });
+  const letterboxH = Math.round(
+    interpolate(frame, [0, 22], [0, 52], {
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    })
+  );
+
+  const fallbackPhoto =
+    heroImageSrc ||
+    fallbackBeat?.bgImageSrc ||
+    fallbackBeat?.visualCues?.find((c) => c.kind === "photo" && c.src)?.src;
+  const fallbackVideo =
+    fallbackBeat?.bgVideoSrc || fallbackBeat?.visualCues?.find((c) => c.kind === "video" && c.src)?.src;
+  const grade = getToneColorGrade(tone);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#040508", overflow: "hidden" }}>
+      {fallbackVideo ? (
+        <OffthreadVideo
+          src={resolveAsset(fallbackVideo)}
+          startFrom={Math.max(0, Number(fallbackBeat?.bgVideoStartFrame || 0))}
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `scale(${bgScale.toFixed(4)})`,
+            filter: `${grade.filter} brightness(0.62)`,
+          }}
+        />
+      ) : fallbackPhoto ? (
+        <Img
+          src={resolveAsset(fallbackPhoto)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 24%",
+            transform: `scale(${bgScale.toFixed(4)})`,
+            filter: `${grade.filter} brightness(0.58)`,
+          }}
+        />
+      ) : (
+        <AbsoluteFill
+          style={{
+            background: "radial-gradient(circle at 50% 42%, #182030 0%, #07090F 70%, #030407 100%)",
+          }}
+        />
+      )}
+
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(4,5,8,0.68) 0%, rgba(4,5,8,0.52) 45%, rgba(4,5,8,0.88) 100%)",
+        }}
+      />
+
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          textAlign: "center",
+          padding: "0 170px",
+          zIndex: 20,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: MONO_FONT,
+            fontWeight: 700,
+            fontSize: 15,
+            letterSpacing: "0.34em",
+            color: "rgba(255,255,255,0.64)",
+            marginBottom: 22,
+            opacity: reveal,
+            transform: `translateY(${interpolate(reveal, [0, 1], [14, 0])}px)`,
+          }}
+        >
+          {brandName.toUpperCase()} · ORIGINAL DOCUMENTARY
+        </div>
+
+        <div
+          style={{
+            fontFamily: SERIF_FONT,
+            fontWeight: 400,
+            fontSize: title.length > 48 ? 64 : 78,
+            lineHeight: 1.06,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
+            maxWidth: 1420,
+            textShadow: "0 10px 44px rgba(0,0,0,0.92)",
+            opacity: reveal,
+            transform: `translateY(${interpolate(reveal, [0, 1], [22, 0])}px)`,
+          }}
+        >
+          {title}
+        </div>
+
+        <div
+          style={{
+            width: barWidth,
+            height: 3,
+            borderRadius: 2,
+            backgroundColor: accentColor || "#EF4444",
+            marginTop: 28,
+            marginBottom: 24,
+            boxShadow: `0 0 22px ${accentColor || "#EF4444"}88`,
+          }}
+        />
+
+        {subtitle && (
+          <div
+            style={{
+              fontFamily: INTER_FONT,
+              fontWeight: 400,
+              fontSize: 23,
+              lineHeight: 1.45,
+              color: "rgba(255,255,255,0.78)",
+              maxWidth: 980,
+              opacity: subReveal,
+              transform: `translateY(${interpolate(subReveal, [0, 1], [12, 0])}px)`,
+              textShadow: "0 2px 16px rgba(0,0,0,0.95)",
+            }}
+          >
+            {subtitle}
+          </div>
+        )}
+      </AbsoluteFill>
+
+      {/* 2.35:1 Cinema letterbox matte bars */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: letterboxH,
+          backgroundColor: "#040507",
+          zIndex: 35,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: letterboxH,
+          backgroundColor: "#040507",
+          zIndex: 35,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Illuminated-Style Pure Movie Subtitles (small Inter Medium white text, zero boxes)
  */
 const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[]; audioDelayFrames?: number }> = ({
   captions = [],
@@ -303,18 +683,23 @@ const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[]; audioDelayFram
   const activePage = captions.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
   if (!activePage || !activePage.words?.length) return null;
 
+  const phraseFade = interpolate(currentMs - activePage.startMs, [0, 120], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const line = activePage.words.map((w) => w.text).join(" ");
 
   return (
     <div
       style={{
         position: "absolute",
-        bottom: 42,
+        bottom: 52,
         left: 160,
         right: 160,
         display: "flex",
         justifyContent: "center",
         pointerEvents: "none",
+        opacity: phraseFade,
         zIndex: 35,
       }}
     >
@@ -327,7 +712,7 @@ const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[]; audioDelayFram
           letterSpacing: "-0.015em",
           color: "rgba(255, 255, 255, 0.94)",
           textAlign: "center",
-          textShadow: "0 2px 12px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.98)",
+          textShadow: "0 2px 12px rgba(0,0,0,0.96), 0 0 5px rgba(0,0,0,0.98)",
         }}
       >
         {line}
@@ -337,12 +722,13 @@ const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[]; audioDelayFram
 };
 
 /**
- * Founders, Inc. Style Word-by-Word Kinetic Inter Narration Building Cleanly Over Cinema Footage
+ * Vox / Founders Style Rhythmic 9-Word Narrative Flow in the Lower-Left Safe Zone
  */
 const FoundersNarrativeTypography: React.FC<{
   beat: DocumentaryBeat;
   hasPortraitOnRight: boolean;
-}> = ({ beat, hasPortraitOnRight }) => {
+  accentColor: string;
+}> = ({ beat, hasPortraitOnRight, accentColor }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
@@ -352,8 +738,8 @@ const FoundersNarrativeTypography: React.FC<{
 
   if (frame < audioDelayFrames) return null;
 
-  // Group into clean readable chunks (~18 words max visible at once so long paragraphs paginate cleanly)
-  const chunkSize = 18;
+  // Compact 9-word rhythmic phrases so visuals & faces stay unobstructed
+  const chunkSize = 9;
   let activeWordIdx = -1;
   for (let k = timedWords.length - 1; k >= 0; k--) {
     if (currentMs >= timedWords[k].startMs) {
@@ -371,22 +757,27 @@ const FoundersNarrativeTypography: React.FC<{
       style={{
         position: "absolute",
         left: 88,
-        top: "50%",
-        transform: "translateY(-50%)",
-        width: hasPortraitOnRight ? 760 : 1080,
+        ...(hasPortraitOnRight
+          ? { top: "50%", transform: "translateY(-50%)", width: 740 }
+          : { bottom: 118, width: 960 }),
         zIndex: 25,
         display: "flex",
         flexWrap: "wrap",
         alignItems: "baseline",
         columnGap: 14,
-        rowGap: 8,
+        rowGap: 10,
       }}
     >
       {visibleSlice.map((w, i) => {
         const globalIdx = chunkOffset + i;
-        const appeared = currentMs >= w.startMs || (globalIdx === 0 && frame >= 2);
+        const isCurrent = globalIdx === currentIdx;
+        const alreadySpoken = globalIdx < currentIdx;
+        const appeared = currentMs >= w.startMs || (globalIdx === 0 && frame >= audioDelayFrames + 2);
         const appearProgress = appeared
-          ? interpolate(currentMs - w.startMs, [0, 140], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+          ? interpolate(Math.max(0, currentMs - w.startMs), [0, 140], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })
           : 0;
         const heroWord = isHeroPunchWord(w.text, beat.emphasisWords);
         return (
@@ -394,16 +785,18 @@ const FoundersNarrativeTypography: React.FC<{
             key={`${globalIdx}-${w.text}`}
             style={{
               fontFamily: INTER_FONT,
-              fontWeight: heroWord ? 800 : 600,
-              fontSize: heroWord ? 62 : 44,
-              lineHeight: 1.14,
-              letterSpacing: heroWord ? "-0.045em" : "-0.032em",
-              color: "#FFFFFF",
+              fontWeight: heroWord ? 800 : isCurrent ? 700 : 600,
+              fontSize: heroWord ? 56 : 42,
+              lineHeight: 1.16,
+              letterSpacing: heroWord ? "-0.04em" : "-0.03em",
+              color: alreadySpoken && !heroWord ? "rgba(255, 255, 255, 0.7)" : "#FFFFFF",
               opacity: appearProgress,
               transform: `translateY(${interpolate(appearProgress, [0, 1], [8, 0])}px)`,
-              textShadow: heroWord
-                ? "0 4px 28px rgba(0,0,0,0.9), 0 0 26px rgba(255,255,255,0.28)"
-                : "0 3px 20px rgba(0,0,0,0.88)",
+              borderBottom: heroWord ? `3px solid ${accentColor || "#EF4444"}` : "none",
+              paddingBottom: heroWord ? 2 : 0,
+              textShadow: isCurrent || heroWord
+                ? "0 4px 28px rgba(0,0,0,0.92), 0 0 24px rgba(255,255,255,0.26)"
+                : "0 3px 20px rgba(0,0,0,0.9)",
               display: "inline-block",
             }}
           >
@@ -416,9 +809,12 @@ const FoundersNarrativeTypography: React.FC<{
 };
 
 /**
- * Minimalist Illuminated-Style Chapter Title Card (pure dark #050608 + Inter ExtraBold)
+ * Minimalist Cinema Chapter Title Card (DM Serif Display + JetBrains Mono Kicker)
  */
-const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => {
+const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat; accentColor: string }> = ({
+  beat,
+  accentColor,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!beat.isChapterOpener) return null;
@@ -429,12 +825,17 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => 
   if (openerOpacity <= 0.01) return null;
 
   const reveal = spring({ frame, fps, config: { damping: 24, stiffness: 110 } });
-  const textSlide = interpolate(reveal, [0, 1], [22, 0]);
+  const textSlide = interpolate(reveal, [0, 1], [20, 0]);
+  const ruleW = interpolate(frame, [2, 22], [0, 72], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#050608",
+        backgroundColor: "rgba(5, 6, 8, 0.86)",
         opacity: openerOpacity,
         justifyContent: "center",
         alignItems: "center",
@@ -445,12 +846,12 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => 
     >
       <div
         style={{
-          fontFamily: INTER_FONT,
-          fontWeight: 500,
-          fontSize: 16,
-          letterSpacing: "0.38em",
-          color: "rgba(255, 255, 255, 0.56)",
-          marginBottom: 18,
+          fontFamily: MONO_FONT,
+          fontWeight: 700,
+          fontSize: 15,
+          letterSpacing: "0.34em",
+          color: "rgba(255, 255, 255, 0.58)",
+          marginBottom: 16,
           transform: `translateY(${textSlide}px)`,
         }}
       >
@@ -460,14 +861,23 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => 
 
       <div
         style={{
-          fontFamily: INTER_FONT,
-          fontWeight: 800,
-          fontSize: 78,
+          width: ruleW,
+          height: 2,
+          backgroundColor: accentColor || "#EF4444",
+          marginBottom: 20,
+        }}
+      />
+
+      <div
+        style={{
+          fontFamily: SERIF_FONT,
+          fontWeight: 400,
+          fontSize: 82,
           lineHeight: 1.04,
-          letterSpacing: "-0.04em",
+          letterSpacing: "-0.02em",
           color: "#FFFFFF",
-          maxWidth: 1360,
-          textShadow: "0 0 36px rgba(255,255,255,0.22)",
+          maxWidth: 1380,
+          textShadow: "0 6px 38px rgba(0,0,0,0.85)",
           transform: `translateY(${textSlide}px)`,
         }}
       >
@@ -479,18 +889,26 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => 
 
 const BeatSceneView: React.FC<{
   beat: DocumentaryBeat;
+  beatIndex: number;
+  tone: DocumentaryTone;
   accentColor: string;
   showCaptions: boolean;
-}> = ({ beat, accentColor, showCaptions }) => {
+}> = ({ beat, beatIndex, tone, accentColor, showCaptions }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 22, stiffness: 110 } });
-  const slideUp = interpolate(enter, [0, 1], [24, 0]);
+  const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
+  const enter = spring({
+    frame: Math.max(0, frame - (beat.isChapterOpener ? audioDelayFrames - 6 : 0)),
+    fps,
+    config: { damping: 22, stiffness: 110 },
+  });
+  const slideUp = interpolate(enter, [0, 1], [22, 0]);
 
   const cues = resolveVisualCues(beat);
-  const hasPortraitOnRight = cues.some((c) => c.kind === "photo" && Number(c.aspectRatio || 1.778) < 1.22);
+  const hasPortraitOnRight = cues.some(
+    (c) => c.kind === "photo" && Number(c.aspectRatio || 1.778) < 1.22
+  );
 
-  // Map legacy layouts seamlessly into the new pure Inter cinema styles
   let layout = beat.layout || "narrative-flow";
   if (["paper-dossier", "dossier-split", "social-spotlight", "framed-portrait"].includes(layout)) {
     layout = "narrative-flow";
@@ -500,20 +918,28 @@ const BeatSceneView: React.FC<{
     layout = "impact-word";
   }
 
-  // 1. PURE DARK CINEMA PAUSE FRAME ("And yet" in Illuminated)
+  // 1. PURE DARK CINEMA PAUSE FRAME
   if (layout === "black-breath") {
-    const breathAlpha = interpolate(frame, [0, 12, Math.max(24, durationInFrames - 10), durationInFrames], [0, 1, 1, 0], {
+    const safeEnd = Math.max(24, durationInFrames - 10);
+    const breathAlpha = interpolate(frame, [0, 12, safeEnd, Math.max(safeEnd + 1, durationInFrames)], [0, 1, 1, 0], {
       extrapolateRight: "clamp",
     });
     return (
-      <AbsoluteFill style={{ backgroundColor: "#050608", alignItems: "center", justifyContent: "center", padding: "0 200px" }}>
+      <AbsoluteFill
+        style={{
+          backgroundColor: "#050608",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "0 200px",
+        }}
+      >
         <div
           style={{
-            fontFamily: INTER_FONT,
-            fontWeight: 500,
-            fontSize: 44,
+            fontFamily: SERIF_FONT,
+            fontWeight: 400,
+            fontSize: 48,
             lineHeight: 1.32,
-            letterSpacing: "-0.025em",
+            letterSpacing: "-0.015em",
             color: "#FFFFFF",
             textAlign: "center",
             opacity: breathAlpha,
@@ -522,39 +948,140 @@ const BeatSceneView: React.FC<{
         >
           {beat.onScreenTitle || beat.narration}
         </div>
-        <ChapterOpenerOverlay beat={beat} />
+        <ChapterOpenerOverlay beat={beat} accentColor={accentColor} />
       </AbsoluteFill>
     );
   }
+
+  // 2. PURE EDITORIAL QUOTE SPOTLIGHT (DM Serif Display, zero boxes)
+  if (layout === "quote-spotlight") {
+    const quoteBody = beat.quoteText || beat.onScreenTitle || beat.highlightText || beat.narration;
+    const ruleW = interpolate(frame, [6, 30], [0, 96], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    });
+    return (
+      <AbsoluteFill>
+        <SmartCinemaBackdrop
+          beat={beat}
+          beatIndex={beatIndex}
+          tone={tone}
+          dimOpacity={0.62}
+          forceBlurBg
+        />
+        <AbsoluteFill
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "80px 180px",
+            textAlign: "center",
+            zIndex: 25,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: SERIF_FONT,
+              fontSize: 120,
+              lineHeight: 0.5,
+              color: accentColor || "#EF4444",
+              opacity: 0.45 * enter,
+              marginBottom: 14,
+            }}
+          >
+            “
+          </div>
+          <div
+            style={{
+              fontFamily: SERIF_FONT,
+              fontWeight: 400,
+              fontSize: quoteBody.length > 120 ? 40 : 50,
+              lineHeight: 1.24,
+              letterSpacing: "-0.015em",
+              color: "#FFFFFF",
+              maxWidth: 1260,
+              opacity: enter,
+              transform: `translateY(${slideUp}px)`,
+              textShadow: "0 6px 32px rgba(0,0,0,0.92)",
+            }}
+          >
+            {quoteBody}
+          </div>
+          <div
+            style={{
+              width: ruleW,
+              height: 2,
+              backgroundColor: accentColor || "#EF4444",
+              marginTop: 28,
+              marginBottom: 18,
+            }}
+          />
+          <div
+            style={{
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: 14,
+              letterSpacing: "0.24em",
+              color: "rgba(255,255,255,0.62)",
+              opacity: enter,
+            }}
+          >
+            {(beat.quoteAuthor || beat.chapterEra || beat.chapterTitle || "").toUpperCase()}
+          </div>
+        </AbsoluteFill>
+        {showCaptions && (
+          <SubtleCinemaSubtitles captions={beat.captions} audioDelayFrames={audioDelayFrames} />
+        )}
+        <ChapterOpenerOverlay beat={beat} accentColor={accentColor} />
+      </AbsoluteFill>
+    );
+  }
+
+  const rawStatText = beat.statValue || beat.onScreenTitle || beat.chapterEra || "KEY SHIFT";
+  const animatedStatText =
+    layout === "impact-word"
+      ? parseAnimatedStat(rawStatText, Math.max(0, frame - (beat.isChapterOpener ? audioDelayFrames - 4 : 0)))
+      : rawStatText;
+  const statRuleWidth =
+    layout === "impact-word"
+      ? interpolate(frame, [4, 28], [0, 96], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.out(Easing.cubic),
+        })
+      : 0;
 
   return (
     <AbsoluteFill>
       <SmartCinemaBackdrop
         beat={beat}
-        dimOpacity={layout === "cinema-broll" ? 0.2 : layout === "music-moment" ? 0.62 : 0.44}
+        beatIndex={beatIndex}
+        tone={tone}
+        dimOpacity={layout === "cinema-broll" ? 0.2 : layout === "music-moment" ? 0.62 : 0.42}
         forceBlurBg={layout === "music-moment" || layout === "timeline-arc"}
       />
 
-      {/* 2. FOUNDERS, INC. KINETIC NARRATIVE FLOW (Word-by-word typography over real footage) */}
+      {/* FOUNDERS / VOX KINETIC NARRATIVE FLOW */}
       {layout === "narrative-flow" && (
-        <FoundersNarrativeTypography beat={beat} hasPortraitOnRight={hasPortraitOnRight} />
-      )}
-
-      {/* 3. UNINTERRUPTED FILM B-ROLL + SUBTLE LOWER SUBTITLES (Illuminated look) */}
-      {layout === "cinema-broll" && showCaptions && (
-        <SubtleCinemaSubtitles
-          captions={beat.captions}
-          audioDelayFrames={beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0}
+        <FoundersNarrativeTypography
+          beat={beat}
+          hasPortraitOnRight={hasPortraitOnRight}
+          accentColor={accentColor}
         />
       )}
 
-      {/* 4. COLOSSAL IMPACT WORD / NUMBER MOMENT ("So" / "$150,000" / "proved something.") */}
+      {/* SUBTLE MOVIE SUBTITLES ACROSS B-ROLL, IMPACT, TIMELINE & MUSIC BEATS */}
+      {layout !== "narrative-flow" && showCaptions && (
+        <SubtleCinemaSubtitles captions={beat.captions} audioDelayFrames={audioDelayFrames} />
+      )}
+
+      {/* COLOSSAL ANIMATED IMPACT STAT / NUMBER MOMENT */}
       {layout === "impact-word" && (
         <AbsoluteFill
           style={{
             alignItems: "center",
             justifyContent: "center",
-            padding: "80px 140px",
+            padding: "80px 140px 130px",
             textAlign: "center",
             zIndex: 25,
           }}
@@ -563,28 +1090,36 @@ const BeatSceneView: React.FC<{
             style={{
               fontFamily: INTER_FONT,
               fontWeight: 800,
-              fontSize: 152,
+              fontSize: rawStatText.length > 12 ? 96 : 148,
               lineHeight: 0.96,
               letterSpacing: "-0.055em",
               color: "#FFFFFF",
-              textShadow: "0 10px 42px rgba(0,0,0,0.85), 0 0 38px rgba(255,255,255,0.34)",
+              textShadow: "0 10px 42px rgba(0,0,0,0.85), 0 0 38px rgba(255,255,255,0.32)",
               opacity: enter,
               transform: `scale(${interpolate(enter, [0, 1], [0.92, 1])})`,
             }}
           >
-            {beat.statValue || beat.onScreenTitle || beat.chapterEra || "KEY SHIFT"}
+            {animatedStatText}
           </div>
+          <div
+            style={{
+              width: statRuleWidth,
+              height: 3,
+              backgroundColor: accentColor || "#EF4444",
+              marginTop: 20,
+              marginBottom: 16,
+            }}
+          />
           {(beat.statLabel || beat.onScreenTitle) && (
             <div
               style={{
-                marginTop: 22,
                 fontFamily: INTER_FONT,
                 fontWeight: 500,
-                fontSize: 30,
+                fontSize: 28,
                 letterSpacing: "-0.02em",
-                color: "rgba(255,255,255,0.84)",
+                color: "rgba(255,255,255,0.86)",
                 maxWidth: 1080,
-                textShadow: "0 4px 18px rgba(0,0,0,0.9)",
+                textShadow: "0 4px 18px rgba(0,0,0,0.92)",
                 opacity: enter,
               }}
             >
@@ -594,23 +1129,23 @@ const BeatSceneView: React.FC<{
         </AbsoluteFill>
       )}
 
-      {/* 5. MINIMALIST INTER CHRONOLOGY RAIL */}
+      {/* MINIMALIST INTER CHRONOLOGY RAIL */}
       {layout === "timeline-arc" && (
         <AbsoluteFill
           style={{
             justifyContent: "center",
-            padding: "80px 120px",
+            padding: "70px 120px 120px",
             zIndex: 25,
           }}
         >
           <div
             style={{
-              fontFamily: INTER_FONT,
-              fontWeight: 700,
-              fontSize: 54,
-              letterSpacing: "-0.04em",
+              fontFamily: SERIF_FONT,
+              fontWeight: 400,
+              fontSize: 56,
+              letterSpacing: "-0.02em",
               color: "#FFFFFF",
-              marginBottom: 68,
+              marginBottom: 64,
               opacity: enter,
               transform: `translateY(${slideUp}px)`,
             }}
@@ -626,7 +1161,16 @@ const BeatSceneView: React.FC<{
               })}px)`,
             }}
           >
-            <div style={{ position: "absolute", top: 36, left: 0, right: 0, height: 1, background: "rgba(255,255,255,0.22)" }} />
+            <div
+              style={{
+                position: "absolute",
+                top: 36,
+                left: 0,
+                right: 0,
+                height: 1,
+                background: "rgba(255,255,255,0.22)",
+              }}
+            />
             <div
               style={{
                 position: "absolute",
@@ -634,8 +1178,8 @@ const BeatSceneView: React.FC<{
                 left: 0,
                 width: `${Math.round(enter * 100)}%`,
                 height: 2,
-                background: "#FFFFFF",
-                boxShadow: "0 0 18px rgba(255,255,255,0.6)",
+                background: accentColor || "#FFFFFF",
+                boxShadow: "0 0 18px rgba(255,255,255,0.5)",
               }}
             />
             <div style={{ display: "flex", justifyContent: "space-between", gap: 36 }}>
@@ -657,17 +1201,17 @@ const BeatSceneView: React.FC<{
                         width: 14,
                         height: 14,
                         borderRadius: "50%",
-                        background: node.active ? "#FFFFFF" : "#090B10",
+                        background: node.active ? accentColor || "#FFFFFF" : "#090B10",
                         border: "2px solid #FFFFFF",
-                        boxShadow: node.active ? "0 0 18px rgba(255,255,255,0.8)" : "none",
+                        boxShadow: node.active ? "0 0 18px rgba(255,255,255,0.75)" : "none",
                       }}
                     />
                     <div
                       style={{
-                        fontFamily: INTER_FONT,
+                        fontFamily: MONO_FONT,
                         fontWeight: 700,
-                        fontSize: 32,
-                        letterSpacing: "-0.03em",
+                        fontSize: 28,
+                        letterSpacing: "-0.02em",
                         color: "#FFFFFF",
                         marginBottom: 6,
                       }}
@@ -692,14 +1236,14 @@ const BeatSceneView: React.FC<{
         </AbsoluteFill>
       )}
 
-      {/* 6. MUSICIAN SONG FEATURE — Spinning 12-inch Vinyl + Official Sleeve + Clean White Spectrum */}
+      {/* MUSICIAN SONG FEATURE — Spinning 12-inch Vinyl + Official Sleeve + White Spectrum */}
       {layout === "music-moment" && (
         <AbsoluteFill
           style={{
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "center",
-            padding: "70px 120px",
+            padding: "60px 120px 120px",
             gap: 88,
             zIndex: 25,
           }}
@@ -786,9 +1330,9 @@ const BeatSceneView: React.FC<{
           <div style={{ flex: 1, opacity: enter, transform: `translateY(${slideUp}px)` }}>
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 600,
-                fontSize: 15,
+                fontFamily: MONO_FONT,
+                fontWeight: 700,
+                fontSize: 14,
                 letterSpacing: "0.24em",
                 color: "rgba(255,255,255,0.58)",
                 marginBottom: 14,
@@ -798,11 +1342,11 @@ const BeatSceneView: React.FC<{
             </div>
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 800,
+                fontFamily: SERIF_FONT,
+                fontWeight: 400,
                 fontSize: 64,
                 lineHeight: 1.04,
-                letterSpacing: "-0.04em",
+                letterSpacing: "-0.02em",
                 color: "#FFFFFF",
                 marginBottom: 10,
               }}
@@ -844,13 +1388,13 @@ const BeatSceneView: React.FC<{
         </AbsoluteFill>
       )}
 
-      <ChapterOpenerOverlay beat={beat} />
+      <ChapterOpenerOverlay beat={beat} accentColor={accentColor} />
     </AbsoluteFill>
   );
 };
 
 /**
- * 10-Second Inter Cinema Closing Credits + YouTube End-Screen–Safe Subscribe Outro
+ * 10-Second Cinema Closing Credits + YouTube End-Screen–Safe Subscribe Outro
  */
 const CinematicSubscribeOutro: React.FC<{
   title: string;
@@ -926,8 +1470,8 @@ const CinematicSubscribeOutro: React.FC<{
           <div>
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 600,
+                fontFamily: MONO_FONT,
+                fontWeight: 700,
                 fontSize: 15,
                 letterSpacing: "0.28em",
                 color: "rgba(255,255,255,0.5)",
@@ -938,10 +1482,10 @@ const CinematicSubscribeOutro: React.FC<{
             </div>
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 700,
-                fontSize: 48,
-                letterSpacing: "-0.035em",
+                fontFamily: SERIF_FONT,
+                fontWeight: 400,
+                fontSize: 50,
+                letterSpacing: "-0.02em",
                 color: "#FFFFFF",
                 marginBottom: 34,
               }}
@@ -1016,9 +1560,9 @@ const CinematicSubscribeOutro: React.FC<{
           >
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 500,
-                fontSize: 16,
+                fontFamily: MONO_FONT,
+                fontWeight: 700,
+                fontSize: 15,
                 letterSpacing: "0.3em",
                 color: "rgba(255,255,255,0.52)",
                 marginBottom: 10,
@@ -1028,11 +1572,11 @@ const CinematicSubscribeOutro: React.FC<{
             </div>
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 800,
-                fontSize: 60,
+                fontFamily: SERIF_FONT,
+                fontWeight: 400,
+                fontSize: 64,
                 lineHeight: 1.04,
-                letterSpacing: "-0.04em",
+                letterSpacing: "-0.02em",
                 color: "#FFFFFF",
               }}
             >
@@ -1064,8 +1608,8 @@ const CinematicSubscribeOutro: React.FC<{
             >
               <span
                 style={{
-                  fontFamily: INTER_FONT,
-                  fontWeight: 600,
+                  fontFamily: MONO_FONT,
+                  fontWeight: 700,
                   fontSize: 14,
                   letterSpacing: "0.22em",
                   color: "rgba(255,255,255,0.46)",
@@ -1220,8 +1764,70 @@ const CinematicSubscribeOutro: React.FC<{
   );
 };
 
+type BeatSpan = {
+  start: number;
+  end: number;
+  isOpener: boolean;
+  hasNarration: boolean;
+  hasMusicSnippet: boolean;
+  isBreath: boolean;
+};
+
+function computeBeatSpans(beats: DocumentaryBeat[]): BeatSpan[] {
+  const spans: BeatSpan[] = [];
+  let cursor = Math.max(0, COLD_OPEN_FRAMES - TRANSITION_FRAMES);
+  for (const b of beats) {
+    const dur = Math.max(45, Number(b.durationInFrames) || 120);
+    spans.push({
+      start: cursor,
+      end: cursor + dur,
+      isOpener: Boolean(b.isChapterOpener),
+      hasNarration: Boolean(b.audioSrc),
+      hasMusicSnippet: Boolean(b.musicSnippet?.audioSrc),
+      isBreath: b.layout === "black-breath",
+    });
+    cursor += Math.max(30, dur - TRANSITION_FRAMES);
+  }
+  return spans;
+}
+
+function computeDynamicMusicVolume(
+  frame: number,
+  durationInFrames: number,
+  baseVol: number,
+  spans: BeatSpan[]
+): number {
+  const endFadeStart = Math.max(10, durationInFrames - 40);
+  if (frame >= endFadeStart) {
+    return interpolate(frame, [endFadeStart, Math.max(endFadeStart + 1, durationInFrames)], [baseVol * 1.5, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  }
+  const creditsStart = Math.max(0, durationInFrames - CREDITS_FRAMES);
+  if (frame >= creditsStart) {
+    return baseVol * 1.65;
+  }
+  if (frame < COLD_OPEN_FRAMES - TRANSITION_FRAMES) {
+    return interpolate(frame, [0, 18, Math.max(19, COLD_OPEN_FRAMES - TRANSITION_FRAMES)], [baseVol * 1.35, baseVol * 1.85, baseVol * 1.15], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  }
+  const active = spans.find((s) => frame >= s.start && frame < s.end);
+  if (!active) return baseVol;
+  if (active.hasMusicSnippet) return 0;
+  if (active.isBreath || !active.hasNarration) return baseVol * 1.35;
+  if (active.isOpener && frame - active.start < CHAPTER_AUDIO_DELAY_FRAMES) {
+    return baseVol * 1.35;
+  }
+  return baseVol * 0.8;
+}
+
 export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
   title,
+  subtitle,
+  tone = "investigative",
   accentColor = "#EF4444",
   brandName = "QAB",
   brandHandle = "@qabid1",
@@ -1231,45 +1837,72 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
   bibliography = [],
   musicSrc,
   musicBaseVolume = 0.085,
+  heroImageSrc,
 }) => {
   loadBrandFonts();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
-  const endCardStart = Math.max(0, durationInFrames - CREDITS_FRAMES);
-  const fadeOutStart = Math.max(endCardStart + 40, durationInFrames - 36);
-  const bgMusicVolume = interpolate(
-    frame,
-    [0, 24, Math.max(25, endCardStart - 15), Math.max(26, endCardStart), fadeOutStart, Math.max(fadeOutStart + 1, durationInFrames)],
-    [musicBaseVolume * 1.4, musicBaseVolume, musicBaseVolume, musicBaseVolume * 1.6, musicBaseVolume * 1.35, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
+  const beatSpans = computeBeatSpans(beats);
+  const bgMusicVolume = computeDynamicMusicVolume(frame, durationInFrames, musicBaseVolume, beatSpans);
+  const activeSpanIdx = beatSpans.findIndex((s) => frame >= s.start && frame < s.end);
+  const activeBeat = activeSpanIdx >= 0 ? beats[activeSpanIdx] : undefined;
+  const useCinemaMatte =
+    activeBeat?.layout === "cinema-broll" ||
+    activeBeat?.layout === "cinematic-video" ||
+    activeBeat?.layout === "quote-spotlight";
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#050608", color: "#FFFFFF" }}>
       {musicSrc && <Audio src={resolveAsset(musicSrc)} volume={bgMusicVolume} loop />}
 
       <TransitionSeries>
+        <TransitionSeries.Sequence durationInFrames={COLD_OPEN_FRAMES}>
+          <CinematicColdOpen
+            title={title}
+            subtitle={subtitle}
+            brandName={brandName}
+            accentColor={accentColor}
+            tone={tone}
+            heroImageSrc={heroImageSrc}
+            fallbackBeat={beats[0]}
+          />
+        </TransitionSeries.Sequence>
+
+        <TransitionSeries.Transition
+          presentation={fade() as ReturnType<typeof fade>}
+          timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+        />
+
         {beats.map((beat, idx) => {
           const beatFrames = Math.max(45, Number(beat.durationInFrames) || 120);
           const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
-          const sfxFile = beat.sfx && beat.sfx !== "none" && beat.sfx !== "boom" ? SFX_MAP[beat.sfx] : undefined;
+          const sfxFile =
+            beat.sfx && beat.sfx !== "none" && beat.sfx !== "boom" ? SFX_MAP[beat.sfx] : undefined;
 
           return (
             <React.Fragment key={beat.id || idx}>
               <TransitionSeries.Sequence durationInFrames={beatFrames}>
                 <BeatSceneView
                   beat={beat}
+                  beatIndex={idx}
+                  tone={tone}
                   accentColor={accentColor}
                   showCaptions={showCaptions}
                 />
                 {beat.audioSrc && (
-                  <Sequence from={audioDelayFrames} durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}>
+                  <Sequence
+                    from={audioDelayFrames}
+                    durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
+                  >
                     <Audio src={resolveAsset(beat.audioSrc)} volume={1.0} />
                   </Sequence>
                 )}
                 {beat.musicSnippet?.audioSrc && (
-                  <Sequence from={audioDelayFrames} durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}>
+                  <Sequence
+                    from={audioDelayFrames}
+                    durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
+                  >
                     <Audio src={resolveAsset(beat.musicSnippet.audioSrc)} volume={0.34} />
                   </Sequence>
                 )}
@@ -1281,7 +1914,7 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
               </TransitionSeries.Sequence>
 
               <TransitionSeries.Transition
-                presentation={(idx % 2 === 0 ? fade() : slide({ direction: "from-right" })) as ReturnType<typeof fade>}
+                presentation={fade() as ReturnType<typeof fade>}
                 timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
               />
             </React.Fragment>
@@ -1300,7 +1933,7 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
         </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      <CinemaAtmosphereOverlay />
+      <CinemaAtmosphereOverlay letterboxHeight={useCinemaMatte ? 40 : 0} />
 
       {/* Minimal 2px bottom hairline */}
       <div

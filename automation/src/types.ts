@@ -456,6 +456,7 @@ export type WorldNewsJobProps = {
   beats: NewsBeat[];
   musicSrc?: string;
   musicBaseVolume?: number;
+  heroImageSrc?: string;
 };
 
 export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
@@ -472,6 +473,7 @@ export type DocumentaryBeatLayout =
   | "social-spotlight"
   | "timeline-arc"
   | "stat-impact"
+  | "quote-spotlight"
   | "music-moment";
 
 export type DocumentaryVisualCue = {
@@ -574,6 +576,7 @@ export type DocumentaryJobProps = {
   bibliography: BibliographySource[];
   musicSrc?: string;
   musicBaseVolume?: number;
+  heroImageSrc?: string;
 };
 
 export type DocumentaryThumbProps = {

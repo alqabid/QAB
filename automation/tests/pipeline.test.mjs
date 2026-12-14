@@ -1173,3 +1173,23 @@ test("sync-state resetBranchToOriginMain and self-heal overwrite dirty local ops
   assert.match(selfHealSrc, /runGit\(\["checkout", "-f", "-B", "main", "origin\/main"\]\)/);
   assert.match(selfHealSrc, /runGit\(\["reset", "--hard", "HEAD"\]\)/);
 });
+
+test("Documentary cinema editing upgrade includes Cold Open, color LUTs, 6 camera moves, dual-layer cross-dissolves, and pure fades", () => {
+  const qabDocSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.match(qabDocSrc, /const COLD_OPEN_FRAMES = 105/);
+  assert.match(qabDocSrc, /const TRANSITION_FRAMES = 12/);
+  assert.match(qabDocSrc, /CinematicColdOpen/);
+  assert.match(qabDocSrc, /quote-spotlight/);
+  assert.match(qabDocSrc, /DM Serif Display/);
+  assert.match(qabDocSrc, /JetBrains Mono/);
+  assert.match(qabDocSrc, /getToneColorGrade/);
+  assert.match(qabDocSrc, /getCameraTransform/);
+  assert.match(qabDocSrc, /cues\[activeIdx - 1\]/);
+  assert.match(qabDocSrc, /if \(active\.hasMusicSnippet\) return 0/);
+  assert.equal(/slide\(\{/.test(qabDocSrc), false, "Documentary transitions should use cinema fade dissolves instead of slide");
+
+  const docScriptSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docScriptSrc, /const COLD_OPEN_FRAMES = 105/);
+  assert.match(docScriptSrc, /const TRANSITION_FRAMES = 12/);
+  assert.match(docScriptSrc, /heroImageSrc/);
+});

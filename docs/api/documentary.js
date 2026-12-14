@@ -622,7 +622,7 @@ ${
     : `4. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
 }
 5. Keep "displayWord" to 1-2 short lowercase words (like "kobe", "bitcoin", "startups") matching minimal cinema posters.
-6. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
+6. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (animated stat/number counter over video), "quote-spotlight" (pure editorial serif quote focus), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
 7. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
 8. Return STRICT JSON ONLY (no markdown fences).`;
 
@@ -716,6 +716,7 @@ Return JSON with this exact schema:
           "impact-word",
           "black-breath",
           "timeline-arc",
+          "quote-spotlight",
           "music-moment",
           "cinematic-video",
           "paper-dossier",
