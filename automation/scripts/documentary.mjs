@@ -42,6 +42,7 @@ import {
   searchYouTubePersonAppearances,
 } from "./lib/media-researcher.mjs";
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
+import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
@@ -502,6 +503,7 @@ Write a gripping, natural, zero-cliche ${durationMinutes}-minute YouTube documen
 CRITICAL TITLE & FOCUS RULES:
 - EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${activePlan?.centralQuestion || focusTitle}). Never drift into an unrelated album, song, or generic filler.
 - Synthesize verified facts corroborated across MULTIPLE independent reputable sources (Google Search/News, Bing News, DuckDuckGo, press archives, and Wikipedia) - do NOT treat Wikipedia as the only source or include uncorroborated rumors.
+- VOICEOVER & STORYTELLING: Write like a calm, mature US American documentary narrator (Ken Burns / Vox / Netflix) using natural, complete sentences with clear dates and figures. NEVER repeat facts across chapters and NEVER put URLs, citations ([1]), tags, or metadata inside "narration".
 ${
   lockedTitle
     ? `- The creator explicitly supplied this exact documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting or adding clichés.`
@@ -581,17 +583,32 @@ Return JSON:
       research,
       tone,
     });
-    return llmRes.data;
+    const cleanedChapters = deduplicateDocumentaryChapters(llmRes.data.chapters);
+    if (cleanedChapters.length > 0) {
+      llmRes.data.chapters = cleanedChapters;
+      return llmRes.data;
+    }
   }
+
+  const isMetadataNoise = (s) =>
+    /^(?:===|\[|Google Search Summary:|\d+\s+verified\s+sources\b)/i.test(s) ||
+    /\bpts\s*\/\s*\d+\s+comments\s+press\s+link\b/i.test(s);
 
   const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 50 && !/^===/.test(s));
+    .filter((s) => s.length > 50 && !isMetadataNoise(s))
+    .map((s) => sanitizeDocumentaryNarration(s, { maxChars: 380 }))
+    .filter((s) => s.length > 45);
+
   const webParagraphs = [
-    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
+    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(". ").trim()),
     ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
-  ].filter((s) => s.length > 35);
+  ]
+    .filter((s) => s.length > 35 && !isMetadataNoise(s))
+    .map((s) => sanitizeDocumentaryNarration(s, { maxChars: 360 }))
+    .filter((s) => s.length > 40);
+
   const angleKeywords = `${topic} ${activePlan?.centralQuestion || ""} ${(activePlan?.webQueries || []).join(" ")}`
     .toLowerCase()
     .split(/[^a-z0-9]+/)
@@ -608,54 +625,72 @@ Return JSON:
     })
     .sort((a, b) => b.score - a.score || a.idx - b.idx)
     .map((x) => x.p);
-  const paragraphs = scoredParagraphs.length ? scoredParagraphs : allParagraphs;
+
+  const seenPara = new Set();
+  const paragraphs = [];
+  for (const p of scoredParagraphs) {
+    const key = p.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 72);
+    if (key && !seenPara.has(key)) {
+      seenPara.add(key);
+      paragraphs.push(p);
+    }
+  }
 
   const outline = Array.isArray(activePlan?.chapterOutline) ? activePlan.chapterOutline : [];
   const chapters = [];
   for (let i = 0; i < chapterCount; i++) {
-    const p1 = paragraphs[i * 2] || research.summary || `${pkg.coreSubject} reshaped its entire field.`;
-    const p2 = paragraphs[i * 2 + 1] || research.news?.[i]?.title || p1;
+    const p1 =
+      paragraphs[i * 2] ||
+      (i === 0 ? sanitizeDocumentaryNarration(research.summary || `${pkg.coreSubject} reshaped its entire field.`, { maxChars: 360 }) : "");
+    const p2Raw = paragraphs[i * 2 + 1] || (research.news?.[i]?.title ? sanitizeDocumentaryNarration(research.news[i].title, { maxChars: 320 }) : "");
+    const p2 = p2Raw && p2Raw.toLowerCase() !== p1.toLowerCase() ? p2Raw : "";
     const rawSec = outline[i] || research.sections?.[i] || (i === 0 ? "The Beginning" : `Turning Point ${i + 1}`);
-    chapters.push({
-      id: `ch-${i + 1}`,
-      number: i + 1,
-      title: rawSec,
-      eraLabel: i === 0 ? "ORIGINS" : `PART ${i + 1}`,
-      startSec: i * secsPerChapter,
-      beats: [
-        {
-          id: `ch-${i + 1}-b1`,
-          layout: i === 0 ? "narrative-flow" : i % 2 === 0 ? "cinema-broll" : "narrative-flow",
-          narration: p1.slice(0, 420),
-          visualQuery: `${pkg.coreSubject} ${rawSec} documentary footage`,
-          aiVideoPrompt: `Widescreen 35mm documentary scene illustrating ${pkg.coreSubject}: ${rawSec}`,
-          onScreenTitle: rawSec,
-          citationIds: [1],
-        },
-        {
-          id: `ch-${i + 1}-b2`,
-          layout: i === 1 ? "impact-word" : i % 2 === 0 ? "narrative-flow" : "cinema-broll",
-          narration: p2.slice(0, 420),
-          visualQuery: `${pkg.coreSubject} archival footage`,
-          onScreenTitle: rawSec,
-          statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${i + 1}`,
-          statLabel: research.description || pkg.coreSubject,
-          citationIds: [1, 2],
-        },
-      ],
-    });
+    const chBeats = [];
+    if (p1) {
+      chBeats.push({
+        id: `ch-${i + 1}-b1`,
+        layout: i === 0 ? "narrative-flow" : i % 2 === 0 ? "cinema-broll" : "narrative-flow",
+        narration: p1,
+        visualQuery: `${pkg.coreSubject} ${rawSec} documentary footage`,
+        aiVideoPrompt: `Widescreen 35mm documentary scene illustrating ${pkg.coreSubject}: ${rawSec}`,
+        onScreenTitle: rawSec,
+        citationIds: [1],
+      });
+    }
+    if (p2) {
+      chBeats.push({
+        id: `ch-${i + 1}-b2`,
+        layout: i === 1 ? "impact-word" : i % 2 === 0 ? "narrative-flow" : "cinema-broll",
+        narration: p2,
+        visualQuery: `${pkg.coreSubject} archival footage`,
+        onScreenTitle: rawSec,
+        statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${i + 1}`,
+        statLabel: research.description || pkg.coreSubject,
+        citationIds: [1, 2],
+      });
+    }
+    if (chBeats.length > 0) {
+      chapters.push({
+        id: `ch-${i + 1}`,
+        number: i + 1,
+        title: rawSec,
+        eraLabel: i === 0 ? "ORIGINS" : `PART ${i + 1}`,
+        startSec: i * secsPerChapter,
+        beats: chBeats,
+      });
+    }
   }
 
   return {
     youtubeTitle: lockedTitle || pkg.youtubeTitle,
-    logline: research.summary?.slice(0, 220) || `An editorial deep dive into ${pkg.coreSubject}.`,
+    logline: sanitizeDocumentaryNarration(research.summary || `An editorial deep dive into ${pkg.coreSubject}.`, { maxChars: 220 }),
     accentColor: "#EF4444",
     thumbnail: {
       displayWord: pkg.displayWord,
       topicLabel: "A DOCUMENTARY",
       mood: thumbMood || "empire-noir",
     },
-    chapters,
+    chapters: deduplicateDocumentaryChapters(chapters),
   };
 }
 
@@ -803,8 +838,18 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
   return clipFiles;
 }
 
-function matchBestClipForBeat(clipFiles = [], beatQueries = [], beatText = "", fallbackIdx = 0) {
+function matchBestClipForBeat(
+  clipFiles = [],
+  beatQueries = [],
+  beatText = "",
+  fallbackIdx = 0,
+  excludeRelPath = ""
+) {
   if (!Array.isArray(clipFiles) || clipFiles.length === 0) return null;
+  const pool =
+    excludeRelPath && clipFiles.length > 1
+      ? clipFiles.filter((c) => c.relPath !== excludeRelPath)
+      : clipFiles;
   const targetTokens = new Set(
     `${beatQueries.join(" ")} ${beatText}`
       .toLowerCase()
@@ -813,7 +858,7 @@ function matchBestClipForBeat(clipFiles = [], beatQueries = [], beatText = "", f
   );
   let bestScore = -1;
   let bestClip = null;
-  for (const clip of clipFiles) {
+  for (const clip of pool) {
     const hay = `${clip.query || ""} ${clip.title || ""}`.toLowerCase();
     let score = 0;
     for (const tok of targetTokens) {
@@ -824,7 +869,7 @@ function matchBestClipForBeat(clipFiles = [], beatQueries = [], beatText = "", f
       bestClip = clip;
     }
   }
-  return bestScore > 0 ? bestClip : clipFiles[fallbackIdx % clipFiles.length];
+  return bestScore > 0 ? bestClip : pool[fallbackIdx % pool.length];
 }
 
 async function tryWriteCustomThumbnail({ doc, workDir, thumbOutPath }) {
@@ -1135,11 +1180,14 @@ export async function produceDocumentary(opts = {}) {
     }
   }
 
-  // 6. Synthesize VO + Word Timestamps + Compute exact chapter timestamps (capped at 8m / 14,400 frames)
+  // 6. Synthesize Calm US American VO + Word Timestamps + Compute exact chapter timestamps (capped at 8m / 14,400 frames)
+  doc.chapters = deduplicateDocumentaryChapters(doc.chapters);
   const renderedBeats = [];
   const chapterTimestamps = [];
   let cursorFrames = 0;
   let globalBeatIdx = 0;
+  let lastClipRelPath = "";
+  const clipCursorMap = new Map();
 
   const timelineSummary = (research.sections || [])
     .slice(0, 4)
@@ -1160,7 +1208,7 @@ export async function produceDocumentary(opts = {}) {
     for (let bIdx = 0; bIdx < chBeats.length; bIdx++) {
       const b = chBeats[bIdx];
       globalBeatIdx++;
-      const narration = String(b.narration || "").trim();
+      const narration = sanitizeDocumentaryNarration(b.narration || "", { maxChars: 440 });
       const voFilename = `beat-${globalBeatIdx}.mp3`;
       const voAbs = path.join(publicStageDir, voFilename);
       let voRel = "";
@@ -1177,7 +1225,11 @@ export async function produceDocumentary(opts = {}) {
           const ttsRes = await synthesizeSpeechToMp3({
             text: narration,
             outMp3Path: voAbs,
-            speed: 1.0,
+            style: "documentary",
+            voice: process.env.DOC_TTS_VOICE?.trim() || "en-US-AndrewMultilingualNeural",
+            rate: process.env.DOC_TTS_RATE?.trim() || "-4%",
+            pitch: process.env.DOC_TTS_PITCH?.trim() || "-2Hz",
+            speed: 0.94,
           });
           if (ttsRes?.ok && fs.existsSync(voAbs)) {
             voRel = `doc-assets/${projectId}/${voFilename}`;
@@ -1198,7 +1250,7 @@ export async function produceDocumentary(opts = {}) {
       }
 
       const isChapterOpener = bIdx === 0;
-      const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.6) : 0.45;
+      const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
       const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
 
       if (cursorFrames + beatFrames + 300 > MAX_DOC_FRAMES) {
@@ -1208,7 +1260,15 @@ export async function produceDocumentary(opts = {}) {
 
       const beatQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
       const aiVidPick = beatAiVideos.get(b.id) || beatAiVideos.get(`idx-${globalBeatIdx - 1}`) || null;
-      const clipPick = aiVidPick || matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1);
+      const clipPick =
+        aiVidPick || matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1, lastClipRelPath);
+      if (clipPick?.relPath) lastClipRelPath = clipPick.relPath;
+      const prevClipCursor = clipPick?.relPath ? clipCursorMap.get(clipPick.relPath) || 0 : 0;
+      const maxStartFrame = Math.max(0, Number(clipPick?.durationFrames || 120) - 45);
+      const bgVideoStartFrame = maxStartFrame > 0 ? prevClipCursor % maxStartFrame : 0;
+      if (clipPick?.relPath) {
+        clipCursorMap.set(clipPick.relPath, bgVideoStartFrame + Math.min(beatFrames, 150));
+      }
       const secondaryClip =
         clipFiles.length > 1
           ? clipFiles.find((c) => c.relPath !== clipPick?.relPath) || null
@@ -1272,6 +1332,7 @@ export async function produceDocumentary(opts = {}) {
         audioSrc: voRel || undefined,
         captions,
         bgVideoSrc: clipPick?.relPath || undefined,
+        bgVideoStartFrame: clipPick?.relPath ? bgVideoStartFrame : undefined,
         bgVideoDurationFrames: clipPick?.durationFrames || undefined,
         bgImageSrc: imgPick?.relPath || undefined,
         bgImageAspect: imgPick?.aspectRatio || 1.778,
@@ -1289,7 +1350,7 @@ export async function produceDocumentary(opts = {}) {
         timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
         musicSnippet: snippetPick,
         citationLabel,
-        sfx: isChapterOpener ? "boom" : bIdx % 2 === 1 ? "whoosh" : "none",
+        sfx: isChapterOpener ? "whoosh" : "none",
       });
 
       cursorFrames += beatFrames - 14;

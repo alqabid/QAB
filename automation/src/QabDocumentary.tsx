@@ -29,6 +29,7 @@ import type {
 
 const INTER_FONT = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
 const TRANSITION_FRAMES = 10;
+const CHAPTER_AUDIO_DELAY_FRAMES = 32; // ~1.07s breathing room so chapter title card clears before narration starts
 const CREDITS_FRAMES = 300; // 10s closing archive + Subscribe End-Screen Outro
 
 const SFX_MAP: Record<string, string> = {
@@ -289,12 +290,16 @@ const SmartCinemaBackdrop: React.FC<{
 /**
  * Illuminated-Style Pure Movie Subtitles (small Inter Medium white text, zero boxes, zero karaoke yellow)
  */
-const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[] }> = ({ captions = [] }) => {
+const SubtleCinemaSubtitles: React.FC<{ captions?: CaptionPage[]; audioDelayFrames?: number }> = ({
+  captions = [],
+  audioDelayFrames = 0,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!Array.isArray(captions) || captions.length === 0) return null;
 
-  const currentMs = (frame / fps) * 1000;
+  const currentMs = ((frame - audioDelayFrames) / fps) * 1000;
+  if (currentMs < 0) return null;
   const activePage = captions.find((p) => currentMs >= p.startMs && currentMs <= p.endMs);
   if (!activePage || !activePage.words?.length) return null;
 
@@ -340,8 +345,12 @@ const FoundersNarrativeTypography: React.FC<{
 }> = ({ beat, hasPortraitOnRight }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const timedWords = getTimedWordsFromBeat(beat, durationInFrames, fps);
-  const currentMs = (frame / fps) * 1000;
+  const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
+  const effectiveDurationFrames = Math.max(45, durationInFrames - audioDelayFrames);
+  const timedWords = getTimedWordsFromBeat(beat, effectiveDurationFrames, fps);
+  const currentMs = ((frame - audioDelayFrames) / fps) * 1000;
+
+  if (frame < audioDelayFrames) return null;
 
   // Group into clean readable chunks (~18 words max visible at once so long paragraphs paginate cleanly)
   const chunkSize = 18;
@@ -414,7 +423,7 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat }> = ({ beat }) => 
   const { fps } = useVideoConfig();
   if (!beat.isChapterOpener) return null;
 
-  const openerOpacity = interpolate(frame, [0, 7, 36, 48], [0, 1, 1, 0], {
+  const openerOpacity = interpolate(frame, [0, 7, 28, 42], [0, 1, 1, 0], {
     extrapolateRight: "clamp",
   });
   if (openerOpacity <= 0.01) return null;
@@ -532,7 +541,12 @@ const BeatSceneView: React.FC<{
       )}
 
       {/* 3. UNINTERRUPTED FILM B-ROLL + SUBTLE LOWER SUBTITLES (Illuminated look) */}
-      {layout === "cinema-broll" && showCaptions && <SubtleCinemaSubtitles captions={beat.captions} />}
+      {layout === "cinema-broll" && showCaptions && (
+        <SubtleCinemaSubtitles
+          captions={beat.captions}
+          audioDelayFrames={beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0}
+        />
+      )}
 
       {/* 4. COLOSSAL IMPACT WORD / NUMBER MOMENT ("So" / "$150,000" / "proved something.") */}
       {layout === "impact-word" && (
@@ -1238,12 +1252,8 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
       <TransitionSeries>
         {beats.map((beat, idx) => {
           const beatFrames = Math.max(45, Number(beat.durationInFrames) || 120);
-          const sfxFile =
-            beat.sfx && beat.sfx !== "none"
-              ? SFX_MAP[beat.sfx]
-              : beat.isChapterOpener
-                ? SFX_MAP.boom
-                : undefined;
+          const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
+          const sfxFile = beat.sfx && beat.sfx !== "none" && beat.sfx !== "boom" ? SFX_MAP[beat.sfx] : undefined;
 
           return (
             <React.Fragment key={beat.id || idx}>
@@ -1253,13 +1263,19 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
                   accentColor={accentColor}
                   showCaptions={showCaptions}
                 />
-                {beat.audioSrc && <Audio src={resolveAsset(beat.audioSrc)} volume={1.0} />}
+                {beat.audioSrc && (
+                  <Sequence from={audioDelayFrames} durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}>
+                    <Audio src={resolveAsset(beat.audioSrc)} volume={1.0} />
+                  </Sequence>
+                )}
                 {beat.musicSnippet?.audioSrc && (
-                  <Audio src={resolveAsset(beat.musicSnippet.audioSrc)} volume={0.34} />
+                  <Sequence from={audioDelayFrames} durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}>
+                    <Audio src={resolveAsset(beat.musicSnippet.audioSrc)} volume={0.34} />
+                  </Sequence>
                 )}
                 {sfxFile && (
                   <Sequence from={0} durationInFrames={36}>
-                    <Audio src={staticFile(sfxFile)} volume={0.14} />
+                    <Audio src={staticFile(sfxFile)} volume={0.055} />
                   </Sequence>
                 )}
               </TransitionSeries.Sequence>

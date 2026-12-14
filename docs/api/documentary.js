@@ -311,16 +311,104 @@ function formatUserDocumentaryTitleApi(raw = "") {
     .slice(0, 100);
 }
 
+function sanitizeDocNarrationApi(raw = "", maxChars = 420) {
+  let text = String(raw || "")
+    .replace(/\r/g, " ")
+    .replace(/^===.*===$/gm, " ")
+    .replace(/\[(?:tier-\d[^\]]*|ARTICLE EXCERPT[^\]]*|citation needed|note \d+|\d+)\]/gi, " ")
+    .replace(/\bVerified sources?:[^.\n]*\./gi, " ")
+    .replace(/\b\d+\s+verified\s+sources\b[^.\n]*(?:\.|$)/gi, " ")
+    .replace(/\bGoogle Search Summary:\s*/gi, " ")
+    .replace(/\b\d+\s+pts\s*\/\s*\d+\s+comments\s+press\s+link\s+on\s+[^\s.]+/gi, " ")
+    .replace(/\(\s*stylized in all caps\s*\)/gi, "")
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/[#*_`~|>•▪]+/g, " ")
+    .replace(/\s+-\s+(?:Reuters|BBC|CNN|ESPN|Yahoo Sports|Associated Press|People\.com|PEOPLE|Forbes|Bloomberg)\b\.?$/i, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/([,;:])\s*\./g, ".")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!text) return "";
+  if (text.length > maxChars) {
+    const windowStr = text.slice(0, maxChars);
+    const lastEnd = Math.max(
+      windowStr.lastIndexOf(". "),
+      windowStr.lastIndexOf("! "),
+      windowStr.lastIndexOf("? "),
+      /[.!?]$/.test(windowStr) ? windowStr.length - 1 : -1
+    );
+    if (lastEnd >= Math.floor(maxChars * 0.4)) {
+      text = windowStr.slice(0, lastEnd + 1).trim();
+    } else {
+      const cut = windowStr.replace(/\s+\S*$/, "").trim();
+      text = cut ? (/[.!?]$/.test(cut) ? cut : `${cut}.`) : "";
+    }
+  } else if (!/[.!?]$/.test(text)) {
+    text = `${text}.`;
+  }
+  return text;
+}
+
+function deduplicateDocChaptersApi(chapters = []) {
+  if (!Array.isArray(chapters)) return [];
+  const seen = [];
+  const tooSimilar = (a, b) => {
+    const na = a.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const nb = b.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    if (na.length >= 24 && nb.length >= 24 && (na.includes(nb) || nb.includes(na))) return true;
+    const ta = new Set(na.split(" ").filter((w) => w.length >= 3));
+    const tb = new Set(nb.split(" ").filter((w) => w.length >= 3));
+    if (ta.size < 4 || tb.size < 4) return false;
+    let inter = 0;
+    for (const t of ta) if (tb.has(t)) inter++;
+    return inter / (ta.size + tb.size - inter) >= 0.72;
+  };
+  const out = [];
+  for (const ch of chapters) {
+    const keptBeats = [];
+    for (const beat of Array.isArray(ch?.beats) ? ch.beats : []) {
+      const clean = sanitizeDocNarrationApi(beat?.narration || "", 440);
+      if (!clean) continue;
+      const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
+      const uniq = [];
+      for (const s of sentences) {
+        const trimmed = s.trim();
+        if (!trimmed) continue;
+        if (trimmed.replace(/[^a-z0-9]+/gi, "").length >= 16 && seen.some((prev) => tooSimilar(prev, trimmed))) {
+          continue;
+        }
+        seen.push(trimmed);
+        uniq.push(trimmed);
+      }
+      if (uniq.length) keptBeats.push({ ...beat, narration: uniq.join(" ").trim() });
+    }
+    if (keptBeats.length) out.push({ ...ch, beats: keptBeats });
+  }
+  return out;
+}
+
 function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", durationMinutes = 5, tone = "investigative", thumbMood = "empire-noir", titlePlan = null }) {
   const titleSubject = extractCoreSubjectApi(titlePlan?.coreSubject || research.canonicalTitle || research.topic || topic);
+  const isMetadataNoise = (s) =>
+    /^(?:===|\[|Google Search Summary:|\d+\s+verified\s+sources\b)/i.test(s) ||
+    /\bpts\s*\/\s*\d+\s+comments\s+press\s+link\b/i.test(s);
+
   const rawParagraphs = String(research.extract || research.summary || "")
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 50 && !/^===/.test(s));
+    .filter((s) => s.length > 50 && !isMetadataNoise(s))
+    .map((s) => sanitizeDocNarrationApi(s, 380))
+    .filter((s) => s.length > 45);
   const webParagraphs = [
-    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(": ").trim()),
+    ...(research.webResults || []).map((r) => [r.title, r.snippet].filter(Boolean).join(". ").trim()),
     ...(research.news || []).map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
-  ].filter((s) => s.length > 35);
+  ]
+    .filter((s) => s.length > 35 && !isMetadataNoise(s))
+    .map((s) => sanitizeDocNarrationApi(s, 360))
+    .filter((s) => s.length > 40);
 
   const angleKeywords = `${topic} ${titlePlan?.centralQuestion || ""} ${(titlePlan?.webQueries || []).join(" ")}`
     .toLowerCase()
@@ -338,7 +426,16 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
     })
     .sort((a, b) => b.score - a.score || a.idx - b.idx)
     .map((x) => x.p);
-  const paragraphs = scoredParagraphs.length ? scoredParagraphs : allParagraphs;
+
+  const seenPara = new Set();
+  const paragraphs = [];
+  for (const p of scoredParagraphs) {
+    const key = p.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 72);
+    if (key && !seenPara.has(key)) {
+      seenPara.add(key);
+      paragraphs.push(p);
+    }
+  }
 
   const chapterCount = durationMinutes <= 3 ? 4 : durationMinutes >= 8 ? 6 : 5;
   const secsPerChapter = Math.round((durationMinutes * 60) / chapterCount);
@@ -365,42 +462,54 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
     layout: defaultTemplates[i].layout,
   }));
 
-  const chapters = chapterTemplates.map((tpl, idx) => {
+  const chapters = [];
+  for (let idx = 0; idx < chapterTemplates.length; idx++) {
+    const tpl = chapterTemplates[idx];
     const startSec = idx * secsPerChapter;
-    const p1 = paragraphs[idx * 2] || research.summary || `${titleSubject} reshaped an entire generation.`;
-    const p2 = paragraphs[idx * 2 + 1] || (research.news?.[idx]?.title ? `Recent reporting noted: ${research.news[idx].title}.` : p1);
-
-    return {
-      id: `ch-${idx + 1}`,
-      number: idx + 1,
-      title: tpl.title,
-      eraLabel: tpl.eraLabel,
-      startSec,
-      summary: p1.slice(0, 180),
-      beats: [
-        {
-          id: `ch-${idx + 1}-b1`,
-          layout: tpl.layout,
-          narration: p1.slice(0, 420),
-          visualQuery: `${titleSubject} ${tpl.title} documentary footage`,
-          aiVideoPrompt: `35mm cinema film frame depicting ${titleSubject}: ${tpl.title}`,
-          onScreenTitle: tpl.title,
-          statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${idx + 1}`,
-          statLabel: research.description || titleSubject,
-          citationIds: [1, 2],
-        },
-        {
-          id: `ch-${idx + 1}-b2`,
-          layout: idx % 2 === 0 ? "cinema-broll" : "narrative-flow",
-          narration: p2.slice(0, 420),
-          visualQuery: `${titleSubject} archival video`,
-          aiVideoPrompt: `Atmospheric documentary b-roll of ${titleSubject}`,
-          onScreenTitle: research.sections?.[idx] || tpl.title,
-          citationIds: [1, Math.min(3, research.bibliography?.length || 1)],
-        },
-      ],
-    };
-  });
+    const p1 =
+      paragraphs[idx * 2] ||
+      (idx === 0 ? sanitizeDocNarrationApi(research.summary || `${titleSubject} reshaped an entire generation.`, 360) : "");
+    const p2Raw =
+      paragraphs[idx * 2 + 1] ||
+      (research.news?.[idx]?.title ? sanitizeDocNarrationApi(research.news[idx].title, 320) : "");
+    const p2 = p2Raw && p2Raw.toLowerCase() !== p1.toLowerCase() ? p2Raw : "";
+    const chBeats = [];
+    if (p1) {
+      chBeats.push({
+        id: `ch-${idx + 1}-b1`,
+        layout: tpl.layout,
+        narration: p1,
+        visualQuery: `${titleSubject} ${tpl.title} documentary footage`,
+        aiVideoPrompt: `35mm cinema film frame depicting ${titleSubject}: ${tpl.title}`,
+        onScreenTitle: tpl.title,
+        statValue: research.bioFacts?.born || research.bioFacts?.founded || `CH.${idx + 1}`,
+        statLabel: research.description || titleSubject,
+        citationIds: [1, 2],
+      });
+    }
+    if (p2) {
+      chBeats.push({
+        id: `ch-${idx + 1}-b2`,
+        layout: idx % 2 === 0 ? "cinema-broll" : "narrative-flow",
+        narration: p2,
+        visualQuery: `${titleSubject} archival video`,
+        aiVideoPrompt: `Atmospheric documentary b-roll of ${titleSubject}`,
+        onScreenTitle: research.sections?.[idx] || tpl.title,
+        citationIds: [1, Math.min(3, research.bibliography?.length || 1)],
+      });
+    }
+    if (chBeats.length > 0) {
+      chapters.push({
+        id: `ch-${idx + 1}`,
+        number: idx + 1,
+        title: tpl.title,
+        eraLabel: tpl.eraLabel,
+        startSec,
+        summary: p1.slice(0, 180),
+        beats: chBeats,
+      });
+    }
+  }
 
   const hasExplicitTitle = isExplicitDocumentaryTitleApi(topic);
   const isHistory = /\bhistory\b|\bevolution\b/i.test(String(topic || ""));
@@ -432,7 +541,7 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
       mood: thumbMood || "empire-noir",
       scenePrompt: `Widescreen 35mm documentary photograph capturing the world of ${titleSubject}, natural light, clean negative space on left for bold minimal white title, zero text`,
     },
-    chapters,
+    chapters: deduplicateDocChaptersApi(chapters),
   };
 }
 
@@ -506,15 +615,16 @@ Write a captivating, factual, human-feeling YouTube documentary blueprint.
 STRICT RULES:
 1. EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${titlePlan.centralQuestion}). Never drift into a generic biography or unrelated album/song.
 2. Rely ONLY on verified facts in the supplied research dossier. Synthesize verified facts corroborated across MULTIPLE independent reputable sources (Google Search/News, Bing News, DuckDuckGo, press archives, and Wikipedia) - do NOT treat Wikipedia as the only source or include uncorroborated single-blog rumors. Never invent fake quotes, numbers, or handles.
+3. VOICEOVER & STORYTELLING: Narrate like a calm, mature US American documentary storyteller using clean, complete sentences and distinct new facts in EVERY beat. NEVER repeat earlier facts or sentences across chapters, and NEVER put URLs, citations ([1]), tags, or metadata inside "narration".
 ${
   lockedTitle
-    ? `3. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
-    : `3. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
+    ? `4. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
+    : `4. NEVER write lazy generic titles like "The Untold Story of...", "The Story of...", or duplicate words like "Untold Story of History of Bitcoin". Craft natural titles like "How Bitcoin Rewrote Money" or "Inside the Creation of Bitcoin".`
 }
-4. Keep "displayWord" to 1-2 short lowercase words (like "kobe", "bitcoin", "startups") matching minimal cinema posters.
-5. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
-6. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
-7. Return STRICT JSON ONLY (no markdown fences).`;
+5. Keep "displayWord" to 1-2 short lowercase words (like "kobe", "bitcoin", "startups") matching minimal cinema posters.
+6. Vary beat layouts across: "narrative-flow" (kinetic word-by-word typography over video), "cinema-broll" (pure B-roll + quiet subtitles), "impact-word" (giant single word/number over video), "black-breath" (dramatic pause sentence on black), "timeline-arc", "music-moment".
+7. Create ${chapterCount} chapters (~${totalTargetWords} total spoken words, <= ${durationMinutes} min).
+8. Return STRICT JSON ONLY (no markdown fences).`;
 
     const userPrompt = `EXACT DOCUMENTARY TITLE TO FOCUS ON: ${focusTitle}
 CORE SUBJECT: ${titlePlan.coreSubject || extractCoreSubjectApi(research.canonicalTitle || topic)} (${research.subjectType})
@@ -591,7 +701,7 @@ Return JSON with this exact schema:
       blueprint.youtubeTitle = fallbackBp.youtubeTitle;
     }
 
-    const cleanChapters = (Array.isArray(blueprint.chapters) ? blueprint.chapters : []).map((ch, idx) => ({
+    const rawCleanChapters = (Array.isArray(blueprint.chapters) ? blueprint.chapters : []).map((ch, idx) => ({
       id: ch.id || `ch-${idx + 1}`,
       number: Number(ch.number) || idx + 1,
       title: String(ch.title || `Chapter ${idx + 1}`).trim(),
@@ -615,7 +725,7 @@ Return JSON with this exact schema:
         ].includes(b.layout)
           ? b.layout
           : "narrative-flow",
-        narration: String(b.narration || "").trim(),
+        narration: sanitizeDocNarrationApi(b.narration || "", 440),
         visualQuery: String(b.visualQuery || `${research.canonicalTitle} ${ch.title}`).trim(),
         aiVideoPrompt: String(b.aiVideoPrompt || "").trim(),
         emphasisWords: Array.isArray(b.emphasisWords) ? b.emphasisWords : [],
@@ -627,6 +737,7 @@ Return JSON with this exact schema:
         citationIds: Array.isArray(b.citationIds) ? b.citationIds : [1],
       })),
     }));
+    const cleanChapters = deduplicateDocChaptersApi(rawCleanChapters);
 
     const docId = `doc_${Date.now().toString(36)}_${crypto.randomBytes(2).toString("hex")}`;
     const thumb = blueprint.thumbnail || {};

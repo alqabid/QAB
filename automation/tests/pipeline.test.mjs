@@ -56,6 +56,12 @@ import {
   resolveWan22TargetDims,
 } from "../scripts/lib/wan-video.mjs";
 import {
+  deduplicateDocumentaryChapters,
+  prepareNarrationForSpeech,
+  sanitizeDocumentaryNarration,
+  speakYearNaturally,
+} from "../scripts/lib/speech-normalizer.mjs";
+import {
   normalizeOAuthTokenData,
   hasSecretsWritePermission,
 } from "../scripts/lib/github-secrets.mjs";
@@ -1044,4 +1050,65 @@ test("Multi-engine source legitimacy & cross-engine consensus verification match
   assert.ok(c1.commonFacts.some((f) => f.term === "2020"));
   assert.ok(c1.commonFacts.some((f) => f.term === "helicopter"));
   assert.ok(c1.commonFacts.some((f) => f.term === "calabasas"));
+});
+
+test("Speech normalizer distinguishes dates from quantities, strips research noise, and deduplicates documentary chapters", () => {
+  assert.equal(speakYearNaturally(2020), "twenty twenty");
+  assert.equal(speakYearNaturally(2000), "two thousand");
+  assert.equal(speakYearNaturally(2008), "two thousand eight");
+  assert.equal(speakYearNaturally(1996), "nineteen ninety-six");
+  assert.equal(speakYearNaturally(1905), "nineteen oh-five");
+
+  const spokenDateVsNumber = prepareNarrationForSpeech(
+    "On Jan. 26, 2020, an NTSB team investigated a $100M fleet while 2,020 people watched 2020 miles away for $2020."
+  );
+  assert.match(spokenDateVsNumber, /January twenty-sixth, twenty twenty/);
+  assert.match(spokenDateVsNumber, /\bN T S B\b/);
+  assert.match(spokenDateVsNumber, /100 million dollars/);
+  assert.match(spokenDateVsNumber, /2,020 people/);
+  assert.match(spokenDateVsNumber, /2020 miles/);
+  assert.match(spokenDateVsNumber, /2020 dollars/);
+
+  const spokenRanges = prepareNarrationForSpeech(
+    "From 1996-2016 in the NBA, Kobe led the 1990s draft class to 1st place in 2010."
+  );
+  assert.match(spokenRanges, /nineteen ninety-six to twenty sixteen/);
+  assert.match(spokenRanges, /\bN B A\b/);
+  assert.match(spokenRanges, /nineteen nineties/);
+  assert.match(spokenRanges, /\bfirst\b/);
+  assert.match(spokenRanges, /in twenty ten/);
+
+  const dirty =
+    "=== VERIFIED OPEN-WEB CONSENSUS ===\n[tier-1-verified | 2x | DuckDuckGo Web] NTSB investigators reviewed the 2020 crash [1] https://example.com/report — Verified sources: 5 across 4 engines.";
+  const cleaned = sanitizeDocumentaryNarration(dirty, { maxChars: 240 });
+  assert.ok(!/tier-1|===|https?:|\[1\]|Verified sources/i.test(cleaned));
+  assert.match(cleaned, /NTSB investigators reviewed the 2020 crash/);
+
+  const deduped = deduplicateDocumentaryChapters([
+    {
+      id: "ch-1",
+      title: "Part 1",
+      beats: [
+        { id: "b1", narration: "Kobe Bryant entered the league straight out of high school in 1996." },
+        { id: "b2", narration: "Kobe Bryant entered the league straight out of high school in 1996." },
+      ],
+    },
+    {
+      id: "ch-2",
+      title: "Part 2",
+      beats: [
+        {
+          id: "b3",
+          narration:
+            "Kobe Bryant entered the league straight out of high school in 1996. Later he won five NBA championships with the Lakers.",
+        },
+      ],
+    },
+  ]);
+  assert.equal(deduped.length, 2);
+  assert.equal(deduped[0].beats.length, 1);
+  assert.equal(
+    deduped[1].beats[0].narration,
+    "Later he won five NBA championships with the Lakers."
+  );
 });
