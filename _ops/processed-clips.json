@@ -791,5 +791,31 @@
     "title": "WHAT HAPPENED TO KOBE BRYANT",
     "youtubeUrl": "https://www.youtube.com/watch?v=o8TXCr9xYrs",
     "processedAt": "2026-12-14T02:12:29.886Z"
+  },
+  {
+    "clipId": "twitch:TameAuspiciousPizzaTTours-64DlKFiXES1t1hEL",
+    "projectId": "propose-skip-comp-1",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Rakai",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TameAuspiciousPizzaTTours-64DlKFiXES1t1hEL",
+    "videoId": "2955270979",
+    "vodOffset": 2702,
+    "titleKey": "",
+    "title": "w",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-14T06:01:48.775Z"
+  },
+  {
+    "clipId": "worldnews:wn_276497dfd4",
+    "projectId": "2026-12-14_travis-kelce-looks-dapper-as-he-ar-news",
+    "status": "PUBLISHED",
+    "streamerName": "Travis Kelce",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeTZWNnkzNnI4eEthRFczOS1lUFFoNFhOTjdnR2ZvaEdVckRDWHMtN3I1b0tDVUZoX1pJcDhDQk5JdG5wT0VTOENoeDZiSHgtYzVJSTBZWVVmRUJ6Y1RYNE1oU3VSVnNGLWR1OEh5cTFNTVFJczFxSlhweHo5SXhKcFZHWnZJMHdGbVVEd2lOaw?oc=5",
+    "videoId": "",
+    "vodOffset": null,
+    "titleKey": "",
+    "title": "Travis Kelce looks dapper as he arrives for Chiefs-Bengals game on Taylor Swift’s birthday",
+    "youtubeUrl": "https://www.youtube.com/shorts/BFZQSyYDvzI",
+    "processedAt": "2026-12-14T06:11:22.387Z"
   }
 ]

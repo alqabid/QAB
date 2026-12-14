@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-13T22:54:01.083Z",
-  "totalVideos": 121,
-  "totalViews": 24210,
-  "avgViews": 200,
+  "updatedAt": "2026-12-14T05:59:55.673Z",
+  "totalVideos": 123,
+  "totalViews": 26589,
+  "avgViews": 216,
   "topFormats": [
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 2345,
+      "totalViews": 2346,
       "avgViews": 782,
       "avgLikes": 7,
       "likeRatePct": 0.85
     },
     {
-      "name": "cartoon",
-      "count": 4,
-      "totalViews": 1441,
-      "avgViews": 360,
-      "avgLikes": 3,
-      "likeRatePct": 0.69
+      "name": "clip",
+      "count": 30,
+      "totalViews": 10950,
+      "avgViews": 365,
+      "avgLikes": 5,
+      "likeRatePct": 1.38
     },
     {
-      "name": "clip",
-      "count": 28,
-      "totalViews": 9183,
-      "avgViews": 328,
-      "avgLikes": 4,
-      "likeRatePct": 1.23
+      "name": "cartoon",
+      "count": 4,
+      "totalViews": 1443,
+      "avgViews": 361,
+      "avgLikes": 3,
+      "likeRatePct": 0.69
     },
     {
       "name": "comparison",
@@ -39,10 +39,10 @@
     {
       "name": "news",
       "count": 78,
-      "totalViews": 9672,
-      "avgViews": 124,
+      "totalViews": 10281,
+      "avgViews": 132,
       "avgLikes": 2,
-      "likeRatePct": 1.27
+      "likeRatePct": 1.36
     }
   ],
   "topStreamers": [
@@ -53,6 +53,14 @@
       "avgViews": 1323,
       "avgLikes": 12,
       "likeRatePct": 0.91
+    },
+    {
+      "name": "Lee Majors",
+      "count": 1,
+      "totalViews": 1126,
+      "avgViews": 1126,
+      "avgLikes": 38,
+      "likeRatePct": 3.37
     },
     {
       "name": "Jacky Liang",
@@ -73,7 +81,7 @@
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2897,
+      "totalViews": 2899,
       "avgViews": 966,
       "avgLikes": 16,
       "likeRatePct": 1.62
@@ -85,14 +93,6 @@
       "avgViews": 861,
       "avgLikes": 6,
       "likeRatePct": 0.7
-    },
-    {
-      "name": "Blake Lively",
-      "count": 1,
-      "totalViews": 696,
-      "avgViews": 696,
-      "avgLikes": 2,
-      "likeRatePct": 0.29
     }
   ],
   "topVideos": [
@@ -126,7 +126,7 @@
       "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1443,
+      "views": 1444,
       "likes": 16,
       "comments": 0,
       "likeRatePct": 1.11,
@@ -138,7 +138,7 @@
       "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1442,
+      "views": 1443,
       "likes": 30,
       "comments": 0,
       "likeRatePct": 2.08,
@@ -150,7 +150,7 @@
       "url": "https://www.youtube.com/shorts/wyR5cAfiS5A",
       "format": "news",
       "streamer": "Ray",
-      "views": 1349,
+      "views": 1351,
       "likes": 6,
       "comments": 0,
       "likeRatePct": 0.44,

@@ -1,6 +1,772 @@
 {
-  "updatedAt": "2026-12-14T02:12:33.083Z",
+  "updatedAt": "2026-12-14T06:14:14.958Z",
   "stories": [
+    {
+      "id": "wn_7426bfe3f5",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37",
+      "hookHeadline": "JOSH ALLEN LEADS BILLS COMEBACK BEAT PACKERS 40-37",
+      "viralTitle": "Josh Allen Leads Bills to Comeback Victory Over Packers #shorts",
+      "summary": "Josh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.",
+      "sourceName": "Howl.Link",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9JNXgxdTFjeTdwT2ZjYzFyZUhIZWxBd0IwSi1wMFQxOTAtUzNhY2I3Q1Bib0NOcHBycWlF?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 06:05:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Josh Allen",
+      "createdAt": "2026-12-14T06:12:39.228Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Josh Allen",
+          "canonicalTitle": "Josh Allen",
+          "role": "American football player (born 1996)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JoshAllen",
+        "#BuffaloBills",
+        "#Bills",
+        "#Packers",
+        "#NFL",
+        "#NFLHighlights",
+        "#Football",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Josh Allen",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "JoshAllen",
+        "Bills",
+        "Packers",
+        "fyp",
+        "BuffaloBills",
+        "NFL",
+        "NFLHighlights"
+      ],
+      "youtubeDescription": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37\nJosh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.\nReported via Howl.Link.\nFollow @qabid1 for fast daily world news.\n#JoshAllen #BuffaloBills #Bills #Packers #NFL #NFLHighlights #Football #SportsNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Josh Allen Bills Packers game highlights",
+        "Josh Allen Bills comeback against Packers",
+        "Josh Allen Buffalo Bills postgame celebration",
+        "Josh Allen Buffalo Bills comeback vs Packers",
+        "Josh Allen Bills postgame press conference",
+        "Josh Allen touchdown pass Bills vs Packers"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Josh Allen led the Buffalo Bills to a thrilling 40 to 37 victory against the Packers.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Bills Packers game highlights",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast news style footage of Josh Allen playing on the field during the Bills game against the Packers.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Buffalo fought their way back after facing a steep 17 point deficit during the matchup.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Bills comeback against Packers",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-energy game clip showcasing the Buffalo Bills offense rallying back on the scoreboard.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Allen's performance completed the impressive comeback to seal the win for the Bills.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Buffalo Bills postgame celebration",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Josh Allen celebrating on the sidelines with teammates following the final victory score.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7da9ab9443",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Bills 40-37 Packers (14 Dec, 2026) Game Recap",
+      "hookHeadline": "BILLS BEAT PACKERS 40-37",
+      "viralTitle": "Buffalo Bills Defeat Packers 40-37 in Game Recap #shorts",
+      "summary": "The Buffalo Bills defeated the Green Bay Packers 40-37 on December 14, 2026, according to an ESPN game recap.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzTmVOVEdTT3JfMlMwYkpMajJqSnJMU2tUSjdnU1FvQzNKN1VLNVBDdEdmRENGVVVVOGRoMFJ6eWstSldFYlhwQ1pUQ1hCU096YXVtdklvZ2NoeXFSY1FUVjBR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 05:21:38 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Josh Allen",
+      "createdAt": "2026-12-14T06:12:57.001Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sample_Game_Recap_%28346759698%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Game Recap",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sample_Game_Recap_%28346759698%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Bills",
+        "#Packers",
+        "#NFL",
+        "#BillsMafia",
+        "#GoPackGo",
+        "#Football",
+        "#ESPN",
+        "#SportsNews",
+        "#NFLRecap",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Game Recap",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "GameRecap",
+        "Bills",
+        "Packers",
+        "fyp",
+        "NFL",
+        "BillsMafia",
+        "GoPackGo"
+      ],
+      "youtubeDescription": "Bills 40-37 Packers (14 Dec, 2026) Game Recap\nThe Buffalo Bills defeated the Green Bay Packers 40-37 on December 14, 2026, according to an ESPN game recap.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#Bills #Packers #NFL #BillsMafia #GoPackGo #Football #ESPN #SportsNews #NFLRecap #shorts #viral #trending",
+      "videoQueries": [
+        "Buffalo Bills Green Bay Packers December 2026 game",
+        "ESPN Buffalo Bills Green Bay Packers recap video",
+        "Green Bay Packers Buffalo Bills 40 37 match action",
+        "Buffalo Bills vs Green Bay Packers 2026",
+        "Bills Packers game highlights ESPN",
+        "Buffalo Bills victory celebration"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The Buffalo Bills defeated the Green Bay Packers 40 to 37 on December 14, 2026.",
+          "layout": "full",
+          "videoQuery": "Buffalo Bills Green Bay Packers December 2026 game",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Game Recap",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sample_Game_Recap_%28346759698%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast sports graphics displaying Buffalo Bills 40, Green Bay Packers 37 score banner.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "ESPN released the official game recap showing Buffalo edging out Green Bay by three points.",
+          "layout": "full",
+          "videoQuery": "ESPN Buffalo Bills Green Bay Packers recap video",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Game Recap",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sample_Game_Recap_%28346759698%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Studio camera cut to anchor with ESPN logo overlay showing NFL match summary.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Despite Green Bay putting up 37 points, Buffalo secured the victory with 40 points.",
+          "layout": "full",
+          "videoQuery": "Green Bay Packers Buffalo Bills 40 37 match action",
+          "speakerName": "Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Game Recap",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Sample_Game_Recap_%28346759698%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High energy dynamic sports visuals of football stadium lights and scoring graphics.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b4bcccd45c",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Shah Rukh Khan's much-awaited King trailer to release today; all you need to know about the film",
+      "hookHeadline": "SHAH RUKH KHAN KING TRAILER RELEASES TODAY",
+      "viralTitle": "Shah Rukh Khan drops much awaited King trailer today! #shorts",
+      "summary": "Indian actor Shah Rukh Khan's highly anticipated trailer for his film King releases today, according to reports from India TV News.",
+      "sourceName": "India TV News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVG9DRXI0ZkllZFpaLW9Bc25aR1prVVdkTHV1a2dlY0txeFhGNDgzWkJ4UzRVS0lxcER1M1V3ZTVJbjlMTm9QSEJMd1p6SWlXeVF3NWd1NUhJWFhHamE2TEZUdC1LU1FGSnJ6VDBGYlpKSGRqMW5rOTRnRUM4Wnd3RUx1aHlSc2NoRlhyREpMS1ZacXRORmZ4M1JVXzFoYVBSd1NUREdsQmFJalh1Vm40b0sxVXZCNWpQeFhGeWxtamNaTERWd09NWS04T0VKd3h6em5lUEZYRU8zcHRhNEdJTlExLXJMbWdjM09nRzNEOXMtMTTSAfgBQVVfeXFMUG1kc1NIdy04Z09rRC1HRGEwTnBmSS00NnoxZDRsdHVST3ozcGdhVTdpMHVsRXZKb09hakJUNkNJekY0aXk2UkJWV3Byc21rREpRWmtkTFNlQllJSGNoT0UzS0RpSmpZaWlHUHE1OHB4LWNGekJWZ1RrdDdHMVExaFFkbndfOGp0ZUJYWVlUZEtaRHNsc1NpTDNDRklma3I0QXFYTW1FejlTQzJZV0hPQUI3V0owbkdiaWY0TVNGcC1uOTI0T21jaE1lcUVpQ2lRV0RZdDN1Zm5TQjZhZUI1NzdERWdXd0dPYlpUQmhIYUgxMWdyOVlxY0o?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 04:46:52 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-14T06:13:08.864Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Shah Rukh Khan",
+          "canonicalTitle": "Shah Rukh Khan",
+          "role": "Indian actor (born 1965)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#ShahRukhKhan",
+        "#King",
+        "#KingTrailer",
+        "#Bollywood",
+        "#SRK",
+        "#IndiaTVNews",
+        "#EntertainmentNews",
+        "#SRKKing",
+        "#TrailerRelease",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Shah Rukh Khan",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "ShahRukhKhan",
+        "ShahRukh",
+        "Khan",
+        "King",
+        "KingTrailer",
+        "Bollywood",
+        "SRK",
+        "IndiaTVNews"
+      ],
+      "youtubeDescription": "Shah Rukh Khan's much-awaited King trailer to release today; all you need to know about the film\nIndian actor Shah Rukh Khan's highly anticipated trailer for his film King releases today, according to reports from India TV News.\nReported via India TV News.\nFollow @qabid1 for fast daily world news.\n#ShahRukhKhan #King #KingTrailer #Bollywood #SRK #IndiaTVNews #EntertainmentNews #SRKKing #TrailerRelease #shorts #viral #trending",
+      "videoQueries": [
+        "Shah Rukh Khan King trailer launch today",
+        "Shah Rukh Khan press conference camera flashes",
+        "Shah Rukh Khan red carpet fan event",
+        "India TV News report Shah Rukh Khan King",
+        "Shah Rukh Khan interview speech news",
+        "Shah Rukh Khan much-awaited King news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Bollywood star Shah Rukh Khan is releasing the official trailer for his much-awaited movie King today.",
+          "layout": "full",
+          "videoQuery": "Shah Rukh Khan King trailer launch today",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Shah Rukh Khan",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact broadcast frame featuring graphic text overlay reading KING TRAILER TODAY beside Shah Rukh Khan visual.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "India TV News reports all key details surrounding the upcoming film launch are being revealed alongside the trailer.",
+          "layout": "full",
+          "videoQuery": "Shah Rukh Khan press conference camera flashes",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Shah Rukh Khan",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen layout displaying broadcast news studio on one side and Shah Rukh Khan at an event on the other.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This major update marks the latest milestone for Shah Rukh Khan's highly anticipated new cinema project.",
+          "layout": "full",
+          "videoQuery": "Shah Rukh Khan red carpet fan event",
+          "speakerName": "News Anchor",
+          "speakerRole": "Presenter",
+          "subjects": [
+            {
+              "name": "Shah Rukh Khan",
+              "role": "Indian actor (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic tabloid broadcast graphic highlighting Shah Rukh Khan with stylized lower third graphics.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a49efbc6f2",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+      "hookHeadline": "VIETNAM INKS BOEING DEALS AND TRUMP TOWER APPROVAL",
+      "viralTitle": "Vietnam approves Boeing deals and Trump Tower #shorts",
+      "summary": "Reuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 06:05:02 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:27.035Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump Tower",
+          "canonicalTitle": "Trump Tower",
+          "role": "Skyscraper in Manhattan, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Vietnam",
+        "#Boeing",
+        "#TrumpTower",
+        "#USTrade",
+        "#WorldNews",
+        "#BreakingNews",
+        "#Reuters",
+        "#AviationNews",
+        "#GlobalTrade",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump Tower",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "TrumpTower",
+        "Vietnam",
+        "Boeing",
+        "fyp",
+        "USTrade",
+        "WorldNews",
+        "BreakingNews",
+        "Reuters"
+      ],
+      "youtubeDescription": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement\nReuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Vietnam #Boeing #TrumpTower #USTrade #WorldNews #BreakingNews #Reuters #AviationNews #GlobalTrade #shorts #viral #trending",
+      "videoQueries": [
+        "Boeing airplane tarmac delivery Vietnam",
+        "Trump Tower skyscraper New York exterior",
+        "Vietnam US bilateral trade meeting",
+        "Boeing commercial aircraft flying",
+        "Trump Tower exterior Manhattan",
+        "Vietnam US trade agreement signing"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Reuters reports Vietnam has officially announced commercial aircraft deals with aerospace giant Boeing.",
+          "layout": "full",
+          "videoQuery": "Boeing airplane tarmac delivery Vietnam",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Commercial Boeing passenger jets parked on an airport tarmac with ground crew.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Vietnamese authorities have also granted official government approval for a Trump Tower development.",
+          "layout": "full",
+          "videoQuery": "Trump Tower skyscraper New York exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior tracking shot of the iconic Trump Tower building facade.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Both headline announcements come directly ahead of an upcoming bilateral United States trade agreement.",
+          "layout": "full",
+          "videoQuery": "Vietnam US bilateral trade meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Diplomatic conference table with American and Vietnamese flags ahead of trade negotiations.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_218176c23e",
+      "category": "tech",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Anthropic boss says 'we don't know how' AI models work",
+      "hookHeadline": "ANTHROPIC BOSS: 'WE DON'T KNOW HOW AI WORKS'",
+      "viralTitle": "Anthropic Boss Admits We Don't Know How AI Works #shorts",
+      "summary": "Anthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 04:45:19 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:57.208Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#AI",
+        "#Anthropic",
+        "#DarioAmodei",
+        "#TechNews",
+        "#ArtificialIntelligence",
+        "#CBSNews",
+        "#Tech",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Anthropic",
+        "fyp",
+        "news",
+        "AI",
+        "DarioAmodei",
+        "TechNews",
+        "ArtificialIntelligence",
+        "CBSNews"
+      ],
+      "youtubeDescription": "Anthropic boss says 'we don't know how' AI models work\nAnthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#AI #Anthropic #DarioAmodei #TechNews #ArtificialIntelligence #CBSNews #Tech #BreakingNews #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Dario Amodei Anthropic CBS interview",
+        "Dario Amodei CBS News interview",
+        "Dario Amodei speaking on AI development",
+        "Dario Amodei CBS News AI interview",
+        "Anthropic CEO AI model explanation",
+        "Anthropic boss says don know news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Anthropic chief Dario Amodei has revealed that experts do not know how AI models work.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei Anthropic CBS interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei appearing on camera during a broadcast news interview discussing artificial intelligence.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Speaking to news outlet CBS, the tech boss stated that building AI is like growing a plant.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei CBS News interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Close-up of Dario Amodei during his television appearance explaining artificial intelligence development.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Amodei explained that creating advanced artificial intelligence is completely unlike designing a bridge.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei speaking on AI development",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei making a point during an interview about artificial intelligence engineering.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8ff748e101",
+      "category": "genz",
+      "region": "africa",
+      "newsStyle": "genz-culture",
+      "headline": "Burna Boy – Bigger - Voxtrendy",
+      "hookHeadline": "BURNA BOY DROPS NEW TRACK BIGGER",
+      "viralTitle": "Burna Boy Drops Brand New Song Bigger #shorts",
+      "summary": "Nigerian singer-songwriter Burna Boy releases his latest track titled Bigger.",
+      "sourceName": "Voxtrendy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DVDR4dzhCeXVBbU43dUg3OHQ5cVdjdHktOWwyS0Z5Q2hfT3hiNlJMQnVGLUNUbEQzeHdyWGhHcjlsckdNNnh2VHZPTURDcE5wQ3BRMEtqbE9mUWFlUVE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:14:12.654Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Burna Boy",
+          "canonicalTitle": "Burna Boy",
+          "role": "Nigerian singer-songwriter (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BurnaBoy",
+        "#Bigger",
+        "#Afrobeats",
+        "#NigerianMusic",
+        "#MusicNews",
+        "#HipHopCulture",
+        "#Voxtrendy",
+        "#NewMusic",
+        "#RapTV",
+        "#GenZNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Burna Boy",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "BurnaBoy",
+        "Burna",
+        "Bigger",
+        "Voxtrendy",
+        "Afrobeats",
+        "NigerianMusic",
+        "MusicNews"
+      ],
+      "youtubeDescription": "Burna Boy – Bigger - Voxtrendy\nNigerian singer-songwriter Burna Boy releases his latest track titled Bigger.\nReported via Voxtrendy.\nFollow @qabid1 for fast daily world news.\n#BurnaBoy #Bigger #Afrobeats #NigerianMusic #MusicNews #HipHopCulture #Voxtrendy #NewMusic #RapTV #GenZNews #shorts #viral",
+      "videoQueries": [
+        "Burna Boy Bigger music track",
+        "Burna Boy live stage performance",
+        "Burna Boy Nigerian singer footage",
+        "Burna Boy music video clips",
+        "Burna Boy interview speech news",
+        "Burna Boy Bigger Voxtrendy news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nigerian singer-songwriter Burna Boy just landed on Voxtrendy with his track titled Bigger.",
+          "layout": "full",
+          "videoQuery": "Burna Boy Bigger music track",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced dynamic shot of Burna Boy performing on stage with bright neon stage lights.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The 1991-born artist continues building his global catalog with the official release of Bigger.",
+          "layout": "full",
+          "videoQuery": "Burna Boy live stage performance",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen featuring Burna Boy in the studio alongside cover art for the track Bigger.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Burna Boy solidifies his status as a premier Nigerian singer-songwriter with this newest track.",
+          "layout": "full",
+          "videoQuery": "Burna Boy Nigerian singer footage",
+          "speakerName": "Host",
+          "speakerRole": "Culture Desk Anchor",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-energy crowd footage at a Burna Boy concert with full production lights.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_b4936cb730",
       "category": "world",
@@ -134,280 +900,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.7-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c7ecbc79bb",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "NFL to Give Out Punishment Decision After Viral Chuck Clark Incident",
-      "hookHeadline": "NFL DECIDING PUNISHMENT FOR CHUCK CLARK",
-      "viralTitle": "NFL set to punish Chuck Clark after viral incident #shorts",
-      "summary": "The NFL is preparing to issue an official punishment decision following a viral incident involving Chuck Clark, as reported by Athlon Sports.",
-      "sourceName": "Athlon Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQX0dGQjFTSmZZbElHZlhTd2dtTXZBeDdqQ3NyQkpTNEtfZmFuUFFvYjdEcDlIY1pXX1cyZmw4WUpybmZxb0RiV3gtM0ZCbUczSjhZZ21JbVdzWlp0azhwM3BuSkY3RGpfSlp1M1FvUmt0TElmMTJGVWhKcS1NUWNuZGJwbmdBUzQwX1hpUEQ1Smx0ZE5EcjduTmF5YkdGUkZPX054VUMxRjN3dw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:51:45 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Chuck Clark",
-      "createdAt": "2026-12-13T20:02:54.167Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg/1280px-Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Give Out Punishment",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg/1280px-Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#NFL",
-        "#ChuckClark",
-        "#NFLNews",
-        "#AthlonSports",
-        "#Football",
-        "#SportsNews",
-        "#NFLDiscipline",
-        "#ViralSports",
-        "#AmericanFootball",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Give Out Punishment",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "GiveOutPunishment",
-        "Give",
-        "PunishmentDecision",
-        "AfterViral",
-        "NFL",
-        "ChuckClark",
-        "NFLNews"
-      ],
-      "youtubeDescription": "NFL to Give Out Punishment Decision After Viral Chuck Clark Incident\nThe NFL is preparing to issue an official punishment decision following a viral incident involving Chuck Clark, as reported by Athlon Sports.\nReported via Athlon Sports.\nFollow @qabid1 for fast daily world news.\n#NFL #ChuckClark #NFLNews #AthlonSports #Football #SportsNews #NFLDiscipline #ViralSports #AmericanFootball #shorts #viral #trending",
-      "videoQueries": [
-        "Chuck Clark NFL viral incident footage",
-        "Chuck Clark Athlon Sports punishment report",
-        "Chuck Clark NFL disciplinary decision announcement",
-        "NFL league office discipline review",
-        "Give Out Punishment interview speech news",
-        "NFL Give Out Punishment Decision news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The NFL will deliver an official punishment decision following a viral incident involving Chuck Clark.",
-          "layout": "full",
-          "videoQuery": "Chuck Clark NFL viral incident footage",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "Give Out Punishment",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg/1280px-Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "High-impact broadcast news anchor delivering sports headline with Chuck Clark graphic overlay",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Athlon Sports reports the league stepped in after video of the Clark incident went viral.",
-          "layout": "full",
-          "videoQuery": "Chuck Clark Athlon Sports punishment report",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "Give Out Punishment",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg/1280px-Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen presenting Athlon Sports reporting graphics alongside viral footage layout",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "League officials are now finalizing the exact disciplinary outcome facing Chuck Clark for the event.",
-          "layout": "full",
-          "videoQuery": "Chuck Clark NFL disciplinary decision announcement",
-          "speakerName": "Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "Give Out Punishment",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg/1280px-Chinese_Punishment%2C_Whipping_A_Lawbreaker_%28c1900%29_Attribution_Unk_%28RESTORED%29_%284075201203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Full screen graphic displaying NFL official shield logo with Chuck Clark story text",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_276497dfd4",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Travis Kelce looks dapper as he arrives for Chiefs-Bengals game on Taylor Swift’s birthday",
-      "hookHeadline": "TRAVIS KELCE ARRIVES DAPPER ON TAYLOR SWIFT'S BIRTHDAY",
-      "viralTitle": "Travis Kelce Arrives Dapper For Chiefs Game On Taylor Swift's Birthday #shorts",
-      "summary": "Travis Kelce arrived looking dapper for the Chiefs game against the Bengals on Taylor Swift's birthday.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeTZWNnkzNnI4eEthRFczOS1lUFFoNFhOTjdnR2ZvaEdVckRDWHMtN3I1b0tDVUZoX1pJcDhDQk5JdG5wT0VTOENoeDZiSHgtYzVJSTBZWVVmRUJ6Y1RYNE1oU3VSVnNGLWR1OEh5cTFNTVFJczFxSlhweHo5SXhKcFZHWnZJMHdGbVVEd2lOaw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 19:58:40 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Bengals",
-      "createdAt": "2026-12-13T20:03:16.501Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5%2C_2023_-_P20230605AS-0902_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Kelce",
-          "canonicalTitle": "Travis Kelce",
-          "role": "American football player (born 1989)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5%2C_2023_-_P20230605AS-0902_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Taylor Swift",
-          "canonicalTitle": "Taylor Swift",
-          "role": "American singer-songwriter (born 1989)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TravisKelce",
-        "#TaylorSwift",
-        "#Chiefs",
-        "#Bengals",
-        "#NFL",
-        "#YahooSports",
-        "#EntertainmentNews",
-        "#CelebStyle",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Travis Kelce",
-        "Taylor Swift",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "TravisKelce",
-        "TaylorSwift",
-        "Chiefs",
-        "Bengals",
-        "NFL",
-        "YahooSports",
-        "EntertainmentNews"
-      ],
-      "youtubeDescription": "Travis Kelce looks dapper as he arrives for Chiefs-Bengals game on Taylor Swift’s birthday\nTravis Kelce arrived looking dapper for the Chiefs game against the Bengals on Taylor Swift's birthday.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#TravisKelce #TaylorSwift #Chiefs #Bengals #NFL #YahooSports #EntertainmentNews #CelebStyle #shorts #viral #trending #celebritynews",
-      "videoQueries": [
-        "Travis Kelce Chiefs game arrival",
-        "Taylor Swift Travis Kelce arrival birthday",
-        "Travis Kelce Chiefs pregame walk",
-        "Travis Kelce Chiefs pregame arrival",
-        "Travis Kelce Chiefs Bengals tunnel",
-        "Taylor Swift birthday Travis Kelce"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Travis Kelce arrived looking dapper ahead of the Chiefs game against the Bengals.",
-          "layout": "full",
-          "videoQuery": "Travis Kelce Chiefs game arrival",
-          "speakerName": "News Presenter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Travis Kelce",
-              "role": "American football player (born 1989)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5%2C_2023_-_P20230605AS-0902_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Broadcast footage of American football player Travis Kelce arriving stylishly for the Chiefs versus Bengals game.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The high-profile arrival coincided directly with superstar Taylor Swift's birthday.",
-          "layout": "full",
-          "videoQuery": "Taylor Swift Travis Kelce arrival birthday",
-          "speakerName": "News Presenter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Travis Kelce",
-              "role": "American football player (born 1989)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5%2C_2023_-_P20230605AS-0902_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Taylor Swift",
-              "role": "American singer-songwriter (born 1989)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing Travis Kelce entering the stadium and singer-songwriter Taylor Swift.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Yahoo Sports reported the American football player suited up in style before kickoff.",
-          "layout": "full",
-          "videoQuery": "Travis Kelce Chiefs pregame walk",
-          "speakerName": "News Presenter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Travis Kelce",
-              "role": "American football player (born 1989)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5%2C_2023_-_P20230605AS-0902_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Full frame camera shot of Travis Kelce dressed sharply walking through the stadium tunnel.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2374,56 +2866,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_cdac269173",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who are the commentators and pundits for Fury vs Joshua on Netflix?",
-      "hookHeadline": "WHO ARE THE COMMENTATORS AND PUNDITS FOR FURY VS JOSHUA ",
-      "viralTitle": "Who are the commentators and pundits for Fury vs Joshua on Netflix? #shorts",
-      "summary": "Who are the commentators and pundits for Fury vs Joshua on Netflix?",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOV2tJRlVDRjVqU3Z6WjNvVnJzMWpCUThlS0pSMVc3SFFLRFFNRmlFc2g3S3QyNkhhc3ExSnZZa3RmNUFsaHZPQUxSclZDSTJ0MDd4ZlpyMTEzcHk4Nms2R3B0MFlxbk1ZNW5oTGhkYkF6U3RiNmN5NWwtWVNScHlBVmRrczZNalVaVDVseGlPNHBjZnVqZVE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 12 Dec 2026 16:37:03 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#FuryJoshua",
-      "createdAt": "2026-12-13T13:04:01.148Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Fury",
-        "#Joshua",
-        "#Netflix",
-        "#fyp"
-      ],
-      "youtubeDescription": "Who are the commentators and pundits for Fury vs Joshua on Netflix?\n\nReported via Yahoo Sports.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Fury #Joshua #Netflix #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Who are the commentators and pundits for Fury vs Joshua on Netflix?.",
-          "speakerName": "",
-          "speakerRole": "Yahoo Sports",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_4d9461add7",
       "category": "politics",
       "region": "global",
@@ -3315,108 +3757,31 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0a91ca5b85",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Media Briefing: Previewing the G20 Summit",
-      "hookHeadline": "MEDIA BRIEFING: PREVIEWING THE G20 SUMMIT",
-      "viralTitle": "Media Briefing: Previewing the G20 Summit #shorts",
-      "summary": "Media Briefing: Previewing the G20 Summit",
-      "sourceName": "Council on Foreign Relations",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE41cFNnOEFRNWtZXzRmeEdfWE5RT2JJQVV5d05ZdGdsYTVFVDdLblJ0YnpFUjNxNWNwcTI4blJLeEZJd1FNV3dwUERORzc5SEJ3Y29SYW5PZTBaTnNIc0l3VVN6RGEycXVMNWcySkNKNzVVb2Ji?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 12:51:38 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T13:04:01.444Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#G20Summit",
-        "#Media",
-        "#Briefing",
-        "#Previewing"
-      ],
-      "youtubeDescription": "Media Briefing: Previewing the G20 Summit\n\nReported via Council on Foreign Relations.\n\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #G20Summit #Media #Briefing #Previewing",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Media Briefing: Previewing the G20 Summit.",
-          "speakerName": "",
-          "speakerRole": "Council on Foreign Relations",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5ab5d9657d",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "This Christmas, AI could spoil Santa's magic",
-      "hookHeadline": "THIS CHRISTMAS, AI COULD SPOIL SANTA'S MAGIC",
-      "viralTitle": "This Christmas, AI could spoil Santa's magic #shorts",
-      "summary": "This Christmas, AI could spoil Santa's magic",
-      "sourceName": "Axios",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE5HVEF6bUFyU3NGaVN3SmVuWjJRNXFwcC1iTzF3MktUU0QwVjZmYTlaQVV5UjlwQWFWQks0MmoxZU9UemlqMkZNN0dJR3l2LXJUSmpxUm9oOGp6WXVHMHNfRm1DNlc2eElyNGxPSTRYTXlFdw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 11:01:28 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T13:04:01.148Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Christmas",
-        "#Santa",
-        "#fyp"
-      ],
-      "youtubeDescription": "This Christmas, AI could spoil Santa's magic\n\nReported via Axios.\n\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Christmas #Santa #fyp",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "This Christmas, AI could spoil Santa's magic.",
-          "speakerName": "",
-          "speakerRole": "Axios",
-          "subjects": [],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_276497dfd4",
+      "headline": "Travis Kelce looks dapper as he arrives for Chiefs-Bengals game on Taylor Swift’s birthday",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/BFZQSyYDvzI",
+      "usedSourceVideoIds": [
+        "dm:xc55dr6",
+        "dm:xc3glpi",
+        "dm:xc55dfy"
+      ],
+      "finishedAt": "2026-12-14T06:11:22.388Z"
+    },
+    {
+      "id": "wn_c7ecbc79bb",
+      "headline": "NFL to Give Out Punishment Decision After Viral Chuck Clark Incident",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-14T06:03:41.045Z"
+    },
     {
       "id": "wn_3bd7e35953",
       "headline": "Video Hollywood mourns passing of Lee Majors at age 87 - ABC News",

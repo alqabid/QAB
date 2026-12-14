@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxmv7xv2_0468",
+    "createdAt": "2026-12-14T06:02:01.646Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d51b60c2-188c-493d-b9e8-179d47d79682/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/UninterestedTriangularPheasantDancingBanana--L6W_oNeIQAo4i38",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:UninterestedTriangularPheasantDancingBanana--L6W_oNeIQAo4i38",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/UninterestedTriangularPheasantDancingBanana--L6W_oNeIQAo4i38",
+      "videoId": "2955270979",
+      "vodOffset": 6694,
+      "createdAt": "2026-12-12T07:45:06Z",
+      "gameId": "509672",
+      "titleKey": "rakai::rakai-was-scared-back-up",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "rakai was scared to back up",
+      "viewCount": 19,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d51b60c2-188c-493d-b9e8-179d47d79682/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Rakai was terrified to back up the car 💀 #shorts",
+      "hookHeadline": "RAKAI WAS TERRIFIED TO REVERSE",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "TERRIFIED TO REVERSE",
+      "thumbPill": "WATCH TILL END",
+      "thumbScenePrompt": "Cinematic dark documentary shot of a young streamer gripping the steering wheel in sheer panic with dramatic amber streetlights casting moody shadows across the windshield.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "RAKAI",
+        "mainTitle": "CANT REVERSE",
+        "bottomLine": "NEW DRIVER PANIC",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai gripping the steering wheel with intense wide-eyed panic inside a darkened car interior under gritty cinematic rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 12,
+          "endSec": 30,
+          "reason": "fear of backing up and hilarious punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Rakai completely panicked the moment he tried reversing.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "TERRIFIED TO REVERSE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "TERRIFIED TO REVERSE"
+        }
+      ],
+      "hookReason": "Relatable driving anxiety creates instant tension as viewers wait to see if Rakai crashes backing up.",
+      "youtubeDescription": "Rakai gets nervous behind the wheel trying to back up on stream.\n\nCreator Credit: @2XRAKAI on Twitch\n\n#rakai #irlstream #twitchclips #drivingfails #shorts"
+    }
+  },
+  {
     "id": "prop_mxmfyvvm_0251",
     "createdAt": "2026-12-13T22:55:04.930Z",
     "status": "PUBLISHED",
