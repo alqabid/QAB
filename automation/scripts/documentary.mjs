@@ -501,6 +501,7 @@ async function draftDocumentaryPlan({ topic, subjectType, durationMinutes, tone,
 Write a gripping, natural, zero-cliche ${durationMinutes}-minute YouTube documentary script grounded strictly in the dossier.
 CRITICAL TITLE & FOCUS RULES:
 - EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${activePlan?.centralQuestion || focusTitle}). Never drift into an unrelated album, song, or generic filler.
+- Synthesize verified facts corroborated across MULTIPLE independent reputable sources (Google Search/News, Bing News, DuckDuckGo, press archives, and Wikipedia) - do NOT treat Wikipedia as the only source or include uncorroborated rumors.
 ${
   lockedTitle
     ? `- The creator explicitly supplied this exact documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting or adding clichés.`
@@ -517,9 +518,20 @@ CENTRAL QUESTION / ANGLE: ${activePlan?.centralQuestion || focusTitle}
 SUGGESTED CHAPTER ARC FOR THIS TITLE: ${JSON.stringify(activePlan?.chapterOutline || [])}
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS: ${JSON.stringify(research.verifiedSocials)}
-RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 10))}
-BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title })))}
-EXTRACT: ${(research.extract || "").slice(0, 9000)}
+VERIFIED MULTI-ENGINE CONSENSUS & COMMON FACTS: ${JSON.stringify(research.consensus || {})}
+TOP VERIFIED OPEN-WEB FINDINGS: ${JSON.stringify(
+  (research.webResults || research.news || []).slice(0, 10).map((w) => ({
+    title: w.title,
+    source: w.source || w.engine,
+    legitimacyTier: w.legitimacyTier || "general",
+    corroborationCount: w.corroborationCount || 1,
+    enginesMatched: w.enginesMatched || [],
+    snippet: w.snippet || "",
+    date: w.date || "",
+  }))
+)}
+BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title, publisher: b.publisher, legitimacyTier: b.legitimacyTier || "", corroborationCount: b.corroborationCount || 1 })))}
+MULTI-ENGINE WEB & ENCYCLOPEDIA EXTRACT: ${(research.extract || "").slice(0, 9500)}
 
 TONE: ${tone} | THUMB STYLE: ${thumbMood}
 TARGET: ${chapterCount} chapters (~${totalTargetWords} spoken words total, <= ${durationMinutes} min).

@@ -423,43 +423,519 @@ async function searchRedditTopics(query, limit = 4) {
     }));
 }
 
-export async function multiEngineWebSearch(query, { maxResults = 12 } = {}) {
-  const cleanQ = String(query || "").trim();
-  if (!cleanQ) return { webResults: [], bingNews: [], googleNews: [], enginesQueried: [] };
+const TIER1_HOST_SUFFIXES = [
+  "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "britannica.com",
+  "espn.com", "nba.com", "nytimes.com", "wsj.com", "washingtonpost.com",
+  "theguardian.com", "npr.org", "bloomberg.com", "ft.com", "economist.com",
+  "forbes.com", "cnbc.com", "cnn.com", "cbsnews.com", "nbcnews.com",
+  "abcnews.go.com", "aljazeera.com", "time.com", "nature.com", "science.org",
+  "billboard.com", "rollingstone.com", "variety.com", "hollywoodreporter.com",
+  "techcrunch.com", "theverge.com", "wired.com", "arstechnica.com", "latimes.com",
+  "nymag.com", "wikipedia.org", "wikidata.org", "wikinews.org", "people.com",
+];
 
-  const [ddg, googleNews, bingNews, reddit] = await Promise.all([
+const TIER1_PUBLISHER_RE =
+  /\b(reuters|associated press|ap news|bbc|britannica|espn|nba|new york times|wall street journal|washington post|the guardian|npr|bloomberg|financial times|economist|forbes|cnbc|cnn|cbs news|nbc news|abc news|al jazeera|time magazine|nature|science|billboard|rolling stone|variety|hollywood reporter|techcrunch|the verge|wired|ars technica|los angeles times|la times|new york magazine|nymag|wikipedia|wikidata|wikinews|yahoo sports|people)\b/i;
+
+const TIER2_HOST_SUFFIXES = [
+  "usatoday.com", "independent.co.uk", "telegraph.co.uk", "sky.com", "dw.com",
+  "france24.com", "theathletic.com", "bleacherreport.com", "complex.com",
+  "pitchfork.com", "genius.com", "imdb.com", "biography.com", "history.com",
+  "investopedia.com", "businessinsider.com", "vox.com", "axios.com", "politico.com",
+  "news.ycombinator.com", "sports.yahoo.com", "yahoo.com", "deadline.com", "hellomagazine.com",
+];
+
+const TIER2_PUBLISHER_RE =
+  /\b(usa today|independent|telegraph|sky news|dw|deutsche welle|france 24|the athletic|bleacher report|complex|pitchfork|genius|imdb|biography|history\.com|investopedia|business insider|vox|axios|politico|yahoo|deadline|hello!)\b/i;
+
+const LOW_TRUST_HOST_RE =
+  /(^|\.)(pinterest\.|quora\.com|brainly\.|chegg\.com|coursehero\.com|answers\.com|tiktok\.com|facebook\.com|instagram\.com|[^.]+\.(xyz|top|click|buzz))$/i;
+
+const SPAM_SIGNAL_RE = /\b(mp3 download|free lyrics|hd wallpaper)\b/i;
+
+const CONSENSUS_STOPWORDS = new Set([
+  "the", "and", "for", "with", "from", "that", "this", "into", "over", "about",
+  "what", "when", "where", "which", "while", "whose", "will", "were", "have",
+  "been", "being", "their", "there", "they", "them", "than", "then", "also",
+  "more", "most", "many", "some", "such", "only", "after", "before", "during",
+  "under", "between", "through", "because", "could", "would", "should", "said",
+  "says", "explain", "explained", "happened", "happen", "know", "heres", "news",
+]);
+
+function extractHostnameSafe(rawUrl = "") {
+  try {
+    return new URL(String(rawUrl || "").trim()).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function hostMatchesList(host = "", list = []) {
+  if (!host) return false;
+  return list.some((sfx) => host === sfx || host.endsWith(`.${sfx}`));
+}
+
+export function scoreSourceLegitimacy(item = {}) {
+  const rawUrl = String(item?.url || item?.link || "").trim();
+  const host = extractHostnameSafe(rawUrl);
+  const pubText = `${item?.source || ""} ${item?.publisher || ""} ${item?.engine || ""}`.trim();
+  const titleText = String(item?.title || "").trim();
+
+  if (
+    LOW_TRUST_HOST_RE.test(host) ||
+    SPAM_SIGNAL_RE.test(`${titleText} ${rawUrl}`)
+  ) {
+    return { score: 15, tier: "low-trust", domain: host || "unknown", reason: "Content farm, social, or low-trust domain" };
+  }
+  if (/\.(gov|edu|int)$/i.test(host) || /\.(gov|edu)\.[a-z]{2}$/i.test(host)) {
+    return { score: 96, tier: "tier-1-verified", domain: host, reason: "Official government/academic domain" };
+  }
+  if (hostMatchesList(host, TIER1_HOST_SUFFIXES) || TIER1_PUBLISHER_RE.test(pubText)) {
+    return { score: 92, tier: "tier-1-verified", domain: host || pubText || "tier1", reason: "Established major wire, reference, or broadcast outlet" };
+  }
+  if (hostMatchesList(host, TIER2_HOST_SUFFIXES) || TIER2_PUBLISHER_RE.test(pubText)) {
+    return { score: 78, tier: "tier-2-reputable", domain: host || pubText || "tier2", reason: "Reputable specialist or regional press outlet" };
+  }
+  if (host === "reddit.com" || /\breddit\b/i.test(pubText)) {
+    return { score: 48, tier: "tier-3-general", domain: host || "reddit.com", reason: "Community discussion thread" };
+  }
+  return { score: 52, tier: "tier-3-general", domain: host || pubText || "web", reason: "General web publication" };
+}
+
+function canonicalizeSourceUrl(rawUrl = "") {
+  const str = String(rawUrl || "").trim();
+  if (!str) return "";
+  try {
+    const u = new URL(str);
+    if (u.hostname.toLowerCase() === "news.google.com") return u.href;
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(utm_|fbclid|gclid|oc|si|ref)/i.test(k)) u.searchParams.delete(k);
+    }
+    return u.href.toLowerCase().replace(/\/$/, "");
+  } catch {
+    return str.toLowerCase();
+  }
+}
+
+function titleTokensForCluster(title = "") {
+  return String(title || "")
+    .toLowerCase()
+    .replace(/\s+-\s+[^-]+$/, "")
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3 && !CONSENSUS_STOPWORDS.has(w));
+}
+
+function jaccardSimilarity(a = [], b = []) {
+  if (!a.length || !b.length) return 0;
+  const setA = new Set(a);
+  const setB = new Set(b);
+  let inter = 0;
+  for (const w of setA) {
+    if (setB.has(w)) inter++;
+  }
+  const union = setA.size + setB.size - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+function normalizeEngineLabel(item = {}) {
+  const eng = String(item?.engine || item?.source || "Web").trim();
+  return eng.split("·")[0].split("(")[0].trim() || "Web";
+}
+
+export function verifyWebConsensus(rawItems = [], { topic = "", coreSubject = "" } = {}) {
+  const items = Array.isArray(rawItems) ? rawItems : [];
+  const topicWords = new Set(
+    `${topic} ${coreSubject}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !CONSENSUS_STOPWORDS.has(w))
+  );
+
+  const clusters = [];
+  for (const raw of items) {
+    const url = String(raw?.url || raw?.link || "").trim();
+    const title = String(raw?.title || "").trim();
+    if (!url || !title) continue;
+
+    const legitimacy = scoreSourceLegitimacy({ ...raw, url, title });
+    if (legitimacy.tier === "low-trust") continue;
+
+    const cUrl = canonicalizeSourceUrl(url);
+    const tToks = titleTokensForCluster(title);
+    const engLabel = normalizeEngineLabel(raw);
+    const outletKey = String(raw?.source || legitimacy.domain || engLabel).toLowerCase().trim();
+
+    let match = clusters.find(
+      (cl) =>
+        cl.urls.has(cUrl) ||
+        (tToks.length >= 3 && jaccardSimilarity(cl.tokens, tToks) >= 0.65)
+    );
+
+    if (match) {
+      match.urls.add(cUrl);
+      match.engines.add(engLabel);
+      if (outletKey) match.outlets.add(outletKey);
+      const preferNewUrl =
+        legitimacy.score > match.legitimacy.score ||
+        (match.url.includes("news.google.com") && !url.includes("news.google.com"));
+      if (preferNewUrl) {
+        match.url = url;
+        match.legitimacy = legitimacy;
+        if (raw.source) match.source = raw.source;
+      }
+      if (String(raw.snippet || "").length > match.snippet.length) {
+        match.snippet = String(raw.snippet || "").trim();
+      }
+      if (!match.date && (raw.date || raw.pubDate)) {
+        match.date = raw.date || raw.pubDate;
+      }
+    } else {
+      clusters.push({
+        title: title.slice(0, 150),
+        url,
+        snippet: String(raw.snippet || "").replace(/\s+/g, " ").trim().slice(0, 220),
+        source: String(raw.source || "").trim(),
+        engine: String(raw.engine || engLabel).trim(),
+        date: String(raw.date || raw.pubDate || "").trim(),
+        legitimacy,
+        tokens: tToks,
+        urls: new Set([cUrl]),
+        engines: new Set([engLabel]),
+        outlets: new Set(outletKey ? [outletKey] : [engLabel]),
+      });
+    }
+  }
+
+  // Extract common recurring factual terms & years corroborated across distinct Tier-1/Tier-2 outlets
+  const termCounts = new Map();
+  for (const cl of clusters) {
+    if (cl.legitimacy.tier !== "tier-1-verified" && cl.legitimacy.tier !== "tier-2-reputable") {
+      continue;
+    }
+    const text = `${cl.title} ${cl.snippet}`.toLowerCase();
+    const seenInCluster = new Set();
+    for (const yr of text.match(/\b(?:19|20)\d{2}\b/g) || []) {
+      seenInCluster.add(yr);
+    }
+    for (const w of text.split(/[^a-z0-9]+/)) {
+      if (w.length >= 4 && !CONSENSUS_STOPWORDS.has(w) && !topicWords.has(w)) {
+        seenInCluster.add(w);
+      }
+    }
+    for (const term of seenInCluster) {
+      termCounts.set(term, (termCounts.get(term) || 0) + 1);
+    }
+  }
+
+  const commonFacts = [...termCounts.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 12)
+    .map(([term, sourceCount]) => ({ term, sourceCount }));
+  const commonTermSet = new Set(commonFacts.map((f) => f.term));
+
+  const rankedSources = [];
+  const enginesWithHitsSet = new Set();
+  for (const cl of clusters) {
+    const corroborationCount = Math.max(cl.engines.size, cl.outlets.size);
+    const bodyLow = `${cl.title} ${cl.snippet}`.toLowerCase();
+    const bodyTokens = new Set(bodyLow.split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
+
+    let topicHits = 0;
+    for (const tw of topicWords) {
+      const stem = tw.length >= 4 && tw.endsWith("s") ? tw.slice(0, -1) : tw;
+      if (bodyTokens.has(tw) || bodyTokens.has(stem) || bodyLow.includes(stem)) topicHits++;
+    }
+    const topicRelevance = topicWords.size
+      ? Math.min(100, Math.round((topicHits / Math.max(1, Math.min(3, topicWords.size))) * 100))
+      : 60;
+
+    if (topicWords.size > 0 && topicRelevance === 0 && corroborationCount < 2 && cl.legitimacy.score < 80) {
+      continue;
+    }
+
+    let commonOverlap = 0;
+    for (const cf of commonTermSet) {
+      if (bodyTokens.has(cf)) commonOverlap++;
+    }
+    const commonnessScore = Math.min(
+      100,
+      (corroborationCount - 1) * 35 + commonOverlap * 22 + (corroborationCount >= 2 ? 25 : 0)
+    );
+    const trustScore = Math.round(
+      cl.legitimacy.score * 0.5 + commonnessScore * 0.3 + topicRelevance * 0.2
+    );
+
+    const enginesMatched = [...cl.engines];
+    for (const e of enginesMatched) enginesWithHitsSet.add(e);
+
+    rankedSources.push({
+      title: cl.title,
+      url: cl.url,
+      snippet: cl.snippet,
+      source: cl.source || cl.legitimacy.domain,
+      engine: cl.engine,
+      date: cl.date,
+      legitimacyScore: cl.legitimacy.score,
+      legitimacyTier: cl.legitimacy.tier,
+      domain: cl.legitimacy.domain,
+      corroborationCount,
+      commonnessScore,
+      topicRelevance,
+      trustScore,
+      enginesMatched,
+    });
+  }
+
+  rankedSources.sort((a, b) => b.trustScore - a.trustScore || b.corroborationCount - a.corroborationCount);
+
+  const verifiedSourceCount = rankedSources.filter(
+    (s) => s.legitimacyTier === "tier-1-verified" || s.legitimacyTier === "tier-2-reputable"
+  ).length;
+  const tier1Count = rankedSources.filter((s) => s.legitimacyTier === "tier-1-verified").length;
+  const corroboratedCount = rankedSources.filter(
+    (s) => s.corroborationCount >= 2 || s.commonnessScore >= 50
+  ).length;
+  const enginesWithHits = [...enginesWithHitsSet];
+  const topTerms = commonFacts.slice(0, 5).map((f) => `${f.term} (${f.sourceCount}x)`).join(", ");
+  const consensusSummary = `${verifiedSourceCount} verified sources (${tier1Count} Tier-1) across ${enginesWithHits.length} engines${
+    topTerms ? `; recurring consensus terms: ${topTerms}` : ""
+  }.`;
+
+  return {
+    rankedSources,
+    commonFacts,
+    verifiedSourceCount,
+    tier1Count,
+    corroboratedCount,
+    enginesWithHits,
+    consensusSummary,
+  };
+}
+
+async function searchGoogleWebViaGeminiOrCse(query, limit = 6) {
+  const cseKey = process.env.GOOGLE_CSE_KEY?.trim();
+  const cseCx = process.env.GOOGLE_CSE_CX?.trim();
+  if (cseKey && cseCx) {
+    const data = await fetchJsonSafe(
+      `https://www.googleapis.com/customsearch/v1?key=${encodeURIComponent(cseKey)}&cx=${encodeURIComponent(
+        cseCx
+      )}&q=${encodeURIComponent(query)}&num=${Math.min(10, Math.max(1, limit))}`,
+      { timeoutMs: 7000 }
+    );
+    const items = Array.isArray(data?.items) ? data.items : [];
+    return {
+      results: items
+        .filter((it) => it?.link && it?.title)
+        .map((it) => ({
+          title: String(it.title).slice(0, 140),
+          url: String(it.link),
+          snippet: String(it.snippet || "").replace(/\s+/g, " ").trim().slice(0, 220),
+          source: extractHostnameSafe(it.link) || "Google Search",
+          engine: "Google Web",
+          date: "",
+        })),
+      groundedSummary: "",
+    };
+  }
+
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!geminiKey) return { results: [], groundedSummary: "" };
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7500);
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+        geminiKey
+      )}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {
+                  text: `Search Google Web for "${query}" and summarize the top factual consensus findings concisely with key dates and facts.`,
+                },
+              ],
+            },
+          ],
+          tools: [{ google_search: {} }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 320 },
+        }),
+        signal: ctrl.signal,
+      }
+    );
+    if (!res.ok) return { results: [], groundedSummary: "" };
+    const payload = await res.json();
+    const cand = payload?.candidates?.[0];
+    const groundedSummary = String(cand?.content?.parts?.[0]?.text || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 420);
+    const chunks = Array.isArray(cand?.groundingMetadata?.groundingChunks)
+      ? cand.groundingMetadata.groundingChunks
+      : [];
+    const results = chunks
+      .map((c) => c?.web)
+      .filter((w) => w && w.uri && /^https?:\/\//i.test(w.uri))
+      .slice(0, limit)
+      .map((w) => ({
+        title: String(w.title || extractHostnameSafe(w.uri) || "Google Result").slice(0, 140),
+        url: String(w.uri),
+        snippet: groundedSummary.slice(0, 200),
+        source: String(w.title || extractHostnameSafe(w.uri) || "Google Search"),
+        engine: "Google Web",
+        date: "",
+      }));
+    return { results, groundedSummary };
+  } catch {
+    return { results: [], groundedSummary: "" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function searchHackerNewsPress(query, limit = 5) {
+  const data = await fetchJsonSafe(
+    `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=${limit}`,
+    { timeoutMs: 5500 }
+  );
+  const hits = Array.isArray(data?.hits) ? data.hits : [];
+  return hits
+    .filter((h) => h && h.title && /^https?:\/\//i.test(String(h.url || "")))
+    .slice(0, limit)
+    .map((h) => ({
+      title: String(h.title).slice(0, 140),
+      url: String(h.url),
+      snippet: `${h.points || 0} pts / ${h.num_comments || 0} comments press link on ${extractHostnameSafe(h.url)}`,
+      source: extractHostnameSafe(h.url) || "Press",
+      engine: "Hacker News Press",
+      date: h.created_at ? String(h.created_at).slice(0, 10) : "",
+    }));
+}
+
+async function searchWikinewsArticles(query, limit = 4) {
+  const data = await fetchJsonSafe(
+    `https://en.wikinews.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+      query
+    )}&srlimit=${limit}&format=json`,
+    { timeoutMs: 5000 }
+  );
+  const hits = Array.isArray(data?.query?.search) ? data.query.search : [];
+  return hits
+    .filter((h) => h?.title)
+    .slice(0, limit)
+    .map((h) => ({
+      title: String(h.title).slice(0, 140),
+      url: `https://en.wikinews.org/wiki/${encodeURIComponent(String(h.title).replace(/\s+/g, "_"))}`,
+      snippet: decodeHtmlEntities(String(h.snippet || "")).slice(0, 200),
+      source: "Wikinews",
+      engine: "Wikinews",
+      date: h.timestamp ? String(h.timestamp).slice(0, 10) : "",
+    }));
+}
+
+async function fetchArticleLeadExcerpt(url, timeoutMs = 3500) {
+  const cleanUrl = String(url || "").trim();
+  if (!/^https?:\/\//i.test(cleanUrl)) return "";
+  const host = extractHostnameSafe(cleanUrl);
+  if (!host || host === "news.google.com" || host.endsWith("wikipedia.org")) return "";
+  const html = await fetchTextSafe(cleanUrl, {
+    timeoutMs,
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      Accept: "text/html,application/xhtml+xml",
+    },
+  });
+  if (!html || html.length < 300) return "";
+  const trimmed = html.slice(0, 120_000).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ");
+  const metaDesc =
+    (trimmed.match(/<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]+content=["']([^"']+)["']/i) || [])[1] ||
+    (trimmed.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:name|property)=["'](?:description|og:description)["']/i) || [])[1] ||
+    "";
+  const paras = [];
+  const pRe = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+  let pm;
+  while ((pm = pRe.exec(trimmed)) !== null) {
+    const txt = decodeHtmlEntities(pm[1]).replace(/\s+/g, " ").trim();
+    if (txt.length >= 70 && !/\b(cookie|subscribe|sign in|all rights reserved|javascript)\b/i.test(txt)) {
+      paras.push(txt);
+      if (paras.length >= 2) break;
+    }
+  }
+  const combined = [decodeHtmlEntities(metaDesc).trim(), ...paras]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return combined.slice(0, 480);
+}
+
+export async function multiEngineWebSearch(query, { maxResults = 16, coreSubject = "" } = {}) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) {
+    return {
+      webResults: [],
+      rawResults: [],
+      bingNews: [],
+      googleNews: [],
+      googleWeb: [],
+      googleSummary: "",
+      consensus: verifyWebConsensus([], {}),
+      enginesQueried: [],
+    };
+  }
+
+  const pressQuery = coreSubject && coreSubject.length >= 3 ? coreSubject : cleanQ;
+  const [googleWebPack, ddg, googleNews, bingNews, hnPress, wikinews, reddit] = await Promise.all([
+    searchGoogleWebViaGeminiOrCse(cleanQ, 6),
     searchDuckDuckGoWeb(cleanQ, 6),
     fetchGoogleNewsForTopic(cleanQ, 6),
     fetchBingNewsForTopic(cleanQ, 5),
+    searchHackerNewsPress(pressQuery, 5),
+    searchWikinewsArticles(cleanQ, 4),
     searchRedditTopics(cleanQ, 4),
   ]);
 
-  const seenUrls = new Set();
-  const webResults = [];
-  const pushWeb = (item) => {
-    const url = String(item?.url || item?.link || "").trim();
-    const title = String(item?.title || "").trim();
-    if (!url || !title || seenUrls.has(url.toLowerCase())) return;
-    seenUrls.add(url.toLowerCase());
-    webResults.push({
-      title: title.slice(0, 150),
-      url,
-      snippet: String(item.snippet || "").slice(0, 220),
-      engine: item.engine || item.source || "Web",
-      date: item.date || item.pubDate || "",
-    });
-  };
+  const rawResults = [
+    ...(googleWebPack.results || []),
+    ...(ddg.results || []),
+    ...bingNews.map((n) => ({ ...n, url: n.link, engine: `Bing News · ${n.source}` })),
+    ...googleNews.map((n) => ({ ...n, url: n.link, engine: `Google News · ${n.source}` })),
+    ...hnPress,
+    ...wikinews,
+    ...reddit,
+  ];
 
-  for (const r of ddg.results) pushWeb(r);
-  for (const n of bingNews) pushWeb({ ...n, engine: `Bing News · ${n.source}` });
-  for (const n of googleNews) pushWeb({ ...n, engine: `Google News · ${n.source}` });
-  for (const r of reddit) pushWeb(r);
+  const consensus = verifyWebConsensus(rawResults, {
+    topic: cleanQ,
+    coreSubject: coreSubject || extractEntityQueryFromTitle(cleanQ),
+  });
+
+  const enginesQueried = [
+    ...(googleWebPack.results?.length ? ["Google Web"] : []),
+    "Google News",
+    "DuckDuckGo",
+    "Bing News",
+    "Hacker News Press",
+    "Wikinews",
+    "Reddit",
+    "Wikipedia",
+    "Wikidata",
+  ];
 
   return {
-    webResults: webResults.slice(0, maxResults),
+    webResults: consensus.rankedSources.slice(0, maxResults),
+    rawResults,
     googleNews,
     bingNews,
-    enginesQueried: ["DuckDuckGo", "Google News", "Bing News", "Reddit", "Wikipedia", "Wikidata"],
+    googleWeb: googleWebPack.results || [],
+    googleSummary: googleWebPack.groundedSummary || "",
+    consensus,
+    enginesQueried,
   };
 }
 
@@ -708,6 +1184,8 @@ export function buildBibliography(research = {}) {
       url,
       date: entry.date || "",
       type: entry.type || "encyclopedia",
+      ...(entry.legitimacyTier ? { legitimacyTier: entry.legitimacyTier } : {}),
+      ...(entry.corroborationCount ? { corroborationCount: entry.corroborationCount } : {}),
     });
   };
 
@@ -762,13 +1240,15 @@ export function buildBibliography(research = {}) {
       type: "media",
     });
   }
-  for (const web of (Array.isArray(research.webResults) ? research.webResults : []).slice(0, 6)) {
+  for (const web of (Array.isArray(research.webResults) ? research.webResults : []).slice(0, 8)) {
     pushSource({
       title: web.title,
-      publisher: web.engine || "Web Search",
+      publisher: web.source || web.engine || "Web Search",
       url: web.url,
       date: web.date || "",
       type: "news",
+      legitimacyTier: web.legitimacyTier || "",
+      corroborationCount: Number(web.corroborationCount || 1),
     });
   }
   return sources;
@@ -905,11 +1385,13 @@ export async function researchDocumentaryTopic(topic, options = {}) {
       : Promise.resolve(null),
     searchWikimediaCommons(hasWikiMatch ? matchedWikiTitle : entityQuery || cleanTopic, maxImages),
     multiEngineWebSearch(cleanTopic, {
-      maxResults: 12,
+      maxResults: 16,
+      coreSubject: entityQuery,
     }),
     runAngleWeb
       ? multiEngineWebSearch(angleWebQuery, {
-          maxResults: 8,
+          maxResults: 10,
+          coreSubject: entityQuery,
         })
       : Promise.resolve(null),
     secondaryWikiQuery
@@ -944,15 +1426,33 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     }
   }
 
-  const mergedWebResults = [];
-  const seenWebUrls = new Set();
-  for (const w of [...(angleWebBundle?.webResults || []), ...(webBundle.webResults || [])]) {
-    const uKey = String(w?.url || "").trim().toLowerCase();
-    if (uKey && !seenWebUrls.has(uKey)) {
-      seenWebUrls.add(uKey);
-      mergedWebResults.push(w);
-    }
-  }
+  const combinedRawWeb = [
+    ...(angleWebBundle?.rawResults || []),
+    ...(webBundle.rawResults || []),
+  ];
+  const combinedConsensus = verifyWebConsensus(combinedRawWeb, {
+    topic: cleanTopic,
+    coreSubject: entityQuery || canonicalTitle,
+  });
+  const mergedWebResults = combinedConsensus.rankedSources.slice(0, 16);
+
+  const leadCandidateUrls = mergedWebResults
+    .filter(
+      (s) =>
+        (s.legitimacyTier === "tier-1-verified" || s.legitimacyTier === "tier-2-reputable") &&
+        s.url &&
+        !s.url.includes("wikipedia.org") &&
+        !s.url.includes("news.google.com")
+    )
+    .slice(0, 2);
+  const fetchedLeads = await Promise.all(
+    leadCandidateUrls.map(async (src) => ({
+      source: src.source || src.domain,
+      title: src.title,
+      excerpt: await fetchArticleLeadExcerpt(src.url, 3500),
+    }))
+  );
+
   const mergedNewsMap = new Map();
   for (const n of [
     ...(angleWebBundle?.googleNews || []),
@@ -970,22 +1470,35 @@ export async function researchDocumentaryTopic(topic, options = {}) {
   const newsArticles = Array.from(mergedNewsMap.values()).slice(0, maxNews);
   const wikipediaUrl = !isMissingPage ? pageObj?.fullurl || "" : "";
   const rawWikiExtract = !isMissingPage ? String(pageObj?.extract || "").trim() : "";
-  const webFallbackNotes = [
-    ...(angleWebBundle?.instantTopics || []),
-    ...(webBundle.instantTopics || []),
-    ...mergedWebResults.map((w) => [w.title, w.snippet].filter(Boolean).join(": ")),
-    ...newsArticles.map((n) => (n.title ? `${n.title}${n.source ? ` (${n.source})` : ""}` : "")),
-  ]
-    .filter(Boolean)
-    .slice(0, 10)
-    .join("\n\n");
+
+  const openWebHeader = `=== VERIFIED OPEN-WEB CONSENSUS (${combinedConsensus.verifiedSourceCount} verified sources across ${
+    combinedConsensus.enginesWithHits.join(", ") || "Open Web"
+  }) ===`;
+  const openWebLines = [
+    openWebHeader,
+    combinedConsensus.consensusSummary,
+    webBundle.googleSummary || angleWebBundle?.googleSummary
+      ? `Google Search Summary: ${webBundle.googleSummary || angleWebBundle?.googleSummary}`
+      : "",
+    ...mergedWebResults.slice(0, 8).map(
+      (w) =>
+        `[${w.legitimacyTier} | ${w.corroborationCount}x | ${w.source || w.engine}] ${w.title}${
+          w.snippet ? ` — ${w.snippet}` : ""
+        }`
+    ),
+    ...fetchedLeads
+      .filter((l) => l.excerpt)
+      .map((l) => `[ARTICLE EXCERPT · ${l.source}] ${l.excerpt}`),
+  ].filter(Boolean);
+  const openWebBlock = openWebLines.join("\n");
+
   const combinedWikiExtract = [
-    rawWikiExtract,
+    rawWikiExtract ? `=== ENCYCLOPEDIA & EVENT BACKGROUND ===\n${rawWikiExtract}` : "",
     secondaryExtract ? `=== ANGLE DOSSIER: ${secondaryWikipediaTitle} ===\n${secondaryExtract}` : "",
   ]
     .filter(Boolean)
     .join("\n\n");
-  const fullExtract = combinedWikiExtract || webFallbackNotes;
+  const fullExtract = [openWebBlock, combinedWikiExtract].filter(Boolean).join("\n\n");
   const leadImageUrl = !isMissingPage
     ? pageObj?.original?.source || pageObj?.thumbnail?.source || ""
     : "";
@@ -1091,8 +1604,16 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     images,
     leadImageUrl,
     news: newsArticles,
-    webResults: mergedWebResults.slice(0, 14),
-    enginesQueried: webBundle.enginesQueried || [],
+    webResults: mergedWebResults,
+    enginesQueried: [...new Set([...(webBundle.enginesQueried || []), ...(angleWebBundle?.enginesQueried || [])])],
+    consensus: {
+      verifiedSourceCount: combinedConsensus.verifiedSourceCount,
+      tier1Count: combinedConsensus.tier1Count,
+      corroboratedCount: combinedConsensus.corroboratedCount,
+      enginesWithHits: combinedConsensus.enginesWithHits,
+      commonFacts: combinedConsensus.commonFacts,
+      consensusSummary: combinedConsensus.consensusSummary,
+    },
     titleBreakdown: titlePlan,
   };
   research.bibliography = buildBibliography(research);

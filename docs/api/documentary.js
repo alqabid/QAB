@@ -505,7 +505,7 @@ export async function POST(request) {
 Write a captivating, factual, human-feeling YouTube documentary blueprint.
 STRICT RULES:
 1. EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${titlePlan.centralQuestion}). Never drift into a generic biography or unrelated album/song.
-2. Rely ONLY on verified facts in the supplied research dossier. Never invent fake quotes, numbers, or handles.
+2. Rely ONLY on verified facts in the supplied research dossier. Synthesize verified facts corroborated across MULTIPLE independent reputable sources (Google Search/News, Bing News, DuckDuckGo, press archives, and Wikipedia) - do NOT treat Wikipedia as the only source or include uncorroborated single-blog rumors. Never invent fake quotes, numbers, or handles.
 ${
   lockedTitle
     ? `3. The creator explicitly chose this documentary title: "${lockedTitle}". Keep "youtubeTitle" strictly as "${lockedTitle}" without rewriting it or adding clichés.`
@@ -525,10 +525,21 @@ DESCRIPTION: ${research.description || "N/A"}
 FACTS: ${JSON.stringify(research.bioFacts)}
 VERIFIED OFFICIAL SOCIALS (USE ONLY THESE HANDLES): ${JSON.stringify(research.verifiedSocials)}
 SECTIONS: ${JSON.stringify(research.sections)}
-RECENT NEWS & WEB SEARCH: ${JSON.stringify((research.webResults || research.news || []).slice(0, 10))}
-BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title, publisher: b.publisher })))}
-WIKIPEDIA & ANGLE DOSSIER EXTRACT:
-${(research.extract || "").slice(0, 9000)}
+VERIFIED MULTI-ENGINE CONSENSUS & COMMON FACTS: ${JSON.stringify(research.consensus || {})}
+TOP VERIFIED OPEN-WEB FINDINGS: ${JSON.stringify(
+  (research.webResults || research.news || []).slice(0, 10).map((w) => ({
+    title: w.title,
+    source: w.source || w.engine,
+    legitimacyTier: w.legitimacyTier || "general",
+    corroborationCount: w.corroborationCount || 1,
+    enginesMatched: w.enginesMatched || [],
+    snippet: w.snippet || "",
+    date: w.date || "",
+  }))
+)}
+BIBLIOGRAPHY IDS: ${JSON.stringify((research.bibliography || []).map((b) => ({ id: b.id, title: b.title, publisher: b.publisher, legitimacyTier: b.legitimacyTier || "", corroborationCount: b.corroborationCount || 1 })))}
+MULTI-ENGINE WEB & ENCYCLOPEDIA DOSSIER EXTRACT:
+${(research.extract || "").slice(0, 9500)}
 
 TONE: ${tone}
 THUMBNAIL STYLE: ${thumbMood}
@@ -672,6 +683,7 @@ Return JSON with this exact schema:
         news: (research.news || []).slice(0, 6),
         webResults: (research.webResults || []).slice(0, 10),
         enginesQueried: research.enginesQueried || [],
+        consensus: research.consensus || null,
         titleBreakdown: titlePlan,
       },
       chapters: cleanChapters,

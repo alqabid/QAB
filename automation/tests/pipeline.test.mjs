@@ -67,6 +67,8 @@ import {
   extractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription,
   isRelevantWikipediaMatch,
+  scoreSourceLegitimacy,
+  verifyWebConsensus,
 } from "../scripts/lib/doc-researcher.mjs";
 import {
   buildBibliography as apiBuildBibliography,
@@ -76,6 +78,8 @@ import {
   extractVerifiedSocialsFromClaims as apiExtractVerifiedSocialsFromClaims,
   formatYouTubeDocumentaryDescription as apiFormatYouTubeDocumentaryDescription,
   isRelevantWikipediaMatch as apiIsRelevantWikipediaMatch,
+  scoreSourceLegitimacy as apiScoreSourceLegitimacy,
+  verifyWebConsensus as apiVerifyWebConsensus,
 } from "../../docs/api/_doc-researcher.js";
 import {
   matchesEntityInFilename,
@@ -958,4 +962,86 @@ Here is the JSON output:
   const parsed = parseRobustLlmJson(wrappedQwen);
   assert.equal(parsed.coreSubject, "Kobe Bryant");
   assert.equal(parsed.subjectType, "person");
+});
+
+test("Multi-engine source legitimacy & cross-engine consensus verification match between researcher and Vercel API", () => {
+  const ntsbLegit = scoreSourceLegitimacy({ url: "https://www.ntsb.gov/investigations/calabasas-2020" });
+  const apiNtsbLegit = apiScoreSourceLegitimacy({ url: "https://www.ntsb.gov/investigations/calabasas-2020" });
+  assert.deepEqual(ntsbLegit, apiNtsbLegit);
+  assert.equal(ntsbLegit.tier, "tier-1-verified");
+  assert.ok(ntsbLegit.score >= 90);
+
+  const reutersLegit = scoreSourceLegitimacy({ url: "https://www.reuters.com/article/kobe-bryant-crash" });
+  assert.equal(reutersLegit.tier, "tier-1-verified");
+  assert.ok(reutersLegit.score >= 90);
+
+  const gnEspn = scoreSourceLegitimacy({
+    url: "https://news.google.com/rss/articles/CBMiexample",
+    source: "ESPN",
+    engine: "Google News · ESPN",
+  });
+  assert.equal(gnEspn.tier, "tier-1-verified");
+
+  const usaToday = scoreSourceLegitimacy({ url: "https://www.usatoday.com/story/sports/nba/kobe" });
+  assert.equal(usaToday.tier, "tier-2-reputable");
+
+  const quoraSpam = scoreSourceLegitimacy({ url: "https://www.quora.com/What-happened-to-Kobe" });
+  const xyzSpam = scoreSourceLegitimacy({ url: "https://randomclickbait.xyz/kobe-mp3" });
+  assert.equal(quoraSpam.tier, "low-trust");
+  assert.ok(quoraSpam.score <= 20);
+  assert.equal(xyzSpam.tier, "low-trust");
+
+  const rawItems = [
+    {
+      title: "NTSB final report details 2020 Calabasas helicopter crash that killed Kobe Bryant",
+      url: "https://news.google.com/rss/articles/CBMi1",
+      source: "Reuters",
+      engine: "Google News · Reuters",
+      snippet: "Investigators found spatial disorientation in heavy fog near Calabasas in January 2020.",
+    },
+    {
+      title: "NTSB final report details 2020 Calabasas helicopter crash that killed Kobe Bryant",
+      url: "https://www.reuters.com/world/us/ntsb-calabasas-helicopter-crash-2020-kobe-bryant/",
+      source: "Reuters",
+      engine: "DuckDuckGo Web",
+      snippet: "Official 2020 NTSB findings into the Calabasas helicopter crash of NBA legend Kobe Bryant and daughter Gianna.",
+    },
+    {
+      title: "What to know about Kobe Bryant 2020 helicopter crash investigation",
+      url: "https://www.espn.com/nba/story/_/id/kobe-bryant-2020-helicopter-crash",
+      source: "ESPN",
+      engine: "Bing News · ESPN",
+      snippet: "Kobe Bryant helicopter crash in Calabasas in 2020 reviewed in detail.",
+    },
+    {
+      title: "Clickbait Kobe Bryant gossip MP3",
+      url: "https://www.quora.com/unverified-rumor",
+      source: "Quora",
+      engine: "DuckDuckGo Web",
+      snippet: "Random unverified rumor.",
+    },
+    {
+      title: "Unrelated gardening tips for spring tomatoes",
+      url: "https://randomunknownblog.org/gardening-tomatoes",
+      source: "Blog",
+      engine: "DuckDuckGo Web",
+      snippet: "How to plant tomatoes in spring soil.",
+    },
+  ];
+
+  const c1 = verifyWebConsensus(rawItems, { topic: "WHAT HAPPENED TO KOBE BRYANT?", coreSubject: "Kobe Bryant" });
+  const c2 = apiVerifyWebConsensus(rawItems, { topic: "WHAT HAPPENED TO KOBE BRYANT?", coreSubject: "Kobe Bryant" });
+  assert.deepEqual(c1, c2);
+
+  // Spam and completely off-topic single-source outliers filtered out; duplicate Reuters cluster merged
+  assert.equal(c1.rankedSources.length, 2);
+  const top = c1.rankedSources[0];
+  assert.equal(top.corroborationCount >= 2, true);
+  assert.ok(top.enginesMatched.includes("Google News"));
+  assert.ok(top.enginesMatched.includes("DuckDuckGo Web"));
+  // Direct Reuters URL preferred over Google News wrapper when clustered
+  assert.match(top.url, /^https:\/\/www\.reuters\.com\//);
+  assert.ok(c1.commonFacts.some((f) => f.term === "2020"));
+  assert.ok(c1.commonFacts.some((f) => f.term === "helicopter"));
+  assert.ok(c1.commonFacts.some((f) => f.term === "calabasas"));
 });

@@ -5222,14 +5222,18 @@ function renderDocumentaryDossier() {
   const bib = doc.research?.bibliography || [];
   if (bibEl) {
     bibEl.innerHTML = bib
-      .map(
-        (src) => `
+      .map((src) => {
+        const badges = [];
+        if (src.legitimacyTier === "tier-1-verified") badges.push(`<span class="doc-mini-badge">✓ Tier-1</span>`);
+        if (Number(src.corroborationCount || 1) >= 2) badges.push(`<span class="doc-mini-badge">${Number(src.corroborationCount)}x cross-checked</span>`);
+        return `
         <div class="doc-bib-item">
           <strong>[${Number(src.id)}] ${escapeHtml(src.publisher)}</strong>${src.date ? ` (${escapeHtml(src.date)})` : ""}:
           <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.title)} ↗</a>
+          ${badges.join(" ")}
         </div>
-      `
-      )
+      `;
+      })
       .join("");
   }
 }
@@ -5446,8 +5450,13 @@ async function handleResearchDocumentary(opts = {}) {
     if (statusEl) {
       const sCount = (data.doc.research?.verifiedSocials || []).length;
       const bCount = (data.doc.research?.bibliography || []).length;
-      const eCount = (data.doc.research?.enginesQueried || []).length || 4;
-      statusEl.textContent = `Ready (${eCount} search engines) — ${sCount} verified socials, ${bCount} bibliography sources.`;
+      const eCount = (data.doc.research?.enginesQueried || []).length || 6;
+      const cInfo = data.doc.research?.consensus;
+      if (cInfo && Number.isFinite(Number(cInfo.verifiedSourceCount))) {
+        statusEl.textContent = `Ready (${eCount} engines · ${cInfo.verifiedSourceCount} legit sources · ${cInfo.corroboratedCount || 0} cross-checked) · ${sCount} socials, ${bCount} bibliography sources.`;
+      } else {
+        statusEl.textContent = `Ready (${eCount} search engines) · ${sCount} verified socials, ${bCount} bibliography sources.`;
+      }
     }
     showToast("Documentary dossier & script drafted!", "success");
   } catch (err) {
