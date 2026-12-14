@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:12:02.570Z",
+  "updatedAt": "2026-12-14T11:19:21.223Z",
   "stories": [
     {
       "id": "wn_7426bfe3f5",
@@ -1123,153 +1123,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ad0d37e2bf",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s",
-      "hookHeadline": "TRAVIS SCOTT GIFTS VINICIUS JR GTA 6 AF1S",
-      "viralTitle": "Travis Scott Gifts Vinicius Jr Ultra-Rare GTA 6 AF1s #shorts",
-      "summary": "Travis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.",
-      "sourceName": "Thick Accent – Football",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTmExZ014QjZxMHlqLUVSSjZDbHZwcTBfVmRmR2tLS2k3bUdMaUpJUWdIYlViUWZWeVl4eDBYS2hIb2t4XzMzWDhSR2ZUaUdjc0RIblZVM0cwZHZrZDZxZUZ0Y1IyUDM0dzh2Z2tCSWlfYWFEb2xlQ0Q3RDR6Y0lfUXBOTDNKVDNuRTRkSWN0Smo3a3JGUTg1TndqVjhiQk9vQXdYX3g1c3VQdl9XSV9KQ2k5U1M?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 15:23:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-13T20:05:07.010Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Travis Scott",
-          "canonicalTitle": "Travis Scott",
-          "role": "American rapper (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TravisScott",
-        "#ViniciusJr",
-        "#Nike",
-        "#GTA6",
-        "#AirForce1",
-        "#Sneakerhead",
-        "#RapTV",
-        "#Complex",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "TravisScott",
-        "ViniciusJr",
-        "Nike",
-        "GTA6",
-        "AirForce1",
-        "Sneakerhead",
-        "RapTV",
-        "Complex",
-        "shorts",
-        "viral",
-        "trending",
-        "hiphopnews"
-      ],
-      "youtubeDescription": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s\n\nTravis Scott gifted Vinicius Junior one of only 600 pairs of Nike GTA 6 Air Force 1s worldwide.\n\n#TravisScott #ViniciusJr #Nike #GTA6 #AirForce1 #Sneakerhead #RapTV #Complex #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Travis Scott gifting Vinicius Junior sneakers",
-        "Nike Air Force 1 GTA 6 edition sneaker reveal",
-        "Limited edition Nike GTA 6 AF1s 600 pairs display",
-        "Vinicius Junior Travis Scott posing with GTA 6 AF1",
-        "Travis Scott Vinicius Junior Nike GTA 6 AF1s",
-        "Vinicius Jr holding Travis Scott Nike Air Force 1"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott just pulled up and gifted Vinicius Junior an ultra-exclusive pair of Nike Air Force 1s.",
-          "layout": "full",
-          "videoQuery": "Travis Scott gifting Vinicius Junior sneakers",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic close-up video of Travis Scott handing rare sneakers to football star Vinicius Junior.",
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-2",
-          "text": "The custom sneakers feature a special design officially themed around the upcoming GTA 6 game.",
-          "layout": "full",
-          "videoQuery": "Nike Air Force 1 GTA 6 edition sneaker reveal",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-detail macro shot showcasing the Nike Air Force 1 GTA 6 design and custom details.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-3",
-          "text": "Nike only manufactured 600 pairs of these exact shoes worldwide for this limited drop.",
-          "layout": "full",
-          "videoQuery": "Limited edition Nike GTA 6 AF1s 600 pairs display",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Crisp display angle of the ultra-exclusive Nike GTA 6 Air Force 1 sneaker box and shoe.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        },
-        {
-          "id": "beat-4",
-          "text": "Vinicius now secures one of the rarest pairs on Earth straight from Travis Scott himself.",
-          "layout": "full",
-          "videoQuery": "Vinicius Junior Travis Scott posing with GTA 6 AF1",
-          "speakerName": "Host",
-          "speakerRole": "Culture Reporter",
-          "subjects": [
-            {
-              "name": "Travis Scott",
-              "role": "American rapper (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Vinicius Junior smiling while holding the ultra-rare pair beside Travis Scott.",
-          "transition": "none",
-          "sfx": "none",
-          "motion": "zoom-in"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "updatedAt": "2026-12-14T09:59:09.815Z"
-    },
-    {
       "id": "wn_47e2bbeae9",
       "category": "sports",
       "region": "global",
@@ -1979,89 +1832,6 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_49fe3a66fc",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
-      "hookHeadline": "WHO IS LINDSAY WAGNER? THE BIONIC WOMAN STAR, 77, SAYS S",
-      "viralTitle": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' #shorts",
-      "summary": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
-      "sourceName": "Nacionale",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeVZQWGRYdG9nR2xaa3RWVGt2d2ZqUTRMbDh4amI1OFJfWnJoUloxeFVLSVBsSGt6Vy12U09Velk1YnliMVZzUUNNQnI3b3ZkeVpicDhtcDRsWkVwck5tWXhUY1NDV2k0OXh5b2NNVzlybDd5QVB2YTNROG5qWVFmRkNNc1lZem54UHFkbzktT2k2Ul9hWXhsOENGa1BMOGV4TTU0?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 13 Dec 2026 16:40:24 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Lee Majors",
-      "createdAt": "2026-12-13T16:47:27.438Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Lindsay Wagner",
-          "role": "American actress (born 1949)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Lee Majors",
-          "role": "American actor (1939–2026)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lee_Majors_1973.JPG/330px-Lee_Majors_1973.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#LindsayWagner",
-        "#LeeMajors",
-        "#Lindsay",
-        "#Wagner"
-      ],
-      "youtubeDescription": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\nWho is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #LindsayWagner #LeeMajors #Lindsay #Wagner",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death.",
-          "speakerName": "Lindsay Wagner",
-          "speakerRole": "American actress (born 1949)",
-          "subjects": [
-            {
-              "name": "Lindsay Wagner",
-              "role": "American actress (born 1949)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lindsay_Wagner_by_Gage_Skidmore_2.jpg/330px-Lindsay_Wagner_by_Gage_Skidmore_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "LindsayWagner",
-        "LeeMajors",
-        "Lindsay",
-        "Wagner"
-      ],
-      "updatedAt": "2026-12-14T09:58:37.576Z"
     },
     {
       "id": "wn_318d4777ed",
@@ -4707,6 +4477,22 @@
       "status": "CLEARED",
       "youtubeUrl": "",
       "finishedAt": "2026-12-09T12:54:11.314Z"
+    },
+    {
+      "id": "wn_ad0d37e2bf",
+      "headline": "Travis Scott Gifts Vinicius Junior One of Only 600 Pair of Nike GTA 6 AF1s",
+      "category": "genz",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-14T09:59:09.815Z"
+    },
+    {
+      "id": "wn_49fe3a66fc",
+      "headline": "Who is Lindsay Wagner? The Bionic Woman star, 77, says she is 'having a hard time' after Lee Majors' death",
+      "category": "world",
+      "status": "CLEARED",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-14T09:58:37.576Z"
     }
   ]
 }
