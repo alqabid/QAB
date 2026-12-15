@@ -1,6 +1,84 @@
 {
-  "updatedAt": "2026-12-15T16:00:18.224Z",
+  "updatedAt": "2026-12-15T16:13:32.776Z",
   "stories": [
+    {
+      "id": "wn_9fd376dbd0",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
+      "hookHeadline": "'AVENGERS: DOOMSDAY' STARS CELEBRATE WORLD PREMIERE AT I",
+      "viralTitle": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood #shorts",
+      "summary": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
+      "sourceName": "ABC7 Chicago",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaGtpSnJPWUJzQjVFbmhtajRfV3ZIcFFIczdGZVpyaXhTQmY2aWhEaDZZWTlJSk1jS3pfd2YwMFZDdXEtUExQREJpcXlKc2dNSW1PVE5wcUNWTmRZU1o2NlNoa2xTeWpHTENrTnoyU1JoVWpRR2R0LW9CLXdLQkRIeTUtNTV1ZENvZTMwQzgyX2pmZEJIZDhnY2tsNW9qd0lBTlYwWGNfaFFnWmgtNVHSAbMBQVVfeXFMTVRWaVlyMUNQNVNKTUo5WXlHbVhEUmRSQ0tzdHB2TC04dnR2dFpENnh2dnQ5d1VUMm9MWVhBMWJMZU5LNWNvNnV4YUxXdkRGREVocmgyNmlOc0VVRC1FbzdOTUlSd2FPYkRDV3Fac1RBOGJpRFBmSTR2RU1jc0NURGhZdTJ0TXpqekt4RWdBcUV1VGdtUlF1a0RxLW8zZmQ5aHhOSlhXRzh4aHF5THBxMzRYSTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 08:51:46 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AvengersDoomsday",
+      "createdAt": "2026-12-15T10:36:39.126Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Intuit Dome",
+          "role": "Indoor arena in Inglewood, California, U.S.",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#IntuitDome",
+        "#Avengers",
+        "#Doomsday",
+        "#Intuit"
+      ],
+      "youtubeDescription": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood\n\n'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IntuitDome #Avengers #Doomsday #Intuit",
+      "beats": [
+        {
+          "id": "beat-1",
+          "layout": "full",
+          "text": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood.",
+          "speakerName": "Intuit Dome",
+          "speakerRole": "Indoor arena in Inglewood, California, U.S.",
+          "subjects": [
+            {
+              "name": "Intuit Dome",
+              "role": "Indoor arena in Inglewood, California, U.S.",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "transition": "none",
+          "sfx": "boom",
+          "motion": "zoom-in"
+        }
+      ],
+      "status": "APPROVED",
+      "youtubeUrl": "",
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "celebritynews",
+        "popculture",
+        "entertainment",
+        "musicnews",
+        "celeb",
+        "IntuitDome",
+        "Avengers",
+        "Doomsday",
+        "Intuit"
+      ],
+      "updatedAt": "2026-12-15T16:13:32.263Z"
+    },
     {
       "id": "wn_e619bc5311",
       "category": "world",
@@ -124,255 +202,6 @@
             }
           ],
           "visualPrompt": "Split-screen tabloid news graphic featuring Obinna and Pastor Bolaji with bold headline banners across the lower third.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_afb1b32525",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"",
-      "hookHeadline": "DUNESDAY BOX OFFICE SPLIT",
-      "viralTitle": "Will Dunesday Movies Match Barbenheimer at the Box Office? #shorts",
-      "summary": "Upcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.",
-      "sourceName": "Showbiz411",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNekZvWGVPd2g3LXFJeXhkeHpCUEdEWEQ4dEozSkZGNmNlV1ZMY1VramNoWTRCSDNtR1ZSbW5GT2NSWmY4RUVuZ0g3YjdrRENJZF84bWZSdUdEd1BhSkgtUTc0VVR4bXplR2g3R2syX1NsOWdIa21jdkY1S1Y3RlVaU29rdmh5OVJiOFlIZDlEbGJkb0hmNjZZS1pYX1hES081TnVaSkJJUUg1YXpSV2tCSGdUXzNPeGs1b0hYVElORDk1alBWT2tXS3JpQ25RWHh3eV9hQlRVQ0pLR3Y0Rk5PVm1zZ2p3ak5sUVp2U29Ja2k0VmJvMlJMVjVwLW9YRkluT0E?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 07:31:02 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#AvengersDoomsday",
-      "createdAt": "2026-12-15T11:00:07.193Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Movies May Have",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Record Box Office",
-          "canonicalTitle": "List of box office records set by Avatar",
-          "role": "",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Very Divided",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#AvengersDoomsday",
-        "#Dunesday",
-        "#Barbenheimer",
-        "#BoxOffice",
-        "#Marvel",
-        "#CinemaNews",
-        "#MovieNews",
-        "#EntertainmentNews",
-        "#FilmDiscussion",
-        "#HollywoodNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Movies May Have",
-        "Record Box Office",
-        "Very Divided",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MoviesMayHave",
-        "RecordBoxOffice",
-        "VeryDivided",
-        "Dunesday",
-        "AvengersDoomsday",
-        "Barbenheimer"
-      ],
-      "youtubeDescription": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"\nUpcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.\nReported via Showbiz411.\nFollow @qabid1 for fast daily world news.\n#AvengersDoomsday #Dunesday #Barbenheimer #BoxOffice #Marvel #CinemaNews #MovieNews #EntertainmentNews #FilmDiscussion #HollywoodNews #shorts #viral",
-      "videoQueries": [
-        "Avengers Doomsday movie teaser announcement",
-        "Barbenheimer cinematic release red carpet",
-        "Avengers Doomsday fan reaction discussion",
-        "Hollywood movie theater box office",
-        "Movies May Have interview speech news",
-        "Dunesday Movies May Have Record news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Upcoming Dunesday theatrical releases are projected to deliver massive record box office totals globally.",
-          "layout": "full",
-          "videoQuery": "Avengers Doomsday movie teaser announcement",
-          "speakerName": "Entertainment Reporter",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Movies May Have",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fast-paced tabloid television graphic showing massive box office figures against Avengers and Dunesday cinematic promotional art.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Critics warn these major blockbusters will fail to capture the critical success of Barbenheimer.",
-          "layout": "full",
-          "videoQuery": "Barbenheimer cinematic release red carpet",
-          "speakerName": "Entertainment Reporter",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Record Box Office",
-              "role": "",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split-screen comparison showing Barbenheimer promotional footage next to upcoming franchise title graphics with critical review badges.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Social media users remain fiercely divided online over critical expectations for Avengers Doomsday.",
-          "layout": "full",
-          "videoQuery": "Avengers Doomsday fan reaction discussion",
-          "speakerName": "Entertainment Reporter",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Very Divided",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Rapid montage of buzzing social media feed reactions and divided audience commentary surrounding the Avengers Doomsday announcement.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.7-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1f7ac611fd",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "How well do the Kalogeras Sisters REALLY know each other? 👀",
-      "hookHeadline": "KALOGERAS SISTERS TESTED BY COMPLEX",
-      "viralTitle": "How Well Do the Kalogeras Sisters Really Know Each Other? #shorts",
-      "summary": "Complex puts the Kalogeras Sisters to the test to see how well they truly know each other.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
-      "videoRefUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-14T21:00:25+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-15T11:02:49.206Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/bV1ZA4VZKgE/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#kalogerassisters",
-        "#complex",
-        "#viral",
-        "#genzculture",
-        "#sisterchallenge",
-        "#creators",
-        "#interview",
-        "#trending",
-        "#shorts",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "KalogerasSisters",
-        "fyp",
-        "news",
-        "kalogerassisters",
-        "complex",
-        "genzculture",
-        "sisterchallenge",
-        "creators"
-      ],
-      "youtubeDescription": "How well do the Kalogeras Sisters REALLY know each other? 👀\nComplex puts the Kalogeras Sisters to the test to see how well they truly know each other.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#kalogerassisters #complex #viral #genzculture #sisterchallenge #creators #interview #trending #shorts #hiphopnews #rapnews #genznews",
-      "videoQueries": [
-        "Kalogeras Sisters Complex interview test",
-        "Kalogeras Sisters viral video interview",
-        "Complex YouTube Kalogeras Sisters video",
-        "Kalogeras Sisters viral video clip",
-        "Complex YouTube creator interview",
-        "How well the Kalogeras Sisters news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Complex just put the Kalogeras Sisters to the test to see how well they actually know each other.",
-          "layout": "full",
-          "videoQuery": "Kalogeras Sisters Complex interview test",
-          "speakerName": "Culture Host",
-          "speakerRole": "Desk Reporter",
-          "subjects": [],
-          "visualPrompt": "Close-up of the Kalogeras Sisters reacting and laughing during a sit-down studio interview with Complex branding.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The viral sibling creators sat down with Complex to settle the debate over their sisterly bond.",
-          "layout": "full",
-          "videoQuery": "Kalogeras Sisters viral video interview",
-          "speakerName": "Culture Host",
-          "speakerRole": "Desk Reporter",
-          "subjects": [],
-          "visualPrompt": "Split-screen showcasing the Kalogeras Sisters writing down answers during a trivia game against each other.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans can now watch the full challenge roll out across Complex's official YouTube channel.",
-          "layout": "full",
-          "videoQuery": "Complex YouTube Kalogeras Sisters video",
-          "speakerName": "Culture Host",
-          "speakerRole": "Desk Reporter",
-          "subjects": [],
-          "visualPrompt": "Dynamic cut of the Kalogeras Sisters on the Complex studio set wrapping up the video.",
           "transition": "none",
           "sfx": "none"
         }
@@ -672,68 +501,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_9fd376dbd0",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
-      "hookHeadline": "'AVENGERS: DOOMSDAY' STARS CELEBRATE WORLD PREMIERE AT I",
-      "viralTitle": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood #shorts",
-      "summary": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
-      "sourceName": "ABC7 Chicago",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaGtpSnJPWUJzQjVFbmhtajRfV3ZIcFFIczdGZVpyaXhTQmY2aWhEaDZZWTlJSk1jS3pfd2YwMFZDdXEtUExQREJpcXlKc2dNSW1PVE5wcUNWTmRZU1o2NlNoa2xTeWpHTENrTnoyU1JoVWpRR2R0LW9CLXdLQkRIeTUtNTV1ZENvZTMwQzgyX2pmZEJIZDhnY2tsNW9qd0lBTlYwWGNfaFFnWmgtNVHSAbMBQVVfeXFMTVRWaVlyMUNQNVNKTUo5WXlHbVhEUmRSQ0tzdHB2TC04dnR2dFpENnh2dnQ5d1VUMm9MWVhBMWJMZU5LNWNvNnV4YUxXdkRGREVocmgyNmlOc0VVRC1FbzdOTUlSd2FPYkRDV3Fac1RBOGJpRFBmSTR2RU1jc0NURGhZdTJ0TXpqekt4RWdBcUV1VGdtUlF1a0RxLW8zZmQ5aHhOSlhXRzh4aHF5THBxMzRYSTQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 08:51:46 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#AvengersDoomsday",
-      "createdAt": "2026-12-15T10:36:39.126Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Intuit Dome",
-          "role": "Indoor arena in Inglewood, California, U.S.",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#IntuitDome",
-        "#Avengers",
-        "#Doomsday",
-        "#Intuit"
-      ],
-      "youtubeDescription": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood\n\nReported via ABC7 Chicago.\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IntuitDome #Avengers #Doomsday #Intuit",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood.",
-          "speakerName": "Intuit Dome",
-          "speakerRole": "Indoor arena in Inglewood, California, U.S.",
-          "subjects": [
-            {
-              "name": "Intuit Dome",
-              "role": "Indoor arena in Inglewood, California, U.S.",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_b69abb463e",
       "category": "entertainment",
       "region": "global",
@@ -792,6 +559,148 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_afb1b32525",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"",
+      "hookHeadline": "DUNESDAY BOX OFFICE SPLIT",
+      "viralTitle": "Will Dunesday Movies Match Barbenheimer at the Box Office? #shorts",
+      "summary": "Upcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.",
+      "sourceName": "Showbiz411",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNekZvWGVPd2g3LXFJeXhkeHpCUEdEWEQ4dEozSkZGNmNlV1ZMY1VramNoWTRCSDNtR1ZSbW5GT2NSWmY4RUVuZ0g3YjdrRENJZF84bWZSdUdEd1BhSkgtUTc0VVR4bXplR2g3R2syX1NsOWdIa21jdkY1S1Y3RlVaU29rdmh5OVJiOFlIZDlEbGJkb0hmNjZZS1pYX1hES081TnVaSkJJUUg1YXpSV2tCSGdUXzNPeGs1b0hYVElORDk1alBWT2tXS3JpQ25RWHh3eV9hQlRVQ0pLR3Y0Rk5PVm1zZ2p3ak5sUVp2U29Ja2k0VmJvMlJMVjVwLW9YRkluT0E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 07:31:02 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AvengersDoomsday",
+      "createdAt": "2026-12-15T11:00:07.193Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Movies May Have",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Record Box Office",
+          "canonicalTitle": "List of box office records set by Avatar",
+          "role": "",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Very Divided",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#AvengersDoomsday",
+        "#Dunesday",
+        "#Barbenheimer",
+        "#BoxOffice",
+        "#Marvel",
+        "#CinemaNews",
+        "#MovieNews",
+        "#EntertainmentNews",
+        "#FilmDiscussion",
+        "#HollywoodNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Movies May Have",
+        "Record Box Office",
+        "Very Divided",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MoviesMayHave",
+        "RecordBoxOffice",
+        "VeryDivided",
+        "Dunesday",
+        "AvengersDoomsday",
+        "Barbenheimer"
+      ],
+      "youtubeDescription": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"\nUpcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.\nReported via Showbiz411.\nFollow @qabid1 for fast daily world news.\n#AvengersDoomsday #Dunesday #Barbenheimer #BoxOffice #Marvel #CinemaNews #MovieNews #EntertainmentNews #FilmDiscussion #HollywoodNews #shorts #viral",
+      "videoQueries": [
+        "Avengers Doomsday movie teaser announcement",
+        "Barbenheimer cinematic release red carpet",
+        "Avengers Doomsday fan reaction discussion",
+        "Hollywood movie theater box office",
+        "Movies May Have interview speech news",
+        "Dunesday Movies May Have Record news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Upcoming Dunesday theatrical releases are projected to deliver massive record box office totals globally.",
+          "layout": "full",
+          "videoQuery": "Avengers Doomsday movie teaser announcement",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Movies May Have",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced tabloid television graphic showing massive box office figures against Avengers and Dunesday cinematic promotional art.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Critics warn these major blockbusters will fail to capture the critical success of Barbenheimer.",
+          "layout": "full",
+          "videoQuery": "Barbenheimer cinematic release red carpet",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Record Box Office",
+              "role": "",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen comparison showing Barbenheimer promotional footage next to upcoming franchise title graphics with critical review badges.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Social media users remain fiercely divided online over critical expectations for Avengers Doomsday.",
+          "layout": "full",
+          "videoQuery": "Avengers Doomsday fan reaction discussion",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Very Divided",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Rapid montage of buzzing social media feed reactions and divided audience commentary surrounding the Avengers Doomsday announcement.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1243,6 +1152,113 @@
           "sfx": "boom"
         }
       ],
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1f7ac611fd",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "How well do the Kalogeras Sisters REALLY know each other? 👀",
+      "hookHeadline": "KALOGERAS SISTERS TESTED BY COMPLEX",
+      "viralTitle": "How Well Do the Kalogeras Sisters Really Know Each Other? #shorts",
+      "summary": "Complex puts the Kalogeras Sisters to the test to see how well they truly know each other.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
+      "videoRefUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-14T21:00:25+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-15T11:02:49.206Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/bV1ZA4VZKgE/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#kalogerassisters",
+        "#complex",
+        "#viral",
+        "#genzculture",
+        "#sisterchallenge",
+        "#creators",
+        "#interview",
+        "#trending",
+        "#shorts",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KalogerasSisters",
+        "fyp",
+        "news",
+        "kalogerassisters",
+        "complex",
+        "genzculture",
+        "sisterchallenge",
+        "creators"
+      ],
+      "youtubeDescription": "How well do the Kalogeras Sisters REALLY know each other? 👀\nComplex puts the Kalogeras Sisters to the test to see how well they truly know each other.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#kalogerassisters #complex #viral #genzculture #sisterchallenge #creators #interview #trending #shorts #hiphopnews #rapnews #genznews",
+      "videoQueries": [
+        "Kalogeras Sisters Complex interview test",
+        "Kalogeras Sisters viral video interview",
+        "Complex YouTube Kalogeras Sisters video",
+        "Kalogeras Sisters viral video clip",
+        "Complex YouTube creator interview",
+        "How well the Kalogeras Sisters news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Complex just put the Kalogeras Sisters to the test to see how well they actually know each other.",
+          "layout": "full",
+          "videoQuery": "Kalogeras Sisters Complex interview test",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Close-up of the Kalogeras Sisters reacting and laughing during a sit-down studio interview with Complex branding.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The viral sibling creators sat down with Complex to settle the debate over their sisterly bond.",
+          "layout": "full",
+          "videoQuery": "Kalogeras Sisters viral video interview",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Split-screen showcasing the Kalogeras Sisters writing down answers during a trivia game against each other.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans can now watch the full challenge roll out across Complex's official YouTube channel.",
+          "layout": "full",
+          "videoQuery": "Complex YouTube Kalogeras Sisters video",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Dynamic cut of the Kalogeras Sisters on the Complex studio set wrapping up the video.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
