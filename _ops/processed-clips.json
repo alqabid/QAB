@@ -843,5 +843,44 @@
     "title": "Mark Zuckerberg and Meta Empire",
     "youtubeUrl": "https://www.youtube.com/watch?v=TbT_0EzhLcY",
     "processedAt": "2026-12-14T11:19:18.255Z"
+  },
+  {
+    "clipId": "twitch:PoliteBloodySwallowHoneyBadger-U9objWo7xAD4rTcW",
+    "projectId": "propose-skip-c-0",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Ray",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/PoliteBloodySwallowHoneyBadger-U9objWo7xAD4rTcW",
+    "videoId": "2958022782",
+    "vodOffset": 6245,
+    "titleKey": "ray::smack-or-facts-with-rakai-taking-care-rakai-dog-today",
+    "title": "SMACK OR FACTS WITH RAKAI AND TAKING CARE OF RAKAI DOG TODAY🐶",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-15T04:19:17.146Z"
+  },
+  {
+    "clipId": "twitch:MagnificentPerfectPotatoDendiFace-FjobMDJhGLyzipoM",
+    "projectId": "propose-skip-comp-2",
+    "status": "SKIPPED_LOW_INTEREST",
+    "streamerName": "Rakai",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/MagnificentPerfectPotatoDendiFace-FjobMDJhGLyzipoM",
+    "videoId": "2958943642",
+    "vodOffset": 10223,
+    "titleKey": "rakai::looking-at-lip-gols",
+    "title": "looking at lip gols",
+    "youtubeUrl": "",
+    "processedAt": "2026-12-15T04:20:37.800Z"
+  },
+  {
+    "clipId": "worldnews:wn_b4bcccd45c",
+    "projectId": "2026-12-15_shah-rukh-khan-s-much-awaited-king-news",
+    "status": "PUBLISHED",
+    "streamerName": "Shah Rukh Khan",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVG9DRXI0ZkllZFpaLW9Bc25aR1prVVdkTHV1a2dlY0txeFhGNDgzWkJ4UzRVS0lxcER1M1V3ZTVJbjlMTm9QSEJMd1p6SWlXeVF3NWd1NUhJWFhHamE2TEZUdC1LU1FGSnJ6VDBGYlpKSGRqMW5rOTRnRUM4Wnd3RUx1aHlSc2NoRlhyREpMS1ZacXRORmZ4M1JVXzFoYVBSd1NUREdsQmFJalh1Vm40b0sxVXZCNWpQeFhGeWxtamNaTERWd09NWS04T0VKd3h6em5lUEZYRU8zcHRhNEdJTlExLXJMbWdjM09nRzNEOXMtMTTSAfgBQVVfeXFMUG1kc1NIdy04Z09rRC1HRGEwTnBmSS00NnoxZDRsdHVST3ozcGdhVTdpMHVsRXZKb09hakJUNkNJekY0aXk2UkJWV3Byc21rREpRWmtkTFNlQllJSGNoT0UzS0RpSmpZaWlHUHE1OHB4LWNGekJWZ1RrdDdHMVExaFFkbndfOGp0ZUJYWVlUZEtaRHNsc1NpTDNDRklma3I0QXFYTW1FejlTQzJZV0hPQUI3V0owbkdiaWY0TVNGcC1uOTI0T21jaE1lcUVpQ2lRV0RZdDN1Zm5TQjZhZUI1NzdERWdXd0dPYlpUQmhIYUgxMWdyOVlxY0o?oc=5",
+    "videoId": "",
+    "vodOffset": null,
+    "titleKey": "",
+    "title": "Shah Rukh Khan's much-awaited King trailer to release today; all you need to know about the film",
+    "youtubeUrl": "https://www.youtube.com/shorts/vtBFOu76Q1s",
+    "processedAt": "2026-12-15T04:37:53.275Z"
   }
 ]

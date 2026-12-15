@@ -1,5 +1,111 @@
 [
   {
+    "id": "prop_mxo726me_9b6d",
+    "createdAt": "2026-12-15T04:21:14.631Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8f1530c2-7476-4f86-91dd-d37ad5a7352e/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
+      "videoId": "2958943642",
+      "vodOffset": 12495,
+      "createdAt": "2026-12-15T02:11:39Z",
+      "gameId": "509672",
+      "titleKey": "rakai::mystery-girl",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "Mystery girl",
+      "viewCount": 1343,
+      "durationSec": 17.9,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8f1530c2-7476-4f86-91dd-d37ad5a7352e/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Rakai Panics When His Screen Almost Shows Everything #shorts",
+      "hookHeadline": "RAKAI PANICS OVER SCREEN LEAK",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "CAUGHT ON STREAM",
+      "thumbPill": "SECRET REVEALED",
+      "thumbScenePrompt": "Cinematic dark documentary lighting capturing Rakai looking shocked toward an off-screen monitor, hands raised in panic inside a moody neon studio room.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "RAKAI",
+        "mainTitle": "DONT LOOK",
+        "bottomLine": "STREAM PANIC",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai seated in a gaming chair leaning forward with widened eyes and hands frantically gesturing at the monitor, dressed in a dark hoodie under moody red and gold backlights."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 3.8,
+          "endSec": 17.8,
+          "reason": "frantic panic and funny threat"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Rakai instantly panicked when his private screen almost leaked.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 18,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "CAUGHT ON STREAM"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CAUGHT ON STREAM"
+        }
+      ],
+      "hookReason": "Sudden panic and genuine frantic shouting create immediate tension that forces viewers to stay and see what was almost exposed.",
+      "youtubeDescription": "Rakai desperately tries to hide his screen before it gets exposed on stream.\n\nCreator: @2XRAKAI on Twitch\n\n#rakai #twitchclips #streamerfails #shorts #exposed"
+    }
+  },
+  {
     "id": "prop_mxmv7xv2_0468",
     "createdAt": "2026-12-14T06:02:01.646Z",
     "status": "PUBLISHED",

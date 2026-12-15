@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-14T05:59:55.673Z",
-  "totalVideos": 123,
-  "totalViews": 26589,
-  "avgViews": 216,
+  "updatedAt": "2026-12-15T04:17:06.701Z",
+  "totalVideos": 126,
+  "totalViews": 33874,
+  "avgViews": 269,
   "topFormats": [
     {
       "name": "ranking",
       "count": 3,
-      "totalViews": 2346,
+      "totalViews": 2345,
       "avgViews": 782,
       "avgLikes": 7,
       "likeRatePct": 0.85
     },
     {
       "name": "clip",
-      "count": 30,
-      "totalViews": 10950,
-      "avgViews": 365,
-      "avgLikes": 5,
-      "likeRatePct": 1.38
+      "count": 32,
+      "totalViews": 17868,
+      "avgViews": 558,
+      "avgLikes": 7,
+      "likeRatePct": 1.3
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1443,
-      "avgViews": 361,
+      "totalViews": 1448,
+      "avgViews": 362,
       "avgLikes": 3,
       "likeRatePct": 0.69
     },
@@ -38,14 +38,30 @@
     },
     {
       "name": "news",
-      "count": 78,
-      "totalViews": 10281,
-      "avgViews": 132,
+      "count": 79,
+      "totalViews": 10644,
+      "avgViews": 135,
       "avgLikes": 2,
-      "likeRatePct": 1.36
+      "likeRatePct": 1.42
     }
   ],
   "topStreamers": [
+    {
+      "name": "Zabardast Action",
+      "count": 2,
+      "totalViews": 6002,
+      "avgViews": 3001,
+      "avgLikes": 43,
+      "likeRatePct": 1.43
+    },
+    {
+      "name": "Lee Majors",
+      "count": 1,
+      "totalViews": 1423,
+      "avgViews": 1423,
+      "avgLikes": 46,
+      "likeRatePct": 3.23
+    },
     {
       "name": "Kai Cenat vs Tylil",
       "count": 1,
@@ -55,20 +71,12 @@
       "likeRatePct": 0.91
     },
     {
-      "name": "Lee Majors",
-      "count": 1,
-      "totalViews": 1126,
-      "avgViews": 1126,
-      "avgLikes": 38,
-      "likeRatePct": 3.37
-    },
-    {
       "name": "Jacky Liang",
       "count": 1,
-      "totalViews": 1089,
-      "avgViews": 1089,
+      "totalViews": 1097,
+      "avgViews": 1097,
       "avgLikes": 17,
-      "likeRatePct": 1.56
+      "likeRatePct": 1.55
     },
     {
       "name": "Tota",
@@ -81,28 +89,44 @@
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2899,
+      "totalViews": 2898,
       "avgViews": 966,
       "avgLikes": 16,
       "likeRatePct": 1.62
-    },
-    {
-      "name": "Blueface Mom Says",
-      "count": 1,
-      "totalViews": 861,
-      "avgViews": 861,
-      "avgLikes": 6,
-      "likeRatePct": 0.7
     }
   ],
   "topVideos": [
+    {
+      "videoId": "4nyWvCqHLXw",
+      "title": "Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts",
+      "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
+      "format": "clip",
+      "streamer": "Zabardast Action",
+      "views": 5246,
+      "likes": 79,
+      "comments": 1,
+      "likeRatePct": 1.51,
+      "publishedAt": "2026-12-13T22:26:57Z"
+    },
+    {
+      "videoId": "r-Af17NEdAM",
+      "title": "Rakai was terrified to back up the car 💀 #shorts",
+      "url": "https://www.youtube.com/shorts/r-Af17NEdAM",
+      "format": "clip",
+      "streamer": "Rakai",
+      "views": 2521,
+      "likes": 31,
+      "comments": 1,
+      "likeRatePct": 1.23,
+      "publishedAt": "2026-12-14T10:11:50Z"
+    },
     {
       "videoId": "O5EgHCVFEac",
       "title": "Rakai gets deeply emotional on stream #shorts",
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1510,
+      "views": 1508,
       "likes": 10,
       "comments": 0,
       "likeRatePct": 0.66,
@@ -126,36 +150,12 @@
       "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1444,
+      "views": 1443,
       "likes": 16,
       "comments": 0,
       "likeRatePct": 1.11,
       "publishedAt": "2026-12-06T14:52:33Z"
-    },
-    {
-      "videoId": "7wAYg7g_wuM",
-      "title": "Duke Dennis loses it on stream #shorts",
-      "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
-      "format": "clip",
-      "streamer": "Duke Dennis",
-      "views": 1443,
-      "likes": 30,
-      "comments": 0,
-      "likeRatePct": 2.08,
-      "publishedAt": "2026-12-07T08:13:48Z"
-    },
-    {
-      "videoId": "wyR5cAfiS5A",
-      "title": "When Will 'Godzilla Minus Zero' Come to Streaming, Blu-ray, and DVD? #shorts",
-      "url": "https://www.youtube.com/shorts/wyR5cAfiS5A",
-      "format": "news",
-      "streamer": "Ray",
-      "views": 1351,
-      "likes": 6,
-      "comments": 0,
-      "likeRatePct": 0.44,
-      "publishedAt": "2026-12-07T08:10:40Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Kai Cenat vs Tylil (1323 avg views). Top Short: \"Rakai gets deeply emotional on stream #shorts\" (1510 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (3001 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (5246 views)."
 }
