@@ -1,6 +1,120 @@
 {
-  "updatedAt": "2026-12-15T17:32:43.768Z",
+  "updatedAt": "2026-12-15T17:42:43.651Z",
   "items": [
+    {
+      "id": "wis_dm_x99uyxy_ov6z",
+      "platform": "dailymotion",
+      "title": "Transform Your Life: Conquering 5 Challenges - Inspirational Speech",
+      "speaker": "Simply Spiritual",
+      "sourceUrl": "https://www.dailymotion.com/video/x99uyxy",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/XR7bc1gsj7gbTT82L/x480",
+      "durationSec": 474,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "8m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.155Z",
+      "vibe": "all"
+    },
+    {
+      "id": "wis_dm_x72cx5d_ov6z",
+      "platform": "dailymotion",
+      "title": "Ben Miller Interview - Comedy Inspirations & Advice",
+      "speaker": "Red Carpet News TV",
+      "sourceUrl": "https://www.dailymotion.com/video/x72cx5d",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/PTl3H1cldxz_tZPxr/x480",
+      "durationSec": 102,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "102s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.155Z",
+      "vibe": "all"
+    },
+    {
+      "id": "wis_dm_x8e3oaa_ov6z",
+      "platform": "dailymotion",
+      "title": "Greatest Advice In Life",
+      "speaker": "The_Messenger",
+      "sourceUrl": "https://www.dailymotion.com/video/x8e3oaa",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/UFeko1gsjVDbw7UwD/x480",
+      "durationSec": 12,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (12s)",
+        "detail": "12s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.155Z",
+      "vibe": "all"
+    },
+    {
+      "id": "wis_dm_x4jzw19_ov6z",
+      "platform": "dailymotion",
+      "title": "THE SECRET LIFE OF PETS Movie Clip - Inspirational Speech",
+      "speaker": "Teaser Trailer",
+      "sourceUrl": "https://www.dailymotion.com/video/x4jzw19",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/GQm_j1gvZCPi0pu5W/x480",
+      "durationSec": 30,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (30s)",
+        "detail": "30s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.155Z",
+      "vibe": "all"
+    },
+    {
+      "id": "wis_yt_lqor0fq4sq_ov33",
+      "platform": "youtube",
+      "title": "Transcendence Movie CLIP - Good Evening Donald Buchanan (2014) - Cillian Murphy Sci-Fi Movie HD",
+      "speaker": "Cillian Murphy",
+      "sourceUrl": "https://www.youtube.com/watch?v=l_QOR0fq4SQ",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/l_QOR0fq4SQ/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.015Z",
+      "vibe": "all"
+    },
+    {
+      "id": "wis_yt_r72a19lbz7_ov32",
+      "platform": "youtube",
+      "title": "'Courage is the key to life itself'",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=r72a19Lbz7k",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/r72a19Lbz7k/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T17:42:42.015Z",
+      "vibe": "all"
+    },
     {
       "id": "wis_yt_fscbek8csi_4mtd",
       "platform": "youtube",
