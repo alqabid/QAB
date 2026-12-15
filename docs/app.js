@@ -118,6 +118,8 @@ const state = {
   newsStories: [],
   newsHistory: [],
   wisdomItems: [],
+  wisdomPublishedUrls: [],
+  wisdomQueuedIds: [],
   wisdomVibe: "all",
   wisdomSelectedIds: [],
   isScanningWisdom: false,
@@ -2033,6 +2035,8 @@ async function refreshAll() {
     state.newsStories = [];
     state.newsHistory = [];
     state.wisdomItems = [];
+    state.wisdomPublishedUrls = [];
+    state.wisdomQueuedIds = [];
     state.documentaries = [];
     state.runs = [];
     state.activeRuns = [];
@@ -2049,6 +2053,7 @@ async function refreshAll() {
     renderWisdomFeed();
     renderProposals();
     renderTracker();
+    renderWisdomQueueAlert();
     renderPublishedHistory();
     updateLiveClocks();
     clearTimeout(state.pollTimer);
@@ -2228,8 +2233,16 @@ async function refreshAll() {
     try {
       const parsedWis = JSON.parse(wisdomFile?.text || "{}");
       state.wisdomItems = Array.isArray(parsedWis?.items) ? parsedWis.items : [];
+      state.wisdomPublishedUrls = Array.isArray(parsedWis?.publishedUrls) ? parsedWis.publishedUrls : [];
+      const doneIds = new Set(
+        state.wisdomItems
+          .filter((x) => String(x?.status || "").toUpperCase() === "PUBLISHED" || Boolean(x?.youtubeUrl))
+          .map((x) => x.id)
+      );
+      state.wisdomQueuedIds = (state.wisdomQueuedIds || []).filter((id) => !doneIds.has(id));
     } catch {
       state.wisdomItems = [];
+      state.wisdomPublishedUrls = [];
     }
     renderWisdomFeed();
     try {
@@ -2327,6 +2340,7 @@ async function refreshAll() {
     renderNewsFeed();
     renderProposals();
     renderTracker();
+    renderWisdomQueueAlert();
     renderPublishedHistory();
     updateLiveClocks();
     scheduleNextPoll();
@@ -5974,25 +5988,120 @@ function bindDocumentaryEvents() {
   });
 }
 
-async function saveWisdomQueueToRepo(nextItems) {
+function normalizeWisdomUrlKey(rawUrl = "") {
+  const s = String(rawUrl || "").trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    if (host === "youtu.be") {
+      const id = u.pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
+      if (id) return `https://www.youtube.com/watch?v=${id.toLowerCase()}`;
+    }
+    if (host.endsWith("youtube.com")) {
+      const shortsM = u.pathname.match(/^\/shorts\/([A-Za-z0-9_-]+)/i);
+      if (shortsM) return `https://www.youtube.com/watch?v=${shortsM[1].toLowerCase()}`;
+      const v = u.searchParams.get("v");
+      if (v) return `https://www.youtube.com/watch?v=${v.toLowerCase()}`;
+    }
+    if (host.includes("pinterest.")) {
+      const pinM = u.pathname.match(/\/pin\/(\d+)/i);
+      if (pinM) return `https://www.pinterest.com/pin/${pinM[1]}`;
+    }
+    u.hash = "";
+    return `${u.protocol}//${host}${u.pathname.replace(/\/+$/, "")}${u.search}`.toLowerCase();
+  } catch {
+    return s.toLowerCase().replace(/#.*$/, "").replace(/\/+$/, "");
+  }
+}
+
+function getWisdomPublishedUrlSet() {
+  const set = new Set();
+  for (const u of state.wisdomPublishedUrls || []) {
+    const k = normalizeWisdomUrlKey(u);
+    if (k) set.add(k);
+  }
+  for (const x of state.wisdomItems || []) {
+    if (String(x?.status || "").toUpperCase() === "PUBLISHED" || Boolean(x?.youtubeUrl)) {
+      const k = normalizeWisdomUrlKey(x?.sourceUrl || "");
+      if (k) set.add(k);
+    }
+  }
+  return set;
+}
+
+function renderWisdomQueueAlert() {
+  const banner = document.getElementById("wisdomQueueAlert");
+  const textEl = document.getElementById("wisdomQueueAlertText");
+  if (!banner || !textEl) return;
+
+  const activeWisdomTracks = (state.activeTracks || []).filter(
+    (t) =>
+      t?.action === "publish-wisdom" &&
+      t?.status !== "completed" &&
+      t?.status !== "failed"
+  );
+  const matchedRunIds = new Set(activeWisdomTracks.map((t) => t.matchedRunId).filter(Boolean));
+  const extraRuns = (state.activeRuns || []).filter(
+    (r) =>
+      !matchedRunIds.has(r.id) &&
+      /wisdom/i.test(String(r.display_title || r.name || ""))
+  );
+  const totalActive = activeWisdomTracks.length + extraRuns.length;
+
+  if (totalActive === 0) {
+    banner.classList.add("hidden");
+    return;
+  }
+
+  const latestTitle =
+    activeWisdomTracks[0]?.title ||
+    extraRuns[0]?.display_title ||
+    "Wisdom video";
+  banner.classList.remove("hidden");
+  textEl.textContent = `In Queue (${totalActive} posting in background): ${latestTitle} — stay here and keep working.`;
+}
+
+async function saveWisdomQueueToRepo(nextItems, extraPublishedUrls = []) {
   const latest = await readRepoFile("_queue/wisdom.json").catch(() => ({
-    text: "{\"items\":[]}",
+    text: "{\"items\":[],\"publishedUrls\":[]}",
     sha: null,
   }));
+  let latestParsed = {};
+  try {
+    latestParsed = JSON.parse(latest.text || "{}");
+  } catch {}
+  const pubSet = new Set();
+  for (const u of [
+    ...(Array.isArray(latestParsed?.publishedUrls) ? latestParsed.publishedUrls : []),
+    ...(state.wisdomPublishedUrls || []),
+    ...(Array.isArray(extraPublishedUrls) ? extraPublishedUrls : []),
+  ]) {
+    const k = normalizeWisdomUrlKey(u);
+    if (k) pubSet.add(k);
+  }
   const cleaned = (Array.isArray(nextItems) ? nextItems : []).slice(0, 40);
+  for (const row of cleaned) {
+    if (String(row?.status || "").toUpperCase() === "PUBLISHED" || Boolean(row?.youtubeUrl)) {
+      const k = normalizeWisdomUrlKey(row?.sourceUrl || "");
+      if (k) pubSet.add(k);
+    }
+  }
+  const publishedUrls = Array.from(pubSet).slice(0, 500);
   await ghApi(`/contents/_queue/wisdom.json`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       message: `chore(studio): update wisdom queue (${cleaned.length} items) [skip ci]`,
       content: encodeBase64Utf8(
-        JSON.stringify({ updatedAt: new Date().toISOString(), items: cleaned }, null, 2)
+        JSON.stringify({ updatedAt: new Date().toISOString(), items: cleaned, publishedUrls }, null, 2)
       ),
       ...(latest.sha ? { sha: latest.sha } : {}),
       branch: CONFIG.branch,
     }),
   });
   state.wisdomItems = cleaned;
+  state.wisdomPublishedUrls = publishedUrls;
   renderWisdomFeed();
 }
 
@@ -6023,9 +6132,10 @@ function renderWisdomFeed() {
   const container = document.getElementById("wisdomFeedContainer");
   if (!container) return;
 
-  updateWisdomCompileBar();
+  renderWisdomQueueAlert();
 
   if (!state.authenticated) {
+    updateWisdomCompileBar();
     container.innerHTML = `
       <div class="empty-card">
         <div class="empty-title">Unlock Studio to scan Pinterest, Instagram, Facebook &amp; YouTube</div>
@@ -6036,7 +6146,21 @@ function renderWisdomFeed() {
     return;
   }
 
-  const allItems = Array.isArray(state.wisdomItems) ? state.wisdomItems : [];
+  const publishedSet = getWisdomPublishedUrlSet();
+  const queuedIdSet = new Set(state.wisdomQueuedIds || []);
+  const allItems = (Array.isArray(state.wisdomItems) ? state.wisdomItems : []).filter((x) => {
+    const st = String(x?.status || "").toUpperCase();
+    if (st === "PUBLISHED" || st === "QUEUED" || Boolean(x?.youtubeUrl)) return false;
+    if (queuedIdSet.has(x?.id)) return false;
+    const urlKey = normalizeWisdomUrlKey(x?.sourceUrl || "");
+    if (urlKey && publishedSet.has(urlKey)) return false;
+    return true;
+  });
+
+  const visibleIdSet = new Set(allItems.map((x) => x.id));
+  state.wisdomSelectedIds = (state.wisdomSelectedIds || []).filter((id) => visibleIdSet.has(id));
+  updateWisdomCompileBar();
+
   const filtered =
     state.wisdomVibe === "all"
       ? allItems
@@ -6045,8 +6169,8 @@ function renderWisdomFeed() {
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="empty-card">
-        <div class="empty-title">No wisdom clips in queue yet</div>
-        <p class="empty-desc">Click Scan Clips for relatable speeches &amp; life lessons across Pinterest, Dailymotion &amp; social picks, or paste a pin.it / Instagram / YouTube link above.</p>
+        <div class="empty-title">No unposted wisdom clips in queue</div>
+        <p class="empty-desc">Already-posted clips are hidden automatically. Click Scan Clips for fresh speeches &amp; life lessons, or paste a pin.it / Instagram / YouTube link above.</p>
       </div>
     `;
     return;
@@ -6147,10 +6271,14 @@ async function handleScanWisdom() {
     if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
 
     const existing = Array.isArray(state.wisdomItems) ? [...state.wisdomItems] : [];
-    const seen = new Set(existing.map((x) => String(x.sourceUrl || "").toLowerCase().replace(/\/$/, "")));
+    const seen = new Set([
+      ...existing.map((x) => normalizeWisdomUrlKey(x?.sourceUrl || "")),
+      ...getWisdomPublishedUrlSet(),
+    ]);
+    seen.delete("");
     let added = 0;
     for (const item of data.items || []) {
-      const key = String(item.sourceUrl || "").toLowerCase().replace(/\/$/, "");
+      const key = normalizeWisdomUrlKey(item?.sourceUrl || "");
       if (key && !seen.has(key)) {
         seen.add(key);
         existing.unshift(item);
@@ -6192,7 +6320,15 @@ async function handleImportWisdomUrl() {
     const data = await res.json();
     if (!res.ok || !data?.ok || !data.item) throw new Error(data?.error || `HTTP ${res.status}`);
 
-    const next = [data.item, ...(state.wisdomItems || []).filter((x) => x.sourceUrl !== data.item.sourceUrl)];
+    const itemUrlKey = normalizeWisdomUrlKey(data.item.sourceUrl || "");
+    if (itemUrlKey && getWisdomPublishedUrlSet().has(itemUrlKey)) {
+      if (inp) inp.value = "";
+      if (statusEl) statusEl.textContent = "This video has already been posted and was skipped.";
+      showToast("This video was already posted — skipped so it won't show again.", "info");
+      return;
+    }
+
+    const next = [data.item, ...(state.wisdomItems || []).filter((x) => normalizeWisdomUrlKey(x.sourceUrl) !== itemUrlKey)];
     await saveWisdomQueueToRepo(next);
     if (inp) inp.value = "";
     if (statusEl) statusEl.textContent = data.item.formatAdvice?.detail || "Clip added.";
@@ -6227,6 +6363,11 @@ async function handlePublishWisdomSingle(id, mode = "short") {
     privacy_status: privacy,
   });
   if (ok) {
+    state.wisdomQueuedIds = Array.from(new Set([...(state.wisdomQueuedIds || []), item.id]));
+    state.wisdomSelectedIds = (state.wisdomSelectedIds || []).filter((x) => x !== item.id);
+    state.wisdomItems = (state.wisdomItems || []).map((row) =>
+      row.id === item.id ? { ...row, status: "QUEUED", queuedAt: new Date().toISOString() } : row
+    );
     addActiveTrack({
       id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       action: "publish-wisdom",
@@ -6240,10 +6381,15 @@ async function handlePublishWisdomSingle(id, mode = "short") {
       youtubeUrl: "",
       completedAtMs: null,
     });
-    navigateTo("tracker");
+    renderWisdomFeed();
     renderTracker();
     updateLiveClocks();
-    showToast(`Rendering & publishing full-color wisdom ${mode === "long" ? "Long Video" : "Short"}...`, "success");
+    saveWisdomQueueToRepo(state.wisdomItems).catch(() => {});
+    showToast("Queued for posting in the background — you can keep browsing Wisdom.", "success", {
+      actionLabel: "Open Queue",
+      onAction: () => navigateTo("tracker"),
+      durationMs: 6000,
+    });
     setTimeout(refreshAll, 2500);
   }
 }
@@ -6265,6 +6411,12 @@ async function handleCompileWisdomCountdown() {
     privacy_status: privacy,
   });
   if (ok) {
+    const idSet = new Set(ids);
+    state.wisdomQueuedIds = Array.from(new Set([...(state.wisdomQueuedIds || []), ...ids]));
+    state.wisdomSelectedIds = [];
+    state.wisdomItems = (state.wisdomItems || []).map((row) =>
+      idSet.has(row.id) ? { ...row, status: "QUEUED", queuedAt: new Date().toISOString() } : row
+    );
     addActiveTrack({
       id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       action: "publish-wisdom",
@@ -6278,12 +6430,15 @@ async function handleCompileWisdomCountdown() {
       youtubeUrl: "",
       completedAtMs: null,
     });
-    state.wisdomSelectedIds = [];
     renderWisdomFeed();
-    navigateTo("tracker");
     renderTracker();
     updateLiveClocks();
-    showToast(`Rendering ${ids.length}-clip Wisdom Countdown...`, "success");
+    saveWisdomQueueToRepo(state.wisdomItems).catch(() => {});
+    showToast(`Queued ${ids.length}-clip Wisdom Countdown in the background — stay here to keep browsing.`, "success", {
+      actionLabel: "Open Queue",
+      onAction: () => navigateTo("tracker"),
+      durationMs: 6000,
+    });
     setTimeout(refreshAll, 2500);
   }
 }

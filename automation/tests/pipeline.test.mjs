@@ -153,11 +153,13 @@ import {
   WISDOM_VIBES,
   adviseWisdomFormat,
   extractPinterestMediaFromHtml,
+  normalizeWisdomUrlKey,
   scoreWisdomCandidateRelevance,
 } from "../scripts/lib/wisdom-scout.mjs";
 import {
   adviseWisdomFormat as apiAdviseWisdomFormat,
   extractPinterestMediaFromHtml as apiExtractPinterestMediaFromHtml,
+  normalizeWisdomUrlKey as apiNormalizeWisdomUrlKey,
   scoreWisdomCandidateRelevance as apiScoreWisdomCandidateRelevance,
 } from "../../docs/api/_wisdom-scout.js";
 import {
@@ -1789,4 +1791,40 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   const wisScoutSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "wisdom-scout.mjs"), "utf8");
   assert.match(wisScoutSrc, /PINTEREST_WISDOM_SEEDS/);
   assert.match(wisScoutSrc, /hlsVideoUrl/);
+
+  // Permanent posted-video deduplication + non-redirecting background publish UX
+  assert.equal(normalizeWisdomUrlKey("https://youtu.be/AbC_123?si=xyz"), "https://www.youtube.com/watch?v=abc_123");
+  assert.equal(
+    normalizeWisdomUrlKey("https://youtube.com/shorts/AbC_123/"),
+    "https://www.youtube.com/watch?v=abc_123"
+  );
+  assert.equal(
+    normalizeWisdomUrlKey("https://www.pinterest.com/pin/485403666110786504/sent/?invite_code=abc"),
+    "https://www.pinterest.com/pin/485403666110786504"
+  );
+  assert.equal(
+    normalizeWisdomUrlKey("https://youtu.be/AbC_123"),
+    apiNormalizeWisdomUrlKey("https://youtu.be/AbC_123")
+  );
+
+  const mergedWithPub = mergeWisdomDb(
+    { items: [], publishedUrls: ["https://www.pinterest.com/pin/111/"] },
+    { items: [{ id: "w_loc", status: "PUBLISHED", sourceUrl: "https://youtu.be/XYZ_987", updatedAt: "2026-12-15T12:00:00Z" }] },
+    { items: [{ id: "w_rem", status: "READY", sourceUrl: "https://www.dailymotion.com/video/x90te7k", updatedAt: "2026-12-15T12:05:00Z" }] }
+  );
+  assert.ok(mergedWithPub.publishedUrls.includes("https://www.pinterest.com/pin/111"));
+  assert.ok(mergedWithPub.publishedUrls.includes("https://www.youtube.com/watch?v=xyz_987"));
+
+  assert.match(indexHtml, /id="wisdomQueueAlert"/);
+  assert.match(indexHtml, /id="wisdomQueueAlertText"/);
+
+  const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  const singlePubStart = appJsSrc.indexOf("async function handlePublishWisdomSingle");
+  const compilePubStart = appJsSrc.indexOf("async function handleCompileWisdomCountdown");
+  const singlePubBody = appJsSrc.slice(singlePubStart, compilePubStart);
+  const compilePubBody = appJsSrc.slice(compilePubStart, appJsSrc.indexOf("async function handleCloudScoutWisdom"));
+  assert.equal(/\bnavigateTo\("tracker"\)\s*;/.test(singlePubBody), false, "Single Wisdom publish must keep user in Wisdom");
+  assert.equal(/\bnavigateTo\("tracker"\)\s*;/.test(compilePubBody), false, "Countdown publish must keep user in Wisdom");
+  assert.match(appJsSrc, /renderWisdomQueueAlert/);
+  assert.match(appJsSrc, /getWisdomPublishedUrlSet/);
 });

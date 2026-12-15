@@ -15,7 +15,13 @@ import {
 } from "./lib/env.mjs";
 import { generateFreeLlmJson, withTimeout } from "./lib/free-llm.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
-import { discoverWisdomVideos, inspectWisdomUrl, resolvePinterestPinVideo } from "./lib/wisdom-scout.mjs";
+import {
+  discoverWisdomVideos,
+  inspectWisdomUrl,
+  normalizeWisdomUrlKey,
+  resolvePinterestPinVideo,
+} from "./lib/wisdom-scout.mjs";
+export { normalizeWisdomUrlKey };
 import { buildDocumentaryCaptionPages } from "./documentary.mjs";
 import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
@@ -31,20 +37,46 @@ export function loadWisdomDb(filePath = PATHS.wisdomJson) {
   try {
     if (fs.existsSync(filePath)) {
       const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      const items = Array.isArray(parsed?.items) ? parsed.items : [];
+      const pubSet = new Set();
+      for (const u of Array.isArray(parsed?.publishedUrls) ? parsed.publishedUrls : []) {
+        const k = normalizeWisdomUrlKey(u);
+        if (k) pubSet.add(k);
+      }
+      for (const row of items) {
+        if (String(row?.status || "").toUpperCase() === "PUBLISHED" || Boolean(row?.youtubeUrl)) {
+          const k = normalizeWisdomUrlKey(row?.sourceUrl || "");
+          if (k) pubSet.add(k);
+        }
+      }
       return {
         updatedAt: String(parsed?.updatedAt || ""),
-        items: Array.isArray(parsed?.items) ? parsed.items : [],
+        items,
+        publishedUrls: Array.from(pubSet).slice(0, 500),
       };
     }
   } catch {}
-  return { updatedAt: "", items: [] };
+  return { updatedAt: "", items: [], publishedUrls: [] };
 }
 
 export function saveWisdomDb(db, filePath = PATHS.wisdomJson) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const items = (Array.isArray(db?.items) ? db.items : []).slice(0, 40);
+  const pubSet = new Set();
+  for (const u of Array.isArray(db?.publishedUrls) ? db.publishedUrls : []) {
+    const k = normalizeWisdomUrlKey(u);
+    if (k) pubSet.add(k);
+  }
+  for (const row of items) {
+    if (String(row?.status || "").toUpperCase() === "PUBLISHED" || Boolean(row?.youtubeUrl)) {
+      const k = normalizeWisdomUrlKey(row?.sourceUrl || "");
+      if (k) pubSet.add(k);
+    }
+  }
   const payload = {
     updatedAt: new Date().toISOString(),
-    items: (Array.isArray(db?.items) ? db.items : []).slice(0, 40),
+    items,
+    publishedUrls: Array.from(pubSet).slice(0, 500),
   };
   fs.writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
   return payload;
@@ -416,10 +448,14 @@ Transcript Excerpt: ${cleanTranscript.slice(0, 1200) || "(no speech detected; ke
 export async function scoutWisdomQueue({ vibe = "all", query = "", limit = 10 } = {}) {
   const found = await discoverWisdomVideos({ vibe, query, limit });
   const db = loadWisdomDb();
-  const seen = new Set(db.items.map((x) => String(x.sourceUrl || "").toLowerCase().replace(/\/$/, "")));
+  const seen = new Set([
+    ...db.items.map((x) => normalizeWisdomUrlKey(x?.sourceUrl || "")),
+    ...(db.publishedUrls || []).map((u) => normalizeWisdomUrlKey(u)),
+  ]);
+  seen.delete("");
   let added = 0;
   for (const item of found.items || []) {
-    const key = String(item.sourceUrl || "").toLowerCase().replace(/\/$/, "");
+    const key = normalizeWisdomUrlKey(item?.sourceUrl || "");
     if (key && !seen.has(key)) {
       seen.add(key);
       db.items.unshift(item);
@@ -690,11 +726,12 @@ export async function produceWisdomVideo(opts = {}) {
   let combinedTranscript = "";
   let leadFaceRel = "";
   let leadCutoutRel = "";
-  const triedUrls = new Set();
+  const originalSourceUrls = pickedItems.map((x) => x?.sourceUrl).filter(Boolean);
+  const triedUrls = new Set((db.publishedUrls || []).map((u) => normalizeWisdomUrlKey(u)).filter(Boolean));
 
   for (let i = 0; i < pickedItems.length; i++) {
     const item = pickedItems[i];
-    if (item.sourceUrl) triedUrls.add(item.sourceUrl);
+    if (item.sourceUrl) triedUrls.add(normalizeWisdomUrlKey(item.sourceUrl));
     let prepared = null;
 
     try {
@@ -718,10 +755,12 @@ export async function produceWisdomVideo(opts = {}) {
         limit: 8,
       }).catch(() => ({ items: [] }));
       const fbCand = (fbSearch.items || []).find(
-        (c) => (c.platform === "pinterest" || c.platform === "dailymotion") && !triedUrls.has(c.sourceUrl)
+        (c) =>
+          (c.platform === "pinterest" || c.platform === "dailymotion") &&
+          !triedUrls.has(normalizeWisdomUrlKey(c.sourceUrl))
       );
       if (!fbCand) throw dlErr;
-      triedUrls.add(fbCand.sourceUrl);
+      triedUrls.add(normalizeWisdomUrlKey(fbCand.sourceUrl));
       prepared = await prepareWisdomSegmentMedia({
         cand: { ...fbCand },
         segIndex: i,
@@ -744,12 +783,16 @@ export async function produceWisdomVideo(opts = {}) {
         limit: 8,
       }).catch(() => ({ items: [] }));
       const backups = (deeperSearch.items || [])
-        .filter((c) => (c.platform === "pinterest" || c.platform === "dailymotion") && !triedUrls.has(c.sourceUrl))
+        .filter(
+          (c) =>
+            (c.platform === "pinterest" || c.platform === "dailymotion") &&
+            !triedUrls.has(normalizeWisdomUrlKey(c.sourceUrl))
+        )
         .slice(0, 2);
 
       for (let b = 0; b < backups.length; b++) {
         const bk = backups[b];
-        triedUrls.add(bk.sourceUrl);
+        triedUrls.add(normalizeWisdomUrlKey(bk.sourceUrl));
         try {
           const alt = await prepareWisdomSegmentMedia({
             cand: { ...bk },
@@ -957,6 +1000,7 @@ export async function produceWisdomVideo(opts = {}) {
   // Update _queue/wisdom.json & append calendar only when uploadShortToYouTube did not already write it
   const latestDb = loadWisdomDb();
   const idSet = new Set(pickedItems.map((x) => x.id));
+  const pubSet = new Set(latestDb.publishedUrls || []);
   for (const row of latestDb.items) {
     if (idSet.has(row.id)) {
       row.status = youtubeUrl ? "PUBLISHED" : "RENDERED";
@@ -965,6 +1009,13 @@ export async function produceWisdomVideo(opts = {}) {
       row.publishedAt = new Date().toISOString();
     }
   }
+  if (youtubeUrl) {
+    for (const u of [...originalSourceUrls, ...pickedItems.map((x) => x?.sourceUrl)]) {
+      const k = normalizeWisdomUrlKey(u);
+      if (k) pubSet.add(k);
+    }
+  }
+  latestDb.publishedUrls = Array.from(pubSet).slice(0, 500);
   saveWisdomDb(latestDb);
 
   if (!youtubeUrl) {

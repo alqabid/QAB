@@ -61,6 +61,36 @@ const DEEP_WISDOM_RE =
   /\b(speech|lessons?|advice|story|stories|graduation|interview|mindset|discipline|failure|fail|purpose|truth|wisdom|regret|perspective|overcom(?:e|ing)|patience|respect|struggle|inspire|inspirational|life|meaning|change)\b/gi;
 
 /**
+ * Canonical URL key for permanent posted-video deduplication across Wisdom Studio & CI.
+ */
+export function normalizeWisdomUrlKey(rawUrl = "") {
+  const s = String(rawUrl || "").trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    if (host === "youtu.be") {
+      const id = u.pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
+      if (id) return `https://www.youtube.com/watch?v=${id.toLowerCase()}`;
+    }
+    if (host.endsWith("youtube.com")) {
+      const shortsM = u.pathname.match(/^\/shorts\/([A-Za-z0-9_-]+)/i);
+      if (shortsM) return `https://www.youtube.com/watch?v=${shortsM[1].toLowerCase()}`;
+      const v = u.searchParams.get("v");
+      if (v) return `https://www.youtube.com/watch?v=${v.toLowerCase()}`;
+    }
+    if (host.includes("pinterest.")) {
+      const pinM = u.pathname.match(/\/pin\/(\d+)/i);
+      if (pinM) return `https://www.pinterest.com/pin/${pinM[1]}`;
+    }
+    u.hash = "";
+    return `${u.protocol}//${host}${u.pathname.replace(/\/+$/, "")}${u.search}`.toLowerCase();
+  } catch {
+    return s.toLowerCase().replace(/#.*$/, "").replace(/\/+$/, "");
+  }
+}
+
+/**
  * Scores wisdom candidates so deep speeches, relatable life lessons, and meaningful
  * stories rank above shallow clips or meme titles.
  */

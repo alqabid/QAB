@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { WORKSPACE_ROOT } from "./lib/env.mjs";
+import { normalizeWisdomUrlKey } from "./lib/wisdom-scout.mjs";
 import { stripGitConflictMarkers } from "./lib/engine-status.mjs";
 import { mergeCheckpointsDb } from "./lib/checkpoint.mjs";
 
@@ -371,7 +372,30 @@ export function mergeDocumentaries(baseDb = {}, localDb = {}, remoteDb = {}) {
 }
 
 export function mergeWisdomDb(baseObj = {}, localObj = {}, remoteObj = {}) {
-  return mergeDocumentaries(baseObj, localObj, remoteObj);
+  const merged = mergeDocumentaries(baseObj, localObj, remoteObj);
+  const pubSet = new Set();
+  for (const obj of [baseObj, localObj, remoteObj]) {
+    for (const u of Array.isArray(obj?.publishedUrls) ? obj.publishedUrls : []) {
+      const k = normalizeWisdomUrlKey(u);
+      if (k) pubSet.add(k);
+    }
+    for (const item of Array.isArray(obj?.items) ? obj.items : []) {
+      if (String(item?.status || "").toUpperCase() === "PUBLISHED" || Boolean(item?.youtubeUrl)) {
+        const k = normalizeWisdomUrlKey(item?.sourceUrl || "");
+        if (k) pubSet.add(k);
+      }
+    }
+  }
+  for (const item of merged.items || []) {
+    const k = normalizeWisdomUrlKey(item?.sourceUrl || "");
+    if (k && pubSet.has(k) && String(item?.status || "").toUpperCase() !== "PUBLISHED") {
+      item.status = "PUBLISHED";
+    }
+  }
+  return {
+    ...merged,
+    publishedUrls: Array.from(pubSet).slice(0, 500),
+  };
 }
 
 export function mergeEngineStatus(localObj = null, remoteObj = null) {
