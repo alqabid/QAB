@@ -1,6 +1,6 @@
 {
   "state": "healthy",
-  "action": "scout-wisdom",
+  "action": "publish-wisdom",
   "proposalId": "prop_mxmfzo2z_f2db",
   "runNumber": 257,
   "runId": 49599149491,
@@ -13,5 +13,5 @@
   "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:42:42.156Z"
+  "updatedAt": "2026-12-15T17:48:02.593Z"
 }
