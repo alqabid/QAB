@@ -1,6 +1,146 @@
 {
-  "updatedAt": "2026-12-15T22:26:43.504Z",
+  "updatedAt": "2026-12-15T22:26:53.558Z",
   "items": [
+    {
+      "id": "wis_yt_dlmaiyd7j4_ub7y",
+      "platform": "youtube",
+      "title": "Write Your Vision",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=DlMAIYd7-J4",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/DlMAIYd7-J4/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.366Z",
+      "vibe": "celebrities",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_yt_osymna3cbj_ub7y",
+      "platform": "youtube",
+      "title": "JUMP-STEVE HARVEY MOTIVATIONAL 2016",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=osyMna3cbjM",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/osyMna3cbjM/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.366Z",
+      "vibe": "celebrities",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_yt_8updyzea1w_ub7y",
+      "platform": "youtube",
+      "title": "Steve Harvey",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=8uPDyzeA1_w",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/8uPDyzeA1_w/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.366Z",
+      "vibe": "celebrities",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_dm_x4oigrg_ub6n",
+      "platform": "dailymotion",
+      "title": "Lucy - Interview Morgan Freeman VO",
+      "speaker": "PremiereFR",
+      "sourceUrl": "https://www.dailymotion.com/video/x4oigrg",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/GtirS1gvb2LJmE9Ww/x480",
+      "durationSec": 73,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "73s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.319Z",
+      "vibe": "celebrities",
+      "wisdomScore": 78
+    },
+    {
+      "id": "wis_dm_x22hj5c_ub6n",
+      "platform": "dailymotion",
+      "title": "Transcendance - Interview Morgan Freeman VO",
+      "speaker": "PremiereFR",
+      "sourceUrl": "https://www.dailymotion.com/video/x22hj5c",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/7TGKm1g66XHPH54oJ/x480",
+      "durationSec": 159,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 3m Long",
+        "detail": "159s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.319Z",
+      "vibe": "celebrities",
+      "wisdomScore": 78
+    },
+    {
+      "id": "wis_dm_xqsd2e_ub6n",
+      "platform": "dailymotion",
+      "title": "Dreamcatcher - MORGAN FREEMAN INTERVIEW",
+      "speaker": "MyMovies_International",
+      "sourceUrl": "https://www.dailymotion.com/video/xqsd2e",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/2heic1gssv-Z7Pnml/x480",
+      "durationSec": 157,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 3m Long",
+        "detail": "157s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.319Z",
+      "vibe": "celebrities",
+      "wisdomScore": 78
+    },
+    {
+      "id": "wis_dm_x2pqmah_ub6m",
+      "platform": "dailymotion",
+      "title": "Morgan Freeman interview on race",
+      "speaker": "Tuan Amaral",
+      "sourceUrl": "https://www.dailymotion.com/video/x2pqmah",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/9oFHP1gtITmUa0Xi_/x480",
+      "durationSec": 345,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 6m Long",
+        "detail": "345s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (6m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:52.318Z",
+      "vibe": "celebrities",
+      "wisdomScore": 78
+    },
     {
       "id": "wis_dm_x8rfj9z_trwi",
       "platform": "dailymotion",
@@ -682,149 +822,6 @@
       },
       "status": "READY",
       "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x4jzw19_ov6z",
-      "platform": "dailymotion",
-      "title": "THE SECRET LIFE OF PETS Movie Clip - Inspirational Speech",
-      "speaker": "Teaser Trailer",
-      "sourceUrl": "https://www.dailymotion.com/video/x4jzw19",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/GQm_j1gvZCPi0pu5W/x480",
-      "durationSec": 30,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Fits Short (30s)",
-        "detail": "30s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all",
-      "youtubeUrl": "https://www.youtube.com/shorts/JV9KzXJqkkU",
-      "renderedTitle": "7 Small Habits That Transform Your Life In Six Months",
-      "publishedAt": "2026-12-15T18:33:44.163Z"
-    },
-    {
-      "id": "wis_yt_lqor0fq4sq_ov33",
-      "platform": "youtube",
-      "title": "Transcendence Movie CLIP - Good Evening Donald Buchanan (2014) - Cillian Murphy Sci-Fi Movie HD",
-      "speaker": "Cillian Murphy",
-      "sourceUrl": "https://www.youtube.com/watch?v=l_QOR0fq4SQ",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/l_QOR0fq4SQ/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T17:42:42.015Z",
-      "vibe": "all",
-      "queuedAt": "2026-12-15T18:57:59.376Z",
-      "youtubeUrl": "https://www.youtube.com/shorts/k9Nxx805tg8",
-      "renderedTitle": "Cillian Murphy: Stop Falling Back, Start Falling Forward",
-      "publishedAt": "2026-12-15T19:04:15.521Z"
-    },
-    {
-      "id": "wis_yt_r72a19lbz7_ov32",
-      "platform": "youtube",
-      "title": "'Courage is the key to life itself'",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=r72a19Lbz7k",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/r72a19Lbz7k/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T17:42:42.015Z",
-      "vibe": "all",
-      "youtubeUrl": "https://www.youtube.com/shorts/t-uXL5-1DOY",
-      "renderedTitle": "'Courage is the key to life itself'",
-      "publishedAt": "2026-12-15T17:54:13.201Z"
-    },
-    {
-      "id": "wis_yt_fscbek8csi_4mtd",
-      "platform": "youtube",
-      "title": "10 Stoic Lessons That Will Make You Mentally Unbreakable",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=-fsCBek8CsI",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/-fsCBek8CsI/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:26:58.177Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_yt_lw508pbeih_4mtd",
-      "platform": "youtube",
-      "title": "Stoic Rules to Conquer the Day",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=lW508pBeih8",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/lW508pBeih8/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:26:58.177Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_yt_vczk1x39iq_4mtd",
-      "platform": "youtube",
-      "title": "BE UNSHAKEABLE - The Ultimate Stoic Quote Collection (Powerful Narration)",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=VCzK1x39iQM",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/VCzK1x39iQM/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:26:58.177Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x3y0kcw_4mm2",
-      "platform": "dailymotion",
-      "title": "Funny Tyler, The Creator Full Interview (2014 Exclusive HD)",
-      "speaker": "Godmonic",
-      "sourceUrl": "https://www.dailymotion.com/video/x3y0kcw",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/EDxKG1gx0E3LisZdA/x480",
-      "durationSec": 217,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 4m Long",
-        "detail": "217s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (4m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:26:57.914Z",
       "vibe": "all"
     }
   ],
