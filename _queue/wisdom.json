@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:32:09.817Z",
+  "updatedAt": "2026-12-15T22:32:54.423Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -237,11 +237,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:26:52.366Z",
       "vibe": "celebrities",
       "wisdomScore": 45,
-      "queuedAt": "2026-12-15T22:27:08.172Z"
+      "queuedAt": "2026-12-15T22:27:08.172Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/UwPBGuC2X68",
+      "renderedTitle": "The Only Guarantee of Quitting: Why You Must Not Give Up",
+      "publishedAt": "2026-12-15T22:32:50.406Z"
     },
     {
       "id": "wis_yt_osymna3cbj_ub7y",
@@ -858,6 +861,8 @@
     "https://dailymotion.com/video/x8m88q6",
     "https://www.youtube.com/watch?v=4nqrj24uavg",
     "https://www.youtube.com/watch?v=l_qor0fq4sq",
+    "https://www.youtube.com/watch?v=dlmaiyd7-j4",
+    "https://dailymotion.com/video/x8w870m",
     "https://www.youtube.com/watch?v=5xbaddvciko",
     "https://www.pinterest.com/pin/753438212697804310"
   ]
