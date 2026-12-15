@@ -1,16 +1,18 @@
 {
-  "updatedAt": "2026-12-15T16:29:31.003Z",
+  "updatedAt": "2026-12-15T16:30:59.180Z",
   "jobs": {
     "doc_mxopyif2_0a44": {
       "jobId": "doc_mxopyif2_0a44",
       "action": "render-documentary",
-      "title": "",
-      "status": "IN_PROGRESS",
+      "title": "Mark Zuckerberg and Meta Empire",
+      "status": "COMPLETED",
       "completedStages": [
         "research",
         "thumbnail",
         "media",
-        "voiceover"
+        "voiceover",
+        "render",
+        "upload"
       ],
       "pausedStage": "",
       "pauseReason": "",
@@ -7277,10 +7279,15 @@
           "cursorFrames": 10467,
           "musicSrc": "audio/music/doc-noir-piano.mp3",
           "heroImageSrc": "doc-assets/doc_mxopyif2_0a44/still-1.png"
+        },
+        "render": {
+          "durationSec": 359
         }
       },
       "createdAt": "2026-12-15T15:42:09.849Z",
-      "updatedAt": "2026-12-15T15:53:06.842Z"
+      "updatedAt": "2026-12-15T16:30:54.106Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tZjQTMuPYoM",
+      "completedAt": "2026-12-15T16:30:54.104Z"
     }
   }
 }

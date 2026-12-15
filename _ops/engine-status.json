@@ -1,7 +1,7 @@
 {
   "state": "healthy",
-  "action": "publish-news",
-  "proposalId": "",
+  "action": "render-documentary",
+  "proposalId": "doc_mxopyif2_0a44",
   "runNumber": 243,
   "runId": 49461633111,
   "attempt": 0,
@@ -13,5 +13,5 @@
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T16:20:42.599Z"
+  "updatedAt": "2026-12-15T16:30:54.119Z"
 }
