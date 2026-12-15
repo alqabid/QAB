@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:33:15.310Z",
+  "updatedAt": "2026-12-15T18:33:46.413Z",
   "items": [
     {
       "id": "wis_yt_5xbaddvcik_bipt",
@@ -367,9 +367,12 @@
         "badge": "Fits Short (30s)",
         "detail": "30s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "https://www.youtube.com/shorts/JV9KzXJqkkU",
+      "renderedTitle": "7 Small Habits That Transform Your Life In Six Months",
+      "publishedAt": "2026-12-15T18:33:44.163Z"
     },
     {
       "id": "wis_yt_lqor0fq4sq_ov33",
