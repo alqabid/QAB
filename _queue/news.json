@@ -1,6 +1,386 @@
 {
-  "updatedAt": "2026-12-15T10:46:46.764Z",
+  "updatedAt": "2026-12-15T11:02:52.253Z",
   "stories": [
+    {
+      "id": "wn_e619bc5311",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "“Obinna, Blink Twice If You’re In Trouble” - Doris Ogala Sends Message Amid Pastor Bolaji Controversy",
+      "hookHeadline": "DORIS OGALA WARNS OBINNA AMID PASTOR BOLAJI ROW",
+      "viralTitle": "Doris Ogala Warns Obinna: Blink Twice If In Trouble #shorts",
+      "summary": "Doris Ogala has sent a public message telling Obinna to blink twice if he is in trouble amid the ongoing Pastor Bolaji controversy.",
+      "sourceName": "Gistlover",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdExMZGZwRXJjZzNMVHhrYV9JTWhmdEljdHExOThVSnE3NDBGM3FmbldEVUV5TnE4dFNLZldqZklOUHJKeHUydFk4UkVKY2FKNUVlbjRFR05uNXY1S1RsQUNocU43Z0lDcTVoRHVwd2ZtZ0NVNlRlc1FOZmxNcE1SanNoU0N2XzNsR1ZNeGtnY2ZzNlk4bWNTbDJBVUdHQTl1bXZmVGVnMXZZMGdjU2d3NGlJdmR5YU5Md1V4T05ndw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 10:51:43 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Pastor Bolaji",
+      "createdAt": "2026-12-15T10:55:41.149Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Blink_Twice_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Blink Twice If",
+          "canonicalTitle": "Blink Twice",
+          "role": "2024 film by Zoë Kravitz",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Blink_Twice_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DorisOgala",
+        "#PastorBolaji",
+        "#Obinna",
+        "#Gistlover",
+        "#NaijaGist",
+        "#CelebrityNews",
+        "#TrendingNews",
+        "#WorldNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Blink Twice If",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BlinkTwiceIf",
+        "Obinna",
+        "BlinkTwice",
+        "Trouble",
+        "DorisOgala",
+        "PastorBolaji",
+        "Gistlover"
+      ],
+      "youtubeDescription": "“Obinna, Blink Twice If You’re In Trouble” - Doris Ogala Sends Message Amid Pastor Bolaji Controversy\nDoris Ogala has sent a public message telling Obinna to blink twice if he is in trouble amid the ongoing Pastor Bolaji controversy.\nReported via Gistlover.\nFollow @qabid1 for fast daily world news.\n#DorisOgala #PastorBolaji #Obinna #Gistlover #NaijaGist #CelebrityNews #TrendingNews #WorldNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Doris Ogala Pastor Bolaji controversy",
+        "Doris Ogala Obinna blink twice",
+        "Obinna Pastor Bolaji controversy statement",
+        "Blink Twice If interview speech news",
+        "Obinna Blink Twice You Trouble news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Doris Ogala has issued a direct message to Obinna amid the Pastor Bolaji controversy.",
+          "layout": "full",
+          "videoQuery": "Doris Ogala Pastor Bolaji controversy",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Blink Twice If",
+              "role": "2024 film by Zoë Kravitz",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Blink_Twice_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "A high-impact news broadcast graphic showing Doris Ogala alongside headline text about the Pastor Bolaji controversy.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "She publicly urged Obinna to blink twice if he is facing serious trouble.",
+          "layout": "full",
+          "videoQuery": "Doris Ogala Obinna blink twice",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Blink Twice If",
+              "role": "2024 film by Zoë Kravitz",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Blink_Twice_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up dramatic screen capture of the social media message from Doris Ogala with bold quote overlay: Blink Twice If You're In Trouble.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The high-profile comment links Obinna directly to the ongoing Pastor Bolaji controversy.",
+          "layout": "full",
+          "videoQuery": "Obinna Pastor Bolaji controversy statement",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Blink Twice If",
+              "role": "2024 film by Zoë Kravitz",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Blink_Twice_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen tabloid news graphic featuring Obinna and Pastor Bolaji with bold headline banners across the lower third.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_afb1b32525",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"",
+      "hookHeadline": "DUNESDAY BOX OFFICE SPLIT",
+      "viralTitle": "Will Dunesday Movies Match Barbenheimer at the Box Office? #shorts",
+      "summary": "Upcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.",
+      "sourceName": "Showbiz411",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNekZvWGVPd2g3LXFJeXhkeHpCUEdEWEQ4dEozSkZGNmNlV1ZMY1VramNoWTRCSDNtR1ZSbW5GT2NSWmY4RUVuZ0g3YjdrRENJZF84bWZSdUdEd1BhSkgtUTc0VVR4bXplR2g3R2syX1NsOWdIa21jdkY1S1Y3RlVaU29rdmh5OVJiOFlIZDlEbGJkb0hmNjZZS1pYX1hES081TnVaSkJJUUg1YXpSV2tCSGdUXzNPeGs1b0hYVElORDk1alBWT2tXS3JpQ25RWHh3eV9hQlRVQ0pLR3Y0Rk5PVm1zZ2p3ak5sUVp2U29Ja2k0VmJvMlJMVjVwLW9YRkluT0E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 07:31:02 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AvengersDoomsday",
+      "createdAt": "2026-12-15T11:00:07.193Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Movies May Have",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Record Box Office",
+          "canonicalTitle": "List of box office records set by Avatar",
+          "role": "",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Very Divided",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#AvengersDoomsday",
+        "#Dunesday",
+        "#Barbenheimer",
+        "#BoxOffice",
+        "#Marvel",
+        "#CinemaNews",
+        "#MovieNews",
+        "#EntertainmentNews",
+        "#FilmDiscussion",
+        "#HollywoodNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Movies May Have",
+        "Record Box Office",
+        "Very Divided",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MoviesMayHave",
+        "RecordBoxOffice",
+        "VeryDivided",
+        "Dunesday",
+        "AvengersDoomsday",
+        "Barbenheimer"
+      ],
+      "youtubeDescription": "\"Dunesday\" Movies May Have Record Box Office, But Critically They Won't Be \"Barbenheimer\": Social Media Is Very Divided for \"Avengers: \"Doomsday\"\nUpcoming Dunesday releases may break box office records, but social media remains divided over Avengers: Doomsday matching Barbenheimer's critical acclaim.\nReported via Showbiz411.\nFollow @qabid1 for fast daily world news.\n#AvengersDoomsday #Dunesday #Barbenheimer #BoxOffice #Marvel #CinemaNews #MovieNews #EntertainmentNews #FilmDiscussion #HollywoodNews #shorts #viral",
+      "videoQueries": [
+        "Avengers Doomsday movie teaser announcement",
+        "Barbenheimer cinematic release red carpet",
+        "Avengers Doomsday fan reaction discussion",
+        "Hollywood movie theater box office",
+        "Movies May Have interview speech news",
+        "Dunesday Movies May Have Record news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Upcoming Dunesday theatrical releases are projected to deliver massive record box office totals globally.",
+          "layout": "full",
+          "videoQuery": "Avengers Doomsday movie teaser announcement",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Movies May Have",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg/1280px-The_Movies_have_Moved_On%2C_Jefferson_Machamer%2C_The_New_York_Tribune%2C_1921-05-01%2C_p_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced tabloid television graphic showing massive box office figures against Avengers and Dunesday cinematic promotional art.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Critics warn these major blockbusters will fail to capture the critical success of Barbenheimer.",
+          "layout": "full",
+          "videoQuery": "Barbenheimer cinematic release red carpet",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Record Box Office",
+              "role": "",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/James_Cameron_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split-screen comparison showing Barbenheimer promotional footage next to upcoming franchise title graphics with critical review badges.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Social media users remain fiercely divided online over critical expectations for Avengers Doomsday.",
+          "layout": "full",
+          "videoQuery": "Avengers Doomsday fan reaction discussion",
+          "speakerName": "Entertainment Reporter",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Very Divided",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/-_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg/1280px--_2848_%E2%80%93_Olethreutes_bipartitana_%E2%80%93_Divided_Olethreutes_Moth_%28very_tentative%29_%2848128280492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Rapid montage of buzzing social media feed reactions and divided audience commentary surrounding the Avengers Doomsday announcement.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1f7ac611fd",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "How well do the Kalogeras Sisters REALLY know each other? 👀",
+      "hookHeadline": "KALOGERAS SISTERS TESTED BY COMPLEX",
+      "viralTitle": "How Well Do the Kalogeras Sisters Really Know Each Other? #shorts",
+      "summary": "Complex puts the Kalogeras Sisters to the test to see how well they truly know each other.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
+      "videoRefUrl": "https://www.youtube.com/watch?v=bV1ZA4VZKgE",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-14T21:00:25+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-15T11:02:49.206Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/bV1ZA4VZKgE/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#kalogerassisters",
+        "#complex",
+        "#viral",
+        "#genzculture",
+        "#sisterchallenge",
+        "#creators",
+        "#interview",
+        "#trending",
+        "#shorts",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KalogerasSisters",
+        "fyp",
+        "news",
+        "kalogerassisters",
+        "complex",
+        "genzculture",
+        "sisterchallenge",
+        "creators"
+      ],
+      "youtubeDescription": "How well do the Kalogeras Sisters REALLY know each other? 👀\nComplex puts the Kalogeras Sisters to the test to see how well they truly know each other.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#kalogerassisters #complex #viral #genzculture #sisterchallenge #creators #interview #trending #shorts #hiphopnews #rapnews #genznews",
+      "videoQueries": [
+        "Kalogeras Sisters Complex interview test",
+        "Kalogeras Sisters viral video interview",
+        "Complex YouTube Kalogeras Sisters video",
+        "Kalogeras Sisters viral video clip",
+        "Complex YouTube creator interview",
+        "How well the Kalogeras Sisters news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Complex just put the Kalogeras Sisters to the test to see how well they actually know each other.",
+          "layout": "full",
+          "videoQuery": "Kalogeras Sisters Complex interview test",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Close-up of the Kalogeras Sisters reacting and laughing during a sit-down studio interview with Complex branding.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The viral sibling creators sat down with Complex to settle the debate over their sisterly bond.",
+          "layout": "full",
+          "videoQuery": "Kalogeras Sisters viral video interview",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Split-screen showcasing the Kalogeras Sisters writing down answers during a trivia game against each other.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans can now watch the full challenge roll out across Complex's official YouTube channel.",
+          "layout": "full",
+          "videoQuery": "Complex YouTube Kalogeras Sisters video",
+          "speakerName": "Culture Host",
+          "speakerRole": "Desk Reporter",
+          "subjects": [],
+          "visualPrompt": "Dynamic cut of the Kalogeras Sisters on the Complex studio set wrapping up the video.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_c90f7bb455",
       "category": "world",
@@ -146,138 +526,6 @@
       "updatedAt": "2026-12-15T10:36:08.908Z"
     },
     {
-      "id": "wn_13f327c2f2",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Weasel announces Kenya concert dates in honour of late brother Jose Chameleone",
-      "hookHeadline": "WEASEL ANNOUNCES KENYA CONCERTS FOR LATE BROTHER JOSE CHAMEL",
-      "viralTitle": "Weasel Announces Kenya Concerts To Honor Late Brother Jose Chameleone #shorts",
-      "summary": "Musician Weasel has announced concert dates in Kenya in honour of his late brother, Ugandan musician Jose Chameleone.",
-      "sourceName": "K24 Digital",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTlI5aU94SWg2bnVvZ2dGWjU3cmhMUDYwWEFBMEpvd0hQeHd6Y2Y4LUMxNkRVd0JfSnVkX1ZQTEQ1LWVHZkN3SWhlNTdXMnMySV93LUJRUlJ3VTZiYk95VGZJbnRlSWp2ZWlfYi0xUDUtaHZmbzVyRVRneWQ4em5RNVA5b05kOUp0bWdic2RLU1RfVnpDQjNWTlRZTzI4NmJObWtLa2lvUmFjSVFYWEs5Q09CUlNPaDFtd2c?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 03:41:01 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-15T04:40:30.144Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Jose Chameleone",
-          "canonicalTitle": "Jose Chameleone",
-          "role": "Ugandan musician (1979–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Weasel",
-        "#JoseChameleone",
-        "#KenyaConcert",
-        "#UgandanMusic",
-        "#K24Digital",
-        "#EntertainmentNews",
-        "#MusicNews",
-        "#EastAfricaMusic",
-        "#ChameleoneTribute",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Jose Chameleone",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "JoseChameleone",
-        "Weasel",
-        "Kenya",
-        "fyp",
-        "KenyaConcert",
-        "UgandanMusic",
-        "K24Digital",
-        "EntertainmentNews"
-      ],
-      "youtubeDescription": "Weasel announces Kenya concert dates in honour of late brother Jose Chameleone\nMusician Weasel has announced concert dates in Kenya in honour of his late brother, Ugandan musician Jose Chameleone.\nReported via K24 Digital.\nFollow @qabid1 for fast daily world news.\n#Weasel #JoseChameleone #KenyaConcert #UgandanMusic #K24Digital #EntertainmentNews #MusicNews #EastAfricaMusic #ChameleoneTribute #shorts #viral #trending",
-      "videoQueries": [
-        "Weasel musician announcing Kenya concert",
-        "Weasel Jose Chameleone stage performance",
-        "Jose Chameleone Ugandan musician live performance",
-        "Weasel Kenya concert announcement",
-        "Jose Chameleone music tribute",
-        "Weasel Ugandan artist performance"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Ugandan artist Weasel has officially announced upcoming concert dates in Kenya.",
-          "layout": "full",
-          "videoQuery": "Weasel musician announcing Kenya concert",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Presenter",
-          "subjects": [
-            {
-              "name": "Jose Chameleone",
-              "role": "Ugandan musician (1979–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High energy shot of Ugandan artist Weasel performing live on stage",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The upcoming performances are staged in honour of his late brother, Jose Chameleone.",
-          "layout": "full",
-          "videoQuery": "Weasel Jose Chameleone stage performance",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Presenter",
-          "subjects": [
-            {
-              "name": "Jose Chameleone",
-              "role": "Ugandan musician (1979–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen featuring musician Weasel and late brother Jose Chameleone",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The late Jose Chameleone was a renowned Ugandan musician born in 1979 who passed in 2026.",
-          "layout": "full",
-          "videoQuery": "Jose Chameleone Ugandan musician live performance",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "News Presenter",
-          "subjects": [
-            {
-              "name": "Jose Chameleone",
-              "role": "Ugandan musician (1979–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Archival footage of legendary Ugandan musician Jose Chameleone performing",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_96482a4c4c",
       "category": "genz",
       "region": "global",
@@ -412,377 +660,6 @@
       "updatedAt": "2026-12-15T10:36:29.680Z"
     },
     {
-      "id": "wn_7426bfe3f5",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37",
-      "hookHeadline": "JOSH ALLEN LEADS BILLS COMEBACK BEAT PACKERS 40-37",
-      "viralTitle": "Josh Allen Leads Bills to Comeback Victory Over Packers #shorts",
-      "summary": "Josh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.",
-      "sourceName": "Howl.Link",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9JNXgxdTFjeTdwT2ZjYzFyZUhIZWxBd0IwSi1wMFQxOTAtUzNhY2I3Q1Bib0NOcHBycWlF?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 06:05:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Josh Allen",
-      "createdAt": "2026-12-14T06:12:39.228Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Josh Allen",
-          "canonicalTitle": "Josh Allen",
-          "role": "American football player (born 1996)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#JoshAllen",
-        "#BuffaloBills",
-        "#Bills",
-        "#Packers",
-        "#NFL",
-        "#NFLHighlights",
-        "#Football",
-        "#SportsNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Josh Allen",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "JoshAllen",
-        "Bills",
-        "Packers",
-        "fyp",
-        "BuffaloBills",
-        "NFL",
-        "NFLHighlights"
-      ],
-      "youtubeDescription": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37\nJosh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.\nReported via Howl.Link.\nFollow @qabid1 for fast daily world news.\n#JoshAllen #BuffaloBills #Bills #Packers #NFL #NFLHighlights #Football #SportsNews #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Josh Allen Bills Packers game highlights",
-        "Josh Allen Bills comeback against Packers",
-        "Josh Allen Buffalo Bills postgame celebration",
-        "Josh Allen Buffalo Bills comeback vs Packers",
-        "Josh Allen Bills postgame press conference",
-        "Josh Allen touchdown pass Bills vs Packers"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Josh Allen led the Buffalo Bills to a thrilling 40 to 37 victory against the Packers.",
-          "layout": "full",
-          "videoQuery": "Josh Allen Bills Packers game highlights",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Josh Allen",
-              "role": "American football player (born 1996)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Broadcast news style footage of Josh Allen playing on the field during the Bills game against the Packers.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Buffalo fought their way back after facing a steep 17 point deficit during the matchup.",
-          "layout": "full",
-          "videoQuery": "Josh Allen Bills comeback against Packers",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Josh Allen",
-              "role": "American football player (born 1996)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-energy game clip showcasing the Buffalo Bills offense rallying back on the scoreboard.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Allen's performance completed the impressive comeback to seal the win for the Bills.",
-          "layout": "full",
-          "videoQuery": "Josh Allen Buffalo Bills postgame celebration",
-          "speakerName": "News Anchor",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Josh Allen",
-              "role": "American football player (born 1996)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Josh Allen celebrating on the sidelines with teammates following the final victory score.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a49efbc6f2",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
-      "hookHeadline": "VIETNAM INKS BOEING DEALS AND TRUMP TOWER APPROVAL",
-      "viralTitle": "Vietnam approves Boeing deals and Trump Tower #shorts",
-      "summary": "Reuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 06:05:02 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-14T06:13:27.035Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump Tower",
-          "canonicalTitle": "Trump Tower",
-          "role": "Skyscraper in Manhattan, New York",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Vietnam",
-        "#Boeing",
-        "#TrumpTower",
-        "#USTrade",
-        "#WorldNews",
-        "#BreakingNews",
-        "#Reuters",
-        "#AviationNews",
-        "#GlobalTrade",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Trump Tower",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "TrumpTower",
-        "Vietnam",
-        "Boeing",
-        "fyp",
-        "USTrade",
-        "WorldNews",
-        "BreakingNews",
-        "Reuters"
-      ],
-      "youtubeDescription": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement\nReuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Vietnam #Boeing #TrumpTower #USTrade #WorldNews #BreakingNews #Reuters #AviationNews #GlobalTrade #shorts #viral #trending",
-      "videoQueries": [
-        "Boeing airplane tarmac delivery Vietnam",
-        "Trump Tower skyscraper New York exterior",
-        "Vietnam US bilateral trade meeting",
-        "Boeing commercial aircraft flying",
-        "Trump Tower exterior Manhattan",
-        "Vietnam US trade agreement signing"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Reuters reports Vietnam has officially announced commercial aircraft deals with aerospace giant Boeing.",
-          "layout": "full",
-          "videoQuery": "Boeing airplane tarmac delivery Vietnam",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Commercial Boeing passenger jets parked on an airport tarmac with ground crew.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Vietnamese authorities have also granted official government approval for a Trump Tower development.",
-          "layout": "full",
-          "videoQuery": "Trump Tower skyscraper New York exterior",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Exterior tracking shot of the iconic Trump Tower building facade.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Both headline announcements come directly ahead of an upcoming bilateral United States trade agreement.",
-          "layout": "full",
-          "videoQuery": "Vietnam US bilateral trade meeting",
-          "speakerName": "News Anchor",
-          "speakerRole": "QAB Broadcaster",
-          "subjects": [
-            {
-              "name": "Trump Tower",
-              "role": "Skyscraper in Manhattan, New York",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Diplomatic conference table with American and Vietnamese flags ahead of trade negotiations.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.7-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_218176c23e",
-      "category": "tech",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Anthropic boss says 'we don't know how' AI models work",
-      "hookHeadline": "ANTHROPIC BOSS: 'WE DON'T KNOW HOW AI WORKS'",
-      "viralTitle": "Anthropic Boss Admits We Don't Know How AI Works #shorts",
-      "summary": "Anthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 14 Dec 2026 04:45:19 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-14T06:13:57.208Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#AI",
-        "#Anthropic",
-        "#DarioAmodei",
-        "#TechNews",
-        "#ArtificialIntelligence",
-        "#CBSNews",
-        "#Tech",
-        "#BreakingNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Anthropic",
-        "fyp",
-        "news",
-        "AI",
-        "DarioAmodei",
-        "TechNews",
-        "ArtificialIntelligence",
-        "CBSNews"
-      ],
-      "youtubeDescription": "Anthropic boss says 'we don't know how' AI models work\nAnthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#AI #Anthropic #DarioAmodei #TechNews #ArtificialIntelligence #CBSNews #Tech #BreakingNews #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Dario Amodei Anthropic CBS interview",
-        "Dario Amodei CBS News interview",
-        "Dario Amodei speaking on AI development",
-        "Dario Amodei CBS News AI interview",
-        "Anthropic CEO AI model explanation",
-        "Anthropic boss says don know news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Anthropic chief Dario Amodei has revealed that experts do not know how AI models work.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei Anthropic CBS interview",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Dario Amodei appearing on camera during a broadcast news interview discussing artificial intelligence.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Speaking to news outlet CBS, the tech boss stated that building AI is like growing a plant.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei CBS News interview",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Close-up of Dario Amodei during his television appearance explaining artificial intelligence development.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Amodei explained that creating advanced artificial intelligence is completely unlike designing a bridge.",
-          "layout": "full",
-          "videoQuery": "Dario Amodei speaking on AI development",
-          "speakerName": "Presenter",
-          "speakerRole": "QAB Anchor",
-          "subjects": [],
-          "visualPrompt": "Dario Amodei making a point during an interview about artificial intelligence engineering.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_8ff748e101",
       "category": "genz",
       "region": "africa",
@@ -909,89 +786,6 @@
       "status": "APPROVED",
       "youtubeUrl": "",
       "updatedAt": "2026-12-15T10:36:15.249Z"
-    },
-    {
-      "id": "wn_b3d654d819",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji",
-      "hookHeadline": "“GOD DID NOT CALL ANYBODY, THEY ARE ALL IN BUSINESS” - J",
-      "viralTitle": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At #shorts",
-      "summary": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji",
-      "sourceName": "Gistlover",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWG1tWjZORTNFeHM3TXBYWVgxSlo5S1ZYYkxSM2Y1emlSYzNQajhFOTAxTmFmamZ5bHpQTXM5NG5uR3Q3YnE4X2hKZjlNZjlHQ3duLUJIMGdJM1dwSWo1aTlPMjRSNkFLZVA5aUJrUnlNUm15UjhNRHAxdldnMVZlUUJJVWw0dC1mY0JXQmpIMmpURGh0REhhZV9sczhfWEJYVHcyTFBxUVhGUFZKZndiY2l3QVlOcXlmcVE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 10:31:48 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Pastor Bolaji",
-      "createdAt": "2026-12-15T10:36:39.181Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0a/DJ_Khaled_-_God_Did.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "God Did Not",
-          "role": "2022 album by DJ Khaled",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0a/DJ_Khaled_-_God_Did.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Call Anybody",
-          "role": "1985 studio album by Phil Collins",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Phil_Collins_-_No_Jacket_Required.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#GodDid",
-        "#CallAnybody",
-        "#JJExclusive",
-        "#Call"
-      ],
-      "youtubeDescription": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji\n\n“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji\n\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #GodDid #CallAnybody #JJExclusive #Call",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji.",
-          "speakerName": "God Did Not",
-          "speakerRole": "2022 album by DJ Khaled",
-          "subjects": [
-            {
-              "name": "God Did Not",
-              "role": "2022 album by DJ Khaled",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0a/DJ_Khaled_-_God_Did.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "GodDid",
-        "CallAnybody",
-        "JJExclusive",
-        "Call"
-      ],
-      "updatedAt": "2026-12-15T10:36:51.013Z"
     },
     {
       "id": "wn_f3d1b3f99e",
@@ -1408,6 +1202,270 @@
       "youtubeUrl": ""
     },
     {
+      "id": "wn_13f327c2f2",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Weasel announces Kenya concert dates in honour of late brother Jose Chameleone",
+      "hookHeadline": "WEASEL ANNOUNCES KENYA CONCERTS FOR LATE BROTHER JOSE CHAMEL",
+      "viralTitle": "Weasel Announces Kenya Concerts To Honor Late Brother Jose Chameleone #shorts",
+      "summary": "Musician Weasel has announced concert dates in Kenya in honour of his late brother, Ugandan musician Jose Chameleone.",
+      "sourceName": "K24 Digital",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTlI5aU94SWg2bnVvZ2dGWjU3cmhMUDYwWEFBMEpvd0hQeHd6Y2Y4LUMxNkRVd0JfSnVkX1ZQTEQ1LWVHZkN3SWhlNTdXMnMySV93LUJRUlJ3VTZiYk95VGZJbnRlSWp2ZWlfYi0xUDUtaHZmbzVyRVRneWQ4em5RNVA5b05kOUp0bWdic2RLU1RfVnpDQjNWTlRZTzI4NmJObWtLa2lvUmFjSVFYWEs5Q09CUlNPaDFtd2c?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 03:41:01 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-15T04:40:30.144Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Jose Chameleone",
+          "canonicalTitle": "Jose Chameleone",
+          "role": "Ugandan musician (1979–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Weasel",
+        "#JoseChameleone",
+        "#KenyaConcert",
+        "#UgandanMusic",
+        "#K24Digital",
+        "#EntertainmentNews",
+        "#MusicNews",
+        "#EastAfricaMusic",
+        "#ChameleoneTribute",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Jose Chameleone",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "JoseChameleone",
+        "Weasel",
+        "Kenya",
+        "fyp",
+        "KenyaConcert",
+        "UgandanMusic",
+        "K24Digital",
+        "EntertainmentNews"
+      ],
+      "youtubeDescription": "Weasel announces Kenya concert dates in honour of late brother Jose Chameleone\nMusician Weasel has announced concert dates in Kenya in honour of his late brother, Ugandan musician Jose Chameleone.\nReported via K24 Digital.\nFollow @qabid1 for fast daily world news.\n#Weasel #JoseChameleone #KenyaConcert #UgandanMusic #K24Digital #EntertainmentNews #MusicNews #EastAfricaMusic #ChameleoneTribute #shorts #viral #trending",
+      "videoQueries": [
+        "Weasel musician announcing Kenya concert",
+        "Weasel Jose Chameleone stage performance",
+        "Jose Chameleone Ugandan musician live performance",
+        "Weasel Kenya concert announcement",
+        "Jose Chameleone music tribute",
+        "Weasel Ugandan artist performance"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Ugandan artist Weasel has officially announced upcoming concert dates in Kenya.",
+          "layout": "full",
+          "videoQuery": "Weasel musician announcing Kenya concert",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Jose Chameleone",
+              "role": "Ugandan musician (1979–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High energy shot of Ugandan artist Weasel performing live on stage",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The upcoming performances are staged in honour of his late brother, Jose Chameleone.",
+          "layout": "full",
+          "videoQuery": "Weasel Jose Chameleone stage performance",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Jose Chameleone",
+              "role": "Ugandan musician (1979–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen featuring musician Weasel and late brother Jose Chameleone",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The late Jose Chameleone was a renowned Ugandan musician born in 1979 who passed in 2026.",
+          "layout": "full",
+          "videoQuery": "Jose Chameleone Ugandan musician live performance",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "News Presenter",
+          "subjects": [
+            {
+              "name": "Jose Chameleone",
+              "role": "Ugandan musician (1979–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of legendary Ugandan musician Jose Chameleone performing",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7426bfe3f5",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37",
+      "hookHeadline": "JOSH ALLEN LEADS BILLS COMEBACK BEAT PACKERS 40-37",
+      "viralTitle": "Josh Allen Leads Bills to Comeback Victory Over Packers #shorts",
+      "summary": "Josh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.",
+      "sourceName": "Howl.Link",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9JNXgxdTFjeTdwT2ZjYzFyZUhIZWxBd0IwSi1wMFQxOTAtUzNhY2I3Q1Bib0NOcHBycWlF?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 06:05:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Josh Allen",
+      "createdAt": "2026-12-14T06:12:39.228Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Josh Allen",
+          "canonicalTitle": "Josh Allen",
+          "role": "American football player (born 1996)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JoshAllen",
+        "#BuffaloBills",
+        "#Bills",
+        "#Packers",
+        "#NFL",
+        "#NFLHighlights",
+        "#Football",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Josh Allen",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "JoshAllen",
+        "Bills",
+        "Packers",
+        "fyp",
+        "BuffaloBills",
+        "NFL",
+        "NFLHighlights"
+      ],
+      "youtubeDescription": "Josh Allen, Bills overcome 17-point deficit to beat Packers 40-37\nJosh Allen and the Buffalo Bills overcome a 17-point deficit to defeat the Packers 40-37.\nReported via Howl.Link.\nFollow @qabid1 for fast daily world news.\n#JoshAllen #BuffaloBills #Bills #Packers #NFL #NFLHighlights #Football #SportsNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Josh Allen Bills Packers game highlights",
+        "Josh Allen Bills comeback against Packers",
+        "Josh Allen Buffalo Bills postgame celebration",
+        "Josh Allen Buffalo Bills comeback vs Packers",
+        "Josh Allen Bills postgame press conference",
+        "Josh Allen touchdown pass Bills vs Packers"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Josh Allen led the Buffalo Bills to a thrilling 40 to 37 victory against the Packers.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Bills Packers game highlights",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast news style footage of Josh Allen playing on the field during the Bills game against the Packers.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Buffalo fought their way back after facing a steep 17 point deficit during the matchup.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Bills comeback against Packers",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-energy game clip showcasing the Buffalo Bills offense rallying back on the scoreboard.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Allen's performance completed the impressive comeback to seal the win for the Bills.",
+          "layout": "full",
+          "videoQuery": "Josh Allen Buffalo Bills postgame celebration",
+          "speakerName": "News Anchor",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Josh Allen",
+              "role": "American football player (born 1996)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Josh_Allen_SEPT2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Josh Allen celebrating on the sidelines with teammates following the final victory score.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
       "id": "wn_95bfb3a734",
       "category": "politics",
       "region": "global",
@@ -1593,9 +1651,258 @@
       ],
       "status": "PENDING",
       "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a49efbc6f2",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement",
+      "hookHeadline": "VIETNAM INKS BOEING DEALS AND TRUMP TOWER APPROVAL",
+      "viralTitle": "Vietnam approves Boeing deals and Trump Tower #shorts",
+      "summary": "Reuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 06:05:02 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:27.035Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump Tower",
+          "canonicalTitle": "Trump Tower",
+          "role": "Skyscraper in Manhattan, New York",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Vietnam",
+        "#Boeing",
+        "#TrumpTower",
+        "#USTrade",
+        "#WorldNews",
+        "#BreakingNews",
+        "#Reuters",
+        "#AviationNews",
+        "#GlobalTrade",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump Tower",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "TrumpTower",
+        "Vietnam",
+        "Boeing",
+        "fyp",
+        "USTrade",
+        "WorldNews",
+        "BreakingNews",
+        "Reuters"
+      ],
+      "youtubeDescription": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement\nReuters reports Vietnam announced major Boeing agreements and approved a Trump Tower project ahead of a US trade agreement.\nReported via Reuters.\nFollow @qabid1 for fast daily world news.\n#Vietnam #Boeing #TrumpTower #USTrade #WorldNews #BreakingNews #Reuters #AviationNews #GlobalTrade #shorts #viral #trending",
+      "videoQueries": [
+        "Boeing airplane tarmac delivery Vietnam",
+        "Trump Tower skyscraper New York exterior",
+        "Vietnam US bilateral trade meeting",
+        "Boeing commercial aircraft flying",
+        "Trump Tower exterior Manhattan",
+        "Vietnam US trade agreement signing"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Reuters reports Vietnam has officially announced commercial aircraft deals with aerospace giant Boeing.",
+          "layout": "full",
+          "videoQuery": "Boeing airplane tarmac delivery Vietnam",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Commercial Boeing passenger jets parked on an airport tarmac with ground crew.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Vietnamese authorities have also granted official government approval for a Trump Tower development.",
+          "layout": "full",
+          "videoQuery": "Trump Tower skyscraper New York exterior",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Exterior tracking shot of the iconic Trump Tower building facade.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Both headline announcements come directly ahead of an upcoming bilateral United States trade agreement.",
+          "layout": "full",
+          "videoQuery": "Vietnam US bilateral trade meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "QAB Broadcaster",
+          "subjects": [
+            {
+              "name": "Trump Tower",
+              "role": "Skyscraper in Manhattan, New York",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Trump_Tower_%2855283844524%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Diplomatic conference table with American and Vietnamese flags ahead of trade negotiations.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.7-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_218176c23e",
+      "category": "tech",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Anthropic boss says 'we don't know how' AI models work",
+      "hookHeadline": "ANTHROPIC BOSS: 'WE DON'T KNOW HOW AI WORKS'",
+      "viralTitle": "Anthropic Boss Admits We Don't Know How AI Works #shorts",
+      "summary": "Anthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 14 Dec 2026 04:45:19 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-14T06:13:57.208Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e107/live/14a09ba0-f76a-11f1-8ba1-7542c16ae33b.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#AI",
+        "#Anthropic",
+        "#DarioAmodei",
+        "#TechNews",
+        "#ArtificialIntelligence",
+        "#CBSNews",
+        "#Tech",
+        "#BreakingNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Anthropic",
+        "fyp",
+        "news",
+        "AI",
+        "DarioAmodei",
+        "TechNews",
+        "ArtificialIntelligence",
+        "CBSNews"
+      ],
+      "youtubeDescription": "Anthropic boss says 'we don't know how' AI models work\nAnthropic chief Dario Amodei told CBS that developing AI is more like growing a plant than designing a bridge because experts do not know how the models work.\nReported via BBC Technology.\nFollow @qabid1 for fast daily world news.\n#AI #Anthropic #DarioAmodei #TechNews #ArtificialIntelligence #CBSNews #Tech #BreakingNews #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Dario Amodei Anthropic CBS interview",
+        "Dario Amodei CBS News interview",
+        "Dario Amodei speaking on AI development",
+        "Dario Amodei CBS News AI interview",
+        "Anthropic CEO AI model explanation",
+        "Anthropic boss says don know news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Anthropic chief Dario Amodei has revealed that experts do not know how AI models work.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei Anthropic CBS interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei appearing on camera during a broadcast news interview discussing artificial intelligence.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Speaking to news outlet CBS, the tech boss stated that building AI is like growing a plant.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei CBS News interview",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Close-up of Dario Amodei during his television appearance explaining artificial intelligence development.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Amodei explained that creating advanced artificial intelligence is completely unlike designing a bridge.",
+          "layout": "full",
+          "videoQuery": "Dario Amodei speaking on AI development",
+          "speakerName": "Presenter",
+          "speakerRole": "QAB Anchor",
+          "subjects": [],
+          "visualPrompt": "Dario Amodei making a point during an interview about artificial intelligence engineering.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_b3d654d819",
+      "headline": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji",
+      "category": "world",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/tKxmfg8erjg",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-15T10:55:05.964Z"
+    },
     {
       "id": "wn_b4bcccd45c",
       "headline": "Shah Rukh Khan's much-awaited King trailer to release today; all you need to know about the film",
