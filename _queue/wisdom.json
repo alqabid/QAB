@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:40:46.523Z",
+  "updatedAt": "2026-12-15T18:41:51.238Z",
   "items": [
     {
       "id": "wis_yt_t9gvdekij9_k1v4",
@@ -225,10 +225,13 @@
         "badge": "Choose: Short or 2m Long",
         "detail": "72s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:28:18.595Z",
       "vibe": "all",
-      "wisdomScore": 71
+      "wisdomScore": 71,
+      "youtubeUrl": "https://www.youtube.com/shorts/L4tkn0Gbl9I",
+      "renderedTitle": "Stop Chasing: The Kindest Thing You Can Do For Yourself",
+      "publishedAt": "2026-12-15T18:41:49.108Z"
     },
     {
       "id": "wis_dm_x9uk3hu_bin7",
