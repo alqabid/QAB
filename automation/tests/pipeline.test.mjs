@@ -35,7 +35,8 @@ import {
   normalizeNetscapeCookies,
   pickBestSubtitleLang,
 } from "../scripts/scout.mjs";
-import { stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
+import { redactSecrets, stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
+import { collectSecretValuesFromEnv } from "../scripts/mask-secrets.mjs";
 import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
 import {
   craftSmartDocumentaryPackaging,
@@ -576,8 +577,8 @@ test("OAuth token normalizer handles BOM/quotes/base64, Run #223 regression skip
   const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
   const patMatches = yml.match(/QAB_SECRETS_PAT:\s*\$\{\{\s*secrets\.QAB_SECRETS_PAT\s*\}\}/g) || [];
   const backupMatches = yml.match(/YOUTUBE_TOKEN_JSON_BACKUP:\s*\$\{\{\s*secrets\.YOUTUBE_TOKEN_JSON_BACKUP\s*\}\}/g) || [];
-  assert.equal(patMatches.length, 5);
-  assert.equal(backupMatches.length, 5);
+  assert.equal(patMatches.length, 6);
+  assert.equal(backupMatches.length, 6);
 });
 
 test("Documentary candidate URL resolver preserves Dailymotion URLs and calls downloadNewsVideoClip positionally", () => {
@@ -1192,4 +1193,56 @@ test("Documentary cinema editing upgrade includes Cold Open, color LUTs, 6 camer
   assert.match(docScriptSrc, /const COLD_OPEN_FRAMES = 105/);
   assert.match(docScriptSrc, /const TRANSITION_FRAMES = 12/);
   assert.match(docScriptSrc, /heroImageSrc/);
+});
+
+test("Public-repo secret masking extracts derived multi-line/JSON/cookie secrets and redactSecrets scrubs OAuth & cookie patterns", () => {
+  const sampleEnv = {
+    GEMINI_API_KEY: "test_gemini_key_value_123",
+    YOUTUBE_CLIENT_SECRET_JSON: JSON.stringify({
+      installed: {
+        client_id: "123456-fakeclient.apps.googleusercontent.com",
+        client_secret: "GOCSPX-fakeOAuthClientSecret99",
+      },
+    }),
+    YOUTUBE_TOKEN_JSON: JSON.stringify({
+      access_token: "ya29.fakeAccessTokenValue987654321",
+      refresh_token: "1//0dfakeRefreshTokenValue987654321",
+    }),
+    YOUTUBE_TOKEN_JSON_BACKUP: "not-valid-json{{{",
+    YOUTUBE_COOKIES: [
+      "# Netscape HTTP Cookie File",
+      ".youtube.com\tTRUE\t/\tTRUE\t1893456000\tSAPISID\tsapisidSecretCookieVal123",
+      JSON.stringify([{ name: "__Secure-3PSID", value: "jsonCookieSecretVal456" }]),
+    ].join("\n"),
+  };
+
+  const collected = collectSecretValuesFromEnv(sampleEnv);
+  const jsonCookieOnly = collectSecretValuesFromEnv({
+    YOUTUBE_COOKIES: JSON.stringify([{ name: "__Secure-3PSID", value: "jsonCookieSecretVal456" }]),
+  });
+  assert.ok(collected.includes("test_gemini_key_value_123"));
+  assert.ok(collected.includes("123456-fakeclient.apps.googleusercontent.com"));
+  assert.ok(collected.includes("GOCSPX-fakeOAuthClientSecret99"));
+  assert.ok(collected.includes("ya29.fakeAccessTokenValue987654321"));
+  assert.ok(collected.includes("1//0dfakeRefreshTokenValue987654321"));
+  assert.ok(collected.includes("sapisidSecretCookieVal123"));
+  assert.ok(collected.includes("jsonCookieSecretVal456"));
+  assert.ok(jsonCookieOnly.includes("jsonCookieSecretVal456"));
+
+  const rawLog = [
+    "pat=github_pat_fakeTokenValue1234567890",
+    "secret=GOCSPX-fakeOAuthClientSecret99",
+    "access=ya29.fakeAccessTokenValue987654321",
+    "refresh=1//0dfakeRefreshTokenValue987654321",
+    '{"refresh_token":"superSecretRefreshTokenVal"}',
+    "Cookie: SAPISID=sapisidSecretCookieVal123; HSID=hsidSecretVal456",
+  ].join("\n");
+
+  const scrubbed = redactSecrets(rawLog);
+  assert.equal(/fakeTokenValue|fakeOAuthClientSecret|fakeAccessToken|fakeRefreshToken|superSecretRefreshTokenVal|sapisidSecretCookieVal|hsidSecretVal/.test(scrubbed), false);
+  assert.match(scrubbed, /\[REDACTED_GH_TOKEN\]/);
+  assert.match(scrubbed, /\[REDACTED_OAUTH_SECRET\]/);
+  assert.match(scrubbed, /\[REDACTED_OAUTH_TOKEN\]/);
+  assert.match(scrubbed, /\[REDACTED_REFRESH_TOKEN\]/);
+  assert.match(scrubbed, /SAPISID=\[REDACTED\]/);
 });

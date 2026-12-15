@@ -23,12 +23,17 @@ const DEFAULT_STATUS = {
 export function redactSecrets(text) {
   return String(text || "")
     .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[REDACTED_GEMINI_KEY]")
-    .replace(/gh[pousr]_[0-9A-Za-z_]{20,}/g, "[REDACTED_GH_TOKEN]")
+    .replace(/gh[pousr]_[0-9A-Za-z_]{20,}|github_pat_[0-9A-Za-z_]{20,}/g, "[REDACTED_GH_TOKEN]")
     .replace(/hf_[0-9A-Za-z]{16,}/g, "[REDACTED_HF_TOKEN]")
     .replace(/gsk_[0-9A-Za-z]{16,}/g, "[REDACTED_GROQ_KEY]")
     .replace(/sk-ant-[0-9A-Za-z_-]{16,}/g, "[REDACTED_ANTHROPIC_KEY]")
     .replace(/sk-or-[0-9A-Za-z_-]{16,}/g, "[REDACTED_OPENROUTER_KEY]")
     .replace(/sk-[0-9A-Za-z_-]{20,}/g, "[REDACTED_OPENAI_KEY]")
+    .replace(/GOCSPX-[0-9A-Za-z_-]{12,}/g, "[REDACTED_OAUTH_SECRET]")
+    .replace(/ya29\.[0-9A-Za-z._-]{20,}/g, "[REDACTED_OAUTH_TOKEN]")
+    .replace(/1\/\/[0-9A-Za-z_-]{20,}/g, "[REDACTED_REFRESH_TOKEN]")
+    .replace(/("(?:client_secret|refresh_token|access_token|id_token)"\s*:\s*)"[^"]+"/gi, '$1"[REDACTED]"')
+    .replace(/((?:SAPISID|HSID|SSID|APISID|LOGIN_INFO|__Secure-3PSID|__Secure-1PSID|SID)=)[^\s;,"']+/gi, "$1[REDACTED]")
     .replace(/Bearer\s+[0-9A-Za-z._-]+/gi, "Bearer [REDACTED]");
 }
 

@@ -41,6 +41,9 @@ jobs:
             node --check "$f"
           done
 
+      - name: Secret leak guard
+        run: node automation/scripts/check-secret-leaks.mjs
+
       - name: TypeScript typecheck
         working-directory: automation
         run: npm run typecheck

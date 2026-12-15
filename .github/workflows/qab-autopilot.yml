@@ -176,6 +176,26 @@ jobs:
           cache: "npm"
           cache-dependency-path: "automation/package-lock.json"
 
+      - name: Mask derived multi-line secrets in logs
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TOKEN_JSON_BACKUP: ${{ secrets.YOUTUBE_TOKEN_JSON_BACKUP }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          QAB_SECRETS_PAT: ${{ secrets.QAB_SECRETS_PAT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: node automation/scripts/mask-secrets.mjs
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -561,7 +581,7 @@ jobs:
             shorts/**/04_exports/*_THUMB.jpg
             compilations/**/04_exports/*_FINAL.mp4
             compilations/**/04_exports/*_THUMB.jpg
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
 
       - name: Commit & push updated ops & proposal queue state

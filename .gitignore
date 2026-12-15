@@ -49,3 +49,18 @@ desktop.ini
 .DS_Store
 __pycache__/
 *.pyc
+
+# Strict secret & credential guards
+.env
+.env.*
+!.env.example
+!automation/.env.example
+*cookies*.txt
+cookies*.json
+client_secret*.json
+youtube_token*.json
+token.json
+*.pem
+*.key
+*.p12
+*.pfx
