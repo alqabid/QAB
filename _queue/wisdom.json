@@ -1,6 +1,146 @@
 {
-  "updatedAt": "2026-12-15T18:57:06.936Z",
+  "updatedAt": "2026-12-15T18:57:12.632Z",
   "items": [
+    {
+      "id": "wis_yt_scrbcq2uxj_cnun",
+      "platform": "youtube",
+      "title": "Use This Advice Before It’s Too Late!",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=ScrbcQ2uxJ4",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ScrbcQ2uxJ4/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.616Z",
+      "vibe": "all",
+      "wisdomScore": 52
+    },
+    {
+      "id": "wis_yt_4nqrj24uav_cnuo",
+      "platform": "youtube",
+      "title": "Kendrick Lamar Life Advice Will Leave You SPEECHLESS [Eye Opening]",
+      "speaker": "Kendrick Lamar",
+      "sourceUrl": "https://www.youtube.com/watch?v=4NQrJ24UAvg",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/4NQrJ24UAvg/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.616Z",
+      "vibe": "all",
+      "wisdomScore": 65
+    },
+    {
+      "id": "wis_dm_x7u7lc8_cnqq",
+      "platform": "dailymotion",
+      "title": "The Unbelievable Life Story Of Keanu Reeves",
+      "speaker": "LehrenDotCom",
+      "sourceUrl": "https://www.dailymotion.com/video/x7u7lc8",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/SGC781gTdmYThORFq/x480",
+      "durationSec": 530,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.474Z",
+      "vibe": "all",
+      "wisdomScore": 65
+    },
+    {
+      "id": "wis_dm_x8fp5yy_cnqq",
+      "platform": "dailymotion",
+      "title": "The Unbelievable Life Story Of Keanu Reeves",
+      "speaker": "LehrenDotCom",
+      "sourceUrl": "https://www.dailymotion.com/video/x8fp5yy",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/UPtbw1gweZ_z-4xoD/x480",
+      "durationSec": 530,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.474Z",
+      "vibe": "all",
+      "wisdomScore": 65
+    },
+    {
+      "id": "wis_dm_x7nlqo5_cnqq",
+      "platform": "dailymotion",
+      "title": "FINALLY! Keanu Reeves Is Dating Alexandra Grant, His First GF In Decades!",
+      "speaker": "Lehren Hollywood",
+      "sourceUrl": "https://www.dailymotion.com/video/x7nlqo5",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/Rbsr51gUyOblK8nYt/x480",
+      "durationSec": 100,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "100s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.474Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_yt_g6xtnlgflk_cnuo",
+      "platform": "youtube",
+      "title": "J Cole's Speech Will Leave You SPEECHLESS — Best Life Advice",
+      "speaker": "J Cole",
+      "sourceUrl": "https://www.youtube.com/watch?v=G6xTNlGFLKU",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/G6xTNlGFLKU/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.616Z",
+      "vibe": "all",
+      "wisdomScore": 72
+    },
+    {
+      "id": "wis_dm_x9w1wvg_cnqq",
+      "platform": "dailymotion",
+      "title": "This scene will change your perspective of life Keanu Reeves as Neo in The Matrix Reloaded",
+      "speaker": "Best movies scenes",
+      "sourceUrl": "https://www.dailymotion.com/video/x9w1wvg",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/ZfK2i1fQDJnw5Abn2/x480",
+      "durationSec": 24,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (24s)",
+        "detail": "24s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.474Z",
+      "vibe": "all",
+      "wisdomScore": 72
+    },
     {
       "id": "wis_yt_t9gvdekij9_k1v4",
       "platform": "youtube",
@@ -668,50 +808,6 @@
       "youtubeUrl": "",
       "renderedTitle": "Variety: Tyler, The Creator Full Interview at the Actor Awards",
       "publishedAt": "2026-12-15T17:32:05.491Z"
-    },
-    {
-      "id": "wis_dm_x3y7nwt_4mm2",
-      "platform": "dailymotion",
-      "title": "Funny Tyler The Creator Full Interview (Exclusive)",
-      "speaker": "Godmonic",
-      "sourceUrl": "https://www.dailymotion.com/video/x3y7nwt",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/EFCBD1gxJLOCV0SmW/x480",
-      "durationSec": 217,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 4m Long",
-        "detail": "217s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (4m max 7m)."
-      },
-      "status": "RENDERED",
-      "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all",
-      "youtubeUrl": "",
-      "renderedTitle": "Tyler The Creator on Curiosity and Simpler Pleasures",
-      "publishedAt": "2026-12-15T17:32:41.590Z"
-    },
-    {
-      "id": "wis_dm_x9fkbjk_4mm1",
-      "platform": "dailymotion",
-      "title": "Pharrell Williams' SHOCKING Career Advice to Tyler The Creator 🤯",
-      "speaker": "Music Moments",
-      "sourceUrl": "https://www.dailymotion.com/video/x9fkbjk",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/X_gfm1do4ZjVH7cwK/x480",
-      "durationSec": 42,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Fits Short (42s)",
-        "detail": "42s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all",
-      "youtubeUrl": "https://www.youtube.com/shorts/1JCMXx0DlP4",
-      "renderedTitle": "Music Moments: Pharrell Williams' SHOCKING Career Advice to Tyler The Creator 🤯",
-      "publishedAt": "2026-12-15T17:53:25.090Z"
     }
   ],
   "publishedUrls": [
