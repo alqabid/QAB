@@ -428,6 +428,7 @@ export async function generateFreeAiVideo({
   aspect = "16:9",
   durationSec = 3.5,
   seed = 42,
+  timeoutMs = 150_000,
 } = {}) {
   return generateWan22Video({
     prompt,
@@ -437,6 +438,7 @@ export async function generateFreeAiVideo({
     style: "documentary",
     durationSec,
     seed,
+    timeoutMs,
   });
 }
 

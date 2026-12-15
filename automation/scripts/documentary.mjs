@@ -737,7 +737,7 @@ export function buildAspectSafeNormalizeFilter(width = 0, height = 0) {
     return {
       isComplex: true,
       filter:
-        "split[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=28,eq=brightness=-0.16:saturation=0.85[bg2];[fg]scale=-2:1020:force_original_aspect_ratio=decrease[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,fps=30",
+        "split[bg][fg];[bg]scale=320:180:force_original_aspect_ratio=increase,crop=320:180,boxblur=6:2,scale=1920:1080:flags=bilinear,eq=brightness=-0.16:saturation=0.85[bg2];[fg]scale=-2:1020:force_original_aspect_ratio=decrease[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,fps=30",
     };
   }
   return {
@@ -755,7 +755,10 @@ async function normalizeClipTo1080p(rawOut, normOut, { startOffset = 0, duration
   args.push("-i", rawOut, "-t", String(durationSec));
   args.push(spec.isComplex ? "-filter_complex" : "-vf", spec.filter);
   args.push("-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-an", normOut);
-  await runCommand(ffmpegPath, args);
+  await runCommand(ffmpegPath, args, { timeoutMs: 45_000 });
+  if (fs.existsSync(normOut)) {
+    console.log(`[DOC:MEDIA] Normalized clip -> ${path.basename(normOut)}`);
+  }
 }
 
 async function harvestRealVideoClips(
@@ -1071,18 +1074,24 @@ async function tryWriteCustomThumbnail({ doc, workDir, thumbOutPath }) {
 
   if (!rawSrcPath || !fs.existsSync(rawSrcPath)) return false;
 
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-i",
-    rawSrcPath,
-    "-vf",
-    "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-    "-frames:v",
-    "1",
-    "-q:v",
-    "2",
-    thumbOutPath,
-  ]);
+  await runCommand(
+    ffmpegPath,
+    [
+      "-y",
+      "-i",
+      rawSrcPath,
+      "-vf",
+      "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+      "-frames:v",
+      "1",
+      "-update",
+      "1",
+      "-q:v",
+      "2",
+      thumbOutPath,
+    ],
+    { timeoutMs: 20_000 }
+  );
   return fs.existsSync(thumbOutPath) && fs.statSync(thumbOutPath).size > 10_000;
 }
 
@@ -1430,6 +1439,7 @@ export async function produceDocumentary(opts = {}) {
             aspect: "16:9",
             durationSec: 3.5,
             seed: 42 + bi,
+            timeoutMs: 65_000,
           });
           if (genVid?.path) {
             console.log(
@@ -1499,6 +1509,10 @@ export async function produceDocumentary(opts = {}) {
       }
     }
 
+    console.log(
+      `[DOC:STAGE] Media stage complete (${clipFiles.length} video clips, ${localImages.length} images, ${beatEntityImages.size} entity stills).`
+    );
+
     // 6. VOICEOVER & TIMING STAGE
     activeStage = "voiceover";
     doc.chapters = coalesceDocumentaryChapters(deduplicateDocumentaryChapters(doc.chapters));
@@ -1534,6 +1548,7 @@ export async function produceDocumentary(opts = {}) {
     }
 
     if (!voRestored) {
+      console.log(`[DOC:STAGE] Starting voiceover & captions for ${doc.chapters.length} chapters...`);
       let globalBeatIdx = 0;
       let lastClipRelPath = "";
       let lastResolvedLayout = "";
@@ -1604,6 +1619,7 @@ export async function produceDocumentary(opts = {}) {
 
           const isChapterOpener = bIdx === 0;
           const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
+          console.log(`[DOC:VO] Beat ${globalBeatIdx} (${audioDurSec.toFixed(1)}s, ${captions.length} caption pages) ready.`);
           const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
 
           if (cursorFrames + beatFrames + 300 > docMaxFrames) {

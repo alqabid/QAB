@@ -2160,6 +2160,22 @@ function hasCurlCffiChromeImpersonate() {
   return cachedImpersonateChromeSupport;
 }
 
+/**
+ * Orders YouTube yt-dlp client profiles so authenticated cookies+ profiles are
+ * attempted before default-cookieless whenever YOUTUBE_COOKIES is loaded.
+ */
+export function orderYtProfilesForNewsClip(ytProfiles = []) {
+  const list = Array.isArray(ytProfiles) ? ytProfiles : [];
+  const cookieProfiles = list.filter((p) => String(p?.label || "").startsWith("cookies+"));
+  if (cookieProfiles.length > 0) {
+    const others = list.filter((p) => !String(p?.label || "").startsWith("cookies+"));
+    return [...cookieProfiles, ...others];
+  }
+  const cookieless = list.filter((p) => p?.label === "default-cookieless");
+  const rest = list.filter((p) => p?.label !== "default-cookieless");
+  return [...cookieless, ...rest];
+}
+
 export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   if (!commandExists(ytDlpCmd)) {
     throw new Error(`yt-dlp not found (${ytDlpCmd})`);
@@ -2195,11 +2211,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   const profiles = [];
   if (isYt) {
     const ytProfiles = getYtDlpClientProfiles(resolvedUrl);
-    const cookielessFirst = ytProfiles.find((p) => p.label === "default-cookieless");
-    if (cookielessFirst) profiles.push(cookielessFirst);
-    for (const p of ytProfiles) {
-      if (p.label !== "default-cookieless") profiles.push(p);
-    }
+    profiles.push(...orderYtProfilesForNewsClip(ytProfiles));
   } else {
     if (useImpersonate && hasCurlCffiChromeImpersonate()) {
       profiles.push({
@@ -2298,7 +2310,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       }
       const errMsg = String(err?.message || err);
       console.warn(`[NEWS-VID] Profile "${profile.label}" failed: ${errMsg}`);
-      if (/cookies are no longer valid|Sign in to confirm/i.test(errMsg)) {
+      if (profile.label.startsWith("cookies+") && /cookies are no longer valid|Sign in to confirm/i.test(errMsg)) {
         cookiesInvalid = true;
       }
       if (

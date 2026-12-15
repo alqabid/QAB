@@ -30,9 +30,12 @@ async function fetchLiveGeminiModels(apiKey) {
     return liveModelsCache.get(cleanKey);
   }
 
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8_000);
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`,
+      { signal: ctrl.signal }
     );
     if (!res.ok) {
       liveModelsCache.set(cleanKey, []);
@@ -52,6 +55,8 @@ async function fetchLiveGeminiModels(apiKey) {
   } catch {
     liveModelsCache.set(cleanKey, []);
     return [];
+  } finally {
+    clearTimeout(timer);
   }
 }
 

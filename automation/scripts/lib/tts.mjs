@@ -30,23 +30,27 @@ async function renderEdgeTtsSingle({
       "--write-media",
       tmpEdgeMp3,
     ];
-    await runCommand(edgeTtsCmd, args);
+    await runCommand(edgeTtsCmd, args, { timeoutMs: 35_000 });
     if (fs.existsSync(tmpEdgeMp3) && fs.statSync(tmpEdgeMp3).size > 500) {
       try {
-        await runCommand(ffmpegPath, [
-          "-y",
-          "-i",
-          tmpEdgeMp3,
-          "-af",
-          audioFilter,
-          "-c:a",
-          "libmp3lame",
-          "-b:a",
-          "192k",
-          "-ar",
-          "48000",
-          outMp3Path,
-        ]);
+        await runCommand(
+          ffmpegPath,
+          [
+            "-y",
+            "-i",
+            tmpEdgeMp3,
+            "-af",
+            audioFilter,
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            "-ar",
+            "48000",
+            outMp3Path,
+          ],
+          { timeoutMs: 25_000 }
+        );
         fs.rmSync(tmpEdgeMp3, { force: true });
       } catch {
         fs.copyFileSync(tmpEdgeMp3, outMp3Path);
@@ -76,20 +80,24 @@ async function renderKokoroSingle({ text, outMp3Path, kokoroVoice, speed, audioF
       { cwd: PATHS.automation, encoding: "utf8", timeout: 40_000, windowsHide: true }
     );
     if (res.status === 0 && fs.existsSync(tmpWav) && fs.statSync(tmpWav).size > 2000) {
-      await runCommand(ffmpegPath, [
-        "-y",
-        "-i",
-        tmpWav,
-        "-af",
-        audioFilter,
-        "-c:a",
-        "libmp3lame",
-        "-b:a",
-        "192k",
-        "-ar",
-        "48000",
-        outMp3Path,
-      ]);
+      await runCommand(
+        ffmpegPath,
+        [
+          "-y",
+          "-i",
+          tmpWav,
+          "-af",
+          audioFilter,
+          "-c:a",
+          "libmp3lame",
+          "-b:a",
+          "192k",
+          "-ar",
+          "48000",
+          outMp3Path,
+        ],
+        { timeoutMs: 25_000 }
+      );
       fs.rmSync(tmpWav, { force: true });
       if (fs.existsSync(outMp3Path) && fs.statSync(outMp3Path).size > 1000) {
         return { ok: true, engine: "kokoro-82m", voice: kokoroVoice };

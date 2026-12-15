@@ -339,7 +339,7 @@ export async function probeMedia(filePath) {
       "json",
       filePath,
     ],
-    { capture: true }
+    { capture: true, timeoutMs: 15_000 }
   );
   const info = JSON.parse(stdout);
   const videoStream = (info.streams || []).find((s) => s.codec_type === "video");

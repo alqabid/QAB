@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { ffmpegPath, runCommand } from "./env.mjs";
-import { generateFreeVisionJson } from "./free-llm.mjs";
+import { generateFreeVisionJson, withTimeout } from "./free-llm.mjs";
 
 /**
  * Extracts evenly spaced compact JPEG keyframes from a clip for multimodal verification.
@@ -36,7 +36,7 @@ export async function extractSampleKeyframes(videoPath, outDir, durationSec = 15
           "5",
           imgAbs,
         ],
-        { capture: true }
+        { capture: true, timeoutMs: 12_000 }
       );
       if (fs.existsSync(imgAbs) && fs.statSync(imgAbs).size > 2000) {
         samples.push({ tsSec, path: imgAbs });
@@ -130,11 +130,27 @@ Clip Duration: ${Number(durationSec || 15).toFixed(1)}s
 Keyframes attached in order: ${tsGuide}
 Pick "bestStartSec" (between 0 and ${Math.max(1, Math.floor((durationSec || 15) - 5))}) where the clearest subject/action is visible.`;
 
-    const visionRes = await generateFreeVisionJson({
-      systemPrompt,
-      userPrompt,
-      imagePaths: samples.map((s) => s.path),
-    });
+    let visionRes = null;
+    try {
+      visionRes = await withTimeout(
+        generateFreeVisionJson({
+          systemPrompt,
+          userPrompt,
+          imagePaths: samples.map((s) => s.path),
+        }),
+        25_000,
+        "Vision verify"
+      );
+    } catch (visErr) {
+      console.warn(`[VISION] ${visErr?.message || "Vision verify timed out"}; proceeding fail-open.`);
+      return {
+        verified: false,
+        relevant: true,
+        isRealVideoFootage: true,
+        bestStartSec: sceneCutSec || null,
+        reason: "vision-timeout",
+      };
+    }
 
     if (!visionRes?.data || typeof visionRes.data !== "object") {
       return {

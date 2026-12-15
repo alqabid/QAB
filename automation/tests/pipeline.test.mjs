@@ -35,8 +35,10 @@ import {
   hasUsableYtDlpMetadata,
   isNonRetryableProfileError,
   normalizeNetscapeCookies,
+  orderYtProfilesForNewsClip,
   pickBestSubtitleLang,
 } from "../scripts/scout.mjs";
+import { withTimeout } from "../scripts/lib/free-llm.mjs";
 import { runCommand } from "../scripts/lib/env.mjs";
 import {
   PIPELINE_STAGES,
@@ -1364,7 +1366,9 @@ test("Script-to-Video planner preserves user narration verbatim, parses social l
 
   const portraitFilter = buildAspectSafeNormalizeFilter(1080, 1920);
   assert.equal(portraitFilter.isComplex, true);
-  assert.match(portraitFilter.filter, /gblur=sigma=28/);
+  assert.match(portraitFilter.filter, /scale=320:180/);
+  assert.match(portraitFilter.filter, /boxblur=6:2/);
+  assert.match(portraitFilter.filter, /overlay=\(W-w\)\/2:\(H-h\)\/2/);
 
   const landscapeFilter = buildAspectSafeNormalizeFilter(1920, 1080);
   assert.equal(landscapeFilter.isComplex, false);
@@ -1495,4 +1499,55 @@ test("Checkpoint pause/resume lifecycle, yt-dlp separate --js-runtimes, runComma
   const appSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
   assert.match(appSrc, /handleResumeDocumentary/);
   assert.match(appSrc, /Refresh &amp; Resume/);
+});
+
+test("Gemini/Vision hang guards, HF 402 circuit breaker, cookie profile ordering, and FFmpeg/TTS timeouts are enforced", async () => {
+  const fastVal = await withTimeout(Promise.resolve("ok"), 500, "FastOp");
+  assert.equal(fastVal, "ok");
+  await assert.rejects(
+    () => withTimeout(new Promise(() => {}), 80, "HangingGemini"),
+    /HangingGemini timed out/i
+  );
+
+  const mixedProfiles = [
+    { label: "default-cookieless", args: [] },
+    { label: "cookies+default", args: ["--cookies", "c.txt"] },
+    { label: "cookies+android", args: ["--cookies", "c.txt"] },
+  ];
+  const orderedWithCookies = orderYtProfilesForNewsClip(mixedProfiles);
+  assert.equal(orderedWithCookies[0].label, "cookies+default");
+  assert.equal(orderedWithCookies[1].label, "cookies+android");
+  assert.equal(orderedWithCookies[2].label, "default-cookieless");
+
+  const cookielessOnly = orderYtProfilesForNewsClip([
+    { label: "ios-cookieless", args: [] },
+    { label: "default-cookieless", args: [] },
+  ]);
+  assert.equal(cookielessOnly[0].label, "default-cookieless");
+
+  const scoutSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "scout.mjs"), "utf8");
+  assert.match(scoutSrc, /profile\.label\.startsWith\("cookies\+"\)\s*&&\s*\/cookies are no longer valid/);
+
+  const freeLlmSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "free-llm.mjs"), "utf8");
+  assert.match(freeLlmSrc, /hfCreditsExhausted = true/);
+  assert.match(freeLlmSrc, /res\.status === 402/);
+  assert.match(freeLlmSrc, /withTimeout\(\s*ai\.models\.generateContent/);
+
+  const geminiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "gemini.mjs"), "utf8");
+  assert.match(geminiSrc, /AbortController/);
+  assert.match(geminiSrc, /ctrl\.signal/);
+
+  const visSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "vision-verify.mjs"), "utf8");
+  assert.match(visSrc, /timeoutMs:\s*12_000/);
+  assert.match(visSrc, /withTimeout\(/);
+
+  const envSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "env.mjs"), "utf8");
+  assert.match(envSrc, /probeMedia[\s\S]*timeoutMs:\s*15_000/);
+
+  const ttsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "tts.mjs"), "utf8");
+  assert.match(ttsSrc, /edgeTtsCmd,\s*args,\s*\{\s*timeoutMs:\s*35_000\s*\}/);
+
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /normalizeClipTo1080p[\s\S]*timeoutMs:\s*45_000/);
+  assert.match(docSrc, /tryWriteCustomThumbnail[\s\S]*timeoutMs:\s*20_000/);
 });

@@ -3,6 +3,34 @@ import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { getGeminiTextModels } from "./gemini.mjs";
 
+let hfCreditsExhausted = false;
+let hfSkipLogged = false;
+
+export function isHfCreditsExhausted() {
+  return hfCreditsExhausted;
+}
+
+export function resetHfCreditsFlag() {
+  hfCreditsExhausted = false;
+  hfSkipLogged = false;
+}
+
+/**
+ * Races any promise against a strict wall-clock deadline and clears the timer on settle.
+ */
+export function withTimeout(promise, ms, label = "Operation") {
+  const timeoutMs = Math.max(50, Number(ms) || 15_000);
+  let timer = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`${label} timed out after ${Math.round(timeoutMs / 1000)}s`));
+    }, timeoutMs);
+  });
+  return Promise.race([Promise.resolve(promise), timeoutPromise]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 export function parseRobustLlmJson(text) {
   let cleaned = String(text || "")
     .replace(/<think>[\s\S]*?<\/think>/gi, "")
@@ -53,6 +81,9 @@ async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userProm
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.warn(`[${tag}] ${model} HTTP ${res.status}: ${body.slice(0, 120)}`);
+      if (res.status === 402 && /router\.huggingface\.co/i.test(url)) {
+        hfCreditsExhausted = true;
+      }
       return null;
     }
     const data = await res.json();
@@ -88,13 +119,17 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
   if (geminiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey: geminiKey });
-      const models = await getGeminiTextModels(geminiKey);
+      const models = await withTimeout(getGeminiTextModels(geminiKey), 8_000, "Gemini models list");
       for (const model of models) {
         try {
-          const res = await ai.models.generateContent({
-            model,
-            contents: [{ text: `${systemPrompt}\n\n${userPrompt}` }],
-          });
+          const res = await withTimeout(
+            ai.models.generateContent({
+              model,
+              contents: [{ text: `${systemPrompt}\n\n${userPrompt}` }],
+            }),
+            22_000,
+            `Gemini ${model}`
+          );
           const parsed = parseRobustLlmJson(res.text || "");
           if (parsed) return { data: parsed, provider: `gemini:${model}` };
         } catch (err) {
@@ -129,12 +164,13 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
 
   // 4. Hugging Face Router Free Open-Source Models — Qwen 4 flagship + Qwen 3.8 (HF_TOKEN)
   const hfToken = process.env.HF_TOKEN?.trim();
-  if (hfToken) {
+  if (hfToken && !hfCreditsExhausted) {
     for (const model of [
       "Qwen/Qwen4-35B-A3B",
       "Qwen/Qwen3.8-27B",
       "meta-llama/Llama-3.3-70B-Instruct",
     ]) {
+      if (hfCreditsExhausted) break;
       const parsed = await callOpenAiCompatible({
         url: "https://router.huggingface.co/v1/chat/completions",
         apiKey: hfToken,
@@ -146,6 +182,9 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
       });
       if (parsed) return { data: parsed, provider: `huggingface:${model}` };
     }
+  } else if (hfToken && hfCreditsExhausted && !hfSkipLogged) {
+    hfSkipLogged = true;
+    console.warn("[LLM:HF] Skipping Hugging Face Router for remainder of run (HTTP 402 credits exhausted).");
   }
 
   // 4b. Optional Alibaba DashScope Qwen 4 Free Promotional Quota (DASHSCOPE_API_KEY)
@@ -239,6 +278,9 @@ async function callOpenAiVision({
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.warn(`[${tag}] ${model} HTTP ${res.status}: ${body.slice(0, 120)}`);
+      if (res.status === 402 && /router\.huggingface\.co/i.test(url)) {
+        hfCreditsExhausted = true;
+      }
       return null;
     }
     const data = await res.json();
@@ -276,8 +318,9 @@ export async function generateFreeVisionJson({
 
   // 1. Hugging Face Router: Qwen4-35B-A3B native multimodal
   const hfToken = process.env.HF_TOKEN?.trim();
-  if (hfToken) {
+  if (hfToken && !hfCreditsExhausted) {
     for (const model of ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3-VL-30B-A3B-Instruct"]) {
+      if (hfCreditsExhausted) break;
       const parsed = await callOpenAiVision({
         url: "https://router.huggingface.co/v1/chat/completions",
         apiKey: hfToken,
@@ -290,6 +333,9 @@ export async function generateFreeVisionJson({
       });
       if (parsed) return { data: parsed, provider: `huggingface:${model}` };
     }
+  } else if (hfToken && hfCreditsExhausted && !hfSkipLogged) {
+    hfSkipLogged = true;
+    console.warn("[VISION:HF] Skipping Hugging Face Router for remainder of run (HTTP 402 credits exhausted).");
   }
 
   // 2. OpenRouter Free Multimodal Models (google/gemma-4-31b-it:free -> nvidia/nemotron-3.5-super-vl:free)
@@ -315,21 +361,31 @@ export async function generateFreeVisionJson({
   if (geminiKey) {
     try {
       const ai = new GoogleGenAI({ apiKey: geminiKey });
-      const models = await getGeminiTextModels(geminiKey, { preferVision: true });
+      const models = await withTimeout(
+        getGeminiTextModels(geminiKey, { preferVision: true }),
+        8_000,
+        "Gemini vision models list"
+      );
       const parts = [
         { text: `${systemPrompt}\n\n${userPrompt}` },
         ...imageEntries.map((img) => ({ inlineData: { mimeType: img.mime, data: img.b64 } })),
       ];
       for (const model of models.slice(0, 2)) {
         try {
-          const res = await ai.models.generateContent({ model, contents: [{ parts }] });
+          const res = await withTimeout(
+            ai.models.generateContent({ model, contents: [{ parts }] }),
+            16_000,
+            `Gemini Vision ${model}`
+          );
           const parsed = parseRobustLlmJson(res.text || "");
           if (parsed) return { data: parsed, provider: `gemini:${model}` };
         } catch (err) {
           console.warn(`[VISION:Gemini] ${model} failed: ${err?.message || "error"}`);
         }
       }
-    } catch {}
+    } catch (err) {
+      console.warn(`[VISION:Gemini] init failed: ${err?.message || "error"}`);
+    }
   }
 
   return null;

@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { PATHS, commandExists, ffmpegPath, probeMedia, runCommand } from "./env.mjs";
 import { generateFreeAiImage } from "./free-image.mjs";
+import { isHfCreditsExhausted } from "./free-llm.mjs";
 
 export const WAN22_ZEROGPU_SPACES = [
   "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
@@ -336,7 +337,7 @@ export async function generateWan22Video({
 
     // 3. Direct HTTP HF Router fallback when Python/gradio_client is unavailable
     const hfToken = process.env.HF_TOKEN?.trim();
-    if (!generated && hfToken && resolvedMode !== "zerogpu") {
+    if (!generated && hfToken && !isHfCreditsExhausted() && resolvedMode !== "zerogpu") {
       generated = await fetchDirectHfRouterWan22({
         prompt: cinemaPrompt,
         hfToken,
@@ -350,23 +351,27 @@ export async function generateWan22Video({
     }
 
     // Normalize output video cleanly to exact target dimensions, 30fps H.264 yuv420p
-    await runCommand(ffmpegPath, [
-      "-y",
-      "-i",
-      rawOutPath,
-      "-vf",
-      `scale=${target.width}:${target.height}:force_original_aspect_ratio=increase,crop=${target.width}:${target.height},fps=30`,
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "21",
-      "-pix_fmt",
-      "yuv420p",
-      "-an",
-      outMp4Path,
-    ]);
+    await runCommand(
+      ffmpegPath,
+      [
+        "-y",
+        "-i",
+        rawOutPath,
+        "-vf",
+        `scale=${target.width}:${target.height}:force_original_aspect_ratio=increase,crop=${target.width}:${target.height},fps=30`,
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "21",
+        "-pix_fmt",
+        "yuv420p",
+        "-an",
+        outMp4Path,
+      ],
+      { timeoutMs: 45_000 }
+    );
 
     if (fs.existsSync(outMp4Path) && fs.statSync(outMp4Path).size > 25_000) {
       const probe = await probeMedia(outMp4Path).catch(() => null);
