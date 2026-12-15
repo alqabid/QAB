@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import {
@@ -12,7 +13,8 @@ import {
   runCommand,
   toKebab,
 } from "./lib/env.mjs";
-import { generateFreeLlmJson } from "./lib/free-llm.mjs";
+import { generateFreeLlmJson, withTimeout } from "./lib/free-llm.mjs";
+import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { discoverWisdomVideos, inspectWisdomUrl, resolvePinterestPinVideo } from "./lib/wisdom-scout.mjs";
 import { buildDocumentaryCaptionPages } from "./documentary.mjs";
 import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
@@ -429,6 +431,108 @@ export async function scoutWisdomQueue({ vibe = "all", query = "", limit = 10 } 
   return { added, total: db.items.length, items: found.items || [] };
 }
 
+export function pickBestFrameScore({ yAvg = 0, fileBytes = 0 } = {}) {
+  const y = Math.max(0, Math.min(255, Number(yAvg) || 0));
+  const bytes = Math.max(0, Number(fileBytes) || 0);
+  if (bytes < 4000) return 0;
+
+  let lightScore = 0;
+  if (y >= 65 && y <= 195) {
+    lightScore = 60;
+  } else if (y < 32 || y > 235) {
+    lightScore = 8;
+  } else if (y < 65) {
+    lightScore = 15 + ((y - 32) / 33) * 45;
+  } else {
+    lightScore = 15 + ((235 - y) / 40) * 45;
+  }
+
+  const detailScore = Math.min(40, (bytes / 120_000) * 40);
+  return Math.round(lightScore + detailScore);
+}
+
+export async function extractBestSpeakerPortrait({
+  videoPath,
+  durationSec,
+  workDir,
+  publicStageDir,
+  projectId,
+}) {
+  const dur = Math.max(2, Number(durationSec) || 12);
+  const ratios = [0.14, 0.28, 0.44, 0.62, 0.78];
+  let best = null;
+
+  for (let idx = 0; idx < ratios.length; idx++) {
+    const grabSec = Math.max(0.4, Math.min(dur - 0.3, Number((dur * ratios[idx]).toFixed(2))));
+    const candPath = path.join(workDir, `thumb-cand-${idx + 1}.jpg`);
+    try {
+      await runCommand(
+        ffmpegPath,
+        [
+          "-y",
+          "-ss",
+          String(grabSec),
+          "-i",
+          videoPath,
+          "-frames:v",
+          "1",
+          "-vf",
+          "scale=1280:-2:flags=lanczos,eq=contrast=1.06:saturation=1.06:brightness=0.02,unsharp=5:5:0.7:3:3:0.3",
+          "-update",
+          "1",
+          "-q:v",
+          "2",
+          candPath,
+        ],
+        { timeoutMs: 12_000 }
+      );
+      if (!fs.existsSync(candPath)) continue;
+      const fileBytes = fs.statSync(candPath).size;
+      const stats = spawnSync(
+        ffmpegPath,
+        ["-v", "info", "-i", candPath, "-vf", "signalstats,metadata=mode=print", "-f", "null", "-"],
+        { encoding: "utf8", windowsHide: true }
+      );
+      const yMatch = (stats.stderr || "").match(/lavfi\.signalstats\.YAVG=([\d.]+)/);
+      const yAvg = yMatch ? Number(yMatch[1]) : 96;
+      const score = pickBestFrameScore({ yAvg, fileBytes });
+      if (!best || score > best.score) {
+        best = { candPath, grabSec, yAvg, fileBytes, score };
+      }
+    } catch {}
+  }
+
+  let faceRel = "";
+  let cutoutRel = "";
+  if (best && fs.existsSync(best.candPath)) {
+    const faceAbs = path.join(publicStageDir, "face-thumb.jpg");
+    fs.copyFileSync(best.candPath, faceAbs);
+    faceRel = `wisdom-assets/${projectId}/face-thumb.jpg`;
+
+    const cutoutAbs = path.join(publicStageDir, "speaker-cutout.png");
+    let cutoutOk = false;
+    try {
+      const res = await withTimeout(
+        removeBackgroundToPng(faceAbs, cutoutAbs),
+        45_000,
+        "Wisdom portrait cutout"
+      );
+      if (res?.ok && fs.existsSync(cutoutAbs) && fs.statSync(cutoutAbs).size > 2000) {
+        cutoutRel = `wisdom-assets/${projectId}/speaker-cutout.png`;
+        cutoutOk = true;
+      }
+    } catch (cutErr) {
+      console.warn(`[WISDOM:THUMB] Portrait cutout fallback (${String(cutErr?.message || cutErr).slice(0, 90)})`);
+    }
+
+    console.log(
+      `[WISDOM:THUMB] Speaker frame selected (t=${best.grabSec}s, yAvg=${best.yAvg}, score=${best.score}, cutout=${cutoutOk ? "yes" : "no"})`
+    );
+  }
+
+  return { faceRel, cutoutRel };
+}
+
 async function prepareWisdomSegmentMedia({
   cand,
   segIndex,
@@ -585,6 +689,7 @@ export async function produceWisdomVideo(opts = {}) {
   const segments = [];
   let combinedTranscript = "";
   let leadFaceRel = "";
+  let leadCutoutRel = "";
   const triedUrls = new Set();
 
   for (let i = 0; i < pickedItems.length; i++) {
@@ -676,35 +781,17 @@ export async function produceWisdomVideo(opts = {}) {
           : item.speaker,
     });
 
-    // Extract sharp full-color portrait keyframe for thumbnail on first clip
+    // Extract sharpest well-lit full-color speaker frame + studio cutout for thumbnail on first clip
     if (i === 0) {
-      const faceAbs = path.join(publicStageDir, "face-thumb.jpg");
-      const grabSec = Math.max(0.5, Number((prepared.exactDurSec * 0.32).toFixed(1)));
-      try {
-        await runCommand(
-          ffmpegPath,
-          [
-            "-y",
-            "-ss",
-            String(grabSec),
-            "-i",
-            prepared.rawPath,
-            "-frames:v",
-            "1",
-            "-vf",
-            "scale=1280:-2:flags=lanczos,eq=contrast=1.05:saturation=1.05,unsharp=5:5:0.65:3:3:0.3",
-            "-update",
-            "1",
-            "-q:v",
-            "2",
-            faceAbs,
-          ],
-          { timeoutMs: 15_000 }
-        );
-        if (fs.existsSync(faceAbs) && fs.statSync(faceAbs).size > 4000) {
-          leadFaceRel = `wisdom-assets/${projectId}/face-thumb.jpg`;
-        }
-      } catch {}
+      const portrait = await extractBestSpeakerPortrait({
+        videoPath: prepared.rawPath,
+        durationSec: prepared.exactDurSec,
+        workDir,
+        publicStageDir,
+        projectId,
+      }).catch(() => ({ faceRel: "", cutoutRel: "" }));
+      if (portrait.faceRel) leadFaceRel = portrait.faceRel;
+      if (portrait.cutoutRel) leadCutoutRel = portrait.cutoutRel;
     }
 
     if (prepared.segTranscript) {
@@ -753,8 +840,10 @@ export async function produceWisdomVideo(opts = {}) {
     id: "QabWisdomThumb",
     inputProps: {
       faceImageSrc: leadFaceRel || pickedItems[0]?.thumbnailUrl || undefined,
+      speakerCutoutSrc: leadCutoutRel || undefined,
+      fullTitle: finalTitle.replace(/\s*#shorts\b/gi, "").trim(),
       quoteText: pkg.thumbQuote,
-      speakerName: pickedItems[0]?.speaker || "Life Wisdom",
+      speakerName: pickedItems[0]?.speaker || "",
       topicTag: pkg.topicTag || "LIFE WISDOM",
       brandHandle: "@qabid1",
     },

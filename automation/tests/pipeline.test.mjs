@@ -165,6 +165,7 @@ import {
   deriveTitleAndQuoteFromTranscript,
   evaluateWisdomMessageDepth,
   isJunkSourceTitle,
+  pickBestFrameScore,
 } from "../scripts/wisdom.mjs";
 import { mergeWisdomDb } from "../scripts/sync-state.mjs";
 import {
@@ -1732,6 +1733,18 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
 
   const wisdomThumbTsx = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdomThumb.tsx"), "utf8");
   assert.equal(/grayscale\(100%\)/i.test(wisdomThumbTsx), false, "QabWisdomThumb must stay full color");
+  assert.match(wisdomThumbTsx, /export function computeWisdomThumbTitleSize/);
+  assert.match(wisdomThumbTsx, /export function splitWisdomThumbTitle/);
+  assert.match(wisdomThumbTsx, /speakerCutoutSrc/);
+  assert.match(wisdomThumbTsx, /fullTitle/);
+
+  assert.match(wisSrc, /removeBackgroundToPng/);
+  assert.match(wisSrc, /extractBestSpeakerPortrait/);
+  assert.match(wisSrc, /fullTitle:\s*finalTitle/);
+  assert.match(wisSrc, /speakerCutoutSrc:\s*leadCutoutRel/);
+  assert.ok(
+    pickBestFrameScore({ yAvg: 120, fileBytes: 95000 }) > pickBestFrameScore({ yAvg: 12, fileBytes: 18000 }) + 40
+  );
 
   const stylesCss = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "styles.css"), "utf8");
   const wisCssBlock = stylesCss.slice(stylesCss.indexOf(".wisdom-thumb-wrap"), stylesCss.indexOf(".wisdom-thumb-fallback"));

@@ -302,9 +302,10 @@ const defaultWisdomProps: WisdomJobProps = {
 };
 
 const defaultWisdomThumbProps: WisdomThumbProps = {
-  quoteText: "Stop Explaining Yourself to People",
-  speakerName: "Monochrome Reflection",
-  topicTag: "STOIC MINDSET",
+  fullTitle: "Why Consistency Beats Talent: The Truth About Outworking Everyone",
+  quoteText: "Consistency Beats Talent",
+  speakerName: "Life Wisdom",
+  topicTag: "LIFE WISDOM",
   brandHandle: "@qabid1",
 };
 

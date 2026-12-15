@@ -625,6 +625,8 @@ export type WisdomJobProps = {
 
 export type WisdomThumbProps = {
   faceImageSrc?: string;
+  speakerCutoutSrc?: string;
+  fullTitle?: string;
   quoteText: string;
   speakerName: string;
   topicTag?: string;
