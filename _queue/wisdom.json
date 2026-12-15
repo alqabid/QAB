@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:28:19.462Z",
+  "updatedAt": "2026-12-15T22:32:09.817Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -103,26 +103,6 @@
       "wisdomScore": 99
     },
     {
-      "id": "wis_dm_x6hblzm_v8cr",
-      "platform": "dailymotion",
-      "title": "10 LAZY BEAUTY HACKS THAT WORK TRIED AND TESTED",
-      "speaker": "5-Minute Crafts",
-      "sourceUrl": "https://www.dailymotion.com/video/x6hblzm",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/NMyqI1gCCrUHrFgGr/x480",
-      "durationSec": 516,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:27:35.307Z",
-      "vibe": "musicians",
-      "wisdomScore": 51
-    },
-    {
       "id": "wis_yt_gibqub2apn_v8e2",
       "platform": "youtube",
       "title": "Tyler, The Creator - advice on embracing yourself…",
@@ -161,6 +141,26 @@
       "createdAt": "2026-12-15T22:27:35.354Z",
       "vibe": "musicians",
       "wisdomScore": 58
+    },
+    {
+      "id": "wis_dm_x6hblzm_v8cr",
+      "platform": "dailymotion",
+      "title": "10 LAZY BEAUTY HACKS THAT WORK TRIED AND TESTED",
+      "speaker": "5-Minute Crafts",
+      "sourceUrl": "https://www.dailymotion.com/video/x6hblzm",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/NMyqI1gCCrUHrFgGr/x480",
+      "durationSec": 516,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.307Z",
+      "vibe": "musicians",
+      "wisdomScore": 51
     },
     {
       "id": "wis_dm_x8m7zo_v8cr",
@@ -699,11 +699,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:28:18.689Z",
       "vibe": "all",
       "wisdomScore": 52,
-      "queuedAt": "2026-12-15T22:27:17.881Z"
+      "queuedAt": "2026-12-15T22:27:17.881Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/MbWLGxJ3RFM",
+      "renderedTitle": "Why Humility Matters More Than Keeping It",
+      "publishedAt": "2026-12-15T22:32:06.086Z"
     },
     {
       "id": "wis_yt_u8oysa4uzm_bipt",
@@ -832,7 +835,7 @@
         "badge": "Native Short Size",
         "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:03:53.311Z",
       "vibe": "all"
     }
@@ -854,6 +857,8 @@
     "https://www.youtube.com/watch?v=obkqjasnqk0",
     "https://dailymotion.com/video/x8m88q6",
     "https://www.youtube.com/watch?v=4nqrj24uavg",
-    "https://www.youtube.com/watch?v=l_qor0fq4sq"
+    "https://www.youtube.com/watch?v=l_qor0fq4sq",
+    "https://www.youtube.com/watch?v=5xbaddvciko",
+    "https://www.pinterest.com/pin/753438212697804310"
   ]
 }
