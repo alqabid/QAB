@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "render-documentary",
-  "proposalId": "doc_mxoxymw9_fc50",
-  "runNumber": 243,
-  "runId": 49461633111,
-  "attempt": 0,
+  "state": "healed_retrying",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxmfzo2z_f2db",
+  "runNumber": 257,
+  "runId": 49599149491,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "published",
-  "errorSummary": "",
-  "diagnosis": "",
-  "fixSummary": "",
+  "category": "ytdlp_cookie_recovery",
+  "errorSummary": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
+  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:13:32.828Z"
+  "updatedAt": "2026-12-15T17:13:35.501Z"
 }
