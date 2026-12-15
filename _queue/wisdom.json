@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:35:01.479Z",
+  "updatedAt": "2026-12-15T22:36:19.305Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -36,11 +36,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:27:59.498Z",
       "vibe": "real-talk",
       "wisdomScore": 59,
-      "queuedAt": "2026-12-15T22:28:19.082Z"
+      "queuedAt": "2026-12-15T22:28:19.082Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/ZmEXCaAVRUc",
+      "renderedTitle": "Why Love Is the Key to True Wealth and Success",
+      "publishedAt": "2026-12-15T22:36:15.905Z"
     },
     {
       "id": "wis_dm_x97cjd0_vqzf",
@@ -97,7 +100,7 @@
         "badge": "Fits Short (60s)",
         "detail": "60s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:27:59.451Z",
       "vibe": "real-talk",
       "wisdomScore": 99
@@ -867,6 +870,8 @@
     "https://dailymotion.com/video/x8m88q6",
     "https://www.youtube.com/watch?v=4nqrj24uavg",
     "https://www.youtube.com/watch?v=l_qor0fq4sq",
+    "https://www.youtube.com/watch?v=0agdmgullqe",
+    "https://dailymotion.com/video/xa60yyy",
     "https://dailymotion.com/video/x22hj5c",
     "https://dailymotion.com/video/x8rfj9z",
     "https://www.youtube.com/watch?v=dlmaiyd7-j4",
