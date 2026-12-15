@@ -1,6 +1,3122 @@
 {
-  "updatedAt": "2026-12-15T16:30:59.180Z",
+  "updatedAt": "2026-12-15T17:13:36.228Z",
   "jobs": {
+    "doc_mxoxymw9_fc50": {
+      "jobId": "doc_mxoxymw9_fc50",
+      "action": "render-documentary",
+      "title": "RONALDO VS MESSI",
+      "status": "COMPLETED",
+      "completedStages": [
+        "research",
+        "thumbnail",
+        "media",
+        "voiceover",
+        "render",
+        "upload"
+      ],
+      "pausedStage": "",
+      "pauseReason": "",
+      "data": {
+        "action": "render-documentary",
+        "title": "RONALDO VS MESSI",
+        "research": {
+          "topic": "RONALDO VS MESSI",
+          "canonicalTitle": "Messi–Ronaldo rivalry",
+          "subjectType": "topic",
+          "bioFacts": {
+            "country": [
+              "Spain",
+              "Portugal",
+              "Argentina"
+            ]
+          },
+          "verifiedSocials": [],
+          "socialVideoUrls": [
+            {
+              "url": "https://www.youtube.com/watch?v=Pi7kHbP6RQE",
+              "sourceUrl": "https://www.youtube.com/watch?v=Pi7kHbP6RQE",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Messi vs Ronaldo - The Golden Rivalry | Film 2022"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=sO7WoHmpvCE",
+              "sourceUrl": "https://www.youtube.com/watch?v=sO7WoHmpvCE",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Cristiano Ronaldo's Rivalry With Lionel Messi | RONALDO (2015)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=2mh_ZICm-EU",
+              "sourceUrl": "https://www.youtube.com/watch?v=2mh_ZICm-EU",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "\"I want to have dinner with Messi!\" Cristiano Ronaldo talks his greatest rival"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=86b1wygMpyM",
+              "sourceUrl": "https://www.youtube.com/watch?v=86b1wygMpyM",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Cristiano Ronaldo: I am better than Lionel Messi  - BBC News"
+            }
+          ],
+          "images": [
+            {
+              "title": "Messi–Ronaldo rivalry Portrait",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cristiano_Ronaldo_and_Lionel_Messi_-_Portugal_vs_Argentina%2C_9th_February_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+              "fullUrl": "https://en.wikipedia.org/wiki/Messi%E2%80%93Ronaldo_rivalry",
+              "license": "Wikipedia / Wikimedia"
+            }
+          ],
+          "bibliography": [
+            {
+              "id": 1,
+              "title": "Messi–Ronaldo rivalry — Wikipedia",
+              "publisher": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Messi%E2%80%93Ronaldo_rivalry",
+              "date": "",
+              "type": "encyclopedia"
+            },
+            {
+              "id": 2,
+              "title": "Messi–Ronaldo rivalry (Q18349307) Structured Record",
+              "publisher": "Wikidata",
+              "url": "https://www.wikidata.org/wiki/Q18349307",
+              "date": "",
+              "type": "wikidata"
+            },
+            {
+              "id": 3,
+              "title": "Pep Guardiola: Lionel Messi, Cristiano Ronaldo rivalry prolonged their careers",
+              "publisher": "ESPN",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbzJIY2dLcWdqb25XaUdScmtEQjVKSGpUQm9zVkw4dkxMVEVvS094MXpodVJIcUJHU0FBMDhkempyX24wUHJqUnlBY20zX3RYMHFsNkpuMldjNEdGOEEtVU9HRTIzbUl4bmtCZFpmWmNQdUZ5dGdQa3ZkQlcxVnNYN2NBQ0ZxWVpFdlhDb091cGxCR2o1NExJ?oc=5",
+              "date": "2026-11-25",
+              "type": "news"
+            },
+            {
+              "id": 4,
+              "title": "Cristiano Ronaldo Has the Last Laugh Against His (and Lionel Messi’s) Enemy",
+              "publisher": "Sports Illustrated",
+              "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBpRXVRYUQ3SElNOGp6ZEMzVnRHSXdkNHBNUzdxUmdQbkpBakZ5V01nQ1lKR3ZQd3o2R25aUWd4SXMyOHpVUWdKbnJhaXktRmVBcS1zQy1XM0xMS25kY0NPUGJ6dFU1WDJTY2thQVoza3FYUEVvRjlOVHZ2T0R4QQ?oc=5",
+              "date": "2026-12-12",
+              "type": "news"
+            },
+            {
+              "id": 5,
+              "title": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi",
+              "publisher": "Bolavip US",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRDNaS2JvTHg3OGxqcGVJYjJKd1BNaE9sZlRSTmxvMDM4bjVvQWFydGJrYm4wNVgzV0hIaHFDeXFJX0hBZk5LcHFzYkxBWTJXdDJxdTJELUxrTmpDMnRvb2FLN2FXZmhEMC0yYWVIM1BlQ0JpVmUzTk9QMWVFaVo4dnpRTllqYzFpZUxtWlBkeHdaQmhDaWZrZUFIa0dPWlFpRFRnOHJRUF9CbEttbVpMZDNvVGxQMkcy0gG-AUFVX3lxTE43UDJpcmt3N1FTRHdNWEhldlA1dm5NUGxNUm5UMTJla0VnbXhTQlRPV1IydUZNMXBKWE8wbm5iTDExbmI5ZURsVG1WZHIxaHdaNm11bGpJcXJpWjJqaV9VNHRxUHlCdG9QZXBQME02WmdNd2NtcGhvd3FIeHJaUVV2a21DMDc3ODhsMENHNVBGNHVQRGtYNlZzNXRYdzNzcHZmTGtRZDZIckRsNW5md2NfalN1NDNrc2FlZmdySlE?oc=5",
+              "date": "2026-12-12",
+              "type": "news"
+            },
+            {
+              "id": 6,
+              "title": "Lionel Messi 1st Male Footballer to Join Barbie Universe; Gets His Own Ken Doll",
+              "publisher": "MensXP",
+              "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQ2h2bmozZEpmRmVwV3Q0NDNtZGFIbE10SkhDTlVLYm0zRnlJSVdJdEtlVXVMbHI4V1NRS2FGNktLdW53UE90TkNkaU4xSWVBd1NKTjJUNWhPUWQ4bWFGZElZdW9WcTVYa19mbkE4NUMxVWdwYVpYOGJwMmtsSnFyMm03dzR2eFV2YVFNOGE1dVExemRoMmc2VVR2XzVwcFEwVVN1WlpLYlN4a1pLMU5XY204Rzc1M1NfVE9BMEwybXM2cGM0cVE0NdIBzgFBVV95cUxPdWppU05XU0VzQU1RbFVSd2FSbFJocm9UdkdKLTJjZkh2WnhrdTBpOGpwZlZGUFVySjVPZy12MF9lSkxEMFJZUExtdE5hRDJpU2Y5RXpVOUlwZHp2TW9BOGFCQTRsRjFNU3pIVzI1djZZVi1FN0p4NTVnY19fTGpIU2RoYXRCQXc4cF9WZW1BbHd3QlVXem1XaWwxUUJzTDZ5NzlRRFdBbE5LUG5MR01rX1Q4Qk5mVjh6bDljOW5raDZVbjhMTjdzVFFBQUgzdw?oc=5",
+              "date": "2026-12-15",
+              "type": "news"
+            },
+            {
+              "id": 7,
+              "title": "Why Lionel Messi was turned into a Ken doll before Cristiano Ronaldo - The Athletic",
+              "publisher": "The New York Times",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQS3ZqQjZyY040N0N4NVNaWjhGaEJMT0JRa0xHb01WTzhMS0FaeG5fdW5vbk5SZVpZQUlwa3pzTlFYdUswTWlEckQxTUo0b2k1VmlJRk1vUllCVGNVWTdnQ2o3SWdXdUktUUhMbmR4OWNnMTk5S203cWNHdDBUV0R4bTlWZF9rX3Nvb0I4NXlGTGdMNVpvcGdiRQ?oc=5",
+              "date": "2026-12-09",
+              "type": "news"
+            },
+            {
+              "id": 8,
+              "title": "Real Madrid defeats Celta Vigo 4-0 in Copa del Rey octofinals",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/Real_Madrid_defeats_Celta_Vigo_4-0_in_Copa_del_Rey_octofinals",
+              "date": "2024-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 9,
+              "title": "Messi escapes red card; Ronaldo edges closer to 1000 goals mark but sets unwanted record",
+              "publisher": "ESPN",
+              "url": "https://www.espn.com/espn/story/_/id/50570886/messi-ronaldo-latest-updates-goat-lionel-escapes-red-card-cristiano-closer-1000-goals-unwanted-record",
+              "date": "2026-11-23",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 10,
+              "title": "Messi makes new record as Barça beats Real Madrid 3-2 in LaLiga",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/Messi_makes_new_record_as_Bar%C3%A7a_beats_Real_Madrid_3-2_in_LaLiga",
+              "date": "2026-05-04",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 11,
+              "title": "Cristiano Ronaldo vs. Lionel Messi: who was the greatest footballer?",
+              "publisher": "ft.com",
+              "url": "https://www.ft.com/content/97de9fb9-34b8-4765-bb61-8992f05fcba1",
+              "date": "2023-06-03",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 12,
+              "title": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi",
+              "publisher": "Bolavip",
+              "url": "https://bolavip.com/en/soccer/cristiano-ronaldo-now-just-11-goals-away-from-1000-and-is-much-closer-than-lionel-messi",
+              "date": "2026-12-12",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 2
+            },
+            {
+              "id": 13,
+              "title": "2007/08 UEFA Champions League: Manchester United vs. Barcelona",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/2007%2F08_UEFA_Champions_League%3A_Manchester_United_vs._Barcelona",
+              "date": "2024-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 14,
+              "title": "Messi vs Ronaldo - The Golden Rivalry | Film 2022",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=Pi7kHbP6RQE",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 15,
+              "title": "Cristiano Ronaldo's Rivalry With Lionel Messi | RONALDO (2015)",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=sO7WoHmpvCE",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            }
+          ],
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Messi%E2%80%93Ronaldo_rivalry"
+        },
+        "docMeta": {
+          "projectId": "doc_mxoxymw9_fc50",
+          "creationMode": "ai-research",
+          "videoFormat": "video-essay",
+          "topic": "RONALDO VS MESSI",
+          "canonicalTitle": "Messi–Ronaldo rivalry",
+          "subjectType": "topic",
+          "tone": "investigative",
+          "thumbMood": "empire-noir",
+          "accentColor": "#EF4444",
+          "youtubeTitle": "RONALDO VS MESSI",
+          "logline": "=== VERIFIED OPEN-WEB CONSENSUS (7 verified sources across Bing News, Google News, Hacker News Press, Wikinews) ===\n7 verified sources (7 Tier-1) across 4 engines; recurring consensus terms: lionel (7x), cristiano (4x),",
+          "thumbnail": {
+            "displayWord": "RONALDO VS",
+            "topicLabel": "A DOCUMENTARY",
+            "documentaryTitle": "RONALDO VS MESSI",
+            "plaqueTitle": "Messi–Ronaldo rivalry",
+            "plaqueSub": "DOCUMENTARY",
+            "mood": "empire-noir",
+            "portraitPrompt": "",
+            "scenePrompt": "Widescreen 35mm documentary photograph capturing the world of RONALDO VS MESSI, natural light, clean negative space on left for bold minimal white title, zero text",
+            "mode": "custom",
+            "customThumbRepoPath": "_queue/doc-thumbs/doc_mxoxymw9_fc50.jpg"
+          },
+          "chapters": [
+            {
+              "id": "ch-1",
+              "number": 1,
+              "title": "The Catalyst",
+              "eraLabel": "PROLOGUE",
+              "startSec": 0,
+              "summary": "Real Madrid defeats Celta Vigo 4-0 in Copa del Rey octofinals. but was beaten by fellow La Liga rival Lionel Messi, who Real Madrid fans booed during the game. Ronaldo would have s",
+              "beats": [
+                {
+                  "id": "ch-1-b1",
+                  "layout": "narrative-flow",
+                  "narration": "Real Madrid defeats Celta Vigo 4-0 in Copa del Rey octofinals. but was beaten by fellow La Liga rival Lionel Messi, who Real Madrid fans booed during the game. Ronaldo would have scored a fourth goal but the one he.",
+                  "visualQuery": "RONALDO VS MESSI The Catalyst documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting RONALDO VS MESSI: The Catalyst",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "CH.1",
+                  "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-1-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Messi escapes red card; Ronaldo edges closer to 1000 goals mark but sets unwanted record. A relatively ho-hum week for us over at Messi-Ronaldo watch as Cristiano Ronaldo edged closer to the coveted 1000 goals mark, while Lionel Messi cause a bit of a furore with his on-field actions.",
+                  "visualQuery": "RONALDO VS MESSI archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of RONALDO VS MESSI",
+                  "emphasisWords": [],
+                  "onScreenTitle": "History",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-2",
+              "number": 2,
+              "title": "How It Started",
+              "eraLabel": "ORIGINS",
+              "startSec": 60,
+              "summary": "Pep Guardiola: Lionel Messi, Cristiano Ronaldo rivalry prolonged their careers.",
+              "beats": [
+                {
+                  "id": "ch-2-b1",
+                  "layout": "cinema-broll",
+                  "narration": "Pep Guardiola: Lionel Messi, Cristiano Ronaldo rivalry prolonged their careers.",
+                  "visualQuery": "RONALDO VS MESSI How It Started documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting RONALDO VS MESSI: How It Started",
+                  "emphasisWords": [],
+                  "onScreenTitle": "How It Started",
+                  "statValue": "CH.2",
+                  "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-2-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Why Lionel Messi was turned into a Ken doll before Cristiano Ronaldo - The Athletic.",
+                  "visualQuery": "RONALDO VS MESSI archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of RONALDO VS MESSI",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Relationship between Messi and Ronaldo",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-3",
+              "number": 3,
+              "title": "The Turning Point",
+              "eraLabel": "TURNING POINT",
+              "startSec": 120,
+              "summary": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi. Cristiano Ronaldo is closing in on 1,000 career goals after scoring No. 989 for Al Nassr,",
+              "beats": [
+                {
+                  "id": "ch-3-b1",
+                  "layout": "impact-word",
+                  "narration": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi. Cristiano Ronaldo is closing in on 1,000 career goals after scoring No. 989 for Al Nassr, extending his lead over Lionel Messi.",
+                  "visualQuery": "RONALDO VS MESSI The Turning Point documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting RONALDO VS MESSI: The Turning Point",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "CH.3",
+                  "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-3-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Cristiano Ronaldo records only second assist of 2026, far fewer than Lionel Messi. Throughout 2026, Lionel Messi has significantly outperformed Cristiano Ronaldo when it comes to setting up his teammates for goals.",
+                  "visualQuery": "RONALDO VS MESSI archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of RONALDO VS MESSI",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Awards and records",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-4",
+              "number": 4,
+              "title": "Global Impact",
+              "eraLabel": "SCALE",
+              "startSec": 180,
+              "summary": "Secret condition wrecks dream of Ronaldo and Messi in the same team. The fans' dream of seeing Portugal's Cristiano Ronaldo, captain of Saudi club Al Nassr, and Argentina's Lionel",
+              "beats": [
+                {
+                  "id": "ch-4-b1",
+                  "layout": "narrative-flow",
+                  "narration": "Secret condition wrecks dream of Ronaldo and Messi in the same team. The fans' dream of seeing Portugal's Cristiano Ronaldo, captain of Saudi club Al Nassr, and Argentina's Lionel Messi, star of American side Inter Miami, line up in the same team is now hanging in the.",
+                  "visualQuery": "RONALDO VS MESSI Global Impact documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting RONALDO VS MESSI: Global Impact",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Global Impact",
+                  "statValue": "CH.4",
+                  "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-4-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Cristiano Ronaldo Has the Last Laugh Against His (and Lionel Messi’s) Enemy.",
+                  "visualQuery": "RONALDO VS MESSI archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of RONALDO VS MESSI",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Player statistics",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-5",
+              "number": 5,
+              "title": "Defining Moments",
+              "eraLabel": "SHIFT",
+              "startSec": 240,
+              "summary": "Three icons, one era: The numbers behind Messi, Ronaldo and Neymar. Cristiano Ronaldo's retirement from international football marks the end of a golden era, bringing the curtain d",
+              "beats": [
+                {
+                  "id": "ch-5-b1",
+                  "layout": "cinema-broll",
+                  "narration": "Three icons, one era: The numbers behind Messi, Ronaldo and Neymar. Cristiano Ronaldo's retirement from international football marks the end of a golden era, bringing the curtain down on a generation that gave football some of its greatest moments. From Ronaldo's...",
+                  "visualQuery": "RONALDO VS MESSI Defining Moments documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting RONALDO VS MESSI: Defining Moments",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Defining Moments",
+                  "statValue": "CH.5",
+                  "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-5-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Watch Ronaldo vs. Messi - Face Off! (Disney Plus).",
+                  "visualQuery": "RONALDO VS MESSI archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of RONALDO VS MESSI",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Head-to-head",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "assetFiles": [
+            "clip-1.mp4",
+            "clip-2.mp4",
+            "clip-3.mp4",
+            "clip-4.mp4",
+            "clip-5.mp4",
+            "clip-6.mp4",
+            "clip-7.mp4",
+            "clip-8.mp4",
+            "clip-9.mp4",
+            "clip-10.mp4",
+            "img-1.jpg"
+          ],
+          "clipFiles": [
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+              "query": "The Catalyst. Real Madrid Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS Philippines",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-2.mp4",
+              "query": "The Catalyst. Real Madrid Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS Thailand",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-3.mp4",
+              "query": "The Catalyst. Real Madrid Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS USA",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-4.mp4",
+              "query": "The Catalyst. Real Madrid Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS Hong Kong",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-5.mp4",
+              "query": "Celta Vigo Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS MENA",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-6.mp4",
+              "query": "Celta Vigo Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS Hong Kong",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-7.mp4",
+              "query": "Celta Vigo Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS USA",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-8.mp4",
+              "query": "Celta Vigo Messi–Ronaldo rivalry",
+              "title": "Lionel Messi & the Cristiano Ronaldo Rivalry",
+              "credit": "Footage: beIN SPORTS Thailand",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-9.mp4",
+              "query": "RONALDO VS MESSI The Catalyst documentary footage",
+              "title": "Messi Roasts Ronaldo’s Rusted Pool! 😭 | CR7 vs Messi Comedy & Revenge #Viral #Funny",
+              "credit": "Footage: Trending AI Shorts",
+              "durationFrames": 446
+            },
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/clip-10.mp4",
+              "query": "RONALDO VS MESSI The Catalyst documentary footage",
+              "title": "¡Se acabó la rivalidad! Cristiano dedica emotivo mensaje a Messi",
+              "credit": "Footage: Milenio",
+              "durationFrames": 412
+            }
+          ],
+          "localImages": [
+            {
+              "relPath": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "aspectRatio": 0.75,
+              "credit": ""
+            }
+          ],
+          "beatEntityImages": [],
+          "beatAiVideos": [],
+          "beatMusicSnippets": []
+        },
+        "voiceover": {
+          "renderedBeats": [
+            {
+              "id": "ch-1-b1",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "Real Madrid defeats Celta Vigo 4-0 in Copa del Rey octofinals. but was beaten by fellow La Liga rival Lionel Messi, who Real Madrid fans booed during the game. Ronaldo would have scored a fourth goal but the one he.",
+              "durationInFrames": 499,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-1.mp3",
+              "captions": [
+                {
+                  "startMs": 160,
+                  "endMs": 3460,
+                  "words": [
+                    {
+                      "text": "Real",
+                      "startMs": 160,
+                      "endMs": 400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Madrid",
+                      "startMs": 400,
+                      "endMs": 760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "defeats",
+                      "startMs": 760,
+                      "endMs": 1360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Celta",
+                      "startMs": 1360,
+                      "endMs": 1960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Vigo",
+                      "startMs": 1960,
+                      "endMs": 2200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "4-0",
+                      "startMs": 2200,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Pulgadas",
+                      "startMs": 2960,
+                      "endMs": 3460,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3460,
+                  "endMs": 6020,
+                  "words": [
+                    {
+                      "text": "Copa",
+                      "startMs": 3460,
+                      "endMs": 3860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "del",
+                      "startMs": 3860,
+                      "endMs": 4020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Rey",
+                      "startMs": 4020,
+                      "endMs": 4180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Octofinals",
+                      "startMs": 4180,
+                      "endMs": 5120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "but",
+                      "startMs": 5120,
+                      "endMs": 5620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "was",
+                      "startMs": 5620,
+                      "endMs": 5760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "beaten",
+                      "startMs": 5760,
+                      "endMs": 6020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6020,
+                  "endMs": 8900,
+                  "words": [
+                    {
+                      "text": "by",
+                      "startMs": 6020,
+                      "endMs": 6300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fellow",
+                      "startMs": 5840,
+                      "endMs": 6680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "La",
+                      "startMs": 6680,
+                      "endMs": 6960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Liga",
+                      "startMs": 6960,
+                      "endMs": 7280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "rival",
+                      "startMs": 7280,
+                      "endMs": 7760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 7760,
+                      "endMs": 8180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 8180,
+                      "endMs": 8900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8900,
+                  "endMs": 11280,
+                  "words": [
+                    {
+                      "text": "who",
+                      "startMs": 8900,
+                      "endMs": 9280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Real",
+                      "startMs": 9280,
+                      "endMs": 9520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Madrid",
+                      "startMs": 9520,
+                      "endMs": 9980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fans",
+                      "startMs": 9980,
+                      "endMs": 10460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "booed",
+                      "startMs": 10460,
+                      "endMs": 10900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "during",
+                      "startMs": 10900,
+                      "endMs": 11140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 11140,
+                      "endMs": 11280,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11280,
+                  "endMs": 13200,
+                  "words": [
+                    {
+                      "text": "game",
+                      "startMs": 11280,
+                      "endMs": 11540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 11980,
+                      "endMs": 12180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "would",
+                      "startMs": 12180,
+                      "endMs": 12480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "have",
+                      "startMs": 12480,
+                      "endMs": 12570,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "scored",
+                      "startMs": 12560,
+                      "endMs": 12800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 12800,
+                      "endMs": 13000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fourth",
+                      "startMs": 13000,
+                      "endMs": 13200,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13200,
+                  "endMs": 14820,
+                  "words": [
+                    {
+                      "text": "goal",
+                      "startMs": 13200,
+                      "endMs": 13700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "but",
+                      "startMs": 13700,
+                      "endMs": 14040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 14040,
+                      "endMs": 14160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "one",
+                      "startMs": 14160,
+                      "endMs": 14400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "he",
+                      "startMs": 14400,
+                      "endMs": 14820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS Philippines",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-2.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Thailand"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS Philippines",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "Real Madrid defeats Celta Vigo 4-0 in Copa del Rey octofinals.",
+              "statValue": "CH.1",
+              "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh"
+            },
+            {
+              "id": "ch-1-b2",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "Messi escapes red card; Ronaldo edges closer to 1000 goals mark but sets unwanted record. A relatively ho-hum week for us over at Messi-Ronaldo watch as Cristiano Ronaldo edged closer to the coveted 1000 goals mark, while Lionel Messi cause a bit of a furore with his on-field actions.",
+              "durationInFrames": 636,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-2.mp3",
+              "captions": [
+                {
+                  "startMs": 140,
+                  "endMs": 3380,
+                  "words": [
+                    {
+                      "text": "Messi",
+                      "startMs": 140,
+                      "endMs": 380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "escapes",
+                      "startMs": 380,
+                      "endMs": 900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "red",
+                      "startMs": 900,
+                      "endMs": 1240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "card",
+                      "startMs": 1240,
+                      "endMs": 1880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 2140,
+                      "endMs": 2380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "edges",
+                      "startMs": 2380,
+                      "endMs": 2860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "closer",
+                      "startMs": 2860,
+                      "endMs": 3380,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3380,
+                  "endMs": 6680,
+                  "words": [
+                    {
+                      "text": "to",
+                      "startMs": 3380,
+                      "endMs": 3620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "1,000",
+                      "startMs": 3620,
+                      "endMs": 4480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "goals",
+                      "startMs": 4480,
+                      "endMs": 4780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "mark",
+                      "startMs": 4780,
+                      "endMs": 5260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "but",
+                      "startMs": 5260,
+                      "endMs": 5540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "sets",
+                      "startMs": 5540,
+                      "endMs": 6060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "unwanted",
+                      "startMs": 6060,
+                      "endMs": 6680,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6680,
+                  "endMs": 9700,
+                  "words": [
+                    {
+                      "text": "record",
+                      "startMs": 6680,
+                      "endMs": 7160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "A",
+                      "startMs": 7640,
+                      "endMs": 7740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "relatively",
+                      "startMs": 7740,
+                      "endMs": 8200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "ho-hum",
+                      "startMs": 8200,
+                      "endMs": 8820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "week",
+                      "startMs": 8820,
+                      "endMs": 9140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "for",
+                      "startMs": 9140,
+                      "endMs": 9360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "us",
+                      "startMs": 9360,
+                      "endMs": 9700,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9700,
+                  "endMs": 12140,
+                  "words": [
+                    {
+                      "text": "over",
+                      "startMs": 9700,
+                      "endMs": 10100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "at",
+                      "startMs": 10100,
+                      "endMs": 10240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi-Ronaldo",
+                      "startMs": 10240,
+                      "endMs": 10920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "watch",
+                      "startMs": 10920,
+                      "endMs": 11340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 11340,
+                      "endMs": 11600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 11600,
+                      "endMs": 12140,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12140,
+                  "endMs": 15240,
+                  "words": [
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 12140,
+                      "endMs": 12560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "edge",
+                      "startMs": 12560,
+                      "endMs": 13160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "closer",
+                      "startMs": 13160,
+                      "endMs": 13540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 13540,
+                      "endMs": 13820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 13820,
+                      "endMs": 13920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "coveted",
+                      "startMs": 13920,
+                      "endMs": 14340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "1,000",
+                      "startMs": 14340,
+                      "endMs": 15240,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 15240,
+                  "endMs": 17840,
+                  "words": [
+                    {
+                      "text": "goals",
+                      "startMs": 15240,
+                      "endMs": 15520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "mark",
+                      "startMs": 15520,
+                      "endMs": 16100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "while",
+                      "startMs": 16480,
+                      "endMs": 16660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 16660,
+                      "endMs": 17000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 17000,
+                      "endMs": 17300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cause",
+                      "startMs": 17300,
+                      "endMs": 17680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 17680,
+                      "endMs": 17840,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 17840,
+                  "endMs": 19620,
+                  "words": [
+                    {
+                      "text": "bit",
+                      "startMs": 17840,
+                      "endMs": 18120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 18120,
+                      "endMs": 18240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 18240,
+                      "endMs": 18380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "furor",
+                      "startMs": 18380,
+                      "endMs": 18720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 18720,
+                      "endMs": 18960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "his",
+                      "startMs": 18960,
+                      "endMs": 19120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on-field",
+                      "startMs": 19120,
+                      "endMs": 19620,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 19620,
+                  "endMs": 20420,
+                  "words": [
+                    {
+                      "text": "actions",
+                      "startMs": 19620,
+                      "endMs": 20420,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-2.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS Thailand",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-2.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Thailand"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS Thailand",
+              "onScreenTitle": "History",
+              "pressHeadline": "History",
+              "highlightText": "Messi escapes red card; Ronaldo edges closer to 1000 goals mark but sets unwanted record.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none"
+            },
+            {
+              "id": "ch-2-b1",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "ORIGINS",
+              "isChapterOpener": true,
+              "layout": "cinema-broll",
+              "narration": "Pep Guardiola: Lionel Messi, Cristiano Ronaldo rivalry prolonged their careers.",
+              "durationInFrames": 241,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-3.mp3",
+              "captions": [
+                {
+                  "startMs": 170,
+                  "endMs": 3560,
+                  "words": [
+                    {
+                      "text": "Hepgardiola",
+                      "startMs": 170,
+                      "endMs": 1100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Leonel",
+                      "startMs": 1100,
+                      "endMs": 1610,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 1610,
+                      "endMs": 2200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 2200,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 2960,
+                      "endMs": 3560,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3560,
+                  "endMs": 6000,
+                  "words": [
+                    {
+                      "text": "rivalry",
+                      "startMs": 3560,
+                      "endMs": 4160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "prolonged",
+                      "startMs": 4160,
+                      "endMs": 4930,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "their",
+                      "startMs": 4930,
+                      "endMs": 5350,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "careers",
+                      "startMs": 5350,
+                      "endMs": 6000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-3.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS USA",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-3.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS USA"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS USA",
+              "onScreenTitle": "How It Started",
+              "pressHeadline": "How It Started",
+              "highlightText": "Pep Guardiola: Lionel Messi, Cristiano Ronaldo rivalry prolonged their careers.",
+              "statValue": "CH.2",
+              "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh"
+            },
+            {
+              "id": "ch-2-b2",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "ORIGINS",
+              "isChapterOpener": false,
+              "layout": "narrative-flow",
+              "narration": "Why Lionel Messi was turned into a Ken doll before Cristiano Ronaldo - The Athletic.",
+              "durationInFrames": 193,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-4.mp3",
+              "captions": [
+                {
+                  "startMs": 150,
+                  "endMs": 2140,
+                  "words": [
+                    {
+                      "text": "Wiley",
+                      "startMs": 150,
+                      "endMs": 380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 380,
+                      "endMs": 610,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "El",
+                      "startMs": 610,
+                      "endMs": 750,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 750,
+                      "endMs": 1140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "was",
+                      "startMs": 1140,
+                      "endMs": 1370,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "turned",
+                      "startMs": 1370,
+                      "endMs": 1830,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "into",
+                      "startMs": 1830,
+                      "endMs": 2140,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2140,
+                  "endMs": 5220,
+                  "words": [
+                    {
+                      "text": "a",
+                      "startMs": 2140,
+                      "endMs": 2260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "kin",
+                      "startMs": 2210,
+                      "endMs": 2440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "doll",
+                      "startMs": 2440,
+                      "endMs": 2910,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "before",
+                      "startMs": 2910,
+                      "endMs": 3280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 3280,
+                      "endMs": 3990,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 3990,
+                      "endMs": 4890,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 4890,
+                      "endMs": 5220,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5220,
+                  "endMs": 6320,
+                  "words": [
+                    {
+                      "text": "athletic",
+                      "startMs": 5220,
+                      "endMs": 6320,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-4.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS Hong Kong",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-4.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Hong Kong"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS Hong Kong",
+              "onScreenTitle": "Relationship between Messi and Ronaldo",
+              "pressHeadline": "Relationship between Messi and Ronaldo",
+              "highlightText": "Why Lionel Messi was turned into a Ken doll before Cristiano Ronaldo - The Athletic.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none"
+            },
+            {
+              "id": "ch-3-b1",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": true,
+              "layout": "impact-word",
+              "narration": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi. Cristiano Ronaldo is closing in on 1,000 career goals after scoring No. 989 for Al Nassr, extending his lead over Lionel Messi.",
+              "durationInFrames": 574,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-5.mp3",
+              "captions": [
+                {
+                  "startMs": 180,
+                  "endMs": 3460,
+                  "words": [
+                    {
+                      "text": "Cristiano",
+                      "startMs": 180,
+                      "endMs": 940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 940,
+                      "endMs": 1670,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "now",
+                      "startMs": 1670,
+                      "endMs": 2130,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "just",
+                      "startMs": 2130,
+                      "endMs": 2400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "11",
+                      "startMs": 2400,
+                      "endMs": 2810,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "goals",
+                      "startMs": 2810,
+                      "endMs": 3140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "away",
+                      "startMs": 3140,
+                      "endMs": 3460,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3460,
+                  "endMs": 6000,
+                  "words": [
+                    {
+                      "text": "from",
+                      "startMs": 3460,
+                      "endMs": 3690,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "1000",
+                      "startMs": 3690,
+                      "endMs": 4720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 4720,
+                      "endMs": 4840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 4730,
+                      "endMs": 4900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "much",
+                      "startMs": 4900,
+                      "endMs": 5340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "closer",
+                      "startMs": 5340,
+                      "endMs": 5710,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "than",
+                      "startMs": 5710,
+                      "endMs": 6000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6000,
+                  "endMs": 9360,
+                  "words": [
+                    {
+                      "text": "Lionel",
+                      "startMs": 6000,
+                      "endMs": 6650,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 6650,
+                      "endMs": 7280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 7280,
+                      "endMs": 7980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 7980,
+                      "endMs": 8520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 8520,
+                      "endMs": 8750,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "closing",
+                      "startMs": 8750,
+                      "endMs": 9210,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 9210,
+                      "endMs": 9360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9360,
+                  "endMs": 13600,
+                  "words": [
+                    {
+                      "text": "on",
+                      "startMs": 9360,
+                      "endMs": 9510,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "1000",
+                      "startMs": 9510,
+                      "endMs": 10450,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "career",
+                      "startMs": 10450,
+                      "endMs": 10920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "goals",
+                      "startMs": 10920,
+                      "endMs": 11360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "after",
+                      "startMs": 11360,
+                      "endMs": 11660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "scoring",
+                      "startMs": 11660,
+                      "endMs": 12080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "#989",
+                      "startMs": 12080,
+                      "endMs": 13600,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13600,
+                  "endMs": 16320,
+                  "words": [
+                    {
+                      "text": "for",
+                      "startMs": 13600,
+                      "endMs": 13840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Al",
+                      "startMs": 13840,
+                      "endMs": 14100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Nasser",
+                      "startMs": 14100,
+                      "endMs": 14880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "extending",
+                      "startMs": 14880,
+                      "endMs": 15530,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "his",
+                      "startMs": 15530,
+                      "endMs": 15740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "lead",
+                      "startMs": 15740,
+                      "endMs": 16030,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "over",
+                      "startMs": 16030,
+                      "endMs": 16320,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 16320,
+                  "endMs": 17360,
+                  "words": [
+                    {
+                      "text": "Lionel",
+                      "startMs": 16320,
+                      "endMs": 16750,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 16750,
+                      "endMs": 17360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-5.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS MENA",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-5.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS MENA"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS MENA",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "Cristiano Ronaldo now just 11 goals away from 1,000 and is much closer than Lionel Messi.",
+              "statValue": "CH.3",
+              "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh"
+            },
+            {
+              "id": "ch-3-b2",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "Cristiano Ronaldo records only second assist of 2026, far fewer than Lionel Messi. Throughout 2026, Lionel Messi has significantly outperformed Cristiano Ronaldo when it comes to setting up his teammates for goals.",
+              "durationInFrames": 519,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-6.mp3",
+              "captions": [
+                {
+                  "startMs": 180,
+                  "endMs": 3520,
+                  "words": [
+                    {
+                      "text": "Cristiano",
+                      "startMs": 180,
+                      "endMs": 790,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 790,
+                      "endMs": 1390,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "records",
+                      "startMs": 1390,
+                      "endMs": 2030,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "only",
+                      "startMs": 2030,
+                      "endMs": 2360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "second",
+                      "startMs": 2360,
+                      "endMs": 2880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "assist",
+                      "startMs": 2880,
+                      "endMs": 3520,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3520,
+                  "endMs": 7680,
+                  "words": [
+                    {
+                      "text": "of",
+                      "startMs": 3520,
+                      "endMs": 3710,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2026",
+                      "startMs": 3710,
+                      "endMs": 5340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "far",
+                      "startMs": 5340,
+                      "endMs": 5460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fewer",
+                      "startMs": 5350,
+                      "endMs": 5700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "than",
+                      "startMs": 5700,
+                      "endMs": 6000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 6000,
+                      "endMs": 6910,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 6910,
+                      "endMs": 7680,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7680,
+                  "endMs": 10640,
+                  "words": [
+                    {
+                      "text": "Throughout",
+                      "startMs": 7680,
+                      "endMs": 8510,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2026",
+                      "startMs": 8510,
+                      "endMs": 9550,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 9550,
+                      "endMs": 10020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 10020,
+                      "endMs": 10410,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "has",
+                      "startMs": 10410,
+                      "endMs": 10640,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10640,
+                  "endMs": 13920,
+                  "words": [
+                    {
+                      "text": "significantly",
+                      "startMs": 10640,
+                      "endMs": 11690,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "outperformed",
+                      "startMs": 11690,
+                      "endMs": 12600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 12600,
+                      "endMs": 13300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 13300,
+                      "endMs": 13920,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13920,
+                  "endMs": 15580,
+                  "words": [
+                    {
+                      "text": "when",
+                      "startMs": 13920,
+                      "endMs": 14170,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "it",
+                      "startMs": 14170,
+                      "endMs": 14310,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "comes",
+                      "startMs": 14310,
+                      "endMs": 14610,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 14610,
+                      "endMs": 14730,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "setting",
+                      "startMs": 14720,
+                      "endMs": 15150,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "up",
+                      "startMs": 15150,
+                      "endMs": 15460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "his",
+                      "startMs": 15460,
+                      "endMs": 15580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 15470,
+                  "endMs": 16800,
+                  "words": [
+                    {
+                      "text": "teammates",
+                      "startMs": 15470,
+                      "endMs": 16040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "for",
+                      "startMs": 16040,
+                      "endMs": 16230,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "goals",
+                      "startMs": 16230,
+                      "endMs": 16800,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-6.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS Hong Kong",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-6.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Hong Kong"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS Hong Kong",
+              "onScreenTitle": "Awards and records",
+              "pressHeadline": "Awards and records",
+              "highlightText": "Cristiano Ronaldo records only second assist of 2026, far fewer than Lionel Messi.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none"
+            },
+            {
+              "id": "ch-4-b1",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "Secret condition wrecks dream of Ronaldo and Messi in the same team. The fans' dream of seeing Portugal's Cristiano Ronaldo, captain of Saudi club Al Nassr, and Argentina's Lionel Messi, star of American side Inter Miami, line up in the same team is now hanging in the.",
+              "durationInFrames": 622,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-7.mp3",
+              "captions": [
+                {
+                  "startMs": 180,
+                  "endMs": 3530,
+                  "words": [
+                    {
+                      "text": "Secret",
+                      "startMs": 180,
+                      "endMs": 610,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "condition",
+                      "startMs": 610,
+                      "endMs": 1350,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "wrecks",
+                      "startMs": 1350,
+                      "endMs": 1890,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Dream",
+                      "startMs": 1890,
+                      "endMs": 2340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 2340,
+                      "endMs": 2520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 2520,
+                      "endMs": 3220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 3220,
+                      "endMs": 3530,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3530,
+                  "endMs": 5920,
+                  "words": [
+                    {
+                      "text": "Messi",
+                      "startMs": 3530,
+                      "endMs": 4210,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 4210,
+                      "endMs": 4330,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 4330,
+                      "endMs": 4580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "same",
+                      "startMs": 4580,
+                      "endMs": 4910,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "team",
+                      "startMs": 4910,
+                      "endMs": 5360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 5360,
+                      "endMs": 5700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fans",
+                      "startMs": 5700,
+                      "endMs": 5920,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5920,
+                  "endMs": 9230,
+                  "words": [
+                    {
+                      "text": "dream",
+                      "startMs": 5920,
+                      "endMs": 6320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 6320,
+                      "endMs": 6470,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "seeing",
+                      "startMs": 6470,
+                      "endMs": 7010,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Portugal's",
+                      "startMs": 7010,
+                      "endMs": 7780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 7780,
+                      "endMs": 8490,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 8490,
+                      "endMs": 9230,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9230,
+                  "endMs": 11580,
+                  "words": [
+                    {
+                      "text": "captain",
+                      "startMs": 9230,
+                      "endMs": 9600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 9600,
+                      "endMs": 9720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Saudi",
+                      "startMs": 9710,
+                      "endMs": 10000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "club",
+                      "startMs": 10000,
+                      "endMs": 10320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "AlNasser",
+                      "startMs": 10320,
+                      "endMs": 11360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 11360,
+                      "endMs": 11580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11580,
+                  "endMs": 14350,
+                  "words": [
+                    {
+                      "text": "Argentina's",
+                      "startMs": 11580,
+                      "endMs": 12380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 12380,
+                      "endMs": 12820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi",
+                      "startMs": 12820,
+                      "endMs": 13330,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "star",
+                      "startMs": 13330,
+                      "endMs": 13620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 13620,
+                      "endMs": 13760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "American",
+                      "startMs": 13760,
+                      "endMs": 14350,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14350,
+                  "endMs": 16520,
+                  "words": [
+                    {
+                      "text": "side",
+                      "startMs": 14350,
+                      "endMs": 14640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Inner",
+                      "startMs": 14640,
+                      "endMs": 15010,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Miami",
+                      "startMs": 15010,
+                      "endMs": 15680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Line",
+                      "startMs": 15680,
+                      "endMs": 15990,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "up",
+                      "startMs": 15990,
+                      "endMs": 16140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 16140,
+                      "endMs": 16290,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 16290,
+                      "endMs": 16520,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 16520,
+                  "endMs": 18720,
+                  "words": [
+                    {
+                      "text": "same",
+                      "startMs": 16520,
+                      "endMs": 16890,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "team",
+                      "startMs": 16890,
+                      "endMs": 17130,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 17130,
+                      "endMs": 17520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "now",
+                      "startMs": 17520,
+                      "endMs": 17640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "hanging",
+                      "startMs": 17540,
+                      "endMs": 18060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 18060,
+                      "endMs": 18210,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the…",
+                      "startMs": 18210,
+                      "endMs": 18720,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-7.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS USA",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-7.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS USA"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS USA",
+              "onScreenTitle": "Global Impact",
+              "pressHeadline": "Global Impact",
+              "highlightText": "Secret condition wrecks dream of Ronaldo and Messi in the same team.",
+              "statValue": "CH.4",
+              "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh"
+            },
+            {
+              "id": "ch-4-b2",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": false,
+              "layout": "narrative-flow",
+              "narration": "Cristiano Ronaldo Has the Last Laugh Against His (and Lionel Messi’s) Enemy.",
+              "durationInFrames": 186,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-8.mp3",
+              "captions": [
+                {
+                  "startMs": 190,
+                  "endMs": 3310,
+                  "words": [
+                    {
+                      "text": "Cristiano",
+                      "startMs": 190,
+                      "endMs": 750,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 750,
+                      "endMs": 1340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "has",
+                      "startMs": 1340,
+                      "endMs": 1590,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 1590,
+                      "endMs": 1840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "last",
+                      "startMs": 1840,
+                      "endMs": 2170,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "laugh",
+                      "startMs": 2170,
+                      "endMs": 2680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "against",
+                      "startMs": 2680,
+                      "endMs": 3310,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3310,
+                  "endMs": 5520,
+                  "words": [
+                    {
+                      "text": "his",
+                      "startMs": 3310,
+                      "endMs": 3710,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 3710,
+                      "endMs": 3850,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lionel",
+                      "startMs": 3850,
+                      "endMs": 4350,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messi's",
+                      "startMs": 4350,
+                      "endMs": 4980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "enemy",
+                      "startMs": 4980,
+                      "endMs": 5520,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-8.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: beIN SPORTS Thailand",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-8.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Thailand"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: beIN SPORTS Thailand",
+              "onScreenTitle": "Player statistics",
+              "pressHeadline": "Player statistics",
+              "highlightText": "Cristiano Ronaldo Has the Last Laugh Against His (and Lionel Messi’s) Enemy.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none"
+            },
+            {
+              "id": "ch-5-b1",
+              "chapterIndex": 5,
+              "chapterTitle": "Defining Moments",
+              "chapterEra": "SHIFT",
+              "isChapterOpener": true,
+              "layout": "cinema-broll",
+              "narration": "Three icons, one era: The numbers behind Messi, Ronaldo and Neymar. Cristiano Ronaldo's retirement from international football marks the end of a golden era, bringing the curtain down on a generation that gave football some of its greatest moments. From Ronaldo's...",
+              "durationInFrames": 620,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-9.mp3",
+              "captions": [
+                {
+                  "startMs": 250,
+                  "endMs": 3810,
+                  "words": [
+                    {
+                      "text": "3",
+                      "startMs": 250,
+                      "endMs": 400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "icons",
+                      "startMs": 400,
+                      "endMs": 1540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "1",
+                      "startMs": 1540,
+                      "endMs": 1890,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "era",
+                      "startMs": 1890,
+                      "endMs": 2840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 2840,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "numbers",
+                      "startMs": 2870,
+                      "endMs": 3380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "behind",
+                      "startMs": 3380,
+                      "endMs": 3810,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3810,
+                  "endMs": 7200,
+                  "words": [
+                    {
+                      "text": "Messi",
+                      "startMs": 3810,
+                      "endMs": 4470,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo",
+                      "startMs": 4470,
+                      "endMs": 5000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 5000,
+                      "endMs": 5330,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Neymar",
+                      "startMs": 5330,
+                      "endMs": 6080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cristiano",
+                      "startMs": 6080,
+                      "endMs": 6640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo's",
+                      "startMs": 6640,
+                      "endMs": 7200,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7200,
+                  "endMs": 9690,
+                  "words": [
+                    {
+                      "text": "retirement",
+                      "startMs": 7200,
+                      "endMs": 7830,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 7830,
+                      "endMs": 8080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "international",
+                      "startMs": 8080,
+                      "endMs": 8950,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "football",
+                      "startMs": 8950,
+                      "endMs": 9440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "marks",
+                      "startMs": 9440,
+                      "endMs": 9690,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9690,
+                  "endMs": 12660,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 9690,
+                      "endMs": 10010,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "end",
+                      "startMs": 10010,
+                      "endMs": 10760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 10760,
+                      "endMs": 10880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 10800,
+                      "endMs": 10920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "golden",
+                      "startMs": 10880,
+                      "endMs": 11660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "era",
+                      "startMs": 11660,
+                      "endMs": 12080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bringing",
+                      "startMs": 12080,
+                      "endMs": 12660,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12660,
+                  "endMs": 14910,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 12660,
+                      "endMs": 12880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "curtain",
+                      "startMs": 12880,
+                      "endMs": 13390,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "down",
+                      "startMs": 13390,
+                      "endMs": 13680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 13680,
+                      "endMs": 13820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 13820,
+                      "endMs": 13940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "generation",
+                      "startMs": 13890,
+                      "endMs": 14680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 14680,
+                      "endMs": 14910,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14910,
+                  "endMs": 17760,
+                  "words": [
+                    {
+                      "text": "gave",
+                      "startMs": 14910,
+                      "endMs": 15200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "football",
+                      "startMs": 15200,
+                      "endMs": 15940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "some",
+                      "startMs": 15940,
+                      "endMs": 16160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 16160,
+                      "endMs": 16420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "its",
+                      "startMs": 16420,
+                      "endMs": 16560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "greatest",
+                      "startMs": 16560,
+                      "endMs": 17190,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "moments",
+                      "startMs": 17190,
+                      "endMs": 17760,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 17990,
+                  "endMs": 19760,
+                  "words": [
+                    {
+                      "text": "from",
+                      "startMs": 17990,
+                      "endMs": 18370,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ronaldo's",
+                      "startMs": 18370,
+                      "endMs": 19760,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-10.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 412,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Milenio",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-10.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 412,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Milenio"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: Milenio",
+              "onScreenTitle": "Defining Moments",
+              "pressHeadline": "Defining Moments",
+              "highlightText": "Three icons, one era: The numbers behind Messi, Ronaldo and Neymar.",
+              "statValue": "CH.5",
+              "statLabel": "Football rivalry between Lionel Messi and Cristiano Ronaldo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh"
+            },
+            {
+              "id": "ch-5-b2",
+              "chapterIndex": 5,
+              "chapterTitle": "Defining Moments",
+              "chapterEra": "SHIFT",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "Watch Ronaldo vs. Messi - Face Off! (Disney Plus).",
+              "durationInFrames": 150,
+              "audioSrc": "doc-assets/doc_mxoxymw9_fc50/beat-10.mp3",
+              "captions": [
+                {
+                  "startMs": 160,
+                  "endMs": 3700,
+                  "words": [
+                    {
+                      "text": "Watch",
+                      "startMs": 160,
+                      "endMs": 500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Analto",
+                      "startMs": 500,
+                      "endMs": 1100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "vs",
+                      "startMs": 1100,
+                      "endMs": 1300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Messy",
+                      "startMs": 1300,
+                      "endMs": 2350,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Face",
+                      "startMs": 2350,
+                      "endMs": 2500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "off",
+                      "startMs": 2500,
+                      "endMs": 3370,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Disney",
+                      "startMs": 3370,
+                      "endMs": 3700,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3700,
+                  "endMs": 4640,
+                  "words": [
+                    {
+                      "text": "Perdue",
+                      "startMs": 3700,
+                      "endMs": 4640,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_mxoxymw9_fc50/clip-9.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 446,
+              "bgImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+              "bgImageAspect": 0.75,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Trending AI Shorts",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-9.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 446,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Trending AI Shorts"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg",
+                  "aspectRatio": 0.75,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_mxoxymw9_fc50/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: beIN SPORTS Philippines"
+                }
+              ],
+              "mediaCredit": "Footage: Trending AI Shorts",
+              "onScreenTitle": "Head-to-head",
+              "pressHeadline": "Head-to-head",
+              "highlightText": "Watch Ronaldo vs. Messi - Face Off! (Disney Plus).",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none"
+            }
+          ],
+          "chapterTimestamps": [
+            {
+              "title": "The Catalyst",
+              "startSec": 3
+            },
+            {
+              "title": "How It Started",
+              "startSec": 40
+            },
+            {
+              "title": "The Turning Point",
+              "startSec": 54
+            },
+            {
+              "title": "Global Impact",
+              "startSec": 89
+            },
+            {
+              "title": "Defining Moments",
+              "startSec": 116
+            }
+          ],
+          "cursorFrames": 4213,
+          "musicSrc": "audio/music/doc-noir-piano.mp3",
+          "heroImageSrc": "doc-assets/doc_mxoxymw9_fc50/img-1.jpg"
+        },
+        "render": {
+          "durationSec": 150
+        }
+      },
+      "createdAt": "2026-12-15T16:56:59.778Z",
+      "updatedAt": "2026-12-15T17:13:32.815Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IHKgBxYC2K4",
+      "completedAt": "2026-12-15T17:13:32.812Z"
+    },
     "doc_mxopyif2_0a44": {
       "jobId": "doc_mxopyif2_0a44",
       "action": "render-documentary",
