@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:04:35.125Z",
+  "updatedAt": "2026-12-15T19:04:38.806Z",
   "items": [
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -182,11 +182,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:34:56.752Z",
       "vibe": "all",
       "wisdomScore": 72,
-      "queuedAt": "2026-12-15T18:57:06.453Z"
+      "queuedAt": "2026-12-15T18:57:06.453Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/qJLGIhLXYyc",
+      "renderedTitle": "Kobe Bryant: Why Falling Forward Beats Having a Safety Net",
+      "publishedAt": "2026-12-15T19:04:31.527Z"
     },
     {
       "id": "wis_yt_vsceuipbpx_k1v3",
@@ -830,8 +833,9 @@
     "https://dailymotion.com/video/x4jzw19",
     "https://www.youtube.com/watch?v=r72a19lbz7k",
     "https://dailymotion.com/video/x9fkbjk",
-    "https://www.youtube.com/watch?v=4nqrj24uavg",
+    "https://www.youtube.com/watch?v=obkqjasnqk0",
     "https://dailymotion.com/video/x8m88q6",
+    "https://www.youtube.com/watch?v=4nqrj24uavg",
     "https://www.youtube.com/watch?v=l_qor0fq4sq"
   ]
 }
