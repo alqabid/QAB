@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:32:38.393Z",
+  "updatedAt": "2026-12-15T17:32:43.768Z",
   "items": [
     {
       "id": "wis_yt_fscbek8csi_4mtd",
@@ -114,9 +114,12 @@
         "badge": "Choose: Short or 4m Long",
         "detail": "217s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (4m max 7m)."
       },
-      "status": "READY",
+      "status": "RENDERED",
       "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "",
+      "renderedTitle": "Tyler The Creator on Curiosity and Simpler Pleasures",
+      "publishedAt": "2026-12-15T17:32:41.590Z"
     },
     {
       "id": "wis_dm_x9fkbjk_4mm1",
