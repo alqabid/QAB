@@ -4,14 +4,14 @@
   "proposalId": "prop_mxmfzo2z_f2db",
   "runNumber": 260,
   "runId": 49602531096,
-  "attempt": 1,
+  "attempt": 2,
   "maxAttempts": 2,
   "category": "ytdlp_cookie_recovery",
-  "errorSummary": "[WISDOM] Failed: Error: yt-dlp exited with code 1: ERROR: [youtube] lW508pBeih8: Video unavailable. This content isn’t available.",
+  "errorSummary": "[WISDOM] Failed: Error: yt-dlp exited with code 1: ERROR: [youtube] lW508pBeih8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Co",
   "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
   "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:29:13.002Z"
+  "updatedAt": "2026-12-15T17:29:58.541Z"
 }
