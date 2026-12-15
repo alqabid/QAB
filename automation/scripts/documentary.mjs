@@ -43,6 +43,8 @@ import {
   searchYouTubePersonAppearances,
 } from "./lib/media-researcher.mjs";
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
+import { detectSmartEditorialStartSec } from "./lib/smart-editor.mjs";
+import { buildDocumentaryScorePrompt, generateAceStepScore } from "./lib/open-audio.mjs";
 import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
 import { classifySocialUrl, searchSocialFindings } from "./lib/social-researcher.mjs";
@@ -299,6 +301,7 @@ async function buildCartoonThumbnailAssets({
   workDir,
   publicStageDir,
   demoMode,
+  cutoutModel = "",
 }) {
   const thumbCfg = doc.thumbnail || {};
   const mood = thumbCfg.mood || doc.thumbMood || "empire-noir";
@@ -356,7 +359,9 @@ async function buildCartoonThumbnailAssets({
       );
       const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
       const cutPng = path.join(workDir, "thumb-cutout.png");
-      const cutRes = await removeBackgroundToPng(cutSource, cutPng);
+      const cutRes = await removeBackgroundToPng(cutSource, cutPng, {
+        model: cutoutModel || process.env.CUTOUT_MODEL || "",
+      });
       if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
         fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, "thumb-cutout.png"));
         cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
@@ -774,6 +779,7 @@ async function harvestRealVideoClips(
     maxClips = 10,
     harvestBudgetMs = 210_000,
     ytMaxConsecutiveFails = 3,
+    smartEditing = true,
   } = {}
 ) {
   const clipFiles = [];
@@ -851,7 +857,9 @@ async function harvestRealVideoClips(
       const probe = await probeMedia(rawOut).catch(() => null);
       if (!probe || (probe.durationSec || 0) < 1.2) continue;
 
-      const startOffset = detectBestSceneStartSec(rawOut, probe.durationSec || 16);
+      const startOffset = smartEditing
+        ? await detectSmartEditorialStartSec(rawOut, probe.durationSec || 16)
+        : detectBestSceneStartSec(rawOut, probe.durationSec || 16);
       await normalizeClipTo1080p(rawOut, normOut, {
         startOffset,
         durationSec: 16,
@@ -924,7 +932,9 @@ async function harvestRealVideoClips(
           const startOffset =
             Number.isFinite(vis.bestStartSec) && vis.bestStartSec > 0
               ? vis.bestStartSec
-              : detectBestSceneStartSec(rawOut, probe.durationSec || 18);
+              : smartEditing
+                ? await detectSmartEditorialStartSec(rawOut, probe.durationSec || 18)
+                : detectBestSceneStartSec(rawOut, probe.durationSec || 18);
 
           await normalizeClipTo1080p(rawOut, normOut, {
             startOffset,
@@ -1114,6 +1124,7 @@ export async function produceDocumentary(opts = {}) {
   fs.mkdirSync(workDir, { recursive: true });
 
   const useCheckpoint = !opts.demo && !opts.fresh;
+  const engineConfig = queuedDoc?.engineConfig || opts.engineConfig || {};
   const ckpt = useCheckpoint ? getJobCheckpoint(projectId) : null;
   const completedSet = new Set(Array.isArray(ckpt?.completedStages) ? ckpt.completedStages : []);
   let activeStage = "research";
@@ -1246,6 +1257,7 @@ export async function produceDocumentary(opts = {}) {
           workDir,
           publicStageDir,
           demoMode: Boolean(opts.demo),
+          cutoutModel: engineConfig.cutoutModel || "",
         });
         const thumbComposition = await selectComposition({
           serveUrl,
@@ -1384,6 +1396,7 @@ export async function produceDocumentary(opts = {}) {
             socialVideoUrls,
             customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
             maxClips: 10,
+            smartEditing: engineConfig.smartEditing !== false,
           }
         );
 
@@ -1423,8 +1436,11 @@ export async function produceDocumentary(opts = {}) {
           }
         }
 
-        // Generate up to 1-2 bespoke 16:9 Wan2.2 AI cinema video clips (capped low so ZeroGPU queues never stall renders)
-        const maxAiClips = clipFiles.length >= 4 ? 1 : 2;
+        // Generate up to 1-2 bespoke 16:9 Wan2.2 / LTX-Video AI cinema clips (skipped when aiVideoEngine="off")
+        const resolvedAiEngine = String(engineConfig.aiVideoEngine || process.env.AI_VIDEO_ENGINE || "auto")
+          .trim()
+          .toLowerCase();
+        const maxAiClips = resolvedAiEngine === "off" || resolvedAiEngine === "none" ? 0 : clipFiles.length >= 4 ? 1 : 2;
         let aiVidCount = 0;
         for (let bi = 0; bi < flatBeats.length && aiVidCount < maxAiClips; bi++) {
           if (bi !== 0 && bi % 3 !== 2) continue;
@@ -1440,6 +1456,7 @@ export async function produceDocumentary(opts = {}) {
             durationSec: 3.5,
             seed: 42 + bi,
             timeoutMs: 65_000,
+            engine: resolvedAiEngine,
           });
           if (genVid?.path) {
             console.log(
@@ -1604,7 +1621,15 @@ export async function produceDocumentary(opts = {}) {
                 const probed = await probeMedia(voAbs);
                 audioDurSec = Math.max(2.5, probed.durationSec || 4);
                 try {
+                  const prevStt = process.env.WHISPER_ENGINE;
+                  if (engineConfig.sttEngine) {
+                    process.env.WHISPER_ENGINE = String(engineConfig.sttEngine);
+                  }
                   const tr = await transcribeClip(voAbs, workDir);
+                  if (engineConfig.sttEngine) {
+                    if (prevStt === undefined) delete process.env.WHISPER_ENGINE;
+                    else process.env.WHISPER_ENGINE = prevStt;
+                  }
                   const words = tr?.words?.length ? tr.words : buildUniformTimedWords(narration, audioDurSec);
                   captions = buildDocumentaryCaptionPages(words);
                 } catch {
@@ -1761,12 +1786,32 @@ export async function produceDocumentary(opts = {}) {
       }
 
       const musicDir = path.join(PATHS.automation, "public", "audio", "music");
-      musicSrc = pickDocumentaryScore({
-        tone: doc.tone,
-        isMusician,
-        topic: doc.canonicalTitle || topic,
-        musicDir,
-      });
+      if (!opts.demo && engineConfig.musicEngine === "ace-step") {
+        const aceOut = path.join(publicStageDir, "acestep-score.mp3");
+        const acePrompt = buildDocumentaryScorePrompt({
+          topic: doc.canonicalTitle || topic,
+          tone: doc.tone,
+          isMusician,
+        });
+        const aceRes = await generateAceStepScore({
+          prompt: acePrompt,
+          outMp3Path: aceOut,
+          durationSec: 60,
+          timeoutMs: 50_000,
+        });
+        if (aceRes?.ok) {
+          musicSrc = `doc-assets/${projectId}/acestep-score.mp3`;
+          console.log(`[DOC:MUSIC] Generated MIT ACE-Step original underscore -> ${musicSrc}`);
+        }
+      }
+      if (!musicSrc) {
+        musicSrc = pickDocumentaryScore({
+          tone: doc.tone,
+          isMusician,
+          topic: doc.canonicalTitle || topic,
+          musicDir,
+        });
+      }
       heroImageSrc = localImages[0]?.relPath || renderedBeats[0]?.bgImageSrc || undefined;
 
       if (!opts.demo) {

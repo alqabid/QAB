@@ -19,6 +19,12 @@ export const WAN22_PROVIDER_MODELS = [
   "Wan-AI/Wan2.2-T2V-A14B",
 ];
 
+export const LTX_ZEROGPU_SPACES = [
+  "Lightricks/ltx-video-distilled",
+  "Lightricks/LTX-Video-0.9.7-distilled",
+  "fffiloni/LTX-Video-ZeroGPU",
+];
+
 /**
  * Formats a prompt with realistic Wan2.2 cinema motion cues while preventing text/watermarks.
  */
@@ -244,8 +250,10 @@ export async function generateWan22Video({
   seed = 42,
   timeoutMs = 150_000,
   mode = process.env.WAN22_MODE || "auto",
+  engine = process.env.AI_VIDEO_ENGINE || "auto",
 } = {}) {
-  if (process.env.ENABLE_WAN22 === "false") return null;
+  const resolvedEngine = String(engine || "auto").trim().toLowerCase();
+  if (process.env.ENABLE_WAN22 === "false" || resolvedEngine === "off" || resolvedEngine === "none") return null;
   const cinemaPrompt = buildWan22CinemaPrompt(prompt, { aspect, style });
   if (!cinemaPrompt || !outMp4Path) return null;
 
@@ -316,6 +324,8 @@ export async function generateWan22Video({
           String(seed),
           "--mode",
           resolvedMode,
+          "--engine",
+          resolvedEngine,
         ];
         if (effectiveImagePath) {
           pyArgs.push("--image", effectiveImagePath);
@@ -380,7 +390,7 @@ export async function generateWan22Video({
         model: generated.model,
         provider: generated.provider,
         durationSec: probe?.durationSec || durationSec,
-        credit: "Wan2.2 AI Cinema",
+        credit: String(generated.provider || "").startsWith("ltx") ? "LTX-Video AI Cinema" : "Wan2.2 AI Cinema",
       };
     }
     return null;

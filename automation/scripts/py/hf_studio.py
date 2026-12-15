@@ -110,6 +110,18 @@ def _make_gradio_client(space_id: str, hf_token: str | None = None):
     return Client(space_id, **kwargs)
 
 
+LTX_ZEROGPU_SPACES = [
+    "Lightricks/ltx-video-distilled",
+    "Lightricks/LTX-Video-0.9.7-distilled",
+    "fffiloni/LTX-Video-ZeroGPU",
+]
+
+ACE_STEP_SPACES = [
+    "ACE-Step/ACE-Step",
+    "ACE-Music/ACE-Step",
+]
+
+
 def _extract_video_path(res, download_dir: str) -> str | None:
     cand = res
     if isinstance(res, (list, tuple)) and len(res) > 0:
@@ -132,6 +144,139 @@ def _extract_video_path(res, download_dir: str) -> str | None:
     return None
 
 
+def _extract_audio_path(res, download_dir: str) -> str | None:
+    cand = res
+    if isinstance(res, (list, tuple)) and len(res) > 0:
+        cand = res[0]
+    if isinstance(cand, dict):
+        cand = cand.get("path") or cand.get("url")
+    if not cand:
+        return None
+    s = str(cand).strip()
+    if os.path.exists(s):
+        return s
+    if s.startswith(("http://", "https://")):
+        os.makedirs(download_dir, exist_ok=True)
+        dl_path = os.path.join(download_dir, "acestep_dl.wav")
+        urllib.request.urlretrieve(s, dl_path)
+        if os.path.exists(dl_path) and os.path.getsize(dl_path) > 8000:
+            return dl_path
+    return None
+
+
+def generate_ltx_video(
+    prompt: str,
+    out_path: str,
+    image_path: str = "",
+    duration: float = 3.5,
+    seed: int = 42,
+) -> int:
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    hf_token = os.environ.get("HF_TOKEN", "").strip() or None
+    has_image = bool(image_path and os.path.exists(image_path))
+    neg_prompt = (
+        "worst quality, blurry, jittery, distorted faces, text watermark, subtitles"
+    )
+
+    try:
+        from gradio_client import handle_file
+    except Exception as exc:
+        sys.stderr.write(f"[HF_STUDIO] gradio_client unavailable for LTX-Video: {str(exc)[:120]}\n")
+        return _result(False, error="gradio_client unavailable")
+
+    num_frames = max(25, min(121, int(round(float(duration) * 24)) + 1))
+
+    for space_id in LTX_ZEROGPU_SPACES:
+        try:
+            client = _make_gradio_client(space_id, hf_token)
+            res = None
+            if has_image:
+                for api_name in ("/image_to_video", "/generate", "/predict"):
+                    try:
+                        res = client.predict(
+                            prompt=prompt,
+                            negative_prompt=neg_prompt,
+                            input_image_filepath=handle_file(image_path),
+                            height_ui=512,
+                            width_ui=768,
+                            mode="image-to-video",
+                            duration_ui=float(duration),
+                            seed_ui=int(seed),
+                            randomize_seed=False,
+                            api_name=api_name,
+                        )
+                        break
+                    except Exception:
+                        res = None
+            if res is None:
+                try:
+                    res = client.predict(
+                        prompt=prompt,
+                        negative_prompt=neg_prompt,
+                        height=512,
+                        width=768,
+                        num_frames=num_frames,
+                        seed=int(seed),
+                    )
+                except Exception:
+                    res = client.predict(prompt)
+
+            with tempfile.TemporaryDirectory() as tmp_dl:
+                vid_path = _extract_video_path(res, tmp_dl)
+                if vid_path and os.path.exists(vid_path) and os.path.getsize(vid_path) > 20000:
+                    shutil.copyfile(vid_path, out_path)
+                    return _result(
+                        True,
+                        provider=f"ltx-zerogpu:{space_id}",
+                        model="Lightricks/LTX-Video",
+                        path=out_path,
+                    )
+        except Exception as exc:
+            sys.stderr.write(f"[HF_STUDIO] LTX Space {space_id} skipped: {str(exc)[:160]}\n")
+
+    return _result(False, error="No LTX-Video ZeroGPU Space succeeded")
+
+
+def generate_acestep_music(
+    prompt: str,
+    out_path: str,
+    duration: float = 60.0,
+    seed: int = 42,
+) -> int:
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    hf_token = os.environ.get("HF_TOKEN", "").strip() or None
+    for space_id in ACE_STEP_SPACES:
+        try:
+            client = _make_gradio_client(space_id, hf_token)
+            try:
+                res = client.predict(
+                    audio_duration=float(duration),
+                    prompt=prompt,
+                    lyrics="[inst]",
+                    infer_step=27,
+                    guidance_scale=15.0,
+                    manual_seeds=str(int(seed)),
+                    api_name="/__call__",
+                )
+            except Exception:
+                res = client.predict(float(duration), prompt, "[inst]")
+
+            with tempfile.TemporaryDirectory() as tmp_dl:
+                audio_path = _extract_audio_path(res, tmp_dl)
+                if audio_path and os.path.exists(audio_path) and os.path.getsize(audio_path) > 8000:
+                    shutil.copyfile(audio_path, out_path)
+                    return _result(
+                        True,
+                        provider=f"acestep-zerogpu:{space_id}",
+                        model="ACE-Step/ACE-Step-v1-3.5B",
+                        path=out_path,
+                    )
+        except Exception as exc:
+            sys.stderr.write(f"[HF_STUDIO] ACE-Step {space_id} skipped: {str(exc)[:160]}\n")
+
+    return _result(False, error="No ACE-Step ZeroGPU Space succeeded")
+
+
 def generate_wan22_video(
     prompt: str,
     out_path: str,
@@ -140,7 +285,11 @@ def generate_wan22_video(
     steps: int = 6,
     seed: int = 42,
     mode: str = "auto",
+    engine: str = "auto",
 ) -> int:
+    resolved_engine = (engine or os.environ.get("AI_VIDEO_ENGINE", "auto") or "auto").strip().lower()
+    if resolved_engine in ("ltx", "ltx-video", "ltx2"):
+        return generate_ltx_video(prompt, out_path, image_path=image_path, duration=duration, seed=seed)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     hf_token = os.environ.get("HF_TOKEN", "").strip() or None
     resolved_mode = (mode or os.environ.get("WAN22_MODE", "auto") or "auto").strip().lower()
@@ -248,7 +397,12 @@ def generate_wan22_video(
         except Exception as exc:
             sys.stderr.write(f"[HF_STUDIO] InferenceClient Wan2.2 skipped: {str(exc)[:160]}\n")
 
-    return _result(False, error="No Wan2.2 ZeroGPU Space or HF Provider endpoint succeeded")
+    if resolved_engine == "auto" and mode != "provider":
+        ltx_rc = generate_ltx_video(prompt, out_path, image_path=image_path, duration=duration, seed=seed)
+        if ltx_rc == 0:
+            return 0
+
+    return _result(False, error="No Wan2.2/LTX ZeroGPU Space or HF Provider endpoint succeeded")
 
 
 def main():
@@ -275,12 +429,30 @@ def main():
     p_wan.add_argument("--steps", type=int, default=6)
     p_wan.add_argument("--seed", type=int, default=42)
     p_wan.add_argument("--mode", default="auto")
+    p_wan.add_argument("--engine", default="auto")
+
+    p_ltx = sub.add_parser("ltx")
+    p_ltx.add_argument("--prompt", required=True)
+    p_ltx.add_argument("--out", required=True)
+    p_ltx.add_argument("--image", default="")
+    p_ltx.add_argument("--duration", type=float, default=3.5)
+    p_ltx.add_argument("--seed", type=int, default=42)
+
+    p_music = sub.add_parser("music")
+    p_music.add_argument("--prompt", required=True)
+    p_music.add_argument("--out", required=True)
+    p_music.add_argument("--duration", type=float, default=60.0)
+    p_music.add_argument("--seed", type=int, default=42)
 
     args = parser.parse_args()
     if args.cmd == "image":
         sys.exit(generate_image(args.prompt, args.out, args.width, args.height, args.seed))
     if args.cmd == "animate":
         sys.exit(animate_portrait(args.image, args.audio, args.out))
+    if args.cmd == "ltx":
+        sys.exit(generate_ltx_video(args.prompt, args.out, image_path=args.image, duration=args.duration, seed=args.seed))
+    if args.cmd == "music":
+        sys.exit(generate_acestep_music(args.prompt, args.out, duration=args.duration, seed=args.seed))
     if args.cmd == "wan22":
         sys.exit(
             generate_wan22_video(
@@ -291,6 +463,7 @@ def main():
                 steps=args.steps,
                 seed=args.seed,
                 mode=args.mode,
+                engine=args.engine,
             )
         )
 

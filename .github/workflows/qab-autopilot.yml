@@ -216,7 +216,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: automation/.venv
-          key: venv-py312-ytdlp-edgetts-ai-v5-${{ runner.os }}
+          key: venv-py312-ytdlp-edgetts-ai-v6-${{ runner.os }}
 
       - name: Setup Python venv (yt-dlp + edge-tts + open-source AI)
         if: steps.cache-venv.outputs.cache-hit != 'true'
@@ -224,7 +224,7 @@ jobs:
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip
           automation/.venv/bin/pip install yt-dlp edge-tts curl_cffi
-          automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow huggingface_hub gradio_client || true
+          automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow huggingface_hub gradio_client scenedetect[opencv] faster-whisper || true
 
       - name: Refresh yt-dlp to latest version
         run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp curl_cffi || true

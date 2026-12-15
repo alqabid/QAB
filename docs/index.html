@@ -227,11 +227,56 @@
           </div>
 
           <div class="home-caps">
-            <span class="home-cap-pill">Hugging Face FLUX + EchoMimic</span>
-            <span class="home-cap-pill">AI Script &amp; Storyboard Chat</span>
-            <span class="home-cap-pill">Custom Character Roster</span>
-            <span class="home-cap-pill">@remotion/transitions Engine</span>
+            <span class="home-cap-pill">Wan 2.2 + LTX-Video AI Cinema</span>
+            <span class="home-cap-pill">PySceneDetect Smart Cuts</span>
+            <span class="home-cap-pill">Faster-Whisper + Kokoro-82M</span>
+            <span class="home-cap-pill">BiRefNet + ACE-Step MIT</span>
+            <span class="home-cap-pill">Remotion + FFmpeg Engine</span>
           </div>
+
+          <section id="homeOpenStackCard" class="open-stack-card" aria-label="100% Free Open-Source Engine Stack">
+            <div class="open-stack-head">
+              <div>
+                <h3 class="open-stack-title">100% Free Open-Source Video &amp; AI Stack</h3>
+                <p class="open-stack-sub">Self-contained open-weights pipeline — zero per-minute SaaS fees</p>
+              </div>
+              <span class="doc-mini-badge">8 Active Engines</span>
+            </div>
+            <div class="open-stack-grid">
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>Wan 2.2</strong><span class="open-stack-lic">Apache 2.0</span></div>
+                <span class="open-stack-role">I2V / T2V 14B cinema B-roll</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>LTX-Video</strong><span class="open-stack-lic">Open Weights</span></div>
+                <span class="open-stack-role">Fast DiT multi-shot video fallback</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>PySceneDetect</strong><span class="open-stack-lic">BSD</span></div>
+                <span class="open-stack-role">Shot boundaries + OpenCV motion picks</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>Faster-Whisper</strong><span class="open-stack-lic">MIT</span></div>
+                <span class="open-stack-role">CTranslate2 4x word-accurate captions</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>BiRefNet</strong><span class="open-stack-lic">MIT</span></div>
+                <span class="open-stack-role">HD portrait hair &amp; edge matting</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>Kokoro-82M</strong><span class="open-stack-lic">Apache 2.0</span></div>
+                <span class="open-stack-role">Natural local ONNX neural speech</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>ACE-Step</strong><span class="open-stack-lic">MIT</span></div>
+                <span class="open-stack-role">Original AI documentary underscores</span>
+              </div>
+              <div class="open-stack-item">
+                <div class="open-stack-top"><strong>Remotion + FFmpeg</strong><span class="open-stack-lic">OSS</span></div>
+                <span class="open-stack-role">1080p transitions, LUTs &amp; mastering</span>
+              </div>
+            </div>
+          </section>
         </main>
 
         <!-- PAGE 2: CREATE (LIVE SHORTS) -->
@@ -952,6 +997,49 @@
                   </div>
                   <div id="docBibliographyList" class="doc-bib-list"></div>
                 </div>
+
+                <details id="docEngineConfigPanel" class="doc-panel engine-config-panel">
+                  <summary class="engine-config-summary">
+                    <span>⚡ Open-Source AI &amp; Editing Engines</span>
+                    <span class="doc-mini-badge">Wan 2.2 · LTX-Video · PySceneDetect · Faster-Whisper · BiRefNet · ACE-Step</span>
+                  </summary>
+                  <div class="engine-config-grid">
+                    <div class="field-wrap">
+                      <label for="docAiVideoEngineSelect">AI B-Roll Generator</label>
+                      <select id="docAiVideoEngineSelect" class="field-input">
+                        <option value="auto" selected>Auto: Wan 2.2 → LTX-Video</option>
+                        <option value="wan2.2">Wan 2.2 Cinema</option>
+                        <option value="ltx-video">LTX-Video Fast DiT</option>
+                        <option value="off">Real Clips Only (Fastest)</option>
+                      </select>
+                    </div>
+                    <div class="field-wrap">
+                      <label for="docMusicEngineSelect">Documentary Underscore</label>
+                      <select id="docMusicEngineSelect" class="field-input">
+                        <option value="curated" selected>Curated Cinema Beds (Fast)</option>
+                        <option value="ace-step">ACE-Step AI Original Score (MIT)</option>
+                      </select>
+                    </div>
+                    <div class="field-wrap">
+                      <label for="docCutoutModelSelect">Portrait Cutout Model</label>
+                      <select id="docCutoutModelSelect" class="field-input">
+                        <option value="birefnet-general-lite" selected>BiRefNet HD (Recommended)</option>
+                        <option value="u2net_human_seg">U2Net Human</option>
+                      </select>
+                    </div>
+                    <div class="field-wrap">
+                      <label for="docSttEngineSelect">Caption Timing Engine</label>
+                      <select id="docSttEngineSelect" class="field-input">
+                        <option value="auto" selected>Auto: Groq → Faster-Whisper → whisper.cpp</option>
+                        <option value="faster-whisper">Faster-Whisper Local (MIT)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label class="engine-toggle-row">
+                    <input id="docSmartEditChk" type="checkbox" checked />
+                    <span>PySceneDetect Smart Shot Cuts &amp; Motion Energy Selection</span>
+                  </label>
+                </details>
 
                 <div class="doc-publish-bar">
                   <select id="docPrivacySelect" class="sb-pill-select" title="YouTube Privacy on Publish">

@@ -94,12 +94,17 @@ import {
   sanitizeDocumentaryTitle,
 } from "../scripts/lib/doc-media.mjs";
 import {
+  LTX_ZEROGPU_SPACES,
   WAN22_PROVIDER_MODELS,
   WAN22_ZEROGPU_SPACES,
   buildWan22CinemaPrompt,
   generateWan22Video,
   resolveWan22TargetDims,
 } from "../scripts/lib/wan-video.mjs";
+import { DEFAULT_REMBG_MODELS } from "../scripts/lib/cutout.mjs";
+import { detectSmartEditorialStartSec, trimAudioSilenceEdges } from "../scripts/lib/smart-editor.mjs";
+import { ACE_STEP_SPACES, buildDocumentaryScorePrompt, generateAceStepScore } from "../scripts/lib/open-audio.mjs";
+import { transcribeWithFasterWhisper } from "../scripts/transcribe.mjs";
 import {
   deduplicateDocumentaryChapters,
   prepareNarrationForSpeech,
@@ -1550,4 +1555,56 @@ test("Gemini/Vision hang guards, HF 402 circuit breaker, cookie profile ordering
   const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
   assert.match(docSrc, /normalizeClipTo1080p[\s\S]*timeoutMs:\s*45_000/);
   assert.match(docSrc, /tryWriteCustomThumbnail[\s\S]*timeoutMs:\s*20_000/);
+});
+
+test("Open-source video/editing/audio/cutout/STT stack (LTX-Video, PySceneDetect, Faster-Whisper, BiRefNet, ACE-Step) and Studio UI integrate cleanly", async () => {
+  assert.ok(LTX_ZEROGPU_SPACES.includes("Lightricks/ltx-video-distilled"));
+  const skipped = await generateWan22Video({
+    prompt: "Cinematic establishing shot",
+    outMp4Path: path.join(os.tmpdir(), "unused-off.mp4"),
+    engine: "off",
+  });
+  assert.equal(skipped, null);
+
+  assert.equal(DEFAULT_REMBG_MODELS[0], "birefnet-general-lite");
+  assert.ok(DEFAULT_REMBG_MODELS.includes("u2net_human_seg"));
+
+  assert.equal(await detectSmartEditorialStartSec("", 15), 0);
+  assert.deepEqual(await trimAudioSilenceEdges("", ""), { ok: false, path: null });
+  assert.equal(await transcribeWithFasterWhisper(""), null);
+
+  assert.ok(ACE_STEP_SPACES.includes("ACE-Step/ACE-Step"));
+  const techPrompt = buildDocumentaryScorePrompt({ topic: "Meta", tone: "tech-empire", isMusician: false });
+  assert.match(techPrompt, /no vocals/i);
+  assert.equal(await generateAceStepScore({ prompt: "", outMp3Path: "" }), null);
+
+  const hfPy = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "py", "hf_studio.py"), "utf8");
+  assert.match(hfPy, /generate_ltx_video/);
+  assert.match(hfPy, /generate_acestep_music/);
+  assert.match(hfPy, /--engine/);
+
+  const smartPy = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "py", "smart_editor.py"), "utf8");
+  assert.match(smartPy, /AdaptiveDetector/);
+
+  const fwPy = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "py", "faster_whisper_stt.py"), "utf8");
+  assert.match(fwPy, /WhisperModel/);
+
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /detectSmartEditorialStartSec/);
+  assert.match(docSrc, /generateAceStepScore/);
+  assert.match(docSrc, /queuedDoc\?\.engineConfig/);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /id="homeHeroWrap"/);
+  assert.match(indexHtml, /id="homeOpenStackCard"/);
+  assert.match(indexHtml, /id="docEngineConfigPanel"/);
+  assert.match(indexHtml, /id="docAiVideoEngineSelect"/);
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJs, /d\.engineConfig\s*=/);
+  assert.match(appJs, /docMusicEngineSelect/);
+
+  const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(yml, /scenedetect\[opencv\]/);
+  assert.match(yml, /faster-whisper/);
 });

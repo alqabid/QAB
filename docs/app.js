@@ -5198,6 +5198,18 @@ function renderDocumentaryDossier() {
     metaEl.textContent = `${chCount} chapters · max ${doc.durationMinutes || 5} min`;
   }
 
+  const eng = doc.engineConfig || {};
+  const aiVidSel = document.getElementById("docAiVideoEngineSelect");
+  const musSel = document.getElementById("docMusicEngineSelect");
+  const cutSel = document.getElementById("docCutoutModelSelect");
+  const sttSel = document.getElementById("docSttEngineSelect");
+  const smartChk = document.getElementById("docSmartEditChk");
+  if (aiVidSel) aiVidSel.value = eng.aiVideoEngine || "auto";
+  if (musSel) musSel.value = eng.musicEngine || "curated";
+  if (cutSel) cutSel.value = eng.cutoutModel || "birefnet-general-lite";
+  if (sttSel) sttSel.value = eng.sttEngine || "auto";
+  if (smartChk) smartChk.checked = eng.smartEditing !== false;
+
   setDocThumbMode(doc.thumbnail?.mode === "custom" ? "custom" : "generated");
 
   const socialsEl = document.getElementById("docSocialsList");
@@ -5350,6 +5362,13 @@ function syncActiveDocEditsFromDom() {
     d.creationMode === "script-to-video"
       ? document.getElementById("scriptFormatSelect")?.value || d.videoFormat || "video-essay"
       : document.getElementById("docFormatSelect")?.value || d.videoFormat || "documentary";
+  d.engineConfig = {
+    aiVideoEngine: document.getElementById("docAiVideoEngineSelect")?.value || d.engineConfig?.aiVideoEngine || "auto",
+    musicEngine: document.getElementById("docMusicEngineSelect")?.value || d.engineConfig?.musicEngine || "curated",
+    cutoutModel: document.getElementById("docCutoutModelSelect")?.value || d.engineConfig?.cutoutModel || "birefnet-general-lite",
+    sttEngine: document.getElementById("docSttEngineSelect")?.value || d.engineConfig?.sttEngine || "auto",
+    smartEditing: document.getElementById("docSmartEditChk") ? Boolean(document.getElementById("docSmartEditChk").checked) : true,
+  };
   d.updatedAt = new Date().toISOString();
   return d;
 }

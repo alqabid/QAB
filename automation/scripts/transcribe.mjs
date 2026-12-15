@@ -7,7 +7,7 @@ import {
   transcribe,
   toCaptions,
 } from "@remotion/install-whisper-cpp";
-import { PATHS, ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
+import { PATHS, commandExists, ffmpegPath, probeMedia, runCommand } from "./lib/env.mjs";
 
 const WHISPER_CPP_VERSION = "1.5.4";
 
@@ -223,16 +223,64 @@ export async function transcribeWithGroqWhisper(wavPath) {
   }
 }
 
+export async function transcribeWithFasterWhisper(
+  wavPath,
+  { model = process.env.WHISPER_MODEL?.trim() || "base.en", timeoutMs = 45_000 } = {}
+) {
+  if (!wavPath || !fs.existsSync(wavPath) || !commandExists(PATHS.venvPython)) {
+    return null;
+  }
+  const pyScript = path.join(PATHS.automation, "scripts", "py", "faster_whisper_stt.py");
+  if (!fs.existsSync(pyScript)) return null;
+
+  try {
+    const res = await runCommand(
+      PATHS.venvPython,
+      [pyScript, wavPath, "--model", model],
+      { capture: true, timeoutMs }
+    );
+    const lastLine = String(res?.stdout || "").trim().split(/\r?\n/).pop() || "{}";
+    const parsed = JSON.parse(lastLine);
+    if (!parsed?.ok || !Array.isArray(parsed.words) || parsed.words.length === 0) {
+      return null;
+    }
+    return {
+      words: parsed.words,
+      fullTranscript: String(parsed.fullTranscript || parsed.words.map((w) => w.text).join(" ")),
+      rawCaptionCount: parsed.words.length,
+      musicTagCount: 0,
+      engine: "faster-whisper",
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function transcribeClip(videoPath, workDir) {
   const wavPath = path.join(workDir, "whisper-audio.wav");
   await extractAudioForWhisper(videoPath, wavPath);
 
-  if (process.env.GROQ_API_KEY?.trim() && process.env.WHISPER_ENGINE !== "local") {
+  const enginePref = String(process.env.WHISPER_ENGINE || "auto").trim().toLowerCase();
+  if (enginePref === "faster-whisper") {
+    const fwOnly = await transcribeWithFasterWhisper(wavPath);
+    if (fwOnly && fwOnly.words.length > 0) {
+      console.log(`[TRANSCRIBE] Faster-Whisper extracted ${fwOnly.words.length} word timestamps.`);
+      return fwOnly;
+    }
+  }
+
+  if (process.env.GROQ_API_KEY?.trim() && enginePref !== "local" && enginePref !== "faster-whisper") {
     const groqResult = await transcribeWithGroqWhisper(wavPath);
     if (groqResult && groqResult.words.length > 0) {
       console.log(`[TRANSCRIBE] Groq Whisper extracted ${groqResult.words.length} word timestamps.`);
       return groqResult;
     }
+  }
+
+  const fwFallback = await transcribeWithFasterWhisper(wavPath);
+  if (fwFallback && fwFallback.words.length > 0) {
+    console.log(`[TRANSCRIBE] Faster-Whisper extracted ${fwFallback.words.length} word timestamps.`);
+    return fwFallback;
   }
 
   const { whisperFolder, model } = await ensureWhisperReady();

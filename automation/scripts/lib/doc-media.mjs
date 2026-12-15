@@ -429,6 +429,7 @@ export async function generateFreeAiVideo({
   durationSec = 3.5,
   seed = 42,
   timeoutMs = 150_000,
+  engine = process.env.AI_VIDEO_ENGINE || "auto",
 } = {}) {
   return generateWan22Video({
     prompt,
@@ -439,6 +440,7 @@ export async function generateFreeAiVideo({
     durationSec,
     seed,
     timeoutMs,
+    engine,
   });
 }
 

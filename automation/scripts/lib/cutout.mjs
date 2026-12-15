@@ -36,35 +36,44 @@ function measureOpaqueFraction(pngPath) {
   }
 }
 
+export const DEFAULT_REMBG_MODELS = ["birefnet-general-lite", "u2net_human_seg"];
+
 /**
  * Segments the foreground person out of an image file into a transparent RGBA PNG.
- * Sets publicPath via file:// URL so it works from any working directory on Windows and Linux.
+ * Tries BiRefNet (sharp hair/clothing matting) -> U2Net Human -> @imgly/background-removal-node.
  */
-export async function removeBackgroundToPng(inputImagePath, outputPngPath) {
+export async function removeBackgroundToPng(inputImagePath, outputPngPath, opts = {}) {
   if (!inputImagePath || !fs.existsSync(inputImagePath)) {
     return { ok: false, pngPath: null };
   }
 
-  // 1. Try rembg (u2net_human_seg ONNX) when available in Python venv for sharper human silhouettes
+  const preferred = String(opts?.model || process.env.CUTOUT_MODEL || "").trim();
+  const modelChain = [preferred, ...DEFAULT_REMBG_MODELS].filter(
+    (m, i, arr) => Boolean(m) && arr.indexOf(m) === i
+  );
+
+  // 1. Try rembg (BiRefNet-general-lite -> u2net_human_seg ONNX) when available in Python venv
   if (commandExists(PATHS.venvPython)) {
     const pyScript = path.join(PATHS.automation, "scripts", "py", "rembg_cutout.py");
     if (fs.existsSync(pyScript)) {
-      try {
-        fs.mkdirSync(path.dirname(outputPngPath), { recursive: true });
-        const pyRes = spawnSync(
-          PATHS.venvPython,
-          [pyScript, inputImagePath, outputPngPath, "u2net_human_seg"],
-          { cwd: PATHS.automation, encoding: "utf8", timeout: 35_000, windowsHide: true }
-        );
-        if (pyRes.status === 0 && fs.existsSync(outputPngPath) && fs.statSync(outputPngPath).size > 1500) {
-          const opaque = measureOpaqueFraction(outputPngPath);
-          if (opaque >= 0.08) {
-            return { ok: true, pngPath: outputPngPath, engine: "rembg:u2net_human_seg" };
+      fs.mkdirSync(path.dirname(outputPngPath), { recursive: true });
+      for (const modelName of modelChain) {
+        try {
+          const pyRes = spawnSync(
+            PATHS.venvPython,
+            [pyScript, inputImagePath, outputPngPath, modelName],
+            { cwd: PATHS.automation, encoding: "utf8", timeout: 40_000, windowsHide: true }
+          );
+          if (pyRes.status === 0 && fs.existsSync(outputPngPath) && fs.statSync(outputPngPath).size > 1500) {
+            const opaque = measureOpaqueFraction(outputPngPath);
+            if (opaque >= 0.08) {
+              return { ok: true, pngPath: outputPngPath, engine: `rembg:${modelName}` };
+            }
+            fs.unlinkSync(outputPngPath);
           }
-          fs.unlinkSync(outputPngPath);
+        } catch {
+          // Try next rembg model or @imgly fallback
         }
-      } catch {
-        // Fall through cleanly to @imgly/background-removal-node
       }
     }
   }
