@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
+  "state": "error",
   "action": "publish-wisdom",
   "proposalId": "prop_mxmfzo2z_f2db",
-  "runNumber": 257,
-  "runId": 49599149491,
+  "runNumber": 262,
+  "runId": 49602617216,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "completed",
-  "errorSummary": "",
-  "diagnosis": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
-  "fixSummary": "",
-  "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
+  "category": "wisdom_failed",
+  "errorSummary": "Error: ffmpeg timed out after 65s",
+  "diagnosis": "Remotion headless browser or bundle server crashed during render.",
+  "fixSummary": "Purged temporary Remotion/Chromium caches and prepared clean render retry.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:32:05.493Z"
+  "updatedAt": "2026-12-15T17:32:37.399Z"
 }
