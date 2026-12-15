@@ -18,6 +18,7 @@ function isPathAllowed(method, pathname) {
       pathname === "/contents/_ops/processed-clips.json" ||
       pathname === "/contents/_ops/engine-status.json" ||
       pathname === "/contents/_ops/performance-insights.json" ||
+      pathname === "/contents/_ops/checkpoints.json" ||
       /^\/contents\/_queue\/doc-thumbs\/[a-z0-9_-]+\.(?:jpg|jpeg|png)$/i.test(pathname) ||
       pathname === `/actions/workflows/${WORKFLOW_FILE}/runs` ||
       /^\/actions\/runs\/\d+\/jobs$/.test(pathname)

@@ -31,10 +31,24 @@ import {
   computeMovieSliceCandidateCount,
   extractSliceSubtitleCues,
   getYtDlpClientProfiles,
+  getYtDlpCommonArgs,
   hasUsableYtDlpMetadata,
+  isNonRetryableProfileError,
   normalizeNetscapeCookies,
   pickBestSubtitleLang,
 } from "../scripts/scout.mjs";
+import { runCommand } from "../scripts/lib/env.mjs";
+import {
+  PIPELINE_STAGES,
+  completeJobCheckpoint,
+  getJobCheckpoint,
+  getNextResumeStage,
+  markStageCompleted,
+  mergeCheckpointsDb,
+  pauseJobAtStage,
+  restoreCheckpointArtifact,
+  saveCheckpointArtifact,
+} from "../scripts/lib/checkpoint.mjs";
 import { redactSecrets, stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { collectSecretValuesFromEnv } from "../scripts/mask-secrets.mjs";
 import {
@@ -1412,4 +1426,73 @@ test("Run #251 timeout regression: micro-beats coalesce verbatim, feTurbulence i
 
   const ymlSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
   assert.match(ymlSrc, /timeout-minutes:\s*90/);
+});
+
+test("Checkpoint pause/resume lifecycle, yt-dlp separate --js-runtimes, runCommand timeoutMs, YouTube circuit breaker, and workflow caching work cleanly", async () => {
+  const ytArgs = getYtDlpCommonArgs();
+  assert.equal(ytArgs.includes("deno,node"), false, "Must pass separate --js-runtimes flags instead of 'deno,node'");
+  assert.ok(ytArgs.includes("node"));
+  assert.equal(isNonRetryableProfileError("ERROR: Video unavailable. This content isn't available."), true);
+  assert.equal(isNonRetryableProfileError("HTTP Error 429: Too Many Requests"), true);
+  assert.equal(isNonRetryableProfileError("The provided YouTube account cookies are no longer valid"), true);
+  assert.equal(isNonRetryableProfileError("Generic temporary network reset"), false);
+
+  await assert.rejects(
+    () => runCommand(process.execPath, ["-e", "setTimeout(() => {}, 5000)"], { timeoutMs: 180, capture: true }),
+    /timed out/i
+  );
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "qab-ckpt-"));
+  try {
+    const ckptFile = path.join(tmpDir, "checkpoints.json");
+    const assetBase = path.join(tmpDir, "assets");
+    const sampleSrc = path.join(tmpDir, "sample-thumb.jpg");
+    fs.writeFileSync(sampleSrc, Buffer.alloc(512, 7));
+
+    markStageCompleted("doc_test_1", "research", { docMeta: { youtubeTitle: "Test" } }, ckptFile);
+    saveCheckpointArtifact("doc_test_1", "thumbnail", sampleSrc, "thumb.jpg", assetBase);
+    markStageCompleted("doc_test_1", "thumbnail", {}, ckptFile);
+    pauseJobAtStage("doc_test_1", "media", "YouTube HTTP 429 on clip", { title: "Test" }, ckptFile);
+
+    const paused = getJobCheckpoint("doc_test_1", ckptFile);
+    assert.equal(paused.status, "PAUSED");
+    assert.equal(paused.pausedStage, "media");
+    assert.deepEqual(paused.completedStages, ["research", "thumbnail"]);
+    assert.equal(getNextResumeStage(paused), "media");
+
+    const restoredThumb = path.join(tmpDir, "out", "thumb.jpg");
+    assert.equal(restoreCheckpointArtifact("doc_test_1", "thumbnail", "thumb.jpg", restoredThumb, assetBase), true);
+    assert.equal(fs.existsSync(restoredThumb), true);
+
+    completeJobCheckpoint("doc_test_1", { youtubeUrl: "https://youtu.be/abc" }, ckptFile);
+    const completed = getJobCheckpoint("doc_test_1", ckptFile);
+    assert.equal(completed.status, "COMPLETED");
+    assert.deepEqual(completed.completedStages, PIPELINE_STAGES);
+
+    const merged = mergeCheckpointsDb(
+      {},
+      { jobs: { a: { jobId: "a", status: "PAUSED", completedStages: ["research", "thumbnail"], updatedAt: "2026-12-15T10:00:00Z" } } },
+      { jobs: { a: { jobId: "a", status: "IN_PROGRESS", completedStages: ["research"], updatedAt: "2026-12-15T09:00:00Z" } } }
+    );
+    assert.deepEqual(merged.jobs.a.completedStages, ["research", "thumbnail"]);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /ytCircuitOpen/);
+  assert.match(docSrc, /harvestBudgetMs/);
+  assert.match(docSrc, /pauseJobAtStage/);
+  assert.match(docSrc, /restoreCheckpointArtifact/);
+
+  const ymlSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(ymlSrc, /actions\/cache\/restore@v4[\s\S]*automation\/\.checkpoints/);
+  assert.match(ymlSrc, /actions\/cache\/save@v4[\s\S]*automation\/\.checkpoints/);
+
+  const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
+  assert.match(ghApiSrc, /\/contents\/_ops\/checkpoints\.json/);
+
+  const appSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appSrc, /handleResumeDocumentary/);
+  assert.match(appSrc, /Refresh &amp; Resume/);
 });

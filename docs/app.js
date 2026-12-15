@@ -119,6 +119,7 @@ const state = {
   newsHistory: [],
   processedClips: [],
   documentaries: [],
+  checkpoints: { jobs: {} },
   activeDoc: null,
   docCreationMode: "ai-research",
   docVideoFormat: "documentary",
@@ -881,21 +882,43 @@ function renderHomeStats() {
     const pacingPct = Math.min(100, Math.round((todayNews / dailyCap) * 100));
     const pendingNews = (state.newsStories || []).filter((s) => !s.status || s.status === "PENDING").length;
     const es = state.engineStatus || {};
+    const pausedCkpt = Object.values(state.checkpoints?.jobs || {}).find(
+      (c) => c && c.status === "PAUSED"
+    );
     const needsAttention =
+      Boolean(pausedCkpt) ||
       es.state === "needs_user_action" ||
       es.state === "failed" ||
+      es.state === "paused" ||
       (es.userActionRequired && String(es.userActionRequired).trim().length > 0);
-    const statusTitle = needsAttention
-      ? "Action Needed"
-      : es.state === "healing"
-        ? "Auto-Healing…"
-        : es.category === "pacing_cap"
-          ? "Pacing Guard Active"
-          : "Healthy";
+    const statusTitle = pausedCkpt
+      ? `Paused at ${pausedCkpt.pausedStage || "checkpoint"}`
+      : needsAttention
+        ? "Action Needed"
+        : es.state === "healing"
+          ? "Auto-Healing…"
+          : es.category === "pacing_cap"
+            ? "Pacing Guard Active"
+            : "Healthy";
     const statusDetail =
+      pausedCkpt?.pauseReason ||
       es.userActionRequired ||
       es.diagnosis ||
       (es.fixSummary ? `Last fix: ${es.fixSummary}` : "Pipeline & self-heal online");
+    const pausedCardHtml = pausedCkpt
+      ? `
+      <div class="health-card warn">
+        <div class="health-card-top">
+          <span>Checkpoint Paused</span>
+          <span class="mono">${escapeHtml((pausedCkpt.completedStages || []).length)}/6 done</span>
+        </div>
+        <div class="health-card-val">⏸ ${escapeHtml(pausedCkpt.title || pausedCkpt.jobId)}</div>
+        <div class="health-card-sub">${buildCheckpointChipsHtml(pausedCkpt, pausedCkpt.pausedStage)}</div>
+        <div style="margin-top:8px; display:flex; gap:8px; align-items:center">
+          <button type="button" class="pill-btn pill-dark home-resume-ckpt-btn" data-docid="${escapeHtml(pausedCkpt.docId || pausedCkpt.jobId)}" style="padding:5px 12px; font-size:11.5px">▶ Refresh &amp; Resume</button>
+        </div>
+      </div>`
+      : "";
 
     healthStrip.innerHTML = `
       <div class="health-card">
@@ -915,7 +938,12 @@ function renderHomeStats() {
         <div class="health-card-val">${escapeHtml(statusTitle)}</div>
         <div class="health-card-sub">${escapeHtml(String(statusDetail).slice(0, 140))}</div>
       </div>
+      ${pausedCardHtml}
     `;
+    healthStrip.querySelector(".home-resume-ckpt-btn")?.addEventListener("click", (ev) => {
+      const id = ev.currentTarget?.dataset?.docid;
+      if (id) handleResumeDocumentary(id);
+    });
   } else if (healthStrip) {
     healthStrip.innerHTML = "";
   }
@@ -2039,6 +2067,7 @@ async function refreshAll() {
       newsFile,
       documentariesFile,
       processedClipsFile,
+      checkpointsFile,
       runsRes,
     ] = await Promise.all([
       readRepoFile("_queue/proposals.json").catch(() => ({ text: "[]", sha: null })),
@@ -2051,6 +2080,7 @@ async function refreshAll() {
       readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
       readRepoFile("_queue/documentaries.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_ops/processed-clips.json").catch(() => ({ text: "[]", sha: null })),
+      readRepoFile("_ops/checkpoints.json").catch(() => ({ text: "{\"jobs\":{}}", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
         workflow_runs: [],
       })),
@@ -2186,6 +2216,13 @@ async function refreshAll() {
       state.documentaries = Array.isArray(parsedDocs?.items) ? parsedDocs.items : [];
     } catch {
       state.documentaries = [];
+    }
+    try {
+      const parsedCkpt = JSON.parse(checkpointsFile?.text || "{}");
+      state.checkpoints =
+        parsedCkpt && typeof parsedCkpt.jobs === "object" ? parsedCkpt : { jobs: {} };
+    } catch {
+      state.checkpoints = { jobs: {} };
     }
     renderSavedDocumentaries();
 
@@ -5648,6 +5685,80 @@ async function handleBuildScriptToVideo() {
   }
 }
 
+const CHECKPOINT_STAGE_LIST = ["research", "thumbnail", "media", "voiceover", "render", "upload"];
+
+function buildCheckpointChipsHtml(ckpt, pausedStage = "") {
+  const doneSet = new Set(Array.isArray(ckpt?.completedStages) ? ckpt.completedStages : []);
+  const activePaused = pausedStage || ckpt?.pausedStage || "";
+  return `<div class="ckpt-stage-strip">${CHECKPOINT_STAGE_LIST.map((st) => {
+    if (doneSet.has(st)) {
+      return `<span class="ckpt-pill done">✓ ${escapeHtml(st)}</span>`;
+    }
+    if (st === activePaused) {
+      return `<span class="ckpt-pill paused">⏸ ${escapeHtml(st)}</span>`;
+    }
+    return `<span class="ckpt-pill pending">${escapeHtml(st)}</span>`;
+  }).join("")}</div>`;
+}
+
+async function handleResumeDocumentary(docId) {
+  if (!requireAuth()) return;
+  showToast("Refreshing latest fixes & checkpoints…", "info");
+  try {
+    await refreshAll();
+  } catch {}
+
+  const doc = (state.documentaries || []).find((x) => x.id === docId) || state.activeDoc;
+  if (!doc) {
+    showToast("Could not find paused video record after refresh.", "error");
+    return;
+  }
+  const ckpt = state.checkpoints?.jobs?.[docId] || null;
+  const resumeStage =
+    ckpt?.pausedStage ||
+    doc.pausedStage ||
+    CHECKPOINT_STAGE_LIST.find((s) => !(ckpt?.completedStages || []).includes(s)) ||
+    "checkpoint";
+  const privacy = document.getElementById("docPrivacySelect")?.value || "public";
+
+  try {
+    const ok = await triggerWorkflow({
+      action: "render-documentary",
+      doc_config: JSON.stringify({
+        doc_id: doc.id,
+        topic: doc.topic,
+        duration: doc.durationMinutes || 5,
+        tone: doc.tone || "investigative",
+        thumb_mood: doc.thumbMood || "empire-noir",
+        resume: true,
+      }),
+      privacy_status: privacy,
+    });
+    if (ok) {
+      addActiveTrack({
+        id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        action: "render-documentary",
+        format: "documentary",
+        title: `${doc.youtubeTitle || doc.topic} (Resuming)`,
+        streamerName: doc.canonicalTitle || doc.topic,
+        proposalId: doc.id,
+        dispatchedAtMs: Date.now(),
+        matchedRunId: null,
+        status: "dispatching",
+        youtubeUrl: "",
+        completedAtMs: null,
+      });
+      navigateTo("tracker");
+      renderTracker();
+      updateLiveClocks();
+      showToast(`Resuming "${doc.youtubeTitle || doc.topic}" from ${resumeStage}…`, "success");
+      setTimeout(refreshAll, 2500);
+    }
+  } catch (err) {
+    showToast(`Resume failed: ${err.message}`, "error");
+  }
+}
+
 function renderSavedDocumentaries() {
   const container = document.getElementById("docSavedList");
   if (!container) return;
@@ -5663,6 +5774,18 @@ function renderSavedDocumentaries() {
         d.creationMode === "script-to-video"
           ? "SCRIPT-TO-VIDEO"
           : String(d.videoFormat || "DOCUMENTARY").toUpperCase().replace(/-/g, " ");
+      const ckpt = state.checkpoints?.jobs?.[d.id] || null;
+      const isPaused = d.status === "PAUSED" || ckpt?.status === "PAUSED";
+      const pausedStage = d.pausedStage || ckpt?.pausedStage || "";
+      const pauseReason = d.pauseReason || ckpt?.pauseReason || "";
+      const progressHtml =
+        ckpt || isPaused
+          ? `${buildCheckpointChipsHtml(ckpt, isPaused ? pausedStage : "")}${
+              isPaused && pauseReason
+                ? `<div class="ckpt-pause-reason">Paused: ${escapeHtml(pauseReason)}</div>`
+                : ""
+            }`
+          : "";
       return `
       <div class="history-row" style="align-items:center">
         <div>
@@ -5670,8 +5793,14 @@ function renderSavedDocumentaries() {
           <div class="mono" style="font-size:11.5px; color:var(--muted)">
             ${escapeHtml(d.status || "DRAFT")} · ${escapeHtml(modeTag)} · ${Number(d.durationMinutes || 5)}m 16:9
           </div>
+          ${progressHtml}
         </div>
-        <div style="display:flex; gap:8px; align-items:center">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+          ${
+            isPaused
+              ? `<button type="button" class="pill-btn pill-dark doc-resume-btn" data-docid="${escapeHtml(d.id)}" style="padding:6px 12px; font-size:12px">▶ Refresh &amp; Resume</button>`
+              : ""
+          }
           <button type="button" class="pill-btn pill-soft doc-load-btn" data-docid="${escapeHtml(d.id)}" style="padding:6px 12px; font-size:12px">Load</button>
           ${
             d.youtubeUrl
@@ -5683,6 +5812,10 @@ function renderSavedDocumentaries() {
     `;
     })
     .join("");
+
+  container.querySelectorAll(".doc-resume-btn").forEach((btn) => {
+    btn.addEventListener("click", () => handleResumeDocumentary(btn.dataset.docid));
+  });
 
   container.querySelectorAll(".doc-load-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

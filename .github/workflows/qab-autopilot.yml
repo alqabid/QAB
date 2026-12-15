@@ -252,6 +252,14 @@ jobs:
           npm_config_onnxruntime_node_install_cuda: skip
         run: npm ci
 
+      - name: Restore pipeline checkpoint cache
+        uses: actions/cache/restore@v4
+        with:
+          path: automation/.checkpoints
+          key: qab-ckpt-${{ inputs.action || 'propose' }}-${{ github.run_id }}
+          restore-keys: |
+            qab-ckpt-
+
       - name: Run QAB Engine
         id: engine
         continue-on-error: true
@@ -570,6 +578,14 @@ jobs:
           fi
           echo "Engine failed and self-heal did not produce a verified recovery."
           exit 1
+
+      - name: Save pipeline checkpoint cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: automation/.checkpoints
+          key: qab-ckpt-${{ inputs.action || 'propose' }}-${{ github.run_id }}
 
       - name: Upload rendered Shorts & thumbnails as workflow artifact
         if: always()

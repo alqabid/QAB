@@ -355,13 +355,22 @@ async function scoutTwitchForStreamer(
   return items;
 }
 
-function getYtDlpCommonArgs() {
-  const jsRuntimes = commandExists("deno") ? "deno,node" : "node";
-  const args = ["--js-runtimes", jsRuntimes, "--remote-components", "ejs:github"];
+export function getYtDlpCommonArgs() {
+  const args = [];
+  if (commandExists("deno")) {
+    args.push("--js-runtimes", "deno");
+  }
+  args.push("--js-runtimes", "node", "--remote-components", "ejs:github");
   if (!commandExists("ffmpeg") && ffmpegPath && ffmpegPath !== "ffmpeg") {
     args.push("--ffmpeg-location", ffmpegPath);
   }
   return args;
+}
+
+export function isNonRetryableProfileError(msg = "") {
+  return /Video unavailable|Private video|This video is no longer available|HTTP Error 403|HTTP Error 429|Failed to extract any player response|cookies are no longer valid|Sign in to confirm|timed out/i.test(
+    String(msg || "")
+  );
 }
 
 function shouldSkipYouTubeCookies() {
@@ -2201,11 +2210,19 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
     profiles.push({ label: "default", args: getYtDlpBaseArgs(resolvedUrl) });
   }
 
+  const maxProfiles = Number(resolvedOpts.maxProfiles) > 0 ? Number(resolvedOpts.maxProfiles) : profiles.length;
+  const cmdTimeoutMs = Number(resolvedOpts.timeoutMs) > 0 ? Number(resolvedOpts.timeoutMs) : 65_000;
   const fmtSelector =
     "bestvideo[height<=1920][width<=1920][vcodec^=avc1]/bestvideo[height<=1080][vcodec^=avc1]/bestvideo[height<=1920][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1920]/best[height<=1080]/best";
 
   let lastErr = null;
-  for (const profile of profiles) {
+  let cookiesInvalid = false;
+  const hasCookieProfiles = profiles.some((p) => p.label.startsWith("cookies+"));
+
+  for (const profile of profiles.slice(0, maxProfiles)) {
+    if (cookiesInvalid && profile.label.startsWith("cookies+")) {
+      continue;
+    }
     const baseArgs = [
       ...profile.args,
       "-f",
@@ -2216,18 +2233,25 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
     const fullTemp = `${resolvedDest}.full.mp4`;
     try {
       try {
-        await runCommand(ytDlpCmd, [
-          ...baseArgs,
-          "--download-sections",
-          `*${startSec}-${endSec}`,
-          "-o",
-          resolvedDest,
-          resolvedUrl,
-        ]);
+        await runCommand(
+          ytDlpCmd,
+          [
+            ...baseArgs,
+            "--download-sections",
+            `*${startSec}-${endSec}`,
+            "-o",
+            resolvedDest,
+            resolvedUrl,
+          ],
+          { timeoutMs: cmdTimeoutMs }
+        );
         if (fs.existsSync(resolvedDest) && fs.statSync(resolvedDest).size > 25_000) {
           return resolvedDest;
         }
       } catch (secErr) {
+        if (isNonRetryableProfileError(secErr.message)) {
+          throw secErr;
+        }
         if (totalDurationSec > 360) {
           throw new Error(`section download failed (${totalDurationSec}s): ${secErr.message}`);
         }
@@ -2235,24 +2259,28 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       }
 
       if (totalDurationSec <= 360) {
-        await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, resolvedUrl]);
-        await runCommand(ffmpegPath, [
-          "-y",
-          "-ss",
-          String(startSec),
-          "-t",
-          String(Math.max(8, endSec - startSec)),
-          "-i",
-          fullTemp,
-          "-an",
-          "-c:v",
-          "libx264",
-          "-preset",
-          "veryfast",
-          "-crf",
-          "19",
-          resolvedDest,
-        ]);
+        await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, resolvedUrl], { timeoutMs: cmdTimeoutMs });
+        await runCommand(
+          ffmpegPath,
+          [
+            "-y",
+            "-ss",
+            String(startSec),
+            "-t",
+            String(Math.max(8, endSec - startSec)),
+            "-i",
+            fullTemp,
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "19",
+            resolvedDest,
+          ],
+          { timeoutMs: 45_000 }
+        );
         if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
         if (fs.existsSync(resolvedDest) && fs.statSync(resolvedDest).size > 25_000) {
           return resolvedDest;
@@ -2268,7 +2296,18 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
           } catch {}
         }
       }
-      console.warn(`[NEWS-VID] Profile "${profile.label}" failed: ${err.message}`);
+      const errMsg = String(err?.message || err);
+      console.warn(`[NEWS-VID] Profile "${profile.label}" failed: ${errMsg}`);
+      if (/cookies are no longer valid|Sign in to confirm/i.test(errMsg)) {
+        cookiesInvalid = true;
+      }
+      if (
+        profile.label === "default-cookieless" &&
+        (!hasCookieProfiles || cookiesInvalid) &&
+        /HTTP Error 429|Video unavailable|Private video/i.test(errMsg)
+      ) {
+        break;
+      }
     }
   }
 

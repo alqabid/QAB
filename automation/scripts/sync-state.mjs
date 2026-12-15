@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { WORKSPACE_ROOT } from "./lib/env.mjs";
 import { stripGitConflictMarkers } from "./lib/engine-status.mjs";
+import { mergeCheckpointsDb } from "./lib/checkpoint.mjs";
 
 const TRACKED_FILES = [
   "_queue/proposals.json",
@@ -13,6 +14,7 @@ const TRACKED_FILES = [
   "_ops/processed-clips.json",
   "_ops/engine-status.json",
   "_ops/performance-insights.json",
+  "_ops/checkpoints.json",
 ];
 
 function safeJsonParse(text, fallback) {
@@ -505,6 +507,14 @@ async function syncStateMain() {
         writeWorkspaceFile(
           "_ops/performance-insights.json",
           `${JSON.stringify(mergePerformanceInsights(localInsights, remoteInsights), null, 2)}\n`
+        );
+
+        const remoteCkpts = safeJsonParse(readWorkspaceFile("_ops/checkpoints.json"), { jobs: {} });
+        const baseCkpts = safeJsonParse(baseSnap["_ops/checkpoints.json"], { jobs: {} });
+        const localCkpts = safeJsonParse(localSnap["_ops/checkpoints.json"], { jobs: {} });
+        writeWorkspaceFile(
+          "_ops/checkpoints.json",
+          `${JSON.stringify(mergeCheckpointsDb(baseCkpts, localCkpts, remoteCkpts), null, 2)}\n`
         );
 
         const existingFiles = TRACKED_FILES.filter((relPath) =>

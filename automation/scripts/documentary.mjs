@@ -53,6 +53,15 @@ import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
 import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
+import {
+  completeJobCheckpoint,
+  getCheckpointAssetDir,
+  getJobCheckpoint,
+  markStageCompleted,
+  pauseJobAtStage,
+  restoreCheckpointArtifact,
+  saveCheckpointArtifact,
+} from "./lib/checkpoint.mjs";
 
 const DOCS_QUEUE_PATH = path.join(WORKSPACE_ROOT, "_queue", "documentaries.json");
 const FPS = 30;
@@ -80,6 +89,8 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     demo: false,
     dryRun: false,
     skipUpload: false,
+    fresh: Boolean(cfg.fresh || cfg.restart),
+    resume: cfg.fresh || cfg.restart ? false : Boolean(cfg.resume ?? true),
     docId: String(cfg.doc_id || cfg.docId || env.DOC_ID || "").trim(),
     topic: String(cfg.topic || cfg.doc_topic || env.DOC_TOPIC || "").trim(),
     durationMinutes: Number(cfg.duration || cfg.durationMinutes || env.DOC_DURATION || 5) || 5,
@@ -93,7 +104,13 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     if (arg === "--demo") out.demo = true;
     else if (arg === "--dry-run") out.dryRun = true;
     else if (arg === "--skip-upload") out.skipUpload = true;
-    else if (arg.startsWith("--doc-id=")) out.docId = arg.slice("--doc-id=".length).trim();
+    else if (arg === "--fresh" || arg === "--restart") {
+      out.fresh = true;
+      out.resume = false;
+    } else if (arg === "--resume") {
+      out.resume = true;
+      out.fresh = false;
+    } else if (arg.startsWith("--doc-id=")) out.docId = arg.slice("--doc-id=".length).trim();
     else if (arg.startsWith("--topic=")) out.topic = arg.slice("--topic=".length).trim();
     else if (arg.startsWith("--duration=")) out.durationMinutes = Number(arg.slice("--duration=".length)) || 5;
     else if (arg.startsWith("--subject-type=")) out.subjectType = arg.slice("--subject-type=".length).trim();
@@ -748,11 +765,36 @@ async function harvestRealVideoClips(
   workDir,
   publicStageDir,
   projectId,
-  { socialVideoUrls = [], customMediaUrls = [], maxClips = 10 } = {}
+  {
+    socialVideoUrls = [],
+    customMediaUrls = [],
+    maxClips = 10,
+    harvestBudgetMs = 210_000,
+    ytMaxConsecutiveFails = 3,
+  } = {}
 ) {
   const clipFiles = [];
   const tempRawDir = path.join(workDir, "raw-clips");
   fs.mkdirSync(tempRawDir, { recursive: true });
+  const harvestStartMs = Date.now();
+  const hasBudgetLeft = () => Date.now() - harvestStartMs < harvestBudgetMs;
+  let ytConsecutiveFails = 0;
+  let ytCircuitOpen = false;
+
+  const isYtUrl = (u = "") => /youtube\.com|youtu\.be/i.test(String(u));
+  const recordYtResult = (ok) => {
+    if (ok) {
+      ytConsecutiveFails = 0;
+    } else {
+      ytConsecutiveFails++;
+      if (ytConsecutiveFails >= ytMaxConsecutiveFails && !ytCircuitOpen) {
+        ytCircuitOpen = true;
+        console.warn(
+          `[DOC:CIRCUIT] YouTube circuit breaker open (${ytConsecutiveFails} consecutive blocked/unavailable clips) - pivoting to Dailymotion, Wikimedia & Social.`
+        );
+      }
+    }
+  };
 
   // 0. Prioritize explicit user-pasted & deep-researched X/Instagram/TikTok/YouTube video URLs (skip plain web articles)
   const priorityInputs = [];
@@ -776,7 +818,13 @@ async function harvestRealVideoClips(
   }
 
   for (let si = 0; si < priorityInputs.length && clipFiles.length < Math.min(6, maxClips); si++) {
+    if (!hasBudgetLeft()) {
+      console.warn("[DOC:MEDIA] Harvest time budget reached cleanly; moving to next stage.");
+      break;
+    }
     const src = priorityInputs[si];
+    if (ytCircuitOpen && isYtUrl(src.url)) continue;
+
     const rawOut = path.join(tempRawDir, `social-${si}.mp4`);
     const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
     try {
@@ -787,8 +835,16 @@ async function harvestRealVideoClips(
         if (xPost?.videoUrl) fetchTarget = xPost.videoUrl;
         if (xPost?.authorHandle) creditLabel = `X · ${xPost.authorHandle}`;
       }
-      await downloadNewsVideoClip(fetchTarget, rawOut, { startSec: 0, endSec: 22 });
-      if (!fs.existsSync(rawOut)) continue;
+      await downloadNewsVideoClip(fetchTarget, rawOut, {
+        startSec: 0,
+        endSec: 22,
+        maxProfiles: 2,
+        timeoutMs: 35_000,
+      });
+      if (!fs.existsSync(rawOut)) {
+        if (isYtUrl(fetchTarget)) recordYtResult(false);
+        continue;
+      }
       const probe = await probeMedia(rawOut).catch(() => null);
       if (!probe || (probe.durationSec || 0) < 1.2) continue;
 
@@ -800,6 +856,7 @@ async function harvestRealVideoClips(
         height: probe.height || 0,
       });
       if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
+        if (isYtUrl(fetchTarget)) recordYtResult(true);
         const normProbe = await probeMedia(normOut).catch(() => null);
         clipFiles.push({
           relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
@@ -810,30 +867,43 @@ async function harvestRealVideoClips(
         });
       }
     } catch (socErr) {
+      if (isYtUrl(src.url)) recordYtResult(false);
       console.warn(`[DOC:SOCIAL] Clip skipped (${src.platform}):`, String(socErr?.message || socErr).slice(0, 80));
     }
   }
 
   const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 8);
   for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < maxClips; qi++) {
+    if (!hasBudgetLeft()) {
+      console.warn("[DOC:MEDIA] Harvest time budget reached cleanly; moving to next stage.");
+      break;
+    }
     const q = uniqueQueries[qi];
     try {
-      const ytRows = await searchYouTubePersonAppearances(q, { limit: 4 });
-      const dmRows = ytRows.length === 0 ? await searchDailymotionPersonAppearances(q, { limit: 4 }) : [];
+      const ytRows = ytCircuitOpen ? [] : await searchYouTubePersonAppearances(q, { limit: 4 });
+      const dmRows =
+        ytCircuitOpen || ytRows.length === 0 ? await searchDailymotionPersonAppearances(q, { limit: 4 }) : [];
       const candidates = [...ytRows, ...dmRows].slice(0, 4);
 
       for (let ci = 0; ci < candidates.length && clipFiles.length < maxClips; ci++) {
+        if (!hasBudgetLeft()) break;
         const cand = candidates[ci];
         const videoUrl = resolveCandidateVideoUrl(cand);
         if (!videoUrl) continue;
+        if (ytCircuitOpen && isYtUrl(videoUrl)) continue;
         const rawOut = path.join(tempRawDir, `clip-${qi}-${ci}.mp4`);
         const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
         try {
           await downloadNewsVideoClip(videoUrl, rawOut, {
             startSec: 12,
             endSec: 32,
+            maxProfiles: 2,
+            timeoutMs: 35_000,
           });
-          if (!fs.existsSync(rawOut)) continue;
+          if (!fs.existsSync(rawOut)) {
+            if (isYtUrl(videoUrl)) recordYtResult(false);
+            continue;
+          }
 
           const probe = await probeMedia(rawOut);
           const vis = await verifyClipWithQwenVision({
@@ -860,6 +930,7 @@ async function harvestRealVideoClips(
             height: probe.height || 0,
           });
           if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
+            if (isYtUrl(videoUrl)) recordYtResult(true);
             const normProbe = await probeMedia(normOut).catch(() => null);
             const durFrames = Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS));
             const uploader = cand?.uploader || cand?.["owner.screenname"] || "";
@@ -872,14 +943,16 @@ async function harvestRealVideoClips(
             });
           }
         } catch (clipErr) {
+          if (isYtUrl(videoUrl)) recordYtResult(false);
           console.warn(`[DOC:MEDIA] Clip skipped:`, String(clipErr?.message || clipErr).slice(0, 90));
         }
       }
 
       // 3rd source: Wikimedia Commons real archival videos (zero API key, zero bot wall)
-      if (clipFiles.length < maxClips && qi < 4) {
+      if (hasBudgetLeft() && clipFiles.length < maxClips && qi < 4) {
         const wikiVids = await searchWikimediaVideos(q, 3);
         for (let wi = 0; wi < wikiVids.length && clipFiles.length < maxClips; wi++) {
+          if (!hasBudgetLeft()) break;
           const wv = wikiVids[wi];
           const rawWiki = path.join(tempRawDir, `wiki-${qi}-${wi}.webm`);
           const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
@@ -917,38 +990,61 @@ async function harvestRealVideoClips(
   return clipFiles;
 }
 
-function matchBestClipForBeat(
+export function matchBestClipForBeat(
   clipFiles = [],
   beatQueries = [],
   beatText = "",
   fallbackIdx = 0,
-  excludeRelPath = ""
+  excludeRelPath = "",
+  usageCountMap = null
 ) {
   if (!Array.isArray(clipFiles) || clipFiles.length === 0) return null;
   const pool =
     excludeRelPath && clipFiles.length > 1
       ? clipFiles.filter((c) => c.relPath !== excludeRelPath)
       : clipFiles;
+
+  const properEntities = (String(`${beatQueries.join(" ")} ${beatText}`).match(/\b[A-Z][a-zA-Z0-9'-]{2,}/g) || [])
+    .map((w) => w.toLowerCase());
   const targetTokens = new Set(
     `${beatQueries.join(" ")} ${beatText}`
       .toLowerCase()
       .split(/[^a-z0-9]+/)
       .filter((w) => w.length >= 4)
   );
-  let bestScore = -1;
+  const queryPhrases = (Array.isArray(beatQueries) ? beatQueries : [])
+    .map((q) => String(q || "").toLowerCase().trim())
+    .filter((q) => q.length >= 6);
+
+  let bestScore = -999;
   let bestClip = null;
-  for (const clip of pool) {
+  for (let i = 0; i < pool.length; i++) {
+    const clip = pool[i];
     const hay = `${clip.query || ""} ${clip.title || ""}`.toLowerCase();
     let score = 0;
+    for (const ent of properEntities) {
+      if (hay.includes(ent)) score += 2.5;
+    }
     for (const tok of targetTokens) {
       if (hay.includes(tok)) score += 1;
+    }
+    for (const qp of queryPhrases) {
+      if (hay.includes(qp)) score += 3;
+    }
+    if (usageCountMap instanceof Map) {
+      const usedCount = Number(usageCountMap.get(clip.relPath) || 0);
+      score += usedCount === 0 ? 2 : -1.2 * usedCount;
     }
     if (score > bestScore) {
       bestScore = score;
       bestClip = clip;
     }
   }
-  return bestScore > 0 ? bestClip : pool[fallbackIdx % pool.length];
+  const chosen = bestClip || pool[fallbackIdx % pool.length];
+  if (chosen && usageCountMap instanceof Map) {
+    usageCountMap.set(chosen.relPath, Number(usageCountMap.get(chosen.relPath) || 0) + 1);
+  }
+  return chosen;
 }
 
 async function tryWriteCustomThumbnail({ doc, workDir, thumbOutPath }) {
@@ -992,7 +1088,7 @@ async function tryWriteCustomThumbnail({ doc, workDir, thumbOutPath }) {
 
 export async function produceDocumentary(opts = {}) {
   const queueDb = loadDocsQueue();
-  let queuedDoc = opts.docId ? queueDb.items.find((d) => d.id === opts.docId) : null;
+  const queuedDoc = opts.docId ? queueDb.items.find((d) => d.id === opts.docId) : null;
 
   const topic =
     opts.demo
@@ -1008,668 +1104,898 @@ export async function produceDocumentary(opts = {}) {
   fs.mkdirSync(exportsDir, { recursive: true });
   fs.mkdirSync(workDir, { recursive: true });
 
-  console.log(`\n[DOC] === Starting Documentary Engine | project=${projectId} | demo=${opts.demo} ===`);
+  const useCheckpoint = !opts.demo && !opts.fresh;
+  const ckpt = useCheckpoint ? getJobCheckpoint(projectId) : null;
+  const completedSet = new Set(Array.isArray(ckpt?.completedStages) ? ckpt.completedStages : []);
+  let activeStage = "research";
+  let research = null;
+  let doc = null;
 
-  // 1. AI Title Breakdown + Research + Dossier
-  let titlePlan = queuedDoc?.research?.titleBreakdown || null;
-  if (!opts.demo && !queuedDoc?.research?.bibliography?.length && !titlePlan) {
-    titlePlan = await analyzeDocumentaryTitle(topic, {
-      subjectType: opts.subjectType,
-      durationMinutes: opts.durationMinutes,
-      tone: opts.tone,
-    });
-  }
+  console.log(
+    `\n[DOC] === Starting Documentary Engine | project=${projectId} | demo=${opts.demo} | resume=${Boolean(ckpt && completedSet.size)} (done: ${[...completedSet].join(",") || "none"}) ===`
+  );
 
-  const research = opts.demo
-    ? buildDemoDocumentaryResearch()
-    : queuedDoc?.research?.bibliography?.length
-      ? {
-          topic,
-          canonicalTitle: queuedDoc.canonicalTitle || topic,
-          subjectType: queuedDoc.subjectType || "topic",
-          ...queuedDoc.research,
-        }
-      : await researchDocumentaryTopic(topic, {
-          subjectType: opts.subjectType === "auto" ? (titlePlan?.subjectType || "auto") : opts.subjectType,
-          titlePlan,
-        });
-
-  // 2. Plan / Blueprint
-  const blueprint = opts.demo
-    ? buildDemoBlueprint(research)
-    : queuedDoc?.chapters?.length
-      ? queuedDoc
-      : await draftDocumentaryPlan({
-          topic,
-          subjectType: research.subjectType || "topic",
+  try {
+    // 1. RESEARCH & BLUEPRINT STAGE
+    activeStage = "research";
+    if (useCheckpoint && completedSet.has("research") && ckpt?.data?.research && ckpt?.data?.docMeta) {
+      research = ckpt.data.research;
+      doc = ckpt.data.docMeta;
+      console.log(`[DOC:CKPT] Resumed: skipped research & blueprint (${doc.chapters?.length || 0} chapters cached).`);
+    } else {
+      let titlePlan = queuedDoc?.research?.titleBreakdown || null;
+      if (!opts.demo && !queuedDoc?.research?.bibliography?.length && !titlePlan) {
+        titlePlan = await analyzeDocumentaryTitle(topic, {
+          subjectType: opts.subjectType,
           durationMinutes: opts.durationMinutes,
           tone: opts.tone,
-          thumbMood: opts.thumbMood,
-          research,
-          titlePlan: titlePlan || research.titleBreakdown || null,
-        });
-
-  const isScriptToVideo = queuedDoc?.creationMode === "script-to-video";
-  const docMaxFrames = isScriptToVideo ? 720 * FPS : MAX_DOC_FRAMES;
-
-  const doc = {
-    projectId,
-    creationMode: queuedDoc?.creationMode || "ai-research",
-    videoFormat: queuedDoc?.videoFormat || "documentary",
-    topic,
-    canonicalTitle: research.canonicalTitle || topic,
-    subjectType: research.subjectType || "topic",
-    tone: queuedDoc?.tone || opts.tone || "investigative",
-    thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
-    accentColor: blueprint.accentColor || "#EF4444",
-    youtubeTitle:
-      isScriptToVideo && queuedDoc?.youtubeTitle
-        ? queuedDoc.youtubeTitle
-        : resolveDocumentaryTitle({
-            topic,
-            llmTitle: blueprint.youtubeTitle,
-            canonicalTitle: research.canonicalTitle,
-            subjectType: research.subjectType || "topic",
-            research,
-            tone: queuedDoc?.tone || opts.tone || "investigative",
-          }),
-    logline: blueprint.logline || research.summary || "",
-    thumbnail: blueprint.thumbnail || {},
-    chapters: Array.isArray(blueprint.chapters) ? blueprint.chapters : [],
-  };
-
-  // 3. Bundle Remotion project FIRST and stage assets inside serveUrl/public/doc-assets/<projectId>/
-  const serveUrl = await getBundleUrl();
-  const publicStageDir = path.join(serveUrl, "public", "doc-assets", projectId);
-  fs.mkdirSync(publicStageDir, { recursive: true });
-
-  // 4. Custom user thumbnail OR 16:9 High-CTR Documentary Thumbnail
-  const thumbOutPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
-  const usedCustomThumb = await tryWriteCustomThumbnail({ doc, workDir, thumbOutPath });
-  if (usedCustomThumb) {
-    console.log(`[DOC:THUMB] Used uploaded custom 1280x720 thumbnail -> ${thumbOutPath}`);
-  } else {
-    const thumbProps = await buildCartoonThumbnailAssets({
-      doc,
-      research,
-      workDir,
-      publicStageDir,
-      demoMode: Boolean(opts.demo),
-    });
-    const thumbComposition = await selectComposition({
-      serveUrl,
-      id: "QabDocumentaryThumb",
-      inputProps: thumbProps,
-    });
-    await renderStill({
-      composition: thumbComposition,
-      serveUrl,
-      output: thumbOutPath,
-      imageFormat: "jpeg",
-      jpegQuality: 90,
-      inputProps: thumbProps,
-    });
-    console.log(`[DOC:THUMB] Rendered 1280x720 pro documentary thumbnail -> ${thumbOutPath}`);
-  }
-
-  // 5. Gather real 16:9 video clips, bespoke AI cinema video clips, landscape entity stills, & musician songs
-  const isMusician = opts.demo ? true : detectMusicianSubject(research, topic);
-  const localImages = [];
-  if (!opts.demo) {
-    for (let i = 0; i < Math.min(8, (research.images || []).length); i++) {
-      const imgUrl = research.images[i]?.url;
-      const dst = path.join(publicStageDir, `img-${i + 1}.jpg`);
-      const got = await downloadImageSafe(imgUrl, dst);
-      if (got) {
-        const dims = readImageDimensions(got) || { width: 1280, height: 720, aspectRatio: 1.778 };
-        localImages.push({
-          relPath: `doc-assets/${projectId}/img-${i + 1}.jpg`,
-          aspectRatio: dims.aspectRatio,
-          credit: "",
         });
       }
-    }
-  }
 
-  const flatBeats = [];
-  for (const ch of doc.chapters) {
-    for (const b of ch.beats || []) flatBeats.push(b);
-  }
-
-  let clipFiles = [];
-  const beatAiVideos = new Map();
-  const beatEntityImages = new Map();
-  const beatMusicSnippets = new Map();
-
-  if (opts.demo) {
-    const demoClip = path.join(publicStageDir, "demo-bg.mp4");
-    await generateDemoAmbientVideo(demoClip, 10, "192234");
-    clipFiles.push({
-      relPath: `doc-assets/${projectId}/demo-bg.mp4`,
-      query: doc.canonicalTitle,
-      title: "Demo Showcase Reel",
-      credit: "",
-      durationFrames: 9 * FPS,
-    });
-    const soulBed = path.join(PATHS.automation, "public", "audio", "music", "doc-soul-lofi.mp3");
-    if (fs.existsSync(soulBed)) {
-      const demoSnippetRel = `doc-assets/${projectId}/demo-song.mp3`;
-      fs.copyFileSync(soulBed, path.join(publicStageDir, "demo-song.mp3"));
-      beatMusicSnippets.set("ch-2-b1", {
-        audioSrc: demoSnippetRel,
-        trackName: "Like to Party / Stadium Fusion",
-        artistName: "Burna Boy",
-        releaseYear: "2021",
-      });
-    }
-  } else {
-    const allQueries = [];
-    for (const b of flatBeats) {
-      allQueries.push(...extractBeatVisualQueries(b, doc.canonicalTitle, research));
-    }
-    let socialVideoUrls = Array.isArray(research.socialVideoUrls) ? research.socialVideoUrls : [];
-    if (socialVideoUrls.length === 0) {
-      const socFallback = await searchSocialFindings(topic, {
-        subjectName: doc.canonicalTitle,
-        verifiedSocials: research.verifiedSocials || [],
-        extraQueries: allQueries.slice(0, 2),
-        maxPerPlatform: 4,
-      }).catch(() => ({ socialVideoUrls: [] }));
-      socialVideoUrls = socFallback.socialVideoUrls || [];
-    }
-    // Add user-pasted non-video reference URLs (e.g. sec.gov, ftc.gov, official blogs) into bibliography citations
-    if (Array.isArray(queuedDoc?.customMediaUrls) && queuedDoc.customMediaUrls.length > 0) {
-      const existingBib = Array.isArray(research.bibliography) ? [...research.bibliography] : [];
-      const seenBib = new Set(existingBib.map((b) => String(b?.url || "").toLowerCase()));
-      for (const ref of queuedDoc.customMediaUrls) {
-        const u = String(ref?.url || "").trim();
-        if (!u || ref?.isVideoCandidate || seenBib.has(u.toLowerCase())) continue;
-        seenBib.add(u.toLowerCase());
-        existingBib.push({
-          id: existingBib.length + 1,
-          title: `Reference Source (${ref.credit || ref.platform || "Web"})`,
-          publisher: ref.credit || "Reference",
-          url: u,
-          type: "reference",
-        });
-      }
-      research.bibliography = existingBib;
-    }
-
-    clipFiles = await harvestRealVideoClips(
-      topic,
-      doc.canonicalTitle,
-      allQueries.length ? allQueries : [`${doc.canonicalTitle} documentary`, `${doc.canonicalTitle} interview`],
-      workDir,
-      publicStageDir,
-      projectId,
-      {
-        socialVideoUrls,
-        customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
-        maxClips: 10,
-      }
-    );
-
-    // Fetch landscape-preferred entity stills first so Wan2.2 can animate real documentary frames (I2V)
-    const beatImageAbsPaths = new Map();
-    for (let bi = 0; bi < Math.min(12, flatBeats.length); bi++) {
-      const b = flatBeats[bi];
-      const bQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
-      const entityImgPath = path.join(publicStageDir, `entity-${bi + 1}.jpg`);
-      let fetched = bQueries.length ? await fetchBeatEntityImage(bQueries[0], entityImgPath, { preferLandscape: true }) : null;
-      if (fetched) {
-        beatEntityImages.set(b.id || `idx-${bi}`, {
-          relPath: `doc-assets/${projectId}/entity-${bi + 1}.jpg`,
-          aspectRatio: fetched.aspectRatio || 1.778,
-          credit: "",
-        });
-        beatImageAbsPaths.set(bi, entityImgPath);
-      } else if (bi < 5 && b.aiVideoPrompt) {
-        const aiStillPath = path.join(workDir, `still-${bi + 1}.png`);
-        const stillRes = await generateFreeAiImage({
-          prompt: `${b.aiVideoPrompt}, 35mm documentary still photograph, wide 16:9 composition, realistic lighting, no text`,
-          outPath: aiStillPath,
-          width: 1280,
-          height: 720,
-          seed: 300 + bi,
-        });
-        if (stillRes?.path && fs.existsSync(stillRes.path)) {
-          const stagedStillPath = path.join(publicStageDir, `still-${bi + 1}.png`);
-          fs.copyFileSync(stillRes.path, stagedStillPath);
-          beatEntityImages.set(b.id || `idx-${bi}`, {
-            relPath: `doc-assets/${projectId}/still-${bi + 1}.png`,
-            aspectRatio: 1.778,
-            credit: "",
-          });
-          beatImageAbsPaths.set(bi, stagedStillPath);
-        }
-      }
-    }
-
-    // Generate up to 1-2 bespoke 16:9 Wan2.2 AI cinema video clips (capped low so ZeroGPU queues never stall renders)
-    const maxAiClips = clipFiles.length >= 4 ? 1 : 2;
-    let aiVidCount = 0;
-    for (let bi = 0; bi < flatBeats.length && aiVidCount < maxAiClips; bi++) {
-      if (bi !== 0 && bi % 3 !== 2) continue;
-      const b = flatBeats[bi];
-      const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
-      const outMp4 = path.join(publicStageDir, `ai-clip-${aiVidCount + 1}.mp4`);
-      const inputImagePath = beatImageAbsPaths.get(bi) || "";
-      const genVid = await generateFreeAiVideo({
-        prompt,
-        outMp4Path: outMp4,
-        inputImagePath,
-        aspect: "16:9",
-        durationSec: 3.5,
-        seed: 42 + bi,
-      });
-      if (genVid?.path) {
-        console.log(
-          `[DOC:WAN2.2] Generated beat ${bi + 1} cinema clip (${genVid.provider || genVid.model}) -> ${path.basename(outMp4)}`
-        );
-        const entry = {
-          relPath: `doc-assets/${projectId}/ai-clip-${aiVidCount + 1}.mp4`,
-          query: prompt,
-          title: b.onScreenTitle || doc.canonicalTitle,
-          credit: genVid.credit,
-          durationFrames: Math.max(60, Math.floor((genVid.durationSec || 3.5) * FPS)),
-        };
-        beatAiVideos.set(b.id || `idx-${bi}`, entry);
-        clipFiles.push(entry);
-        aiVidCount++;
-      }
-    }
-
-    if (isMusician) {
-      const snippets = await fetchArtistMusicSnippets({
-        artistName: doc.canonicalTitle,
-        beats: flatBeats,
-        workDir,
-        publicStageDir,
-        projectId,
-        maxSnippets: 2,
-      });
-      for (const sn of snippets) {
-        const bKey = flatBeats[sn.matchedBeatIndex]?.id || `idx-${sn.matchedBeatIndex}`;
-        beatMusicSnippets.set(bKey, {
-          audioSrc: sn.audioRel,
-          coverSrc: sn.coverRel,
-          trackName: sn.trackName,
-          artistName: sn.artistName,
-          releaseYear: sn.releaseYear,
-        });
-      }
-    }
-  }
-
-  // 6. Synthesize Calm US American VO + Word Timestamps + Compute exact chapter timestamps
-  doc.chapters = coalesceDocumentaryChapters(deduplicateDocumentaryChapters(doc.chapters));
-  const renderedBeats = [];
-  const chapterTimestamps = [];
-  let cursorFrames = Math.max(0, COLD_OPEN_FRAMES - TRANSITION_FRAMES);
-  let globalBeatIdx = 0;
-  let lastClipRelPath = "";
-  let lastResolvedLayout = "";
-  let sameLayoutStreak = 0;
-  const rhythmCycle = ["cinema-broll", "narrative-flow", "impact-word", "quote-spotlight", "timeline-arc"];
-  const clipCursorMap = new Map();
-
-  const timelineSummary = (research.sections || [])
-    .slice(0, 4)
-    .map((sec, idx) => ({
-      year: idx === 0 ? research.bioFacts?.born || research.bioFacts?.founded || "START" : `ERA ${idx + 1}`,
-      label: sec,
-      active: idx === 1,
-    }));
-
-  for (let cIdx = 0; cIdx < doc.chapters.length; cIdx++) {
-    const ch = doc.chapters[cIdx];
-    const chBeats = Array.isArray(ch.beats) ? ch.beats : [];
-    chapterTimestamps.push({
-      title: ch.title || `Chapter ${cIdx + 1}`,
-      startSec: Math.round(cursorFrames / FPS),
-    });
-
-    for (let bIdx = 0; bIdx < chBeats.length; bIdx++) {
-      const b = chBeats[bIdx];
-      globalBeatIdx++;
-      const narration = sanitizeDocumentaryNarration(b.narration || "", { maxChars: 440 });
-      const voFilename = `beat-${globalBeatIdx}.mp3`;
-      const voAbs = path.join(publicStageDir, voFilename);
-      let voRel = "";
-      let audioDurSec = 3.2;
-      let captions = [];
-
-      if (narration) {
-        if (opts.demo) {
-          audioDurSec = Math.max(2.6, Math.min(4.2, narration.split(/\s+/).length * 0.24));
-          await generateSilentDemoMp3(voAbs, audioDurSec);
-          voRel = `doc-assets/${projectId}/${voFilename}`;
-          captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
-        } else {
-          const ttsRes = await synthesizeSpeechToMp3({
-            text: narration,
-            outMp3Path: voAbs,
-            style: "documentary",
-            voice: process.env.DOC_TTS_VOICE?.trim() || "en-US-AndrewMultilingualNeural",
-            rate: process.env.DOC_TTS_RATE?.trim() || "-4%",
-            pitch: process.env.DOC_TTS_PITCH?.trim() || "-2Hz",
-            speed: 0.94,
-          });
-          if (ttsRes?.ok && fs.existsSync(voAbs)) {
-            voRel = `doc-assets/${projectId}/${voFilename}`;
-            const probed = await probeMedia(voAbs);
-            audioDurSec = Math.max(2.5, probed.durationSec || 4);
-            try {
-              const tr = await transcribeClip(voAbs, workDir);
-              const words = tr?.words?.length ? tr.words : buildUniformTimedWords(narration, audioDurSec);
-              captions = buildDocumentaryCaptionPages(words);
-            } catch {
-              captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
+      research = opts.demo
+        ? buildDemoDocumentaryResearch()
+        : queuedDoc?.research?.bibliography?.length
+          ? {
+              topic,
+              canonicalTitle: queuedDoc.canonicalTitle || topic,
+              subjectType: queuedDoc.subjectType || "topic",
+              ...queuedDoc.research,
             }
-          } else {
-            audioDurSec = Math.max(3.0, Math.min(18, narration.split(/\s+/).length * 0.36));
-            captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
+          : await researchDocumentaryTopic(topic, {
+              subjectType: opts.subjectType === "auto" ? (titlePlan?.subjectType || "auto") : opts.subjectType,
+              titlePlan,
+            });
+
+      const blueprint = opts.demo
+        ? buildDemoBlueprint(research)
+        : queuedDoc?.chapters?.length
+          ? queuedDoc
+          : await draftDocumentaryPlan({
+              topic,
+              subjectType: research.subjectType || "topic",
+              durationMinutes: opts.durationMinutes,
+              tone: opts.tone,
+              thumbMood: opts.thumbMood,
+              research,
+              titlePlan: titlePlan || research.titleBreakdown || null,
+            });
+
+      const isScriptToVideo = queuedDoc?.creationMode === "script-to-video";
+      doc = {
+        projectId,
+        creationMode: queuedDoc?.creationMode || "ai-research",
+        videoFormat: queuedDoc?.videoFormat || "documentary",
+        topic,
+        canonicalTitle: research.canonicalTitle || topic,
+        subjectType: research.subjectType || "topic",
+        tone: queuedDoc?.tone || opts.tone || "investigative",
+        thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
+        accentColor: blueprint.accentColor || "#EF4444",
+        youtubeTitle:
+          isScriptToVideo && queuedDoc?.youtubeTitle
+            ? queuedDoc.youtubeTitle
+            : resolveDocumentaryTitle({
+                topic,
+                llmTitle: blueprint.youtubeTitle,
+                canonicalTitle: research.canonicalTitle,
+                subjectType: research.subjectType || "topic",
+                research,
+                tone: queuedDoc?.tone || opts.tone || "investigative",
+              }),
+        logline: blueprint.logline || research.summary || "",
+        thumbnail: blueprint.thumbnail || {},
+        chapters: Array.isArray(blueprint.chapters) ? blueprint.chapters : [],
+      };
+
+      if (!opts.demo) {
+        const compactResearch = {
+          topic: research.topic,
+          canonicalTitle: research.canonicalTitle,
+          subjectType: research.subjectType,
+          summary: research.summary,
+          sections: research.sections,
+          bioFacts: research.bioFacts,
+          verifiedSocials: research.verifiedSocials,
+          socialVideoUrls: (research.socialVideoUrls || []).slice(0, 12),
+          images: (research.images || []).slice(0, 8),
+          bibliography: (research.bibliography || []).slice(0, 15),
+          wikipediaUrl: research.wikipediaUrl,
+        };
+        markStageCompleted(projectId, "research", {
+          action: "render-documentary",
+          title: doc.youtubeTitle,
+          research: compactResearch,
+          docMeta: doc,
+        });
+      }
+    }
+
+    const docMaxFrames = doc.creationMode === "script-to-video" ? 720 * FPS : MAX_DOC_FRAMES;
+
+    // 3. Bundle Remotion project FIRST and stage assets inside serveUrl/public/doc-assets/<projectId>/
+    const serveUrl = await getBundleUrl();
+    const publicStageDir = path.join(serveUrl, "public", "doc-assets", projectId);
+    fs.mkdirSync(publicStageDir, { recursive: true });
+
+    // 4. THUMBNAIL STAGE
+    activeStage = "thumbnail";
+    const thumbOutPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
+    if (
+      useCheckpoint &&
+      completedSet.has("thumbnail") &&
+      restoreCheckpointArtifact(projectId, "thumbnail", "thumb.jpg", thumbOutPath)
+    ) {
+      console.log(`[DOC:CKPT] Resumed: restored 1280x720 thumbnail -> ${thumbOutPath}`);
+    } else {
+      const usedCustomThumb = await tryWriteCustomThumbnail({ doc, workDir, thumbOutPath });
+      if (usedCustomThumb) {
+        console.log(`[DOC:THUMB] Used uploaded custom 1280x720 thumbnail -> ${thumbOutPath}`);
+      } else {
+        const thumbProps = await buildCartoonThumbnailAssets({
+          doc,
+          research,
+          workDir,
+          publicStageDir,
+          demoMode: Boolean(opts.demo),
+        });
+        const thumbComposition = await selectComposition({
+          serveUrl,
+          id: "QabDocumentaryThumb",
+          inputProps: thumbProps,
+        });
+        await renderStill({
+          composition: thumbComposition,
+          serveUrl,
+          output: thumbOutPath,
+          imageFormat: "jpeg",
+          jpegQuality: 90,
+          inputProps: thumbProps,
+        });
+        console.log(`[DOC:THUMB] Rendered 1280x720 pro documentary thumbnail -> ${thumbOutPath}`);
+      }
+      if (!opts.demo && fs.existsSync(thumbOutPath)) {
+        saveCheckpointArtifact(projectId, "thumbnail", thumbOutPath, "thumb.jpg");
+        markStageCompleted(projectId, "thumbnail");
+      }
+    }
+
+    // 5. MEDIA HARVEST STAGE
+    activeStage = "media";
+    const isMusician = opts.demo ? true : detectMusicianSubject(research, topic);
+    const localImages = [];
+    const flatBeats = [];
+    for (const ch of doc.chapters) {
+      for (const b of ch.beats || []) flatBeats.push(b);
+    }
+
+    let clipFiles = [];
+    const beatAiVideos = new Map();
+    const beatEntityImages = new Map();
+    const beatMusicSnippets = new Map();
+
+    const cachedMedia = useCheckpoint && completedSet.has("media") ? ckpt?.data?.media : null;
+    let mediaRestored = false;
+    if (cachedMedia && Array.isArray(cachedMedia.assetFiles) && cachedMedia.assetFiles.length > 0) {
+      let restoredCount = 0;
+      for (const fname of cachedMedia.assetFiles) {
+        const ok = restoreCheckpointArtifact(projectId, "media", fname, path.join(publicStageDir, fname));
+        if (ok) restoredCount++;
+      }
+      if (restoredCount > 0) {
+        clipFiles = Array.isArray(cachedMedia.clipFiles) ? cachedMedia.clipFiles : [];
+        for (const li of cachedMedia.localImages || []) localImages.push(li);
+        for (const [k, v] of cachedMedia.beatEntityImages || []) beatEntityImages.set(k, v);
+        for (const [k, v] of cachedMedia.beatAiVideos || []) beatAiVideos.set(k, v);
+        for (const [k, v] of cachedMedia.beatMusicSnippets || []) beatMusicSnippets.set(k, v);
+        mediaRestored = true;
+        console.log(`[DOC:CKPT] Resumed: restored ${restoredCount} media asset files (${clipFiles.length} video clips).`);
+      }
+    }
+
+    if (!mediaRestored) {
+      if (!opts.demo) {
+        for (let i = 0; i < Math.min(8, (research.images || []).length); i++) {
+          const imgUrl = research.images[i]?.url;
+          const dst = path.join(publicStageDir, `img-${i + 1}.jpg`);
+          const got = await downloadImageSafe(imgUrl, dst);
+          if (got) {
+            const dims = readImageDimensions(got) || { width: 1280, height: 720, aspectRatio: 1.778 };
+            localImages.push({
+              relPath: `doc-assets/${projectId}/img-${i + 1}.jpg`,
+              aspectRatio: dims.aspectRatio,
+              credit: "",
+            });
           }
         }
       }
 
-      const isChapterOpener = bIdx === 0;
-      const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
-      const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
-
-      if (cursorFrames + beatFrames + 300 > docMaxFrames) {
-        console.warn(`[DOC] Reached ${Math.round(docMaxFrames / FPS)}s runtime ceiling; closing chapters cleanly.`);
-        break;
-      }
-
-      const beatQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
-      const aiVidPick = beatAiVideos.get(b.id) || beatAiVideos.get(`idx-${globalBeatIdx - 1}`) || null;
-      const clipPick =
-        aiVidPick || matchBestClipForBeat(clipFiles, beatQueries, narration, globalBeatIdx - 1, lastClipRelPath);
-      if (clipPick?.relPath) lastClipRelPath = clipPick.relPath;
-      const prevClipCursor = clipPick?.relPath ? clipCursorMap.get(clipPick.relPath) || 0 : 0;
-      const maxStartFrame = Math.max(0, Number(clipPick?.durationFrames || 120) - 45);
-      const bgVideoStartFrame = maxStartFrame > 0 ? prevClipCursor % maxStartFrame : 0;
-      if (clipPick?.relPath) {
-        clipCursorMap.set(clipPick.relPath, bgVideoStartFrame + Math.min(beatFrames, 150));
-      }
-      const secondaryClip =
-        clipFiles.length > 1
-          ? clipFiles.find((c) => c.relPath !== clipPick?.relPath) || null
-          : null;
-      const entityImg = beatEntityImages.get(b.id) || beatEntityImages.get(`idx-${globalBeatIdx - 1}`);
-      const imgPick = entityImg || (localImages.length > 0 ? localImages[(globalBeatIdx - 1) % localImages.length] : null);
-      const snippetPick = beatMusicSnippets.get(b.id) || beatMusicSnippets.get(`idx-${globalBeatIdx - 1}`) || undefined;
-
-      const visualCues = [];
-      if (clipPick?.relPath) {
-        visualCues.push({
-          kind: "video",
-          src: clipPick.relPath,
-          videoStartFrame: bgVideoStartFrame,
-          videoDurationFrames: clipPick.durationFrames,
-          aspectRatio: 1.778,
-          credit: clipPick.credit || "",
+      if (opts.demo) {
+        const demoClip = path.join(publicStageDir, "demo-bg.mp4");
+        await generateDemoAmbientVideo(demoClip, 10, "192234");
+        clipFiles.push({
+          relPath: `doc-assets/${projectId}/demo-bg.mp4`,
+          query: doc.canonicalTitle,
+          title: "Demo Showcase Reel",
+          credit: "",
+          durationFrames: 9 * FPS,
         });
-      }
-      if (imgPick?.relPath) {
-        visualCues.push({
-          kind: "photo",
-          src: imgPick.relPath,
-          aspectRatio: imgPick.aspectRatio || 1.778,
-          credit: imgPick.credit || "",
-        });
-      }
-      if (beatFrames >= 135 && secondaryClip?.relPath) {
-        visualCues.push({
-          kind: "video",
-          src: secondaryClip.relPath,
-          videoDurationFrames: secondaryClip.durationFrames,
-          aspectRatio: 1.778,
-          credit: secondaryClip.credit || "",
-        });
-      } else if (beatFrames >= 135 && localImages.length > 0) {
-        const altImg = localImages.find((im) => im.relPath !== imgPick?.relPath);
-        if (altImg?.relPath) {
-          visualCues.push({
-            kind: "photo",
-            src: altImg.relPath,
-            aspectRatio: altImg.aspectRatio || 1.778,
-            credit: altImg.credit || "",
+        const soulBed = path.join(PATHS.automation, "public", "audio", "music", "doc-soul-lofi.mp3");
+        if (fs.existsSync(soulBed)) {
+          const demoSnippetRel = `doc-assets/${projectId}/demo-song.mp3`;
+          fs.copyFileSync(soulBed, path.join(publicStageDir, "demo-song.mp3"));
+          beatMusicSnippets.set("ch-2-b1", {
+            audioSrc: demoSnippetRel,
+            trackName: "Like to Party / Stadium Fusion",
+            artistName: "Burna Boy",
+            releaseYear: "2021",
           });
         }
-      }
-
-      const matchedSocial =
-        (research.verifiedSocials || []).find((s) => s.platform === b.socialPlatform) ||
-        (research.verifiedSocials || [])[0];
-
-      const citIds = Array.isArray(b.citationIds) && b.citationIds.length ? b.citationIds : [1];
-      const primaryBib = (research.bibliography || []).find((src) => src.id === citIds[0]);
-      const citationLabel = primaryBib
-        ? `[${primaryBib.id}] ${primaryBib.publisher}`
-        : research.wikipediaUrl
-          ? "[1] Wikipedia"
-          : "";
-
-      let resolvedLayout = snippetPick ? "music-moment" : b.layout || "narrative-flow";
-      if (!snippetPick && resolvedLayout === lastResolvedLayout) {
-        sameLayoutStreak++;
-        if (sameLayoutStreak >= 2) {
-          const alt = rhythmCycle[(globalBeatIdx + cIdx) % rhythmCycle.length];
-          resolvedLayout = alt === resolvedLayout ? rhythmCycle[(globalBeatIdx + cIdx + 1) % rhythmCycle.length] : alt;
-          sameLayoutStreak = 0;
-        }
       } else {
-        sameLayoutStreak = 0;
+        const allQueries = [];
+        for (const b of flatBeats) {
+          allQueries.push(...extractBeatVisualQueries(b, doc.canonicalTitle, research));
+        }
+        let socialVideoUrls = Array.isArray(research.socialVideoUrls) ? research.socialVideoUrls : [];
+        if (socialVideoUrls.length === 0) {
+          const socFallback = await searchSocialFindings(topic, {
+            subjectName: doc.canonicalTitle,
+            verifiedSocials: research.verifiedSocials || [],
+            extraQueries: allQueries.slice(0, 2),
+            maxPerPlatform: 4,
+          }).catch(() => ({ socialVideoUrls: [] }));
+          socialVideoUrls = socFallback.socialVideoUrls || [];
+        }
+        // Add user-pasted non-video reference URLs (e.g. sec.gov, ftc.gov, official blogs) into bibliography citations
+        if (Array.isArray(queuedDoc?.customMediaUrls) && queuedDoc.customMediaUrls.length > 0) {
+          const existingBib = Array.isArray(research.bibliography) ? [...research.bibliography] : [];
+          const seenBib = new Set(existingBib.map((b) => String(b?.url || "").toLowerCase()));
+          for (const ref of queuedDoc.customMediaUrls) {
+            const u = String(ref?.url || "").trim();
+            if (!u || ref?.isVideoCandidate || seenBib.has(u.toLowerCase())) continue;
+            seenBib.add(u.toLowerCase());
+            existingBib.push({
+              id: existingBib.length + 1,
+              title: `Reference Source (${ref.credit || ref.platform || "Web"})`,
+              publisher: ref.credit || "Reference",
+              url: u,
+              type: "reference",
+            });
+          }
+          research.bibliography = existingBib;
+        }
+
+        clipFiles = await harvestRealVideoClips(
+          topic,
+          doc.canonicalTitle,
+          allQueries.length ? allQueries : [`${doc.canonicalTitle} documentary`, `${doc.canonicalTitle} interview`],
+          workDir,
+          publicStageDir,
+          projectId,
+          {
+            socialVideoUrls,
+            customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
+            maxClips: 10,
+          }
+        );
+
+        // Fetch landscape-preferred entity stills first so Wan2.2 can animate real documentary frames (I2V)
+        const beatImageAbsPaths = new Map();
+        for (let bi = 0; bi < Math.min(12, flatBeats.length); bi++) {
+          const b = flatBeats[bi];
+          const bQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
+          const entityImgPath = path.join(publicStageDir, `entity-${bi + 1}.jpg`);
+          let fetched = bQueries.length ? await fetchBeatEntityImage(bQueries[0], entityImgPath, { preferLandscape: true }) : null;
+          if (fetched) {
+            beatEntityImages.set(b.id || `idx-${bi}`, {
+              relPath: `doc-assets/${projectId}/entity-${bi + 1}.jpg`,
+              aspectRatio: fetched.aspectRatio || 1.778,
+              credit: "",
+            });
+            beatImageAbsPaths.set(bi, entityImgPath);
+          } else if (bi < 5 && b.aiVideoPrompt) {
+            const aiStillPath = path.join(workDir, `still-${bi + 1}.png`);
+            const stillRes = await generateFreeAiImage({
+              prompt: `${b.aiVideoPrompt}, 35mm documentary still photograph, wide 16:9 composition, realistic lighting, no text`,
+              outPath: aiStillPath,
+              width: 1280,
+              height: 720,
+              seed: 300 + bi,
+            });
+            if (stillRes?.path && fs.existsSync(stillRes.path)) {
+              const stagedStillPath = path.join(publicStageDir, `still-${bi + 1}.png`);
+              fs.copyFileSync(stillRes.path, stagedStillPath);
+              beatEntityImages.set(b.id || `idx-${bi}`, {
+                relPath: `doc-assets/${projectId}/still-${bi + 1}.png`,
+                aspectRatio: 1.778,
+                credit: "",
+              });
+              beatImageAbsPaths.set(bi, stagedStillPath);
+            }
+          }
+        }
+
+        // Generate up to 1-2 bespoke 16:9 Wan2.2 AI cinema video clips (capped low so ZeroGPU queues never stall renders)
+        const maxAiClips = clipFiles.length >= 4 ? 1 : 2;
+        let aiVidCount = 0;
+        for (let bi = 0; bi < flatBeats.length && aiVidCount < maxAiClips; bi++) {
+          if (bi !== 0 && bi % 3 !== 2) continue;
+          const b = flatBeats[bi];
+          const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
+          const outMp4 = path.join(publicStageDir, `ai-clip-${aiVidCount + 1}.mp4`);
+          const inputImagePath = beatImageAbsPaths.get(bi) || "";
+          const genVid = await generateFreeAiVideo({
+            prompt,
+            outMp4Path: outMp4,
+            inputImagePath,
+            aspect: "16:9",
+            durationSec: 3.5,
+            seed: 42 + bi,
+          });
+          if (genVid?.path) {
+            console.log(
+              `[DOC:WAN2.2] Generated beat ${bi + 1} cinema clip (${genVid.provider || genVid.model}) -> ${path.basename(outMp4)}`
+            );
+            const entry = {
+              relPath: `doc-assets/${projectId}/ai-clip-${aiVidCount + 1}.mp4`,
+              query: prompt,
+              title: b.onScreenTitle || doc.canonicalTitle,
+              credit: genVid.credit,
+              durationFrames: Math.max(60, Math.floor((genVid.durationSec || 3.5) * FPS)),
+            };
+            beatAiVideos.set(b.id || `idx-${bi}`, entry);
+            clipFiles.push(entry);
+            aiVidCount++;
+          }
+        }
+
+        if (isMusician) {
+          const snippets = await fetchArtistMusicSnippets({
+            artistName: doc.canonicalTitle,
+            beats: flatBeats,
+            workDir,
+            publicStageDir,
+            projectId,
+            maxSnippets: 2,
+          });
+          for (const sn of snippets) {
+            const bKey = flatBeats[sn.matchedBeatIndex]?.id || `idx-${sn.matchedBeatIndex}`;
+            beatMusicSnippets.set(bKey, {
+              audioSrc: sn.audioRel,
+              coverSrc: sn.coverRel,
+              trackName: sn.trackName,
+              artistName: sn.artistName,
+              releaseYear: sn.releaseYear,
+            });
+          }
+        }
+
+        // Persist gathered media assets + manifest into checkpoint cache
+        const savedMediaFiles = new Set();
+        const trySaveRel = (rel) => {
+          if (!rel) return;
+          const fname = path.basename(rel);
+          const abs = path.join(publicStageDir, fname);
+          if (fs.existsSync(abs) && saveCheckpointArtifact(projectId, "media", abs, fname)) {
+            savedMediaFiles.add(fname);
+          }
+        };
+        for (const c of clipFiles) trySaveRel(c?.relPath);
+        for (const im of localImages) trySaveRel(im?.relPath);
+        for (const im of beatEntityImages.values()) trySaveRel(im?.relPath);
+        for (const sn of beatMusicSnippets.values()) {
+          trySaveRel(sn?.audioSrc);
+          trySaveRel(sn?.coverSrc);
+        }
+        markStageCompleted(projectId, "media", {
+          media: {
+            assetFiles: Array.from(savedMediaFiles),
+            clipFiles,
+            localImages,
+            beatEntityImages: Array.from(beatEntityImages.entries()),
+            beatAiVideos: Array.from(beatAiVideos.entries()),
+            beatMusicSnippets: Array.from(beatMusicSnippets.entries()),
+          },
+        });
       }
-      lastResolvedLayout = resolvedLayout;
-
-      const cleanHighlight = pickCleanEditorialHighlight(narration, b.onScreenTitle);
-
-      renderedBeats.push({
-        id: b.id || `doc-beat-${globalBeatIdx}`,
-        chapterIndex: cIdx + 1,
-        chapterTitle: ch.title || `Chapter ${cIdx + 1}`,
-        chapterEra: ch.eraLabel || "",
-        isChapterOpener,
-        layout: resolvedLayout,
-        narration,
-        durationInFrames: beatFrames,
-        audioSrc: voRel || undefined,
-        captions,
-        bgVideoSrc: clipPick?.relPath || undefined,
-        bgVideoStartFrame: clipPick?.relPath ? bgVideoStartFrame : undefined,
-        bgVideoDurationFrames: clipPick?.durationFrames || undefined,
-        bgImageSrc: imgPick?.relPath || undefined,
-        bgImageAspect: imgPick?.aspectRatio || 1.778,
-        emphasisWords: Array.isArray(b.emphasisWords) ? b.emphasisWords : undefined,
-        sourceCredit: clipPick?.credit || imgPick?.credit || "",
-        visualCues: visualCues.length ? visualCues : undefined,
-        mediaCredit: clipPick?.credit || imgPick?.credit || "",
-        onScreenTitle: b.onScreenTitle || ch.title || "",
-        pressHeadline: String(b.onScreenTitle || ch.title || "").slice(0, 56),
-        highlightText: cleanHighlight,
-        quoteText: resolvedLayout === "quote-spotlight" ? (b.quoteText || cleanHighlight || b.onScreenTitle) : undefined,
-        quoteAuthor: resolvedLayout === "quote-spotlight" ? (b.quoteAuthor || doc.canonicalTitle) : undefined,
-        bullets: Array.isArray(b.bullets) ? b.bullets : undefined,
-        statValue: b.statValue || undefined,
-        statLabel: b.statLabel || undefined,
-        social: resolvedLayout === "social-spotlight" ? matchedSocial : undefined,
-        timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
-        musicSnippet: snippetPick,
-        citationLabel,
-        sfx: isChapterOpener ? "whoosh" : "none",
-      });
-
-      cursorFrames += Math.max(30, beatFrames - TRANSITION_FRAMES);
     }
-    if (cursorFrames + 360 >= docMaxFrames) break;
-  }
 
-  // 7. Distinct Smooth Ambient Score tailored to tone / musician subject
-  const musicDir = path.join(PATHS.automation, "public", "audio", "music");
-  const musicSrc = pickDocumentaryScore({
-    tone: doc.tone,
-    isMusician,
-    topic: doc.canonicalTitle || topic,
-    musicDir,
-  });
+    // 6. VOICEOVER & TIMING STAGE
+    activeStage = "voiceover";
+    doc.chapters = coalesceDocumentaryChapters(deduplicateDocumentaryChapters(doc.chapters));
+    let renderedBeats = [];
+    let chapterTimestamps = [];
+    let cursorFrames = Math.max(0, COLD_OPEN_FRAMES - TRANSITION_FRAMES);
+    let musicSrc = "";
+    let heroImageSrc = undefined;
 
-  const heroImageSrc = localImages[0]?.relPath || renderedBeats[0]?.bgImageSrc || undefined;
-
-  const jobProps = {
-    projectId,
-    topic,
-    subjectType: doc.subjectType,
-    title: doc.youtubeTitle,
-    subtitle: doc.logline,
-    tone: doc.tone,
-    accentColor: doc.accentColor,
-    brandName: "QAB",
-    brandHandle: "@qabid1",
-    fps: FPS,
-    durationInFrames: Math.min(docMaxFrames, Math.max(90, cursorFrames + 300)),
-    showCaptions: true,
-    beats: renderedBeats,
-    verifiedSocials: research.verifiedSocials || [],
-    bibliography: research.bibliography || [],
-    musicSrc,
-    musicBaseVolume: 0.085,
-    heroImageSrc,
-  };
-
-  // 8. Render Full 16:9 1080p MP4
-  const finalVideoPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
-  const composition = await selectComposition({
-    serveUrl,
-    id: "QabDocumentary",
-    inputProps: jobProps,
-  });
-
-  console.log(
-    `[DOC:RENDER] Rendering 1920x1080 Documentary (${(composition.durationInFrames / FPS).toFixed(1)}s, ${renderedBeats.length} beats)...`
-  );
-  let lastLoggedPct = -1;
-  await renderMedia({
-    composition,
-    serveUrl,
-    codec: "h264",
-    imageFormat: "jpeg",
-    jpegQuality: 88,
-    x264Preset: "veryfast",
-    crf: 21,
-    audioCodec: "aac",
-    audioBitrate: "192k",
-    concurrency: Math.max(2, Math.min(4, os.cpus().length)),
-    timeoutInMilliseconds: 120_000,
-    outputLocation: finalVideoPath,
-    inputProps: jobProps,
-    onProgress: ({ progress }) => {
-      const pct = Math.floor((Number(progress) || 0) * 10) * 10;
-      if (pct >= 10 && pct > lastLoggedPct) {
-        lastLoggedPct = pct;
-        console.log(`[DOC:RENDER] Progress: ${pct}%`);
+    const cachedVo = useCheckpoint && completedSet.has("voiceover") ? ckpt?.data?.voiceover : null;
+    let voRestored = false;
+    if (cachedVo && Array.isArray(cachedVo.renderedBeats) && cachedVo.renderedBeats.length > 0) {
+      let allAudioOk = true;
+      for (const rb of cachedVo.renderedBeats) {
+        if (rb.audioSrc) {
+          const fname = path.basename(rb.audioSrc);
+          const ok = restoreCheckpointArtifact(projectId, "voiceover", fname, path.join(publicStageDir, fname));
+          if (!ok) {
+            allAudioOk = false;
+            break;
+          }
+        }
       }
-    },
-  });
-  console.log(`[DOC:RENDER] Exported MP4 -> ${finalVideoPath}`);
+      if (allAudioOk) {
+        renderedBeats = cachedVo.renderedBeats;
+        chapterTimestamps = Array.isArray(cachedVo.chapterTimestamps) ? cachedVo.chapterTimestamps : [];
+        cursorFrames = Number(cachedVo.cursorFrames) || cursorFrames;
+        musicSrc = cachedVo.musicSrc || "";
+        heroImageSrc = cachedVo.heroImageSrc;
+        voRestored = true;
+        console.log(`[DOC:CKPT] Resumed: restored voiceover & captions for ${renderedBeats.length} beats.`);
+      }
+    }
 
-  // 9. Build description with exact chapters, verified official socials & bibliography
-  const fullDescription = formatYouTubeDocumentaryDescription({
-    summary: doc.logline,
-    chapters: chapterTimestamps,
-    socials: research.verifiedSocials || [],
-    bibliography: research.bibliography || [],
-    topic: doc.canonicalTitle,
-  });
+    if (!voRestored) {
+      let globalBeatIdx = 0;
+      let lastClipRelPath = "";
+      let lastResolvedLayout = "";
+      let sameLayoutStreak = 0;
+      const rhythmCycle = ["cinema-broll", "narrative-flow", "impact-word", "quote-spotlight", "timeline-arc"];
+      const clipCursorMap = new Map();
+      const clipUsageCountMap = new Map();
 
-  // 10. Upload to YouTube (long-form 16:9 watch?v= URL) unless demo / dry-run / skipUpload
-  let youtubeUrl = "";
-  let statusStr = "RENDERED";
-  if (!opts.demo && !opts.dryRun && !opts.skipUpload) {
-    const authStatus = checkYouTubeAuthFiles();
-    if (!authStatus.ready) {
-      console.warn("[DOC:UPLOAD] YouTube OAuth not configured; keeping rendered files locally.");
+      const timelineSummary = (research.sections || [])
+        .slice(0, 4)
+        .map((sec, idx) => ({
+          year: idx === 0 ? research.bioFacts?.born || research.bioFacts?.founded || "START" : `ERA ${idx + 1}`,
+          label: sec,
+          active: idx === 1,
+        }));
+
+      for (let cIdx = 0; cIdx < doc.chapters.length; cIdx++) {
+        const ch = doc.chapters[cIdx];
+        const chBeats = Array.isArray(ch.beats) ? ch.beats : [];
+        chapterTimestamps.push({
+          title: ch.title || `Chapter ${cIdx + 1}`,
+          startSec: Math.round(cursorFrames / FPS),
+        });
+
+        for (let bIdx = 0; bIdx < chBeats.length; bIdx++) {
+          const b = chBeats[bIdx];
+          globalBeatIdx++;
+          const narration = sanitizeDocumentaryNarration(b.narration || "", { maxChars: 440 });
+          const voFilename = `beat-${globalBeatIdx}.mp3`;
+          const voAbs = path.join(publicStageDir, voFilename);
+          let voRel = "";
+          let audioDurSec = 3.2;
+          let captions = [];
+
+          if (narration) {
+            if (opts.demo) {
+              audioDurSec = Math.max(2.6, Math.min(4.2, narration.split(/\s+/).length * 0.24));
+              await generateSilentDemoMp3(voAbs, audioDurSec);
+              voRel = `doc-assets/${projectId}/${voFilename}`;
+              captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
+            } else {
+              const ttsRes = await synthesizeSpeechToMp3({
+                text: narration,
+                outMp3Path: voAbs,
+                style: "documentary",
+                voice: process.env.DOC_TTS_VOICE?.trim() || "en-US-AndrewMultilingualNeural",
+                rate: process.env.DOC_TTS_RATE?.trim() || "-4%",
+                pitch: process.env.DOC_TTS_PITCH?.trim() || "-2Hz",
+                speed: 0.94,
+              });
+              if (ttsRes?.ok && fs.existsSync(voAbs)) {
+                voRel = `doc-assets/${projectId}/${voFilename}`;
+                const probed = await probeMedia(voAbs);
+                audioDurSec = Math.max(2.5, probed.durationSec || 4);
+                try {
+                  const tr = await transcribeClip(voAbs, workDir);
+                  const words = tr?.words?.length ? tr.words : buildUniformTimedWords(narration, audioDurSec);
+                  captions = buildDocumentaryCaptionPages(words);
+                } catch {
+                  captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
+                }
+              } else {
+                audioDurSec = Math.max(3.0, Math.min(18, narration.split(/\s+/).length * 0.36));
+                captions = buildDocumentaryCaptionPages(buildUniformTimedWords(narration, audioDurSec));
+              }
+            }
+          }
+
+          const isChapterOpener = bIdx === 0;
+          const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
+          const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
+
+          if (cursorFrames + beatFrames + 300 > docMaxFrames) {
+            console.warn(`[DOC] Reached ${Math.round(docMaxFrames / FPS)}s runtime ceiling; closing chapters cleanly.`);
+            break;
+          }
+
+          const beatQueries = extractBeatVisualQueries(b, doc.canonicalTitle, research);
+          const aiVidPick = beatAiVideos.get(b.id) || beatAiVideos.get(`idx-${globalBeatIdx - 1}`) || null;
+          const clipPick =
+            aiVidPick ||
+            matchBestClipForBeat(
+              clipFiles,
+              beatQueries,
+              narration,
+              globalBeatIdx - 1,
+              lastClipRelPath,
+              clipUsageCountMap
+            );
+          if (clipPick?.relPath) lastClipRelPath = clipPick.relPath;
+          const prevClipCursor = clipPick?.relPath ? clipCursorMap.get(clipPick.relPath) || 0 : 0;
+          const maxStartFrame = Math.max(0, Number(clipPick?.durationFrames || 120) - 45);
+          const bgVideoStartFrame = maxStartFrame > 0 ? prevClipCursor % maxStartFrame : 0;
+          if (clipPick?.relPath) {
+            clipCursorMap.set(clipPick.relPath, bgVideoStartFrame + Math.min(beatFrames, 150));
+          }
+          const secondaryClip =
+            clipFiles.length > 1
+              ? clipFiles.find((c) => c.relPath !== clipPick?.relPath) || null
+              : null;
+          const entityImg = beatEntityImages.get(b.id) || beatEntityImages.get(`idx-${globalBeatIdx - 1}`);
+          const imgPick = entityImg || (localImages.length > 0 ? localImages[(globalBeatIdx - 1) % localImages.length] : null);
+          const snippetPick = beatMusicSnippets.get(b.id) || beatMusicSnippets.get(`idx-${globalBeatIdx - 1}`) || undefined;
+
+          const visualCues = [];
+          if (clipPick?.relPath) {
+            visualCues.push({
+              kind: "video",
+              src: clipPick.relPath,
+              videoStartFrame: bgVideoStartFrame,
+              videoDurationFrames: clipPick.durationFrames,
+              aspectRatio: 1.778,
+              credit: clipPick.credit || "",
+            });
+          }
+          if (imgPick?.relPath) {
+            visualCues.push({
+              kind: "photo",
+              src: imgPick.relPath,
+              aspectRatio: imgPick.aspectRatio || 1.778,
+              credit: imgPick.credit || "",
+            });
+          }
+          if (beatFrames >= 135 && secondaryClip?.relPath) {
+            visualCues.push({
+              kind: "video",
+              src: secondaryClip.relPath,
+              videoDurationFrames: secondaryClip.durationFrames,
+              aspectRatio: 1.778,
+              credit: secondaryClip.credit || "",
+            });
+          } else if (beatFrames >= 135 && localImages.length > 0) {
+            const altImg = localImages.find((im) => im.relPath !== imgPick?.relPath);
+            if (altImg?.relPath) {
+              visualCues.push({
+                kind: "photo",
+                src: altImg.relPath,
+                aspectRatio: altImg.aspectRatio || 1.778,
+                credit: altImg.credit || "",
+              });
+            }
+          }
+
+          const matchedSocial =
+            (research.verifiedSocials || []).find((s) => s.platform === b.socialPlatform) ||
+            (research.verifiedSocials || [])[0];
+
+          const citIds = Array.isArray(b.citationIds) && b.citationIds.length ? b.citationIds : [1];
+          const primaryBib = (research.bibliography || []).find((src) => src.id === citIds[0]);
+          const citationLabel = primaryBib
+            ? `[${primaryBib.id}] ${primaryBib.publisher}`
+            : research.wikipediaUrl
+              ? "[1] Wikipedia"
+              : "";
+
+          let resolvedLayout = snippetPick ? "music-moment" : b.layout || "narrative-flow";
+          if (!snippetPick && resolvedLayout === lastResolvedLayout) {
+            sameLayoutStreak++;
+            if (sameLayoutStreak >= 2) {
+              const alt = rhythmCycle[(globalBeatIdx + cIdx) % rhythmCycle.length];
+              resolvedLayout = alt === resolvedLayout ? rhythmCycle[(globalBeatIdx + cIdx + 1) % rhythmCycle.length] : alt;
+              sameLayoutStreak = 0;
+            }
+          } else {
+            sameLayoutStreak = 0;
+          }
+          lastResolvedLayout = resolvedLayout;
+
+          const cleanHighlight = pickCleanEditorialHighlight(narration, b.onScreenTitle);
+
+          renderedBeats.push({
+            id: b.id || `doc-beat-${globalBeatIdx}`,
+            chapterIndex: cIdx + 1,
+            chapterTitle: ch.title || `Chapter ${cIdx + 1}`,
+            chapterEra: ch.eraLabel || "",
+            isChapterOpener,
+            layout: resolvedLayout,
+            narration,
+            durationInFrames: beatFrames,
+            audioSrc: voRel || undefined,
+            captions,
+            bgVideoSrc: clipPick?.relPath || undefined,
+            bgVideoStartFrame: clipPick?.relPath ? bgVideoStartFrame : undefined,
+            bgVideoDurationFrames: clipPick?.durationFrames || undefined,
+            bgImageSrc: imgPick?.relPath || undefined,
+            bgImageAspect: imgPick?.aspectRatio || 1.778,
+            emphasisWords: Array.isArray(b.emphasisWords) ? b.emphasisWords : undefined,
+            sourceCredit: clipPick?.credit || imgPick?.credit || "",
+            visualCues: visualCues.length ? visualCues : undefined,
+            mediaCredit: clipPick?.credit || imgPick?.credit || "",
+            onScreenTitle: b.onScreenTitle || ch.title || "",
+            pressHeadline: String(b.onScreenTitle || ch.title || "").slice(0, 56),
+            highlightText: cleanHighlight,
+            quoteText: resolvedLayout === "quote-spotlight" ? (b.quoteText || cleanHighlight || b.onScreenTitle) : undefined,
+            quoteAuthor: resolvedLayout === "quote-spotlight" ? (b.quoteAuthor || doc.canonicalTitle) : undefined,
+            bullets: Array.isArray(b.bullets) ? b.bullets : undefined,
+            statValue: b.statValue || undefined,
+            statLabel: b.statLabel || undefined,
+            social: resolvedLayout === "social-spotlight" ? matchedSocial : undefined,
+            timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
+            musicSnippet: snippetPick,
+            citationLabel,
+            sfx: isChapterOpener ? "whoosh" : "none",
+          });
+
+          cursorFrames += Math.max(30, beatFrames - TRANSITION_FRAMES);
+        }
+        if (cursorFrames + 360 >= docMaxFrames) break;
+      }
+
+      const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+      musicSrc = pickDocumentaryScore({
+        tone: doc.tone,
+        isMusician,
+        topic: doc.canonicalTitle || topic,
+        musicDir,
+      });
+      heroImageSrc = localImages[0]?.relPath || renderedBeats[0]?.bgImageSrc || undefined;
+
+      if (!opts.demo) {
+        for (const rb of renderedBeats) {
+          if (rb.audioSrc) {
+            const fname = path.basename(rb.audioSrc);
+            const abs = path.join(publicStageDir, fname);
+            saveCheckpointArtifact(projectId, "voiceover", abs, fname);
+          }
+        }
+        markStageCompleted(projectId, "voiceover", {
+          voiceover: {
+            renderedBeats,
+            chapterTimestamps,
+            cursorFrames,
+            musicSrc,
+            heroImageSrc,
+          },
+        });
+      }
+    }
+
+    // 7. RENDER 1080p MP4 STAGE
+    activeStage = "render";
+    const finalVideoPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
+    let renderedDurationSec = Number(ckpt?.data?.render?.durationSec || 0);
+
+    if (
+      useCheckpoint &&
+      completedSet.has("render") &&
+      restoreCheckpointArtifact(projectId, "render", "final.mp4", finalVideoPath) &&
+      fs.existsSync(finalVideoPath) &&
+      fs.statSync(finalVideoPath).size > 50_000
+    ) {
+      if (!renderedDurationSec) {
+        const p = await probeMedia(finalVideoPath).catch(() => null);
+        renderedDurationSec = Math.round(p?.durationSec || cursorFrames / FPS);
+      }
+      console.log(`[DOC:CKPT] Resumed: restored final rendered MP4 (${renderedDurationSec}s) -> ${finalVideoPath}`);
     } else {
-      const up = await uploadShortToYouTube({
+      const jobProps = {
         projectId,
-        videoPath: finalVideoPath,
-        thumbnailPath: thumbOutPath,
-        candidate: {
-          clipId: `doc:${projectId}`,
-          streamerName: doc.canonicalTitle,
-          platform: "DOCUMENTARY",
-          title: doc.youtubeTitle,
-        },
-        direction: {
-          youtubeTitle: doc.youtubeTitle,
-          hookHeadline: doc.youtubeTitle,
-          youtubeDescription: fullDescription,
-          tags: [
-            doc.canonicalTitle,
-            `${doc.canonicalTitle} documentary`,
-            "documentary",
-            "video essay",
-            "QAB documentary",
-          ],
-        },
-        formatLabel: "Documentary (16:9)",
-        isLongForm: true,
-        categoryIdOverride: "27",
+        topic,
+        subjectType: doc.subjectType,
+        title: doc.youtubeTitle,
+        subtitle: doc.logline,
+        tone: doc.tone,
+        accentColor: doc.accentColor,
+        brandName: "QAB",
+        brandHandle: "@qabid1",
+        fps: FPS,
+        durationInFrames: Math.min(docMaxFrames, Math.max(90, cursorFrames + 300)),
+        showCaptions: true,
+        beats: renderedBeats,
+        verifiedSocials: research.verifiedSocials || [],
+        bibliography: research.bibliography || [],
+        musicSrc,
+        musicBaseVolume: 0.085,
+        heroImageSrc,
+      };
+
+      const composition = await selectComposition({
+        serveUrl,
+        id: "QabDocumentary",
+        inputProps: jobProps,
       });
-      youtubeUrl = up.youtubeUrl;
-      statusStr = "PUBLISHED";
+
+      console.log(
+        `[DOC:RENDER] Rendering 1920x1080 Documentary (${(composition.durationInFrames / FPS).toFixed(1)}s, ${renderedBeats.length} beats)...`
+      );
+      let lastLoggedPct = -1;
+      await renderMedia({
+        composition,
+        serveUrl,
+        codec: "h264",
+        imageFormat: "jpeg",
+        jpegQuality: 88,
+        x264Preset: "veryfast",
+        crf: 21,
+        audioCodec: "aac",
+        audioBitrate: "192k",
+        concurrency: Math.max(2, Math.min(4, os.cpus().length)),
+        timeoutInMilliseconds: 120_000,
+        outputLocation: finalVideoPath,
+        inputProps: jobProps,
+        onProgress: ({ progress }) => {
+          const pct = Math.floor((Number(progress) || 0) * 10) * 10;
+          if (pct >= 10 && pct > lastLoggedPct) {
+            lastLoggedPct = pct;
+            console.log(`[DOC:RENDER] Progress: ${pct}%`);
+          }
+        },
+      });
+      console.log(`[DOC:RENDER] Exported MP4 -> ${finalVideoPath}`);
+      renderedDurationSec = Math.round(composition.durationInFrames / FPS);
+      if (!opts.demo && fs.existsSync(finalVideoPath)) {
+        saveCheckpointArtifact(projectId, "render", finalVideoPath, "final.mp4");
+        markStageCompleted(projectId, "render", {
+          render: { durationSec: renderedDurationSec },
+        });
+      }
     }
-  }
 
-  // 11. Update _queue/documentaries.json (skip in --demo so repo state stays clean)
-  if (!opts.demo) {
-    const idx = queueDb.items.findIndex((item) => item.id === projectId);
-    const updatedRecord = {
-      ...(idx >= 0 ? queueDb.items[idx] : {}),
-      id: projectId,
-      topic,
-      canonicalTitle: doc.canonicalTitle,
-      subjectType: doc.subjectType,
-      youtubeTitle: doc.youtubeTitle,
-      youtubeDescription: fullDescription,
-      status: statusStr,
-      youtubeUrl,
-      renderedAt: new Date().toISOString(),
-      durationSec: Math.round(composition.durationInFrames / FPS),
-    };
-    if (idx >= 0) queueDb.items[idx] = updatedRecord;
-    else queueDb.items.unshift(updatedRecord);
-    queueDb.items = queueDb.items.slice(0, 40);
-    saveDocsQueue(queueDb);
-
-    writeEngineStatus({
-      state: "healthy",
-      action: "render-documentary",
-      proposalId: projectId,
-      errorSummary: "",
-      diagnosis: "",
-      fixSummary: "",
-      userActionRequired: "",
+    // 8. Build description & UPLOAD TO YOUTUBE STAGE
+    activeStage = "upload";
+    const fullDescription = formatYouTubeDocumentaryDescription({
+      summary: doc.logline,
+      chapters: chapterTimestamps,
+      socials: research.verifiedSocials || [],
+      bibliography: research.bibliography || [],
+      topic: doc.canonicalTitle,
     });
+
+    let youtubeUrl = "";
+    let statusStr = "RENDERED";
+    if (!opts.demo && !opts.dryRun && !opts.skipUpload) {
+      const authStatus = checkYouTubeAuthFiles();
+      if (!authStatus.ready) {
+        console.warn("[DOC:UPLOAD] YouTube OAuth not configured; keeping rendered files locally.");
+      } else {
+        const up = await uploadShortToYouTube({
+          projectId,
+          videoPath: finalVideoPath,
+          thumbnailPath: thumbOutPath,
+          candidate: {
+            clipId: `doc:${projectId}`,
+            streamerName: doc.canonicalTitle,
+            platform: "DOCUMENTARY",
+            title: doc.youtubeTitle,
+          },
+          direction: {
+            youtubeTitle: doc.youtubeTitle,
+            hookHeadline: doc.youtubeTitle,
+            youtubeDescription: fullDescription,
+            tags: [
+              doc.canonicalTitle,
+              `${doc.canonicalTitle} documentary`,
+              "documentary",
+              "video essay",
+              "QAB documentary",
+            ],
+          },
+          formatLabel: "Documentary (16:9)",
+          isLongForm: true,
+          categoryIdOverride: "27",
+        });
+        youtubeUrl = up.youtubeUrl;
+        statusStr = "PUBLISHED";
+      }
+    }
+
+    // 9. Update _queue/documentaries.json + mark checkpoint COMPLETED
+    if (!opts.demo) {
+      const idx = queueDb.items.findIndex((item) => item.id === projectId);
+      const updatedRecord = {
+        ...(idx >= 0 ? queueDb.items[idx] : {}),
+        id: projectId,
+        topic,
+        canonicalTitle: doc.canonicalTitle,
+        subjectType: doc.subjectType,
+        youtubeTitle: doc.youtubeTitle,
+        youtubeDescription: fullDescription,
+        status: statusStr,
+        pausedStage: "",
+        pauseReason: "",
+        youtubeUrl,
+        renderedAt: new Date().toISOString(),
+        durationSec: renderedDurationSec,
+      };
+      if (idx >= 0) queueDb.items[idx] = updatedRecord;
+      else queueDb.items.unshift(updatedRecord);
+      queueDb.items = queueDb.items.slice(0, 40);
+      saveDocsQueue(queueDb);
+
+      completeJobCheckpoint(projectId, {
+        title: doc.youtubeTitle,
+        youtubeUrl,
+      });
+      try {
+        fs.rmSync(getCheckpointAssetDir(projectId), { recursive: true, force: true });
+      } catch {}
+
+      writeEngineStatus({
+        state: "healthy",
+        action: "render-documentary",
+        proposalId: projectId,
+        category: "published",
+        errorSummary: "",
+        diagnosis: "",
+        fixSummary: "",
+        userActionRequired: "",
+      });
+    }
+
+    // Cleanup staged bundle media
+    try {
+      fs.rmSync(publicStageDir, { recursive: true, force: true });
+      fs.rmSync(workDir, { recursive: true, force: true });
+    } catch {}
+
+    return {
+      projectId,
+      videoPath: finalVideoPath,
+      thumbnailPath: thumbOutPath,
+      youtubeUrl,
+      status: statusStr,
+      durationSec: renderedDurationSec,
+    };
+  } catch (err) {
+    if (!opts.demo) {
+      const summary = summarizeError(err);
+      pauseJobAtStage(projectId, activeStage, summary, {
+        action: "render-documentary",
+        title: doc?.youtubeTitle || topic,
+        docId: projectId,
+      });
+
+      try {
+        const curDb = loadDocsQueue();
+        const idx = curDb.items.findIndex((item) => item.id === projectId);
+        if (idx >= 0 && curDb.items[idx].status !== "PUBLISHED") {
+          curDb.items[idx] = {
+            ...curDb.items[idx],
+            status: "PAUSED",
+            pausedStage: activeStage,
+            pauseReason: summary,
+            updatedAt: new Date().toISOString(),
+          };
+          saveDocsQueue(curDb);
+        }
+      } catch {}
+
+      try {
+        writeEngineStatus({
+          state: "paused",
+          action: "render-documentary",
+          proposalId: projectId,
+          category: activeStage,
+          errorSummary: summary,
+          diagnosis: `Paused at "${activeStage}" checkpoint. Click Refresh & Resume after fixing to continue from "${activeStage}".`,
+        });
+      } catch {}
+    }
+    throw err;
   }
-
-  // Cleanup staged bundle media
-  try {
-    fs.rmSync(publicStageDir, { recursive: true, force: true });
-    fs.rmSync(workDir, { recursive: true, force: true });
-  } catch {}
-
-  return {
-    projectId,
-    videoPath: finalVideoPath,
-    thumbnailPath: thumbOutPath,
-    youtubeUrl,
-    status: statusStr,
-    durationSec: Math.round(composition.durationInFrames / FPS),
-  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -1682,17 +2008,7 @@ if (isMain) {
       );
     })
     .catch((err) => {
-      console.error("[DOC] Fatal error:", err);
-      if (!opts.demo) {
-        try {
-          writeEngineStatus({
-            state: "error",
-            action: "render-documentary",
-            proposalId: opts.docId || "",
-            errorSummary: summarizeError(err),
-          });
-        } catch {}
-      }
+      console.error("[DOC] Paused with error:", err);
       process.exit(1);
     });
 }

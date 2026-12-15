@@ -32,6 +32,7 @@ automation/.venv/
 automation/.whisper-cpp/
 automation/.tmp-autopilot/
 automation/tmp/
+automation/.checkpoints/
 automation/public/work/
 automation/.env
 automation/secrets/*.json

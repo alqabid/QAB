@@ -45,6 +45,8 @@ export const PATHS = {
   processedClipsJson: path.join(WORKSPACE_ROOT, "_ops", "processed-clips.json"),
   engineStatusJson: path.join(WORKSPACE_ROOT, "_ops", "engine-status.json"),
   performanceInsightsJson: path.join(WORKSPACE_ROOT, "_ops", "performance-insights.json"),
+  checkpointsJson: path.join(WORKSPACE_ROOT, "_ops", "checkpoints.json"),
+  checkpointsDir: path.join(AUTOMATION_ROOT, ".checkpoints"),
   queueJobsJson: path.join(WORKSPACE_ROOT, "_queue", "jobs.json"),
   proposalsJson: path.join(WORKSPACE_ROOT, "_queue", "proposals.json"),
   queueInboxDir: path.join(WORKSPACE_ROOT, "_queue", "inbox"),
@@ -260,6 +262,23 @@ export function runCommand(cmd, args, options = {}) {
     let stderr = "";
     let stdoutTail = "";
     let stderrTail = "";
+    let timedOut = false;
+    const timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 0;
+    const cmdLabel = path.basename(String(cmd || "cmd")).replace(/\.exe$/i, "");
+
+    const timer = timeoutMs
+      ? setTimeout(() => {
+          timedOut = true;
+          try {
+            child.kill("SIGKILL");
+          } catch {
+            try {
+              child.kill();
+            } catch {}
+          }
+          reject(new Error(`${cmdLabel} timed out after ${Math.round(timeoutMs / 1000)}s`));
+        }, timeoutMs)
+      : null;
 
     child.stdout.on("data", (d) => {
       const str = d.toString();
@@ -281,8 +300,13 @@ export function runCommand(cmd, args, options = {}) {
       stderrTail = (stderrTail + str).slice(-4000);
     });
 
-    child.on("error", reject);
+    child.on("error", (err) => {
+      if (timer) clearTimeout(timer);
+      if (!timedOut) reject(err);
+    });
     child.on("close", (code) => {
+      if (timer) clearTimeout(timer);
+      if (timedOut) return;
       if (code !== 0) {
         const rawErrText = (stderr || stderrTail || stdout || stdoutTail).trim();
         const errLines = rawErrText
@@ -295,7 +319,6 @@ export function runCommand(cmd, args, options = {}) {
             ? errorOnlyLines.slice(-2).join(" | ")
             : errLines.slice(-4).join(" | ")
         ).slice(-600);
-        const cmdLabel = path.basename(String(cmd || "cmd")).replace(/\.exe$/i, "");
         reject(new Error(`${cmdLabel} exited with code ${code}${detail ? `: ${detail}` : ""}`));
       } else {
         resolve({ stdout, stderr, code });
