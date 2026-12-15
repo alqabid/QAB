@@ -5,6 +5,46 @@ import { getGeminiTextModels } from "./gemini.mjs";
 
 let hfCreditsExhausted = false;
 let hfSkipLogged = false;
+const providerCooldowns = new Map();
+const DEFAULT_COOLDOWN_MS = 10 * 60 * 1000;
+
+export const FREE_LLM_PROVIDER_CHAIN = [
+  { id: "groq", name: "Groq Free Tier", models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"], requiresEnv: ["GROQ_API_KEY"] },
+  { id: "gemini", name: "Google Gemini Flash", models: ["gemini-2.5-flash-lite", "gemini-2.5-flash"], requiresEnv: ["GEMINI_API_KEY"] },
+  { id: "openrouter", name: "OpenRouter :free Pool", models: ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen3-235b-a22b:free"], requiresEnv: ["OPENROUTER_API_KEY"] },
+  { id: "cloudflare", name: "Cloudflare Workers AI Free", models: ["@cf/meta/llama-3.3-70b-instruct-fp8-fast"], requiresEnv: ["CF_ACCOUNT_ID", "CF_API_TOKEN"] },
+  { id: "cerebras", name: "Cerebras / DashScope Free", models: ["llama-3.3-70b", "qwen4-35b-a3b"], requiresEnv: ["CEREBRAS_API_KEY"] },
+  { id: "huggingface", name: "Hugging Face Qwen Router", models: ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3.8-27B"], requiresEnv: ["HF_TOKEN"] },
+  { id: "pollinations", name: "Pollinations Zero-Key AI", models: ["openai"], requiresEnv: [] },
+];
+
+export function getFreeLlmProviderChain() {
+  return FREE_LLM_PROVIDER_CHAIN.map((p) => ({
+    ...p,
+    coolingDown: isProviderCoolingDown(p.id),
+  }));
+}
+
+export function markProviderCooldown(providerId, status = 429, ttlMs = DEFAULT_COOLDOWN_MS) {
+  if (!providerId) return;
+  providerCooldowns.set(providerId, { until: Date.now() + ttlMs, status });
+}
+
+export function isProviderCoolingDown(providerId) {
+  const entry = providerCooldowns.get(providerId);
+  if (!entry) return false;
+  if (Date.now() >= entry.until) {
+    providerCooldowns.delete(providerId);
+    return false;
+  }
+  return true;
+}
+
+export function resetProviderCooldowns() {
+  providerCooldowns.clear();
+  hfCreditsExhausted = false;
+  hfSkipLogged = false;
+}
 
 export function isHfCreditsExhausted() {
   return hfCreditsExhausted;
@@ -53,7 +93,8 @@ export function parseRobustLlmJson(text) {
   }
 }
 
-async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userPrompt, timeoutMs = 20_000, tag = "LLM" }) {
+async function callOpenAiCompatible({ url, apiKey = "", model, systemPrompt, userPrompt, timeoutMs = 20_000, tag = "LLM", providerId = "" }) {
+  if (providerId && isProviderCoolingDown(providerId)) return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -69,12 +110,11 @@ async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userProm
     if (/api\.groq\.com/i.test(url)) {
       payload.response_format = { type: "json_object" };
     }
+    const headers = { "Content-Type": "application/json" };
+    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
     const res = await fetch(url, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -83,6 +123,9 @@ async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userProm
       console.warn(`[${tag}] ${model} HTTP ${res.status}: ${body.slice(0, 120)}`);
       if (res.status === 402 && /router\.huggingface\.co/i.test(url)) {
         hfCreditsExhausted = true;
+      }
+      if (providerId && (res.status === 401 || res.status === 402 || res.status === 403 || res.status === 429)) {
+        markProviderCooldown(providerId, res.status);
       }
       return null;
     }
@@ -99,24 +142,27 @@ async function callOpenAiCompatible({ url, apiKey, model, systemPrompt, userProm
 }
 
 export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
-  // 1. Groq Free Tier (fast Llama 3.3 70B)
+  // 1. Groq Free Tier (fast Llama 3.3 70B -> 3.1 8B instant)
   const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (groqKey) {
-    const parsed = await callOpenAiCompatible({
-      url: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: groqKey,
-      model: "llama-3.3-70b-versatile",
-      systemPrompt,
-      userPrompt,
-      timeoutMs: 18_000,
-      tag: "LLM:Groq",
-    });
-    if (parsed) return { data: parsed, provider: "groq:llama-3.3-70b" };
+  if (groqKey && !isProviderCoolingDown("groq")) {
+    for (const model of ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
+      const parsed = await callOpenAiCompatible({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        apiKey: groqKey,
+        model,
+        systemPrompt,
+        userPrompt,
+        timeoutMs: 18_000,
+        tag: "LLM:Groq",
+        providerId: "groq",
+      });
+      if (parsed) return { data: parsed, provider: `groq:${model}` };
+    }
   }
 
   // 2. Google Gemini API Free Tier (GEMINI_API_KEY)
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  if (geminiKey) {
+  if (geminiKey && !isProviderCoolingDown("gemini")) {
     try {
       const ai = new GoogleGenAI({ apiKey: geminiKey });
       const models = await withTimeout(getGeminiTextModels(geminiKey), 8_000, "Gemini models list");
@@ -133,7 +179,12 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
           const parsed = parseRobustLlmJson(res.text || "");
           if (parsed) return { data: parsed, provider: `gemini:${model}` };
         } catch (err) {
-          console.warn(`[LLM:Gemini] ${model} failed: ${err?.message || "error"}`);
+          const msg = String(err?.message || "error");
+          console.warn(`[LLM:Gemini] ${model} failed: ${msg}`);
+          if (/429|RESOURCE_EXHAUSTED|API_KEY_INVALID|403/i.test(msg)) {
+            markProviderCooldown("gemini", 429);
+            break;
+          }
         }
       }
     } catch (err) {
@@ -143,10 +194,11 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
 
   // 3. OpenRouter Free Models (:free suffix)
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
-  if (orKey) {
+  if (orKey && !isProviderCoolingDown("openrouter")) {
     for (const model of [
       "google/gemma-4-31b-it:free",
       "meta-llama/llama-3.3-70b-instruct:free",
+      "qwen/qwen3-235b-a22b:free",
       "openrouter/free",
     ]) {
       const parsed = await callOpenAiCompatible({
@@ -157,14 +209,63 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
         userPrompt,
         timeoutMs: 18_000,
         tag: "LLM:OpenRouter",
+        providerId: "openrouter",
       });
       if (parsed) return { data: parsed, provider: `openrouter:${model}` };
     }
   }
 
-  // 4. Hugging Face Router Free Open-Source Models — Qwen 4 flagship + Qwen 3.8 (HF_TOKEN)
+  // 4. Cloudflare Workers AI Free Tier (10,000 Neurons/day)
+  const cfAcc = process.env.CF_ACCOUNT_ID?.trim();
+  const cfTok = process.env.CF_API_TOKEN?.trim();
+  if (cfAcc && cfTok && !isProviderCoolingDown("cloudflare")) {
+    const parsed = await callOpenAiCompatible({
+      url: `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(cfAcc)}/ai/v1/chat/completions`,
+      apiKey: cfTok,
+      model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      systemPrompt,
+      userPrompt,
+      timeoutMs: 18_000,
+      tag: "LLM:Cloudflare",
+      providerId: "cloudflare",
+    });
+    if (parsed) return { data: parsed, provider: "cloudflare:llama-3.3-70b" };
+  }
+
+  // 5. Cerebras Free Tier & Alibaba DashScope Free Quota
+  const cerebrasKey = process.env.CEREBRAS_API_KEY?.trim();
+  if (cerebrasKey && !isProviderCoolingDown("cerebras")) {
+    const parsed = await callOpenAiCompatible({
+      url: "https://api.cerebras.ai/v1/chat/completions",
+      apiKey: cerebrasKey,
+      model: "llama-3.3-70b",
+      systemPrompt,
+      userPrompt,
+      timeoutMs: 16_000,
+      tag: "LLM:Cerebras",
+      providerId: "cerebras",
+    });
+    if (parsed) return { data: parsed, provider: "cerebras:llama-3.3-70b" };
+  }
+
+  const dashKey = process.env.DASHSCOPE_API_KEY?.trim();
+  if (dashKey && !isProviderCoolingDown("dashscope")) {
+    const parsed = await callOpenAiCompatible({
+      url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+      apiKey: dashKey,
+      model: "qwen4-35b-a3b",
+      systemPrompt,
+      userPrompt,
+      timeoutMs: 18_000,
+      tag: "LLM:DashScope",
+      providerId: "dashscope",
+    });
+    if (parsed) return { data: parsed, provider: "dashscope:qwen4-35b-a3b" };
+  }
+
+  // 6. Hugging Face Router Free Open-Source Models — Qwen 4 flagship + Qwen 3.8 (HF_TOKEN)
   const hfToken = process.env.HF_TOKEN?.trim();
-  if (hfToken && !hfCreditsExhausted) {
+  if (hfToken && !hfCreditsExhausted && !isProviderCoolingDown("huggingface")) {
     for (const model of [
       "Qwen/Qwen4-35B-A3B",
       "Qwen/Qwen3.8-27B",
@@ -179,6 +280,7 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
         userPrompt,
         timeoutMs: 15_000,
         tag: "LLM:HF",
+        providerId: "huggingface",
       });
       if (parsed) return { data: parsed, provider: `huggingface:${model}` };
     }
@@ -187,22 +289,22 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
     console.warn("[LLM:HF] Skipping Hugging Face Router for remainder of run (HTTP 402 credits exhausted).");
   }
 
-  // 4b. Optional Alibaba DashScope Qwen 4 Free Promotional Quota (DASHSCOPE_API_KEY)
-  const dashKey = process.env.DASHSCOPE_API_KEY?.trim();
-  if (dashKey) {
+  // 7. Pollinations OpenAI-compatible zero-key community endpoint (last free safeguard)
+  if (process.env.POLLINATIONS_LLM !== "false" && !isProviderCoolingDown("pollinations")) {
     const parsed = await callOpenAiCompatible({
-      url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
-      apiKey: dashKey,
-      model: "qwen4-35b-a3b",
+      url: "https://text.pollinations.ai/openai",
+      apiKey: "",
+      model: "openai",
       systemPrompt,
       userPrompt,
       timeoutMs: 18_000,
-      tag: "LLM:DashScope",
+      tag: "LLM:Pollinations",
+      providerId: "pollinations",
     });
-    if (parsed) return { data: parsed, provider: "dashscope:qwen4-35b-a3b" };
+    if (parsed) return { data: parsed, provider: "pollinations:openai-free" };
   }
 
-  // 5. Optional Anthropic Claude API if user configures ANTHROPIC_API_KEY
+  // Optional Anthropic Claude API if user explicitly configures ANTHROPIC_API_KEY
   const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
   if (anthropicKey) {
     try {

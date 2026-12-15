@@ -49,6 +49,7 @@ export const PATHS = {
   checkpointsDir: path.join(AUTOMATION_ROOT, ".checkpoints"),
   queueJobsJson: path.join(WORKSPACE_ROOT, "_queue", "jobs.json"),
   proposalsJson: path.join(WORKSPACE_ROOT, "_queue", "proposals.json"),
+  wisdomJson: path.join(WORKSPACE_ROOT, "_queue", "wisdom.json"),
   queueInboxDir: path.join(WORKSPACE_ROOT, "_queue", "inbox"),
   shortsDir: path.join(WORKSPACE_ROOT, "shorts"),
   whisperDir: path.join(AUTOMATION_ROOT, ".whisper-cpp"),

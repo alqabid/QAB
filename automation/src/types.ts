@@ -596,3 +596,39 @@ export type DocumentaryThumbProps = {
   customThumbSrc?: string;
 };
 
+export type WisdomSegment = {
+  id: string;
+  countdownNumber?: number;
+  title: string;
+  speaker: string;
+  sourceCredit?: string;
+  videoSrc: string;
+  videoDurationFrames: number;
+  startFromFrame?: number;
+  durationInFrames: number;
+  captions: CaptionPage[];
+};
+
+export type WisdomJobProps = {
+  projectId: string;
+  title: string;
+  aspect: "9:16" | "16:9";
+  isCountdown: boolean;
+  brandName: string;
+  brandHandle: string;
+  fps: number;
+  durationInFrames: number;
+  segments: WisdomSegment[];
+  musicSrc?: string;
+  musicBaseVolume?: number;
+};
+
+export type WisdomThumbProps = {
+  faceImageSrc?: string;
+  quoteText: string;
+  speakerName: string;
+  topicTag?: string;
+  brandHandle?: string;
+};
+
+

@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "documentary", "news", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "documentary", "news", "wisdom", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -117,6 +117,10 @@ const state = {
   calendarRows: [],
   newsStories: [],
   newsHistory: [],
+  wisdomItems: [],
+  wisdomVibe: "all",
+  wisdomSelectedIds: [],
+  isScanningWisdom: false,
   processedClips: [],
   documentaries: [],
   checkpoints: { jobs: {} },
@@ -2028,6 +2032,7 @@ async function refreshAll() {
     state.calendarRows = [];
     state.newsStories = [];
     state.newsHistory = [];
+    state.wisdomItems = [];
     state.documentaries = [];
     state.runs = [];
     state.activeRuns = [];
@@ -2041,6 +2046,7 @@ async function refreshAll() {
     renderStoryboardPage();
     renderSavedDocumentaries();
     renderNewsFeed();
+    renderWisdomFeed();
     renderProposals();
     renderTracker();
     renderPublishedHistory();
@@ -2065,6 +2071,7 @@ async function refreshAll() {
       charsFile,
       storyboardsFile,
       newsFile,
+      wisdomFile,
       documentariesFile,
       processedClipsFile,
       checkpointsFile,
@@ -2078,6 +2085,7 @@ async function refreshAll() {
       readRepoFile("_queue/characters.json").catch(() => ({ text: "{\"characters\":[]}", sha: null })),
       readRepoFile("_queue/storyboards.json").catch(() => ({ text: "{\"storyboards\":[]}", sha: null })),
       readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
+      readRepoFile("_queue/wisdom.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_queue/documentaries.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_ops/processed-clips.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/checkpoints.json").catch(() => ({ text: "{\"jobs\":{}}", sha: null })),
@@ -2217,6 +2225,13 @@ async function refreshAll() {
     } catch {
       state.documentaries = [];
     }
+    try {
+      const parsedWis = JSON.parse(wisdomFile?.text || "{}");
+      state.wisdomItems = Array.isArray(parsedWis?.items) ? parsedWis.items : [];
+    } catch {
+      state.wisdomItems = [];
+    }
+    renderWisdomFeed();
     try {
       const parsedCkpt = JSON.parse(checkpointsFile?.text || "{}");
       state.checkpoints =
@@ -5068,6 +5083,7 @@ async function handleFullReset(triggerBtn) {
   });
 
   bindDocumentaryEvents();
+  bindWisdomEvents();
 }
 
 function setDocThumbMode(mode) {
@@ -5958,6 +5974,358 @@ function bindDocumentaryEvents() {
   });
 }
 
+async function saveWisdomQueueToRepo(nextItems) {
+  const latest = await readRepoFile("_queue/wisdom.json").catch(() => ({
+    text: "{\"items\":[]}",
+    sha: null,
+  }));
+  const cleaned = (Array.isArray(nextItems) ? nextItems : []).slice(0, 40);
+  await ghApi(`/contents/_queue/wisdom.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `chore(studio): update wisdom queue (${cleaned.length} items) [skip ci]`,
+      content: encodeBase64Utf8(
+        JSON.stringify({ updatedAt: new Date().toISOString(), items: cleaned }, null, 2)
+      ),
+      ...(latest.sha ? { sha: latest.sha } : {}),
+      branch: CONFIG.branch,
+    }),
+  });
+  state.wisdomItems = cleaned;
+  renderWisdomFeed();
+}
+
+function updateWisdomCompileBar() {
+  const bar = document.getElementById("wisdomCompileBar");
+  const meta = document.getElementById("wisdomCompileMeta");
+  if (!bar) return;
+  const selIds = Array.isArray(state.wisdomSelectedIds) ? state.wisdomSelectedIds : [];
+  if (selIds.length < 2) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  const chosen = selIds
+    .map((id) => (state.wisdomItems || []).find((x) => x.id === id))
+    .filter(Boolean);
+  const estSec = chosen.reduce((sum, x) => sum + (Number(x.durationSec) || 28), 0);
+  const fmtSel = document.getElementById("wisdomCompileFormatSelect");
+  if (fmtSel && estSec > 58 && fmtSel.value === "short") {
+    fmtSel.value = "long";
+  }
+  if (meta) {
+    meta.textContent = `${chosen.length} clips selected · ~${Math.max(1, Math.round(estSec))}s total${estSec > 58 ? " (Long Video recommended)" : ""}`;
+  }
+}
+
+function renderWisdomFeed() {
+  const container = document.getElementById("wisdomFeedContainer");
+  if (!container) return;
+
+  updateWisdomCompileBar();
+
+  if (!state.authenticated) {
+    container.innerHTML = `
+      <div class="empty-card">
+        <div class="empty-title">Unlock Studio to scan Pinterest, Instagram, Facebook &amp; YouTube</div>
+        <p class="empty-desc">Your inspirational clips are graded in silver-gelatin monochrome with synced captions and portrait thumbnails.</p>
+        <button type="button" class="pill-btn pill-dark" onclick="openAuthModal()">Unlock Studio</button>
+      </div>
+    `;
+    return;
+  }
+
+  const allItems = Array.isArray(state.wisdomItems) ? state.wisdomItems : [];
+  const filtered =
+    state.wisdomVibe === "all"
+      ? allItems
+      : allItems.filter((x) => !x.vibe || x.vibe === "all" || x.vibe === state.wisdomVibe);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-card">
+        <div class="empty-title">No monochrome clips in queue yet</div>
+        <p class="empty-desc">Click Scan Clips for random Pinterest, Dailymotion &amp; social picks, or paste a pin.it / Instagram / YouTube link above.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const selSet = new Set(state.wisdomSelectedIds || []);
+  container.innerHTML = `<div class="wisdom-grid">${filtered
+    .map((item) => {
+      const selected = selSet.has(item.id);
+      const sec = Number(item.durationSec || 0);
+      const advice = item.formatAdvice || {};
+      const durBadge = sec > 0 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "Native";
+      const showLongBtn = sec > 62;
+      return `
+      <article class="wisdom-card ${selected ? "selected" : ""}">
+        <div class="wisdom-thumb-wrap">
+          ${
+            item.thumbnailUrl
+              ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="" loading="lazy" />`
+              : `<div class="wisdom-thumb-fallback">${escapeHtml(item.speaker || "MONO")}</div>`
+          }
+          <span class="wisdom-plat-tag">${escapeHtml(String(item.platform || "web").toUpperCase())}</span>
+          <span class="wisdom-duration-pill mono">${escapeHtml(durBadge)}</span>
+          <button type="button" class="wisdom-select-btn ${selected ? "active" : ""}" data-widselect="${escapeHtml(item.id)}" title="Include in Countdown Compilation">
+            ${selected ? "Selected" : "+ Countdown"}
+          </button>
+        </div>
+        <div class="wisdom-card-body">
+          <div class="wisdom-speaker-row">
+            <strong>${escapeHtml(item.speaker || "Reflection")}</strong>
+            <span class="doc-mini-badge">${escapeHtml(advice.badge || "Ready")}</span>
+          </div>
+          <h3 class="wisdom-card-title">${escapeHtml(item.title || "Monochrome Clip")}</h3>
+          ${advice.detail ? `<p class="wisdom-advice-text">${escapeHtml(advice.detail)}</p>` : ""}
+          <div class="wisdom-card-actions">
+            <button type="button" class="pill-btn pill-dark wisdom-pub-short" data-widpub="${escapeHtml(item.id)}" style="padding:7px 13px; font-size:12px">
+              ${showLongBtn ? "Short Cut" : "Post B&amp;W Short"}
+            </button>
+            ${
+              showLongBtn
+                ? `<button type="button" class="pill-btn pill-outline wisdom-pub-long" data-widlong="${escapeHtml(item.id)}" style="padding:7px 12px; font-size:12px">Long 16:9</button>`
+                : ""
+            }
+            ${
+              item.youtubeUrl
+                ? `<a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-soft" style="padding:7px 11px; font-size:12px">Watch ↗</a>`
+                : `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-soft" style="padding:7px 11px; font-size:12px">Source ↗</a>`
+            }
+            <button type="button" class="pill-btn pill-soft wisdom-del-btn" data-widdel="${escapeHtml(item.id)}" style="padding:7px 10px; font-size:12px" title="Remove">×</button>
+          </div>
+        </div>
+      </article>
+    `;
+    })
+    .join("")}</div>`;
+
+  container.querySelectorAll("[data-widselect]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.widselect;
+      const cur = new Set(state.wisdomSelectedIds || []);
+      if (cur.has(id)) cur.delete(id);
+      else if (cur.size < 8) cur.add(id);
+      else showToast("Max 8 clips per countdown compilation (7 min cap).", "error");
+      state.wisdomSelectedIds = Array.from(cur);
+      renderWisdomFeed();
+    });
+  });
+
+  container.querySelectorAll("[data-widpub]").forEach((btn) => {
+    btn.addEventListener("click", () => handlePublishWisdomSingle(btn.dataset.widpub, "short"));
+  });
+
+  container.querySelectorAll("[data-widlong]").forEach((btn) => {
+    btn.addEventListener("click", () => handlePublishWisdomSingle(btn.dataset.widlong, "long"));
+  });
+
+  container.querySelectorAll("[data-widdel]").forEach((btn) => {
+    btn.addEventListener("click", () => handleRemoveWisdomItem(btn.dataset.widdel));
+  });
+}
+
+async function handleScanWisdom() {
+  if (!requireAuth() || state.isScanningWisdom) return;
+  state.isScanningWisdom = true;
+  const btn = document.getElementById("wisdomScanBtn");
+  const statusEl = document.getElementById("wisdomStatusMsg");
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "Scanning Pinterest, Dailymotion, YouTube & social reels...";
+
+  try {
+    const res = await fetch("/api/wisdom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ action: "scan", vibe: state.wisdomVibe || "all", limit: 10 }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+
+    const existing = Array.isArray(state.wisdomItems) ? [...state.wisdomItems] : [];
+    const seen = new Set(existing.map((x) => String(x.sourceUrl || "").toLowerCase().replace(/\/$/, "")));
+    let added = 0;
+    for (const item of data.items || []) {
+      const key = String(item.sourceUrl || "").toLowerCase().replace(/\/$/, "");
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        existing.unshift(item);
+        added++;
+      }
+    }
+    await saveWisdomQueueToRepo(existing);
+    if (statusEl) statusEl.textContent = `Found ${(data.items || []).length} clips (${added} added to Studio).`;
+    showToast(`Added ${added} monochrome wisdom clips.`, "success");
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `Scan failed: ${err.message}`;
+    showToast(`Scan failed: ${err.message}`, "error");
+  } finally {
+    state.isScanningWisdom = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleImportWisdomUrl() {
+  if (!requireAuth()) return;
+  const inp = document.getElementById("wisdomUrlInput");
+  const statusEl = document.getElementById("wisdomStatusMsg");
+  const url = inp?.value?.trim() || "";
+  if (!url) {
+    showToast("Paste a Pinterest (pin.it), Instagram, Facebook, or YouTube URL.", "error");
+    return;
+  }
+  const btn = document.getElementById("wisdomImportBtn");
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "Inspecting link & extracting video metadata...";
+
+  try {
+    const res = await fetch("/api/wisdom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ action: "import", url, vibe: state.wisdomVibe || "real-talk" }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok || !data.item) throw new Error(data?.error || `HTTP ${res.status}`);
+
+    const next = [data.item, ...(state.wisdomItems || []).filter((x) => x.sourceUrl !== data.item.sourceUrl)];
+    await saveWisdomQueueToRepo(next);
+    if (inp) inp.value = "";
+    if (statusEl) statusEl.textContent = data.item.formatAdvice?.detail || "Clip added.";
+    showToast("Clip added to Wisdom Studio.", "success");
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `Import failed: ${err.message}`;
+    showToast(`Import failed: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleRemoveWisdomItem(id) {
+  if (!requireAuth() || !id) return;
+  try {
+    state.wisdomSelectedIds = (state.wisdomSelectedIds || []).filter((x) => x !== id);
+    await saveWisdomQueueToRepo((state.wisdomItems || []).filter((x) => x.id !== id));
+  } catch (err) {
+    showToast(`Remove failed: ${err.message}`, "error");
+  }
+}
+
+async function handlePublishWisdomSingle(id, mode = "short") {
+  if (!requireAuth()) return;
+  const item = (state.wisdomItems || []).find((x) => x.id === id);
+  if (!item) return;
+  const aspect = mode === "long" ? "16:9" : "9:16";
+  const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
+  const ok = await triggerWorkflow({
+    action: "publish-wisdom",
+    wisdom_config: JSON.stringify({ id: item.id, mode, aspect }),
+    privacy_status: privacy,
+  });
+  if (ok) {
+    addActiveTrack({
+      id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      action: "publish-wisdom",
+      format: mode === "long" ? "documentary" : "clip",
+      title: `Monochrome: ${item.title}`,
+      streamerName: item.speaker || "Wisdom",
+      proposalId: item.id,
+      dispatchedAtMs: Date.now(),
+      matchedRunId: null,
+      status: "dispatching",
+      youtubeUrl: "",
+      completedAtMs: null,
+    });
+    navigateTo("tracker");
+    renderTracker();
+    updateLiveClocks();
+    showToast(`Rendering & publishing monochrome ${mode === "long" ? "Long Video" : "Short"}...`, "success");
+    setTimeout(refreshAll, 2500);
+  }
+}
+
+async function handleCompileWisdomCountdown() {
+  if (!requireAuth()) return;
+  const ids = Array.isArray(state.wisdomSelectedIds) ? state.wisdomSelectedIds : [];
+  if (ids.length < 2) {
+    showToast("Select at least 2 clips for a Countdown Compilation.", "error");
+    return;
+  }
+  const mode = document.getElementById("wisdomCompileFormatSelect")?.value || "short";
+  const aspect = mode === "long" ? "16:9" : "9:16";
+  const customTitle = document.getElementById("wisdomCompileTitleInput")?.value?.trim() || "";
+  const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
+  const ok = await triggerWorkflow({
+    action: "publish-wisdom",
+    wisdom_config: JSON.stringify({ ids, mode, aspect, isCountdown: true, customTitle }),
+    privacy_status: privacy,
+  });
+  if (ok) {
+    addActiveTrack({
+      id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      action: "publish-wisdom",
+      format: mode === "long" ? "documentary" : "ranking",
+      title: customTitle || `Monochrome Countdown (${ids.length} Clips)`,
+      streamerName: "Countdown",
+      proposalId: ids[0],
+      dispatchedAtMs: Date.now(),
+      matchedRunId: null,
+      status: "dispatching",
+      youtubeUrl: "",
+      completedAtMs: null,
+    });
+    state.wisdomSelectedIds = [];
+    renderWisdomFeed();
+    navigateTo("tracker");
+    renderTracker();
+    updateLiveClocks();
+    showToast(`Rendering ${ids.length}-clip Monochrome Countdown...`, "success");
+    setTimeout(refreshAll, 2500);
+  }
+}
+
+async function handleCloudScoutWisdom() {
+  if (!requireAuth()) return;
+  const ok = await triggerWorkflow({
+    action: "scout-wisdom",
+    wisdom_config: JSON.stringify({ scout: true, vibe: state.wisdomVibe || "all" }),
+  });
+  if (ok) {
+    showToast("Auto-scout workflow triggered on GitHub Actions.", "success");
+    setTimeout(refreshAll, 3000);
+  }
+}
+
+function bindWisdomEvents() {
+  document.getElementById("wisdomScanBtn")?.addEventListener("click", handleScanWisdom);
+  document.getElementById("wisdomCloudScoutBtn")?.addEventListener("click", handleCloudScoutWisdom);
+  document.getElementById("wisdomImportBtn")?.addEventListener("click", handleImportWisdomUrl);
+  document.getElementById("wisdomUrlInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleImportWisdomUrl();
+    }
+  });
+  document.querySelectorAll("#wisdomVibeChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.wisdomVibe = btn.dataset.wisdomvibe || "all";
+      document.querySelectorAll("#wisdomVibeChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+      renderWisdomFeed();
+    });
+  });
+  document.getElementById("wisdomClearSelectBtn")?.addEventListener("click", () => {
+    state.wisdomSelectedIds = [];
+    renderWisdomFeed();
+  });
+  document.getElementById("wisdomCompileBtn")?.addEventListener("click", handleCompileWisdomCountdown);
+}
+
 async function init() {
   try {
     localStorage.removeItem("qab_gh_pat_v1");
@@ -5972,6 +6340,7 @@ async function init() {
   renderCartoonStudio();
   renderStoryboardPage();
   renderNewsFeed();
+  renderWisdomFeed();
   bindEvents();
 
   const rawHash = window.location.hash || "";

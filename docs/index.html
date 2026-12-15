@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=24" />
+    <link rel="stylesheet" href="styles.css?v=25" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -46,6 +46,7 @@
               News
               <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
             </button>
+            <button type="button" class="nav-btn" data-nav="wisdom">Wisdom</button>
             <button type="button" class="nav-btn" data-nav="approvals">
               Queue
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
@@ -180,6 +181,8 @@
                 <button type="button" class="text-link-cta" data-nav="storyboard">Storyboard</button>
                 <span class="hero-link-sep">·</span>
                 <button type="button" class="text-link-cta" data-nav="news">World News</button>
+                <span class="hero-link-sep">·</span>
+                <button type="button" class="text-link-cta" data-nav="wisdom">Wisdom</button>
                 <span class="hero-link-sep">·</span>
                 <button type="button" class="text-link-cta" data-nav="approvals">Review Queue</button>
               </div>
@@ -1125,6 +1128,80 @@
           <div id="newsFeedContainer"></div>
         </section>
 
+        <!-- PAGE 2F: WISDOM & MONOCHROME STUDIO -->
+        <section id="page-wisdom" class="page">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Wisdom &amp; Monochrome</h2>
+              <p class="page-desc">
+                Stoic reflections, artist advice, and real-talk clips from Pinterest, Instagram, Facebook &amp; YouTube in crisp black and white with synced captions.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+              <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
+                Scan Clips
+              </button>
+              <button id="wisdomCloudScoutBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
+                Auto-Scout
+              </button>
+            </div>
+          </div>
+
+          <div class="x-import-bar" id="wisdomImportBar">
+            <span class="x-import-badge">Pinterest / Link</span>
+            <input
+              id="wisdomUrlInput"
+              type="url"
+              class="field-input x-import-input"
+              placeholder="Paste a Pinterest (pin.it), Instagram Reel, Facebook, or YouTube clip URL..."
+              autocomplete="off"
+            />
+            <button id="wisdomImportBtn" type="button" class="pill-btn pill-dark" style="padding:9px 15px; font-size:12.5px">
+              Add Clip
+            </button>
+            <span id="wisdomStatusMsg" class="x-import-hint"></span>
+          </div>
+
+          <div class="streamer-chips" id="wisdomVibeChips" style="margin-bottom:14px">
+            <button type="button" class="streamer-chip selected" data-wisdomvibe="all">All Wisdom</button>
+            <button type="button" class="streamer-chip" data-wisdomvibe="stoic">Stoic &amp; Mindset</button>
+            <button type="button" class="streamer-chip" data-wisdomvibe="musicians">Musicians &amp; Artists</button>
+            <button type="button" class="streamer-chip" data-wisdomvibe="celebrities">Celebrities &amp; Icons</button>
+            <button type="button" class="streamer-chip" data-wisdomvibe="real-talk">Real Talk</button>
+            <button type="button" class="streamer-chip" data-wisdomvibe="discipline">Discipline &amp; Focus</button>
+          </div>
+
+          <div id="wisdomCompileBar" class="wisdom-compile-bar hidden">
+            <div style="display:flex; flex-direction:column; gap:3px; min-width:190px; flex:1">
+              <strong id="wisdomCompileMeta" style="font-size:13px">0 clips selected</strong>
+              <span class="doc-social-meta">Ordered as 01, 02, 03 monochrome countdown compilation</span>
+            </div>
+            <input
+              id="wisdomCompileTitleInput"
+              type="text"
+              class="field-input"
+              placeholder="Compilation title (optional)"
+              style="flex:1.4; min-width:180px; margin:0"
+            />
+            <select id="wisdomCompileFormatSelect" class="sb-pill-select" title="Output Format">
+              <option value="short" selected>Short (9:16)</option>
+              <option value="long">Long Video (16:9, max 7m)</option>
+            </select>
+            <select id="wisdomPrivacySelect" class="sb-pill-select" title="YouTube Privacy on Publish">
+              <option value="public" selected>Public</option>
+              <option value="unlisted">Unlisted</option>
+            </select>
+            <button id="wisdomClearSelectBtn" type="button" class="pill-btn pill-soft" style="padding:7px 12px; font-size:12px">
+              Clear
+            </button>
+            <button id="wisdomCompileBtn" type="button" class="pill-btn pill-dark" style="padding:8px 16px; font-size:12.5px">
+              Compile Countdown
+            </button>
+          </div>
+
+          <div id="wisdomFeedContainer"></div>
+        </section>
+
         <!-- PAGE 3: QUEUE (APPROVALS) -->
         <section id="page-approvals" class="page">
           <div class="workspace-subnav" aria-label="Queue views">
@@ -1390,6 +1467,43 @@
           </div>
         </section>
 
+        <section id="aiFailoverCard" class="open-stack-card" aria-label="Free AI Failover Chain">
+          <div class="open-stack-head">
+            <h3 class="open-stack-title">7-Tier Free AI Failover</h3>
+            <span class="doc-mini-badge">Automatic Takeover</span>
+          </div>
+          <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>1. Groq Free Tier</strong><span class="open-stack-role">Llama 3.3 70B &amp; Whisper Large v3</span></div>
+              <span class="open-stack-lic">Primary</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>2. Google Gemini Flash</strong><span class="open-stack-role">Strict 20s timeout + Vision fallback</span></div>
+              <span class="open-stack-lic">Free Tier</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>3. OpenRouter :free</strong><span class="open-stack-role">Gemma 4 31B, Llama 3.3 &amp; Qwen 3</span></div>
+              <span class="open-stack-lic">:free Pool</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>4. Cloudflare Workers AI</strong><span class="open-stack-role">Llama 3.3 FP8 &amp; FLUX.1-schnell</span></div>
+              <span class="open-stack-lic">10k/day</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>5. Cerebras &amp; DashScope</strong><span class="open-stack-role">High-speed Llama 3.3 &amp; Qwen 4</span></div>
+              <span class="open-stack-lic">Free Quota</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>6. Hugging Face Router</strong><span class="open-stack-role">Qwen 4 + ZeroGPU (auto-bypass on 402)</span></div>
+              <span class="open-stack-lic">Open Weights</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>7. Pollinations Zero-Key</strong><span class="open-stack-role">Always-available keyless JSON safeguard</span></div>
+              <span class="open-stack-lic">No Key Needed</span>
+            </div>
+          </div>
+        </section>
+
         <div class="settings-links-box">
           <a href="https://www.youtube.com/@qabid1" target="_blank" rel="noopener noreferrer" class="pill-btn pill-outline" style="flex:1">
             YouTube Channel ↗
@@ -1403,6 +1517,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=34"></script>
+    <script src="app.js?v=35"></script>
   </body>
 </html>

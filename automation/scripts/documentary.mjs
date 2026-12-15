@@ -179,7 +179,7 @@ export function buildDocumentaryCaptionPages(words = []) {
   return pages;
 }
 
-function buildUniformTimedWords(text = "", durationSec = 4) {
+export function buildUniformTimedWords(text = "", durationSec = 4) {
   const tokens = String(text || "").trim().split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return [];
   const totalMs = Math.max(900, Math.round(durationSec * 1000) - 80);

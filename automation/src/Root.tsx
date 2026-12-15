@@ -7,6 +7,8 @@ import { QabStoryboardShort, computeStoryboardTotalFrames } from "./QabStoryboar
 import { QabNewsShort, computeNewsTotalFrames } from "./QabNewsShort";
 import { QabDocumentary, computeDocumentaryTotalFrames } from "./QabDocumentary";
 import { QabDocumentaryThumb } from "./QabDocumentaryThumb";
+import { QabWisdom, computeWisdomTotalFrames } from "./QabWisdom";
+import { QabWisdomThumb } from "./QabWisdomThumb";
 import type {
   CartoonThumbProps,
   DocumentaryJobProps,
@@ -14,6 +16,8 @@ import type {
   ShortJobProps,
   StoryboardJobProps,
   ThumbJobProps,
+  WisdomJobProps,
+  WisdomThumbProps,
   WorldNewsJobProps,
 } from "./types";
 
@@ -274,6 +278,56 @@ const calculateNewsMetadata: CalculateMetadataFunction<WorldNewsJobProps> = ({
   };
 };
 
+const defaultWisdomProps: WisdomJobProps = {
+  projectId: "preview-wisdom",
+  title: "Protect Your Peace",
+  aspect: "9:16",
+  isCountdown: false,
+  brandName: "QAB",
+  brandHandle: "@qabid1",
+  fps: 30,
+  durationInFrames: 180,
+  segments: [
+    {
+      id: "seg-1",
+      countdownNumber: 1,
+      title: "Quiet Discipline",
+      speaker: "Speaker",
+      videoSrc: "",
+      videoDurationFrames: 180,
+      durationInFrames: 180,
+      captions: [],
+    },
+  ],
+};
+
+const defaultWisdomThumbProps: WisdomThumbProps = {
+  quoteText: "Stop Explaining Yourself to People",
+  speakerName: "Monochrome Reflection",
+  topicTag: "STOIC MINDSET",
+  brandHandle: "@qabid1",
+};
+
+const calculateWisdomShortMetadata: CalculateMetadataFunction<WisdomJobProps> = ({ props }) => {
+  const computed = computeWisdomTotalFrames({ ...props, aspect: "9:16" });
+  return {
+    durationInFrames: Math.min(59 * 30, Math.max(60, Number(props.durationInFrames) || computed)),
+    fps: Number(props.fps) || 30,
+    width: 1080,
+    height: 1920,
+  };
+};
+
+const calculateWisdomLongMetadata: CalculateMetadataFunction<WisdomJobProps> = ({ props }) => {
+  const computed = computeWisdomTotalFrames({ ...props, aspect: "16:9" });
+  return {
+    durationInFrames: Math.min(420 * 30, Math.max(90, Number(props.durationInFrames) || computed)),
+    fps: Number(props.fps) || 30,
+    width: 1920,
+    height: 1080,
+  };
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -337,6 +391,33 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={defaultCartoonThumbProps}
+      />
+      <Composition
+        id="QabWisdomShort"
+        component={QabWisdom}
+        durationInFrames={defaultWisdomProps.durationInFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ ...defaultWisdomProps, aspect: "9:16" }}
+        calculateMetadata={calculateWisdomShortMetadata}
+      />
+      <Composition
+        id="QabWisdomLong"
+        component={QabWisdom}
+        durationInFrames={defaultWisdomProps.durationInFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ ...defaultWisdomProps, aspect: "16:9" }}
+        calculateMetadata={calculateWisdomLongMetadata}
+      />
+      <Still
+        id="QabWisdomThumb"
+        component={QabWisdomThumb}
+        width={1280}
+        height={720}
+        defaultProps={defaultWisdomThumbProps}
       />
     </>
   );

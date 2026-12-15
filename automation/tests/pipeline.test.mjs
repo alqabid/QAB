@@ -141,7 +141,25 @@ import {
   matchesEntityInFilename,
   extractArticleVideosFromHtml,
 } from "../scripts/lib/media-researcher.mjs";
-import { generateFreeVisionJson, parseRobustLlmJson } from "../scripts/lib/free-llm.mjs";
+import {
+  generateFreeVisionJson,
+  getFreeLlmProviderChain,
+  isProviderCoolingDown,
+  markProviderCooldown,
+  parseRobustLlmJson,
+  resetProviderCooldowns,
+} from "../scripts/lib/free-llm.mjs";
+import {
+  WISDOM_VIBES,
+  adviseWisdomFormat,
+  extractPinterestMediaFromHtml,
+} from "../scripts/lib/wisdom-scout.mjs";
+import {
+  adviseWisdomFormat as apiAdviseWisdomFormat,
+  extractPinterestMediaFromHtml as apiExtractPinterestMediaFromHtml,
+} from "../../docs/api/_wisdom-scout.js";
+import { buildMonochromeFilterSpec } from "../scripts/wisdom.mjs";
+import { mergeWisdomDb } from "../scripts/sync-state.mjs";
 import {
   parseXPostUrl,
   extractEmbeddedXUrlsFromHtml,
@@ -1607,4 +1625,76 @@ test("Open-source video/editing/audio/cutout/STT stack (LTX-Video, PySceneDetect
   const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
   assert.match(yml, /scenedetect\[opencv\]/);
   assert.match(yml, /faster-whisper/);
+});
+
+test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-tier Free AI failover chain work cleanly", () => {
+  const chain = getFreeLlmProviderChain();
+  assert.equal(chain.length, 7);
+  assert.equal(chain[0].id, "groq");
+  assert.equal(chain[6].id, "pollinations");
+
+  resetProviderCooldowns();
+  assert.equal(isProviderCoolingDown("groq"), false);
+  markProviderCooldown("groq", 429, 5000);
+  assert.equal(isProviderCoolingDown("groq"), true);
+  resetProviderCooldowns();
+  assert.equal(isProviderCoolingDown("groq"), false);
+
+  const healSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "self-heal.mjs"), "utf8");
+  assert.match(healSrc, /pollinations\.ai\/openai/);
+  assert.match(healSrc, /cerebras\.ai/);
+
+  assert.ok(WISDOM_VIBES.some((v) => v.id === "stoic"));
+  assert.ok(WISDOM_VIBES.some((v) => v.id === "musicians"));
+
+  assert.equal(adviseWisdomFormat(38).recommendedMode, "short");
+  assert.equal(adviseWisdomFormat(210).recommendedMode, "choice");
+  assert.equal(adviseWisdomFormat(210).maxLongSec, 420);
+  assert.equal(adviseWisdomFormat(600).recommendedMode, "long");
+  assert.deepEqual(adviseWisdomFormat(210), apiAdviseWisdomFormat(210));
+
+  const samplePinHtml = `
+    <html><head>
+      <meta property="og:title" content="Tyler the Creator life advice | Pinterest">
+      <meta property="og:image" content="https://i.pinimg.com/736x/aa/bb/cc/sample.jpg">
+    </head><body>
+      {"url":"https:\\/\\/v1.pinimg.com\\/videos\\/iht\\/expMp4\\/63\\/17\\/c3\\/sample_720w.mp4"}
+    </body></html>
+  `;
+  const pinA = extractPinterestMediaFromHtml(samplePinHtml, "https://www.pinterest.com/pin/485403666110786504/sent/");
+  const pinB = apiExtractPinterestMediaFromHtml(samplePinHtml, "https://www.pinterest.com/pin/485403666110786504/sent/");
+  assert.deepEqual(pinA, pinB);
+  assert.equal(pinA.hasVideo, true);
+  assert.equal(pinA.pinId, "485403666110786504");
+  assert.equal(pinA.speaker, "Tyler the Creator");
+  assert.match(pinA.directVideoUrl, /v1\.pinimg\.com\/videos\/.*sample_720w\.mp4/);
+
+  assert.match(buildMonochromeFilterSpec("9:16"), /1080:1920[\s\S]*format=gray/);
+  assert.match(buildMonochromeFilterSpec("16:9"), /1920:1080[\s\S]*format=gray/);
+
+  const mergedWis = mergeWisdomDb(
+    { items: [] },
+    { items: [{ id: "w1", title: "Pin 1", updatedAt: "2026-12-15T12:00:00Z" }] },
+    { items: [{ id: "w2", title: "Pin 2", updatedAt: "2026-12-15T11:00:00Z" }] }
+  );
+  assert.equal(mergedWis.items.length, 2);
+
+  const ghApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "github.js"), "utf8");
+  assert.match(ghApiSrc, /\/contents\/_queue\/wisdom\.json/);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /id="page-wisdom"/);
+  assert.match(indexHtml, /id="wisdomUrlInput"/);
+  assert.match(indexHtml, /id="wisdomCompileBar"/);
+  assert.match(indexHtml, /id="aiFailoverCard"/);
+
+  const rootTsx = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "Root.tsx"), "utf8");
+  assert.match(rootTsx, /id="QabWisdomShort"/);
+  assert.match(rootTsx, /id="QabWisdomLong"/);
+  assert.match(rootTsx, /id="QabWisdomThumb"/);
+
+  const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(yml, /scout-wisdom/);
+  assert.match(yml, /publish-wisdom/);
+  assert.match(yml, /wisdom_config:/);
 });

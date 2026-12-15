@@ -1400,7 +1400,7 @@ async function callDoctorModel(prompt) {
   // 6. OpenRouter Free Fallback (Gemma 4 + Llama 3.3)
   const orKey = process.env.OPENROUTER_API_KEY?.trim();
   if (orKey) {
-    for (const model of ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free"]) {
+    for (const model of ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free", "openrouter/free"]) {
       const hit = await callOpenAiCompatibleDoctor({
         url: "https://openrouter.ai/api/v1/chat/completions",
         apiKey: orKey,
@@ -1410,6 +1410,70 @@ async function callDoctorModel(prompt) {
         errors,
       });
       if (hit) return hit;
+    }
+  }
+
+  // 7. Groq instant model + Cloudflare Workers AI + Cerebras + Pollinations zero-key doctor failover
+  if (groqKey) {
+    const hit = await callOpenAiCompatibleDoctor({
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      apiKey: groqKey,
+      model: "llama-3.1-8b-instant",
+      prompt,
+      providerLabel: "groq",
+      errors,
+    });
+    if (hit) return hit;
+  }
+
+  const cfAcc = process.env.CF_ACCOUNT_ID?.trim();
+  const cfTok = process.env.CF_API_TOKEN?.trim();
+  if (cfAcc && cfTok) {
+    const hit = await callOpenAiCompatibleDoctor({
+      url: `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(cfAcc)}/ai/v1/chat/completions`,
+      apiKey: cfTok,
+      model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      prompt,
+      providerLabel: "cloudflare",
+      errors,
+    });
+    if (hit) return hit;
+  }
+
+  const cerebrasKey = process.env.CEREBRAS_API_KEY?.trim();
+  if (cerebrasKey) {
+    const hit = await callOpenAiCompatibleDoctor({
+      url: "https://api.cerebras.ai/v1/chat/completions",
+      apiKey: cerebrasKey,
+      model: "llama-3.3-70b",
+      prompt,
+      providerLabel: "cerebras",
+      errors,
+    });
+    if (hit) return hit;
+  }
+
+  if (process.env.POLLINATIONS_LLM !== "false") {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 22_000);
+      const res = await fetch("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: "openai", temperature: 0.2, messages: [{ role: "user", content: prompt }] }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data?.choices?.[0]?.message?.content || "";
+        if (rawText) {
+          console.log("[SELF-HEAL] Doctor model responded via pollinations:openai-free.");
+          return parseAiJsonResponse(rawText);
+        }
+      }
+    } catch (err) {
+      errors.push(`pollinations:openai: ${summarizeError(err)}`);
     }
   }
 

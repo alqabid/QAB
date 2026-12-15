@@ -10,6 +10,7 @@ const TRACKED_FILES = [
   "_queue/proposals.json",
   "_queue/news.json",
   "_queue/documentaries.json",
+  "_queue/wisdom.json",
   "_ops/content-calendar.csv",
   "_ops/processed-clips.json",
   "_ops/engine-status.json",
@@ -369,6 +370,10 @@ export function mergeDocumentaries(baseDb = {}, localDb = {}, remoteDb = {}) {
   };
 }
 
+export function mergeWisdomDb(baseObj = {}, localObj = {}, remoteObj = {}) {
+  return mergeDocumentaries(baseObj, localObj, remoteObj);
+}
+
 export function mergeEngineStatus(localObj = null, remoteObj = null) {
   if (!remoteObj || typeof remoteObj !== "object") return localObj || {};
   if (!localObj || typeof localObj !== "object") return remoteObj || {};
@@ -487,6 +492,14 @@ async function syncStateMain() {
         writeWorkspaceFile(
           "_queue/documentaries.json",
           `${JSON.stringify(mergeDocumentaries(baseDocs, localDocs, remoteDocs), null, 2)}\n`
+        );
+
+        const remoteWisdom = safeJsonParse(readWorkspaceFile("_queue/wisdom.json"), { items: [] });
+        const baseWisdom = safeJsonParse(baseSnap["_queue/wisdom.json"], { items: [] });
+        const localWisdom = safeJsonParse(localSnap["_queue/wisdom.json"], { items: [] });
+        writeWorkspaceFile(
+          "_queue/wisdom.json",
+          `${JSON.stringify(mergeWisdomDb(baseWisdom, localWisdom, remoteWisdom), null, 2)}\n`
         );
 
         const remoteCsv = readWorkspaceFile("_ops/content-calendar.csv");
