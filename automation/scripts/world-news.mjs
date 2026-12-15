@@ -725,7 +725,7 @@ const ARCHIVED_NEWS_STATUSES = new Set([
   "FAILED",
   "CLEARED",
 ]);
-const STALE_APPROVED_NEWS_MS = 30 * 60 * 1000;
+const STALE_APPROVED_NEWS_MS = 2 * 60 * 60 * 1000;
 const STALE_PENDING_NEWS_MS = 36 * 3600 * 1000;
 
 function readNewsDb({ activePublishId = "" } = {}) {

@@ -1,6 +1,6 @@
 name: QAB YouTube Shorts Autopilot
 run-name: >-
-  QAB · ${{ inputs.action || 'propose' }} · ${{ inputs.proposal_id || inputs.streamer || inputs.format || 'auto' }}
+  QAB · ${{ inputs.action || 'propose' }} · ${{ inputs.news_id || inputs.proposal_id || inputs.storyboard_id || inputs.streamer || inputs.format || 'auto' }}
 
 on:
   schedule:
@@ -155,7 +155,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: qab-autopilot-state
+  group: qab-autopilot-${{ github.event_name == 'schedule' && 'schedule' || inputs.action || 'manual' }}-${{ github.event_name == 'schedule' && 'auto' || inputs.news_id || inputs.proposal_id || inputs.storyboard_id || github.run_id }}
   cancel-in-progress: false
 
 jobs:

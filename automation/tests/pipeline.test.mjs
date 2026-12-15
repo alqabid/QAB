@@ -1246,3 +1246,14 @@ test("Public-repo secret masking extracts derived multi-line/JSON/cookie secrets
   assert.match(scrubbed, /\[REDACTED_REFRESH_TOKEN\]/);
   assert.match(scrubbed, /SAPISID=\[REDACTED\]/);
 });
+
+test("Autopilot workflow scopes concurrency per video so parallel publishes never cancel each other and Studio matches news/pending tracks", () => {
+  const yml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.equal(/group:\s*qab-autopilot-state\b/.test(yml), false);
+  assert.match(yml, /run-name:[\s\S]*inputs\.news_id/);
+  assert.match(yml, /concurrency:[\s\S]*inputs\.news_id[\s\S]*inputs\.proposal_id[\s\S]*github\.run_id/);
+
+  const appSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appSrc, /const matchKey = track\.proposalId \|\| track\.newsId \|\| track\.storyboardId/);
+  assert.match(appSrc, /run\?\.status === "pending" \|\| run\?\.status === "waiting"/);
+});

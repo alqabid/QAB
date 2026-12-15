@@ -509,11 +509,12 @@ function matchTracksToRuns() {
   }
 
   for (const track of tracks) {
-    if (byTrackId[track.id] || !track.proposalId) continue;
+    const matchKey = track.proposalId || track.newsId || track.storyboardId;
+    if (byTrackId[track.id] || !matchKey) continue;
     const found = state.runs.find(
       (r) =>
         !claimedRunIds.has(r.id) &&
-        String(r.display_title || "").includes(track.proposalId)
+        String(r.display_title || "").includes(matchKey)
     );
     if (found) {
       claimedRunIds.add(found.id);
@@ -1400,7 +1401,11 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
   const isDone = run?.status === "completed";
   const isSuccess = isDone && run?.conclusion === "success";
   const isFailed = isDone && !isSuccess;
-  const isQueued = run?.status === "queued" || (!run && track?.status === "dispatching");
+  const isQueued =
+    run?.status === "queued" ||
+    run?.status === "pending" ||
+    run?.status === "waiting" ||
+    (!run && track?.status === "dispatching");
   const isLive = !isDone;
 
   let pct = 8;
@@ -1447,7 +1452,7 @@ function buildTrackerCardHtml({ track, run, isUntracked = false }) {
     phaseHint = needsUserAction
       ? es.userActionRequired || es.errorSummary || "Action required."
       : (esMatchesJob && es?.errorSummary) || "Check GitHub logs for details.";
-  } else if (run?.status === "queued") {
+  } else if (run?.status === "queued" || run?.status === "pending" || run?.status === "waiting") {
     pct = 12;
     statusBadgeHtml = `<span class="tag-pill" style="background:var(--soft-2);color:var(--ink)">Queued</span>`;
     phaseHint = "Waiting for runner…";
