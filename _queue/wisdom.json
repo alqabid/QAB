@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:28:19.284Z",
+  "updatedAt": "2026-12-15T18:33:15.310Z",
   "items": [
     {
       "id": "wis_yt_5xbaddvcik_bipt",
@@ -42,26 +42,6 @@
       "wisdomScore": 58
     },
     {
-      "id": "wis_dm_x8ztv6k_bin7",
-      "platform": "dailymotion",
-      "title": "Denzel Washington Series Part 02",
-      "speaker": "dailyquotesdoze",
-      "sourceUrl": "https://www.dailymotion.com/video/x8ztv6k",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/WQsOS1fkDW2xXPXf8/x480",
-      "durationSec": 72,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "72s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:28:18.595Z",
-      "vibe": "all",
-      "wisdomScore": 71
-    },
-    {
       "id": "wis_yt_tbnzavrz9x_bipt",
       "platform": "youtube",
       "title": "WATCH THIS EVERYDAY AND CHANGE YOUR LIFE - Denzel Washington Motivational Speech",
@@ -80,6 +60,26 @@
       "createdAt": "2026-12-15T18:28:18.689Z",
       "vibe": "all",
       "wisdomScore": 72
+    },
+    {
+      "id": "wis_dm_x8ztv6k_bin7",
+      "platform": "dailymotion",
+      "title": "Denzel Washington Series Part 02",
+      "speaker": "dailyquotesdoze",
+      "sourceUrl": "https://www.dailymotion.com/video/x8ztv6k",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/WQsOS1fkDW2xXPXf8/x480",
+      "durationSec": 72,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "72s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:28:18.595Z",
+      "vibe": "all",
+      "wisdomScore": 71
     },
     {
       "id": "wis_dm_x9uk3hu_bin7",
