@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:57:46.887Z",
+  "updatedAt": "2026-12-15T18:57:59.749Z",
   "items": [
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -688,9 +688,10 @@
         "badge": "Native Short Size",
         "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "READY",
+      "status": "QUEUED",
       "createdAt": "2026-12-15T17:42:42.015Z",
-      "vibe": "all"
+      "vibe": "all",
+      "queuedAt": "2026-12-15T18:57:59.376Z"
     },
     {
       "id": "wis_yt_r72a19lbz7_ov32",
