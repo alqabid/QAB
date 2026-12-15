@@ -1,6 +1,106 @@
 {
-  "updatedAt": "2026-12-15T22:27:36.308Z",
+  "updatedAt": "2026-12-15T22:28:00.052Z",
   "items": [
+    {
+      "id": "wis_yt_mal03faqzq_vr0q",
+      "platform": "youtube",
+      "title": "BEST OF JORDAN PETERSON",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=mAL03fAQZQk",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/mAL03fAQZQk/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:59.498Z",
+      "vibe": "real-talk",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_yt_0agdmgullq_vr0q",
+      "platform": "youtube",
+      "title": "5 AM MINDSET - Powerful Motivational Speech",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=0AgDmguLlqE",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/0AgDmguLlqE/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:59.498Z",
+      "vibe": "real-talk",
+      "wisdomScore": 59
+    },
+    {
+      "id": "wis_dm_x97cjd0_vqzf",
+      "platform": "dailymotion",
+      "title": "You Should Never Break Anyone's Trust",
+      "speaker": "Funreels",
+      "sourceUrl": "https://www.dailymotion.com/video/x97cjd0",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/XB1W41gsXJl1Dpnyw/x480",
+      "durationSec": 316,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 6m Long",
+        "detail": "316s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (6m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:59.451Z",
+      "vibe": "real-talk",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x8qpwc5_vqzf",
+      "platform": "dailymotion",
+      "title": "Respect Best Motivational Speech. Life Lesson",
+      "speaker": "Black Hat",
+      "sourceUrl": "https://www.dailymotion.com/video/x8qpwc5",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/VWUdr1gvJCHH9GRVF/x480",
+      "durationSec": 24,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (24s)",
+        "detail": "24s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:59.451Z",
+      "vibe": "real-talk",
+      "wisdomScore": 79
+    },
+    {
+      "id": "wis_dm_xa60yyy_vqze",
+      "platform": "dailymotion",
+      "title": "Life lesson Story motivational speech",
+      "speaker": "Baba tv",
+      "sourceUrl": "https://www.dailymotion.com/video/xa60yyy",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/afDyA1gLhKIlKL2-d/x480",
+      "durationSec": 60,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (60s)",
+        "detail": "60s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:59.451Z",
+      "vibe": "real-talk",
+      "wisdomScore": 99
+    },
     {
       "id": "wis_dm_x6hblzm_v8cr",
       "platform": "dailymotion",
@@ -733,101 +833,6 @@
       },
       "status": "READY",
       "createdAt": "2026-12-15T18:03:53.311Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_pin_4854036661_g40v",
-      "platform": "pinterest",
-      "title": "Funny rappers pictures",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/485403666110786504/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/expMp4/63/17/c3/6317c3bc8c179609b8b3af1743977de7_720w.mp4",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:53.311Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_pin_8674355782_g40v",
-      "platform": "pinterest",
-      "title": "Lebensberatung",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/867435578262049734/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/hls/47/67/f2/4767f2829ee4ed4219fe480e5fec4050.m3u8",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:53.311Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_pin_1142084786_g40v",
-      "platform": "pinterest",
-      "title": "The weekendnd videos aesthetic",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/1142084786799251085/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/hls/75/62/2e/75622e2170f9ed15dd25d9fc2bcc7a75.m3u8",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:53.311Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_yt_f0mjjwmxun_g3ia",
-      "platform": "youtube",
-      "title": "BruceDropEmOff talks depression and manifestation",
-      "speaker": "BruceDropEmOff",
-      "sourceUrl": "https://www.youtube.com/watch?v=F0MJjWmxunc",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/F0MJjWmxunc/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:52.642Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x1zu8t7_g3f5",
-      "platform": "dailymotion",
-      "title": "TRANSCENDANCE - Bande-annonce VO",
-      "speaker": "CoteCine",
-      "sourceUrl": "https://www.dailymotion.com/video/x1zu8t7",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/7CIyR1gSz7cS5FoBX/x480",
-      "durationSec": 96,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "96s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (2m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:52.529Z",
       "vibe": "all"
     }
   ],
