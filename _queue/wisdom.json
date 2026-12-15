@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:53:28.887Z",
+  "updatedAt": "2026-12-15T17:54:16.234Z",
   "items": [
     {
       "id": "wis_dm_x99uyxy_ov6z",
@@ -111,9 +111,12 @@
         "badge": "Native Short Size",
         "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T17:42:42.015Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "https://www.youtube.com/shorts/t-uXL5-1DOY",
+      "renderedTitle": "'Courage is the key to life itself'",
+      "publishedAt": "2026-12-15T17:54:13.201Z"
     },
     {
       "id": "wis_yt_fscbek8csi_4mtd",
