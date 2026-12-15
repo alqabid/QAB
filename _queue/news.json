@@ -1,83 +1,636 @@
 {
-  "updatedAt": "2026-12-15T16:13:32.776Z",
+  "updatedAt": "2026-12-15T16:29:30.993Z",
   "stories": [
     {
-      "id": "wn_9fd376dbd0",
-      "category": "entertainment",
-      "region": "global",
+      "id": "wn_04fa75f5d7",
+      "category": "sports",
+      "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
-      "hookHeadline": "'AVENGERS: DOOMSDAY' STARS CELEBRATE WORLD PREMIERE AT I",
-      "viralTitle": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood #shorts",
-      "summary": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
-      "sourceName": "ABC7 Chicago",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaGtpSnJPWUJzQjVFbmhtajRfV3ZIcFFIczdGZVpyaXhTQmY2aWhEaDZZWTlJSk1jS3pfd2YwMFZDdXEtUExQREJpcXlKc2dNSW1PVE5wcUNWTmRZU1o2NlNoa2xTeWpHTENrTnoyU1JoVWpRR2R0LW9CLXdLQkRIeTUtNTV1ZENvZTMwQzgyX2pmZEJIZDhnY2tsNW9qd0lBTlYwWGNfaFFnWmgtNVHSAbMBQVVfeXFMTVRWaVlyMUNQNVNKTUo5WXlHbVhEUmRSQ0tzdHB2TC04dnR2dFpENnh2dnQ5d1VUMm9MWVhBMWJMZU5LNWNvNnV4YUxXdkRGREVocmgyNmlOc0VVRC1FbzdOTUlSd2FPYkRDV3Fac1RBOGJpRFBmSTR2RU1jc0NURGhZdTJ0TXpqekt4RWdBcUV1VGdtUlF1a0RxLW8zZmQ5aHhOSlhXRzh4aHF5THBxMzRYSTQ?oc=5",
+      "headline": "Packers Hit With NFL-Worst Number After Crushing Bills Loss",
+      "hookHeadline": "PACKERS SUFFER WORST NFL STAT AFTER BILLS LOSS",
+      "viralTitle": "Packers Hit NFL Rock Bottom After Bills Defeat #shorts",
+      "summary": "The Green Bay Packers have recorded an NFL-worst statistic following their crushing defeat to the Buffalo Bills.",
+      "sourceName": "Heavy.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQU1lMbUpRR2xwMXo5U0ZyTHB4Q2MwX3JSQ2prUTlacVF2NVE4TmN2czFLMGN3eHoySThkQllFTGhzTy1fRWdMOTM5ZzM0NUVjMDlyRXFlc05waGFBVmEycjVZMUxRX0VwNkNzSGdqWVUtTWxMT0sxT1JYSFQtandQYzN4czlmMzgwVXlneUgyUmpJVV9pRDR3?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 08:51:46 GMT",
+      "pubDate": "Tue, 15 Dec 2026 12:58:38 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "#AvengersDoomsday",
-      "createdAt": "2026-12-15T10:36:39.126Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-15T16:21:58.330Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Intuit Dome",
-          "role": "Indoor arena in Inglewood, California, U.S.",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "name": "Packers Hit",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
       ],
       "hashtags": [
+        "#Packers",
+        "#NFL",
+        "#BillsMafia",
+        "#GreenBayPackers",
+        "#NFLNews",
+        "#Football",
+        "#PackersNation",
+        "#SportsShorts",
+        "#NFLUpdates",
         "#shorts",
         "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#IntuitDome",
-        "#Avengers",
-        "#Doomsday",
-        "#Intuit"
+        "#trending"
       ],
-      "youtubeDescription": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood\n\n'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood\n\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IntuitDome #Avengers #Doomsday #Intuit",
-      "beats": [
-        {
-          "id": "beat-1",
-          "layout": "full",
-          "text": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood.",
-          "speakerName": "Intuit Dome",
-          "speakerRole": "Indoor arena in Inglewood, California, U.S.",
-          "subjects": [
-            {
-              "name": "Intuit Dome",
-              "role": "Indoor arena in Inglewood, California, U.S.",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Intuit_Dome_Fa%C3%A7ade.jpg/330px-Intuit_Dome_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "transition": "none",
-          "sfx": "boom",
-          "motion": "zoom-in"
-        }
-      ],
-      "status": "APPROVED",
-      "youtubeUrl": "",
       "youtubeTags": [
         "shorts",
         "viral",
         "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Packers Hit",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "PackersHit",
+        "Packers",
+        "With",
+        "WorstNumber",
+        "NFL",
+        "BillsMafia",
+        "GreenBayPackers"
+      ],
+      "youtubeDescription": "Packers Hit With NFL-Worst Number After Crushing Bills Loss\nThe Green Bay Packers have recorded an NFL-worst statistic following their crushing defeat to the Buffalo Bills.\nReported via Heavy.com.\nFollow @qabid1 for fast daily world news.\n#Packers #NFL #BillsMafia #GreenBayPackers #NFLNews #Football #PackersNation #SportsShorts #NFLUpdates #shorts #viral #trending",
+      "videoQueries": [
+        "Green Bay Packers Bills game footage",
+        "Packers coaching staff postgame press conference",
+        "NFL analysts discussing Packers performance",
+        "Green Bay Packers Bills postgame highlights",
+        "NFL game analysis Packers vs Bills",
+        "Packers team locker room interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The Green Bay Packers plummeted to an NFL-worst ranking after a devastating loss against the Buffalo Bills.",
+          "layout": "full",
+          "videoQuery": "Green Bay Packers Bills game footage",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Packers Hit",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of Green Bay Packers players looking dejected on the field after the game ends.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The defeat leaves the franchise struggling to recover as critical performance metrics hit a league-low point.",
+          "layout": "full",
+          "videoQuery": "Packers coaching staff postgame press conference",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Packers Hit",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Graphics showing the updated NFL team rankings with the Packers highlighted at the bottom.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Frustrated fans and analysts are now questioning if the team can salvage their dwindling playoff hopes.",
+          "layout": "full",
+          "videoQuery": "NFL analysts discussing Packers performance",
+          "speakerName": "N/A",
+          "speakerRole": "Reporter",
+          "subjects": [
+            {
+              "name": "Packers Hit",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Action shot of the Packers offensive line failing to stop a play during the Bills game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_74a22b1670",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Greta Gerwig's Netflix Narnia adaptation gets mystical new trailer featuring Aslan and the White Witch",
+      "hookHeadline": "GRETA GERWIG’S NARNIA NETFLIX ADAPTATION REVEALS FIRST LOOK ",
+      "viralTitle": "Greta Gerwig’s Narnia Netflix Trailer First Look! #shorts",
+      "summary": "Director Greta Gerwig has unveiled the first footage of her upcoming Netflix Narnia adaptation featuring iconic characters Aslan and the White Witch.",
+      "sourceName": "GamesRadar+",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNZU5mcWRYOVMxSHMtcEVsdGFISzRrOE5VbkIyblJKXzlrY1ZfOXE3YTdmV0NDOXZKQVF4c0lUbEx0SF9yZm1tNWJjWEltRTVsZmNvTEZOQ1NVcDVFTlFNSklta0VxQ2k5M2ItM1hrVkc3T295bXFpX1ZMN2JDbUJsWmF3bkp4ejBud0prbEVfQllyc0U2aVRlQWQ4S1p2OXQzZ3lxSW42SGJmbXhXUjMzTFVmVUdITmFveXdkb0JiUVpkcmZ1MDdvZHdpbUw5QVBpenFqN0RZRXBqN0FvV1pybF9CUHV0TzZud1BGdGlJaw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 15:39:04 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Aslan",
+      "createdAt": "2026-12-15T16:22:34.235Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Greta_Gerwig_at_Barbie_Movie_Reception_%28headshot%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Greta Gerwig",
+          "canonicalTitle": "Greta Gerwig",
+          "role": "American actress and filmmaker (born 1983)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Greta_Gerwig_at_Barbie_Movie_Reception_%28headshot%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "White Witch",
+          "canonicalTitle": "White Witch",
+          "role": "Fictional sorceress",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/Whitewitch.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Narnia",
+        "#GretaGerwig",
+        "#Netflix",
+        "#Aslan",
+        "#WhiteWitch",
+        "#ChroniclesOfNarnia",
+        "#MovieNews",
+        "#FilmUpdates",
+        "#FantasyMovies",
+        "#ComingSoon",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Greta Gerwig",
+        "White Witch",
         "celebritynews",
         "popculture",
-        "entertainment",
         "musicnews",
         "celeb",
-        "IntuitDome",
-        "Avengers",
-        "Doomsday",
-        "Intuit"
+        "GretaGerwig",
+        "WhiteWitch",
+        "NetflixNarnia",
+        "Aslan",
+        "Narnia",
+        "Netflix",
+        "ChroniclesOfNarnia"
       ],
-      "updatedAt": "2026-12-15T16:13:32.263Z"
+      "youtubeDescription": "Greta Gerwig's Netflix Narnia adaptation gets mystical new trailer featuring Aslan and the White Witch\nDirector Greta Gerwig has unveiled the first footage of her upcoming Netflix Narnia adaptation featuring iconic characters Aslan and the White Witch.\nReported via GamesRadar+.\nFollow @qabid1 for fast daily world news.\n#Narnia #GretaGerwig #Netflix #Aslan #WhiteWitch #ChroniclesOfNarnia #MovieNews #FilmUpdates #FantasyMovies #ComingSoon #shorts #viral",
+      "videoQueries": [
+        "Greta Gerwig Narnia Netflix trailer",
+        "Aslan and White Witch Narnia movie",
+        "Greta Gerwig director interview Narnia",
+        "Narnia Netflix adaptation footage",
+        "Greta Gerwig interview speech news",
+        "Greta Gerwig Netflix Narnia adaptation news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Greta Gerwig has dropped the first mystical trailer for her highly anticipated Netflix Narnia adaptation.",
+          "layout": "full",
+          "videoQuery": "Greta Gerwig Narnia Netflix trailer",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Greta Gerwig",
+              "role": "American actress and filmmaker (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Greta_Gerwig_at_Barbie_Movie_Reception_%28headshot%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast cuts of the Netflix Narnia title reveal and Greta Gerwig on set.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The footage confirms the return of two legendary icons, Aslan the lion and the White Witch.",
+          "layout": "full",
+          "videoQuery": "Aslan and White Witch Narnia movie",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "White Witch",
+              "role": "Fictional sorceress",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/Whitewitch.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up shots of Aslan's silhouette and the White Witch’s icy aesthetic from the trailer.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This Netflix project marks the visionary filmmaker’s massive leap into the classic C.S. Lewis fantasy world.",
+          "layout": "full",
+          "videoQuery": "Greta Gerwig director interview Narnia",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Greta Gerwig",
+              "role": "American actress and filmmaker (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Greta_Gerwig_at_Barbie_Movie_Reception_%28headshot%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Greta Gerwig directing on a large scale film set, transitioning into Narnia landscape shots.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite-preview",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_240379e91e",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Ohio Democrat Sherrod Brown is being sworn into office, cutting GOP's Senate majority in final days",
+      "hookHeadline": "SHERROD BROWN SWORN IN, SHRINKING GOP SENATE MAJORITY",
+      "viralTitle": "Sherrod Brown Sworn In: GOP Senate Majority Shrinks #shorts",
+      "summary": "Ohio Democrat Sherrod Brown has been sworn into the Senate, narrowing the Republican majority during the chamber's final days.",
+      "sourceName": "AP News",
+      "sourceUrl": "https://apnews.com/article/sherrod-brown-senate-ohio-democrat-swearing-cee68a4b5540231a0a638b25836010cf",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 07:40:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-15T16:23:07.157Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiHLNEbn3MuKD_m58ifR_5ZSX2pjZBwX9n3QVKqgF9vvSrUK_uNzOGX2FFar8",
+      "subjects": [],
+      "hashtags": [
+        "#SherrodBrown",
+        "#Senate",
+        "#USPolitics",
+        "#OhioPolitics",
+        "#GOP",
+        "#CapitolHill",
+        "#BreakingNews",
+        "#WashingtonDC",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "OhioDemocrat",
+        "SherrodBrown",
+        "Senate",
+        "fyp",
+        "USPolitics",
+        "OhioPolitics",
+        "GOP",
+        "CapitolHill",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Ohio Democrat Sherrod Brown is being sworn into office, cutting GOP's Senate majority in final days\nOhio Democrat Sherrod Brown has been sworn into the Senate, narrowing the Republican majority during the chamber's final days.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#SherrodBrown #Senate #USPolitics #OhioPolitics #GOP #CapitolHill #BreakingNews #WashingtonDC #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Sherrod Brown Senate swearing in ceremony",
+        "US Capitol Senate floor session",
+        "US Capitol building exterior footage",
+        "Senate chamber floor proceedings",
+        "Sherrod Brown political career highlights",
+        "Ohio Democrat Sherrod Brown being news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Ohio Democrat Sherrod Brown is officially sworn into the Senate, effective immediately in Washington.",
+          "layout": "full",
+          "videoQuery": "Sherrod Brown Senate swearing in ceremony",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Footage of Sherrod Brown taking the oath of office inside the Senate chamber.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This final maneuver officially cuts the current Republican Senate majority during the chamber's remaining days.",
+          "layout": "full",
+          "videoQuery": "US Capitol Senate floor session",
+          "speakerName": "N/A",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Wide shot of the US Senate floor with Senators working at their desks.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4c49e5a3da",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "ESO Director's 2026 End-of-Year Letter",
+      "hookHeadline": "ESO DIRECTOR REVEALS 2026 ROADMAP PLANS",
+      "viralTitle": "ESO Director Drops Major 2026 Updates! #shorts",
+      "summary": "The Elder Scrolls Online Director has published an official end-of-year letter outlining the game's strategic direction for 2026.",
+      "sourceName": "elderscrollsonline.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HWEVZdFlwTzgteWV4M2lTTzNCMUxsbmtlaTZ6Z1JDaC1tRUZPZzZVNWd1WnhwdlpXMThPbldzby1YYy1kdlF6UlVLQ3g1SnlXVzNTX1Iwbi11cnh3a2daSHpuZ24tVnc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 15 Dec 2026 15:09:36 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-15T16:24:25.274Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "ESO Director",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "End-of-Year Letter",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg/1280px-Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ESO",
+        "#ElderScrollsOnline",
+        "#GamingNews",
+        "#Bethesda",
+        "#MMORPG",
+        "#ESOFam",
+        "#GamingUpdate",
+        "#TechNews",
+        "#2026Gaming",
+        "#ZeniMax",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "ESO Director",
+        "End-of-Year Letter",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "ESODirector",
+        "EndOfYear",
+        "Director",
+        "YearLetter",
+        "ESO",
+        "ElderScrollsOnline"
+      ],
+      "youtubeDescription": "ESO Director's 2026 End-of-Year Letter\nThe Elder Scrolls Online Director has published an official end-of-year letter outlining the game's strategic direction for 2026.\nReported via elderscrollsonline.com.\nFollow @qabid1 for fast daily world news.\n#ESO #ElderScrollsOnline #GamingNews #Bethesda #MMORPG #ESOFam #GamingUpdate #TechNews #2026Gaming #ZeniMax #shorts #viral",
+      "videoQueries": [
+        "ESO Director end of year letter announcement",
+        "End-of-Year Letter ESO studio footage",
+        "Elder Scrolls Online website homepage",
+        "Elder Scrolls Online 2026 gameplay reveal",
+        "ZeniMax Online Studios developer update",
+        "Elder Scrolls Online game footage"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The Elder Scrolls Online Director has officially released a detailed end-of-year letter outlining the 2026 roadmap.",
+          "layout": "full",
+          "videoQuery": "ESO Director end of year letter announcement",
+          "speakerName": "ESO Director",
+          "speakerRole": "Game Director",
+          "subjects": [
+            {
+              "name": "ESO Director",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of the official ESO end-of-year letter document displayed on a clean digital interface.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The letter highlights core strategic initiatives and upcoming content goals planned for the entire 2026 calendar year.",
+          "layout": "full",
+          "videoQuery": "End-of-Year Letter ESO studio footage",
+          "speakerName": "ESO Director",
+          "speakerRole": "Game Director",
+          "subjects": [
+            {
+              "name": "End-of-Year Letter",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg/1280px-Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-quality cinematic shots of Elder Scrolls Online environment gameplay.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Players can access the full communication now via the official Elder Scrolls Online website to review updates.",
+          "layout": "full",
+          "videoQuery": "Elder Scrolls Online website homepage",
+          "speakerName": "ESO Director",
+          "speakerRole": "Game Director",
+          "subjects": [
+            {
+              "name": "ESO Director",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Screen recording of the official ESO website showing the letter header.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite-preview",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_43e40e6951",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Fat Joe’s sneaker of the year is not what we expected 👀",
+      "hookHeadline": "FAT JOE NAMES UNEXPECTED SNEAKER OF THE YEAR",
+      "viralTitle": "Fat Joe reveals his actual 2024 Sneaker of the Year #shorts",
+      "summary": "Rapper Fat Joe has officially revealed his pick for the top sneaker of the year, surprising many in the footwear community.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=X7sd4S29HhM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=X7sd4S29HhM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-15T15:55:13+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-15T16:25:20.593Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/X7sd4S29HhM/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Fat Joe",
+          "canonicalTitle": "Fat Joe",
+          "role": "American rapper (born 1970)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#fatjoe",
+        "#sneakerhead",
+        "#complex",
+        "#sneakergame",
+        "#kicks",
+        "#streetwear",
+        "#jdsports",
+        "#hiphopculture",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Fat Joe",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "FatJoe",
+        "fyp",
+        "news",
+        "fatjoe",
+        "sneakerhead",
+        "complex",
+        "sneakergame"
+      ],
+      "youtubeDescription": "Fat Joe’s sneaker of the year is not what we expected 👀\nRapper Fat Joe has officially revealed his pick for the top sneaker of the year, surprising many in the footwear community.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#fatjoe #sneakerhead #complex #sneakergame #kicks #streetwear #jdsports #hiphopculture #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Fat Joe Sneaker Shopping interview",
+        "Fat Joe Complex interview highlights",
+        "Fat Joe 2024 sneaker picks",
+        "Fat Joe interview speech news",
+        "Fat Joe sneaker the year news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Fat Joe just dropped his official pick for Sneaker of the Year and it’s throwing everyone off.",
+          "layout": "full",
+          "videoQuery": "Fat Joe Sneaker Shopping interview",
+          "speakerName": "Fat Joe",
+          "speakerRole": "American Rapper",
+          "subjects": [
+            {
+              "name": "Fat Joe",
+              "role": "American rapper (born 1970)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Fat Joe talking passionately while gesturing with his hands.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The legendary rapper gave his take during a recent sit-down, choosing a silhouette that nobody saw coming.",
+          "layout": "full",
+          "videoQuery": "Fat Joe Complex interview highlights",
+          "speakerName": "Fat Joe",
+          "speakerRole": "American Rapper",
+          "subjects": [
+            {
+              "name": "Fat Joe",
+              "role": "American rapper (born 1970)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fat Joe sitting in a studio chair looking directly into the camera.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "You can catch the full breakdown of his top rotation right now over on the Complex YouTube channel.",
+          "layout": "full",
+          "videoQuery": "Fat Joe 2024 sneaker picks",
+          "speakerName": "Fat Joe",
+          "speakerRole": "American Rapper",
+          "subjects": [
+            {
+              "name": "Fat Joe",
+              "role": "American rapper (born 1970)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Quick cut montage of various high-end sneakers on a rotating display stand.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
     },
     {
       "id": "wn_e619bc5311",
@@ -1503,6 +2056,16 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_9fd376dbd0",
+      "headline": "'Avengers: Doomsday' stars celebrate world premiere at Intuit Dome in Inglewood",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/mI4ALNViOJg",
+      "usedSourceVideoIds": [],
+      "finishedAt": "2026-12-15T16:20:42.598Z"
+    },
     {
       "id": "wn_b3d654d819",
       "headline": "“God Did Not Call Anybody, They Are All In Business” - JJ Exclusive Takes Swipe At Pastor Bolaji",
