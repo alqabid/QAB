@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
-  "action": "publish-proposal",
+  "state": "healed_retrying",
+  "action": "publish-wisdom",
   "proposalId": "prop_mxmfzo2z_f2db",
-  "runNumber": 257,
-  "runId": 49599149491,
-  "attempt": 2,
+  "runNumber": 260,
+  "runId": 49602531096,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "credentials",
-  "errorSummary": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
-  "diagnosis": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
-  "fixSummary": "",
-  "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
+  "category": "ytdlp_cookie_recovery",
+  "errorSummary": "[WISDOM] Failed: Error: yt-dlp exited with code 1: ERROR: [youtube] lW508pBeih8: Video unavailable. This content isn’t available.",
+  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:13:50.762Z"
+  "updatedAt": "2026-12-15T17:29:13.002Z"
 }
