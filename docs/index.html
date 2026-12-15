@@ -40,8 +40,8 @@
 
           <nav class="nav-links" aria-label="Primary">
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
-            <button type="button" class="nav-btn" data-nav="create">Create</button>
-            <button type="button" class="nav-btn" data-nav="documentary">Documentary</button>
+            <button type="button" class="nav-btn" data-nav="documentary">YouTube Videos</button>
+            <button type="button" class="nav-btn" data-nav="create">Shorts Studio</button>
             <button type="button" class="nav-btn" data-nav="news">
               News &amp; X
               <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
@@ -154,7 +154,10 @@
 
             <div class="hero-cta-stack">
               <div class="hero-cta-row">
-                <button type="button" class="pill-btn pill-dark" data-nav="create">
+                <button type="button" class="pill-btn pill-dark" data-nav="documentary">
+                  YouTube Videos (16:9) 🎬
+                </button>
+                <button type="button" class="pill-btn pill-outline" data-nav="create">
                   Create Live Short
                 </button>
                 <button type="button" class="pill-btn pill-cartoon" data-nav="cartoon">
@@ -162,9 +165,6 @@
                 </button>
                 <button type="button" class="pill-btn pill-outline" data-nav="storyboard">
                   Script &amp; Storyboard
-                </button>
-                <button type="button" class="pill-btn pill-outline" data-nav="documentary">
-                  Documentary Studio 🎬
                 </button>
                 <button type="button" class="pill-btn pill-outline" data-nav="news">
                   World News Desk ★
@@ -236,11 +236,11 @@
 
         <!-- PAGE 2: CREATE (LIVE SHORTS) -->
         <section id="page-create" class="page">
-          <div class="workspace-subnav" aria-label="Create modes">
+          <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill active" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
           </div>
           <div class="page-head">
             <div>
@@ -404,11 +404,11 @@
 
         <!-- PAGE 2B: 2D CARTOON STUDIO -->
         <section id="page-cartoon" class="page">
-          <div class="workspace-subnav" aria-label="Create modes">
+          <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill active" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
           </div>
           <div class="page-head">
             <div>
@@ -531,11 +531,11 @@
 
         <!-- PAGE 2C: AI SCRIPT & STORYBOARD CHAT -->
         <section id="page-storyboard" class="page">
-          <div class="workspace-subnav" aria-label="Create modes">
+          <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
             <button type="button" class="subnav-pill active" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">Documentary (16:9)</button>
+            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
           </div>
           <div class="page-head">
             <div>
@@ -656,28 +656,34 @@
           </div>
         </section>
 
-        <!-- PAGE 2E: FULL-LENGTH 16:9 DOCUMENTARY STUDIO -->
+        <!-- PAGE 2E: YOUTUBE VIDEOS STUDIO (16:9 FULL-LENGTH: AI DOCUMENTARY / ESSAYS + SCRIPT-TO-VIDEO) -->
         <section id="page-documentary" class="page">
-          <div class="workspace-subnav" aria-label="Create modes">
-            <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
-            <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
-            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill active" data-nav="documentary">Documentary (16:9)</button>
+          <div class="workspace-subnav" aria-label="YouTube 16:9 modes">
+            <button type="button" class="subnav-pill active" data-nav="documentary">YouTube Videos (16:9)</button>
+            <button type="button" class="subnav-pill" data-nav="create">Shorts Studio (9:16) →</button>
           </div>
 
           <div class="page-head">
             <div>
-              <h2 class="page-title">Documentary Studio (16:9 Full Video)</h2>
+              <h2 class="page-title">YouTube Videos Studio (16:9 Full-Length)</h2>
               <p class="page-desc">
-                Enter any popular person or topic — AI researches verified facts, legit official socials, real archival clips, bibliography citations, and a GTA/SunnyV2 painted-cartoon thumbnail for a clean cinematic YouTube documentary (up to 8 min).
+                Create full 16:9 YouTube documentaries, video essays, explainers, or paste your own script: AI runs deep research across Google, X, Instagram, TikTok &amp; YouTube to compile real clips and cinema editing.
               </p>
+            </div>
+            <div class="yt-mode-tabs" role="tablist" aria-label="Creation Mode">
+              <button id="ytModeAiBtn" type="button" class="yt-mode-btn active" role="tab" aria-selected="true">
+                🎬 AI Documentary &amp; Video Essays
+              </button>
+              <button id="ytModeScriptBtn" type="button" class="yt-mode-btn" role="tab" aria-selected="false">
+                📝 Script to Video (Paste Script)
+              </button>
             </div>
           </div>
 
-          <div class="doc-setup-card">
+          <div id="ytAiSetupPanel" class="doc-setup-card">
             <div class="doc-form-row">
               <div class="field-wrap" style="flex: 2; min-width: 240px;">
-                <label for="docTopicInput">Documentary Title or Subject</label>
+                <label for="docTopicInput">Video Title or Subject</label>
                 <input
                   id="docTopicInput"
                   type="text"
@@ -686,7 +692,17 @@
                   autocomplete="off"
                 />
               </div>
-              <div class="field-wrap" style="min-width: 190px;">
+              <div class="field-wrap" style="min-width: 170px;">
+                <label for="docFormatSelect">YouTube Video Format</label>
+                <select id="docFormatSelect" class="field-input">
+                  <option value="documentary" selected>Documentary</option>
+                  <option value="video-essay">Video Essay</option>
+                  <option value="explainer">Deep Explainer</option>
+                  <option value="breakdown">Story / Drama Breakdown</option>
+                  <option value="biography">Biography Profile</option>
+                </select>
+              </div>
+              <div class="field-wrap" style="min-width: 185px;">
                 <label>Subject Type</label>
                 <div class="streamer-chips" id="docTypeChips">
                   <button type="button" class="streamer-chip selected" data-doctype="auto">Auto</button>
@@ -694,7 +710,7 @@
                   <button type="button" class="streamer-chip" data-doctype="topic">Topic</button>
                 </div>
               </div>
-              <div class="field-wrap" style="min-width: 210px;">
+              <div class="field-wrap" style="min-width: 205px;">
                 <label>Max Runtime (16:9)</label>
                 <div class="streamer-chips" id="docDurationChips">
                   <button type="button" class="streamer-chip" data-docdur="3">3 min</button>
@@ -737,10 +753,10 @@
 
             <div class="doc-actions-bar">
               <button id="docResearchBtn" type="button" class="pill-btn pill-dark">
-                🔍 Search &amp; Draft Documentary
+                🔍 Deep Research &amp; Draft Video
               </button>
               <button id="docBrowseSearchBtn" type="button" class="pill-btn pill-outline">
-                🌐 Browse Web Findings
+                🌐 Browse Web &amp; Social Findings
               </button>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer">
                 <input id="docAutoPickChk" type="checkbox" checked />
@@ -750,12 +766,85 @@
             </div>
           </div>
 
+          <div id="ytScriptSetupPanel" class="doc-setup-card hidden">
+            <div class="doc-form-row">
+              <div class="field-wrap" style="flex: 2; min-width: 260px;">
+                <label for="scriptTitleInput">YouTube Video Title</label>
+                <input
+                  id="scriptTitleInput"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Why Everyone Is Switching From Big Tech Clouds"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field-wrap" style="flex: 1; min-width: 170px;">
+                <label for="scriptFormatSelect">Video Format</label>
+                <select id="scriptFormatSelect" class="field-input">
+                  <option value="video-essay" selected>Video Essay</option>
+                  <option value="documentary">Documentary</option>
+                  <option value="explainer">Deep Explainer</option>
+                  <option value="breakdown">Breakdown</option>
+                  <option value="biography">Profile</option>
+                </select>
+              </div>
+              <div class="field-wrap" style="flex: 1; min-width: 180px;">
+                <label for="scriptToneSelect">Visual Tone</label>
+                <select id="scriptToneSelect" class="field-input">
+                  <option value="investigative" selected>Dark Investigative</option>
+                  <option value="prestige">Cinematic Prestige</option>
+                  <option value="rise-and-fall">Rise &amp; Fall</option>
+                  <option value="tech-empire">Tech &amp; Empire</option>
+                </select>
+              </div>
+              <div class="field-wrap" style="flex: 1; min-width: 180px;">
+                <label for="scriptThumbMoodSelect">Thumbnail Style</label>
+                <select id="scriptThumbMoodSelect" class="field-input">
+                  <option value="empire-noir" selected>Cinema Minimal ★</option>
+                  <option value="spotlight-stage">Film Poster</option>
+                  <option value="scandal-files">Editorial Contrast</option>
+                  <option value="mugshot-drama">Portrait Feature</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-wrap" style="margin-top: 12px;">
+              <div class="script-meta-bar">
+                <label for="scriptBodyInput">Paste Your Full Script (keeps your exact wording; use # Headings or Chapter lines to split chapters)</label>
+                <span id="scriptWordMeta" class="mono doc-mini-badge">0 words · ~0.0 min</span>
+              </div>
+              <textarea
+                id="scriptBodyInput"
+                class="field-input script-textarea"
+                rows="8"
+                placeholder="# Intro&#10;Paste your narration script here... AI keeps your wording 100% intact, splits it into visual chapters, and searches X, Instagram, TikTok, YouTube &amp; Google for matching clips and sources."
+              ></textarea>
+            </div>
+
+            <div class="field-wrap" style="margin-top: 10px;">
+              <label for="scriptMediaUrlsInput">Optional Specific Clips or Social Links (one X, Instagram Reel, TikTok, or YouTube URL per line)</label>
+              <textarea
+                id="scriptMediaUrlsInput"
+                class="field-input"
+                rows="2"
+                placeholder="https://x.com/user/status/...&#10;https://www.instagram.com/reel/...&#10;https://www.tiktok.com/@user/video/..."
+              ></textarea>
+            </div>
+
+            <div class="doc-actions-bar">
+              <button id="scriptBuildBtn" type="button" class="pill-btn pill-dark">
+                🔍 Research Script &amp; Compile Video Plan
+              </button>
+              <span id="scriptStatusMsg" class="doc-status-msg"></span>
+            </div>
+          </div>
+
           <div id="docDossierWrap" class="doc-dossier-wrap hidden">
             <div class="doc-dossier-grid">
               <div class="doc-col">
                 <div class="doc-panel">
                   <div class="doc-panel-head">
-                    <h3>Documentary Packaging</h3>
+                    <h3>Video Packaging</h3>
                     <span id="docProviderBadge" class="mono doc-mini-badge">Qwen 4 Verified</span>
                   </div>
                   <div class="field-wrap">
@@ -774,6 +863,14 @@
                     <span class="doc-verified-pill">Wikidata Checked</span>
                   </div>
                   <div id="docSocialsList" class="doc-socials-row"></div>
+                </div>
+
+                <div id="docSocialFindingsPanel" class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Social &amp; Video Findings (X · IG · TikTok · YouTube)</h3>
+                    <span id="docSocialFindingsCount" class="doc-mini-badge">0 hits</span>
+                  </div>
+                  <div id="docSocialFindingsList" class="social-findings-grid"></div>
                 </div>
 
                 <div class="doc-panel">
@@ -875,8 +972,8 @@
 
           <div class="panel-box" style="margin-top: 22px;">
             <div class="panel-head">
-              <h3>Saved &amp; Published Documentaries</h3>
-              <span class="mono" style="font-size: 12px; color: var(--muted)">16:9 Full-Length Archive</span>
+              <h3>Saved &amp; Published YouTube Videos</h3>
+              <span class="mono" style="font-size: 12px; color: var(--muted)">16:9 Long-Form Archive</span>
             </div>
             <div id="docSavedList" class="row-stack"></div>
           </div>
@@ -1074,21 +1171,21 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
         <span>Home</span>
       </button>
+      <button type="button" class="nav-btn" data-nav="documentary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><polygon points="10 8 15 11 10 14 10 8"></polygon></svg>
+        <span>Videos</span>
+      </button>
       <button type="button" class="nav-btn" data-nav="create">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        <span>Create</span>
+        <span>Shorts</span>
       </button>
       <button type="button" class="nav-btn" data-nav="news">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"></path></svg>
-        <span>News &amp; X</span>
+        <span>News</span>
       </button>
       <button type="button" class="nav-btn" data-nav="approvals">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         <span>Queue</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="published">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        <span>Analytics</span>
       </button>
     </nav>
 

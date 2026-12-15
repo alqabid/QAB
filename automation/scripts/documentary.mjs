@@ -44,6 +44,8 @@ import {
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
 import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
+import { classifySocialUrl, searchSocialFindings } from "./lib/social-researcher.mjs";
+import { fetchFreeXPost } from "./lib/x-media.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
@@ -705,20 +707,115 @@ export function resolveCandidateVideoUrl(cand) {
   return id ? `https://www.youtube.com/watch?v=${id}` : "";
 }
 
-async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, publicStageDir, projectId) {
+/**
+ * Returns a portrait-safe blurred pillarbox 16:9 filtergraph when width/height < 1.25
+ * (ideal for vertical TikTok, Instagram Reels, or X clips), or standard crop-to-fill 1080p filter.
+ */
+export function buildAspectSafeNormalizeFilter(width = 0, height = 0) {
+  const w = Number(width) || 0;
+  const h = Number(height) || 0;
+  if (w > 0 && h > 0 && w / h < 1.25) {
+    return {
+      isComplex: true,
+      filter:
+        "split[bg][fg];[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=28,eq=brightness=-0.16:saturation=0.85[bg2];[fg]scale=-2:1020:force_original_aspect_ratio=decrease[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,fps=30",
+    };
+  }
+  return {
+    isComplex: false,
+    filter: "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+  };
+}
+
+async function normalizeClipTo1080p(rawOut, normOut, { startOffset = 0, durationSec = 16, width = 0, height = 0 } = {}) {
+  const spec = buildAspectSafeNormalizeFilter(width, height);
+  const args = ["-y"];
+  if (Number(startOffset) > 0) {
+    args.push("-ss", String(startOffset));
+  }
+  args.push("-i", rawOut, "-t", String(durationSec));
+  args.push(spec.isComplex ? "-filter_complex" : "-vf", spec.filter);
+  args.push("-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-an", normOut);
+  await runCommand(ffmpegPath, args);
+}
+
+async function harvestRealVideoClips(
+  topic,
+  canonicalTitle,
+  queries,
+  workDir,
+  publicStageDir,
+  projectId,
+  { socialVideoUrls = [], customMediaUrls = [], maxClips = 14 } = {}
+) {
   const clipFiles = [];
   const tempRawDir = path.join(workDir, "raw-clips");
   fs.mkdirSync(tempRawDir, { recursive: true });
 
+  // 0. Prioritize explicit user-pasted & deep-researched X/Instagram/TikTok/YouTube social videos
+  const priorityInputs = [];
+  const seenPriority = new Set();
+  for (const item of [...(customMediaUrls || []), ...(socialVideoUrls || [])]) {
+    const rawUrl = String(typeof item === "string" ? item : item?.url || "").trim();
+    if (!/^https?:\/\//i.test(rawUrl) || seenPriority.has(rawUrl.toLowerCase())) continue;
+    seenPriority.add(rawUrl.toLowerCase());
+    const cls = classifySocialUrl(rawUrl);
+    priorityInputs.push({
+      url: rawUrl,
+      platform: item?.platform || cls.platform,
+      credit: item?.credit || cls.creditLabel,
+      title: item?.title || `${canonicalTitle || topic} ${cls.platform}`,
+    });
+  }
+
+  for (let si = 0; si < priorityInputs.length && clipFiles.length < Math.min(6, maxClips); si++) {
+    const src = priorityInputs[si];
+    const rawOut = path.join(tempRawDir, `social-${si}.mp4`);
+    const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
+    try {
+      let fetchTarget = src.url;
+      let creditLabel = src.credit || "";
+      if (src.platform === "x" && !/twimg\.com|\.mp4/i.test(fetchTarget)) {
+        const xPost = await fetchFreeXPost(fetchTarget, { timeoutMs: 5000 }).catch(() => null);
+        if (xPost?.videoUrl) fetchTarget = xPost.videoUrl;
+        if (xPost?.authorHandle) creditLabel = `X · ${xPost.authorHandle}`;
+      }
+      await downloadNewsVideoClip(fetchTarget, rawOut, { startSec: 0, endSec: 22 });
+      if (!fs.existsSync(rawOut)) continue;
+      const probe = await probeMedia(rawOut).catch(() => null);
+      if (!probe || (probe.durationSec || 0) < 1.2) continue;
+
+      const startOffset = detectBestSceneStartSec(rawOut, probe.durationSec || 16);
+      await normalizeClipTo1080p(rawOut, normOut, {
+        startOffset,
+        durationSec: 16,
+        width: probe.width || 0,
+        height: probe.height || 0,
+      });
+      if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
+        const normProbe = await probeMedia(normOut).catch(() => null);
+        clipFiles.push({
+          relPath: `doc-assets/${projectId}/clip-${clipFiles.length + 1}.mp4`,
+          query: `${canonicalTitle || topic} ${src.platform}`,
+          title: src.title,
+          credit: creditLabel || "Social Clip",
+          durationFrames: Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS)),
+        });
+      }
+    } catch (socErr) {
+      console.warn(`[DOC:SOCIAL] Clip skipped (${src.platform}):`, String(socErr?.message || socErr).slice(0, 80));
+    }
+  }
+
   const uniqueQueries = Array.from(new Set(queries.filter(Boolean))).slice(0, 8);
-  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < 12; qi++) {
+  for (let qi = 0; qi < uniqueQueries.length && clipFiles.length < maxClips; qi++) {
     const q = uniqueQueries[qi];
     try {
       const ytRows = await searchYouTubePersonAppearances(q, { limit: 4 });
       const dmRows = ytRows.length === 0 ? await searchDailymotionPersonAppearances(q, { limit: 4 }) : [];
       const candidates = [...ytRows, ...dmRows].slice(0, 4);
 
-      for (let ci = 0; ci < candidates.length && clipFiles.length < 12; ci++) {
+      for (let ci = 0; ci < candidates.length && clipFiles.length < maxClips; ci++) {
         const cand = candidates[ci];
         const videoUrl = resolveCandidateVideoUrl(cand);
         if (!videoUrl) continue;
@@ -749,27 +846,12 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
               ? vis.bestStartSec
               : detectBestSceneStartSec(rawOut, probe.durationSec || 18);
 
-          await runCommand(ffmpegPath, [
-            "-y",
-            "-ss",
-            String(startOffset),
-            "-i",
-            rawOut,
-            "-t",
-            "16",
-            "-vf",
-            "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "21",
-            "-pix_fmt",
-            "yuv420p",
-            "-an",
-            normOut,
-          ]);
+          await normalizeClipTo1080p(rawOut, normOut, {
+            startOffset,
+            durationSec: 16,
+            width: probe.width || 0,
+            height: probe.height || 0,
+          });
           if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
             const normProbe = await probeMedia(normOut).catch(() => null);
             const durFrames = Math.max(90, Math.floor(((normProbe?.durationSec || 12) - 0.3) * FPS));
@@ -788,9 +870,9 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
       }
 
       // 3rd source: Wikimedia Commons real archival videos (zero API key, zero bot wall)
-      if (clipFiles.length < 12 && qi < 4) {
+      if (clipFiles.length < maxClips && qi < 4) {
         const wikiVids = await searchWikimediaVideos(q, 3);
-        for (let wi = 0; wi < wikiVids.length && clipFiles.length < 12; wi++) {
+        for (let wi = 0; wi < wikiVids.length && clipFiles.length < maxClips; wi++) {
           const wv = wikiVids[wi];
           const rawWiki = path.join(tempRawDir, `wiki-${qi}-${wi}.webm`);
           const normOut = path.join(publicStageDir, `clip-${clipFiles.length + 1}.mp4`);
@@ -803,25 +885,13 @@ async function harvestRealVideoClips(topic, canonicalTitle, queries, workDir, pu
             const buf = Buffer.from(await res.arrayBuffer());
             if (buf.length < 25_000) continue;
             fs.writeFileSync(rawWiki, buf);
-            await runCommand(ffmpegPath, [
-              "-y",
-              "-i",
-              rawWiki,
-              "-t",
-              "14",
-              "-vf",
-              "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
-              "-c:v",
-              "libx264",
-              "-preset",
-              "veryfast",
-              "-crf",
-              "21",
-              "-pix_fmt",
-              "yuv420p",
-              "-an",
-              normOut,
-            ]);
+            const wikiProbe = await probeMedia(rawWiki).catch(() => null);
+            await normalizeClipTo1080p(rawWiki, normOut, {
+              startOffset: 0,
+              durationSec: 14,
+              width: wikiProbe?.width || 0,
+              height: wikiProbe?.height || 0,
+            });
             if (fs.existsSync(normOut) && fs.statSync(normOut).size > 20_000) {
               const normProbe = await probeMedia(normOut).catch(() => null);
               clipFiles.push({
@@ -972,22 +1042,30 @@ export async function produceDocumentary(opts = {}) {
           titlePlan: titlePlan || research.titleBreakdown || null,
         });
 
+  const isScriptToVideo = queuedDoc?.creationMode === "script-to-video";
+  const docMaxFrames = isScriptToVideo ? 720 * FPS : MAX_DOC_FRAMES;
+
   const doc = {
     projectId,
+    creationMode: queuedDoc?.creationMode || "ai-research",
+    videoFormat: queuedDoc?.videoFormat || "documentary",
     topic,
     canonicalTitle: research.canonicalTitle || topic,
     subjectType: research.subjectType || "topic",
     tone: queuedDoc?.tone || opts.tone || "investigative",
     thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
     accentColor: blueprint.accentColor || "#EF4444",
-    youtubeTitle: resolveDocumentaryTitle({
-      topic,
-      llmTitle: blueprint.youtubeTitle,
-      canonicalTitle: research.canonicalTitle,
-      subjectType: research.subjectType || "topic",
-      research,
-      tone: queuedDoc?.tone || opts.tone || "investigative",
-    }),
+    youtubeTitle:
+      isScriptToVideo && queuedDoc?.youtubeTitle
+        ? queuedDoc.youtubeTitle
+        : resolveDocumentaryTitle({
+            topic,
+            llmTitle: blueprint.youtubeTitle,
+            canonicalTitle: research.canonicalTitle,
+            subjectType: research.subjectType || "topic",
+            research,
+            tone: queuedDoc?.tone || opts.tone || "investigative",
+          }),
     logline: blueprint.logline || research.summary || "",
     thumbnail: blueprint.thumbnail || {},
     chapters: Array.isArray(blueprint.chapters) ? blueprint.chapters : [],
@@ -1082,13 +1160,28 @@ export async function produceDocumentary(opts = {}) {
     for (const b of flatBeats) {
       allQueries.push(...extractBeatVisualQueries(b, doc.canonicalTitle, research));
     }
+    let socialVideoUrls = Array.isArray(research.socialVideoUrls) ? research.socialVideoUrls : [];
+    if (socialVideoUrls.length === 0) {
+      const socFallback = await searchSocialFindings(topic, {
+        subjectName: doc.canonicalTitle,
+        verifiedSocials: research.verifiedSocials || [],
+        extraQueries: allQueries.slice(0, 2),
+        maxPerPlatform: 4,
+      }).catch(() => ({ socialVideoUrls: [] }));
+      socialVideoUrls = socFallback.socialVideoUrls || [];
+    }
     clipFiles = await harvestRealVideoClips(
       topic,
       doc.canonicalTitle,
       allQueries.length ? allQueries : [`${doc.canonicalTitle} documentary`, `${doc.canonicalTitle} interview`],
       workDir,
       publicStageDir,
-      projectId
+      projectId,
+      {
+        socialVideoUrls,
+        customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
+        maxClips: 14,
+      }
     );
 
     // Fetch landscape-preferred entity stills first so Wan2.2 can animate real documentary frames (I2V)
@@ -1258,8 +1351,8 @@ export async function produceDocumentary(opts = {}) {
       const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
       const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
 
-      if (cursorFrames + beatFrames + 300 > MAX_DOC_FRAMES) {
-        console.warn("[DOC] Reached 8-minute runtime ceiling (480s); closing chapters cleanly.");
+      if (cursorFrames + beatFrames + 300 > docMaxFrames) {
+        console.warn(`[DOC] Reached ${Math.round(docMaxFrames / FPS)}s runtime ceiling; closing chapters cleanly.`);
         break;
       }
 

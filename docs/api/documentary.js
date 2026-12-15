@@ -6,6 +6,13 @@ import {
   researchDocumentaryTopic,
   searchDocumentaryCandidates,
 } from "./_doc-researcher.js";
+import {
+  estimateScriptRuntimeMinutes,
+  extractScriptSearchQueries,
+  parseUserMediaUrls,
+  splitScriptIntoChaptersAndBeats,
+} from "./_script-planner.js";
+import { searchSocialFindings } from "./_social-researcher.js";
 
 function parseRobustLlmJson(text) {
   let cleaned = String(text || "")
@@ -560,6 +567,11 @@ export async function POST(request) {
     const subjectType = ["auto", "person", "topic"].includes(body.subjectType)
       ? body.subjectType
       : "auto";
+    const videoFormat = ["documentary", "video-essay", "explainer", "breakdown", "biography"].includes(
+      String(body.videoFormat || "").toLowerCase()
+    )
+      ? String(body.videoFormat).toLowerCase()
+      : "documentary";
     const actionMode = String(body.action || "research").toLowerCase();
     const selectedTitle = String(body.selectedTitle || "").trim();
     const selectedQid = String(body.selectedQid || "").trim();
@@ -568,6 +580,221 @@ export async function POST(request) {
     if (actionMode === "search") {
       const searchRes = await searchDocumentaryCandidates(topic);
       return jsonResponse({ ok: true, mode: "candidates", ...searchRes }, 200);
+    }
+
+    const tone = ["investigative", "prestige", "rise-and-fall", "tech-empire"].includes(body.tone)
+      ? body.tone
+      : "investigative";
+    const thumbMood = ["mugshot-drama", "spotlight-stage", "empire-noir", "scandal-files"].includes(
+      body.thumbMood
+    )
+      ? body.thumbMood
+      : "empire-noir";
+
+    if (actionMode === "script-to-video") {
+      const scriptText = String(body.scriptText || "").trim();
+      const runtime = estimateScriptRuntimeMinutes(scriptText);
+      if (runtime.wordCount < 20 || scriptText.length < 80) {
+        return jsonResponse(
+          { error: "Paste a longer script (at least 20 words) so AI can build chapters and research matching clips." },
+          400
+        );
+      }
+
+      const customMediaUrls = parseUserMediaUrls(body.customMediaUrls || "");
+      const baseChapters = splitScriptIntoChaptersAndBeats(scriptText, topic, { videoFormat });
+      const flatBaseBeats = baseChapters.flatMap((c) => c.beats || []);
+      const scriptQueries = extractScriptSearchQueries(topic, flatBaseBeats, 10);
+      const coreEntity = extractEntityQueryFromTitle(topic) || topic;
+
+      const [research, extraSocials] = await Promise.all([
+        researchDocumentaryTopic(topic, {
+          subjectType: "auto",
+          titlePlan: {
+            coreSubject: coreEntity,
+            centralQuestion: topic,
+            webQueries: scriptQueries.slice(0, 4),
+          },
+        }),
+        searchSocialFindings(topic, {
+          subjectName: coreEntity,
+          extraQueries: scriptQueries.slice(0, 3),
+          maxPerPlatform: 4,
+        }).catch(() => ({
+          socialPosts: [],
+          socialVideoUrls: [],
+          platformCounts: { x: 0, instagram: 0, tiktok: 0, youtube: 0 },
+          enginesQueried: [],
+        })),
+      ]);
+
+      // Merge deduplicated social posts & video URLs (user-pasted links + research social hits)
+      const mergedSocialMap = new Map();
+      for (const sp of [...(research.socialPosts || []), ...(extraSocials.socialPosts || [])]) {
+        if (sp?.url && !mergedSocialMap.has(sp.url.toLowerCase())) {
+          mergedSocialMap.set(sp.url.toLowerCase(), sp);
+        }
+      }
+      const mergedSocialPosts = Array.from(mergedSocialMap.values());
+
+      const vidSeen = new Set();
+      const mergedSocialVideos = [];
+      for (const u of customMediaUrls.filter((x) => x.isVideoCandidate)) {
+        const key = u.url.toLowerCase();
+        if (!vidSeen.has(key)) {
+          vidSeen.add(key);
+          mergedSocialVideos.push({ url: u.url, sourceUrl: u.url, platform: u.platform, credit: u.credit, title: topic });
+        }
+      }
+      for (const sv of [...(research.socialVideoUrls || []), ...(extraSocials.socialVideoUrls || [])]) {
+        const key = String(sv?.url || "").toLowerCase();
+        if (key && !vidSeen.has(key)) {
+          vidSeen.add(key);
+          mergedSocialVideos.push(sv);
+        }
+      }
+
+      // Fast free LLM enrichment for chapter titles, visual/social queries, layouts & stats ONLY (never edits user narration!)
+      const beatInputList = flatBaseBeats.slice(0, 18).map((b) => ({
+        id: b.id,
+        excerpt: b.narration.slice(0, 180),
+      }));
+      const enrichSys = `You are a master 16:9 YouTube video editor designing visual B-roll & social clip search queries for a user's exact script.
+STRICT RULES:
+1. NEVER change or return rewritten narration. Only plan visual queries, layouts, chapter titles, and thumbnail packaging.
+2. Focus visualQuery on specific searchable footage (person/event/product + clip/interview/footage).
+3. Vary "layout" across "cinema-broll", "narrative-flow", "impact-word", "quote-spotlight", "timeline-arc".
+4. Return STRICT JSON ONLY.`;
+      const enrichUsr = `VIDEO TITLE: ${topic}
+FORMAT: ${videoFormat}
+TONE: ${tone}
+SCRIPT EXCERPTS PER BEAT:
+${JSON.stringify(beatInputList)}
+
+Return JSON:
+{
+  "logline": "2-sentence YouTube video description",
+  "accentColor": "#EF4444",
+  "thumbnail": {
+    "displayWord": "1-2 lowercase words",
+    "scenePrompt": "16:9 35mm visual scene prompt, no text"
+  },
+  "beatsMeta": [
+    {
+      "id": "ch-1-b1",
+      "layout": "cinema-broll",
+      "onScreenTitle": "2-5 word title",
+      "visualQuery": "specific video search query for YouTube/TikTok/IG/X",
+      "aiVideoPrompt": "16:9 35mm cinema visual prompt",
+      "statValue": "optional bold number/year",
+      "statLabel": "optional stat label"
+    }
+  ]
+}`;
+      const llmRes = await callFastFreeLlmJson(enrichSys, enrichUsr, {
+        maxTokens: 2000,
+        timeoutMs: 12_000,
+        validate: (d) => Boolean(d && typeof d === "object" && (Array.isArray(d.beatsMeta) || d.logline)),
+      });
+
+      const metaById = new Map(
+        (Array.isArray(llmRes?.data?.beatsMeta) ? llmRes.data.beatsMeta : []).map((m) => [m.id, m])
+      );
+      const validLayouts = new Set([
+        "narrative-flow",
+        "cinema-broll",
+        "impact-word",
+        "black-breath",
+        "timeline-arc",
+        "quote-spotlight",
+        "music-moment",
+        "cinematic-video",
+      ]);
+
+      const enrichedChapters = baseChapters.map((ch) => ({
+        ...ch,
+        beats: (ch.beats || []).map((origBeat) => {
+          const m = metaById.get(origBeat.id) || {};
+          return {
+            ...origBeat,
+            layout: validLayouts.has(m.layout) ? m.layout : origBeat.layout,
+            onScreenTitle: String(m.onScreenTitle || origBeat.onScreenTitle || ch.title).trim().slice(0, 48),
+            visualQuery: String(m.visualQuery || origBeat.visualQuery).trim(),
+            aiVideoPrompt: String(m.aiVideoPrompt || origBeat.aiVideoPrompt).trim(),
+            statValue: String(m.statValue || origBeat.statValue || "").trim(),
+            statLabel: String(m.statLabel || origBeat.statLabel || "").trim(),
+            narration: origBeat.narration, // STRICTLY verbatim user narration
+          };
+        }),
+      }));
+
+      const docId = `doc_${Date.now().toString(36)}_${crypto.randomBytes(2).toString("hex")}`;
+      const durationMinutes = Math.max(3, Math.min(12, Math.ceil(runtime.estimatedMinutes)));
+      const thumb = llmRes?.data?.thumbnail || {};
+      const youtubeDescription = formatYouTubeDocumentaryDescription({
+        summary: llmRes?.data?.logline || research.summary || topic,
+        chapters: enrichedChapters,
+        socials: research.verifiedSocials || [],
+        bibliography: research.bibliography || [],
+        topic: research.canonicalTitle || topic,
+      });
+
+      const doc = {
+        id: docId,
+        creationMode: "script-to-video",
+        videoFormat,
+        topic,
+        canonicalTitle: research.canonicalTitle || coreEntity || topic,
+        subjectType: research.subjectType || "topic",
+        durationMinutes,
+        scriptWordCount: runtime.wordCount,
+        customMediaUrls,
+        tone,
+        thumbMood,
+        youtubeTitle: topic.slice(0, 100),
+        logline: String(llmRes?.data?.logline || research.summary || `Compiled ${videoFormat} video for ${topic}.`).slice(0, 320),
+        youtubeDescription,
+        accentColor: llmRes?.data?.accentColor || "#EF4444",
+        llmProvider: llmRes?.provider || "script-planner",
+        status: "DRAFT",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        thumbnail: {
+          displayWord: String(thumb.displayWord || (coreEntity.split(" ")[0] || "STORY"))
+            .toUpperCase()
+            .slice(0, 14),
+          topicLabel: `${videoFormat.replace(/-/g, " ").toUpperCase()}`,
+          documentaryTitle: topic.slice(0, 68),
+          plaqueTitle: String(coreEntity || topic).slice(0, 28),
+          plaqueSub: `${runtime.estimatedMinutes} MIN`,
+          mood: thumbMood,
+          portraitPrompt: "",
+          scenePrompt: String(thumb.scenePrompt || `16:9 35mm cinema still for ${topic}, clean composition, zero text`).slice(0, 500),
+        },
+        research: {
+          qid: research.qid || "",
+          description: research.description || "",
+          wikipediaUrl: research.wikipediaUrl || "",
+          wikidataUrl: research.wikidataUrl || "",
+          leadImageUrl: research.leadImageUrl || "",
+          bioFacts: research.bioFacts || {},
+          verifiedSocials: research.verifiedSocials || [],
+          socialPosts: mergedSocialPosts,
+          socialVideoUrls: mergedSocialVideos,
+          socialPlatformCounts: extraSocials.platformCounts || research.socialPlatformCounts || {},
+          bibliography: research.bibliography || [],
+          images: (research.images || []).slice(0, 8),
+          news: (research.news || []).slice(0, 6),
+          webResults: (research.webResults || []).slice(0, 10),
+          enginesQueried: [
+            ...new Set([...(research.enginesQueried || []), ...(extraSocials.enginesQueried || [])]),
+          ],
+          consensus: research.consensus || null,
+        },
+        chapters: enrichedChapters,
+      };
+
+      return jsonResponse({ ok: true, mode: "draft", doc }, 200);
     }
 
     if (!selectedTitle && !selectedQid && !forceAutoPick) {
@@ -579,14 +806,6 @@ export async function POST(request) {
 
     const durationNum = Number(body.durationMinutes);
     const durationMinutes = durationNum <= 3 ? 3 : durationNum >= 8 ? 8 : 5;
-    const tone = ["investigative", "prestige", "rise-and-fall", "tech-empire"].includes(body.tone)
-      ? body.tone
-      : "investigative";
-    const thumbMood = ["mugshot-drama", "spotlight-stage", "empire-noir", "scandal-files"].includes(
-      body.thumbMood
-    )
-      ? body.thumbMood
-      : "mugshot-drama";
     const customNotes = String(body.customNotes || "").trim().slice(0, 600);
 
     const titlePlan = await analyzeDocumentaryTitleApi(topic, {
@@ -610,8 +829,8 @@ export async function POST(request) {
     const lockedTitle = isExplicitDocumentaryTitleApi(topic) ? formatUserDocumentaryTitleApi(topic) : "";
     const focusTitle = lockedTitle || topic;
 
-    const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox documentary writer and filmmaker.
-Write a captivating, factual, human-feeling YouTube documentary blueprint.
+    const systemPrompt = `You are an elite Netflix / Founders, Inc. / Vox long-form YouTube filmmaker crafting a ${videoFormat.replace(/-/g, " ")}.
+Write a captivating, factual, human-feeling 16:9 YouTube video blueprint.
 STRICT RULES:
 1. EVERY chapter, logline, narration beat, visualQuery, and aiVideoPrompt MUST focus strictly on answering/exploring "${focusTitle}" (${titlePlan.centralQuestion}). Never drift into a generic biography or unrelated album/song.
 2. Rely ONLY on verified facts in the supplied research dossier. Synthesize verified facts corroborated across MULTIPLE independent reputable sources (Google Search/News, Bing News, DuckDuckGo, press archives, and Wikipedia) - do NOT treat Wikipedia as the only source or include uncorroborated single-blog rumors. Never invent fake quotes, numbers, or handles.
@@ -752,6 +971,8 @@ Return JSON with this exact schema:
 
     const doc = {
       id: docId,
+      creationMode: "ai-research",
+      videoFormat,
       topic,
       canonicalTitle: research.canonicalTitle,
       subjectType: research.subjectType,
@@ -790,6 +1011,9 @@ Return JSON with this exact schema:
         leadImageUrl: research.leadImageUrl,
         bioFacts: research.bioFacts,
         verifiedSocials: research.verifiedSocials,
+        socialPosts: research.socialPosts || [],
+        socialVideoUrls: research.socialVideoUrls || [],
+        socialPlatformCounts: research.socialPlatformCounts || { x: 0, instagram: 0, tiktok: 0, youtube: 0 },
         bibliography: research.bibliography,
         images: (research.images || []).slice(0, 8),
         news: (research.news || []).slice(0, 6),

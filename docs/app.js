@@ -120,6 +120,8 @@ const state = {
   processedClips: [],
   documentaries: [],
   activeDoc: null,
+  docCreationMode: "ai-research",
+  docVideoFormat: "documentary",
   docSubjectType: "auto",
   docDurationMinutes: 5,
   docIsResearching: false,
@@ -5181,6 +5183,37 @@ function renderDocumentaryDossier() {
     }
   }
 
+  const sfListEl = document.getElementById("docSocialFindingsList");
+  const sfCountEl = document.getElementById("docSocialFindingsCount");
+  const socialPosts = doc.research?.socialPosts || [];
+  if (sfCountEl) {
+    const cnt = doc.research?.socialPlatformCounts || {};
+    const vidCnt = (doc.research?.socialVideoUrls || []).length;
+    sfCountEl.textContent = `${socialPosts.length} posts · ${vidCnt} clips (X:${cnt.x || 0} IG:${cnt.instagram || 0} TT:${cnt.tiktok || 0} YT:${cnt.youtube || 0})`;
+  }
+  if (sfListEl) {
+    if (socialPosts.length === 0) {
+      sfListEl.innerHTML = `<span class="doc-social-meta">Social video search ran — real YouTube, TikTok, IG, or X clips will still be gathered at render time.</span>`;
+    } else {
+      sfListEl.innerHTML = socialPosts
+        .slice(0, 10)
+        .map((sp) => {
+          const plat = String(sp.platform || "web").toLowerCase();
+          return `
+          <a class="social-finding-card" href="${escapeHtml(sp.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="social-finding-top">
+              <span class="plat-badge plat-${escapeHtml(plat)}">${escapeHtml(sp.creditLabel || plat.toUpperCase())}</span>
+              ${sp.isVideoCandidate ? `<span class="doc-mini-badge">🎬 Video Clip</span>` : ""}
+            </div>
+            <div class="social-finding-title">${escapeHtml(sp.title || sp.url)}</div>
+            ${sp.snippet ? `<div class="social-finding-snip">${escapeHtml(sp.snippet)}</div>` : ""}
+          </a>
+        `;
+        })
+        .join("");
+    }
+  }
+
   const chListEl = document.getElementById("docChaptersList");
   if (chListEl) {
     chListEl.innerHTML = (doc.chapters || [])
@@ -5197,6 +5230,7 @@ function renderDocumentaryDossier() {
               <div class="doc-beat-item">
                 <span class="doc-beat-layout-pill">${escapeHtml(b.layout || "cinematic-video")} · ${escapeHtml(b.onScreenTitle || "")}</span>
                 <textarea class="field-input doc-beat-narration" data-cidx="${cIdx}" data-bidx="${bIdx}" rows="2" style="font-size:12.5px">${escapeHtml(b.narration || "")}</textarea>
+                <input type="text" class="field-input doc-beat-vquery" data-cidx="${cIdx}" data-bidx="${bIdx}" value="${escapeHtml(b.visualQuery || "")}" placeholder="Search footage query..." style="font-size:11.5px; padding:4px 8px; color:var(--muted)" />
               </div>
             `
             )
@@ -5218,6 +5252,15 @@ function renderDocumentaryDossier() {
         const bi = Number(ta.dataset.bidx);
         if (state.activeDoc?.chapters?.[ci]?.beats?.[bi]) {
           state.activeDoc.chapters[ci].beats[bi].narration = ta.value;
+        }
+      });
+    });
+    chListEl.querySelectorAll(".doc-beat-vquery").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const ci = Number(inp.dataset.cidx);
+        const bi = Number(inp.dataset.bidx);
+        if (state.activeDoc?.chapters?.[ci]?.beats?.[bi]) {
+          state.activeDoc.chapters[ci].beats[bi].visualQuery = inp.value;
         }
       });
     });
@@ -5257,9 +5300,19 @@ function syncActiveDocEditsFromDom() {
     document.getElementById("docThumbPlaqueInput")?.value?.trim() || d.thumbnail.plaqueTitle;
   d.thumbnail.portraitPrompt =
     document.getElementById("docThumbPromptInput")?.value?.trim() || d.thumbnail.portraitPrompt;
-  d.thumbMood = document.getElementById("docThumbMoodSelect")?.value || d.thumbMood || "empire-noir";
+  d.thumbMood =
+    d.creationMode === "script-to-video"
+      ? document.getElementById("scriptThumbMoodSelect")?.value || d.thumbMood || "empire-noir"
+      : document.getElementById("docThumbMoodSelect")?.value || d.thumbMood || "empire-noir";
   d.thumbnail.mood = d.thumbMood;
-  d.tone = document.getElementById("docToneSelect")?.value || d.tone;
+  d.tone =
+    d.creationMode === "script-to-video"
+      ? document.getElementById("scriptToneSelect")?.value || d.tone
+      : document.getElementById("docToneSelect")?.value || d.tone;
+  d.videoFormat =
+    d.creationMode === "script-to-video"
+      ? document.getElementById("scriptFormatSelect")?.value || d.videoFormat || "video-essay"
+      : document.getElementById("docFormatSelect")?.value || d.videoFormat || "documentary";
   d.updatedAt = new Date().toISOString();
   return d;
 }
@@ -5430,6 +5483,7 @@ async function handleResearchDocumentary(opts = {}) {
         selectedQid: selected?.qid || "",
         autoPick,
         subjectType: state.docSubjectType || "auto",
+        videoFormat: document.getElementById("docFormatSelect")?.value || "documentary",
         durationMinutes: state.docDurationMinutes || 5,
         tone: document.getElementById("docToneSelect")?.value || "investigative",
         thumbMood: document.getElementById("docThumbMoodSelect")?.value || "empire-noir",
@@ -5519,23 +5573,102 @@ async function handlePublishDocumentary() {
   }
 }
 
+function switchYouTubeVideoMode(mode) {
+  const isScript = mode === "script" || mode === "script-to-video";
+  state.docCreationMode = isScript ? "script-to-video" : "ai-research";
+  document.getElementById("ytModeAiBtn")?.classList.toggle("active", !isScript);
+  document.getElementById("ytModeScriptBtn")?.classList.toggle("active", isScript);
+  document.getElementById("ytAiSetupPanel")?.classList.toggle("hidden", isScript);
+  document.getElementById("ytScriptSetupPanel")?.classList.toggle("hidden", !isScript);
+}
+
+function updateScriptWordCounter() {
+  const txt = document.getElementById("scriptBodyInput")?.value || "";
+  const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  const mins = (words / 145).toFixed(1);
+  const metaEl = document.getElementById("scriptWordMeta");
+  if (metaEl) metaEl.textContent = `${words} words · ~${mins} min`;
+}
+
+async function handleBuildScriptToVideo() {
+  if (!requireAuth()) return;
+  const topic = document.getElementById("scriptTitleInput")?.value?.trim() || "";
+  const scriptText = document.getElementById("scriptBodyInput")?.value?.trim() || "";
+  const customMediaUrls = document.getElementById("scriptMediaUrlsInput")?.value?.trim() || "";
+  if (!topic) {
+    showToast("Enter a YouTube video title first.", "error");
+    return;
+  }
+  const wordCount = scriptText ? scriptText.split(/\s+/).length : 0;
+  if (wordCount < 20) {
+    showToast("Paste a longer script (at least 20 words) to compile video findings.", "error");
+    return;
+  }
+
+  const btn = document.getElementById("scriptBuildBtn");
+  const statusEl = document.getElementById("scriptStatusMsg");
+  if (btn) btn.disabled = true;
+  if (statusEl) {
+    statusEl.textContent = "Splitting script & deep-searching Google, X, Instagram, TikTok & YouTube for matching videos…";
+  }
+
+  try {
+    const res = await fetch("/api/documentary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        action: "script-to-video",
+        topic,
+        scriptText,
+        customMediaUrls,
+        videoFormat: document.getElementById("scriptFormatSelect")?.value || "video-essay",
+        tone: document.getElementById("scriptToneSelect")?.value || "investigative",
+        thumbMood: document.getElementById("scriptThumbMoodSelect")?.value || "empire-noir",
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok || !data?.doc) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    state.activeDoc = data.doc;
+    renderDocumentaryDossier();
+    const sPosts = (data.doc.research?.socialPosts || []).length;
+    const sVids = (data.doc.research?.socialVideoUrls || []).length;
+    const chLen = (data.doc.chapters || []).length;
+    if (statusEl) {
+      statusEl.textContent = `Compiled ${chLen} chapters · ${sPosts} social findings · ${sVids} video clips queued across X, IG, TikTok & YouTube.`;
+    }
+    showToast("Script compiled with deep social & video findings!", "success");
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `Compile failed: ${err.message}`;
+    showToast(`Compile failed: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function renderSavedDocumentaries() {
   const container = document.getElementById("docSavedList");
   if (!container) return;
   const list = Array.isArray(state.documentaries) ? state.documentaries : [];
   if (list.length === 0) {
-    container.innerHTML = `<div class="empty-msg">No saved documentaries yet. Enter any person or topic above to generate your first 16:9 documentary.</div>`;
+    container.innerHTML = `<div class="empty-msg">No saved YouTube videos yet. Enter a topic or paste a script above to build your first 16:9 video.</div>`;
     return;
   }
   container.innerHTML = list
     .slice(0, 12)
-    .map(
-      (d) => `
+    .map((d) => {
+      const modeTag =
+        d.creationMode === "script-to-video"
+          ? "SCRIPT-TO-VIDEO"
+          : String(d.videoFormat || "DOCUMENTARY").toUpperCase().replace(/-/g, " ");
+      return `
       <div class="history-row" style="align-items:center">
         <div>
           <strong>${escapeHtml(d.youtubeTitle || d.topic)}</strong>
           <div class="mono" style="font-size:11.5px; color:var(--muted)">
-            ${escapeHtml(d.status || "DRAFT")} · ${Number(d.durationMinutes || 5)}m 16:9 · ${escapeHtml(d.topic || "")}
+            ${escapeHtml(d.status || "DRAFT")} · ${escapeHtml(modeTag)} · ${Number(d.durationMinutes || 5)}m 16:9
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center">
@@ -5547,8 +5680,8 @@ function renderSavedDocumentaries() {
           }
         </div>
       </div>
-    `
-    )
+    `;
+    })
     .join("");
 
   container.querySelectorAll(".doc-load-btn").forEach((btn) => {
@@ -5582,6 +5715,10 @@ function bindDocumentaryEvents() {
     });
   });
 
+  document.getElementById("ytModeAiBtn")?.addEventListener("click", () => switchYouTubeVideoMode("ai"));
+  document.getElementById("ytModeScriptBtn")?.addEventListener("click", () => switchYouTubeVideoMode("script"));
+  document.getElementById("scriptBodyInput")?.addEventListener("input", updateScriptWordCounter);
+  document.getElementById("scriptBuildBtn")?.addEventListener("click", handleBuildScriptToVideo);
   document.getElementById("docResearchBtn")?.addEventListener("click", () => handleResearchDocumentary());
   document.getElementById("docBrowseSearchBtn")?.addEventListener("click", () => handleResearchDocumentary({ forcePopup: true }));
   document.getElementById("closeDocDisambigBtn")?.addEventListener("click", closeDocDisambigModal);

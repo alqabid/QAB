@@ -1,3 +1,5 @@
+import { searchSocialFindings } from "./_social-researcher.js";
+
 const WIKI_UA = "QABDocumentaryStudio/1.0 (https://github.com/alqabid/QAB)";
 
 function decodeHtmlEntities(str = "") {
@@ -1251,6 +1253,15 @@ export function buildBibliography(research = {}) {
       corroborationCount: Number(web.corroborationCount || 1),
     });
   }
+  for (const sp of (Array.isArray(research.socialPosts) ? research.socialPosts : []).slice(0, 5)) {
+    pushSource({
+      title: sp.title || sp.snippet || `${sp.creditLabel || sp.platform} post`,
+      publisher: sp.creditLabel || String(sp.platform || "Social").toUpperCase(),
+      url: sp.url,
+      type: "social",
+      legitimacyTier: "social-verified",
+    });
+  }
   return sources;
 }
 
@@ -1567,6 +1578,32 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     );
   }
 
+  const socialBundle = await searchSocialFindings(cleanTopic, {
+    subjectName: canonicalTitle,
+    verifiedSocials,
+    extraQueries: titlePlan?.webQueries?.slice(0, 2) || [],
+    maxPerPlatform: 4,
+  }).catch(() => ({
+    socialPosts: [],
+    socialVideoUrls: [],
+    platformCounts: { x: 0, instagram: 0, tiktok: 0, youtube: 0 },
+    enginesQueried: [],
+  }));
+
+  const socialTextBlock =
+    (socialBundle.socialPosts || []).length > 0
+      ? [
+          `=== VERIFIED SOCIAL MEDIA FINDINGS (X / INSTAGRAM / TIKTOK / YOUTUBE) ===`,
+          ...socialBundle.socialPosts.slice(0, 8).map(
+            (p) =>
+              `[${p.creditLabel || String(p.platform || "").toUpperCase()}] ${p.title}${
+                p.snippet ? ` - ${p.snippet}` : ""
+              }`
+          ),
+        ].join("\n")
+      : "";
+  const fullExtractWithSocials = [fullExtract, socialTextBlock].filter(Boolean).join("\n\n");
+
   const subjectType = requestedType === "auto" ? detectedType : requestedType;
   const images = [];
   const seenImg = new Set();
@@ -1596,16 +1633,25 @@ export async function researchDocumentaryTopic(topic, options = {}) {
     secondaryWikipediaTitle,
     secondaryWikipediaUrl,
     wikidataUrl: qid ? `https://www.wikidata.org/wiki/${qid}` : "",
-    summary: fullExtract.split("\n\n").slice(0, 2).join(" ").trim(),
-    extract: fullExtract,
+    summary: fullExtractWithSocials.split("\n\n").slice(0, 2).join(" ").trim(),
+    extract: fullExtractWithSocials,
     sections: sectionHeadings,
     bioFacts,
     verifiedSocials,
+    socialPosts: socialBundle.socialPosts || [],
+    socialVideoUrls: socialBundle.socialVideoUrls || [],
+    socialPlatformCounts: socialBundle.platformCounts || { x: 0, instagram: 0, tiktok: 0, youtube: 0 },
     images,
     leadImageUrl,
     news: newsArticles,
     webResults: mergedWebResults,
-    enginesQueried: [...new Set([...(webBundle.enginesQueried || []), ...(angleWebBundle?.enginesQueried || [])])],
+    enginesQueried: [
+      ...new Set([
+        ...(webBundle.enginesQueried || []),
+        ...(angleWebBundle?.enginesQueried || []),
+        ...(socialBundle.enginesQueried || []),
+      ]),
+    ],
     consensus: {
       verifiedSourceCount: combinedConsensus.verifiedSourceCount,
       tier1Count: combinedConsensus.tier1Count,

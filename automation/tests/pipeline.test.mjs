@@ -37,7 +37,30 @@ import {
 } from "../scripts/scout.mjs";
 import { redactSecrets, stripGitConflictMarkers } from "../scripts/lib/engine-status.mjs";
 import { collectSecretValuesFromEnv } from "../scripts/mask-secrets.mjs";
-import { resolveCandidateVideoUrl } from "../scripts/documentary.mjs";
+import {
+  classifySocialUrl,
+  buildSocialSearchQueries,
+} from "../scripts/lib/social-researcher.mjs";
+import {
+  classifySocialUrl as apiClassifySocialUrl,
+  buildSocialSearchQueries as apiBuildSocialSearchQueries,
+} from "../../docs/api/_social-researcher.js";
+import {
+  parseUserMediaUrls,
+  estimateScriptRuntimeMinutes,
+  splitScriptIntoChaptersAndBeats,
+  extractScriptSearchQueries,
+} from "../scripts/lib/script-planner.mjs";
+import {
+  parseUserMediaUrls as apiParseUserMediaUrls,
+  estimateScriptRuntimeMinutes as apiEstimateScriptRuntimeMinutes,
+  splitScriptIntoChaptersAndBeats as apiSplitScriptIntoChaptersAndBeats,
+  extractScriptSearchQueries as apiExtractScriptSearchQueries,
+} from "../../docs/api/_script-planner.js";
+import {
+  resolveCandidateVideoUrl,
+  buildAspectSafeNormalizeFilter,
+} from "../scripts/documentary.mjs";
 import {
   craftSmartDocumentaryPackaging,
   detectMusicianSubject,
@@ -1256,4 +1279,86 @@ test("Autopilot workflow scopes concurrency per video so parallel publishes neve
   const appSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
   assert.match(appSrc, /const matchKey = track\.proposalId \|\| track\.newsId \|\| track\.storyboardId/);
   assert.match(appSrc, /run\?\.status === "pending" \|\| run\?\.status === "waiting"/);
+});
+
+test("Deep social researcher classifies X/IG/TikTok/YouTube URLs identically across engine and Vercel API", () => {
+  const cases = [
+    ["https://www.tiktok.com/@creator/video/7401234567890", "tiktok", "@creator", true],
+    ["https://www.instagram.com/reel/CxYZ12345/", "instagram", "", true],
+    ["https://x.com/elonmusk/status/1899999999999999999", "x", "@elonmusk", true],
+    ["https://youtu.be/dQw4w9WgXcQ", "youtube", "", true],
+  ];
+  for (const [url, plat, handle, isVid] of cases) {
+    const a = classifySocialUrl(url);
+    const b = apiClassifySocialUrl(url);
+    assert.deepEqual(a, b);
+    assert.equal(a.platform, plat);
+    assert.equal(a.handle, handle);
+    assert.equal(a.isVideoCandidate, isVid);
+  }
+
+  const queriesA = buildSocialSearchQueries("Nvidia Rise", {
+    subjectName: "Jensen Huang",
+    verifiedSocials: [{ platform: "x", handle: "@nvidia" }],
+  });
+  const queriesB = apiBuildSocialSearchQueries("Nvidia Rise", {
+    subjectName: "Jensen Huang",
+    verifiedSocials: [{ platform: "x", handle: "@nvidia" }],
+  });
+  assert.deepEqual(queriesA, queriesB);
+  assert.ok(queriesA.some((q) => q.platform === "tiktok" && q.query.includes("site:tiktok.com")));
+  assert.ok(queriesA.some((q) => q.platform === "instagram" && q.query.includes("site:instagram.com")));
+  assert.ok(queriesA.some((q) => q.platform === "x" && q.query.includes("site:x.com/nvidia/status")));
+  assert.ok(queriesA.some((q) => q.platform === "youtube" && q.query.includes("site:youtube.com/watch")));
+});
+
+test("Script-to-Video planner preserves user narration verbatim, parses social links, and UI/API wire new sections", () => {
+  const sampleScript = [
+    "# The Spark",
+    "Back in 2012, three engineers inside a tiny garage built a prototype that handled $400 million in trades overnight.",
+    "",
+    "# The Breakout",
+    "By 2021, Elon Musk and institutional desks were watching Nvidia chips overtake traditional data centers.",
+  ].join("\n");
+
+  const chA = splitScriptIntoChaptersAndBeats(sampleScript, "How One Prototype Changed Trading", {
+    videoFormat: "video-essay",
+  });
+  const chB = apiSplitScriptIntoChaptersAndBeats(sampleScript, "How One Prototype Changed Trading", {
+    videoFormat: "video-essay",
+  });
+  assert.deepEqual(chA, chB);
+  assert.equal(chA.length, 2);
+  assert.equal(chA[0].title, "The Spark");
+  assert.match(chA[0].beats[0].narration, /\$400 million in trades overnight/);
+  assert.match(chA[1].beats[0].narration, /Elon Musk and institutional desks/);
+
+  const flatBeats = chA.flatMap((c) => c.beats);
+  const queriesA = extractScriptSearchQueries("How One Prototype Changed Trading", flatBeats);
+  const queriesB = apiExtractScriptSearchQueries("How One Prototype Changed Trading", flatBeats);
+  assert.deepEqual(queriesA, queriesB);
+  assert.ok(queriesA.length >= 2);
+
+  const urlList = "https://x.com/nvidia/status/1234567890\nhttps://www.tiktok.com/@tech/video/9876543210";
+  assert.deepEqual(parseUserMediaUrls(urlList), apiParseUserMediaUrls(urlList));
+  assert.equal(parseUserMediaUrls(urlList).length, 2);
+
+  assert.deepEqual(estimateScriptRuntimeMinutes(sampleScript), apiEstimateScriptRuntimeMinutes(sampleScript));
+
+  const portraitFilter = buildAspectSafeNormalizeFilter(1080, 1920);
+  assert.equal(portraitFilter.isComplex, true);
+  assert.match(portraitFilter.filter, /gblur=sigma=28/);
+
+  const landscapeFilter = buildAspectSafeNormalizeFilter(1920, 1080);
+  assert.equal(landscapeFilter.isComplex, false);
+  assert.match(landscapeFilter.filter, /crop=1920:1080/);
+
+  const docApiSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "documentary.js"), "utf8");
+  assert.match(docApiSrc, /actionMode === "script-to-video"/);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /id="ytModeScriptBtn"/);
+  assert.match(indexHtml, /id="scriptBodyInput"/);
+  assert.match(indexHtml, /id="docSocialFindingsList"/);
+  assert.match(indexHtml, /YouTube Videos Studio/);
 });

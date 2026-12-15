@@ -3757,3 +3757,126 @@ button {
   }
 }
 
+.yt-mode-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.yt-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.yt-mode-btn.active {
+  background: var(--pill-primary-bg);
+  color: var(--pill-primary-ink);
+}
+
+.script-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.script-textarea {
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  min-height: 180px;
+  resize: vertical;
+}
+
+.social-findings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.social-finding-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.social-finding-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.social-finding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plat-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.plat-tiktok {
+  background: rgba(20, 184, 166, 0.14);
+  color: #0f766e;
+}
+
+.plat-instagram {
+  background: rgba(236, 72, 153, 0.14);
+  color: #be185d;
+}
+
+.plat-x {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+}
+
+.plat-youtube {
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+
+.social-finding-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.social-finding-snip {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
