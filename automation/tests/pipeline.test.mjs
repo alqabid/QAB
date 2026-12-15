@@ -1697,4 +1697,13 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.match(yml, /scout-wisdom/);
   assert.match(yml, /publish-wisdom/);
   assert.match(yml, /wisdom_config:/);
+
+  const wisSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
+  assert.match(wisSrc, /authStatus\.ready/);
+  assert.equal(/auth\?\.ok/.test(wisSrc), false, "Must check authStatus.ready instead of auth?.ok");
+  assert.match(wisSrc, /uploadShortToYouTube\(\{[\s\S]*candidate:/);
+  assert.match(wisSrc, /WISDOM:FAILOVER/);
+
+  const wisScoutSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "wisdom-scout.mjs"), "utf8");
+  assert.match(wisScoutSrc, /PINTEREST_WISDOM_SEEDS/);
 });

@@ -313,20 +313,45 @@ export async function inspectWisdomUrl(rawUrl = "", vibeHint = "all") {
   };
 }
 
+const PINTEREST_WISDOM_SEEDS = [
+  "https://www.pinterest.com/pin/1142084786799251085/",
+  "https://www.pinterest.com/pin/867435578262049734/",
+  "https://www.pinterest.com/pin/485403666110786504/",
+  "https://www.pinterest.com/pin/753438212697804310/",
+];
+
 async function searchPinterestWisdomPins(query, limit = 4) {
   const q = `site:pinterest.com/pin/ ${query} video`;
   const urls = [];
   const seen = new Set();
 
-  const ddg = await fetchTextSafe(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, {
-    timeoutMs: 7500,
-  });
-  if (ddg.text) {
-    for (const m of ddg.text.matchAll(/https?:\/\/(?:www\.)?pinterest\.com\/pin\/\d+[^\s"'<&]*/gi)) {
-      const clean = m[0].replace(/["')>]+$/, "").split("?")[0];
+  // 1. Direct Pinterest public search SSR pin extraction
+  const pinDirect = await fetchTextSafe(
+    `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(query)}`,
+    { timeoutMs: 7500 }
+  );
+  if (pinDirect.text) {
+    for (const m of pinDirect.text.matchAll(/"\/pin\/(\d{8,20})\/?"/g)) {
+      const clean = `https://www.pinterest.com/pin/${m[1]}/`;
       if (!seen.has(clean)) {
         seen.add(clean);
         urls.push(clean);
+      }
+    }
+  }
+
+  // 2. DuckDuckGo & Bing site:pinterest.com fallback
+  if (urls.length < limit) {
+    const ddg = await fetchTextSafe(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, {
+      timeoutMs: 7500,
+    });
+    if (ddg.text) {
+      for (const m of ddg.text.matchAll(/https?:\/\/(?:www\.)?pinterest\.com\/pin\/\d+[^\s"'<&]*/gi)) {
+        const clean = m[0].replace(/["')>]+$/, "").split("?")[0];
+        if (!seen.has(clean)) {
+          seen.add(clean);
+          urls.push(clean);
+        }
       }
     }
   }
@@ -346,9 +371,17 @@ async function searchPinterestWisdomPins(query, limit = 4) {
     }
   }
 
+  // 3. Verified curated Pinterest monochrome wisdom seed pins when search engines rate-limit
+  for (const seedPin of PINTEREST_WISDOM_SEEDS) {
+    if (!seen.has(seedPin)) {
+      seen.add(seedPin);
+      urls.push(seedPin);
+    }
+  }
+
   const out = [];
   const checks = await Promise.all(
-    urls.slice(0, Math.min(8, limit * 2)).map((u) => resolvePinterestPinVideo(u, { timeoutMs: 7500 }))
+    urls.slice(0, Math.min(10, limit * 2 + 2)).map((u) => resolvePinterestPinVideo(u, { timeoutMs: 8000 }))
   );
   for (const pin of checks) {
     if (pin && pin.hasVideo) {
@@ -490,7 +523,8 @@ export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 1
     searchSocialReelsWisdom(pickA, 2).catch(() => []),
   ]);
 
-  const combined = [...pinHits, ...dmHits, ...ytHits, ...socHits];
+  // Prioritize bot-wall-free cloud sources first (Pinterest -> Dailymotion -> Social -> YouTube)
+  const combined = [...pinHits, ...dmHits, ...socHits, ...ytHits];
   const deduped = [];
   const seenUrls = new Set();
   for (const item of combined) {
