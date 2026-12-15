@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:54:16.234Z",
+  "updatedAt": "2026-12-15T17:54:49.358Z",
   "items": [
     {
       "id": "wis_dm_x99uyxy_ov6z",
@@ -35,9 +35,12 @@
         "badge": "Choose: Short or 2m Long",
         "detail": "102s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (2m max 7m)."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "https://www.youtube.com/shorts/oYbFmcZlKdI",
+      "renderedTitle": "Red Carpet News TV: Ben Miller Interview - Comedy Inspirations & Advice",
+      "publishedAt": "2026-12-15T17:54:45.148Z"
     },
     {
       "id": "wis_dm_x8e3oaa_ov6z",
