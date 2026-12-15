@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-15T19:05:53.620Z",
+  "updatedAt": "2026-12-15T22:26:27.976Z",
   "items": [
+    {
+      "id": "wis_dm_x8rfj9z_trwi",
+      "platform": "dailymotion",
+      "title": "wisdom quotes about life and success",
+      "speaker": "Quotes Yack",
+      "sourceUrl": "https://www.dailymotion.com/video/x8rfj9z",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/Vb2fN1g4X21luPOx9/x480",
+      "durationSec": 153,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 3m Long",
+        "detail": "153s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:26:27.330Z",
+      "vibe": "all",
+      "wisdomScore": 85
+    },
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
       "platform": "youtube",
@@ -805,28 +825,6 @@
       "status": "READY",
       "createdAt": "2026-12-15T17:26:57.914Z",
       "vibe": "all"
-    },
-    {
-      "id": "wis_dm_xa18cea_4mm2",
-      "platform": "dailymotion",
-      "title": "Tyler, The Creator Full Interview at the Actor Awards",
-      "speaker": "Variety",
-      "sourceUrl": "https://www.dailymotion.com/video/xa18cea",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/aAVd21gRJlqckEwEY/x480",
-      "durationSec": 47,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Fits Short (47s)",
-        "detail": "47s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
-      },
-      "status": "RENDERED",
-      "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all",
-      "youtubeUrl": "",
-      "renderedTitle": "Variety: Tyler, The Creator Full Interview at the Actor Awards",
-      "publishedAt": "2026-12-15T17:32:05.491Z"
     }
   ],
   "publishedUrls": [
