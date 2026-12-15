@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:57:59.749Z",
+  "updatedAt": "2026-12-15T19:04:18.549Z",
   "items": [
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -42,6 +42,26 @@
       "vibe": "all",
       "wisdomScore": 65,
       "queuedAt": "2026-12-15T18:57:38.379Z"
+    },
+    {
+      "id": "wis_yt_g6xtnlgflk_cnuo",
+      "platform": "youtube",
+      "title": "J Cole's Speech Will Leave You SPEECHLESS — Best Life Advice",
+      "speaker": "J Cole",
+      "sourceUrl": "https://www.youtube.com/watch?v=G6xTNlGFLKU",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/G6xTNlGFLKU/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:57:11.616Z",
+      "vibe": "all",
+      "wisdomScore": 72
     },
     {
       "id": "wis_dm_x7u7lc8_cnqq",
@@ -102,26 +122,6 @@
       "createdAt": "2026-12-15T18:57:11.474Z",
       "vibe": "all",
       "wisdomScore": 71
-    },
-    {
-      "id": "wis_yt_g6xtnlgflk_cnuo",
-      "platform": "youtube",
-      "title": "J Cole's Speech Will Leave You SPEECHLESS — Best Life Advice",
-      "speaker": "J Cole",
-      "sourceUrl": "https://www.youtube.com/watch?v=G6xTNlGFLKU",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/G6xTNlGFLKU/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:57:11.616Z",
-      "vibe": "all",
-      "wisdomScore": 72
     },
     {
       "id": "wis_dm_x9w1wvg_cnqq",
@@ -415,7 +415,7 @@
         "badge": "Long Clip (>7m)",
         "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:28:18.595Z",
       "vibe": "all",
       "wisdomScore": 72
@@ -688,10 +688,13 @@
         "badge": "Native Short Size",
         "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T17:42:42.015Z",
       "vibe": "all",
-      "queuedAt": "2026-12-15T18:57:59.376Z"
+      "queuedAt": "2026-12-15T18:57:59.376Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/k9Nxx805tg8",
+      "renderedTitle": "Cillian Murphy: Stop Falling Back, Start Falling Forward",
+      "publishedAt": "2026-12-15T19:04:15.521Z"
     },
     {
       "id": "wis_yt_r72a19lbz7_ov32",
@@ -823,6 +826,8 @@
     "https://dailymotion.com/video/x72cx5d",
     "https://dailymotion.com/video/x4jzw19",
     "https://www.youtube.com/watch?v=r72a19lbz7k",
-    "https://dailymotion.com/video/x9fkbjk"
+    "https://dailymotion.com/video/x9fkbjk",
+    "https://www.youtube.com/watch?v=l_qor0fq4sq",
+    "https://dailymotion.com/video/x8m88q6"
   ]
 }
