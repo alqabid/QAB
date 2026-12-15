@@ -185,20 +185,25 @@ const WisdomClipScene: React.FC<{
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
   const src = resolveAssetUrl(seg.videoSrc);
+  const startFrom = Math.max(0, Number(seg.startFromFrame) || 0);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#050506", opacity: fade }}>
       {src ? (
-        <OffthreadVideo
-          src={src}
-          startFrom={Math.max(0, Number(seg.startFromFrame) || 0)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            filter: "grayscale(100%) contrast(1.14) brightness(0.96)",
-          }}
-        />
+        <>
+          <OffthreadVideo
+            src={src}
+            startFrom={startFrom}
+            muted
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              filter: "grayscale(100%) contrast(1.14) brightness(0.96)",
+            }}
+          />
+          <Audio src={src} startFrom={startFrom} volume={1.0} />
+        </>
       ) : null}
 
       {/* Subtle top & bottom silver-gelatin contrast vignette so white captions always pop */}

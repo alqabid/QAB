@@ -180,7 +180,9 @@ export async function transcribeWithGroqWhisper(wavPath) {
     form.append("model", "whisper-large-v3-turbo");
     form.append("response_format", "verbose_json");
     form.append("timestamp_granularities[]", "word");
-    form.append("language", "en");
+    if (process.env.WHISPER_LANGUAGE?.trim()) {
+      form.append("language", process.env.WHISPER_LANGUAGE.trim());
+    }
 
     const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
       method: "POST",
@@ -207,7 +209,10 @@ export async function transcribeWithGroqWhisper(wavPath) {
       const endMs = Math.max(startMs + 90, Math.round(Number(w.end || 0) * 1000));
       words.push({ text: cleanToken, startMs, endMs });
     }
-    if (words.length === 0) return null;
+    if (words.length === 0) {
+      console.warn("[TRANSCRIBE] Groq Whisper returned 0 word timestamps.");
+      return null;
+    }
     return {
       words,
       fullTranscript: words.map((w) => w.text).join(" "),
@@ -251,12 +256,17 @@ export async function transcribeWithFasterWhisper(
       musicTagCount: 0,
       engine: "faster-whisper",
     };
-  } catch {
+  } catch (err) {
+    console.warn(`[TRANSCRIBE] Faster-Whisper skipped (${String(err?.message || err).slice(0, 120)}).`);
     return null;
   }
 }
 
 export async function transcribeClip(videoPath, workDir) {
+  const media = await probeMedia(videoPath);
+  if (!media?.hasAudio) {
+    throw new Error(`Input clip has no audio stream for transcription (${path.basename(videoPath)})`);
+  }
   const wavPath = path.join(workDir, "whisper-audio.wav");
   await extractAudioForWhisper(videoPath, wavPath);
 

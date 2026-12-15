@@ -158,7 +158,11 @@ import {
   adviseWisdomFormat as apiAdviseWisdomFormat,
   extractPinterestMediaFromHtml as apiExtractPinterestMediaFromHtml,
 } from "../../docs/api/_wisdom-scout.js";
-import { buildMonochromeFilterSpec } from "../scripts/wisdom.mjs";
+import {
+  buildMonochromeFilterSpec,
+  deriveTitleAndQuoteFromTranscript,
+  isJunkSourceTitle,
+} from "../scripts/wisdom.mjs";
 import { mergeWisdomDb } from "../scripts/sync-state.mjs";
 import {
   parseXPostUrl,
@@ -1668,6 +1672,7 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.equal(pinA.pinId, "485403666110786504");
   assert.equal(pinA.speaker, "Tyler the Creator");
   assert.match(pinA.directVideoUrl, /v1\.pinimg\.com\/videos\/.*sample_720w\.mp4/);
+  assert.equal(pinA.hlsVideoUrl, "");
 
   assert.match(buildMonochromeFilterSpec("9:16"), /1080:1920[\s\S]*format=gray/);
   assert.match(buildMonochromeFilterSpec("16:9"), /1920:1080[\s\S]*format=gray/);
@@ -1703,7 +1708,35 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.equal(/auth\?\.ok/.test(wisSrc), false, "Must check authStatus.ready instead of auth?.ok");
   assert.match(wisSrc, /uploadShortToYouTube\(\{[\s\S]*candidate:/);
   assert.match(wisSrc, /WISDOM:FAILOVER/);
+  assert.equal(/buildUniformTimedWords/.test(wisSrc), false, "Must never burn fake title captions using buildUniformTimedWords");
+  assert.match(wisSrc, /measureAudioVolume\(videoPath\)/);
+  assert.match(wisSrc, /WISDOM:VERIFY/);
+  assert.match(wisSrc, /await fetch\(targetUrl/);
+
+  const scoutSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "scout.mjs"), "utf8");
+  assert.match(scoutSrc, /includeAudio\s*=\s*Boolean\(resolvedOpts\.includeAudio\)/);
+  assert.match(scoutSrc, /\+bestaudio/);
+
+  const wisdomTsx = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdom.tsx"), "utf8");
+  assert.match(wisdomTsx, /<OffthreadVideo[\s\S]*?muted[\s\S]*?\/>[\s\S]*?<Audio\s+src=\{src\}\s+startFrom=\{startFrom\}\s+volume=\{1(?:\.0)?\}/);
+
+  assert.equal(isJunkSourceTitle("Funny rappers pictures"), true);
+  assert.equal(isJunkSourceTitle("The weekendnd videos aesthetic"), true);
+  assert.equal(isJunkSourceTitle("Denzel Washington Graduation Speech"), false);
+
+  const derived = deriveTitleAndQuoteFromTranscript({
+    transcript: "When nobody claps for you keep building in silence until your work speaks for itself",
+    speaker: "Speaker",
+    sourceTitle: "Funny rappers pictures",
+    isCountdown: false,
+    itemCount: 1,
+  });
+  assert.equal(/funny rappers pictures/i.test(derived.youtubeTitle), false);
+  assert.equal(/funny rappers pictures/i.test(derived.thumbQuote), false);
+  assert.match(derived.youtubeTitle, /nobody claps|building in silence/i);
+  assert.match(derived.thumbQuote, /nobody claps|building in silence/i);
 
   const wisScoutSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "wisdom-scout.mjs"), "utf8");
   assert.match(wisScoutSrc, /PINTEREST_WISDOM_SEEDS/);
+  assert.match(wisScoutSrc, /hlsVideoUrl/);
 });

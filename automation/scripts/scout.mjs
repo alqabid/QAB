@@ -2205,6 +2205,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
   const endSec = Math.max(startSec + 4, Math.ceil(Number(resolvedOpts.endSec ?? startSec + 20)));
   const totalDurationSec = Number(resolvedOpts.totalDurationSec ?? 60);
   const useImpersonate = Boolean(resolvedOpts.useImpersonate);
+  const includeAudio = Boolean(resolvedOpts.includeAudio);
   const dateAfterYmd = formatDateAfterYmd(resolvedOpts.maxAgeDays);
 
   const isYt = /youtube\.com|youtu\.be/i.test(resolvedUrl);
@@ -2224,8 +2225,9 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
 
   const maxProfiles = Number(resolvedOpts.maxProfiles) > 0 ? Number(resolvedOpts.maxProfiles) : profiles.length;
   const cmdTimeoutMs = Number(resolvedOpts.timeoutMs) > 0 ? Number(resolvedOpts.timeoutMs) : 65_000;
-  const fmtSelector =
-    "bestvideo[height<=1920][width<=1920][vcodec^=avc1]/bestvideo[height<=1080][vcodec^=avc1]/bestvideo[height<=1920][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1920]/best[height<=1080]/best";
+  const fmtSelector = includeAudio
+    ? "bestvideo[height<=1080][vcodec^=avc1]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080][ext=mp4]/best[height<=1080]/best"
+    : "bestvideo[height<=1920][width<=1920][vcodec^=avc1]/bestvideo[height<=1080][vcodec^=avc1]/bestvideo[height<=1920][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1920]/best[height<=1080]/best";
 
   let lastErr = null;
   let cookiesInvalid = false;
@@ -2239,6 +2241,7 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
       ...profile.args,
       "-f",
       fmtSelector,
+      ...(includeAudio ? ["--merge-output-format", "mp4"] : []),
       "--no-playlist",
       ...(dateAfterYmd ? ["--dateafter", dateAfterYmd] : []),
     ];
@@ -2272,27 +2275,53 @@ export async function downloadNewsVideoClip(sourceUrl, destMp4Path, opts = {}) {
 
       if (totalDurationSec <= 360) {
         await runCommand(ytDlpCmd, [...baseArgs, "-o", fullTemp, resolvedUrl], { timeoutMs: cmdTimeoutMs });
-        await runCommand(
-          ffmpegPath,
-          [
-            "-y",
-            "-ss",
-            String(startSec),
-            "-t",
-            String(Math.max(8, endSec - startSec)),
-            "-i",
-            fullTemp,
-            "-an",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "19",
-            resolvedDest,
-          ],
-          { timeoutMs: 45_000 }
-        );
+        const trimArgs = includeAudio
+          ? [
+              "-y",
+              "-ss",
+              String(startSec),
+              "-t",
+              String(Math.max(8, endSec - startSec)),
+              "-i",
+              fullTemp,
+              "-map",
+              "0:v:0",
+              "-map",
+              "0:a:0?",
+              "-c:v",
+              "libx264",
+              "-preset",
+              "veryfast",
+              "-crf",
+              "19",
+              "-c:a",
+              "aac",
+              "-b:a",
+              "192k",
+              "-ar",
+              "48000",
+              "-ac",
+              "2",
+              resolvedDest,
+            ]
+          : [
+              "-y",
+              "-ss",
+              String(startSec),
+              "-t",
+              String(Math.max(8, endSec - startSec)),
+              "-i",
+              fullTemp,
+              "-an",
+              "-c:v",
+              "libx264",
+              "-preset",
+              "veryfast",
+              "-crf",
+              "19",
+              resolvedDest,
+            ];
+        await runCommand(ffmpegPath, trimArgs, { timeoutMs: 45_000 });
         if (fs.existsSync(fullTemp)) fs.unlinkSync(fullTemp);
         if (fs.existsSync(resolvedDest) && fs.statSync(resolvedDest).size > 25_000) {
           return resolvedDest;

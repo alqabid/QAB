@@ -7,15 +7,56 @@ let hfCreditsExhausted = false;
 let hfSkipLogged = false;
 const providerCooldowns = new Map();
 const DEFAULT_COOLDOWN_MS = 10 * 60 * 1000;
+const GROQ_FALLBACK_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-120b", "qwen/qwen3-32b"];
+let cachedGroqModels = null;
+
+export async function getGroqChatModels(groqKey = process.env.GROQ_API_KEY?.trim()) {
+  if (Array.isArray(cachedGroqModels) && cachedGroqModels.length > 0) {
+    return cachedGroqModels;
+  }
+  if (!groqKey) return GROQ_FALLBACK_MODELS;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${groqKey}` },
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return GROQ_FALLBACK_MODELS;
+    const data = await res.json();
+    const ids = (Array.isArray(data?.data) ? data.data : [])
+      .map((m) => String(m?.id || "").trim())
+      .filter((id) => id && !/whisper|guard|tts|playai|orpheus|allam|safeguard|prompt-guard/i.test(id));
+    if (ids.length === 0) return GROQ_FALLBACK_MODELS;
+    const rankWeight = (id) => {
+      const low = id.toLowerCase();
+      if (low.includes("llama-4")) return 0;
+      if (low.includes("qwen")) return 1;
+      if (low.includes("llama-3.3")) return 2;
+      if (low.includes("llama-3.1")) return 3;
+      if (low.includes("gpt-oss")) return 4;
+      if (low.includes("kimi")) return 5;
+      if (low.includes("deepseek")) return 6;
+      if (low.includes("mixtral")) return 7;
+      return 10;
+    };
+    cachedGroqModels = [...ids].sort((a, b) => rankWeight(a) - rankWeight(b)).slice(0, 6);
+    return cachedGroqModels;
+  } catch {
+    return GROQ_FALLBACK_MODELS;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export const FREE_LLM_PROVIDER_CHAIN = [
-  { id: "groq", name: "Groq Free Tier", models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"], requiresEnv: ["GROQ_API_KEY"] },
+  { id: "groq", name: "Groq Free Tier", models: GROQ_FALLBACK_MODELS, requiresEnv: ["GROQ_API_KEY"] },
   { id: "gemini", name: "Google Gemini Flash", models: ["gemini-2.5-flash-lite", "gemini-2.5-flash"], requiresEnv: ["GEMINI_API_KEY"] },
   { id: "openrouter", name: "OpenRouter :free Pool", models: ["google/gemma-4-31b-it:free", "meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen3-235b-a22b:free"], requiresEnv: ["OPENROUTER_API_KEY"] },
   { id: "cloudflare", name: "Cloudflare Workers AI Free", models: ["@cf/meta/llama-3.3-70b-instruct-fp8-fast"], requiresEnv: ["CF_ACCOUNT_ID", "CF_API_TOKEN"] },
   { id: "cerebras", name: "Cerebras / DashScope Free", models: ["llama-3.3-70b", "qwen4-35b-a3b"], requiresEnv: ["CEREBRAS_API_KEY"] },
   { id: "huggingface", name: "Hugging Face Qwen Router", models: ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen3.8-27B"], requiresEnv: ["HF_TOKEN"] },
-  { id: "pollinations", name: "Pollinations Zero-Key AI", models: ["openai"], requiresEnv: [] },
+  { id: "pollinations", name: "Pollinations Zero-Key AI", models: ["openai-fast", "mistral", "deepseek"], requiresEnv: [] },
 ];
 
 export function getFreeLlmProviderChain() {
@@ -142,10 +183,11 @@ async function callOpenAiCompatible({ url, apiKey = "", model, systemPrompt, use
 }
 
 export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
-  // 1. Groq Free Tier (fast Llama 3.3 70B -> 3.1 8B instant)
+  // 1. Groq Free Tier (live model discovery avoids stale/retired model 404s)
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (groqKey && !isProviderCoolingDown("groq")) {
-    for (const model of ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
+    const groqModels = await getGroqChatModels(groqKey);
+    for (const model of groqModels) {
       const parsed = await callOpenAiCompatible({
         url: "https://api.groq.com/openai/v1/chat/completions",
         apiKey: groqKey,
@@ -291,17 +333,20 @@ export async function generateFreeLlmJson({ systemPrompt, userPrompt }) {
 
   // 7. Pollinations OpenAI-compatible zero-key community endpoint (last free safeguard)
   if (process.env.POLLINATIONS_LLM !== "false" && !isProviderCoolingDown("pollinations")) {
-    const parsed = await callOpenAiCompatible({
-      url: "https://text.pollinations.ai/openai",
-      apiKey: "",
-      model: "openai",
-      systemPrompt,
-      userPrompt,
-      timeoutMs: 18_000,
-      tag: "LLM:Pollinations",
-      providerId: "pollinations",
-    });
-    if (parsed) return { data: parsed, provider: "pollinations:openai-free" };
+    for (const model of ["openai-fast", "mistral", "deepseek"]) {
+      if (isProviderCoolingDown("pollinations")) break;
+      const parsed = await callOpenAiCompatible({
+        url: "https://text.pollinations.ai/openai",
+        apiKey: "",
+        model,
+        systemPrompt,
+        userPrompt,
+        timeoutMs: 18_000,
+        tag: "LLM:Pollinations",
+        providerId: "pollinations",
+      });
+      if (parsed) return { data: parsed, provider: `pollinations:${model}` };
+    }
   }
 
   // Optional Anthropic Claude API if user explicitly configures ANTHROPIC_API_KEY

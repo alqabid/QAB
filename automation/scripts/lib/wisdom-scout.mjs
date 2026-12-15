@@ -162,9 +162,18 @@ export function adviseWisdomFormat(durationSec = 0) {
 export function extractPinterestMediaFromHtml(html = "", finalUrl = "") {
   const src = String(html || "");
   const unescaped = src.replace(/\\u002F/gi, "/").replace(/\\\//g, "/");
-  const mp4Match = unescaped.match(/https:\/\/v1\.pinimg\.com\/videos\/[^"'\s<>]+\.mp4(?:\?[^"'\s<>]*)?/i);
+  const mp4Matches = Array.from(
+    unescaped.matchAll(/https:\/\/v1\.pinimg\.com\/videos\/[^"'\s<>]+\.mp4(?:\?[^"'\s<>]*)?/gi),
+    (m) => m[0]
+  );
+  const bestMp4 =
+    mp4Matches.find((u) => /_720w\.mp4/i.test(u)) ||
+    mp4Matches.find((u) => /_540w\.mp4/i.test(u)) ||
+    mp4Matches[0] ||
+    "";
   const hlsMatch = unescaped.match(/https:\/\/v1\.pinimg\.com\/videos\/[^"'\s<>]+\.m3u8(?:\?[^"'\s<>]*)?/i);
-  const directVideoUrl = (mp4Match && mp4Match[0]) || (hlsMatch && hlsMatch[0]) || "";
+  const hlsVideoUrl = (hlsMatch && hlsMatch[0]) || "";
+  const directVideoUrl = bestMp4 || hlsVideoUrl || "";
 
   const ogTitle =
     (src.match(/property=["']og:title["'][^>]+content=["']([^"']+)["']/i) || [])[1] ||
@@ -182,10 +191,11 @@ export function extractPinterestMediaFromHtml(html = "", finalUrl = "") {
     pinId: pinIdMatch ? pinIdMatch[1] : "",
     sourceUrl: normalizedUrl,
     directVideoUrl,
+    hlsVideoUrl,
     thumbnailUrl: decodeHtmlEntities(ogImage),
     title,
     speaker: guessSpeakerFromTitle(title),
-    hasVideo: Boolean(directVideoUrl),
+    hasVideo: Boolean(directVideoUrl || hlsVideoUrl),
   };
 }
 
@@ -247,6 +257,7 @@ export async function inspectWisdomUrl(rawUrl = "", vibeHint = "all") {
       speaker: pin?.speaker || guessSpeakerFromTitle(title),
       sourceUrl: pin?.sourceUrl || cleanUrl,
       directVideoUrl: pin?.directVideoUrl || "",
+      hlsVideoUrl: pin?.hlsVideoUrl || "",
       thumbnailUrl: pin?.thumbnailUrl || "",
       durationSec,
       formatAdvice: adviseWisdomFormat(durationSec),
@@ -392,6 +403,7 @@ async function searchPinterestWisdomPins(query, limit = 4) {
         speaker: pin.speaker,
         sourceUrl: pin.sourceUrl,
         directVideoUrl: pin.directVideoUrl,
+        hlsVideoUrl: pin.hlsVideoUrl || "",
         thumbnailUrl: pin.thumbnailUrl,
         durationSec: 0,
         formatAdvice: adviseWisdomFormat(0),

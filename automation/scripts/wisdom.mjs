@@ -14,8 +14,8 @@ import {
 } from "./lib/env.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { discoverWisdomVideos, inspectWisdomUrl, resolvePinterestPinVideo } from "./lib/wisdom-scout.mjs";
-import { buildDocumentaryCaptionPages, buildUniformTimedWords } from "./documentary.mjs";
-import { transcribeClip } from "./transcribe.mjs";
+import { buildDocumentaryCaptionPages } from "./documentary.mjs";
+import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
@@ -59,30 +59,82 @@ export function buildMonochromeFilterSpec(aspect = "9:16") {
   return `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=#050506,format=gray,eq=contrast=1.18:brightness=-0.02:gamma=0.96,unsharp=3:3:0.35,format=yuv420p,fps=30`;
 }
 
+const DL_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+function unlinkSafe(filePath) {
+  if (!filePath) return;
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {}
+}
+
+async function hasAudibleAudio(filePath) {
+  if (!fs.existsSync(filePath) || fs.statSync(filePath).size <= 25_000) {
+    return { ok: false, vol: { hasAudio: false, meanVolumeDb: -999, maxVolumeDb: -999 } };
+  }
+  const vol = await measureAudioVolume(filePath);
+  return {
+    ok: Boolean(vol?.hasAudio && Number(vol.meanVolumeDb) > -65),
+    vol,
+  };
+}
+
 async function downloadWisdomClipAsset(item, rawOut, { maxDurSec = 58 } = {}) {
   let targetUrl = String(item?.directVideoUrl || "").trim();
+  let hlsUrl = String(item?.hlsVideoUrl || "").trim();
   const srcUrl = String(item?.sourceUrl || "").trim();
 
-  if (!targetUrl && /pin\.it|pinterest\./i.test(srcUrl)) {
+  if ((!targetUrl || !hlsUrl) && /pin\.it|pinterest\./i.test(srcUrl)) {
     const resolved = await resolvePinterestPinVideo(srcUrl, { timeoutMs: 9500 }).catch(() => null);
-    if (resolved?.directVideoUrl) targetUrl = resolved.directVideoUrl;
+    if (resolved?.directVideoUrl && !targetUrl) {
+      targetUrl = resolved.directVideoUrl;
+      if (item) item.directVideoUrl = targetUrl;
+    }
+    if (resolved?.hlsVideoUrl && !hlsUrl) {
+      hlsUrl = resolved.hlsVideoUrl;
+      if (item) item.hlsVideoUrl = hlsUrl;
+    }
   }
 
   fs.mkdirSync(path.dirname(rawOut), { recursive: true });
+  const trimSec = Math.max(12, Math.min(LONG_MAX_SEC, Math.ceil(maxDurSec)));
 
-  // Direct MP4 / HLS stream (e.g. Pinterest v1.pinimg.com CDN — zero cookies required)
-  if (targetUrl && /^https?:\/\//i.test(targetUrl)) {
+  // 1. Primary fast path: download direct MP4 via Node fetch (avoids Linux ffmpeg-static TLS hangs) then remux with audio
+  if (targetUrl && /^https?:\/\//i.test(targetUrl) && !/\.m3u8(?:\?|$)/i.test(targetUrl)) {
+    const dlTmp = `${rawOut}.dl.mp4`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25_000);
     try {
+      const res = await fetch(targetUrl, {
+        headers: {
+          "User-Agent": DL_UA,
+          Referer: "https://www.pinterest.com/",
+        },
+        redirect: "follow",
+        signal: ctrl.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length <= 25_000) {
+        throw new Error(`Downloaded MP4 too small (${buf.length} bytes)`);
+      }
+      fs.writeFileSync(dlTmp, buf);
+
       await runCommand(
         ffmpegPath,
         [
           "-y",
-          "-user_agent",
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
           "-i",
-          targetUrl,
+          dlTmp,
           "-t",
-          String(Math.max(12, Math.min(LONG_MAX_SEC, Math.ceil(maxDurSec)))),
+          String(trimSec),
+          "-map",
+          "0:v:0",
+          "-map",
+          "0:a:0?",
           "-c:v",
           "libx264",
           "-preset",
@@ -91,6 +143,8 @@ async function downloadWisdomClipAsset(item, rawOut, { maxDurSec = 58 } = {}) {
           "20",
           "-c:a",
           "aac",
+          "-b:a",
+          "192k",
           "-ar",
           "48000",
           "-ac",
@@ -99,25 +153,161 @@ async function downloadWisdomClipAsset(item, rawOut, { maxDurSec = 58 } = {}) {
         ],
         { timeoutMs: 55_000 }
       );
-      if (fs.existsSync(rawOut) && fs.statSync(rawOut).size > 25_000) {
+      unlinkSafe(dlTmp);
+
+      const check = await hasAudibleAudio(rawOut);
+      if (check.ok) {
+        console.log(
+          `[WISDOM:DL] Direct CDN stream verified (${check.vol.meanVolumeDb} dB mean, ${check.vol.maxVolumeDb} dB max)`
+        );
         return rawOut;
       }
+      console.warn(
+        `[WISDOM:DL] Direct MP4 missing/silent audio (hasAudio=${check.vol.hasAudio}, meanDb=${check.vol.meanVolumeDb}); trying yt-dlp with audio...`
+      );
+      unlinkSafe(rawOut);
     } catch (err) {
-      console.warn(`[WISDOM:DL] Direct CDN stream skipped (${String(err?.message || err).slice(0, 80)}); trying yt-dlp...`);
+      unlinkSafe(dlTmp);
+      unlinkSafe(rawOut);
+      console.warn(`[WISDOM:DL] Direct CDN stream skipped (${String(err?.message || err).slice(0, 100)}); trying yt-dlp...`);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
+  const dlOpts = {
+    startSec: 0,
+    endSec: Math.max(15, trimSec),
+    totalDurationSec: Number(item?.durationSec || 60),
+    maxProfiles: 2,
+    timeoutMs: 55_000,
+    includeAudio: true,
+  };
+
+  // 2. Fallback 1: yt-dlp with audio preserved on sourceUrl
   if (/^https?:\/\//i.test(srcUrl)) {
-    return downloadNewsVideoClip(srcUrl, rawOut, {
-      startSec: 0,
-      endSec: Math.max(15, Math.min(LONG_MAX_SEC, Math.ceil(maxDurSec))),
-      totalDurationSec: Number(item?.durationSec || 60),
-      maxProfiles: 2,
-      timeoutMs: 50_000,
-    });
+    try {
+      await downloadNewsVideoClip(srcUrl, rawOut, dlOpts);
+      const check = await hasAudibleAudio(rawOut);
+      if (check.ok) {
+        console.log(
+          `[WISDOM:DL] yt-dlp sourceUrl verified with audio (${check.vol.meanVolumeDb} dB mean)`
+        );
+        return rawOut;
+      }
+      console.warn(
+        `[WISDOM:DL] yt-dlp sourceUrl missing/silent audio (hasAudio=${check.vol.hasAudio}, meanDb=${check.vol.meanVolumeDb})`
+      );
+      unlinkSafe(rawOut);
+    } catch (err) {
+      unlinkSafe(rawOut);
+      if (!hlsUrl) throw err;
+      console.warn(`[WISDOM:DL] yt-dlp sourceUrl failed (${String(err?.message || err).slice(0, 90)}); trying HLS stream...`);
+    }
   }
 
-  throw new Error(`No downloadable URL on wisdom clip "${item?.id || "unknown"}"`);
+  // 3. Fallback 2: HLS .m3u8 stream via yt-dlp with audio preserved
+  const hlsCandidate = hlsUrl || (/\.m3u8(?:\?|$)/i.test(targetUrl) ? targetUrl : "");
+  if (hlsCandidate && /^https?:\/\//i.test(hlsCandidate) && hlsCandidate !== srcUrl) {
+    await downloadNewsVideoClip(hlsCandidate, rawOut, dlOpts);
+    const check = await hasAudibleAudio(rawOut);
+    if (check.ok) {
+      console.log(`[WISDOM:DL] HLS stream verified with audio (${check.vol.meanVolumeDb} dB mean)`);
+      return rawOut;
+    }
+    unlinkSafe(rawOut);
+  }
+
+  throw new Error(`Downloaded wisdom clip has no audible audio track (${item?.id || "unknown"})`);
+}
+
+function stripEmojisAndNoise(str = "") {
+  return String(str || "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function isJunkSourceTitle(title = "") {
+  const clean = stripEmojisAndNoise(title).toLowerCase();
+  if (!clean || clean.length < 4) return true;
+  if (/^[|,.:;\-_/\\]+/.test(String(title || "").trim())) return true;
+  if (/#[a-z0-9_]+/i.test(title || "")) return true;
+  if (
+    /\b(funny\s+rappers?\s+pictures?|videos?\s+aesthetic|lebensberatung|pinterest|aesthetic\s+videos?|wallpaper|memes?|pictures?\s+aesthetic|reels?\s+clip|viral\s+clip)\b/i.test(
+      clean
+    )
+  ) {
+    return true;
+  }
+  return /^(monochrome\s+wisdom(\s+clip)?|pinterest(\s+monochrome)?\s+wisdom(\s+clip)?|reflection|clip|shorts?)$/i.test(
+    clean
+  );
+}
+
+export function deriveTitleAndQuoteFromTranscript({
+  transcript = "",
+  speaker = "",
+  sourceTitle = "",
+  isCountdown = false,
+  itemCount = 1,
+} = {}) {
+  const cleanTranscript = stripEmojisAndNoise(transcript)
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const words = cleanTranscript.split(/\s+/).filter(Boolean);
+  const cleanSpeaker = stripEmojisAndNoise(speaker);
+  const hasRealSpeaker = Boolean(cleanSpeaker && !/^(speaker|unknown|reflection|clip|wisdom)$/i.test(cleanSpeaker));
+  const cleanSource = isJunkSourceTitle(sourceTitle) ? "" : stripEmojisAndNoise(sourceTitle);
+
+  let thumbQuote = "Protect Your Peace Quietly";
+  if (words.length >= 4) {
+    const clauses = cleanTranscript
+      .split(/[.!?;\n]+/)
+      .map((c) => c.trim())
+      .filter((c) => c.split(/\s+/).filter(Boolean).length >= 4);
+    const pickedClause =
+      clauses.find((c) => {
+        const n = c.split(/\s+/).filter(Boolean).length;
+        return n >= 4 && n <= 10;
+      }) ||
+      clauses[0] ||
+      cleanTranscript;
+    thumbQuote = pickedClause
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 7)
+      .join(" ")
+      .replace(/[,:;]+$/, "");
+  } else if (cleanSource) {
+    thumbQuote = cleanSource.split(/\s+/).filter(Boolean).slice(0, 6).join(" ");
+  }
+
+  let youtubeTitle = "";
+  if (isCountdown) {
+    youtubeTitle = `${itemCount} Quiet Life Lessons Worth Remembering`;
+  } else if (words.length >= 5) {
+    const core = words
+      .slice(0, 10)
+      .join(" ")
+      .replace(/[,:;]+$/, "");
+    const normalizedCore = core.charAt(0).toUpperCase() + core.slice(1);
+    youtubeTitle = hasRealSpeaker && !normalizedCore.toLowerCase().includes(cleanSpeaker.toLowerCase())
+      ? `${cleanSpeaker}: ${normalizedCore}`
+      : normalizedCore;
+  } else if (cleanSource) {
+    youtubeTitle = hasRealSpeaker && !cleanSource.toLowerCase().includes(cleanSpeaker.toLowerCase())
+      ? `${cleanSpeaker}: ${cleanSource}`
+      : cleanSource;
+  } else {
+    youtubeTitle = hasRealSpeaker ? `${cleanSpeaker}: Quiet Perspective` : "Quiet Perspective on Staying Focused";
+  }
+
+  return {
+    thumbQuote: stripEmojisAndNoise(thumbQuote).slice(0, 64) || "Protect Your Peace Quietly",
+    youtubeTitle: stripEmojisAndNoise(youtubeTitle).slice(0, 88) || "Quiet Perspective",
+  };
 }
 
 function formatWordsToCaptionPages(words = []) {
@@ -126,39 +316,51 @@ function formatWordsToCaptionPages(words = []) {
 }
 
 async function craftWisdomPackaging({ speaker, transcript, sourceTitle, isCountdown, itemCount }) {
-  const fallbackQuote = (transcript || sourceTitle || "Protect your peace")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 6)
-    .join(" ");
-  const fallbackTitle = isCountdown
-    ? `${itemCount} Quiet Life Lessons Every Person Needs`
-    : `${speaker && speaker !== "Speaker" ? `${speaker}: ` : ""}${sourceTitle}`.slice(0, 88);
+  const derived = deriveTitleAndQuoteFromTranscript({
+    transcript,
+    speaker,
+    sourceTitle,
+    isCountdown,
+    itemCount,
+  });
+  const safeFallbackNote = !isJunkSourceTitle(sourceTitle)
+    ? stripEmojisAndNoise(sourceTitle)
+    : derived.youtubeTitle;
+
+  const cleanTranscript = stripEmojisAndNoise(transcript)
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   try {
     const llm = await generateFreeLlmJson({
-      systemPrompt: `You title monochrome inspirational YouTube Shorts & Videos based strictly on the speaker's real transcript.
-Keep the tone calm, stoic, genuine, and human. Avoid cheesy clickbait clichés.
+      systemPrompt: `You title monochrome inspirational YouTube Shorts & Videos based STRICTLY on the speaker's real transcript.
+Use ONLY the real Transcript Excerpt to write the YouTube title and thumbnail quote.
+Completely ignore misleading, noisy, or generic Source Titles (such as "Funny rappers pictures", "videos aesthetic", or "Lebensberatung").
+Keep the tone calm, stoic, genuine, and human. Never use emojis or clickbait clichés.
 Return JSON ONLY:
-{ "youtubeTitle": "under 82 chars", "thumbQuote": "4-6 powerful words from what the speaker said", "captionNote": "1 concise sentence summarizing the reflection" }`,
+{ "youtubeTitle": "under 82 chars, zero emojis", "thumbQuote": "4-6 powerful words capturing what the speaker actually said", "captionNote": "1 concise sentence summarizing the spoken message" }`,
       userPrompt: `Speaker: ${speaker || "Unknown"}
-Source Title: ${sourceTitle}
+Source Title (ignore if unrelated to transcript): ${isJunkSourceTitle(sourceTitle) ? "(unhelpful source title, ignore)" : sourceTitle}
 Is Compilation Countdown: ${isCountdown ? `Yes (${itemCount} clips)` : "No (Single clip)"}
-Transcript Excerpt: ${String(transcript || "").slice(0, 900) || sourceTitle}`,
+Transcript Excerpt: ${cleanTranscript.slice(0, 1200) || "(no speech detected; keep title calm and minimal)"}`,
     });
     if (llm?.data) {
+      const llmTitle = stripEmojisAndNoise(llm.data.youtubeTitle || "").slice(0, 88);
+      const llmQuote = stripEmojisAndNoise(llm.data.thumbQuote || "").slice(0, 64);
+      const llmNote = stripEmojisAndNoise(llm.data.captionNote || "").slice(0, 220);
       return {
-        youtubeTitle: String(llm.data.youtubeTitle || fallbackTitle).trim().slice(0, 88),
-        thumbQuote: String(llm.data.thumbQuote || fallbackQuote).trim().slice(0, 64),
-        captionNote: String(llm.data.captionNote || sourceTitle).trim().slice(0, 220),
+        youtubeTitle: llmTitle && !isJunkSourceTitle(llmTitle) ? llmTitle : derived.youtubeTitle,
+        thumbQuote: llmQuote && !isJunkSourceTitle(llmQuote) ? llmQuote : derived.thumbQuote,
+        captionNote: llmNote && !isJunkSourceTitle(llmNote) ? llmNote : safeFallbackNote,
       };
     }
   } catch {}
 
   return {
-    youtubeTitle: fallbackTitle,
-    thumbQuote: fallbackQuote,
-    captionNote: sourceTitle,
+    youtubeTitle: derived.youtubeTitle,
+    thumbQuote: derived.thumbQuote,
+    captionNote: safeFallbackNote.slice(0, 220),
   };
 }
 
@@ -249,6 +451,8 @@ export async function produceWisdomVideo(opts = {}) {
       await downloadWisdomClipAsset(fbCand, rawPath, { maxDurSec: perClipMaxSec });
       item.sourceUrl = fbCand.sourceUrl;
       item.directVideoUrl = fbCand.directVideoUrl || "";
+      item.hlsVideoUrl = fbCand.hlsVideoUrl || "";
+      if (fbCand.title) item.title = fbCand.title;
       if (!item.thumbnailUrl && fbCand.thumbnailUrl) item.thumbnailUrl = fbCand.thumbnailUrl;
       if ((!item.speaker || item.speaker === "Speaker") && fbCand.speaker) item.speaker = fbCand.speaker;
     }
@@ -264,6 +468,10 @@ export async function produceWisdomVideo(opts = {}) {
         rawPath,
         "-t",
         String(clipSec),
+        "-map",
+        "0:v:0",
+        "-map",
+        "0:a:0",
         "-vf",
         filter,
         "-af",
@@ -280,12 +488,21 @@ export async function produceWisdomVideo(opts = {}) {
         "192k",
         "-ar",
         "48000",
+        "-ac",
+        "2",
         bwPath,
       ],
       { timeoutMs: 65_000 }
     );
 
     const bwProbe = await probeMedia(bwPath);
+    const bwVol = await measureAudioVolume(bwPath);
+    console.log(
+      `[WISDOM:AUDIO] seg=${i + 1} hasAudio=${bwVol.hasAudio} meanDb=${bwVol.meanVolumeDb} maxDb=${bwVol.maxVolumeDb}`
+    );
+    if (!bwVol.hasAudio || Number(bwVol.meanVolumeDb) <= -62) {
+      throw new Error(`Monochrome clip ${bwName} has no audible audio (hasAudio=${bwVol.hasAudio}, meanDb=${bwVol.meanVolumeDb})`);
+    }
     const exactDurSec = Math.max(5, Math.min(perClipMaxSec, bwProbe?.durationSec || clipSec));
 
     // Extract monochrome face portrait keyframe for thumbnail on first clip
@@ -304,27 +521,52 @@ export async function produceWisdomVideo(opts = {}) {
       } catch {}
     }
 
-    // Word-accurate subtitles on original speaker voice
+    // Listen first: transcribe actual spoken words on normalized speaker audio; never burn fake title captions
     let captionPages = [];
+    let segTranscript = "";
     try {
       const tr = await transcribeClip(bwPath, workDir);
-      if (tr?.words?.length) {
-        captionPages = formatWordsToCaptionPages(tr.words);
-        combinedTranscript += ` ${tr.fullTranscript || ""}`;
+      const rawWords = Array.isArray(tr?.words) ? tr.words : [];
+      const spokenWords = rawWords
+        .map((w) => ({
+          ...w,
+          text: String(w?.text || "")
+            .replace(/\[[^\]]*\]/g, "")
+            .trim(),
+        }))
+        .filter((w) => w.text.length > 0);
+      segTranscript = String(tr?.fullTranscript || spokenWords.map((w) => w.text).join(" "))
+        .replace(/\[[^\]]*\]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      console.log(
+        `[WISDOM:STT] seg=${i + 1} engine=${tr?.engine || "whisper.cpp"} words=${spokenWords.length} sample="${segTranscript.slice(0, 140)}"`
+      );
+      if (spokenWords.length >= 3) {
+        captionPages = formatWordsToCaptionPages(spokenWords);
+        combinedTranscript += ` ${segTranscript}`;
+      } else {
+        console.warn("[WISDOM:STT] No spoken words detected; leaving captions empty instead of guessing from page title.");
       }
-    } catch {}
-
-    if (captionPages.length === 0) {
-      const fallbackText = item.title || "Keep showing up quietly until everything shifts.";
-      const uWords = buildUniformTimedWords(fallbackText, Math.min(exactDurSec, 12));
-      captionPages = formatWordsToCaptionPages(uWords);
-      combinedTranscript += ` ${fallbackText}`;
+    } catch (sttErr) {
+      console.warn(`[WISDOM:STT] seg=${i + 1} transcription failed: ${String(sttErr?.message || sttErr)}`);
     }
+
+    const segDerived = deriveTitleAndQuoteFromTranscript({
+      transcript: segTranscript,
+      speaker: item.speaker,
+      sourceTitle: item.title,
+      isCountdown: false,
+      itemCount: 1,
+    });
+    const cleanSegTitle = !isJunkSourceTitle(item.title)
+      ? stripEmojisAndNoise(item.title).slice(0, 68)
+      : segDerived.thumbQuote.slice(0, 68);
 
     segments.push({
       id: item.id || `seg-${i + 1}`,
       countdownNumber: isCountdown ? i + 1 : undefined,
-      title: String(item.title || "Monochrome Reflection").slice(0, 68),
+      title: cleanSegTitle || "Quiet Reflection",
       speaker: String(item.speaker || "Reflection").slice(0, 40),
       sourceCredit: String(item.sourceUrl || ""),
       videoSrc: `wisdom-assets/${projectId}/${bwName}`,
@@ -342,7 +584,8 @@ export async function produceWisdomVideo(opts = {}) {
     itemCount: pickedItems.length,
   });
 
-  const finalTitle = String(opts.customTitle || pkg.youtubeTitle).trim().slice(0, 96);
+  const resolvedCustomTitle = opts.customTitle ? stripEmojisAndNoise(opts.customTitle) : "";
+  const finalTitle = String(resolvedCustomTitle || pkg.youtubeTitle).trim().slice(0, 96);
   const thumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
   const videoPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
 
@@ -404,6 +647,16 @@ export async function produceWisdomVideo(opts = {}) {
     inputProps: jobProps,
   });
   console.log(`[WISDOM:RENDER] Exported MP4 -> ${videoPath}`);
+
+  const outVol = await measureAudioVolume(videoPath);
+  console.log(
+    `[WISDOM:VERIFY] Final export audio: hasAudio=${outVol.hasAudio} meanDb=${outVol.meanVolumeDb} maxDb=${outVol.maxVolumeDb}`
+  );
+  if (!outVol.hasAudio || Number(outVol.meanVolumeDb) <= -62) {
+    throw new Error(
+      `Final rendered Wisdom MP4 has no audible audio (hasAudio=${outVol.hasAudio}, meanDb=${outVol.meanVolumeDb})`
+    );
+  }
 
   let youtubeUrl = "";
   const authStatus = checkYouTubeAuthFiles();
