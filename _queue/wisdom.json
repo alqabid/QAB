@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:34:12.930Z",
+  "updatedAt": "2026-12-15T18:34:37.254Z",
   "items": [
     {
       "id": "wis_yt_5xbaddvcik_bipt",
@@ -102,10 +102,13 @@
         "badge": "Long Clip (>7m)",
         "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:28:18.595Z",
       "vibe": "all",
-      "wisdomScore": 72
+      "wisdomScore": 72,
+      "youtubeUrl": "https://www.youtube.com/shorts/iKLhC1_zuI4",
+      "renderedTitle": "Denzel Washington: Why You Must Fall Forward Instead of Back",
+      "publishedAt": "2026-12-15T18:34:34.005Z"
     },
     {
       "id": "wis_dm_x8m88q6_bin7",
