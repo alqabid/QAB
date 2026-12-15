@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:48:04.772Z",
+  "updatedAt": "2026-12-15T17:53:28.887Z",
   "items": [
     {
       "id": "wis_dm_x99uyxy_ov6z",
@@ -250,9 +250,12 @@
         "badge": "Fits Short (42s)",
         "detail": "42s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "https://www.youtube.com/shorts/1JCMXx0DlP4",
+      "renderedTitle": "Music Moments: Pharrell Williams' SHOCKING Career Advice to Tyler The Creator 🤯",
+      "publishedAt": "2026-12-15T17:53:25.090Z"
     }
   ]
 }
