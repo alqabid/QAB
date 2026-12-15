@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=23" />
+    <link rel="stylesheet" href="styles.css?v=24" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -40,10 +40,10 @@
 
           <nav class="nav-links" aria-label="Primary">
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
-            <button type="button" class="nav-btn" data-nav="documentary">YouTube Videos</button>
-            <button type="button" class="nav-btn" data-nav="create">Shorts Studio</button>
+            <button type="button" class="nav-btn" data-nav="documentary">Videos</button>
+            <button type="button" class="nav-btn" data-nav="create">Shorts</button>
             <button type="button" class="nav-btn" data-nav="news">
-              News &amp; X
+              News
               <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
             </button>
             <button type="button" class="nav-btn" data-nav="approvals">
@@ -51,10 +51,23 @@
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
               <span id="navLiveDot" class="nav-live-dot"></span>
             </button>
-            <button type="button" class="nav-btn" data-nav="published">Analytics</button>
+            <button type="button" class="nav-btn" data-nav="published">Library</button>
           </nav>
 
           <div class="topbar-right">
+            <button id="studioSettingsBtn" type="button" class="pill-btn pill-soft icon-only-btn" title="Studio Preferences &amp; Engines" aria-label="Studio Preferences">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+            </button>
             <button id="themeToggleBtn" type="button" class="pill-btn pill-soft theme-toggle-btn" title="Switch to dark mode" aria-label="Switch to dark mode">
               <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -149,57 +162,60 @@
             </h1>
 
             <p class="hero-sub">
-              Turn streamer clips or any YouTube link into viral Shorts or 2D animated cartoons — with auto face-tracking, neural voiceover, and live lip-sync.
+              Long-form 16:9 documentaries, script-to-video edits, 2D cartoons, and viral Shorts assembled from source footage to upload.
             </p>
 
             <div class="hero-cta-stack">
               <div class="hero-cta-row">
                 <button type="button" class="pill-btn pill-dark" data-nav="documentary">
-                  YouTube Videos (16:9) 🎬
+                  Create YouTube Video
                 </button>
                 <button type="button" class="pill-btn pill-outline" data-nav="create">
-                  Create Live Short
-                </button>
-                <button type="button" class="pill-btn pill-cartoon" data-nav="cartoon">
-                  2D Cartoon Studio
-                </button>
-                <button type="button" class="pill-btn pill-outline" data-nav="storyboard">
-                  Script &amp; Storyboard
-                </button>
-                <button type="button" class="pill-btn pill-outline" data-nav="news">
-                  World News Desk ★
+                  Create Short
                 </button>
               </div>
-              <button type="button" class="text-link-cta" data-nav="approvals">
-                Review queue
-              </button>
+              <div class="hero-quick-links">
+                <button type="button" class="text-link-cta" data-nav="cartoon">2D Cartoon</button>
+                <span class="hero-link-sep">·</span>
+                <button type="button" class="text-link-cta" data-nav="storyboard">Storyboard</button>
+                <span class="hero-link-sep">·</span>
+                <button type="button" class="text-link-cta" data-nav="news">World News</button>
+                <span class="hero-link-sep">·</span>
+                <button type="button" class="text-link-cta" data-nav="approvals">Review Queue</button>
+              </div>
             </div>
           </div>
 
           <div id="homeCommandCenter" class="cmd-center hidden">
             <div class="cmd-head">
               <div>
-                <h2 class="page-title" style="margin:0">Creator Command Center</h2>
-                <p class="page-desc" style="margin:2px 0 0">Paste any YouTube movie/video or public X post, check daily pacing &amp; channel health.</p>
+                <h2 class="page-title" style="margin:0">Production Desk</h2>
+                <p class="page-desc" style="margin:2px 0 0">Drop any YouTube video, movie, or X post URL to start a new cut.</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap">
-                <button type="button" class="pill-btn pill-dark" data-nav="create">+ New Short</button>
-                <button type="button" class="pill-btn pill-outline" data-nav="news">News &amp; X</button>
-                <button type="button" class="pill-btn pill-soft" data-nav="approvals">Review Queue</button>
+                <button type="button" class="pill-btn pill-dark" data-nav="documentary">+ New Video</button>
+                <button type="button" class="pill-btn pill-outline" data-nav="create">+ New Short</button>
+                <button type="button" class="pill-btn pill-soft" data-nav="news">World News</button>
               </div>
             </div>
 
             <div class="cmd-quickbar">
-              <span class="x-import-badge">⚡ Quick Paste</span>
+              <span class="x-import-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                Import URL
+              </span>
               <input
                 id="homeQuickUrlInput"
                 type="url"
                 class="field-input x-import-input"
-                placeholder="Paste any YouTube movie/video OR public X post URL (x.com/…) to start…"
+                placeholder="Paste a YouTube video, movie, or X post link (x.com/...)..."
                 autocomplete="off"
               />
               <button id="homeQuickUrlBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
-                Go →
+                Continue
               </button>
               <span id="homeQuickUrlHint" class="x-import-hint"></span>
             </div>
@@ -210,73 +226,21 @@
 
           <div class="home-metrics">
             <div class="mini-stat" data-nav="create">
-              <div class="mini-stat-label">Next Auto-Run</div>
+              <div class="mini-stat-label">Next Schedule</div>
               <div id="homeCountdown" class="mini-stat-val mono">--:--:--</div>
               <div id="homeNextLocal" class="mini-stat-sub">Every 4h UTC</div>
             </div>
             <div class="mini-stat" data-nav="approvals">
-              <div class="mini-stat-label">Queue</div>
+              <div class="mini-stat-label">Approval Queue</div>
               <div id="homePendingVal" class="mini-stat-val">0 ready</div>
-              <div class="mini-stat-sub">Confirms before publish</div>
+              <div class="mini-stat-sub">Waiting for review</div>
             </div>
             <div class="mini-stat" data-nav="tracker">
-              <div class="mini-stat-label">Live Status</div>
+              <div class="mini-stat-label">Pipeline</div>
               <div id="homeEngineVal" class="mini-stat-val">Ready</div>
-              <div id="homeEngineSub" class="mini-stat-sub">View build timing</div>
+              <div id="homeEngineSub" class="mini-stat-sub">View active builds</div>
             </div>
           </div>
-
-          <div class="home-caps">
-            <span class="home-cap-pill">Wan 2.2 + LTX-Video AI Cinema</span>
-            <span class="home-cap-pill">PySceneDetect Smart Cuts</span>
-            <span class="home-cap-pill">Faster-Whisper + Kokoro-82M</span>
-            <span class="home-cap-pill">BiRefNet + ACE-Step MIT</span>
-            <span class="home-cap-pill">Remotion + FFmpeg Engine</span>
-          </div>
-
-          <section id="homeOpenStackCard" class="open-stack-card" aria-label="100% Free Open-Source Engine Stack">
-            <div class="open-stack-head">
-              <div>
-                <h3 class="open-stack-title">100% Free Open-Source Video &amp; AI Stack</h3>
-                <p class="open-stack-sub">Self-contained open-weights pipeline — zero per-minute SaaS fees</p>
-              </div>
-              <span class="doc-mini-badge">8 Active Engines</span>
-            </div>
-            <div class="open-stack-grid">
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>Wan 2.2</strong><span class="open-stack-lic">Apache 2.0</span></div>
-                <span class="open-stack-role">I2V / T2V 14B cinema B-roll</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>LTX-Video</strong><span class="open-stack-lic">Open Weights</span></div>
-                <span class="open-stack-role">Fast DiT multi-shot video fallback</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>PySceneDetect</strong><span class="open-stack-lic">BSD</span></div>
-                <span class="open-stack-role">Shot boundaries + OpenCV motion picks</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>Faster-Whisper</strong><span class="open-stack-lic">MIT</span></div>
-                <span class="open-stack-role">CTranslate2 4x word-accurate captions</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>BiRefNet</strong><span class="open-stack-lic">MIT</span></div>
-                <span class="open-stack-role">HD portrait hair &amp; edge matting</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>Kokoro-82M</strong><span class="open-stack-lic">Apache 2.0</span></div>
-                <span class="open-stack-role">Natural local ONNX neural speech</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>ACE-Step</strong><span class="open-stack-lic">MIT</span></div>
-                <span class="open-stack-role">Original AI documentary underscores</span>
-              </div>
-              <div class="open-stack-item">
-                <div class="open-stack-top"><strong>Remotion + FFmpeg</strong><span class="open-stack-lic">OSS</span></div>
-                <span class="open-stack-role">1080p transitions, LUTs &amp; mastering</span>
-              </div>
-            </div>
-          </section>
         </main>
 
         <!-- PAGE 2: CREATE (LIVE SHORTS) -->
@@ -419,7 +383,7 @@
               />
               <div id="youtubePreviewCard" class="yt-preview-card hidden"></div>
               <div class="streamer-chips" id="createClipCountChips">
-                <button type="button" class="streamer-chip selected" data-clipcount="auto" id="autoClipCountChip">Auto · AI Pick</button>
+                <button type="button" class="streamer-chip selected" data-clipcount="auto" id="autoClipCountChip">Auto</button>
                 <button type="button" class="streamer-chip" data-clipcount="1">1 Clip</button>
                 <button type="button" class="streamer-chip" data-clipcount="2">2 Parts</button>
                 <button type="button" class="streamer-chip" data-clipcount="3">3 Parts</button>
@@ -701,111 +665,114 @@
           </div>
         </section>
 
-        <!-- PAGE 2E: YOUTUBE VIDEOS STUDIO (16:9 FULL-LENGTH: AI DOCUMENTARY / ESSAYS + SCRIPT-TO-VIDEO) -->
+        <!-- PAGE 2E: YOUTUBE VIDEOS STUDIO (16:9 LONG-FORM + SCRIPT-TO-VIDEO) -->
         <section id="page-documentary" class="page">
           <div class="workspace-subnav" aria-label="YouTube 16:9 modes">
-            <button type="button" class="subnav-pill active" data-nav="documentary">YouTube Videos (16:9)</button>
-            <button type="button" class="subnav-pill" data-nav="create">Shorts Studio (9:16) →</button>
+            <button type="button" class="subnav-pill active" data-nav="documentary">YouTube Videos</button>
+            <button type="button" class="subnav-pill" data-nav="create">Shorts Studio</button>
           </div>
 
           <div class="page-head">
             <div>
-              <h2 class="page-title">YouTube Videos Studio (16:9 Full-Length)</h2>
+              <h2 class="page-title">YouTube Videos Studio</h2>
               <p class="page-desc">
-                Create full 16:9 YouTube documentaries, video essays, explainers, or paste your own script: AI runs deep research across Google, X, Instagram, TikTok &amp; YouTube to compile real clips and cinema editing.
+                Produce 16:9 documentaries, video essays, or script-led edits with verified citations and sourced footage.
               </p>
             </div>
             <div class="yt-mode-tabs" role="tablist" aria-label="Creation Mode">
               <button id="ytModeAiBtn" type="button" class="yt-mode-btn active" role="tab" aria-selected="true">
-                🎬 AI Documentary &amp; Video Essays
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Research &amp; Draft
               </button>
               <button id="ytModeScriptBtn" type="button" class="yt-mode-btn" role="tab" aria-selected="false">
-                📝 Script to Video (Paste Script)
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                From Script
               </button>
             </div>
           </div>
 
           <div id="ytAiSetupPanel" class="doc-setup-card">
             <div class="doc-form-row">
-              <div class="field-wrap" style="flex: 2; min-width: 240px;">
-                <label for="docTopicInput">Video Title or Subject</label>
+              <div class="field-wrap" style="flex: 1 1 100%;">
+                <label for="docTopicInput">Topic, Person, or Working Title</label>
                 <input
                   id="docTopicInput"
                   type="text"
-                  class="field-input"
-                  placeholder="e.g. How Bitcoin Rewrote Money, The Collapse of FTX, Elon Musk…"
+                  class="field-input doc-title-hero-input"
+                  placeholder="e.g. Mark Zuckerberg and Meta Empire, The Collapse of FTX..."
                   autocomplete="off"
                 />
               </div>
-              <div class="field-wrap" style="min-width: 170px;">
-                <label for="docFormatSelect">YouTube Video Format</label>
+            </div>
+
+            <div class="doc-form-row" style="margin-top: 12px;">
+              <div class="field-wrap" style="flex: 1; min-width: 155px;">
+                <label for="docFormatSelect">Format</label>
                 <select id="docFormatSelect" class="field-input">
                   <option value="documentary" selected>Documentary</option>
                   <option value="video-essay">Video Essay</option>
                   <option value="explainer">Deep Explainer</option>
-                  <option value="breakdown">Story / Drama Breakdown</option>
-                  <option value="biography">Biography Profile</option>
+                  <option value="breakdown">Story Breakdown</option>
+                  <option value="biography">Biography</option>
                 </select>
               </div>
-              <div class="field-wrap" style="min-width: 185px;">
-                <label>Subject Type</label>
+              <div class="field-wrap" style="min-width: 175px;">
+                <label>Subject</label>
                 <div class="streamer-chips" id="docTypeChips">
                   <button type="button" class="streamer-chip selected" data-doctype="auto">Auto</button>
                   <button type="button" class="streamer-chip" data-doctype="person">Person</button>
                   <button type="button" class="streamer-chip" data-doctype="topic">Topic</button>
                 </div>
               </div>
-              <div class="field-wrap" style="min-width: 205px;">
-                <label>Max Runtime (16:9)</label>
+              <div class="field-wrap" style="min-width: 185px;">
+                <label>Target Length</label>
                 <div class="streamer-chips" id="docDurationChips">
                   <button type="button" class="streamer-chip" data-docdur="3">3 min</button>
-                  <button type="button" class="streamer-chip selected" data-docdur="5">5 min ★</button>
-                  <button type="button" class="streamer-chip" data-docdur="8">8 min (Max)</button>
+                  <button type="button" class="streamer-chip selected" data-docdur="5">5 min</button>
+                  <button type="button" class="streamer-chip" data-docdur="8">8 min</button>
                 </div>
               </div>
-            </div>
-
-            <div class="doc-form-row" style="margin-top: 12px;">
-              <div class="field-wrap" style="flex: 1; min-width: 200px;">
-                <label for="docToneSelect">Cinematic Tone</label>
+              <div class="field-wrap" style="flex: 1.2; min-width: 185px;">
+                <label for="docToneSelect">Visual Tone</label>
                 <select id="docToneSelect" class="field-input">
-                  <option value="investigative" selected>Dark Investigative (SunnyV2 / Patrick Cc)</option>
-                  <option value="prestige">Cinematic Prestige (Netflix)</option>
+                  <option value="investigative" selected>Dark Investigative</option>
+                  <option value="prestige">Cinematic Prestige</option>
                   <option value="rise-and-fall">Rise &amp; Fall Chronicle</option>
-                  <option value="tech-empire">Modern Tech &amp; Empire (MagnatesMedia)</option>
+                  <option value="tech-empire">Tech &amp; Empire</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1; min-width: 200px;">
-                <label for="docThumbMoodSelect">Thumbnail Style Preset</label>
+              <div class="field-wrap" style="flex: 1.1; min-width: 175px;">
+                <label for="docThumbMoodSelect">Thumbnail Style</label>
                 <select id="docThumbMoodSelect" class="field-input">
-                  <option value="empire-noir" selected>Cinema Minimal (Founders Style) ★</option>
-                  <option value="spotlight-stage">Film Poster (Illuminated Style)</option>
+                  <option value="empire-noir" selected>Cinema Minimal</option>
+                  <option value="spotlight-stage">Film Poster</option>
                   <option value="scandal-files">Editorial Contrast</option>
                   <option value="mugshot-drama">Portrait Feature</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1.4; min-width: 220px;">
-                <label for="docNotesInput">Optional Storytelling Focus / Angle</label>
-                <input
-                  id="docNotesInput"
-                  type="text"
-                  class="field-input"
-                  placeholder="Optional focus (e.g. Focus on 2019-2024 global stadium expansion)"
-                  autocomplete="off"
-                />
-              </div>
+            </div>
+
+            <div class="field-wrap" style="margin-top: 12px;">
+              <label for="docNotesInput">Story Angle or Notes (Optional)</label>
+              <input
+                id="docNotesInput"
+                type="text"
+                class="field-input"
+                placeholder="Optional focus (e.g. Focus on the 2021 pivot and antitrust trials)"
+                autocomplete="off"
+              />
             </div>
 
             <div class="doc-actions-bar">
               <button id="docResearchBtn" type="button" class="pill-btn pill-dark">
-                🔍 Deep Research &amp; Draft Video
+                Draft Video
               </button>
               <button id="docBrowseSearchBtn" type="button" class="pill-btn pill-outline">
-                🌐 Browse Web &amp; Social Findings
+                Browse Sources
               </button>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer">
                 <input id="docAutoPickChk" type="checkbox" checked />
-                Use my exact title directly (skip popup)
+                Auto-select top match
               </label>
               <span id="docStatusMsg" class="doc-status-msg"></span>
             </div>
@@ -813,18 +780,21 @@
 
           <div id="ytScriptSetupPanel" class="doc-setup-card hidden">
             <div class="doc-form-row">
-              <div class="field-wrap" style="flex: 2; min-width: 260px;">
-                <label for="scriptTitleInput">YouTube Video Title</label>
+              <div class="field-wrap" style="flex: 1 1 100%;">
+                <label for="scriptTitleInput">Video Title</label>
                 <input
                   id="scriptTitleInput"
                   type="text"
-                  class="field-input"
+                  class="field-input doc-title-hero-input"
                   placeholder="e.g. Why Everyone Is Switching From Big Tech Clouds"
                   autocomplete="off"
                 />
               </div>
-              <div class="field-wrap" style="flex: 1; min-width: 170px;">
-                <label for="scriptFormatSelect">Video Format</label>
+            </div>
+
+            <div class="doc-form-row" style="margin-top: 12px;">
+              <div class="field-wrap" style="flex: 1; min-width: 155px;">
+                <label for="scriptFormatSelect">Format</label>
                 <select id="scriptFormatSelect" class="field-input">
                   <option value="video-essay" selected>Video Essay</option>
                   <option value="documentary">Documentary</option>
@@ -833,7 +803,7 @@
                   <option value="biography">Profile</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1; min-width: 180px;">
+              <div class="field-wrap" style="flex: 1; min-width: 170px;">
                 <label for="scriptToneSelect">Visual Tone</label>
                 <select id="scriptToneSelect" class="field-input">
                   <option value="investigative" selected>Dark Investigative</option>
@@ -842,10 +812,10 @@
                   <option value="tech-empire">Tech &amp; Empire</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1; min-width: 180px;">
+              <div class="field-wrap" style="flex: 1; min-width: 170px;">
                 <label for="scriptThumbMoodSelect">Thumbnail Style</label>
                 <select id="scriptThumbMoodSelect" class="field-input">
-                  <option value="empire-noir" selected>Cinema Minimal ★</option>
+                  <option value="empire-noir" selected>Cinema Minimal</option>
                   <option value="spotlight-stage">Film Poster</option>
                   <option value="scandal-files">Editorial Contrast</option>
                   <option value="mugshot-drama">Portrait Feature</option>
@@ -855,30 +825,30 @@
 
             <div class="field-wrap" style="margin-top: 12px;">
               <div class="script-meta-bar">
-                <label for="scriptBodyInput">Paste Your Full Script (keeps your exact wording; use # Headings or Chapter lines to split chapters)</label>
+                <label for="scriptBodyInput">Script (kept verbatim; use # Headings to split chapters)</label>
                 <span id="scriptWordMeta" class="mono doc-mini-badge">0 words · ~0.0 min</span>
               </div>
               <textarea
                 id="scriptBodyInput"
                 class="field-input script-textarea"
                 rows="8"
-                placeholder="# Intro&#10;Paste your narration script here... AI keeps your wording 100% intact, splits it into visual chapters, and searches X, Instagram, TikTok, YouTube &amp; Google for matching clips and sources."
+                placeholder="# Intro&#10;Paste your exact narration script here. Chapters are structured around your headings and paired with sourced footage."
               ></textarea>
             </div>
 
             <div class="field-wrap" style="margin-top: 10px;">
-              <label for="scriptMediaUrlsInput">Optional Specific Clips or Social Links (one X, Instagram Reel, TikTok, or YouTube URL per line)</label>
+              <label for="scriptMediaUrlsInput">Reference Clips or Source URLs (optional, one per line)</label>
               <textarea
                 id="scriptMediaUrlsInput"
                 class="field-input"
-                rows="2"
+                rows="3"
                 placeholder="https://x.com/user/status/...&#10;https://www.instagram.com/reel/...&#10;https://www.tiktok.com/@user/video/..."
               ></textarea>
             </div>
 
             <div class="doc-actions-bar">
               <button id="scriptBuildBtn" type="button" class="pill-btn pill-dark">
-                🔍 Research Script &amp; Compile Video Plan
+                Compile Video Plan
               </button>
               <span id="scriptStatusMsg" class="doc-status-msg"></span>
             </div>
@@ -889,44 +859,13 @@
               <div class="doc-col">
                 <div class="doc-panel">
                   <div class="doc-panel-head">
-                    <h3>Video Packaging</h3>
-                    <span id="docProviderBadge" class="mono doc-mini-badge">Qwen 4 Verified</span>
-                  </div>
-                  <div class="field-wrap">
-                    <label for="docTitleInput">YouTube Title (Long-Form 16:9)</label>
-                    <input id="docTitleInput" type="text" class="field-input" />
-                  </div>
-                  <div class="field-wrap" style="margin-top: 10px;">
-                    <label for="docLoglineInput">Story Hook / Summary</label>
-                    <textarea id="docLoglineInput" class="field-input" rows="2"></textarea>
-                  </div>
-                </div>
-
-                <div class="doc-panel">
-                  <div class="doc-panel-head">
-                    <h3>Verified Legit Official Socials</h3>
-                    <span class="doc-verified-pill">Wikidata Checked</span>
-                  </div>
-                  <div id="docSocialsList" class="doc-socials-row"></div>
-                </div>
-
-                <div id="docSocialFindingsPanel" class="doc-panel">
-                  <div class="doc-panel-head">
-                    <h3>Social &amp; Video Findings (X · IG · TikTok · YouTube)</h3>
-                    <span id="docSocialFindingsCount" class="doc-mini-badge">0 hits</span>
-                  </div>
-                  <div id="docSocialFindingsList" class="social-findings-grid"></div>
-                </div>
-
-                <div class="doc-panel">
-                  <div class="doc-panel-head">
-                    <h3>Documentary 16:9 Thumbnail</h3>
+                    <h3>16:9 Thumbnail</h3>
                     <div class="doc-thumb-mode-tabs">
                       <button id="docThumbModeGen" type="button" class="doc-thumb-mode-btn active">
-                        ✨ Pro Generated
+                        Generated
                       </button>
                       <button id="docThumbModeCustom" type="button" class="doc-thumb-mode-btn">
-                        📤 Upload My Own
+                        Upload Custom
                       </button>
                     </div>
                   </div>
@@ -935,22 +874,22 @@
                   <div id="docThumbGenPanel">
                     <div id="docThumbPreview" class="doc-thumb-stage">
                       <div class="doc-thumb-overhead"></div>
-                      <div id="docThumbStageWord" class="doc-thumb-behind-word">UNTOLD</div>
+                      <div id="docThumbStageWord" class="doc-thumb-behind-word">STORY</div>
                       <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
                       <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
                     </div>
                     <div class="doc-form-row" style="margin-top: 10px;">
                       <div class="field-wrap" style="flex: 1;">
-                        <label for="docThumbWordInput">Hook Words (2–3 Words Max)</label>
+                        <label for="docThumbWordInput">Backdrop Word (2-3 Words)</label>
                         <input id="docThumbWordInput" type="text" class="field-input" maxlength="20" placeholder="e.g. THE REAL STORY" />
                       </div>
                       <div class="field-wrap" style="flex: 1;">
-                        <label for="docThumbPlaqueInput">Subject / Mugshot Nameplate</label>
+                        <label for="docThumbPlaqueInput">Subject Nameplate</label>
                         <input id="docThumbPlaqueInput" type="text" class="field-input" maxlength="28" />
                       </div>
                     </div>
                     <div class="field-wrap" style="margin-top: 8px;">
-                      <label for="docThumbPromptInput">Art Direction Prompt</label>
+                      <label for="docThumbPromptInput">Visual Direction</label>
                       <textarea id="docThumbPromptInput" class="field-input" rows="2"></textarea>
                     </div>
                   </div>
@@ -961,16 +900,20 @@
                       <input id="docCustomThumbFile" type="file" accept="image/png,image/jpeg,image/webp" hidden />
                       <img id="docCustomThumbImg" class="doc-thumb-custom-img hidden" alt="Custom Thumbnail Preview" />
                       <div id="docThumbDropPlaceholder" class="doc-thumb-drop-inner">
-                        <span class="doc-thumb-drop-icon">🖼️</span>
-                        <strong>Drop your designed 16:9 thumbnail here or click to browse</strong>
-                        <span class="doc-social-meta">PNG, JPG, or WebP · Auto-normalized cleanly to 1280×720</span>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                          <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <strong>Drop 16:9 artwork here or click to browse</strong>
+                        <span class="doc-social-meta">PNG, JPG, or WebP · Normalized to 1280×720</span>
                       </div>
                     </div>
                     <div class="doc-form-row" style="margin-top: 10px; justify-content: space-between; align-items: center;">
-                      <span id="docCustomThumbMeta" class="doc-social-meta">No custom image uploaded yet</span>
+                      <span id="docCustomThumbMeta" class="doc-social-meta">No custom image uploaded</span>
                       <div style="display: flex; gap: 8px;">
                         <button id="docCustomThumbBrowseBtn" type="button" class="pill-btn pill-soft">
-                          Choose Image
+                          Choose File
                         </button>
                         <button id="docCustomThumbClearBtn" type="button" class="pill-btn pill-outline hidden">
                           Remove
@@ -979,12 +922,43 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Title &amp; Packaging</h3>
+                    <span id="docProviderBadge" class="mono doc-mini-badge">Verified</span>
+                  </div>
+                  <div class="field-wrap">
+                    <label for="docTitleInput">YouTube Title (16:9)</label>
+                    <input id="docTitleInput" type="text" class="field-input" />
+                  </div>
+                  <div class="field-wrap" style="margin-top: 10px;">
+                    <label for="docLoglineInput">Story Hook</label>
+                    <textarea id="docLoglineInput" class="field-input" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Official Profiles</h3>
+                    <span class="doc-verified-pill">Wikidata</span>
+                  </div>
+                  <div id="docSocialsList" class="doc-socials-row"></div>
+                </div>
+
+                <div id="docSocialFindingsPanel" class="doc-panel">
+                  <div class="doc-panel-head">
+                    <h3>Sourced Clips (X · IG · TikTok · YouTube)</h3>
+                    <span id="docSocialFindingsCount" class="doc-mini-badge">0 hits</span>
+                  </div>
+                  <div id="docSocialFindingsList" class="social-findings-grid"></div>
+                </div>
               </div>
 
               <div class="doc-col">
                 <div class="doc-panel">
                   <div class="doc-panel-head">
-                    <h3>Animated Storyboard Chapters</h3>
+                    <h3>Storyboard Chapters</h3>
                     <span id="docChapterMeta" class="mono doc-mini-badge">0 chapters</span>
                   </div>
                   <div id="docChaptersList" class="doc-chapters-list"></div>
@@ -992,22 +966,22 @@
 
                 <div class="doc-panel">
                   <div class="doc-panel-head">
-                    <h3>Bibliography &amp; Verified Sources</h3>
-                    <span class="doc-mini-badge">Included in Video + Description</span>
+                    <h3>Citations &amp; Sources</h3>
+                    <span class="doc-mini-badge">Linked in Description</span>
                   </div>
                   <div id="docBibliographyList" class="doc-bib-list"></div>
                 </div>
 
                 <details id="docEngineConfigPanel" class="doc-panel engine-config-panel">
                   <summary class="engine-config-summary">
-                    <span>⚡ Open-Source AI &amp; Editing Engines</span>
-                    <span class="doc-mini-badge">Wan 2.2 · LTX-Video · PySceneDetect · Faster-Whisper · BiRefNet · ACE-Step</span>
+                    <span>Render Preferences</span>
+                    <svg class="engine-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </summary>
                   <div class="engine-config-grid">
                     <div class="field-wrap">
                       <label for="docAiVideoEngineSelect">AI B-Roll Generator</label>
                       <select id="docAiVideoEngineSelect" class="field-input">
-                        <option value="auto" selected>Auto: Wan 2.2 → LTX-Video</option>
+                        <option value="auto" selected>Auto: Wan 2.2 / LTX-Video</option>
                         <option value="wan2.2">Wan 2.2 Cinema</option>
                         <option value="ltx-video">LTX-Video Fast DiT</option>
                         <option value="off">Real Clips Only (Fastest)</option>
@@ -1016,28 +990,28 @@
                     <div class="field-wrap">
                       <label for="docMusicEngineSelect">Documentary Underscore</label>
                       <select id="docMusicEngineSelect" class="field-input">
-                        <option value="curated" selected>Curated Cinema Beds (Fast)</option>
-                        <option value="ace-step">ACE-Step AI Original Score (MIT)</option>
+                        <option value="curated" selected>Curated Cinema Beds</option>
+                        <option value="ace-step">ACE-Step Original Score</option>
                       </select>
                     </div>
                     <div class="field-wrap">
                       <label for="docCutoutModelSelect">Portrait Cutout Model</label>
                       <select id="docCutoutModelSelect" class="field-input">
-                        <option value="birefnet-general-lite" selected>BiRefNet HD (Recommended)</option>
+                        <option value="birefnet-general-lite" selected>BiRefNet HD</option>
                         <option value="u2net_human_seg">U2Net Human</option>
                       </select>
                     </div>
                     <div class="field-wrap">
-                      <label for="docSttEngineSelect">Caption Timing Engine</label>
+                      <label for="docSttEngineSelect">Caption Timing</label>
                       <select id="docSttEngineSelect" class="field-input">
-                        <option value="auto" selected>Auto: Groq → Faster-Whisper → whisper.cpp</option>
-                        <option value="faster-whisper">Faster-Whisper Local (MIT)</option>
+                        <option value="auto" selected>Auto: Groq / Faster-Whisper</option>
+                        <option value="faster-whisper">Faster-Whisper Local</option>
                       </select>
                     </div>
                   </div>
                   <label class="engine-toggle-row">
                     <input id="docSmartEditChk" type="checkbox" checked />
-                    <span>PySceneDetect Smart Shot Cuts &amp; Motion Energy Selection</span>
+                    <span>PySceneDetect shot boundary &amp; motion selection</span>
                   </label>
                 </details>
 
@@ -1051,7 +1025,7 @@
                     Save Draft
                   </button>
                   <button id="docPublishBtn" type="button" class="pill-btn pill-dark">
-                    🎬 Render &amp; Publish Full Documentary →
+                    Render &amp; Publish
                   </button>
                 </div>
               </div>
@@ -1060,8 +1034,8 @@
 
           <div class="panel-box" style="margin-top: 22px;">
             <div class="panel-head">
-              <h3>Saved &amp; Published YouTube Videos</h3>
-              <span class="mono" style="font-size: 12px; color: var(--muted)">16:9 Long-Form Archive</span>
+              <h3>Saved &amp; Published Videos</h3>
+              <span class="mono" style="font-size: 12px; color: var(--muted)">16:9 Archive</span>
             </div>
             <div id="docSavedList" class="row-stack"></div>
           </div>
@@ -1073,49 +1047,30 @@
             <div>
               <h2 class="page-title">World News Desk</h2>
               <p class="page-desc">
-                Breaking stories across World, Sports, Entertainment &amp; Politics — with named subject photos, addictive scripts &amp; trending viral hashtags.
+                Breaking stories across World, Sports, Culture, and Tech assembled with sourced clips and narration.
               </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-              <select id="newsStyleSelect" class="sb-pill-select" title="Choose News Video Style">
-                <option value="tabloid-brief" selected>Style: Tabloid Brief (Sun #1)</option>
-                <option value="genz-culture">Style: Gen Z Culture (Rap/Athletes/Campus)</option>
-                <option value="auto">Style: Auto Mix</option>
-                <option value="direct-clip">Style: Direct Clip</option>
-                <option value="split-broadcast">Style: Split Broadcast</option>
-                <option value="deep-brief">Style: Deep Brief</option>
-              </select>
-              <select id="newsRegionSelect" class="sb-pill-select" title="Choose News Region">
-                <option value="global" selected>Region: Worldwide</option>
-                <option value="us">Region: USA</option>
-                <option value="uk">Region: UK</option>
-                <option value="europe">Region: Europe</option>
-                <option value="africa">Region: Africa</option>
-                <option value="middle-east">Region: Middle East</option>
-              </select>
-              <button id="newsAutopilotBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
-                Run Autopilot Now
-              </button>
               <button id="newsScanLiveBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
-                Scan Live News
+                Scan Live
               </button>
-              <button id="newsCloudScoutBtn" type="button" class="pill-btn pill-outline" style="padding:9px 15px; font-size:12.5px">
-                Cloud Auto-Scout
+              <button id="newsAutopilotBtn" type="button" class="pill-btn pill-dark" style="padding:9px 16px; font-size:12.5px">
+                Run Autopilot
               </button>
             </div>
           </div>
 
           <div class="x-import-bar" id="xImportBar">
-            <span class="x-import-badge" title="100% Free Public X Post Importer">𝕏 X Post</span>
+            <span class="x-import-badge" title="Public X Post Importer">X Post</span>
             <input
               id="xPostUrlInput"
               type="url"
               class="field-input x-import-input"
-              placeholder="Paste any public X (x.com / twitter.com) post URL to turn into a Short…"
+              placeholder="Paste any public X (x.com / twitter.com) post URL..."
               autocomplete="off"
             />
             <button id="xPostImportBtn" type="button" class="pill-btn pill-dark" style="padding:9px 15px; font-size:12.5px">
-              Import X Post
+              Import
             </button>
             <span id="xPostImportHint" class="x-import-hint"></span>
           </div>
@@ -1125,20 +1080,39 @@
               id="newsSearchInput"
               type="search"
               class="field-input news-search-input"
-              placeholder="Search people, topics, or outlets (e.g. Burna Boy, Travis Scott)…"
+              placeholder="Search people, topics, or outlets..."
               autocomplete="off"
             />
-            <button id="newsXOnlyBtn" type="button" class="streamer-chip" title="Show only trending &amp; imported X stories">
-              𝕏 X Only
+            <select id="newsStyleSelect" class="sb-pill-select" title="Video Style">
+              <option value="tabloid-brief" selected>Style: Tabloid Brief</option>
+              <option value="genz-culture">Style: Culture</option>
+              <option value="auto">Style: Auto Mix</option>
+              <option value="direct-clip">Style: Direct Clip</option>
+              <option value="split-broadcast">Style: Split Broadcast</option>
+              <option value="deep-brief">Style: Deep Brief</option>
+            </select>
+            <select id="newsRegionSelect" class="sb-pill-select" title="News Region">
+              <option value="global" selected>Worldwide</option>
+              <option value="us">USA</option>
+              <option value="uk">UK</option>
+              <option value="europe">Europe</option>
+              <option value="africa">Africa</option>
+              <option value="middle-east">Middle East</option>
+            </select>
+            <button id="newsXOnlyBtn" type="button" class="streamer-chip" title="Show only X stories">
+              X Only
             </button>
             <select id="newsPrivacySelect" class="sb-pill-select" title="YouTube Privacy on Publish">
-              <option value="public" selected>Publish: Public</option>
-              <option value="unlisted">Draft: Unlisted</option>
+              <option value="public" selected>Public</option>
+              <option value="unlisted">Unlisted</option>
             </select>
+            <button id="newsCloudScoutBtn" type="button" class="pill-btn pill-soft" style="padding:7px 13px; font-size:12px">
+              Auto-Scout
+            </button>
           </div>
 
           <div class="streamer-chips" id="newsCategoryChips" style="margin-bottom:16px">
-            <button type="button" class="streamer-chip selected" data-newscat="all">All Breaking ★</button>
+            <button type="button" class="streamer-chip selected" data-newscat="all">All Breaking</button>
             <button type="button" class="streamer-chip" data-newscat="world">World</button>
             <button type="button" class="streamer-chip" data-newscat="sports">Sports</button>
             <button type="button" class="streamer-chip" data-newscat="entertainment">Entertainment</button>
@@ -1362,8 +1336,73 @@
       </div>
     </div>
 
+    <!-- Studio Preferences & Production Engines Slide-Over Drawer -->
+    <div id="studioSettingsModal" class="settings-drawer-backdrop hidden" aria-hidden="true">
+      <aside class="settings-drawer" role="dialog" aria-label="Studio Preferences">
+        <div class="settings-drawer-head">
+          <div>
+            <h2 class="settings-drawer-title">Studio Preferences</h2>
+            <p class="settings-drawer-sub">Active open-source pipeline runtime &amp; workspace links</p>
+          </div>
+          <button id="closeStudioSettingsBtn" type="button" class="pill-btn pill-soft icon-only-btn" aria-label="Close Preferences">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <section id="homeOpenStackCard" class="open-stack-card" aria-label="Active Production Engines">
+          <div class="open-stack-head">
+            <h3 class="open-stack-title">Active Production Engines</h3>
+            <span class="doc-mini-badge">8 Open-Source Modules</span>
+          </div>
+          <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>Wan 2.2</strong><span class="open-stack-role">I2V / T2V 14B cinema shots</span></div>
+              <span class="open-stack-lic">Apache 2.0</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>LTX-Video</strong><span class="open-stack-role">Fast DiT multi-shot video fallback</span></div>
+              <span class="open-stack-lic">Open Weights</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>PySceneDetect</strong><span class="open-stack-role">Shot cuts &amp; OpenCV motion picks</span></div>
+              <span class="open-stack-lic">BSD</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>Faster-Whisper</strong><span class="open-stack-role">CTranslate2 word-level timing</span></div>
+              <span class="open-stack-lic">MIT</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>BiRefNet</strong><span class="open-stack-role">High-detail portrait matting</span></div>
+              <span class="open-stack-lic">MIT</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>Kokoro-82M</strong><span class="open-stack-role">Local ONNX neural voiceover</span></div>
+              <span class="open-stack-lic">Apache 2.0</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>ACE-Step</strong><span class="open-stack-role">Custom instrumental underscores</span></div>
+              <span class="open-stack-lic">MIT</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>Remotion + FFmpeg</strong><span class="open-stack-role">1080p compositing &amp; mastering</span></div>
+              <span class="open-stack-lic">OSS</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="settings-links-box">
+          <a href="https://www.youtube.com/@qabid1" target="_blank" rel="noopener noreferrer" class="pill-btn pill-outline" style="flex:1">
+            YouTube Channel ↗
+          </a>
+          <a href="https://github.com/alqabid/QAB/actions" target="_blank" rel="noopener noreferrer" class="pill-btn pill-soft" style="flex:1">
+            GitHub Actions ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=33"></script>
+    <script src="app.js?v=34"></script>
   </body>
 </html>

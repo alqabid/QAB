@@ -5222,7 +5222,7 @@ function renderDocumentaryDossier() {
         .map(
           (s) => `
           <a class="doc-social-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
-            <span>✓ ${escapeHtml(s.label)}</span>
+            <span>${escapeHtml(s.label)}</span>
             <strong>${escapeHtml(s.handle)}</strong>
             ${s.followers ? `<span class="doc-social-meta">(${escapeHtml(s.followers)})</span>` : ""}
           </a>
@@ -5252,7 +5252,7 @@ function renderDocumentaryDossier() {
           <a class="social-finding-card" href="${escapeHtml(sp.url)}" target="_blank" rel="noopener noreferrer">
             <div class="social-finding-top">
               <span class="plat-badge plat-${escapeHtml(plat)}">${escapeHtml(sp.creditLabel || plat.toUpperCase())}</span>
-              ${sp.isVideoCandidate ? `<span class="doc-mini-badge">🎬 Video Clip</span>` : ""}
+              ${sp.isVideoCandidate ? `<span class="doc-mini-badge">Video Clip</span>` : ""}
             </div>
             <div class="social-finding-title">${escapeHtml(sp.title || sp.url)}</div>
             ${sp.snippet ? `<div class="social-finding-snip">${escapeHtml(sp.snippet)}</div>` : ""}
@@ -5452,7 +5452,7 @@ function openDocDisambigModal(searchData) {
           .map(
             (c, idx) => `
           <button type="button" class="doc-cand-card" data-cand-idx="${idx}">
-            ${c.imageUrl ? `<img src="${escapeHtml(c.imageUrl)}" class="doc-cand-thumb" alt="" />` : `<div class="doc-cand-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">🔎</div>`}
+            ${c.imageUrl ? `<img src="${escapeHtml(c.imageUrl)}" class="doc-cand-thumb" alt="" />` : `<div class="doc-cand-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--muted)">SRC</div>`}
             <div style="min-width:0; flex:1">
               <div class="doc-cand-title">${escapeHtml(c.title)}</div>
               <div class="doc-cand-desc">${escapeHtml(c.description || c.snippet || "Topic match")}</div>
@@ -5632,8 +5632,12 @@ async function handlePublishDocumentary() {
 function switchYouTubeVideoMode(mode) {
   const isScript = mode === "script" || mode === "script-to-video";
   state.docCreationMode = isScript ? "script-to-video" : "ai-research";
-  document.getElementById("ytModeAiBtn")?.classList.toggle("active", !isScript);
-  document.getElementById("ytModeScriptBtn")?.classList.toggle("active", isScript);
+  const aiBtn = document.getElementById("ytModeAiBtn");
+  const scriptBtn = document.getElementById("ytModeScriptBtn");
+  aiBtn?.classList.toggle("active", !isScript);
+  aiBtn?.setAttribute("aria-selected", String(!isScript));
+  scriptBtn?.classList.toggle("active", isScript);
+  scriptBtn?.setAttribute("aria-selected", String(isScript));
   document.getElementById("ytAiSetupPanel")?.classList.toggle("hidden", isScript);
   document.getElementById("ytScriptSetupPanel")?.classList.toggle("hidden", !isScript);
 }
@@ -5848,6 +5852,20 @@ function renderSavedDocumentaries() {
   });
 }
 
+function openStudioSettings() {
+  const modal = document.getElementById("studioSettingsModal");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeStudioSettings() {
+  const modal = document.getElementById("studioSettingsModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+}
+
 function bindDocumentaryEvents() {
   document.querySelectorAll("#docTypeChips .streamer-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -5929,6 +5947,15 @@ function bindDocumentaryEvents() {
     }
   });
   document.getElementById("docPublishBtn")?.addEventListener("click", handlePublishDocumentary);
+
+  document.getElementById("studioSettingsBtn")?.addEventListener("click", openStudioSettings);
+  document.getElementById("closeStudioSettingsBtn")?.addEventListener("click", closeStudioSettings);
+  document.getElementById("studioSettingsModal")?.addEventListener("click", (e) => {
+    if (e.target?.id === "studioSettingsModal") closeStudioSettings();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeStudioSettings();
+  });
 }
 
 async function init() {
