@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:57:22.082Z",
+  "updatedAt": "2026-12-15T18:57:38.848Z",
   "items": [
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -36,10 +36,11 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "READY",
+      "status": "QUEUED",
       "createdAt": "2026-12-15T18:57:11.616Z",
       "vibe": "all",
-      "wisdomScore": 65
+      "wisdomScore": 65,
+      "queuedAt": "2026-12-15T18:57:38.379Z"
     },
     {
       "id": "wis_dm_x7u7lc8_cnqq",
