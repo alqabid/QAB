@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:04:38.806Z",
+  "updatedAt": "2026-12-15T19:04:50.835Z",
   "items": [
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -141,11 +141,14 @@
         "badge": "Fits Short (24s)",
         "detail": "24s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:57:11.474Z",
       "vibe": "all",
       "wisdomScore": 72,
-      "queuedAt": "2026-12-15T18:57:21.541Z"
+      "queuedAt": "2026-12-15T18:57:21.541Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/TZOU-Rh_RE0",
+      "renderedTitle": "Your Pain Is Fuel, Not Your Prison",
+      "publishedAt": "2026-12-15T19:04:48.293Z"
     },
     {
       "id": "wis_yt_t9gvdekij9_k1v4",
@@ -833,6 +836,8 @@
     "https://dailymotion.com/video/x4jzw19",
     "https://www.youtube.com/watch?v=r72a19lbz7k",
     "https://dailymotion.com/video/x9fkbjk",
+    "https://dailymotion.com/video/x9w1wvg",
+    "https://dailymotion.com/video/x9sks3q",
     "https://www.youtube.com/watch?v=obkqjasnqk0",
     "https://dailymotion.com/video/x8m88q6",
     "https://www.youtube.com/watch?v=4nqrj24uavg",
