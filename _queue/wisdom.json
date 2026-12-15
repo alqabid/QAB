@@ -1,46 +1,6 @@
 {
-  "updatedAt": "2026-12-15T18:34:57.820Z",
+  "updatedAt": "2026-12-15T18:40:46.523Z",
   "items": [
-    {
-      "id": "wis_dm_x8dbjc4_k1sx",
-      "platform": "dailymotion",
-      "title": "MORGAN FREEMAN, has the most beautiful voice in American cinema and his experiences in acting an",
-      "speaker": "quotes time",
-      "sourceUrl": "https://www.dailymotion.com/video/x8dbjc4",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/UAeEa1gqkiHvNxY-f/x480",
-      "durationSec": 593,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:34:56.673Z",
-      "vibe": "all",
-      "wisdomScore": 51
-    },
-    {
-      "id": "wis_yt_vsceuipbpx_k1v3",
-      "platform": "youtube",
-      "title": "THE MINDSET OF A WINNER",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=VSceuiPBpxY",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/VSceuiPBpxY/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:34:56.751Z",
-      "vibe": "all",
-      "wisdomScore": 52
-    },
     {
       "id": "wis_yt_t9gvdekij9_k1v4",
       "platform": "youtube",
@@ -80,6 +40,49 @@
       "createdAt": "2026-12-15T18:34:56.752Z",
       "vibe": "all",
       "wisdomScore": 72
+    },
+    {
+      "id": "wis_yt_vsceuipbpx_k1v3",
+      "platform": "youtube",
+      "title": "THE MINDSET OF A WINNER",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=VSceuiPBpxY",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/VSceuiPBpxY/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "PUBLISHED",
+      "createdAt": "2026-12-15T18:34:56.751Z",
+      "vibe": "all",
+      "wisdomScore": 52,
+      "youtubeUrl": "https://www.youtube.com/shorts/ZqaYKzfEuLU",
+      "renderedTitle": "SKEntertainment: J Cole apologized for the Kendrick Lamar diss The fans",
+      "publishedAt": "2026-12-15T18:40:42.186Z"
+    },
+    {
+      "id": "wis_dm_x8dbjc4_k1sx",
+      "platform": "dailymotion",
+      "title": "MORGAN FREEMAN, has the most beautiful voice in American cinema and his experiences in acting an",
+      "speaker": "quotes time",
+      "sourceUrl": "https://www.dailymotion.com/video/x8dbjc4",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/UAeEa1gqkiHvNxY-f/x480",
+      "durationSec": 593,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T18:34:56.673Z",
+      "vibe": "all",
+      "wisdomScore": 51
     },
     {
       "id": "wis_dm_xb5ea2y_k1sx",
