@@ -1,17 +1,17 @@
 {
-  "state": "error",
+  "state": "healed_retrying",
   "action": "publish-wisdom",
   "proposalId": "prop_mxmfzo2z_f2db",
-  "runNumber": 260,
-  "runId": 49602531096,
+  "runNumber": 262,
+  "runId": 49602617216,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "wisdom_failed",
-  "errorSummary": "Error: yt-dlp exited with code 1: ERROR: [youtube] lW508pBeih8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on ",
-  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
-  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
+  "category": "remotion_repair",
+  "errorSummary": "frame=   78 fps= 52 q=26.0 size=       0KiB time=00:00:00.93 bitrate=   0.4kbits/s dup=3 drop=0 speed=0.624x    \rframe=  106 fps= 53 q=26.0 size=     256KiB time=00:00:01.94 bitrate=1080.5kbits/s dup=3 drop=0 speed=0.969x    \rframe=  131 fp",
+  "diagnosis": "Remotion headless browser or bundle server crashed during render.",
+  "fixSummary": "Purged temporary Remotion/Chromium caches and prepared clean render retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:30:44.434Z"
+  "updatedAt": "2026-12-15T17:31:24.754Z"
 }
