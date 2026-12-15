@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:30:46.008Z",
+  "updatedAt": "2026-12-15T17:32:08.206Z",
   "items": [
     {
       "id": "wis_yt_fscbek8csi_4mtd",
@@ -92,9 +92,12 @@
         "badge": "Fits Short (47s)",
         "detail": "47s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "READY",
+      "status": "RENDERED",
       "createdAt": "2026-12-15T17:26:57.914Z",
-      "vibe": "all"
+      "vibe": "all",
+      "youtubeUrl": "",
+      "renderedTitle": "Variety: Tyler, The Creator Full Interview at the Actor Awards",
+      "publishedAt": "2026-12-15T17:32:05.491Z"
     },
     {
       "id": "wis_dm_x3y7nwt_4mm2",

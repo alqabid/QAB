@@ -1,17 +1,17 @@
 {
-  "state": "healed_retrying",
+  "state": "healthy",
   "action": "publish-wisdom",
   "proposalId": "prop_mxmfzo2z_f2db",
-  "runNumber": 262,
-  "runId": 49602617216,
+  "runNumber": 257,
+  "runId": 49599149491,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "remotion_repair",
-  "errorSummary": "frame=   78 fps= 52 q=26.0 size=       0KiB time=00:00:00.93 bitrate=   0.4kbits/s dup=3 drop=0 speed=0.624x    \rframe=  106 fps= 53 q=26.0 size=     256KiB time=00:00:01.94 bitrate=1080.5kbits/s dup=3 drop=0 speed=0.969x    \rframe=  131 fp",
-  "diagnosis": "Remotion headless browser or bundle server crashed during render.",
-  "fixSummary": "Purged temporary Remotion/Chromium caches and prepared clean render retry.",
-  "userActionRequired": "",
+  "category": "completed",
+  "errorSummary": "",
+  "diagnosis": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
+  "fixSummary": "",
+  "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T17:31:24.754Z"
+  "updatedAt": "2026-12-15T17:32:05.493Z"
 }
