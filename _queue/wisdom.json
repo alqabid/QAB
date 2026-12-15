@@ -1,6 +1,126 @@
 {
-  "updatedAt": "2026-12-15T22:27:28.532Z",
+  "updatedAt": "2026-12-15T22:27:36.308Z",
   "items": [
+    {
+      "id": "wis_dm_x6hblzm_v8cr",
+      "platform": "dailymotion",
+      "title": "10 LAZY BEAUTY HACKS THAT WORK TRIED AND TESTED",
+      "speaker": "5-Minute Crafts",
+      "sourceUrl": "https://www.dailymotion.com/video/x6hblzm",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/NMyqI1gCCrUHrFgGr/x480",
+      "durationSec": 516,
+      "formatAdvice": {
+        "recommendedMode": "long",
+        "maxLongSec": 420,
+        "badge": "Long Clip (>7m)",
+        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.307Z",
+      "vibe": "musicians",
+      "wisdomScore": 51
+    },
+    {
+      "id": "wis_yt_gibqub2apn_v8e2",
+      "platform": "youtube",
+      "title": "Tyler, The Creator - advice on embracing yourself…",
+      "speaker": "Tyler, the Creator",
+      "sourceUrl": "https://www.youtube.com/watch?v=gibQuB2aPNs",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/gibQuB2aPNs/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.354Z",
+      "vibe": "musicians",
+      "wisdomScore": 58
+    },
+    {
+      "id": "wis_yt_yjuvkwmfzu_v8e2",
+      "platform": "youtube",
+      "title": "(MOTIVATION) Tyler The Creator's Advice On Money \\u0026 Success",
+      "speaker": "Tyler the Creator",
+      "sourceUrl": "https://www.youtube.com/watch?v=YJUvKwMfZuQ",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/YJUvKwMfZuQ/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.354Z",
+      "vibe": "musicians",
+      "wisdomScore": 58
+    },
+    {
+      "id": "wis_dm_x8m7zo_v8cr",
+      "platform": "dailymotion",
+      "title": "2pac medley rien a perdre et mon public tupac",
+      "speaker": "2pac_resurrection",
+      "sourceUrl": "https://www.dailymotion.com/video/x8m7zo",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/tDdq1gw3pa8jDiJu/x480",
+      "durationSec": 104,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "104s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.307Z",
+      "vibe": "musicians",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x8o0jq_v8cr",
+      "platform": "dailymotion",
+      "title": "2pac hommage son triste exclus tupac",
+      "speaker": "2pac_resurrection",
+      "sourceUrl": "https://www.dailymotion.com/video/x8o0jq",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/tY361gsQ3gzw8W1q/x480",
+      "durationSec": 267,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 5m Long",
+        "detail": "267s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (5m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.307Z",
+      "vibe": "musicians",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x4vi58g_v8cr",
+      "platform": "dailymotion",
+      "title": "Audio Push - Pharrell Taught Us To Work On Music With No Fears (247HH Exclusive) (247HH Exclusiv",
+      "speaker": "247HH.com",
+      "sourceUrl": "https://www.dailymotion.com/video/x4vi58g",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/HaVe01gy31DzUO3Qf/x480",
+      "durationSec": 210,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 4m Long",
+        "detail": "210s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (4m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-15T22:27:35.307Z",
+      "vibe": "musicians",
+      "wisdomScore": 71
+    },
     {
       "id": "wis_yt_dlmaiyd7j4_ub7y",
       "platform": "youtube",
@@ -708,123 +828,6 @@
       },
       "status": "READY",
       "createdAt": "2026-12-15T18:03:52.529Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x1zu961_g3f5",
-      "platform": "dailymotion",
-      "title": "TRANSCENDANCE EN 3D - Bande-annonce VF",
-      "speaker": "CoteCine",
-      "sourceUrl": "https://www.dailymotion.com/video/x1zu961",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/7CJ3f1gUHcqAuKSau/x480",
-      "durationSec": 143,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 3m Long",
-        "detail": "143s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (3m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:52.529Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x1zu90l_g3f5",
-      "platform": "dailymotion",
-      "title": "TRANSCENDANCE EN 3D - Bande-annonce VO",
-      "speaker": "CoteCine",
-      "sourceUrl": "https://www.dailymotion.com/video/x1zu90l",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/7CJ0b1gSzVWsBdAQH/x480",
-      "durationSec": 96,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "96s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (2m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:52.529Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x1h831r_g3f4",
-      "platform": "dailymotion",
-      "title": "Transcendence - What Is Transcendence - Featurette",
-      "speaker": "Reviewer.fr",
-      "sourceUrl": "https://www.dailymotion.com/video/x1h831r",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/5L1Pl1gw5y-3WyeMa/x480",
-      "durationSec": 141,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 3m Long",
-        "detail": "141s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (3m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:03:52.529Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x99uyxy_ov6z",
-      "platform": "dailymotion",
-      "title": "Transform Your Life: Conquering 5 Challenges - Inspirational Speech",
-      "speaker": "Simply Spiritual",
-      "sourceUrl": "https://www.dailymotion.com/video/x99uyxy",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/XR7bc1gsj7gbTT82L/x480",
-      "durationSec": 474,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "8m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all"
-    },
-    {
-      "id": "wis_dm_x72cx5d_ov6z",
-      "platform": "dailymotion",
-      "title": "Ben Miller Interview - Comedy Inspirations & Advice",
-      "speaker": "Red Carpet News TV",
-      "sourceUrl": "https://www.dailymotion.com/video/x72cx5d",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/PTl3H1cldxz_tZPxr/x480",
-      "durationSec": 102,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "102s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (2m max 7m)."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T17:42:42.155Z",
-      "vibe": "all",
-      "youtubeUrl": "https://www.youtube.com/shorts/oYbFmcZlKdI",
-      "renderedTitle": "Red Carpet News TV: Ben Miller Interview - Comedy Inspirations & Advice",
-      "publishedAt": "2026-12-15T17:54:45.148Z"
-    },
-    {
-      "id": "wis_dm_x8e3oaa_ov6z",
-      "platform": "dailymotion",
-      "title": "Greatest Advice In Life",
-      "speaker": "The_Messenger",
-      "sourceUrl": "https://www.dailymotion.com/video/x8e3oaa",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/UFeko1gsjVDbw7UwD/x480",
-      "durationSec": 12,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Fits Short (12s)",
-        "detail": "12s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T17:42:42.155Z",
       "vibe": "all"
     }
   ],
