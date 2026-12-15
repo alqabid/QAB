@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:32:54.423Z",
+  "updatedAt": "2026-12-15T22:33:34.237Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -382,11 +382,14 @@
         "badge": "Choose: Short or 3m Long",
         "detail": "153s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:26:27.330Z",
       "vibe": "all",
       "wisdomScore": 85,
-      "queuedAt": "2026-12-15T22:26:42.787Z"
+      "queuedAt": "2026-12-15T22:26:42.787Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/7egyj4gAulk",
+      "renderedTitle": "Success Is About Making a Difference, Not Just Money",
+      "publishedAt": "2026-12-15T22:33:31.561Z"
     },
     {
       "id": "wis_yt_scrbcq2uxj_cnun",
@@ -861,6 +864,7 @@
     "https://dailymotion.com/video/x8m88q6",
     "https://www.youtube.com/watch?v=4nqrj24uavg",
     "https://www.youtube.com/watch?v=l_qor0fq4sq",
+    "https://dailymotion.com/video/x8rfj9z",
     "https://www.youtube.com/watch?v=dlmaiyd7-j4",
     "https://dailymotion.com/video/x8w870m",
     "https://www.youtube.com/watch?v=5xbaddvciko",
