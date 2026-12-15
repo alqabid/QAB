@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI } from "@google/genai";
@@ -45,6 +46,7 @@ import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-
 import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
 import { classifySocialUrl, searchSocialFindings } from "./lib/social-researcher.mjs";
+import { coalesceDocumentaryChapters } from "./lib/script-planner.mjs";
 import { fetchFreeXPost } from "./lib/x-media.mjs";
 import { transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
@@ -746,20 +748,25 @@ async function harvestRealVideoClips(
   workDir,
   publicStageDir,
   projectId,
-  { socialVideoUrls = [], customMediaUrls = [], maxClips = 14 } = {}
+  { socialVideoUrls = [], customMediaUrls = [], maxClips = 10 } = {}
 ) {
   const clipFiles = [];
   const tempRawDir = path.join(workDir, "raw-clips");
   fs.mkdirSync(tempRawDir, { recursive: true });
 
-  // 0. Prioritize explicit user-pasted & deep-researched X/Instagram/TikTok/YouTube social videos
+  // 0. Prioritize explicit user-pasted & deep-researched X/Instagram/TikTok/YouTube video URLs (skip plain web articles)
   const priorityInputs = [];
   const seenPriority = new Set();
   for (const item of [...(customMediaUrls || []), ...(socialVideoUrls || [])]) {
     const rawUrl = String(typeof item === "string" ? item : item?.url || "").trim();
     if (!/^https?:\/\//i.test(rawUrl) || seenPriority.has(rawUrl.toLowerCase())) continue;
-    seenPriority.add(rawUrl.toLowerCase());
     const cls = classifySocialUrl(rawUrl);
+    const isVideo =
+      typeof item === "object" && item !== null && item.isVideoCandidate === false
+        ? false
+        : cls.isVideoCandidate;
+    if (!isVideo) continue;
+    seenPriority.add(rawUrl.toLowerCase());
     priorityInputs.push({
       url: rawUrl,
       platform: item?.platform || cls.platform,
@@ -1170,6 +1177,25 @@ export async function produceDocumentary(opts = {}) {
       }).catch(() => ({ socialVideoUrls: [] }));
       socialVideoUrls = socFallback.socialVideoUrls || [];
     }
+    // Add user-pasted non-video reference URLs (e.g. sec.gov, ftc.gov, official blogs) into bibliography citations
+    if (Array.isArray(queuedDoc?.customMediaUrls) && queuedDoc.customMediaUrls.length > 0) {
+      const existingBib = Array.isArray(research.bibliography) ? [...research.bibliography] : [];
+      const seenBib = new Set(existingBib.map((b) => String(b?.url || "").toLowerCase()));
+      for (const ref of queuedDoc.customMediaUrls) {
+        const u = String(ref?.url || "").trim();
+        if (!u || ref?.isVideoCandidate || seenBib.has(u.toLowerCase())) continue;
+        seenBib.add(u.toLowerCase());
+        existingBib.push({
+          id: existingBib.length + 1,
+          title: `Reference Source (${ref.credit || ref.platform || "Web"})`,
+          publisher: ref.credit || "Reference",
+          url: u,
+          type: "reference",
+        });
+      }
+      research.bibliography = existingBib;
+    }
+
     clipFiles = await harvestRealVideoClips(
       topic,
       doc.canonicalTitle,
@@ -1180,7 +1206,7 @@ export async function produceDocumentary(opts = {}) {
       {
         socialVideoUrls,
         customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
-        maxClips: 14,
+        maxClips: 10,
       }
     );
 
@@ -1220,9 +1246,10 @@ export async function produceDocumentary(opts = {}) {
       }
     }
 
-    // Generate up to 3 bespoke 16:9 Wan2.2 AI cinema video clips (ZeroGPU I2V or HF Inference Providers)
+    // Generate up to 1-2 bespoke 16:9 Wan2.2 AI cinema video clips (capped low so ZeroGPU queues never stall renders)
+    const maxAiClips = clipFiles.length >= 4 ? 1 : 2;
     let aiVidCount = 0;
-    for (let bi = 0; bi < flatBeats.length && aiVidCount < 3; bi++) {
+    for (let bi = 0; bi < flatBeats.length && aiVidCount < maxAiClips; bi++) {
       if (bi !== 0 && bi % 3 !== 2) continue;
       const b = flatBeats[bi];
       const prompt = b.aiVideoPrompt || `${doc.canonicalTitle}: ${b.onScreenTitle || b.narration.slice(0, 90)}`;
@@ -1275,8 +1302,8 @@ export async function produceDocumentary(opts = {}) {
     }
   }
 
-  // 6. Synthesize Calm US American VO + Word Timestamps + Compute exact chapter timestamps (capped at 8m / 14,400 frames)
-  doc.chapters = deduplicateDocumentaryChapters(doc.chapters);
+  // 6. Synthesize Calm US American VO + Word Timestamps + Compute exact chapter timestamps
+  doc.chapters = coalesceDocumentaryChapters(deduplicateDocumentaryChapters(doc.chapters));
   const renderedBeats = [];
   const chapterTimestamps = [];
   let cursorFrames = Math.max(0, COLD_OPEN_FRAMES - TRANSITION_FRAMES);
@@ -1478,7 +1505,7 @@ export async function produceDocumentary(opts = {}) {
 
       cursorFrames += Math.max(30, beatFrames - TRANSITION_FRAMES);
     }
-    if (cursorFrames + 360 >= MAX_DOC_FRAMES) break;
+    if (cursorFrames + 360 >= docMaxFrames) break;
   }
 
   // 7. Distinct Smooth Ambient Score tailored to tone / musician subject
@@ -1503,7 +1530,7 @@ export async function produceDocumentary(opts = {}) {
     brandName: "QAB",
     brandHandle: "@qabid1",
     fps: FPS,
-    durationInFrames: Math.min(MAX_DOC_FRAMES, Math.max(90, cursorFrames + 300)),
+    durationInFrames: Math.min(docMaxFrames, Math.max(90, cursorFrames + 300)),
     showCaptions: true,
     beats: renderedBeats,
     verifiedSocials: research.verifiedSocials || [],
@@ -1522,17 +1549,30 @@ export async function produceDocumentary(opts = {}) {
   });
 
   console.log(
-    `[DOC:RENDER] Rendering 1920x1080 Documentary (${(composition.durationInFrames / FPS).toFixed(1)}s)...`
+    `[DOC:RENDER] Rendering 1920x1080 Documentary (${(composition.durationInFrames / FPS).toFixed(1)}s, ${renderedBeats.length} beats)...`
   );
+  let lastLoggedPct = -1;
   await renderMedia({
     composition,
     serveUrl,
     codec: "h264",
+    imageFormat: "jpeg",
+    jpegQuality: 88,
+    x264Preset: "veryfast",
     crf: 21,
     audioCodec: "aac",
     audioBitrate: "192k",
+    concurrency: Math.max(2, Math.min(4, os.cpus().length)),
+    timeoutInMilliseconds: 120_000,
     outputLocation: finalVideoPath,
     inputProps: jobProps,
+    onProgress: ({ progress }) => {
+      const pct = Math.floor((Number(progress) || 0) * 10) * 10;
+      if (pct >= 10 && pct > lastLoggedPct) {
+        lastLoggedPct = pct;
+        console.log(`[DOC:RENDER] Progress: ${pct}%`);
+      }
+    },
   });
   console.log(`[DOC:RENDER] Exported MP4 -> ${finalVideoPath}`);
 

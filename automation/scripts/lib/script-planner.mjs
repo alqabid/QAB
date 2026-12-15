@@ -90,6 +90,95 @@ function detectSectionHeader(line = "") {
   return null;
 }
 
+/**
+ * Merges consecutive short paragraphs into cohesive ~34-65 word chunks
+ * without altering or dropping a single word from the user's pasted script.
+ */
+export function coalesceShortParagraphs(
+  paragraphs = [],
+  { minWordsPerBeat = 34, maxWordsPerBeat = 65 } = {}
+) {
+  const merged = [];
+  let buf = [];
+  let bufWords = 0;
+
+  for (const rawP of Array.isArray(paragraphs) ? paragraphs : []) {
+    const clean = String(rawP || "").replace(/\s+/g, " ").trim();
+    if (!clean) continue;
+    const words = clean.split(/\s+/).length;
+
+    if (buf.length > 0 && bufWords + words > maxWordsPerBeat) {
+      merged.push(buf.join(" "));
+      buf = [clean];
+      bufWords = words;
+    } else {
+      buf.push(clean);
+      bufWords += words;
+    }
+
+    if (bufWords >= minWordsPerBeat) {
+      merged.push(buf.join(" "));
+      buf = [];
+      bufWords = 0;
+    }
+  }
+  if (buf.length > 0) {
+    merged.push(buf.join(" "));
+  }
+  return merged;
+}
+
+/**
+ * Compacts consecutive micro-beats inside already-saved documentary chapters into
+ * ~32-68 word beats so renders don't spawn 60+ tiny TTS & video-mount cycles.
+ */
+export function coalesceDocumentaryChapters(
+  chapters = [],
+  { minWordsPerBeat = 32, maxWordsPerBeat = 68 } = {}
+) {
+  if (!Array.isArray(chapters)) return [];
+  return chapters
+    .map((ch) => {
+      const origBeats = Array.isArray(ch?.beats) ? ch.beats : [];
+      if (origBeats.length <= 1) return ch;
+      const wordCounts = origBeats.map((b) => String(b?.narration || "").trim().split(/\s+/).filter(Boolean).length);
+      const needsCompact = wordCounts.some((w) => w > 0 && w < 22) && origBeats.length > 3;
+      if (!needsCompact) return ch;
+
+      const nextBeats = [];
+      let cur = null;
+      let curWords = 0;
+
+      for (let i = 0; i < origBeats.length; i++) {
+        const b = origBeats[i];
+        const narr = String(b?.narration || "").replace(/\s+/g, " ").trim();
+        if (!narr) continue;
+        const wCount = narr.split(/\s+/).length;
+
+        if (!cur) {
+          cur = { ...b, narration: narr };
+          curWords = wCount;
+        } else if (curWords + wCount <= maxWordsPerBeat && curWords < minWordsPerBeat) {
+          cur = {
+            ...cur,
+            narration: `${cur.narration} ${narr}`.trim(),
+            statValue: cur.statValue || b.statValue || "",
+            statLabel: cur.statLabel || b.statLabel || "",
+            visualQuery: cur.visualQuery || b.visualQuery || "",
+          };
+          curWords += wCount;
+        } else {
+          nextBeats.push(cur);
+          cur = { ...b, narration: narr };
+          curWords = wCount;
+        }
+      }
+      if (cur) nextBeats.push(cur);
+      return { ...ch, beats: nextBeats };
+    })
+    .filter((ch) => (ch?.beats || []).length > 0);
+}
+
 function splitParagraphIntoChunks(paragraph = "", maxWordsPerBeat = 62) {
   const clean = String(paragraph || "").replace(/\s+/g, " ").trim();
   if (!clean) return [];
@@ -211,8 +300,12 @@ export function splitScriptIntoChaptersAndBeats(
   // When no explicit headings were provided, group chunks cleanly into 3-6 logical chapters
   let rawGroups = sections;
   if (sections.length === 1 && !sections[0].title) {
+    const coalesced = coalesceShortParagraphs(sections[0].paragraphs, {
+      minWordsPerBeat: 34,
+      maxWordsPerBeat,
+    });
     const allChunks = [];
-    for (const p of sections[0].paragraphs) {
+    for (const p of coalesced) {
       allChunks.push(...splitParagraphIntoChunks(p, maxWordsPerBeat));
     }
     const targetChapters = Math.max(2, Math.min(6, Math.ceil(allChunks.length / 2)));
@@ -234,8 +327,12 @@ export function splitScriptIntoChaptersAndBeats(
     }
   } else {
     rawGroups = sections.map((sec, idx) => {
+      const coalesced = coalesceShortParagraphs(sec.paragraphs, {
+        minWordsPerBeat: 34,
+        maxWordsPerBeat,
+      });
       const chunks = [];
-      for (const p of sec.paragraphs) {
+      for (const p of coalesced) {
         chunks.push(...splitParagraphIntoChunks(p, maxWordsPerBeat));
       }
       return {

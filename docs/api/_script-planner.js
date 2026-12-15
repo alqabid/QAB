@@ -90,6 +90,44 @@ function detectSectionHeader(line = "") {
   return null;
 }
 
+/**
+ * Merges consecutive short paragraphs into cohesive ~34-65 word chunks
+ * without altering or dropping a single word from the user's pasted script.
+ */
+export function coalesceShortParagraphs(
+  paragraphs = [],
+  { minWordsPerBeat = 34, maxWordsPerBeat = 65 } = {}
+) {
+  const merged = [];
+  let buf = [];
+  let bufWords = 0;
+
+  for (const rawP of Array.isArray(paragraphs) ? paragraphs : []) {
+    const clean = String(rawP || "").replace(/\s+/g, " ").trim();
+    if (!clean) continue;
+    const words = clean.split(/\s+/).length;
+
+    if (buf.length > 0 && bufWords + words > maxWordsPerBeat) {
+      merged.push(buf.join(" "));
+      buf = [clean];
+      bufWords = words;
+    } else {
+      buf.push(clean);
+      bufWords += words;
+    }
+
+    if (bufWords >= minWordsPerBeat) {
+      merged.push(buf.join(" "));
+      buf = [];
+      bufWords = 0;
+    }
+  }
+  if (buf.length > 0) {
+    merged.push(buf.join(" "));
+  }
+  return merged;
+}
+
 function splitParagraphIntoChunks(paragraph = "", maxWordsPerBeat = 62) {
   const clean = String(paragraph || "").replace(/\s+/g, " ").trim();
   if (!clean) return [];
@@ -209,8 +247,12 @@ export function splitScriptIntoChaptersAndBeats(
 
   let rawGroups = sections;
   if (sections.length === 1 && !sections[0].title) {
+    const coalesced = coalesceShortParagraphs(sections[0].paragraphs, {
+      minWordsPerBeat: 34,
+      maxWordsPerBeat,
+    });
     const allChunks = [];
-    for (const p of sections[0].paragraphs) {
+    for (const p of coalesced) {
       allChunks.push(...splitParagraphIntoChunks(p, maxWordsPerBeat));
     }
     const targetChapters = Math.max(2, Math.min(6, Math.ceil(allChunks.length / 2)));
@@ -232,8 +274,12 @@ export function splitScriptIntoChaptersAndBeats(
     }
   } else {
     rawGroups = sections.map((sec, idx) => {
+      const coalesced = coalesceShortParagraphs(sec.paragraphs, {
+        minWordsPerBeat: 34,
+        maxWordsPerBeat,
+      });
       const chunks = [];
-      for (const p of sec.paragraphs) {
+      for (const p of coalesced) {
         chunks.push(...splitParagraphIntoChunks(p, maxWordsPerBeat));
       }
       return {

@@ -284,6 +284,51 @@ async function searchBingRss(query, timeoutMs = 4500) {
   return results;
 }
 
+async function searchYouTubeHtmlDirect(query, limit = 5, timeoutMs = 5000) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ)}`;
+  const html = await fetchTextWithTimeout(url, timeoutMs);
+  if (!html) return [];
+  const results = [];
+  const seen = new Set();
+  const re = /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[\s\S]{0,1600}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)+)"\}/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const vid = m[1];
+    if (seen.has(vid)) continue;
+    seen.add(vid);
+    const title = m[2].replace(/\\"/g, '"').replace(/\\u0026/g, "&");
+    results.push({
+      url: `https://www.youtube.com/watch?v=${vid}`,
+      title,
+      snippet: `YouTube · ${cleanQ}`,
+      engine: "YouTube Search",
+    });
+    if (results.length >= limit) break;
+  }
+  return results;
+}
+
+async function searchGoogleNewsSocialRss(query, limit = 5, timeoutMs = 4500) {
+  const cleanQ = String(query || "").trim();
+  if (!cleanQ) return [];
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-US&gl=US&ceid=US:en`;
+  const xml = await fetchTextWithTimeout(url, timeoutMs);
+  if (!xml || !xml.includes("<item>")) return [];
+  const results = [];
+  for (const block of xml.split(/<item>/i).slice(1)) {
+    const title = decodeHtmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
+    const link = decodeHtmlEntities((block.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || "").trim();
+    const desc = decodeHtmlEntities((block.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || "");
+    if (/^https?:\/\//i.test(link) && title && /youtube\.com|youtu\.be|tiktok\.com|instagram\.com|x\.com|twitter\.com/i.test(`${link} ${title} ${desc}`)) {
+      results.push({ url: link, title, snippet: desc.slice(0, 180), engine: "Google News Social" });
+      if (results.length >= limit) break;
+    }
+  }
+  return results;
+}
+
 /**
  * Searches X, Instagram, TikTok, and YouTube for real social posts & video URLs related to a documentary/script topic.
  */
@@ -303,7 +348,14 @@ export async function searchSocialFindings(
     queryPlan.push({ platform: "x", query: `site:x.com ${eq} status` });
   }
 
-  const tasks = [];
+  const subjectBase = String(subjectName || topic || "").trim();
+  const tasks = [
+    searchYouTubeHtmlDirect(`${subjectBase} documentary interview clip`, maxPerPlatform + 1, timeoutMs),
+    searchGoogleNewsSocialRss(`"${subjectBase}" tiktok OR instagram OR twitter OR youtube`, maxPerPlatform + 1, timeoutMs),
+  ];
+  for (const eq of cleanExtras) {
+    tasks.push(searchYouTubeHtmlDirect(eq, 3, timeoutMs));
+  }
   for (const item of queryPlan.slice(0, 10)) {
     tasks.push(searchDuckDuckGoHtml(item.query, timeoutMs));
     tasks.push(searchBingRss(item.query, timeoutMs));

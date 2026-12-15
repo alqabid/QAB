@@ -56,8 +56,8 @@ export function computeDocumentaryTotalFrames(beats: DocumentaryBeat[] = []): nu
   const totalBeats = beats.reduce((acc, b) => acc + Math.max(45, Number(b.durationInFrames) || 120), 0);
   const transitions = Math.max(0, beats.length + 1) * TRANSITION_FRAMES;
   const rawTotal = COLD_OPEN_FRAMES + totalBeats + CREDITS_FRAMES - transitions;
-  // Cap at 8 minutes (480s @ 30fps = 14,400 frames)
-  return Math.min(14400, Math.max(90, rawTotal));
+  // Cap at 12 minutes (720s @ 30fps = 21,600 frames; AI documentaries enforce 480s in documentary.mjs)
+  return Math.min(21600, Math.max(90, rawTotal));
 }
 
 function getToneColorGrade(tone?: DocumentaryTone): { filter: string; tint: string } {
@@ -210,30 +210,20 @@ function parseAnimatedStat(rawVal: string, frame: number): string {
 }
 
 /**
- * 35mm Cinema Atmosphere: subtle 12fps fine film grain + lens vignette + subtle cinema matte bars on widescreen beats
+ * Lightweight 35mm optical lens vignette & subtle matte bars (zero CPU SVG filter overhead).
  */
 const CinemaAtmosphereOverlay: React.FC<{ letterboxHeight?: number }> = ({ letterboxHeight = 0 }) => {
-  const frame = useCurrentFrame();
-  const grainSeed = (Math.floor(frame / 2) % 24) + 1;
-
   return (
     <AbsoluteFill style={{ pointerEvents: "none", zIndex: 38 }}>
-      <svg
-        width="100%"
-        height="100%"
-        style={{ position: "absolute", inset: 0, opacity: 0.042, mixBlendMode: "overlay" }}
-      >
-        <filter id={`docFilmGrain-${grainSeed}`}>
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves="2"
-            seed={grainSeed}
-            stitchTiles="stitch"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#docFilmGrain-${grainSeed})`} />
-      </svg>
+      {/* Subtle static CSS halftone micro-texture (fast GPU/CSS compositing) */}
+      <AbsoluteFill
+        style={{
+          opacity: 0.028,
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px)",
+          backgroundSize: "4px 4px",
+        }}
+      />
 
       {/* Subtle 35mm optical lens vignette */}
       <AbsoluteFill

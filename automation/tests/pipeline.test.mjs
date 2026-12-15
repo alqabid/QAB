@@ -46,12 +46,15 @@ import {
   buildSocialSearchQueries as apiBuildSocialSearchQueries,
 } from "../../docs/api/_social-researcher.js";
 import {
+  coalesceDocumentaryChapters,
+  coalesceShortParagraphs,
   parseUserMediaUrls,
   estimateScriptRuntimeMinutes,
   splitScriptIntoChaptersAndBeats,
   extractScriptSearchQueries,
 } from "../scripts/lib/script-planner.mjs";
 import {
+  coalesceShortParagraphs as apiCoalesceShortParagraphs,
   parseUserMediaUrls as apiParseUserMediaUrls,
   estimateScriptRuntimeMinutes as apiEstimateScriptRuntimeMinutes,
   splitScriptIntoChaptersAndBeats as apiSplitScriptIntoChaptersAndBeats,
@@ -1361,4 +1364,52 @@ test("Script-to-Video planner preserves user narration verbatim, parses social l
   assert.match(indexHtml, /id="scriptBodyInput"/);
   assert.match(indexHtml, /id="docSocialFindingsList"/);
   assert.match(indexHtml, /YouTube Videos Studio/);
+});
+
+test("Run #251 timeout regression: micro-beats coalesce verbatim, feTurbulence is removed, JPEG render preset enabled, and workflow timeout=90m", () => {
+  // 10 consecutive short 1-sentence lines (exact pattern that exploded doc_mxopyif2_0a44 to 67 beats)
+  const shortParas = Array.from(
+    { length: 10 },
+    (_, i) => `Sentence number ${i + 1} explains one quick milestone inside the Meta empire story.`
+  );
+  const mergedA = coalesceShortParagraphs(shortParas, { minWordsPerBeat: 34, maxWordsPerBeat: 65 });
+  const mergedB = apiCoalesceShortParagraphs(shortParas, { minWordsPerBeat: 34, maxWordsPerBeat: 65 });
+  assert.deepEqual(mergedA, mergedB);
+  assert.ok(mergedA.length >= 2 && mergedA.length <= 4);
+  assert.equal(mergedA.join(" "), shortParas.join(" "));
+
+  const compactScript = ["# Part 1", ...shortParas].join("\n\n");
+  const chs = splitScriptIntoChaptersAndBeats(compactScript, "Meta Test");
+  const totalBeats = chs.reduce((acc, c) => acc + c.beats.length, 0);
+  assert.ok(totalBeats >= 2 && totalBeats <= 4);
+  assert.ok(chs.flatMap((c) => c.beats).map((b) => b.narration).join(" ").includes("Sentence number 10"));
+
+  // Compacting an already-saved 67-micro-beat documentary preserves every beat's narration
+  const tinyChapters = Array.from({ length: 6 }, (_, c) => ({
+    id: `ch-${c + 1}`,
+    title: `Chapter ${c + 1}`,
+    beats: Array.from({ length: 11 }, (__, b) => ({
+      id: `ch-${c + 1}-b${b + 1}`,
+      layout: "cinema-broll",
+      narration: `Quick line ${c + 1}-${b + 1} with about ten words in it right here.`,
+      visualQuery: "Mark Zuckerberg Meta",
+    })),
+  }));
+  const compacted = coalesceDocumentaryChapters(tinyChapters);
+  const compactCount = compacted.reduce((acc, c) => acc + c.beats.length, 0);
+  assert.ok(compactCount <= 24, `Expected <= 24 compacted beats (down from 66), got ${compactCount}`);
+  assert.match(compacted[0].beats[0].narration, /Quick line 1-1.*Quick line 1-2/);
+
+  const tsxSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.equal(/feTurbulence/.test(tsxSrc), false, "CPU SVG feTurbulence filter should stay removed");
+  assert.match(tsxSrc, /Math\.min\(21600,/);
+
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /imageFormat:\s*"jpeg"/);
+  assert.match(docSrc, /x264Preset:\s*"veryfast"/);
+  assert.match(docSrc, /coalesceDocumentaryChapters/);
+  assert.match(docSrc, /item\.isVideoCandidate === false/);
+
+  const ymlSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(ymlSrc, /timeout-minutes:\s*90/);
 });
