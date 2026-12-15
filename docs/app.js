@@ -6029,7 +6029,7 @@ function renderWisdomFeed() {
     container.innerHTML = `
       <div class="empty-card">
         <div class="empty-title">Unlock Studio to scan Pinterest, Instagram, Facebook &amp; YouTube</div>
-        <p class="empty-desc">Your inspirational clips are graded in silver-gelatin monochrome with synced captions and portrait thumbnails.</p>
+        <p class="empty-desc">Your inspirational speeches and life lessons stay in crisp original color with synced captions and portrait thumbnails.</p>
         <button type="button" class="pill-btn pill-dark" onclick="openAuthModal()">Unlock Studio</button>
       </div>
     `;
@@ -6045,8 +6045,8 @@ function renderWisdomFeed() {
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="empty-card">
-        <div class="empty-title">No monochrome clips in queue yet</div>
-        <p class="empty-desc">Click Scan Clips for random Pinterest, Dailymotion &amp; social picks, or paste a pin.it / Instagram / YouTube link above.</p>
+        <div class="empty-title">No wisdom clips in queue yet</div>
+        <p class="empty-desc">Click Scan Clips for relatable speeches &amp; life lessons across Pinterest, Dailymotion &amp; social picks, or paste a pin.it / Instagram / YouTube link above.</p>
       </div>
     `;
     return;
@@ -6066,7 +6066,7 @@ function renderWisdomFeed() {
           ${
             item.thumbnailUrl
               ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="" loading="lazy" />`
-              : `<div class="wisdom-thumb-fallback">${escapeHtml(item.speaker || "MONO")}</div>`
+              : `<div class="wisdom-thumb-fallback">${escapeHtml(item.speaker || "WISDOM")}</div>`
           }
           <span class="wisdom-plat-tag">${escapeHtml(String(item.platform || "web").toUpperCase())}</span>
           <span class="wisdom-duration-pill mono">${escapeHtml(durBadge)}</span>
@@ -6079,11 +6079,11 @@ function renderWisdomFeed() {
             <strong>${escapeHtml(item.speaker || "Reflection")}</strong>
             <span class="doc-mini-badge">${escapeHtml(advice.badge || "Ready")}</span>
           </div>
-          <h3 class="wisdom-card-title">${escapeHtml(item.title || "Monochrome Clip")}</h3>
+          <h3 class="wisdom-card-title">${escapeHtml(item.title || "Wisdom Speech Clip")}</h3>
           ${advice.detail ? `<p class="wisdom-advice-text">${escapeHtml(advice.detail)}</p>` : ""}
           <div class="wisdom-card-actions">
             <button type="button" class="pill-btn pill-dark wisdom-pub-short" data-widpub="${escapeHtml(item.id)}" style="padding:7px 13px; font-size:12px">
-              ${showLongBtn ? "Short Cut" : "Post B&amp;W Short"}
+              ${showLongBtn ? "Short Cut" : "Post HD Short"}
             </button>
             ${
               showLongBtn
@@ -6159,7 +6159,7 @@ async function handleScanWisdom() {
     }
     await saveWisdomQueueToRepo(existing);
     if (statusEl) statusEl.textContent = `Found ${(data.items || []).length} clips (${added} added to Studio).`;
-    showToast(`Added ${added} monochrome wisdom clips.`, "success");
+    showToast(`Added ${added} wisdom speech clips.`, "success");
   } catch (err) {
     if (statusEl) statusEl.textContent = `Scan failed: ${err.message}`;
     showToast(`Scan failed: ${err.message}`, "error");
@@ -6231,7 +6231,7 @@ async function handlePublishWisdomSingle(id, mode = "short") {
       id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       action: "publish-wisdom",
       format: mode === "long" ? "documentary" : "clip",
-      title: `Monochrome: ${item.title}`,
+      title: `Wisdom: ${item.title}`,
       streamerName: item.speaker || "Wisdom",
       proposalId: item.id,
       dispatchedAtMs: Date.now(),
@@ -6243,7 +6243,7 @@ async function handlePublishWisdomSingle(id, mode = "short") {
     navigateTo("tracker");
     renderTracker();
     updateLiveClocks();
-    showToast(`Rendering & publishing monochrome ${mode === "long" ? "Long Video" : "Short"}...`, "success");
+    showToast(`Rendering & publishing full-color wisdom ${mode === "long" ? "Long Video" : "Short"}...`, "success");
     setTimeout(refreshAll, 2500);
   }
 }
@@ -6269,7 +6269,7 @@ async function handleCompileWisdomCountdown() {
       id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       action: "publish-wisdom",
       format: mode === "long" ? "documentary" : "ranking",
-      title: customTitle || `Monochrome Countdown (${ids.length} Clips)`,
+      title: customTitle || `Wisdom Countdown (${ids.length} Clips)`,
       streamerName: "Countdown",
       proposalId: ids[0],
       dispatchedAtMs: Date.now(),
@@ -6283,7 +6283,7 @@ async function handleCompileWisdomCountdown() {
     navigateTo("tracker");
     renderTracker();
     updateLiveClocks();
-    showToast(`Rendering ${ids.length}-clip Monochrome Countdown...`, "success");
+    showToast(`Rendering ${ids.length}-clip Wisdom Countdown...`, "success");
     setTimeout(refreshAll, 2500);
   }
 }

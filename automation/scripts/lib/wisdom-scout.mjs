@@ -12,48 +12,82 @@ export const WISDOM_VIBES = [
 
 const VIBE_QUERY_POOLS = {
   all: [
-    "life advice inspirational speech interview clip",
-    "stoic wisdom mindset quote speech video",
-    "Tyler the Creator advice mindset interview",
-    "Kobe Bryant Mamba mentality motivational speech",
-    "Denzel Washington life advice inspirational speech",
-    "J Cole Kendrick Lamar life wisdom interview",
-    "BruceDropEmOff real talk life advice clip",
-    "Cillian Murphy Morgan Freeman quiet wisdom quote",
+    "Denzel Washington life lessons graduation speech inspirational",
+    "Steve Harvey powerful life advice speech overcoming struggle",
+    "Kobe Bryant mindset hard work interview story",
+    "Morgan Freeman life lessons perspective wisdom speech",
+    "Nipsey Hussle marathon life lessons interview speech",
+    "J Cole Kendrick Lamar meaningful life advice interview",
+    "Keanu Reeves humble perspective life wisdom interview",
+    "meaningful life story motivational speech lessons to apply",
   ],
   stoic: [
-    "stoic philosophy life advice calm speech",
-    "Marcus Aurelius Seneca stoicism mindset video",
-    "quiet stoic wisdom reflection speech",
-    "how to stay calm under pressure stoic advice",
+    "stoic wisdom full speech life lessons how to handle failure",
+    "Marcus Aurelius stoicism practical life advice speech",
+    "emotional discipline staying calm under pressure speech",
+    "Stoic mindset overcoming hard times practical advice",
   ],
   musicians: [
-    "Tyler the Creator creative life advice interview",
-    "The Weeknd inspiration struggle interview clip",
-    "Kendrick Lamar wisdom advice interview video",
-    "J Cole life lessons humble interview clip",
-    "Nipsey Hussle marathon wisdom motivational clip",
+    "Kendrick Lamar deep interview life lessons wisdom",
+    "J Cole humble life lessons advice interview",
+    "Nipsey Hussle patience work ethic speech interview",
+    "Tyler the Creator real creative advice overcoming doubt",
+    "50 Cent Pharrell Williams life lessons interview wisdom",
   ],
   celebrities: [
-    "Denzel Washington life advice graduation speech",
-    "Keanu Reeves humble life wisdom interview",
-    "Morgan Freeman perspective on life video",
-    "Kobe Bryant greatness obsession interview clip",
-    "Matthew McConaughey greenlights life wisdom",
+    "Denzel Washington powerful graduation life advice speech",
+    "Steve Harvey life purpose jump speech full message",
+    "Morgan Freeman perspective on life wisdom interview",
+    "Kobe Bryant greatness failure mindset full interview",
+    "Matthew McConaughey greenlights life lessons speech",
   ],
   "real-talk": [
-    "BruceDropEmOff real talk life advice inspiration",
-    "real talk mental health purpose podcast clip",
-    "late night honest advice about growing up clip",
-    "ordinary people honest life lesson interview",
+    "real life lessons painful truth motivational speech",
+    "honest conversation about purpose struggle life advice",
+    "life story overcoming rejection motivational speech",
+    "practical wisdom about friends time and mindset speech",
   ],
   discipline: [
-    "David Goggins discipline focus motivational speech",
-    "stay consistent when nobody watches speech",
-    "protect your peace discipline speech clip",
-    "hard work patience long game interview clip",
+    "David Goggins discipline overcoming pain full speech",
+    "stay consistent when nobody believes in you speech",
+    "patience focus building your life quietly speech",
+    "Jocko Willink accountability discipline life lessons",
   ],
 };
+
+const SHALLOW_TERM_RE =
+  /\b(funny|memes?|pranks?|skit|comedy|dance|wallpaper|aesthetic\s+loop|reaction|lyrics|official\s+music\s+video|remix|trailer|pictures?|pics)\b/i;
+const DEEP_WISDOM_RE =
+  /\b(speech|lessons?|advice|story|stories|graduation|interview|mindset|discipline|failure|fail|purpose|truth|wisdom|regret|perspective|overcom(?:e|ing)|patience|respect|struggle|inspire|inspirational|life|meaning|change)\b/gi;
+
+/**
+ * Scores wisdom candidates so deep speeches, relatable life lessons, and meaningful
+ * stories rank above shallow clips or meme titles.
+ */
+export function scoreWisdomCandidateRelevance(item = {}) {
+  const title = String(item?.title || "");
+  const dur = Math.max(0, Number(item?.durationSec || 0));
+  let score = 45;
+
+  const deepHits = new Set((title.match(DEEP_WISDOM_RE) || []).map((x) => x.toLowerCase()));
+  score += Math.min(35, deepHits.size * 7);
+
+  if (SHALLOW_TERM_RE.test(title)) {
+    score -= 40;
+  }
+
+  if (dur >= 25 && dur <= 420) {
+    score += 20;
+  } else if (dur > 0 && dur < 18) {
+    score -= 18;
+  }
+
+  if (item?.speaker && item.speaker !== "Speaker") {
+    score += 6;
+  }
+
+  return Math.max(0, Math.min(100, score));
+}
 
 function decodeHtmlEntities(str = "") {
   return String(str)
@@ -128,7 +162,7 @@ export function adviseWisdomFormat(durationSec = 0) {
       recommendedMode: "short",
       maxLongSec: 420,
       badge: "Native Short Size",
-      detail: "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown.",
+      detail: "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown.",
     };
   }
   if (sec <= 62) {
@@ -136,7 +170,7 @@ export function adviseWisdomFormat(durationSec = 0) {
       recommendedMode: "short",
       maxLongSec: 420,
       badge: `Fits Short (${sec}s)`,
-      detail: `${sec}s fits natively as a 9:16 Monochrome Short without trimming, or combine multiple clips into a Countdown.`,
+      detail: `${sec}s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown.`,
     };
   }
   if (sec <= 420) {
@@ -145,7 +179,7 @@ export function adviseWisdomFormat(durationSec = 0) {
       recommendedMode: "choice",
       maxLongSec: 420,
       badge: `Choose: Short or ${mins}m Long`,
-      detail: `${sec}s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full monochrome (${mins}m max 7m).`,
+      detail: `${sec}s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (${mins}m max 7m).`,
     };
   }
   return {
@@ -186,7 +220,7 @@ export function extractPinterestMediaFromHtml(html = "", finalUrl = "") {
 
   const normalizedUrl = String(finalUrl || "").replace(/\/sent\/?(?:\?.*)?$/i, "/");
   const pinIdMatch = normalizedUrl.match(/\/pin\/(\d+)/i);
-  const title = cleanWisdomTitle(ogTitle, "Pinterest Monochrome Wisdom");
+  const title = cleanWisdomTitle(ogTitle, "Wisdom Speech Clip");
   return {
     pinId: pinIdMatch ? pinIdMatch[1] : "",
     sourceUrl: normalizedUrl,
@@ -426,8 +460,9 @@ async function searchDailymotionWisdom(query, limit = 4) {
     const out = [];
     for (const row of data?.list || []) {
       const dur = Number(row?.duration || 0);
-      if (dur < 12 || dur > 600) continue;
+      if (dur < 22 || dur > 600) continue;
       const title = cleanWisdomTitle(row?.title || "");
+      if (SHALLOW_TERM_RE.test(title)) continue;
       out.push({
         id: buildWisdomId("wis_dm", row.id || title),
         platform: "dailymotion",
@@ -535,7 +570,6 @@ export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 1
     searchSocialReelsWisdom(pickA, 2).catch(() => []),
   ]);
 
-  // Prioritize bot-wall-free cloud sources first (Pinterest -> Dailymotion -> Social -> YouTube)
   const combined = [...pinHits, ...dmHits, ...socHits, ...ytHits];
   const deduped = [];
   const seenUrls = new Set();
@@ -546,13 +580,20 @@ export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 1
     deduped.push({
       ...item,
       vibe: vibe || "all",
+      wisdomScore: scoreWisdomCandidateRelevance(item),
     });
-    if (deduped.length >= limit) break;
   }
+
+  const platformOrder = { pinterest: 4, dailymotion: 3, instagram: 2, facebook: 2, youtube: 1 };
+  deduped.sort((a, b) => {
+    const diff = Number(b.wisdomScore || 0) - Number(a.wisdomScore || 0);
+    if (diff !== 0) return diff;
+    return (platformOrder[b.platform] || 0) - (platformOrder[a.platform] || 0);
+  });
 
   return {
     vibe,
     queryUsed: pickA,
-    items: deduped,
+    items: deduped.slice(0, limit),
   };
 }

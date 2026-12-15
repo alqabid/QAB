@@ -49,14 +49,53 @@ export function saveWisdomDb(db, filePath = PATHS.wisdomJson) {
 }
 
 /**
- * Pure monochrome silver-gelatin filtergraph preserving the source aspect ratio inside
- * a 9:16 (1080x1920) or 16:9 (1920x1080) cinema canvas so faces stay intact and uncropped.
+ * Full-color clarity filtergraph preserving original color inside a
+ * 9:16 (1080x1920) or 16:9 (1920x1080) canvas with an ambient blurred-color
+ * background behind a denoised, sharpened foreground so faces stay vivid and uncropped.
  */
-export function buildMonochromeFilterSpec(aspect = "9:16") {
+export function buildWisdomClarityFilterSpec(aspect = "9:16") {
   const isLong = String(aspect) === "16:9";
   const w = isLong ? 1920 : 1080;
   const h = isLong ? 1080 : 1920;
-  return `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=#050506,format=gray,eq=contrast=1.18:brightness=-0.02:gamma=0.96,unsharp=3:3:0.35,format=yuv420p,fps=30`;
+  const bw = isLong ? 320 : 180;
+  const bh = isLong ? 180 : 320;
+  return (
+    `[0:v]split=2[bg][fg];` +
+    `[bg]scale=${bw}:${bh}:force_original_aspect_ratio=increase,crop=${bw}:${bh},boxblur=12:2,eq=brightness=-0.26:saturation=0.92,scale=${w}:${h}:flags=fast_bilinear[bgf];` +
+    `[fg]scale=${w}:${h}:force_original_aspect_ratio=decrease:flags=lanczos,hqdn3d=1.2:1.2:4:4,eq=contrast=1.06:saturation=1.06:brightness=0.01:gamma=1.0,unsharp=5:5:0.75:3:3:0.35[fgf];` +
+    `[bgf][fgf]overlay=(W-w)/2:(H-h)/2,format=yuv420p,fps=30[vout]`
+  );
+}
+
+export const buildMonochromeFilterSpec = buildWisdomClarityFilterSpec;
+
+const WISDOM_LESSON_RE =
+  /\b(life|lessons?|mistakes?|fail(?:ure|ed|ing)?|discipline|purpose|mindset|struggl(?:e|ed|ing)|patienc(?:e|t)|peace|respect|truth|focus|grow(?:th|ing)?|fear|pain|dreams?|time|chang(?:e|ing)|overcom(?:e|ing)|story|stories|learn(?:ed|ing)?|people|heart|mind|future|success|regret|habits?|character|belie(?:f|ve)|strength|courage|work|consisten(?:t|cy)|humble|value|wisdom|advice|choices?|responsibility|gratitude)\b/gi;
+
+export function evaluateWisdomMessageDepth({ transcript = "", durationSec = 0 } = {}) {
+  const clean = String(transcript || "")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  const wordCount = words.length;
+  const uniqueHits = new Set((clean.match(WISDOM_LESSON_RE) || []).map((m) => m.toLowerCase()));
+  const lifeLessonHits = uniqueHits.size;
+  const dur = Math.max(0, Number(durationSec) || 0);
+
+  let score = 0;
+  score += Math.min(48, Math.round((wordCount / 75) * 48));
+  score += Math.min(36, lifeLessonHits * 6);
+  if (dur >= 24) score += 16;
+  else if (dur >= 14) score += Math.round(((dur - 10) / 14) * 16);
+  score = Math.max(0, Math.min(100, score));
+
+  return {
+    wordCount,
+    lifeLessonHits,
+    isSubstantive: wordCount >= 28 && lifeLessonHits >= 2,
+    score,
+  };
 }
 
 const DL_UA =
@@ -326,6 +365,8 @@ async function craftWisdomPackaging({ speaker, transcript, sourceTitle, isCountd
   const safeFallbackNote = !isJunkSourceTitle(sourceTitle)
     ? stripEmojisAndNoise(sourceTitle)
     : derived.youtubeTitle;
+  const defaultApplication =
+    "Take a moment to apply this perspective today: protect your focus, learn from every setback, and keep building steady character.";
 
   const cleanTranscript = stripEmojisAndNoise(transcript)
     .replace(/\[[^\]]*\]/g, " ")
@@ -334,12 +375,12 @@ async function craftWisdomPackaging({ speaker, transcript, sourceTitle, isCountd
 
   try {
     const llm = await generateFreeLlmJson({
-      systemPrompt: `You title monochrome inspirational YouTube Shorts & Videos based STRICTLY on the speaker's real transcript.
-Use ONLY the real Transcript Excerpt to write the YouTube title and thumbnail quote.
+      systemPrompt: `You title full-color inspirational wisdom YouTube Shorts & Videos based STRICTLY on the speaker's real transcript.
+Use ONLY the real Transcript Excerpt to write a deeply relatable title, thumbnail quote, and practical life takeaway viewers can apply today.
 Completely ignore misleading, noisy, or generic Source Titles (such as "Funny rappers pictures", "videos aesthetic", or "Lebensberatung").
-Keep the tone calm, stoic, genuine, and human. Never use emojis or clickbait clichés.
+Keep the tone calm, grounded, genuine, and human. Never use emojis or clickbait clichés.
 Return JSON ONLY:
-{ "youtubeTitle": "under 82 chars, zero emojis", "thumbQuote": "4-6 powerful words capturing what the speaker actually said", "captionNote": "1 concise sentence summarizing the spoken message" }`,
+{ "youtubeTitle": "under 82 chars, zero emojis", "thumbQuote": "4-6 powerful words capturing the core life lesson", "captionNote": "1 concise sentence summarizing the spoken message", "lifeApplication": "1 practical sentence on how viewers can apply this message in daily life", "topicTag": "2 word uppercase theme e.g. LIFE WISDOM" }`,
       userPrompt: `Speaker: ${speaker || "Unknown"}
 Source Title (ignore if unrelated to transcript): ${isJunkSourceTitle(sourceTitle) ? "(unhelpful source title, ignore)" : sourceTitle}
 Is Compilation Countdown: ${isCountdown ? `Yes (${itemCount} clips)` : "No (Single clip)"}
@@ -349,10 +390,14 @@ Transcript Excerpt: ${cleanTranscript.slice(0, 1200) || "(no speech detected; ke
       const llmTitle = stripEmojisAndNoise(llm.data.youtubeTitle || "").slice(0, 88);
       const llmQuote = stripEmojisAndNoise(llm.data.thumbQuote || "").slice(0, 64);
       const llmNote = stripEmojisAndNoise(llm.data.captionNote || "").slice(0, 220);
+      const llmApp = stripEmojisAndNoise(llm.data.lifeApplication || "").slice(0, 240);
+      const llmTag = stripEmojisAndNoise(llm.data.topicTag || "").toUpperCase().slice(0, 28);
       return {
         youtubeTitle: llmTitle && !isJunkSourceTitle(llmTitle) ? llmTitle : derived.youtubeTitle,
         thumbQuote: llmQuote && !isJunkSourceTitle(llmQuote) ? llmQuote : derived.thumbQuote,
         captionNote: llmNote && !isJunkSourceTitle(llmNote) ? llmNote : safeFallbackNote,
+        lifeApplication: llmApp || defaultApplication,
+        topicTag: llmTag || "LIFE WISDOM",
       };
     }
   } catch {}
@@ -361,6 +406,8 @@ Transcript Excerpt: ${cleanTranscript.slice(0, 1200) || "(no speech detected; ke
     youtubeTitle: derived.youtubeTitle,
     thumbQuote: derived.thumbQuote,
     captionNote: safeFallbackNote.slice(0, 220),
+    lifeApplication: defaultApplication,
+    topicTag: "LIFE WISDOM",
   };
 }
 
@@ -382,10 +429,122 @@ export async function scoutWisdomQueue({ vibe = "all", query = "", limit = 10 } 
   return { added, total: db.items.length, items: found.items || [] };
 }
 
+async function prepareWisdomSegmentMedia({
+  cand,
+  segIndex,
+  attemptTag = "primary",
+  workDir,
+  publicStageDir,
+  projectId,
+  perClipMaxSec,
+  requestedAspect,
+}) {
+  const rawPath = path.join(workDir, `raw-${segIndex + 1}-${attemptTag}.mp4`);
+  const hdName = `hd-${segIndex + 1}-${attemptTag}.mp4`;
+  const hdPath = path.join(publicStageDir, hdName);
+
+  await downloadWisdomClipAsset(cand, rawPath, { maxDurSec: perClipMaxSec });
+  const probe = await probeMedia(rawPath);
+  const clipSec = Math.max(6, Math.min(perClipMaxSec, probe?.durationSec || perClipMaxSec));
+
+  const filter = buildWisdomClarityFilterSpec(requestedAspect);
+  await runCommand(
+    ffmpegPath,
+    [
+      "-y",
+      "-i",
+      rawPath,
+      "-t",
+      String(clipSec),
+      "-filter_complex",
+      filter,
+      "-map",
+      "[vout]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "highpass=f=75,acompressor=threshold=-20dB:ratio=2.2:attack=10:release=110,loudnorm=I=-15:TP=-1.5:LRA=9",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      hdPath,
+    ],
+    { timeoutMs: 75_000 }
+  );
+
+  const hdProbe = await probeMedia(hdPath);
+  const hdVol = await measureAudioVolume(hdPath);
+  console.log(
+    `[WISDOM:AUDIO] seg=${segIndex + 1} hasAudio=${hdVol.hasAudio} meanDb=${hdVol.meanVolumeDb} maxDb=${hdVol.maxVolumeDb}`
+  );
+  if (!hdVol.hasAudio || Number(hdVol.meanVolumeDb) <= -62) {
+    throw new Error(`Wisdom clip ${hdName} has no audible audio (hasAudio=${hdVol.hasAudio}, meanDb=${hdVol.meanVolumeDb})`);
+  }
+  const exactDurSec = Math.max(5, Math.min(perClipMaxSec, hdProbe?.durationSec || clipSec));
+
+  let captionPages = [];
+  let segTranscript = "";
+  try {
+    const tr = await transcribeClip(hdPath, workDir);
+    const rawWords = Array.isArray(tr?.words) ? tr.words : [];
+    const spokenWords = rawWords
+      .map((w) => ({
+        ...w,
+        text: String(w?.text || "")
+          .replace(/\[[^\]]*\]/g, "")
+          .trim(),
+      }))
+      .filter((w) => w.text.length > 0);
+    segTranscript = String(tr?.fullTranscript || spokenWords.map((w) => w.text).join(" "))
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    console.log(
+      `[WISDOM:STT] seg=${segIndex + 1} engine=${tr?.engine || "whisper.cpp"} words=${spokenWords.length} sample="${segTranscript.slice(0, 140)}"`
+    );
+    if (spokenWords.length >= 3) {
+      captionPages = formatWordsToCaptionPages(spokenWords);
+    } else {
+      console.warn("[WISDOM:STT] No spoken words detected; leaving captions empty instead of guessing from page title.");
+    }
+  } catch (sttErr) {
+    console.warn(`[WISDOM:STT] seg=${segIndex + 1} transcription failed: ${String(sttErr?.message || sttErr)}`);
+  }
+
+  const depth = evaluateWisdomMessageDepth({ transcript: segTranscript, durationSec: exactDurSec });
+  console.log(
+    `[WISDOM:DEPTH] seg=${segIndex + 1} score=${depth.score}/100 words=${depth.wordCount} lessonHits=${depth.lifeLessonHits} substantive=${depth.isSubstantive}`
+  );
+
+  return {
+    cand,
+    rawPath,
+    hdName,
+    hdPath,
+    exactDurSec,
+    captionPages,
+    segTranscript,
+    depth,
+    videoRel: `wisdom-assets/${projectId}/${hdName}`,
+  };
+}
+
 export async function produceWisdomVideo(opts = {}) {
   const db = loadWisdomDb();
   const ids = Array.isArray(opts.ids) && opts.ids.length > 0 ? opts.ids : opts.id ? [opts.id] : [];
   const urls = Array.isArray(opts.urls) ? opts.urls : [];
+  const wasExplicitUrl = urls.length > 0;
 
   const pickedItems = [];
   for (const id of ids) {
@@ -413,7 +572,7 @@ export async function produceWisdomVideo(opts = {}) {
   fs.mkdirSync(exportsDir, { recursive: true });
   fs.mkdirSync(workDir, { recursive: true });
 
-  console.log(`[WISDOM] Starting Monochrome Studio | id=${projectId} | aspect=${requestedAspect} | countdown=${isCountdown} (${pickedItems.length} clips)`);
+  console.log(`[WISDOM] Starting Full-Color Wisdom Studio | id=${projectId} | aspect=${requestedAspect} | countdown=${isCountdown} (${pickedItems.length} clips)`);
 
   const serveUrl = await getBundleUrl();
   const publicStageDir = path.join(serveUrl, "public", "wisdom-assets", projectId);
@@ -426,93 +585,120 @@ export async function produceWisdomVideo(opts = {}) {
   const segments = [];
   let combinedTranscript = "";
   let leadFaceRel = "";
+  const triedUrls = new Set();
 
   for (let i = 0; i < pickedItems.length; i++) {
     const item = pickedItems[i];
-    const rawPath = path.join(workDir, `raw-${i + 1}.mp4`);
-    const bwName = `bw-${i + 1}.mp4`;
-    const bwPath = path.join(publicStageDir, bwName);
+    if (item.sourceUrl) triedUrls.add(item.sourceUrl);
+    let prepared = null;
 
     try {
-      await downloadWisdomClipAsset(item, rawPath, { maxDurSec: perClipMaxSec });
+      prepared = await prepareWisdomSegmentMedia({
+        cand: { ...item },
+        segIndex: i,
+        attemptTag: "p",
+        workDir,
+        publicStageDir,
+        projectId,
+        perClipMaxSec,
+        requestedAspect,
+      });
     } catch (dlErr) {
       console.warn(
-        `[WISDOM:FAILOVER] Primary download failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 80)}); switching to bot-wall-free Pinterest/Dailymotion fallback...`
+        `[WISDOM:FAILOVER] Primary clip failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 80)}); switching to bot-wall-free Pinterest/Dailymotion fallback...`
       );
       const fbSearch = await discoverWisdomVideos({
         vibe: item.vibe || opts.vibe || "all",
-        query: item.speaker && item.speaker !== "Speaker" ? item.speaker : String(item.title || "").slice(0, 48),
+        query: item.speaker && item.speaker !== "Speaker" ? item.speaker : "",
         limit: 8,
       }).catch(() => ({ items: [] }));
       const fbCand = (fbSearch.items || []).find(
-        (c) => (c.platform === "pinterest" || c.platform === "dailymotion") && c.sourceUrl !== item.sourceUrl
+        (c) => (c.platform === "pinterest" || c.platform === "dailymotion") && !triedUrls.has(c.sourceUrl)
       );
       if (!fbCand) throw dlErr;
-      await downloadWisdomClipAsset(fbCand, rawPath, { maxDurSec: perClipMaxSec });
-      item.sourceUrl = fbCand.sourceUrl;
-      item.directVideoUrl = fbCand.directVideoUrl || "";
-      item.hlsVideoUrl = fbCand.hlsVideoUrl || "";
-      if (fbCand.title) item.title = fbCand.title;
-      if (!item.thumbnailUrl && fbCand.thumbnailUrl) item.thumbnailUrl = fbCand.thumbnailUrl;
-      if ((!item.speaker || item.speaker === "Speaker") && fbCand.speaker) item.speaker = fbCand.speaker;
+      triedUrls.add(fbCand.sourceUrl);
+      prepared = await prepareWisdomSegmentMedia({
+        cand: { ...fbCand },
+        segIndex: i,
+        attemptTag: "f1",
+        workDir,
+        publicStageDir,
+        projectId,
+        perClipMaxSec,
+        requestedAspect,
+      });
     }
-    const probe = await probeMedia(rawPath);
-    const clipSec = Math.max(6, Math.min(perClipMaxSec, probe?.durationSec || perClipMaxSec));
 
-    const filter = buildMonochromeFilterSpec(requestedAspect);
-    await runCommand(
-      ffmpegPath,
-      [
-        "-y",
-        "-i",
-        rawPath,
-        "-t",
-        String(clipSec),
-        "-map",
-        "0:v:0",
-        "-map",
-        "0:a:0",
-        "-vf",
-        filter,
-        "-af",
-        "highpass=f=75,acompressor=threshold=-20dB:ratio=2.2:attack=10:release=110,loudnorm=I=-15:TP=-1.5:LRA=9",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "20",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "192k",
-        "-ar",
-        "48000",
-        "-ac",
-        "2",
-        bwPath,
-      ],
-      { timeoutMs: 65_000 }
-    );
+    // For auto-scout / queue picks, upgrade shallow/short clips (<28 spoken words or low life-lesson depth)
+    if (!wasExplicitUrl && !prepared.depth.isSubstantive) {
+      console.log(
+        `[WISDOM:DEPTH] Clip "${prepared.cand.title || prepared.cand.id}" scored ${prepared.depth.score}/100 (words=${prepared.depth.wordCount}); searching for fuller relatable wisdom speech...`
+      );
+      const deeperSearch = await discoverWisdomVideos({
+        vibe: item.vibe || opts.vibe || "all",
+        limit: 8,
+      }).catch(() => ({ items: [] }));
+      const backups = (deeperSearch.items || [])
+        .filter((c) => (c.platform === "pinterest" || c.platform === "dailymotion") && !triedUrls.has(c.sourceUrl))
+        .slice(0, 2);
 
-    const bwProbe = await probeMedia(bwPath);
-    const bwVol = await measureAudioVolume(bwPath);
-    console.log(
-      `[WISDOM:AUDIO] seg=${i + 1} hasAudio=${bwVol.hasAudio} meanDb=${bwVol.meanVolumeDb} maxDb=${bwVol.maxVolumeDb}`
-    );
-    if (!bwVol.hasAudio || Number(bwVol.meanVolumeDb) <= -62) {
-      throw new Error(`Monochrome clip ${bwName} has no audible audio (hasAudio=${bwVol.hasAudio}, meanDb=${bwVol.meanVolumeDb})`);
+      for (let b = 0; b < backups.length; b++) {
+        const bk = backups[b];
+        triedUrls.add(bk.sourceUrl);
+        try {
+          const alt = await prepareWisdomSegmentMedia({
+            cand: { ...bk },
+            segIndex: i,
+            attemptTag: `d${b + 1}`,
+            workDir,
+            publicStageDir,
+            projectId,
+            perClipMaxSec,
+            requestedAspect,
+          });
+          if (alt.depth.score > prepared.depth.score) {
+            prepared = alt;
+          }
+          if (alt.depth.isSubstantive) break;
+        } catch {}
+      }
     }
-    const exactDurSec = Math.max(5, Math.min(perClipMaxSec, bwProbe?.durationSec || clipSec));
 
-    // Extract monochrome face portrait keyframe for thumbnail on first clip
+    Object.assign(item, {
+      sourceUrl: prepared.cand.sourceUrl,
+      directVideoUrl: prepared.cand.directVideoUrl || "",
+      hlsVideoUrl: prepared.cand.hlsVideoUrl || "",
+      title: prepared.cand.title || item.title,
+      thumbnailUrl: item.thumbnailUrl || prepared.cand.thumbnailUrl || "",
+      speaker:
+        (!item.speaker || item.speaker === "Speaker") && prepared.cand.speaker
+          ? prepared.cand.speaker
+          : item.speaker,
+    });
+
+    // Extract sharp full-color portrait keyframe for thumbnail on first clip
     if (i === 0) {
       const faceAbs = path.join(publicStageDir, "face-thumb.jpg");
-      const grabSec = Math.max(0.5, Number((exactDurSec * 0.32).toFixed(1)));
+      const grabSec = Math.max(0.5, Number((prepared.exactDurSec * 0.32).toFixed(1)));
       try {
         await runCommand(
           ffmpegPath,
-          ["-y", "-ss", String(grabSec), "-i", rawPath, "-frames:v", "1", "-update", "1", "-q:v", "2", faceAbs],
+          [
+            "-y",
+            "-ss",
+            String(grabSec),
+            "-i",
+            prepared.rawPath,
+            "-frames:v",
+            "1",
+            "-vf",
+            "scale=1280:-2:flags=lanczos,eq=contrast=1.05:saturation=1.05,unsharp=5:5:0.65:3:3:0.3",
+            "-update",
+            "1",
+            "-q:v",
+            "2",
+            faceAbs,
+          ],
           { timeoutMs: 15_000 }
         );
         if (fs.existsSync(faceAbs) && fs.statSync(faceAbs).size > 4000) {
@@ -521,39 +707,12 @@ export async function produceWisdomVideo(opts = {}) {
       } catch {}
     }
 
-    // Listen first: transcribe actual spoken words on normalized speaker audio; never burn fake title captions
-    let captionPages = [];
-    let segTranscript = "";
-    try {
-      const tr = await transcribeClip(bwPath, workDir);
-      const rawWords = Array.isArray(tr?.words) ? tr.words : [];
-      const spokenWords = rawWords
-        .map((w) => ({
-          ...w,
-          text: String(w?.text || "")
-            .replace(/\[[^\]]*\]/g, "")
-            .trim(),
-        }))
-        .filter((w) => w.text.length > 0);
-      segTranscript = String(tr?.fullTranscript || spokenWords.map((w) => w.text).join(" "))
-        .replace(/\[[^\]]*\]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      console.log(
-        `[WISDOM:STT] seg=${i + 1} engine=${tr?.engine || "whisper.cpp"} words=${spokenWords.length} sample="${segTranscript.slice(0, 140)}"`
-      );
-      if (spokenWords.length >= 3) {
-        captionPages = formatWordsToCaptionPages(spokenWords);
-        combinedTranscript += ` ${segTranscript}`;
-      } else {
-        console.warn("[WISDOM:STT] No spoken words detected; leaving captions empty instead of guessing from page title.");
-      }
-    } catch (sttErr) {
-      console.warn(`[WISDOM:STT] seg=${i + 1} transcription failed: ${String(sttErr?.message || sttErr)}`);
+    if (prepared.segTranscript) {
+      combinedTranscript += ` ${prepared.segTranscript}`;
     }
 
     const segDerived = deriveTitleAndQuoteFromTranscript({
-      transcript: segTranscript,
+      transcript: prepared.segTranscript,
       speaker: item.speaker,
       sourceTitle: item.title,
       isCountdown: false,
@@ -566,20 +725,20 @@ export async function produceWisdomVideo(opts = {}) {
     segments.push({
       id: item.id || `seg-${i + 1}`,
       countdownNumber: isCountdown ? i + 1 : undefined,
-      title: cleanSegTitle || "Quiet Reflection",
-      speaker: String(item.speaker || "Reflection").slice(0, 40),
+      title: cleanSegTitle || "Life Wisdom",
+      speaker: String(item.speaker || "Wisdom").slice(0, 40),
       sourceCredit: String(item.sourceUrl || ""),
-      videoSrc: `wisdom-assets/${projectId}/${bwName}`,
-      videoDurationFrames: Math.max(60, Math.round(exactDurSec * FPS)),
-      durationInFrames: Math.max(60, Math.round(exactDurSec * FPS)),
-      captions: captionPages,
+      videoSrc: prepared.videoRel,
+      videoDurationFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
+      durationInFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
+      captions: prepared.captionPages,
     });
   }
 
   const pkg = await craftWisdomPackaging({
     speaker: pickedItems[0]?.speaker || "Speaker",
     transcript: combinedTranscript.trim(),
-    sourceTitle: opts.customTitle || pickedItems[0]?.title || "Monochrome Wisdom",
+    sourceTitle: opts.customTitle || pickedItems[0]?.title || "Life Wisdom",
     isCountdown,
     itemCount: pickedItems.length,
   });
@@ -595,8 +754,8 @@ export async function produceWisdomVideo(opts = {}) {
     inputProps: {
       faceImageSrc: leadFaceRel || pickedItems[0]?.thumbnailUrl || undefined,
       quoteText: pkg.thumbQuote,
-      speakerName: pickedItems[0]?.speaker || "Reflection",
-      topicTag: String(pickedItems[0]?.vibe || "MONOCHROME").toUpperCase(),
+      speakerName: pickedItems[0]?.speaker || "Life Wisdom",
+      topicTag: pkg.topicTag || "LIFE WISDOM",
       brandHandle: "@qabid1",
     },
   });
@@ -605,10 +764,10 @@ export async function produceWisdomVideo(opts = {}) {
     serveUrl,
     output: thumbPath,
     imageFormat: "jpeg",
-    jpegQuality: 90,
+    jpegQuality: 92,
     inputProps: thumbComp.props,
   });
-  console.log(`[WISDOM:THUMB] Rendered monochrome portrait quote thumbnail -> ${thumbPath}`);
+  console.log(`[WISDOM:THUMB] Rendered full-color portrait quote thumbnail -> ${thumbPath}`);
 
   const musicCandidate = path.join(PATHS.automation, "public", "audio", "music", "doc-dark-ambient.mp3");
   const musicSrc = fs.existsSync(musicCandidate) ? "audio/music/doc-dark-ambient.mp3" : undefined;
@@ -685,12 +844,12 @@ export async function produceWisdomVideo(opts = {}) {
         direction: {
           youtubeTitle: uploadTitle,
           hookHeadline: uploadTitle,
-          youtubeDescription: `${pkg.captionNote}\n\nFeatured Reflections:\n${descSources}\n\n#mindset #stoicism #motivation #wisdom #monochrome`,
-          tags: ["mindset", "motivation", "stoic", "wisdom", "reflection", "monochrome"],
+          youtubeDescription: `${pkg.captionNote}\n\nLife Takeaway: ${pkg.lifeApplication}\n\nFeatured Messages:\n${descSources}\n\n#wisdom #lifelessons #mindset #motivation #speech #perspective`,
+          tags: ["wisdom", "lifelessons", "mindset", "motivation", "speech", "perspective"],
         },
         formatLabel: isCountdown
           ? `Wisdom Countdown (${requestedAspect})`
-          : `Monochrome Wisdom (${requestedAspect})`,
+          : `Wisdom Speech (${requestedAspect})`,
         isLongForm: requestedAspect === "16:9",
         categoryIdOverride: "22",
       });
@@ -730,7 +889,7 @@ export async function produceWisdomVideo(opts = {}) {
       Transformative_Check: "YES",
       Publish_Date: new Date().toISOString().slice(0, 10),
       YouTube_URL: "",
-      Notes: "Monochrome Wisdom local/dry render",
+      Notes: "Wisdom Studio local/dry render",
     });
   }
 

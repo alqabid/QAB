@@ -153,14 +153,17 @@ import {
   WISDOM_VIBES,
   adviseWisdomFormat,
   extractPinterestMediaFromHtml,
+  scoreWisdomCandidateRelevance,
 } from "../scripts/lib/wisdom-scout.mjs";
 import {
   adviseWisdomFormat as apiAdviseWisdomFormat,
   extractPinterestMediaFromHtml as apiExtractPinterestMediaFromHtml,
+  scoreWisdomCandidateRelevance as apiScoreWisdomCandidateRelevance,
 } from "../../docs/api/_wisdom-scout.js";
 import {
-  buildMonochromeFilterSpec,
+  buildWisdomClarityFilterSpec,
   deriveTitleAndQuoteFromTranscript,
+  evaluateWisdomMessageDepth,
   isJunkSourceTitle,
 } from "../scripts/wisdom.mjs";
 import { mergeWisdomDb } from "../scripts/sync-state.mjs";
@@ -1652,6 +1655,8 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.ok(WISDOM_VIBES.some((v) => v.id === "musicians"));
 
   assert.equal(adviseWisdomFormat(38).recommendedMode, "short");
+  assert.equal(/black\s*&?\s*white|monochrome/i.test(adviseWisdomFormat(38).detail), false);
+  assert.deepEqual(adviseWisdomFormat(38), apiAdviseWisdomFormat(38));
   assert.equal(adviseWisdomFormat(210).recommendedMode, "choice");
   assert.equal(adviseWisdomFormat(210).maxLongSec, 420);
   assert.equal(adviseWisdomFormat(600).recommendedMode, "long");
@@ -1674,8 +1679,12 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.match(pinA.directVideoUrl, /v1\.pinimg\.com\/videos\/.*sample_720w\.mp4/);
   assert.equal(pinA.hlsVideoUrl, "");
 
-  assert.match(buildMonochromeFilterSpec("9:16"), /1080:1920[\s\S]*format=gray/);
-  assert.match(buildMonochromeFilterSpec("16:9"), /1920:1080[\s\S]*format=gray/);
+  const spec916 = buildWisdomClarityFilterSpec("9:16");
+  const spec169 = buildWisdomClarityFilterSpec("16:9");
+  assert.equal(/format=gray/i.test(spec916), false, "9:16 Wisdom filter must keep original color");
+  assert.equal(/format=gray/i.test(spec169), false, "16:9 Wisdom filter must keep original color");
+  assert.match(spec916, /1080:1920[\s\S]*lanczos[\s\S]*hqdn3d[\s\S]*unsharp[\s\S]*yuv420p[\s\S]*\[vout\]/);
+  assert.match(spec169, /1920:1080[\s\S]*lanczos[\s\S]*hqdn3d[\s\S]*unsharp[\s\S]*yuv420p[\s\S]*\[vout\]/);
 
   const mergedWis = mergeWisdomDb(
     { items: [] },
@@ -1719,6 +1728,34 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
 
   const wisdomTsx = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdom.tsx"), "utf8");
   assert.match(wisdomTsx, /<OffthreadVideo[\s\S]*?muted[\s\S]*?\/>[\s\S]*?<Audio\s+src=\{src\}\s+startFrom=\{startFrom\}\s+volume=\{1(?:\.0)?\}/);
+  assert.equal(/grayscale\(100%\)/i.test(wisdomTsx), false, "QabWisdom must never force grayscale");
+
+  const wisdomThumbTsx = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdomThumb.tsx"), "utf8");
+  assert.equal(/grayscale\(100%\)/i.test(wisdomThumbTsx), false, "QabWisdomThumb must stay full color");
+
+  const stylesCss = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "styles.css"), "utf8");
+  const wisCssBlock = stylesCss.slice(stylesCss.indexOf(".wisdom-thumb-wrap"), stylesCss.indexOf(".wisdom-thumb-fallback"));
+  assert.equal(/grayscale\(100%\)/i.test(wisCssBlock), false, "Studio preview thumbnails must stay full color");
+
+  const deepSpeech = evaluateWisdomMessageDepth({
+    transcript:
+      "Every setback teaches patience and discipline when nobody watches. If you protect your focus, learn from failure, and stay consistent every day, your character builds a future you respect.",
+    durationSec: 36,
+  });
+  assert.equal(deepSpeech.isSubstantive, true);
+  assert.ok(deepSpeech.score >= 60);
+
+  const shallowSaying = evaluateWisdomMessageDepth({
+    transcript: "Yo what is up guys look",
+    durationSec: 8,
+  });
+  assert.equal(shallowSaying.isSubstantive, false);
+
+  const strongSpeechCand = { title: "Denzel Washington Powerful Life Lessons Speech", speaker: "Denzel Washington", durationSec: 52 };
+  const shallowMemeCand = { title: "Funny rappers pictures meme", speaker: "Speaker", durationSec: 12 };
+  assert.equal(scoreWisdomCandidateRelevance(strongSpeechCand), apiScoreWisdomCandidateRelevance(strongSpeechCand));
+  assert.equal(scoreWisdomCandidateRelevance(shallowMemeCand), apiScoreWisdomCandidateRelevance(shallowMemeCand));
+  assert.ok(scoreWisdomCandidateRelevance(strongSpeechCand) > scoreWisdomCandidateRelevance(shallowMemeCand) + 30);
 
   assert.equal(isJunkSourceTitle("Funny rappers pictures"), true);
   assert.equal(isJunkSourceTitle("The weekendnd videos aesthetic"), true);

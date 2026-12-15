@@ -41,7 +41,7 @@ export function computeWisdomTotalFrames(props: WisdomJobProps): number {
   return Math.min(ceiling, Math.max(60, total));
 }
 
-const MonochromeCaptions: React.FC<{
+const WisdomCaptions: React.FC<{
   captions: CaptionPage[];
   aspect: "9:16" | "16:9";
 }> = ({ captions, aspect }) => {
@@ -80,8 +80,8 @@ const MonochromeCaptions: React.FC<{
               fontSize: aspect === "9:16" ? 48 : 40,
               lineHeight: 1.18,
               letterSpacing: "-0.02em",
-              color: active ? "#FFFFFF" : spoken ? "#D4D4D8" : "rgba(255,255,255,0.48)",
-              textShadow: "0 4px 18px rgba(0,0,0,0.92), 0 1px 3px rgba(0,0,0,0.98)",
+              color: active ? "#FACC15" : spoken ? "#FFFFFF" : "rgba(255,255,255,0.72)",
+              textShadow: "0 4px 18px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,1)",
               transform: active ? "scale(1.06)" : "scale(1)",
               display: "inline-block",
             }}
@@ -199,20 +199,20 @@ const WisdomClipScene: React.FC<{
               width: "100%",
               height: "100%",
               objectFit: "contain",
-              filter: "grayscale(100%) contrast(1.14) brightness(0.96)",
+              filter: "contrast(1.02) saturate(1.03)",
             }}
           />
           <Audio src={src} startFrom={startFrom} volume={1.0} />
         </>
       ) : null}
 
-      {/* Subtle top & bottom silver-gelatin contrast vignette so white captions always pop */}
+      {/* Light top & bottom edge scrim for crisp caption readability while preserving vivid original colors */}
       <AbsoluteFill
         style={{
           background:
             aspect === "9:16"
-              ? "linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.04) 24%, rgba(0,0,0,0.08) 65%, rgba(0,0,0,0.78) 100%)"
-              : "linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.02) 22%, rgba(0,0,0,0.08) 70%, rgba(0,0,0,0.74) 100%)",
+              ? "linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 68%, rgba(0,0,0,0.68) 100%)"
+              : "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 72%, rgba(0,0,0,0.64) 100%)",
           pointerEvents: "none",
         }}
       />
@@ -253,7 +253,7 @@ const WisdomClipScene: React.FC<{
         </div>
       </div>
 
-      <MonochromeCaptions captions={seg.captions || []} aspect={aspect} />
+      <WisdomCaptions captions={seg.captions || []} aspect={aspect} />
     </AbsoluteFill>
   );
 };

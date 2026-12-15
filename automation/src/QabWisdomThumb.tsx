@@ -14,7 +14,7 @@ export const QabWisdomThumb: React.FC<WisdomThumbProps> = ({
   faceImageSrc,
   quoteText,
   speakerName,
-  topicTag = "MONOCHROME REFLECTION",
+  topicTag = "LIFE WISDOM",
   brandHandle = "@qabid1",
 }) => {
   const imgUrl = resolveImg(faceImageSrc);
@@ -22,11 +22,11 @@ export const QabWisdomThumb: React.FC<WisdomThumbProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#060607",
+        backgroundColor: "#09090B",
         overflow: "hidden",
       }}
     >
-      {/* Dramatic high-contrast silver-gelatin portrait on the right */}
+      {/* Vivid, ultra-clear original-color speaker portrait on the right */}
       {imgUrl ? (
         <Img
           src={imgUrl}
@@ -38,16 +38,16 @@ export const QabWisdomThumb: React.FC<WisdomThumbProps> = ({
             height: "100%",
             objectFit: "cover",
             objectPosition: "center 22%",
-            filter: "grayscale(100%) contrast(1.36) brightness(0.88)",
+            filter: "contrast(1.08) saturate(1.08) brightness(1.02)",
           }}
         />
       ) : null}
 
-      {/* Deep chiaroscuro gradient blending face smoothly into dark left typography space */}
+      {/* Smooth dark-to-clear gradient framing left typography without dimming true subject color */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, #050506 0%, #050506 38%, rgba(5,5,6,0.88) 56%, rgba(5,5,6,0.22) 82%, rgba(5,5,6,0.45) 100%)",
+            "linear-gradient(90deg, #09090B 0%, #09090B 34%, rgba(9,9,11,0.84) 54%, rgba(9,9,11,0.10) 82%, rgba(9,9,11,0.28) 100%)",
         }}
       />
 
@@ -85,9 +85,10 @@ export const QabWisdomThumb: React.FC<WisdomThumbProps> = ({
           <span
             style={{
               width: 28,
-              height: 2,
-              backgroundColor: "#FFFFFF",
+              height: 3,
+              backgroundColor: "#F59E0B",
               display: "inline-block",
+              borderRadius: 2,
             }}
           />
           <span
