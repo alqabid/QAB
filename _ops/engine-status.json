@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
-  "action": "propose",
-  "proposalId": "",
-  "runNumber": 296,
-  "runId": 49925723622,
-  "attempt": 2,
+  "state": "healthy",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxqq5inj_4050",
+  "runNumber": 295,
+  "runId": 49925673313,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "external_api",
-  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". Last error: yt-dlp exited with code 1: ERROR: [youtube] 1a3gljLf43Q: Video unavailable. This content isn’t available.",
-  "diagnosis": "The requested YouTube video (1a3gljLf43Q) is unavailable, private, or has been removed from YouTube, causing both yt-dlp and oEmbed metadata retrieval to fail.",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "Provide a valid, publicly accessible YouTube video URL that is not deleted, private, or region-locked.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T22:57:07.245Z"
+  "updatedAt": "2026-12-16T23:02:41.075Z"
 }

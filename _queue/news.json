@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T23:01:06.581Z",
+  "updatedAt": "2026-12-16T23:02:44.260Z",
   "stories": [
     {
       "id": "wn_a4ba2c3269",
@@ -1241,38 +1241,6 @@
   ],
   "history": [
     {
-      "id": "wn_04fa75f5d7",
-      "headline": "Packers Hit With NFL-Worst Number After Crushing Bills Loss",
-      "category": "sports",
-      "status": "SKIPPED_NO_VIDEO",
-      "youtubeUrl": "",
-      "finishedAt": "2026-12-16T23:01:05.361Z"
-    },
-    {
-      "id": "wn_f91c2d4e06",
-      "headline": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
-      "category": "entertainment",
-      "status": "SKIPPED_NO_VIDEO",
-      "youtubeUrl": "",
-      "finishedAt": "2026-12-16T22:59:48.008Z"
-    },
-    {
-      "id": "wn_1e70bb398e",
-      "headline": "Texas Tech's A.J. Holmes projected to join premier NFL franchise",
-      "category": "sports",
-      "status": "SKIPPED_NO_VIDEO",
-      "youtubeUrl": "",
-      "finishedAt": "2026-12-16T22:58:31.436Z"
-    },
-    {
-      "id": "wn_1441b12047",
-      "headline": "21 Years Later, Tommy Lee Jones' Western Thriller On Netflix Is An Overlooked Masterpiece",
-      "category": "entertainment",
-      "status": "SKIPPED_NO_VIDEO",
-      "youtubeUrl": "",
-      "finishedAt": "2026-12-16T22:56:07.196Z"
-    },
-    {
       "id": "wn_74a22b1670",
       "headline": "Greta Gerwig's Netflix Narnia adaptation gets mystical new trailer featuring Aslan and the White Witch",
       "category": "entertainment",
@@ -2310,6 +2278,38 @@
       "youtubeUrl": "https://www.youtube.com/shorts/mI4ALNViOJg",
       "usedSourceVideoIds": [],
       "finishedAt": "2026-12-15T16:20:42.598Z"
+    },
+    {
+      "id": "wn_04fa75f5d7",
+      "headline": "Packers Hit With NFL-Worst Number After Crushing Bills Loss",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T23:01:05.361Z"
+    },
+    {
+      "id": "wn_f91c2d4e06",
+      "headline": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:59:48.008Z"
+    },
+    {
+      "id": "wn_1e70bb398e",
+      "headline": "Texas Tech's A.J. Holmes projected to join premier NFL franchise",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:58:31.436Z"
+    },
+    {
+      "id": "wn_1441b12047",
+      "headline": "21 Years Later, Tommy Lee Jones' Western Thriller On Netflix Is An Overlooked Masterpiece",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:56:07.196Z"
     }
   ]
 }
