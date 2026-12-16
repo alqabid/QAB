@@ -1,17 +1,17 @@
 {
-  "state": "healing",
-  "action": "propose",
-  "proposalId": "",
-  "runNumber": 296,
-  "runId": 49925723622,
-  "attempt": 2,
+  "state": "healthy",
+  "action": "publish-proposal",
+  "proposalId": "prop_mxq9x587_a489",
+  "runNumber": 291,
+  "runId": 49923864423,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "diagnosing",
-  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". Last error: yt-dlp exited with code 1: ERROR: [youtube] 1a3gljLf43Q: Video unavailable. This content isn’t available.",
-  "diagnosis": "Attempt 2/2: Inspecting stack trace and preparing an automatic fix…",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T22:55:56.231Z"
+  "updatedAt": "2026-12-16T22:56:07.569Z"
 }
