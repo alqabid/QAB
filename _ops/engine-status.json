@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
-  "action": "publish-news",
+  "state": "healed_retrying",
+  "action": "live",
   "proposalId": "",
-  "runNumber": 290,
-  "runId": 49826369128,
-  "attempt": 0,
+  "runNumber": 293,
+  "runId": 49924372209,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "published",
-  "errorSummary": "",
-  "diagnosis": "",
-  "fixSummary": "",
+  "category": "ytdlp_cookie_recovery",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: yt-dlp exited wi",
+  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T15:24:04.901Z"
+  "updatedAt": "2026-12-16T22:47:46.262Z"
 }
