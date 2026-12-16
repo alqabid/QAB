@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:29:39.611Z",
+  "updatedAt": "2026-12-16T10:11:50.401Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -180,10 +180,11 @@
         "badge": "Choose: Short or 2m Long",
         "detail": "104s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
       },
-      "status": "READY",
+      "status": "QUEUED",
       "createdAt": "2026-12-15T22:27:35.307Z",
       "vibe": "musicians",
-      "wisdomScore": 71
+      "wisdomScore": 71,
+      "queuedAt": "2026-12-16T10:11:49.939Z"
     },
     {
       "id": "wis_dm_x8o0jq_v8cr",
