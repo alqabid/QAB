@@ -31,7 +31,7 @@ const KNOWN_USER_ISSUES = [
   },
   {
     pattern:
-      /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Sign in to confirm your age/i,
+      /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires YOUTUBE_COOKIES|Sign in to confirm your age|This content isn.?t available/i,
     category: "credentials",
     userActionRequired:
       "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
@@ -1011,11 +1011,11 @@ export function tryDeterministicHeal({
 
   // Playbook 7: Active YouTube yt-dlp upgrade + stale-cookie cookieless recovery (Attempt 1)
   const hasExplicitBotCookieWall =
-    /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires fresh YOUTUBE_COOKIES|requires YOUTUBE_COOKIES|Could not extract\/download clips from|yt-dlp exited with code/i.test(
+    /Sign in to confirm you.?re not a bot|cookies.*expired|Use --cookies-from-browser|requires fresh YOUTUBE_COOKIES|requires YOUTUBE_COOKIES|This content isn.?t available|Could not extract\/download clips from|yt-dlp exited with code/i.test(
       combined
     );
   const hasExtractorErr =
-    /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden|SABR|JS challenge/i.test(
+    /nsig extraction failed|Signature extraction failed|Unable to extract|ExtractorError|Requested format is not available|HTTP Error 403: Forbidden|SABR|JS challenge|This content isn.?t available/i.test(
       combined
     );
   if (!isJsRuntimeError && ((Number(attempt) <= 1 && hasExplicitBotCookieWall) || hasExtractorErr)) {
@@ -1036,7 +1036,7 @@ export function tryDeterministicHeal({
           ? path.join(AUTOMATION_ROOT, ".venv", "Scripts", "pip.exe")
           : path.join(AUTOMATION_ROOT, ".venv", "bin", "pip");
       if (fs.existsSync(pipBin)) {
-        spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp", "curl_cffi"], {
+        spawnSync(pipBin, ["install", "--upgrade", "--quiet", "yt-dlp", "curl_cffi", "bgutil-ytdlp-pot-provider"], {
           cwd: AUTOMATION_ROOT,
           encoding: "utf8",
           windowsHide: true,

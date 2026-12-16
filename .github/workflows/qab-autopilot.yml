@@ -230,11 +230,22 @@ jobs:
         run: |
           python -m venv automation/.venv
           automation/.venv/bin/pip install --upgrade pip
-          automation/.venv/bin/pip install yt-dlp edge-tts curl_cffi
+          automation/.venv/bin/pip install yt-dlp edge-tts curl_cffi bgutil-ytdlp-pot-provider
           automation/.venv/bin/pip install --quiet opencv-python-headless mediapipe onnxruntime kokoro-onnx soundfile rembg pillow huggingface_hub gradio_client scenedetect[opencv] faster-whisper || true
 
       - name: Refresh yt-dlp to latest version
-        run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp curl_cffi || true
+        run: automation/.venv/bin/pip install --upgrade --quiet yt-dlp curl_cffi bgutil-ytdlp-pot-provider || true
+
+      - name: Start YouTube PO-Token provider (bgutil)
+        run: |
+          docker run --name bgutil-provider -d --init -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider || true
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:4416/ping >/dev/null 2>&1; then
+              echo "[POT] bgutil-ytdlp-pot-provider ready on 127.0.0.1:4416"
+              break
+            fi
+            sleep 1
+          done
 
       - name: Cache whisper.cpp & model
         uses: actions/cache@v4

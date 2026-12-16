@@ -497,12 +497,16 @@ export function getYtDlpClientProfiles(targetUrl = "") {
   const cookieFile = cookiesContent ? ensureNormalizedYouTubeCookieFile(cookiesContent) : "";
   if (cookieFile) {
     profiles.push({
-      label: "cookies+web",
-      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=web"],
-    });
-    profiles.push({
       label: "cookies+default",
       args: [...common, "--cookies", cookieFile],
+    });
+    profiles.push({
+      label: "cookies+web_creator",
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=web_creator"],
+    });
+    profiles.push({
+      label: "cookies+web",
+      args: [...common, "--cookies", cookieFile, "--extractor-args", "youtube:player_client=web"],
     });
     profiles.push({
       label: "cookies+tv",
@@ -514,20 +518,118 @@ export function getYtDlpClientProfiles(targetUrl = "") {
     });
   }
 
-  // Cookieless fallbacks when running on unflagged IPs or when cookies aren't needed
+  // Cookieless fallbacks when running on unflagged IPs or when cookies are rejected
   profiles.push({
     label: "default-cookieless",
     args: [...common],
   });
   profiles.push({
+    label: "android_vr-cookieless",
+    args: [...common, "--extractor-args", "youtube:player_client=android_vr"],
+  });
+  profiles.push({
+    label: "tv_simply-cookieless",
+    args: [...common, "--extractor-args", "youtube:player_client=tv_simply"],
+  });
+  profiles.push({
+    label: "web_safari-cookieless",
+    args: [...common, "--extractor-args", "youtube:player_client=web_safari"],
+  });
+  profiles.push({
     label: "web_embedded-hls",
     args: [...common, "--extractor-args", "youtube:player_client=web_embedded"],
   });
-  profiles.push({
-    label: "android_vr-fallback",
-    args: [...common, "--extractor-args", "youtube:player_client=android_vr,mweb"],
-  });
   return profiles;
+}
+
+function extractBalancedJsonObject(str, startIdx) {
+  if (startIdx < 0 || str[startIdx] !== "{") return null;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  for (let i = startIdx; i < str.length; i++) {
+    const ch = str[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (ch === "\\" && inStr) {
+      esc = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      continue;
+    }
+    if (inStr) continue;
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) return str.slice(startIdx, i + 1);
+    }
+  }
+  return null;
+}
+
+/**
+ * Parses YouTube watch-page HTML (`ytInitialPlayerResponse` + regex fallbacks) so public
+ * `playableInEmbed: false` videos resolve cleanly even when `/oembed` returns HTTP 401.
+ */
+export function parseYouTubeWatchPageMeta(html = "", videoId = "") {
+  const src = String(html || "");
+  let player = null;
+  const marker = /var\s+ytInitialPlayerResponse\s*=\s*/.exec(src);
+  if (marker) {
+    const braceIdx = src.indexOf("{", marker.index + marker[0].length);
+    const jsonStr = extractBalancedJsonObject(src, braceIdx);
+    if (jsonStr) {
+      try {
+        player = JSON.parse(jsonStr);
+      } catch {}
+    }
+  }
+
+  const vd = player?.videoDetails || {};
+  const ps = player?.playabilityStatus || {};
+  const tracks = Array.isArray(player?.captions?.playerCaptionsTracklistRenderer?.captionTracks)
+    ? player.captions.playerCaptionsTracklistRenderer.captionTracks
+    : [];
+
+  const titleFallback = ((src.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1] || "")
+    .replace(/\s*-\s*YouTube\s*$/i, "")
+    .trim();
+  const lenFallback = Number((src.match(/"lengthSeconds"\s*:\s*"(\d+)"/) || [])[1] || 0);
+  const embedFallback = /"playableInEmbed"\s*:\s*false/i.test(src)
+    ? false
+    : /"playableInEmbed"\s*:\s*true/i.test(src)
+      ? true
+      : ps.playableInEmbed !== false;
+  const statusFallback = ps.status || ((src.match(/"playabilityStatus"\s*:\s*\{\s*"status"\s*:\s*"([^"]+)"/) || [])[1] || "");
+
+  const resolvedId = String(vd.videoId || videoId || "").trim();
+  const channelId = String(vd.channelId || "").trim();
+  const thumbs = Array.isArray(vd.thumbnail?.thumbnails) ? vd.thumbnail.thumbnails : [];
+  const bestThumb = thumbs[thumbs.length - 1]?.url || (resolvedId ? `https://i.ytimg.com/vi/${resolvedId}/hqdefault.jpg` : "");
+
+  return {
+    videoId: resolvedId,
+    title: String(vd.title || titleFallback || "").trim(),
+    author: String(vd.author || "").trim(),
+    channelId,
+    channelUrl: channelId ? `https://www.youtube.com/channel/${channelId}` : "",
+    durationSec: Number(vd.lengthSeconds || lenFallback || 0),
+    viewCount: Number(vd.viewCount || 0),
+    shortDescription: String(vd.shortDescription || "").slice(0, 400),
+    playabilityStatus: String(statusFallback || "").trim(),
+    playableInEmbed: Boolean(embedFallback),
+    reason: String(ps.reason || "").trim(),
+    captionTracks: tracks.map((t) => ({
+      baseUrl: String(t?.baseUrl || ""),
+      languageCode: String(t?.languageCode || ""),
+      name: String(t?.name?.simpleText || t?.name?.runs?.[0]?.text || ""),
+    })).filter((t) => t.baseUrl),
+    thumbnailUrl: String(bestThumb || ""),
+  };
 }
 
 export async function queryYtDlpPlaylist(targetQueryOrUrl, limit = 6) {
@@ -1370,7 +1472,11 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
     let partialMeta = null;
     let primaryInspectErr = null;
     let lastInspectErr = null;
+    let cookiesInvalid = false;
     for (const profile of getYtDlpClientProfiles(cleanUrl)) {
+      if (cookiesInvalid && profile.label.startsWith("cookies+")) {
+        continue;
+      }
       try {
         const { stdout } = await runCommand(
           ytDlpCmd,
@@ -1398,9 +1504,16 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
       } catch (err) {
         if (!primaryInspectErr) primaryInspectErr = err;
         lastInspectErr = err;
+        const errMsg = String(err?.message || err);
         console.warn(
-          `[SCOUT] yt-dlp metadata profile "${profile.label}" failed (${err.message}); trying next profile...`
+          `[SCOUT] yt-dlp metadata profile "${profile.label}" failed (${errMsg}); trying next profile...`
         );
+        if (
+          profile.label.startsWith("cookies+") &&
+          /cookies are no longer valid|Sign in to confirm|This content isn.?t available/i.test(errMsg)
+        ) {
+          cookiesInvalid = true;
+        }
       }
     }
     if (!meta && partialMeta) {
@@ -1526,48 +1639,76 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
   } catch (err) {
     console.warn(`[SCOUT] yt-dlp metadata inspection failed for "${cleanUrl}":`, err.message);
     try {
+      const idMatch = /(?:v=|youtu\.be\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/.exec(cleanUrl);
+      const videoId = idMatch ? idMatch[1] : "";
+      const canonicalUrl = videoId ? `https://www.youtube.com/watch?v=${videoId}` : cleanUrl;
+
+      let oe = null;
       const oeRes = await fetch(
         `https://www.youtube.com/oembed?url=${encodeURIComponent(cleanUrl)}&format=json`
-      );
-      if (oeRes.ok) {
-        const oe = await oeRes.json();
-        const channelName = String(oe.author_name || "Creator").trim();
-        const channelUrl = String(oe.author_url || "").trim();
-        const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
-        const idMatch = /(?:v=|youtu\.be\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/.exec(cleanUrl);
-        const videoId = idMatch ? idMatch[1] : "";
-        const canonicalUrl = videoId ? `https://www.youtube.com/watch?v=${videoId}` : cleanUrl;
+      ).catch(() => null);
+      if (oeRes?.ok) {
+        oe = await oeRes.json().catch(() => null);
+      }
 
-        let duration = 0;
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 6000);
-          const htmlRes = await fetch(canonicalUrl, {
-            headers: {
-              "User-Agent":
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-              "Accept-Language": "en-US,en;q=0.9",
-            },
-            signal: ctrl.signal,
-          });
-          clearTimeout(t);
-          if (htmlRes.ok) {
-            const html = await htmlRes.text();
-            const lenMatch = /"lengthSeconds"\s*:\s*"(\d+)"/.exec(html);
-            if (lenMatch) duration = Number(lenMatch[1]) || 0;
-          }
-        } catch {
-          // non-fatal duration probe failure
+      let watchMeta = {
+        videoId,
+        title: "",
+        author: "",
+        channelId: "",
+        channelUrl: "",
+        durationSec: 0,
+        viewCount: 0,
+        shortDescription: "",
+        playabilityStatus: "",
+        playableInEmbed: true,
+        reason: "",
+        captionTracks: [],
+        thumbnailUrl: "",
+      };
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 7000);
+        const htmlRes = await fetch(canonicalUrl, {
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+          },
+          signal: ctrl.signal,
+        });
+        clearTimeout(t);
+        if (htmlRes.ok) {
+          const html = await htmlRes.text();
+          watchMeta = parseYouTubeWatchPageMeta(html, videoId);
         }
+      } catch {
+        // non-fatal watch page probe failure
+      }
 
-        const rec = recommendClipParts(duration, oe.title || "");
+      const resolvedTitle = String(oe?.title || watchMeta.title || "").trim();
+      const duration = Number(watchMeta.durationSec || 0);
+      const isPublicWatchable = Boolean(
+        oe?.title || (resolvedTitle && (watchMeta.playabilityStatus === "OK" || duration > 0))
+      );
+
+      if (isPublicWatchable) {
+        const channelName = String(oe?.author_name || watchMeta.author || "Creator").trim();
+        const channelUrl = String(oe?.author_url || watchMeta.channelUrl || "").trim();
+        const cleanHandle = `@${channelName.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "CREATOR"}`;
+        const thumbUrl =
+          oe?.thumbnail_url ||
+          watchMeta.thumbnailUrl ||
+          (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "");
+
+        const rec = recommendClipParts(duration, resolvedTitle);
         const reqNum = Number(requestedCount || 0);
         const effectiveCount =
           reqNum >= 1 && reqNum <= 6 ? Math.round(reqNum) : rec.recommendedParts;
         const candidateSliceCount = computeMovieSliceCandidateCount(effectiveCount, duration);
 
         if (duration > 72) {
-          let slices = pickSmartYouTubeSlices({ duration, title: oe.title || "" }, candidateSliceCount);
+          let slices = pickSmartYouTubeSlices({ duration, title: resolvedTitle }, candidateSliceCount);
           if (slices.length > 1 && rec.isMovieOrLongForm) {
             slices = [...slices].sort((a, b) => (a.startSec ?? 0) - (b.startSec ?? 0));
           }
@@ -1581,28 +1722,27 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
             sectionStartSec: sl.startSec,
             sectionEndSec: sl.endSec,
             totalDurationSec: duration,
-            titleKey: normalizeTitleKey(channelName, `${oe.title || ""} ${idx}`),
+            titleKey: normalizeTitleKey(channelName, `${resolvedTitle} ${idx}`),
             streamerName: channelName,
             streamerHandle: cleanHandle,
             platform: "YOUTUBE",
-            title: oe.title || "YouTube Video Highlight",
-            sourceVideoTitle: String(oe.title || "").trim(),
+            title: resolvedTitle || "YouTube Video Highlight",
+            sourceVideoTitle: resolvedTitle,
             sourceChannelName: channelName,
             sourceChannelUrl: channelUrl,
             partNumber: idx + 1,
             requestedParts: effectiveCount,
             totalParts: Math.min(effectiveCount, slices.length),
             isMovieOrLongForm: rec.isMovieOrLongForm,
-            viewCount: 0,
+            viewCount: watchMeta.viewCount || 0,
             durationSec:
               sl.startSec != null && sl.endSec != null ? sl.endSec - sl.startSec : 45,
-            thumbnailUrl:
-              oe.thumbnail_url || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ""),
+            thumbnailUrl: thumbUrl,
             policyStatus: "OPEN_WITH_CREDIT",
             permissionProofUrl: "User-submitted YouTube URL",
             templateHint: "split",
             isCustomYouTubeUrl: true,
-            sliceReason: sl.reason || "oembed duration slice",
+            sliceReason: sl.reason || "watch-page duration slice",
           }));
         }
 
@@ -1617,25 +1757,25 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
             sectionStartSec: null,
             sectionEndSec: null,
             totalDurationSec: duration,
-            titleKey: normalizeTitleKey(channelName, oe.title || ""),
+            titleKey: normalizeTitleKey(channelName, resolvedTitle),
             streamerName: channelName,
             streamerHandle: cleanHandle,
             platform: "YOUTUBE",
-            title: oe.title || "YouTube Video Highlight",
-            sourceVideoTitle: String(oe.title || "").trim(),
+            title: resolvedTitle || "YouTube Video Highlight",
+            sourceVideoTitle: resolvedTitle,
             sourceChannelName: channelName,
             sourceChannelUrl: channelUrl,
             partNumber: 1,
             totalParts: 1,
             isMovieOrLongForm: rec.isMovieOrLongForm,
-            viewCount: 0,
+            viewCount: watchMeta.viewCount || 0,
             durationSec: duration || 45,
-            thumbnailUrl: oe.thumbnail_url || "",
+            thumbnailUrl: thumbUrl,
             policyStatus: "OPEN_WITH_CREDIT",
             permissionProofUrl: "User-submitted YouTube URL",
             templateHint: "split",
             isCustomYouTubeUrl: true,
-            sliceReason: "oembed fallback",
+            sliceReason: "watch-page fallback",
           },
         ];
       }
@@ -1651,7 +1791,9 @@ export async function inspectYouTubeUrlCandidates(rawUrl, preferredTopic = "", r
 export function buildYouTubeUrlError(targetYoutubeUrl, lastReason = "") {
   const isCookieOrBotErr =
     Boolean(lastReason) &&
-    /bot|cookie|sign in|confirm your age|403|login/i.test(lastReason);
+    /bot|cookie|sign in|confirm your age|403|login|This content isn.?t available|Requested format is not available/i.test(
+      lastReason
+    );
   const detail = lastReason ? ` Last error: ${lastReason}` : "";
   return new Error(
     isCookieOrBotErr
@@ -2033,7 +2175,11 @@ export async function downloadClipToPath(candidate, destMp4Path) {
   const dateAfterYmd = formatDateAfterYmd(candidate.maxAgeDays);
 
   let lastErr = null;
+  let cookiesInvalid = false;
   for (const profile of getYtDlpClientProfiles(candidate.sourceUrl)) {
+    if (cookiesInvalid && profile.label.startsWith("cookies+")) {
+      continue;
+    }
     const baseArgs = [
       ...profile.args,
       "-f",
@@ -2134,9 +2280,16 @@ export async function downloadClipToPath(candidate, destMp4Path) {
           // ignore cleanup failure
         }
       }
+      const errMsg = String(err?.message || err);
       console.warn(
-        `[SCOUT] yt-dlp profile "${profile.label}" failed (${err.message}) — trying next profile...`
+        `[SCOUT] yt-dlp profile "${profile.label}" failed (${errMsg}) — trying next profile...`
       );
+      if (
+        profile.label.startsWith("cookies+") &&
+        /cookies are no longer valid|Sign in to confirm|This content isn.?t available/i.test(errMsg)
+      ) {
+        cookiesInvalid = true;
+      }
     }
   }
 

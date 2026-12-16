@@ -36,6 +36,7 @@ import {
   isNonRetryableProfileError,
   normalizeNetscapeCookies,
   orderYtProfilesForNewsClip,
+  parseYouTubeWatchPageMeta,
   pickBestSubtitleLang,
 } from "../scripts/scout.mjs";
 import { withTimeout } from "../scripts/lib/free-llm.mjs";
@@ -905,8 +906,35 @@ test("Cookie normalizer converts JSON/base64/CRLF cookies to Netscape and profil
     delete process.env.QAB_IGNORE_YT_COOKIES;
     const profiles = getYtDlpClientProfiles("https://www.youtube.com/watch?v=-5VYaTepAQA");
     const labels = profiles.map((p) => p.label);
-    assert.deepEqual(labels.slice(0, 4), ["cookies+web", "cookies+default", "cookies+tv", "cookies+mweb"]);
+    assert.deepEqual(
+      labels.slice(0, 5),
+      ["cookies+default", "cookies+web_creator", "cookies+web", "cookies+tv", "cookies+mweb"]
+    );
+    assert.ok(labels.includes("android_vr-cookieless"));
+    assert.ok(labels.includes("tv_simply-cookieless"));
     assert.equal(labels.includes("tv_simply-fallback"), false);
+
+    // Watch-page HTML fallback must parse non-embeddable public movies cleanly even if oEmbed returns 401
+    const sampleWatchHtml = `<html><head><title>Veer 2010 Movie - YouTube</title></head><body><script>var ytInitialPlayerResponse = {"playabilityStatus":{"status":"OK","playableInEmbed":false},"videoDetails":{"videoId":"1a3gljLf43Q","title":"Veer 2010 Full Movie","lengthSeconds":"9778","channelId":"UCxyz123","author":"Goldmines"}};</script></body></html>`;
+    const wm = parseYouTubeWatchPageMeta(sampleWatchHtml, "1a3gljLf43Q");
+    assert.equal(wm.title, "Veer 2010 Full Movie");
+    assert.equal(wm.author, "Goldmines");
+    assert.equal(wm.durationSec, 9778);
+    assert.equal(wm.playableInEmbed, false);
+    assert.equal(wm.playabilityStatus, "OK");
+
+    const softBlockErr = buildYouTubeUrlError(
+      "https://youtu.be/1a3gljLf43Q",
+      "ERROR: [youtube] 1a3gljLf43Q: Video unavailable. This content isn't available."
+    );
+    assert.match(softBlockErr.message, /GitHub Actions cloud runners/i);
+
+    const autopilotYml = fs.readFileSync(
+      path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"),
+      "utf8"
+    );
+    assert.match(autopilotYml, /bgutil-ytdlp-pot-provider/);
+    assert.match(autopilotYml, /brainicism\/bgutil-ytdlp-pot-provider/);
   } finally {
     if (prevCookies === undefined) delete process.env.YOUTUBE_COOKIES;
     else process.env.YOUTUBE_COOKIES = prevCookies;
