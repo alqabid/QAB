@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-wisdom",
-  "proposalId": "prop_mxmfzo2z_f2db",
-  "runNumber": 257,
-  "runId": 49599149491,
-  "attempt": 2,
+  "action": "publish-news",
+  "proposalId": "",
+  "runNumber": 287,
+  "runId": 49709173193,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "completed",
+  "category": "published",
   "errorSummary": "",
-  "diagnosis": "Error: Cartoon proposal prop_mxmfzo2z_f2db clip did not pass audio/speech check.",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-15T22:36:15.907Z"
+  "updatedAt": "2026-12-16T03:29:23.037Z"
 }

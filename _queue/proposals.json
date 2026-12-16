@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mxpkfkq8_ccd3",
+    "createdAt": "2026-12-16T03:23:20.624Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/01199ab4-da72-4083-91ec-f979e52b0b45/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
+      "videoId": "2954033079",
+      "vodOffset": 6317,
+      "createdAt": "2026-12-14T16:03:38Z",
+      "gameId": "509672",
+      "titleKey": "ray::rakai-exploring-cars",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "Rakai exploring cars",
+      "viewCount": 13,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/01199ab4-da72-4083-91ec-f979e52b0b45/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Ray Shares The Ultimate Luxury Car Negotiation Secret #shorts",
+      "hookHeadline": "RAY TRIES NEGOTIATING A LUXURY CAR",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "LUXURY CAR DEAL TACTIC",
+      "thumbPill": "CAR SHOPPING",
+      "thumbScenePrompt": "Cinematic dark studio portrait of Ray standing in streetwear next to a sleek luxury S-Class supercar bathed in dramatic rim light and moody shadows.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAY",
+        "mainTitle": "CAR TACTICS",
+        "bottomLine": "BAD GUY ROUTINE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray wearing a black hoodie in a dark moody showroom lit by neon edge lighting beside a high-end luxury sedan."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 24,
+          "endSec": 35.5,
+          "reason": "funny interaction when window gets rolled up"
+        },
+        {
+          "startSec": 37,
+          "endSec": 52.5,
+          "reason": "heated debate and banter over car price negotiation"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Ray learned the ultimate luxury car negotiation secret on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "LUXURY CAR DEAL TACTIC"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "LUXURY CAR DEAL TACTIC"
+        }
+      ],
+      "hookReason": "Viewers are drawn to high-value lifestyle decisions and high-tension car dealership negotiation tactics.",
+      "youtubeDescription": "Ray (@RAYASIANBOY) gets real advice on negotiating prices while exploring luxury cars on stream. Watch full streams on TWITCH: https://www.twitch.tv/rayasianboy\n\n#Ray #RayAsianBoy #IRL #LuxuryCars #Shorts"
+    }
+  },
+  {
     "id": "prop_mxo726me_9b6d",
     "createdAt": "2026-12-15T04:21:14.631Z",
     "status": "PUBLISHED",
