@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16T22:47:37.310Z",
+  "updatedAt": "2026-12-16T22:55:51.643Z",
   "totalVideos": 153,
-  "totalViews": 39589,
+  "totalViews": 39606,
   "avgViews": 259,
   "topFormats": [
     {
@@ -15,7 +15,7 @@
     {
       "name": "clip",
       "count": 54,
-      "totalViews": 22546,
+      "totalViews": 22557,
       "avgViews": 418,
       "avgLikes": 5,
       "likeRatePct": 1.19
@@ -39,7 +39,7 @@
     {
       "name": "news",
       "count": 84,
-      "totalViews": 11674,
+      "totalViews": 11680,
       "avgViews": 139,
       "avgLikes": 2,
       "likeRatePct": 1.37
