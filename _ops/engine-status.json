@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-proposal",
-  "proposalId": "prop_mxpkfkq8_ccd3",
-  "runNumber": 289,
-  "runId": 49772173187,
+  "action": "publish-news",
+  "proposalId": "",
+  "runNumber": 290,
+  "runId": 49826369128,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "",
+  "category": "published",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T10:27:07.282Z"
+  "updatedAt": "2026-12-16T15:24:04.901Z"
 }

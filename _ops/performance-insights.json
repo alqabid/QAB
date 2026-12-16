@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-16T03:21:59.477Z",
-  "totalVideos": 149,
-  "totalViews": 39208,
-  "avgViews": 263,
+  "updatedAt": "2026-12-16T14:59:28.491Z",
+  "totalVideos": 152,
+  "totalViews": 39388,
+  "avgViews": 259,
   "topFormats": [
     {
       "name": "ranking",
@@ -14,16 +14,16 @@
     },
     {
       "name": "clip",
-      "count": 52,
-      "totalViews": 22226,
-      "avgViews": 427,
+      "count": 54,
+      "totalViews": 22369,
+      "avgViews": 414,
       "avgLikes": 5,
-      "likeRatePct": 1.21
+      "likeRatePct": 1.2
     },
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1451,
+      "totalViews": 1452,
       "avgViews": 363,
       "avgLikes": 3,
       "likeRatePct": 0.69
@@ -38,27 +38,27 @@
     },
     {
       "name": "news",
-      "count": 82,
-      "totalViews": 11614,
-      "avgViews": 142,
+      "count": 83,
+      "totalViews": 11650,
+      "avgViews": 140,
       "avgLikes": 2,
-      "likeRatePct": 1.38
+      "likeRatePct": 1.37
     }
   ],
   "topStreamers": [
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 8408,
-      "avgViews": 4204,
+      "totalViews": 8524,
+      "avgViews": 4262,
       "avgLikes": 52,
-      "likeRatePct": 1.24
+      "likeRatePct": 1.21
     },
     {
       "name": "Lee Majors",
       "count": 1,
-      "totalViews": 1438,
-      "avgViews": 1438,
+      "totalViews": 1439,
+      "avgViews": 1439,
       "avgLikes": 46,
       "likeRatePct": 3.2
     },
@@ -89,7 +89,7 @@
     {
       "name": "Duke Dennis",
       "count": 3,
-      "totalViews": 2898,
+      "totalViews": 2899,
       "avgViews": 966,
       "avgLikes": 16,
       "likeRatePct": 1.62
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 7533,
-      "likes": 96,
+      "views": 7613,
+      "likes": 95,
       "comments": 1,
-      "likeRatePct": 1.27,
+      "likeRatePct": 1.25,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -145,17 +145,17 @@
       "publishedAt": "2026-12-06T13:48:34Z"
     },
     {
-      "videoId": "OCtvP3mTuTc",
-      "title": "Duke Dennis Was Losing It 🤯 #shorts",
-      "url": "https://www.youtube.com/shorts/OCtvP3mTuTc",
+      "videoId": "7wAYg7g_wuM",
+      "title": "Duke Dennis loses it on stream #shorts",
+      "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
       "format": "clip",
       "streamer": "Duke Dennis",
-      "views": 1443,
-      "likes": 16,
+      "views": 1444,
+      "likes": 30,
       "comments": 0,
-      "likeRatePct": 1.11,
-      "publishedAt": "2026-12-06T14:52:33Z"
+      "likeRatePct": 2.08,
+      "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4204 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (7533 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4262 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (7613 views)."
 }
