@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:11:50.401Z",
+  "updatedAt": "2026-12-16T10:18:57.178Z",
   "items": [
     {
       "id": "wis_yt_mal03faqzq_vr0q",
@@ -180,11 +180,14 @@
         "badge": "Choose: Short or 2m Long",
         "detail": "104s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:27:35.307Z",
       "vibe": "musicians",
       "wisdomScore": 71,
-      "queuedAt": "2026-12-16T10:11:49.939Z"
+      "queuedAt": "2026-12-16T10:11:49.939Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/B8MlJyToUHI",
+      "renderedTitle": "Keep Your Sense of Humor Through the Pain and Rain",
+      "publishedAt": "2026-12-16T10:18:54.798Z"
     },
     {
       "id": "wis_dm_x8o0jq_v8cr",
@@ -878,6 +881,7 @@
     "https://www.youtube.com/watch?v=dlmaiyd7-j4",
     "https://dailymotion.com/video/x8w870m",
     "https://www.youtube.com/watch?v=5xbaddvciko",
-    "https://www.pinterest.com/pin/753438212697804310"
+    "https://www.pinterest.com/pin/753438212697804310",
+    "https://dailymotion.com/video/x8m7zo"
   ]
 }
