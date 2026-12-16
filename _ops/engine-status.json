@@ -1,17 +1,17 @@
 {
-  "state": "healthy",
+  "state": "healed_retrying",
   "action": "propose",
   "proposalId": "",
-  "runNumber": 292,
-  "runId": 49924270897,
-  "attempt": 0,
+  "runNumber": 296,
+  "runId": 49925723622,
+  "attempt": 1,
   "maxAttempts": 2,
-  "category": "",
-  "errorSummary": "",
-  "diagnosis": "",
-  "fixSummary": "",
+  "category": "ytdlp_cookie_recovery",
+  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". Last error: yt-dlp exited with code 1: ERROR: [youtube] 1a3gljLf43Q: Video unavailable. This content isn’t available.",
+  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
+  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T22:51:15.249Z"
+  "updatedAt": "2026-12-16T22:55:48.509Z"
 }
