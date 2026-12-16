@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
-  "action": "live",
+  "state": "healthy",
+  "action": "propose",
   "proposalId": "",
-  "runNumber": 293,
-  "runId": 49924372209,
-  "attempt": 2,
+  "runNumber": 292,
+  "runId": 49924270897,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "credentials",
-  "errorSummary": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: yt-dlp exited wi",
-  "diagnosis": "Error: Could not extract/download clips from \"https://youtu.be/1a3gljLf43Q?si=aJKqT7nz4LWcJlTd\". On GitHub Actions cloud runners, YouTube rejected the request or requires fresh YOUTUBE_COOKIES in GitHub Secrets. Last error: yt-dlp exited wi",
+  "category": "",
+  "errorSummary": "",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "YouTube rejected the cloud runner session (expired YOUTUBE_COOKIES). Open a fresh Incognito/Private browser window, sign in to YouTube, export cookies.txt, close the Incognito window immediately so YouTube doesn't rotate the session, and update the YOUTUBE_COOKIES secret in GitHub.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-16T22:47:53.301Z"
+  "updatedAt": "2026-12-16T22:51:15.249Z"
 }

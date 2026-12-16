@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_mxqq5inj_4050",
+    "createdAt": "2026-12-16T22:51:15.247Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a331ae9d-f9f6-464e-b0dd-3254bf8ea8b8/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
+      "videoId": "2911712860",
+      "vodOffset": 1800,
+      "createdAt": "2026-12-16T15:36:56Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::speed-meeting-annabelle",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "speed meeting Annabelle",
+      "viewCount": 24,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a331ae9d-f9f6-464e-b0dd-3254bf8ea8b8/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:CovertSuperGerbilCopyThis-R94W6aMgHl7PgWYc",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CovertSuperGerbilCopyThis-R94W6aMgHl7PgWYc",
+        "videoId": "2911712860",
+        "vodOffset": 8159,
+        "createdAt": "2026-12-15T04:46:29Z",
+        "gameId": "509672",
+        "titleKey": "ishowspeed::somebody-close-door",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "somebody close that door",
+        "viewCount": 27,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/916038ed-a325-4c03-9e67-c44f78b97cef/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Meets The Real Annabelle Doll IRL 😳 #shorts",
+      "hookHeadline": "SPEED MET THE REAL ANNABELLE DOLL",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "MET REAL ANNABELLE",
+      "thumbPill": "HAUNTED MUSEUM",
+      "thumbScenePrompt": "Dark moody cinematic lighting highlighting Speed looking shocked next to the real glass casing of the possessed Annabelle doll.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "ANNABELLE",
+        "bottomLine": "IN REAL LIFE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed wearing a black hoodie staring in excitement and shock at the iconic glass display case containing the haunted Annabelle doll inside a dim museum illuminated with deep red accent lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 14,
+          "endSec": 30,
+          "reason": "speed hilariously freaks out meeting annabelle"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 9.8,
+          "reason": "initial weird noise reaction"
+        },
+        {
+          "startSec": 13.7,
+          "endSec": 26.8,
+          "reason": "frantically yelling to close the door"
+        },
+        {
+          "startSec": 43.2,
+          "endSec": 57,
+          "reason": "asking chat if they heard it"
+        }
+      ],
+      "introVoText": "Speed came face to face with the real Annabelle doll on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "MET REAL ANNABELLE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "MET REAL ANNABELLE"
+        }
+      ],
+      "hookReason": "Speed reacting energetically to a famously terrifying horror icon creates a hilarious juxtaposition that hooks viewers instantly.",
+      "youtubeDescription": "IShowSpeed comes face to face with the legendary Annabelle doll during an IRL museum stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#IShowSpeed #Annabelle #IRL #Shorts"
+    }
+  },
+  {
     "id": "prop_mxq9x587_a489",
     "createdAt": "2026-12-16T15:16:50.743Z",
     "status": "PENDING",
