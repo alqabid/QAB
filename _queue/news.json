@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:57:10.357Z",
+  "updatedAt": "2026-12-16T23:01:06.581Z",
   "stories": [
     {
       "id": "wn_a4ba2c3269",
@@ -211,144 +211,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1441b12047",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "21 Years Later, Tommy Lee Jones' Western Thriller On Netflix Is An Overlooked Masterpiece",
-      "hookHeadline": "TOMMY LEE JONES WESTERN THRILLER GAINS NETFLIX CULT STATUS",
-      "viralTitle": "Tommy Lee Jones' Overlooked Western Thriller Explodes On Netflix #shorts",
-      "summary": "Tommy Lee Jones' Western thriller is seeing a massive resurgence in popularity among Netflix viewers 21 years after its original release.",
-      "sourceName": "ScreenRant",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOC1WVkJFTmVTc1NIY2ZuMlZuVUNsc0lDTTJZRXJyS1VOeU5tX29pUmo3NFpsNXkwYXpZLTRFVUM1TzktRF8tU3d4cDNiRTg3QW96UkdOSHBYNnhoSmJKNjVvSFp1V0ZqWWRqU2lfNmpwMUVQVWFxNGg4dThXb0lZN2I5U01GWnREU1ViY0t2TWxpdE1WcmpZc1JmaktEeVhXVnBr?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 16 Dec 2026 13:00:18 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Tommy",
-      "createdAt": "2026-12-16T15:25:26.186Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/28_Years_Later_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Years Later",
-          "canonicalTitle": "28 Years Later",
-          "role": "2025 film by Danny Boyle",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/38/28_Years_Later_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Tommy Lee Jones",
-          "canonicalTitle": "Tommy Lee Jones",
-          "role": "American actor (born 1946)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%22Ad_Astra%22_Screening_at_National_Geographic_NHQ201909160025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TommyLeeJones",
-        "#Netflix",
-        "#Western",
-        "#MovieNews",
-        "#CultClassic",
-        "#FilmTwitter",
-        "#MustWatch",
-        "#Streaming",
-        "#Cinema",
-        "#ScreenRant",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Years Later",
-        "Tommy Lee Jones",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "YearsLater",
-        "TommyLeeJones",
-        "Tommy",
-        "Jones",
-        "Netflix",
-        "Western",
-        "MovieNews"
-      ],
-      "youtubeDescription": "21 Years Later, Tommy Lee Jones' Western Thriller On Netflix Is An Overlooked Masterpiece\nTommy Lee Jones' Western thriller is seeing a massive resurgence in popularity among Netflix viewers 21 years after its original release.\nReported via ScreenRant.\nFollow @qabid1 for fast daily world news.\n#TommyLeeJones #Netflix #Western #MovieNews #CultClassic #FilmTwitter #MustWatch #Streaming #Cinema #ScreenRant #shorts #viral",
-      "videoQueries": [
-        "Tommy Lee Jones The Missing movie scenes",
-        "Tommy Lee Jones acting intensity clips",
-        "Tommy Lee Jones award winning performance highlights",
-        "Tommy Lee Jones classic Western movie scenes",
-        "Netflix trending movies 2025",
-        "The Missing Tommy Lee Jones film trailer"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Tommy Lee Jones’ gritty Western thriller is officially trending on Netflix over two decades after release.",
-          "layout": "full",
-          "videoQuery": "Tommy Lee Jones The Missing movie scenes",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tommy Lee Jones",
-              "role": "American actor (born 1946)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%22Ad_Astra%22_Screening_at_National_Geographic_NHQ201909160025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Tommy Lee Jones in a dusty Western setting looking intense.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The film, long considered an overlooked masterpiece, is finally finding a massive new audience online.",
-          "layout": "full",
-          "videoQuery": "Tommy Lee Jones acting intensity clips",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tommy Lee Jones",
-              "role": "American actor (born 1946)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%22Ad_Astra%22_Screening_at_National_Geographic_NHQ201909160025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing Netflix UI trending page and Tommy Lee Jones face close-up.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Critics are highlighting Jones' raw performance as the primary reason this classic deserves your attention.",
-          "layout": "full",
-          "videoQuery": "Tommy Lee Jones award winning performance highlights",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tommy Lee Jones",
-              "role": "American actor (born 1946)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/%22Ad_Astra%22_Screening_at_National_Geographic_NHQ201909160025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Cinematic slow motion shot of Tommy Lee Jones walking through a desert landscape.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -799,190 +661,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_1e70bb398e",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Texas Tech's A.J. Holmes projected to join premier NFL franchise",
-      "hookHeadline": "TEXAS TECH'S A.J. HOLMES PROJECTED TO JOIN PREMIER NFL F",
-      "viralTitle": "Texas Tech's A.J. Holmes projected to join premier NFL franchise #shorts",
-      "summary": "Texas Tech's A.J. Holmes projected to join premier NFL franchise",
-      "sourceName": "Red Raiders Wire",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQaGNRTVlZVDdEaGFpN0x2S1pMMnF5YmlROC1SUW12YVpHZS03Z21hekZ4OVJUVmF0ckZtMVBNWlFrMXNQTnU3am5NVy1haUVYdlN3QVJPVVNFdW9UcGF5cy1rZ2p4SWpkR3BWYTN5MWtkUXBqdm1IMzl2YURiTzhtS1l3TnYxckl6NWo3eFVUWWNVWlFvSV9HUDRCZjFkek5MT3pWUmdLZy1uSnkwVjBTMFVKOC11dzlCZWZ0MWxndFRhbzhvX2pSTVVPZEQ1OS10MXduZUdkZEh2cnZOM2RlcTRxdEliRlB2RFkwaXlWUlR4MmU3T3Yzektn?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 23:42:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-16T03:29:32.454Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Texas Tech",
-          "canonicalTitle": "Texas Tech University",
-          "role": "Public university in Lubbock, Texas, US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#TexasTech",
-        "#Holmes",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Texas Tech",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "TexasTech",
-        "Holmes",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Texas Tech's A.J. Holmes projected to join premier NFL franchise\n\nReported via Red Raiders Wire.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #TexasTech #Holmes #fyp #news",
-      "videoQueries": [
-        "Texas Tech interview speech news",
-        "Texas Tech Holmes projected join news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Texas Tech's A.J. Holmes projected to join premier NFL franchise.",
-          "layout": "full",
-          "speakerName": "Texas Tech",
-          "speakerRole": "Public university in Lubbock, Texas, US",
-          "subjects": [
-            {
-              "name": "Texas Tech",
-              "role": "Public university in Lubbock, Texas, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Texas Tech news footage",
-          "visualPrompt": "News broadcast footage for Texas Tech's A.J. Holmes projected to join premier NFL franchise",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f91c2d4e06",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
-      "hookHeadline": "'RDJ'S ACTING IS GREAT' — AVENGERS: DOOMSDAY DEBUTS AT 5",
-      "viralTitle": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Ser #shorts",
-      "summary": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
-      "sourceName": "Inven Global",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSFkyOEhyMkJPN1VEMmdxOEhYUkRXa1VJaVNVdHFJSVlvNjVUVV9TOGNVUUdsQkduWFR4X1ROZkJCVlNhX29GQUxwUkFmU2xmZFhhQXJDWm5kMGV0Rk9Pd3duWW9aX096SUQ2dlZIWjg0aDFHX1BhQ2xXMkNqUGdyMGs3SldhbERjOWZIOHd5YUk1VXRKUWZkR2pvV280OXlhdmNCR1hzbDB6S2kzNGdGME82VW05MzBGalZUcUFYTnQtZw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 16 Dec 2026 03:13:35 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Rotten Tomatoes",
-      "createdAt": "2026-12-16T03:29:33.737Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Baines_1835-Roberts%27_Self_Acting_Mule.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Acting Is Great",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Baines_1835-Roberts%27_Self_Acting_Mule.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Rotten Tomatoes",
-          "canonicalTitle": "Rotten Tomatoes",
-          "role": "American review aggregator for film and televi",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b3/Rotten_Tomatoes_homepage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#ActingIsGreat",
-        "#RottenTomatoes",
-        "#Acting",
-        "#Great"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Acting Is Great",
-        "Rotten Tomatoes",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "ActingIsGreat",
-        "RottenTomatoes",
-        "Acting",
-        "Great"
-      ],
-      "youtubeDescription": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low\n\nReported via Inven Global.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #ActingIsGreat #RottenTomatoes #Acting #Great",
-      "videoQueries": [
-        "Acting Is Great interview speech news",
-        "RDJ Acting Great Avengers Doomsday news clip",
-        "Rotten Tomatoes news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low.",
-          "layout": "full",
-          "speakerName": "Acting Is Great",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Acting Is Great",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Baines_1835-Roberts%27_Self_Acting_Mule.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Acting Is Great news footage",
-          "visualPrompt": "News broadcast footage for 'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_9f482c49b9",
       "category": "tech",
       "region": "global",
@@ -1195,137 +873,6 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_04fa75f5d7",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Packers Hit With NFL-Worst Number After Crushing Bills Loss",
-      "hookHeadline": "PACKERS SUFFER WORST NFL STAT AFTER BILLS LOSS",
-      "viralTitle": "Packers Hit NFL Rock Bottom After Bills Defeat #shorts",
-      "summary": "The Green Bay Packers have recorded an NFL-worst statistic following their crushing defeat to the Buffalo Bills.",
-      "sourceName": "Heavy.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQU1lMbUpRR2xwMXo5U0ZyTHB4Q2MwX3JSQ2prUTlacVF2NVE4TmN2czFLMGN3eHoySThkQllFTGhzTy1fRWdMOTM5ZzM0NUVjMDlyRXFlc05waGFBVmEycjVZMUxRX0VwNkNzSGdqWVUtTWxMT0sxT1JYSFQtandQYzN4czlmMzgwVXlneUgyUmpJVV9pRDR3?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 12:58:38 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-15T16:21:58.330Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Packers Hit",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Packers",
-        "#NFL",
-        "#BillsMafia",
-        "#GreenBayPackers",
-        "#NFLNews",
-        "#Football",
-        "#PackersNation",
-        "#SportsShorts",
-        "#NFLUpdates",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Packers Hit",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "PackersHit",
-        "Packers",
-        "With",
-        "WorstNumber",
-        "NFL",
-        "BillsMafia",
-        "GreenBayPackers"
-      ],
-      "youtubeDescription": "Packers Hit With NFL-Worst Number After Crushing Bills Loss\nThe Green Bay Packers have recorded an NFL-worst statistic following their crushing defeat to the Buffalo Bills.\nReported via Heavy.com.\nFollow @qabid1 for fast daily world news.\n#Packers #NFL #BillsMafia #GreenBayPackers #NFLNews #Football #PackersNation #SportsShorts #NFLUpdates #shorts #viral #trending",
-      "videoQueries": [
-        "Green Bay Packers Bills game footage",
-        "Packers coaching staff postgame press conference",
-        "NFL analysts discussing Packers performance",
-        "Green Bay Packers Bills postgame highlights",
-        "NFL game analysis Packers vs Bills",
-        "Packers team locker room interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The Green Bay Packers plummeted to an NFL-worst ranking after a devastating loss against the Buffalo Bills.",
-          "layout": "full",
-          "videoQuery": "Green Bay Packers Bills game footage",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Packers Hit",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of Green Bay Packers players looking dejected on the field after the game ends.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The defeat leaves the franchise struggling to recover as critical performance metrics hit a league-low point.",
-          "layout": "full",
-          "videoQuery": "Packers coaching staff postgame press conference",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Packers Hit",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Graphics showing the updated NFL team rankings with the Packers highlighted at the bottom.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Frustrated fans and analysts are now questioning if the team can salvage their dwindling playoff hopes.",
-          "layout": "full",
-          "videoQuery": "NFL analysts discussing Packers performance",
-          "speakerName": "N/A",
-          "speakerRole": "Reporter",
-          "subjects": [
-            {
-              "name": "Packers Hit",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg/1280px-Fred_Carr_hits_Bob_Berry_during_pass_1972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Action shot of the Packers offensive line failing to stop a play during the Bills game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1693,6 +1240,38 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_04fa75f5d7",
+      "headline": "Packers Hit With NFL-Worst Number After Crushing Bills Loss",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T23:01:05.361Z"
+    },
+    {
+      "id": "wn_f91c2d4e06",
+      "headline": "'RDJ's Acting Is Great' — Avengers: Doomsday Debuts at 51% on Rotten Tomatoes, Series Low",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:59:48.008Z"
+    },
+    {
+      "id": "wn_1e70bb398e",
+      "headline": "Texas Tech's A.J. Holmes projected to join premier NFL franchise",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:58:31.436Z"
+    },
+    {
+      "id": "wn_1441b12047",
+      "headline": "21 Years Later, Tommy Lee Jones' Western Thriller On Netflix Is An Overlooked Masterpiece",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-16T22:56:07.196Z"
+    },
     {
       "id": "wn_74a22b1670",
       "headline": "Greta Gerwig's Netflix Narnia adaptation gets mystical new trailer featuring Aslan and the White Witch",
