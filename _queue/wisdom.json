@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:48:38.056Z",
+  "updatedAt": "2026-12-17T01:52:59.780Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -119,11 +119,14 @@
         "badge": "Fits Short (29s)",
         "detail": "29s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:51.136Z",
       "vibe": "all",
       "wisdomScore": 71,
-      "queuedAt": "2026-12-17T01:47:07.005Z"
+      "queuedAt": "2026-12-17T01:47:07.005Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/VDd5EOwu3lM",
+      "renderedTitle": "Kobe Bryant on Scoring 50 Points and Sharing Legacy with His Kids",
+      "publishedAt": "2026-12-17T01:52:57.303Z"
     },
     {
       "id": "wis_dm_x8kph6w_fc74",
@@ -180,7 +183,7 @@
         "badge": "Choose: Short or 3m Long",
         "detail": "136s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:51.136Z",
       "vibe": "all",
       "wisdomScore": 78
@@ -871,6 +874,8 @@
     "https://dailymotion.com/video/x8w870m",
     "https://www.youtube.com/watch?v=5xbaddvciko",
     "https://www.pinterest.com/pin/753438212697804310",
-    "https://dailymotion.com/video/x8m7zo"
+    "https://dailymotion.com/video/x8m7zo",
+    "https://dailymotion.com/video/x2p8qb9",
+    "https://dailymotion.com/video/x5vn0dz"
   ]
 }
