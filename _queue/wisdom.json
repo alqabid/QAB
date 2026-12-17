@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:52:59.780Z",
+  "updatedAt": "2026-12-17T01:53:19.604Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -58,11 +58,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:51.337Z",
       "vibe": "all",
       "wisdomScore": 52,
-      "queuedAt": "2026-12-17T01:47:02.553Z"
+      "queuedAt": "2026-12-17T01:47:02.553Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/mjXAtmFc2x0",
+      "renderedTitle": "Stop Wasting Energy: 3 Habits Killing Your Happiness",
+      "publishedAt": "2026-12-17T01:53:16.322Z"
     },
     {
       "id": "wis_yt_9igsh9iwma_fccp",
@@ -875,6 +878,8 @@
     "https://www.youtube.com/watch?v=5xbaddvciko",
     "https://www.pinterest.com/pin/753438212697804310",
     "https://dailymotion.com/video/x8m7zo",
+    "https://www.youtube.com/watch?v=qrnth_guhiq",
+    "https://dailymotion.com/video/x8qbba2",
     "https://dailymotion.com/video/x2p8qb9",
     "https://dailymotion.com/video/x5vn0dz"
   ]
