@@ -1,6 +1,494 @@
 {
-  "updatedAt": "2026-12-17T04:05:21.336Z",
+  "updatedAt": "2026-12-17T11:05:04.438Z",
   "stories": [
+    {
+      "id": "wn_048b99c84a",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Fury vs Joshua Netflix Numbers Make the Case for Madison Square Garden",
+      "hookHeadline": "FURY VS JOSHUA NUMBERS FORCE MSG DECISION",
+      "viralTitle": "Fury vs Joshua Netflix Data Proves MSG Is Next Stop #shorts",
+      "summary": "Boxing Insider reports that Netflix viewership metrics for the Fury and Joshua era are being used to argue for a Madison Square Garden venue.",
+      "sourceName": "Boxing Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaTEtanNLdTREUEk1ZThXU1FTMm85cFJwZDZ5Tk94c1pwQVhtQW5rSEFMVnd1WXdUQVFtZWlfOGd1QTMxY2k2UzNoM210aWxYRHRTVzRyR2hCdXBkRGViY3JZaVk3ejRzLUpiMjhXd3RHOU9TOFRUSEE2THd4TmNJU2NaRE5qTmNGdzR6Y1IxU1VhSDF1UFktLUJqLUNoeW9tMjRvVC05Sm42ZHA0N0Z3dA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 16 Dec 2026 17:34:35 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-17T11:00:58.925Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/3840px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Madison Square Garden",
+          "canonicalTitle": "Madison Square Garden",
+          "role": "Multi-purpose indoor arena in New York City, U",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/3840px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Boxing",
+        "#FuryVsJoshua",
+        "#Netflix",
+        "#MSG",
+        "#SportsNews",
+        "#UFC",
+        "#WWE",
+        "#FightNight",
+        "#BoxingInsider",
+        "#NewYork",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Madison Square Garden",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "MadisonSquareGarden",
+        "Fury",
+        "JoshuaNetflix",
+        "NumbersMake",
+        "Boxing",
+        "FuryVsJoshua",
+        "Netflix"
+      ],
+      "youtubeDescription": "Fury vs Joshua Netflix Numbers Make the Case for Madison Square Garden\nBoxing Insider reports that Netflix viewership metrics for the Fury and Joshua era are being used to argue for a Madison Square Garden venue.\nReported via Boxing Insider.\nFollow @qabid1 for fast daily world news.\n#Boxing #FuryVsJoshua #Netflix #MSG #SportsNews #UFC #WWE #FightNight #BoxingInsider #NewYork #shorts #viral",
+      "videoQueries": [
+        "Fury Joshua Netflix viewership stats",
+        "Boxing Insider Fury Joshua report",
+        "Madison Square Garden crowd capacity",
+        "Fury vs Joshua Netflix viewership data",
+        "Madison Square Garden boxing events",
+        "Fury Joshua fight planning"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Netflix numbers from Fury and Joshua fights are now driving venue talks.",
+          "layout": "full",
+          "videoQuery": "Fury Joshua Netflix viewership stats",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Madison Square Garden",
+              "role": "Multi-purpose indoor arena in New York City, U",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/3840px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Fury and Joshua fighting, overlaid with rising graph lines representing Netflix viewership data.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Boxing Insider confirms these metrics make the case for Madison Square Garden.",
+          "layout": "full",
+          "videoQuery": "Boxing Insider Fury Joshua report",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Madison Square Garden",
+              "role": "Multi-purpose indoor arena in New York City, U",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/3840px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of the Boxing Insider logo transitioning to a wide shot of the exterior of Madison Square Garden in New York City.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The data proves the demand is too big for smaller venues.",
+          "layout": "full",
+          "videoQuery": "Madison Square Garden crowd capacity",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Madison Square Garden",
+              "role": "Multi-purpose indoor arena in New York City, U",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/3840px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Interior view of Madison Square Garden showing the massive scale of the arena and seating capacity.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0ec86b5727",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "U.S. planning to send hundreds of troops to Guantanamo Bay to conduct training, officials say",
+      "hookHeadline": "US TROOPS HEADING TO GUANTANAMO",
+      "viralTitle": "US Plans To Send Hundreds Of Troops To Guantanamo Bay #shorts",
+      "summary": "U.S. officials confirm plans to deploy hundreds of troops to Guantanamo Bay for training exercises.",
+      "sourceName": "CBS News",
+      "sourceUrl": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 02:30:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T11:01:00.903Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQZaN2ytYbB_GgvCXtn9Tz6NZD1V3Js_ndNGQBpl4gMCsScG7tKI2T_Yhj5qew",
+      "subjects": [
+        {
+          "name": "Guantanamo Bay",
+          "canonicalTitle": "Guantánamo Bay",
+          "role": "Bay in Guantánamo Province, Cuba",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#GuantanamoBay",
+        "#USMilitary",
+        "#BreakingNews",
+        "#Politics",
+        "#CBSNews",
+        "#Army",
+        "#Defense",
+        "#MilitaryNews",
+        "#Shorts",
+        "#WorldNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Guantanamo Bay",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "GuantanamoBay",
+        "Guantanamo",
+        "fyp",
+        "news",
+        "USMilitary",
+        "BreakingNews",
+        "Politics",
+        "CBSNews"
+      ],
+      "youtubeDescription": "U.S. planning to send hundreds of troops to Guantanamo Bay to conduct training, officials say\nU.S. officials confirm plans to deploy hundreds of troops to Guantanamo Bay for training exercises.\nReported via CBS News.\nFollow @qabid1 for fast daily world news.\n#GuantanamoBay #USMilitary #BreakingNews #Politics #CBSNews #Army #Defense #MilitaryNews #Shorts #WorldNews #shorts #viral",
+      "videoQueries": [
+        "US troops arriving Guantanamo Bay",
+        "Military training exercises Guantanamo Bay",
+        "Guantanamo Bay controversy history",
+        "US military preparation troops",
+        "Guantanamo Bay military base aerial view",
+        "US troops training at Guantanamo Bay"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "US officials confirm plans to send hundreds of troops to Guantanamo Bay.",
+          "layout": "full",
+          "videoQuery": "US troops arriving Guantanamo Bay",
+          "speakerName": "Reporter",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Guantanamo Bay",
+              "role": "Bay in Guantánamo Province, Cuba",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Aerial drone shot of Guantanamo Bay base with American flags, fast zoom in.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The mission involves conducting specific military training operations within the facility.",
+          "layout": "full",
+          "videoQuery": "Military training exercises Guantanamo Bay",
+          "speakerName": "Reporter",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Guantanamo Bay",
+              "role": "Bay in Guantánamo Province, Cuba",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left shows soldier in uniform, right shows training field at base.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This deployment marks a significant shift in activity at the controversial US site.",
+          "layout": "full",
+          "videoQuery": "Guantanamo Bay controversy history",
+          "speakerName": "Reporter",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Guantanamo Bay",
+              "role": "Bay in Guantánamo Province, Cuba",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of Guantanamo Bay gates, text overlay 'Significant Shift'.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Watch for further updates as the US military prepares for this operation.",
+          "layout": "full",
+          "videoQuery": "US military preparation troops",
+          "speakerName": "Reporter",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Guantanamo Bay",
+              "role": "Bay in Guantánamo Province, Cuba",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of soldier checking equipment, text overlay 'Stay Tuned'.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c2238ae97f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "A company has been hacked and my data has been stolen",
+      "hookHeadline": "DATA BREACH PANIC: HOW TO PROTECT YOUR STOLEN INFO",
+      "viralTitle": "Massive Data Breach: What To Do Right Now! #shorts",
+      "summary": "As companies fall victim to growing data breaches, here are the essential steps you can take to protect yourself.",
+      "sourceName": "what should I do?",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 10:07:16 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T11:02:08.372Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9e84/live/0088c6e0-f95b-11f1-b36e-f5b06db2f034.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#DataBreach",
+        "#CyberSecurity",
+        "#TechNews",
+        "#Privacy",
+        "#OnlineSafety",
+        "#Hacked",
+        "#IdentityTheft",
+        "#TechTips",
+        "#DigitalSafety",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "fyp",
+        "news",
+        "DataBreach",
+        "CyberSecurity",
+        "TechNews",
+        "Privacy",
+        "OnlineSafety",
+        "Hacked"
+      ],
+      "youtubeDescription": "A company has been hacked and my data has been stolen\nAs companies fall victim to growing data breaches, here are the essential steps you can take to protect yourself.\nReported via what should I do?.\nFollow @qabid1 for fast daily world news.\n#DataBreach #CyberSecurity #TechNews #Privacy #OnlineSafety #Hacked #IdentityTheft #TechTips #DigitalSafety #QAB #shorts #viral",
+      "videoQueries": [
+        "Cybersecurity data breach news report",
+        "Data breach protection tech tips",
+        "Hacked data stolen warning video",
+        "company has been hacked and news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "As more companies fall victim to data breaches, millions of people find their personal data stolen.",
+          "layout": "full",
+          "videoQuery": "Cybersecurity data breach news report",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "News broadcast graphic showing a rising cybersecurity data breach warning.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Security experts reveal urgent steps you can take right now to protect your vulnerable personal information.",
+          "layout": "full",
+          "videoQuery": "Data breach protection tech tips",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Detailed step-by-step graphic outlining digital safety and protection measures.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4c93f7e310",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.",
+      "hookHeadline": "TOM HOLLAND SHARES HIS BIGGEST SPOILER REGRET",
+      "viralTitle": "Tom Holland Reveals His Biggest MCU Spoiler Regret #shorts",
+      "summary": "Tom Holland revealed the one specific spoiler moment from his career that he wishes he could completely erase.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=rjb4ovDbuRQ",
+      "videoRefUrl": "https://www.youtube.com/watch?v=rjb4ovDbuRQ",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-16T19:00:15+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T11:02:37.634Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/rjb4ovDbuRQ/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Tom Holland",
+          "canonicalTitle": "Tom Holland",
+          "role": "British actor (born 1996)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#tomholland",
+        "#spiderman",
+        "#marvel",
+        "#mcu",
+        "#complex",
+        "#movie",
+        "#news",
+        "#hollywood",
+        "#viral",
+        "#shorts",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Tom Holland",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TomHolland",
+        "Holland",
+        "fyp",
+        "news",
+        "tomholland",
+        "spiderman",
+        "marvel"
+      ],
+      "youtubeDescription": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.\nTom Holland revealed the one specific spoiler moment from his career that he wishes he could completely erase.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#tomholland #spiderman #marvel #mcu #complex #movie #news #hollywood #viral #shorts #trending #hiphopnews",
+      "videoQueries": [
+        "Tom Holland interview Complex",
+        "Tom Holland talking about spoilers",
+        "Tom Holland movie interview",
+        "Tom Holland interview speech news",
+        "forgive you Tom Tom Holland news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "British actor Tom Holland just revealed the one massive spoiler moment he actually wishes he could erase.",
+          "layout": "full",
+          "videoQuery": "Tom Holland interview Complex",
+          "speakerName": "Tom Holland",
+          "speakerRole": "British actor (born 1996)",
+          "subjects": [
+            {
+              "name": "Tom Holland",
+              "role": "British actor (born 1996)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced kinetic typography showing Tom Holland name and headline.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The Marvel star opened up about his notorious history of leaking secrets during a recent sit-down with Complex.",
+          "layout": "full",
+          "videoQuery": "Tom Holland talking about spoilers",
+          "speakerName": "Tom Holland",
+          "speakerRole": "British actor (born 1996)",
+          "subjects": [
+            {
+              "name": "Tom Holland",
+              "role": "British actor (born 1996)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "B-roll footage of Tom Holland in an interview setting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_c022a45474",
       "category": "world",
@@ -97,95 +585,6 @@
           ],
           "videoQuery": "Denver Nuggets news footage",
           "visualPrompt": "News broadcast footage for Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f2fa8d4dae",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
-      "hookHeadline": "REPORTS: NUGGETS TRADE AARON GORDON AND PICKS TO CLIPPER",
-      "viralTitle": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players #shorts",
-      "summary": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
-      "sourceName": "NBA.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE40UkpnZmNUNkdZRUV6a2U0ajVTanlZVlctTXpnNXlnbjg2eUh0SF8xbUIwTmpyaVFVblItTDR4cG03aHJ0eEpXMFRiNncyeUNudXA0MXVqTTN0bWFmTUJ1b2d2QlR6TF9GMVpscw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 03:58:32 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Aaron Gordon",
-      "createdAt": "2026-12-17T04:05:17.202Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Aaron Gordon",
-          "canonicalTitle": "Aaron Gordon",
-          "role": "American basketball player (born 1995)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#AaronGordon",
-        "#Reports",
-        "#Nuggets",
-        "#Clippers"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Aaron Gordon",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "AaronGordon",
-        "Reports",
-        "Nuggets",
-        "Clippers"
-      ],
-      "youtubeDescription": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players\n\nReported via NBA.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #AaronGordon #Reports #Nuggets #Clippers",
-      "videoQueries": [
-        "Aaron Gordon interview speech news",
-        "Reports Nuggets trade Aaron Gordon news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players.",
-          "layout": "full",
-          "speakerName": "Aaron Gordon",
-          "speakerRole": "American basketball player (born 1995)",
-          "subjects": [
-            {
-              "name": "Aaron Gordon",
-              "role": "American basketball player (born 1995)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Aaron Gordon news footage",
-          "visualPrompt": "News broadcast footage for Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
           "transition": "none",
           "sfx": "boom"
         }
@@ -436,88 +835,6 @@
           "visualPrompt": "News broadcast footage for Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
           "transition": "none",
           "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_185734280a",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Liv and Dom left in a golf cart after Liv put B2A 😭",
-      "hookHeadline": "LIV AND DOM LEFT IN A GOLF CART AFTER LIV PUT B2A 😭",
-      "viralTitle": "Liv and Dom left in a golf cart after Liv put B2A 😭 #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=NJanm9TX7AI",
-      "videoRefUrl": "https://www.youtube.com/watch?v=NJanm9TX7AI",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-16T21:00:41+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T04:05:18.851Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/NJanm9TX7AI/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Liv and Dom left in a golf cart after Liv put B2A 😭\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #fyp #news",
-      "videoQueries": [
-        "Liv and Dom left golf news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Liv and Dom left in a golf cart after Liv put B2A 😭.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "left golf cart news footage",
-          "visualPrompt": "News broadcast footage for Liv and Dom left in a golf cart after Liv put B2A 😭",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "left golf cart news",
-          "visualPrompt": "Direct news footage showing key figures in Liv and Dom left in a golf cart after Liv put B2A 😭",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
       "llmProvider": "deterministic-fallback",
@@ -939,113 +1256,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_7fd35075f0",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Becoming Chxrry: Maybe We’re Next | Billboard x Maybeline",
-      "hookHeadline": "CHXRRY NAMED INAUGURAL ARTIST FOR 'MAYBE WE'RE NEXT' PROGRAM",
-      "viralTitle": "Chxrry Is The New Face Of Maybelline x Billboard 'Maybe We're Next' #shorts",
-      "summary": "Rising artist Chxrry has been selected as the inaugural talent for the Billboard and Maybelline 'Maybe We’re Next' artist development program.",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=Q-PD3Wf-5-M",
-      "videoRefUrl": "https://www.youtube.com/watch?v=Q-PD3Wf-5-M",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-15T20:00:20+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-16T15:29:19.156Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/Q-PD3Wf-5-M/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#Chxrry",
-        "#Billboard",
-        "#Maybelline",
-        "#MaybeWereNext",
-        "#NewMusic",
-        "#RisingArtist",
-        "#MusicIndustry",
-        "#GenZCulture",
-        "#ArtistSpotlight",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "BecomingChxrry",
-        "Maybe",
-        "Next",
-        "Billboard",
-        "Chxrry",
-        "Maybelline",
-        "MaybeWereNext",
-        "NewMusic"
-      ],
-      "youtubeDescription": "Becoming Chxrry: Maybe We’re Next | Billboard x Maybeline\nRising artist Chxrry has been selected as the inaugural talent for the Billboard and Maybelline 'Maybe We’re Next' artist development program.\nReported via Billboard.\nFollow @qabid1 for fast daily world news.\n#Chxrry #Billboard #Maybelline #MaybeWereNext #NewMusic #RisingArtist #MusicIndustry #GenZCulture #ArtistSpotlight #shorts #viral #trending",
-      "videoQueries": [
-        "Chxrry Billboard Maybe We're Next announcement",
-        "Chxrry interview on career opportunities",
-        "Chxrry fan interaction concert footage",
-        "Chxrry Billboard interview",
-        "Chxrry Maybelline Maybe We're Next campaign",
-        "Chxrry music performance"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Rising artist Chxrry is officially the inaugural pick for the new Billboard and Maybelline collaboration.",
-          "layout": "full",
-          "videoQuery": "Chxrry Billboard Maybe We're Next announcement",
-          "speakerName": "Billboard Staff",
-          "speakerRole": "News Desk",
-          "subjects": [],
-          "visualPrompt": "Fast-paced montage of Chxrry performing and campaign branding.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Chxrry says saying yes to every opportunity has been her ultimate superpower throughout her musical journey.",
-          "layout": "full",
-          "videoQuery": "Chxrry interview on career opportunities",
-          "speakerName": "Chxrry",
-          "speakerRole": "Artist",
-          "subjects": [],
-          "visualPrompt": "Close-up cinematic shot of Chxrry speaking during the interview.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The program highlights her focus on building real connections with fans and finding her sense of belonging.",
-          "layout": "full",
-          "videoQuery": "Chxrry fan interaction concert footage",
-          "speakerName": "Chxrry",
-          "speakerRole": "Artist",
-          "subjects": [],
-          "visualPrompt": "B-roll of Chxrry interacting with fans at a show.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_e837ef1ce8",
       "category": "world",
       "region": "us",
@@ -1182,105 +1392,37 @@
       "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9f482c49b9",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
-      "hookHeadline": "JENSEN HUANG, NVIDIA CEO, ADMITTED SEX WITH MORE FOREIGN",
-      "viralTitle": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns #shorts",
-      "summary": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
-      "sourceName": "The New York Times",
-      "sourceUrl": "https://www.nytimes.com/2026/12/15/us/politics/nvidia-chief-affairs-testimony.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 19:10:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-16T03:29:35.404Z",
-      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTf3k76ePdnQRV0Uk7dq7GZ0nU8xaySGFZY-PB3UuGYvt2wCEOVwUGGMZljOMg",
-      "subjects": [
-        {
-          "name": "Jensen Huang",
-          "canonicalTitle": "Jensen Huang",
-          "role": "Taiwanese-American business executive (born 19",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Admitted Sex",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/The_descent_of_man%2C_and_selection_in_relation_to_sex_%281871%29_%2814782747222%29.jpg/1280px-The_descent_of_man%2C_and_selection_in_relation_to_sex_%281871%29_%2814782747222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#JensenHuang",
-        "#AdmittedSex",
-        "#Nvidia",
-        "#Admitted"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Jensen Huang",
-        "Admitted Sex",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "JensenHuang",
-        "AdmittedSex",
-        "Nvidia",
-        "Admitted"
-      ],
-      "youtubeDescription": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #JensenHuang #AdmittedSex #Nvidia #Admitted",
-      "videoQueries": [
-        "Jensen Huang interview speech news",
-        "Jensen Huang Nvidia CEO Admitted news clip",
-        "Admitted Sex news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns.",
-          "layout": "full",
-          "speakerName": "Jensen Huang",
-          "speakerRole": "Taiwanese-American business executive (born 19",
-          "subjects": [
-            {
-              "name": "Jensen Huang",
-              "role": "Taiwanese-American business executive (born 19",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Jensen Huang news footage",
-          "visualPrompt": "News broadcast footage for Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_9f482c49b9",
+      "headline": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/4vgr70rLVHg",
+      "usedSourceVideoIds": [
+        "dm:xbw1uty"
+      ],
+      "finishedAt": "2026-12-17T11:00:54.483Z"
+    },
+    {
+      "id": "wn_185734280a",
+      "headline": "Liv and Dom left in a golf cart after Liv put B2A 😭",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-17T10:55:43.415Z"
+    },
+    {
+      "id": "wn_f2fa8d4dae",
+      "headline": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-17T10:53:53.485Z"
+    },
     {
       "id": "wn_ede074e9bb",
       "headline": "Naomi Osaka in @robertwun for the 2026 Met Gala",

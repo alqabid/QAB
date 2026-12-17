@@ -1,5 +1,141 @@
 [
   {
+    "id": "prop_mxrfv9br_2b85",
+    "createdAt": "2026-12-17T10:51:06.615Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/15515c5c-7ac9-446b-88fd-5662cf62e0a2/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SillyBigLatteANELE-nV9D9V0bRjXFsa8w",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SillyBigLatteANELE-nV9D9V0bRjXFsa8w",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/SillyBigLatteANELE-nV9D9V0bRjXFsa8w",
+      "videoId": "2959828521",
+      "vodOffset": 7830,
+      "createdAt": "2026-12-16T00:43:29Z",
+      "gameId": "509672",
+      "titleKey": "ray::pardon",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "PARDON?",
+      "viewCount": 343,
+      "durationSec": 17.1,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/15515c5c-7ac9-446b-88fd-5662cf62e0a2/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:EnergeticTameManateeTwitchRaid-DwgqId9Erondi3uv",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/EnergeticTameManateeTwitchRaid-DwgqId9Erondi3uv",
+        "videoId": "2959828521",
+        "vodOffset": 6962,
+        "createdAt": "2026-12-16T00:24:17Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Ray",
+        "streamerHandle": "@RAYASIANBOY",
+        "platform": "TWITCH",
+        "title": "ffgfg",
+        "viewCount": 107,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/16d3d62f-f072-400f-b565-b82223805c97/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Ray Instantly Regretted Saying This On Stream 😳 #shorts",
+      "hookHeadline": "RAY FROZE AFTER SAYING THIS",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "HE FROZE INSTANTLY",
+      "thumbPill": "CAUGHT 4K",
+      "thumbScenePrompt": "Cinematic dark documentary portrait of Ray seated at his stream desk under dramatic red rim lighting, eyes wide in disbelief with hands raised in panic.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "RAY",
+        "mainTitle": "HE FROZE",
+        "bottomLine": "TOTAL SHOCK",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray seated in front of a sleek dark studio streaming setup with dramatic dual-tone red and golden spotlight, hands held up in utter disbelief looking directly into the lens."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 11,
+          "reason": "shocking live chat read and panicked backtrack"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 17.5,
+          "endSec": 39.5,
+          "reason": "reveals buying most expensive gift ever for kai cenat"
+        }
+      ],
+      "introVoText": "Ray realized his massive mistake live on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 18,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "HE FROZE INSTANTLY"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HE FROZE INSTANTLY"
+        }
+      ],
+      "hookReason": "The sudden pause and frantic backtracking make viewers re-watch to confirm what was actually said.",
+      "youtubeDescription": "Ray had an instant reality check live on stream. Credit to @RAYASIANBOY on TWITCH.\n\n#ray #rayasianboy #twitch #streamer #funny #shorts"
+    }
+  },
+  {
     "id": "prop_mxr15z02_7e1b",
     "createdAt": "2026-12-17T03:59:32.210Z",
     "status": "PENDING",

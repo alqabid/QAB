@@ -2,8 +2,8 @@
   "state": "healthy",
   "action": "publish-news",
   "proposalId": "",
-  "runNumber": 301,
-  "runId": 49971680982,
+  "runNumber": 302,
+  "runId": 50034520287,
   "attempt": 0,
   "maxAttempts": 2,
   "category": "published",
@@ -13,5 +13,5 @@
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-17T04:05:13.956Z"
+  "updatedAt": "2026-12-17T11:00:54.484Z"
 }
