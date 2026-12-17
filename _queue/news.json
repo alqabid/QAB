@@ -1,39 +1,195 @@
 {
-  "updatedAt": "2026-12-17T17:49:41.089Z",
+  "updatedAt": "2026-12-17T23:29:10.060Z",
   "stories": [
     {
-      "id": "wn_a5d6f32e7b",
-      "category": "sports",
+      "id": "wn_955f02344f",
+      "category": "world",
       "region": "us",
       "newsStyle": "tabloid-brief",
-      "headline": "This is a very valid request 🏈😆",
-      "hookHeadline": "ESPN DROPS THE MIC ON THIS VALID REQUEST",
-      "viralTitle": "ESPN Just Admitted This Request Was Valid #shorts",
-      "summary": "ESPN confirmed that a specific request is valid while promoting their Unlimited subscription service.",
-      "sourceName": "ESPN",
-      "sourceUrl": "https://www.youtube.com/watch?v=wy7IYybo4xM",
-      "videoRefUrl": "https://www.youtube.com/watch?v=wy7IYybo4xM",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-17T17:23:26+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T17:44:44.985Z",
-      "heroImageUrl": "https://i4.ytimg.com/vi/wy7IYybo4xM/hqdefault.jpg",
-      "subjects": [],
+      "headline": "Congress overrides Trump on Epstein act, Justice Department plans to fight the law in court",
+      "hookHeadline": "CONGRESS DEFIES TRUMP ON EPSTEIN LAW",
+      "viralTitle": "Congress Overrides Trump: DOJ To Fight Epstein Act #shorts",
+      "summary": "The U.S. Congress overrode President Trump's veto of the Epstein act, prompting the Justice Department to announce plans to challenge the law in court.",
+      "sourceName": "MS NOW",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQY3E2RG90MC1oNmNPTnZCUE03aktBTkNYbXE1SE9ndmo0Nks3T3I1ejZyY2dNcjVaTTc4Mm91cVU3dXgxUEVMMWwwVndXZUxSQ1h3OEd1cUlFcTBsVWQ1dzJQRWZsTzRXT3hEZnN0eGhwMWNyQ2V3cDhGQW42U3VlZE13cE52aTB1QXEtUDd3eE9XTk5vLUd5dVlFQ0RIeG5SUW80NklIaW5iMkk?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 23:25:47 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Epstein",
+      "createdAt": "2026-12-17T23:28:55.270Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Seal_of_the_United_States_Department_of_Justice.svg/960px-Seal_of_the_United_States_Department_of_Justice.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Justice Department",
+          "canonicalTitle": "United States Department of Justice",
+          "role": "U.S. federal executive department",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Seal_of_the_United_States_Department_of_Justice.svg/960px-Seal_of_the_United_States_Department_of_Justice.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
       "hashtags": [
-        "#ESPN",
-        "#NFL",
-        "#SportsNews",
-        "#ESPNUnlimited",
-        "#Football",
-        "#SportsTwitter",
-        "#ValidRequest",
-        "#ESPNPlus",
-        "#Shorts",
+        "#EpsteinFiles",
+        "#DonaldTrump",
+        "#USCongress",
+        "#VetoOverride",
+        "#JusticeDepartment",
+        "#BreakingNews",
+        "#WorldNews",
+        "#Politics",
+        "#QAB",
+        "#NewsShorts",
         "#shorts",
-        "#viral",
-        "#trending"
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Justice Department",
+        "Trump",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "JusticeDepartment",
+        "Congress",
+        "Epstein",
+        "EpsteinFiles",
+        "DonaldTrump",
+        "USCongress"
+      ],
+      "youtubeDescription": "Congress overrides Trump on Epstein act, Justice Department plans to fight the law in court\nThe U.S. Congress overrode President Trump's veto of the Epstein act, prompting the Justice Department to announce plans to challenge the law in court.\nReported via MS NOW.\nFollow @qabid1 for fast daily world news.\n#EpsteinFiles #DonaldTrump #USCongress #VetoOverride #JusticeDepartment #BreakingNews #WorldNews #Politics #QAB #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Trump Epstein Act veto override",
+        "Justice Department fight Epstein law court",
+        "US branches government conflict news",
+        "Trump Epstein Act veto override reaction",
+        "US Congress override Trump veto news",
+        "Epstein Act legal battle update"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Congress just overrode Trump’s veto on the Epstein act.",
+          "layout": "full",
+          "videoQuery": "Trump Epstein Act veto override",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: US Capitol building exterior and Trump speaking at podium, high contrast news graphics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The Justice Department says they will fight this law in court.",
+          "layout": "full",
+          "videoQuery": "Justice Department fight Epstein law court",
+          "speakerName": "Justice Department",
+          "speakerRole": "U.S. federal executive department",
+          "subjects": [
+            {
+              "name": "Justice Department",
+              "role": "U.S. federal executive department",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Seal_of_the_United_States_Department_of_Justice.svg/960px-Seal_of_the_United_States_Department_of_Justice.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of DOJ seal or building, gavel striking surface, serious legal atmosphere.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This creates a direct legal clash between branches of government.",
+          "layout": "full",
+          "videoQuery": "US branches government conflict news",
+          "speakerName": "Justice Department",
+          "speakerRole": "U.S. federal executive department",
+          "subjects": [
+            {
+              "name": "Justice Department",
+              "role": "U.S. federal executive department",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Seal_of_the_United_States_Department_of_Justice.svg/960px-Seal_of_the_United_States_Department_of_Justice.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Abstract graphic showing two opposing forces or scales of justice tilting, red and blue color scheme.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_eb05afbf3d",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "World Darts Championship 2027: Schedule, fixtures, results and order of play from Alexandra Palace as Luke Littler defends title",
+      "hookHeadline": "LITTLER DEFENDS WORLD TITLE",
+      "viralTitle": "Luke Littler Defends World Darts Championship Title at Alexandra Palace #shorts",
+      "summary": "Luke Littler is set to defend his World Darts Championship title at Alexandra Palace in 2027.",
+      "sourceName": "Sky Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPWFlRZ3dXQjZRRm42RWtNcGVqZ185eFdydkRxYWU5dHpZT18wbkN2c3ZkVGRpbHRUZVZQUWtGTmZYd0ZEQzBZZy1ZQjNmSm9qNFhVUjdZMVpjSGhxdjVTbTd0ZlljZmlpMlphWEpUaGtUNkJWMmhDcTFDV3ZmUGNGLXdHdzQ0RnpCeFMwc1ZWLTdOc2JMaHhtNWlfN1VOaFN6Z3BqeHVaYWVtNXhPSEtsOTFHMXl6Q0pHVzJ6TDZPcFBvTVNPNHVtV0w0YVVfUGxNT0ZFZ0hvTTFWcV9LcnhuUmZLTVRaRS12QmU3dXIxZXN2VFZPUFc3b1BwSC1rNmZ0?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 22:49:17 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Raymond Smith",
+      "createdAt": "2026-12-17T23:29:01.766Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/2009_World_Darts_Championship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "World Darts Championship",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/2009_World_Darts_Championship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Alexandra Palace",
+          "canonicalTitle": "Alexandra Palace",
+          "role": "Listed entertainment and sports venue in Londo",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/APalace_1.jpg/3840px-APalace_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Luke Littler",
+          "canonicalTitle": "Luke Littler",
+          "role": "English darts player (born 2007)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#LukeLittler",
+        "#WorldDarts",
+        "#PDC",
+        "#DartsChampionship",
+        "#AlexandraPalace",
+        "#SportShorts",
+        "#BreakingNews",
+        "#DartsLife",
+        "#UKSport",
+        "#LittlerWorld",
+        "#shorts",
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -43,68 +199,366 @@
         "sports",
         "daily news",
         "qab",
+        "World Darts Championship",
+        "Alexandra Palace",
+        "Luke Littler",
         "sportsnews",
         "highlights",
         "sportsshorts",
         "athlete",
         "breaking",
-        "This",
-        "fyp",
-        "news",
-        "ESPN",
-        "NFL",
-        "SportsNews",
-        "ESPNUnlimited",
-        "Football"
+        "WorldDartsChampionship",
+        "AlexandraPalace",
+        "LukeLittler",
+        "WorldDarts",
+        "PDC"
       ],
-      "youtubeDescription": "This is a very valid request 🏈😆\nESPN confirmed that a specific request is valid while promoting their Unlimited subscription service.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#ESPN #NFL #SportsNews #ESPNUnlimited #Football #SportsTwitter #ValidRequest #ESPNPlus #Shorts #shorts #viral #trending",
+      "youtubeDescription": "World Darts Championship 2027: Schedule, fixtures, results and order of play from Alexandra Palace as Luke Littler defends title\nLuke Littler is set to defend his World Darts Championship title at Alexandra Palace in 2027.\nReported via Sky Sports.\nFollow @qabid1 for fast daily world news.\n#LukeLittler #WorldDarts #PDC #DartsChampionship #AlexandraPalace #SportShorts #BreakingNews #DartsLife #UKSport #LittlerWorld #shorts #viral",
       "videoQueries": [
-        "ESPN social media valid request",
-        "ESPN Unlimited subscription interface",
-        "ESPN Unlimited premium tier marketing",
-        "ESPN Unlimited subscription promo",
-        "ESPN social media valid request post",
-        "ESPN Unlimited features overview"
+        "Luke Littler World Darts Championship 2027",
+        "Alexandra Palace darts schedule fixtures",
+        "Sky Sports darts coverage broadcast",
+        "Luke Littler World Darts Championship 2027 interview",
+        "Alexandra Palace darts crowd atmosphere",
+        "Luke Littler darts match highlights"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "ESPN officially labeled this specific request as 'very valid.'",
+          "text": "Luke Littler returns to Alexandra Palace to defend his World Darts Championship title in 2027.",
           "layout": "full",
-          "videoQuery": "ESPN social media valid request",
-          "speakerName": "ESPN",
-          "speakerRole": "Sports Network",
-          "subjects": [],
-          "visualPrompt": "Close up of ESPN logo with text 'Very Valid Request' overlaid in bold tabloid font.",
+          "videoQuery": "Luke Littler World Darts Championship 2027",
+          "speakerName": "Luke Littler",
+          "speakerRole": "English darts player",
+          "subjects": [
+            {
+              "name": "Luke Littler",
+              "role": "English darts player (born 2007)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Luke Littler wearing his PDC shirt, intense focus, holding darts, bright arena lights background.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "The network immediately pushed fans to subscribe to ESPN Unlimited.",
+          "text": "The 2027 fixtures and order of play are confirmed for the main stage at the London venue.",
           "layout": "full",
-          "videoQuery": "ESPN Unlimited subscription interface",
-          "speakerName": "ESPN",
-          "speakerRole": "Sports Network",
-          "subjects": [],
-          "visualPrompt": "Split screen showing ESPN app interface and a 'Subscribe' button being clicked.",
+          "videoQuery": "Alexandra Palace darts schedule fixtures",
+          "speakerName": "World Darts Championship",
+          "speakerRole": "Event",
+          "subjects": [
+            {
+              "name": "Alexandra Palace",
+              "role": "Listed entertainment and sports venue in Londo",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/APalace_1.jpg/3840px-APalace_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Alexandra Palace interior, large screen displaying tournament schedule, energetic crowd clapping.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "This promo confirms ESPN is aggressively marketing their premium tier.",
+          "text": "Fans across the UK can now track every match result and live broadcast detail online.",
           "layout": "full",
-          "videoQuery": "ESPN Unlimited premium tier marketing",
-          "speakerName": "ESPN",
-          "speakerRole": "Sports Network",
-          "subjects": [],
-          "visualPrompt": "Fast-paced montage of ESPN content clips with 'Unlimited' branding flashing on screen.",
+          "videoQuery": "Sky Sports darts coverage broadcast",
+          "speakerName": "Sky Sports",
+          "speakerRole": "Sports Media",
+          "subjects": [
+            {
+              "name": "Luke Littler",
+              "role": "English darts player (born 2007)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing a darts match on TV and a smartphone displaying live scores and news app.",
           "transition": "none",
           "sfx": "none"
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_eb8dd16cb1",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Jimmy Kimmel Extends 'Live!' Deal Through 2028: What's Changing About ABC's Late-Night Show",
+      "hookHeadline": "JIMMY KIMMEL EXTENDS 'LIVE!' DEAL THROUGH 2028: WHAT'S C",
+      "viralTitle": "Jimmy Kimmel Extends 'Live!' Deal Through 2028: What's Changing About ABC's Late-N #shorts",
+      "summary": "Jimmy Kimmel announced on Wednesday's ‘Jimmy Kimmel Live!’ he signed a new one-year deal with ABC, but it comes with major changes. The late-night host will no longer have celebrity guest hosts fill in during his summer break, with the network airing reruns instead. Also, ‘The New York Times’ reports Jimmy agreed to a",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=PoTse9TFq8M",
+      "videoRefUrl": "https://www.youtube.com/watch?v=PoTse9TFq8M",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T23:00:16+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T23:29:05.195Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/PoTse9TFq8M/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Deal Through",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Deal_boat_going_out_to_a_wreck.jpg/1280px-Deal_boat_going_out_to_a_wreck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Late-Night Show",
+          "canonicalTitle": "Late-night talk show",
+          "role": "Genre of comedic talk show, airing late at nig",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2012_President_Barack_Obama_with_David_Letterman.jpg/3840px-2012_President_Barack_Obama_with_David_Letterman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#DealThrough",
+        "#LateNightShow",
+        "#JimmyKimmel",
+        "#Extends"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Deal Through",
+        "Late-Night Show",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DealThrough",
+        "LateNightShow",
+        "JimmyKimmel",
+        "Extends"
+      ],
+      "youtubeDescription": "Jimmy Kimmel Extends 'Live!' Deal Through 2028: What's Changing About ABC's Late-Night Show\n\nReported via Entertainment Tonight.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DealThrough #LateNightShow #JimmyKimmel #Extends",
+      "videoQueries": [
+        "Deal Through interview speech news",
+        "Jimmy Kimmel Extends Live Deal news clip",
+        "Late-Night Show news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Jimmy Kimmel Extends 'Live!' Deal Through 2028: What's Changing About ABC's Late-Night Show.",
+          "layout": "full",
+          "speakerName": "Deal Through",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Deal Through",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Deal_boat_going_out_to_a_wreck.jpg/1280px-Deal_boat_going_out_to_a_wreck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Deal Through news footage",
+          "visualPrompt": "News broadcast footage for Jimmy Kimmel Extends 'Live!' Deal Through 2028: What's Changing About ABC's Late-Night Show",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d7283cc447",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Bill Pullman: Bio And Career Highlights",
+      "hookHeadline": "BILL PULLMAN: BIO AND CAREER HIGHLIGHTS",
+      "viralTitle": "Bill Pullman: Bio And Career Highlights #shorts",
+      "summary": "Bill Pullman: Bio And Career Highlights",
+      "sourceName": "Bored Panda",
+      "sourceUrl": "https://www.boredpanda.com/bill-pullman-bio-and-career-highlights/",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 15:10:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T23:29:05.504Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT83YfXYnhYjwa0c6o17u4F2896fGKAagvrIod1WUzxxPHBs96mHOxrYz8YoaY",
+      "subjects": [
+        {
+          "name": "Bill Pullman",
+          "canonicalTitle": "Bill Pullman",
+          "role": "American actor (born 1953)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Bill_Pullmann_at_Berlinale_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#BillPullman",
+        "#CareerHighlights",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Bill Pullman",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "BillPullman",
+        "CareerHighlights",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Bill Pullman: Bio And Career Highlights\n\nReported via Bored Panda.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #BillPullman #CareerHighlights #fyp #news",
+      "videoQueries": [
+        "Bill Pullman interview speech news",
+        "Bill Pullman Bio And Career news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Bill Pullman: Bio And Career Highlights.",
+          "layout": "full",
+          "speakerName": "Bill Pullman",
+          "speakerRole": "American actor (born 1953)",
+          "subjects": [
+            {
+              "name": "Bill Pullman",
+              "role": "American actor (born 1953)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Bill_Pullmann_at_Berlinale_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Bill Pullman news footage",
+          "visualPrompt": "News broadcast footage for Bill Pullman: Bio And Career Highlights",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_01f14cf30f",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Maleah Joi Moon Ranks the 15 Best Holiday R&B Songs of All Time | Re-Rank",
+      "hookHeadline": "MALEAH JOI MOON RANKS THE 15 BEST HOLIDAY R&B SONGS OF A",
+      "viralTitle": "Maleah Joi Moon Ranks the 15 Best Holiday R&B Songs of All Time | Re-Rank #shorts",
+      "summary": "Maleah Joi Moon is halfway to EGOT status, and she’s just getting started. For this episode of Re-Rank, the Tony and Grammy Award winner stops by Complex to rank the 15 best holiday R&B songs of all time. On the show, the “Hell’s Kitchen” Broadway actress talks about her New Jersey roots, having Alicia Keys and Debbie",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=MqbbNJrglZI",
+      "videoRefUrl": "https://www.youtube.com/watch?v=MqbbNJrglZI",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T18:00:20+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T23:29:06.504Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/MqbbNJrglZI/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Maleah Joi Moon",
+          "canonicalTitle": "Maleah Joi Moon",
+          "role": "American singer and actress",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Maleah_joi_moon_2024_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "All Time",
+          "canonicalTitle": "The Greatest of All Time",
+          "role": "2024 Indian film by Venkat Prabhu",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Greatest_of_All_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#MaleahJoiMoon",
+        "#AllTime",
+        "#Maleah",
+        "#MoonRanks"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Maleah Joi Moon",
+        "All Time",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "MaleahJoiMoon",
+        "AllTime",
+        "Maleah",
+        "MoonRanks"
+      ],
+      "youtubeDescription": "Maleah Joi Moon Ranks the 15 Best Holiday R&B Songs of All Time | Re-Rank\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #MaleahJoiMoon #AllTime #Maleah #MoonRanks",
+      "videoQueries": [
+        "Maleah Joi Moon interview speech news",
+        "Maleah Joi Moon Ranks the news clip",
+        "All Time news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Maleah Joi Moon Ranks the 15 Best Holiday R&B Songs of All Time | Re-Rank.",
+          "layout": "full",
+          "speakerName": "Maleah Joi Moon",
+          "speakerRole": "American singer and actress",
+          "subjects": [
+            {
+              "name": "Maleah Joi Moon",
+              "role": "American singer and actress",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Maleah_joi_moon_2024_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Maleah Joi Moon news footage",
+          "visualPrompt": "News broadcast footage for Maleah Joi Moon Ranks the 15 Best Holiday R&B Songs of All Time | Re-Rank",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -360,99 +814,6 @@
             }
           ],
           "visualPrompt": "Justin Trudeau discussing his relationship details on camera.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_54a3b7eacd",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Tyrese brought out the Double R 🏎️🔥 Tank VERZUZ Tyrese",
-      "hookHeadline": "TYRESE BROUGHT OUT THE DOUBLE R",
-      "viralTitle": "Tyrese Rolls Out The Double R #shorts",
-      "summary": "Tyrese made a major statement by bringing out the Double R.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=nxzBxelhfDA",
-      "videoRefUrl": "https://www.youtube.com/watch?v=nxzBxelhfDA",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-17T17:30:00+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T17:47:25.271Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/nxzBxelhfDA/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#Tyrese",
-        "#DoubleR",
-        "#Complex",
-        "#Verzuz",
-        "#RAndB",
-        "#MusicNews",
-        "#Viral",
-        "#Trending",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "Tyrese",
-        "Double",
-        "Tank",
-        "fyp",
-        "DoubleR",
-        "Complex",
-        "Verzuz",
-        "RAndB"
-      ],
-      "youtubeDescription": "Tyrese brought out the Double R 🏎️🔥 Tank VERZUZ Tyrese\nTyrese made a major statement by bringing out the Double R.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Tyrese #DoubleR #Complex #Verzuz #RAndB #MusicNews #Viral #Trending #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Tyrese Double R Complex interview",
-        "Tyrese Tank Verzuz appearance",
-        "Tyrese car collection interview",
-        "Tyrese brought out the Double news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Tyrese pulled up and officially brought out the Double R in epic fashion.",
-          "layout": "full",
-          "videoQuery": "Tyrese Double R Complex interview",
-          "speakerName": "Complex",
-          "speakerRole": "Culture Desk",
-          "subjects": [],
-          "visualPrompt": "Fast-paced kinetic typography with bold modern fonts over a stylized car background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The massive moment arrived amid heavy talk linking him to a potential Tank Verzuz matchup.",
-          "layout": "full",
-          "videoQuery": "Tyrese Tank Verzuz appearance",
-          "speakerName": "Complex",
-          "speakerRole": "Culture Desk",
-          "subjects": [],
-          "visualPrompt": "Split-screen graphic showing music artist archival footage and bold headline text.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1604,6 +1965,26 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_54a3b7eacd",
+      "headline": "Tyrese brought out the Double R 🏎️🔥 Tank VERZUZ Tyrese",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/yLMw7W5mXAM",
+      "usedSourceVideoIds": [
+        "dm:x9z84as"
+      ],
+      "finishedAt": "2026-12-17T23:28:49.051Z"
+    },
+    {
+      "id": "wn_a5d6f32e7b",
+      "headline": "This is a very valid request 🏈😆",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-17T23:24:33.553Z"
+    },
     {
       "id": "wn_4c93f7e310",
       "headline": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.",

@@ -1,5 +1,147 @@
 [
   {
+    "id": "prop_mxs6o0lp_2726",
+    "createdAt": "2026-12-17T23:21:18.349Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f7157fef-0123-4f46-b0dd-a29ae01f26a8/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
+      "videoId": "2955270979",
+      "vodOffset": 6359,
+      "createdAt": "2026-12-16T15:55:04Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "fanum",
+      "viewCount": 8,
+      "durationSec": 26.8,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f7157fef-0123-4f46-b0dd-a29ae01f26a8/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:FrigidBillowingRuffRlyTho-stLORm0pSeegM1Xq",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/FrigidBillowingRuffRlyTho-stLORm0pSeegM1Xq",
+        "videoId": "2955270979",
+        "vodOffset": 3761,
+        "createdAt": "2026-12-17T22:05:29Z",
+        "gameId": "509672",
+        "titleKey": "rakai::motivational",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "Motivational",
+        "viewCount": 6,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/34d4c7b8-8411-4727-a4f3-12fc9d7709aa/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Rakai Thought He Was Ready Until This Happened 😭 #shorts",
+      "hookHeadline": "RAKAI INSTANTLY REGRETTED DOING THIS",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "HE COULDN'T DO IT",
+      "thumbPill": "TWITCH HIGHLIGHT",
+      "thumbScenePrompt": "Dark atmospheric documentary streaming setup with neon spotlighting on streamer Rakai looking bewildered.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAKAI",
+        "mainTitle": "IT'S OFF",
+        "bottomLine": "HE FROZE UP",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai sitting in a dimly lit streaming studio with high-contrast dramatic neon spotlighting, leaning back with a shocked face."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 13.5,
+          "endSec": 26.8,
+          "reason": "hilarious disbelief and chaotic reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 7,
+          "endSec": 17.5,
+          "reason": "funny rant demanding respect from chat"
+        }
+      ],
+      "introVoText": "Rakai swore he would do it on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "27s · Balanced",
+          "totalSec": 27,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 27,
+      "viralScore": 68,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "HE COULDN'T DO IT"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HE COULDN'T DO IT"
+        }
+      ],
+      "hookReason": "The high-energy build-up followed by an instant loss of confidence creates high retention and re-watch value.",
+      "youtubeDescription": "Rakai tried to pull off the unexpected live on stream, but things took an immediate turn.\n\nCredit: @2XRAKAI on TWITCH\n\n#rakai #twitch #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_mxruc1ce_1b15",
     "createdAt": "2026-12-17T17:36:04.046Z",
     "status": "PENDING",
