@@ -1,6 +1,529 @@
 {
-  "updatedAt": "2026-12-17T01:53:19.594Z",
+  "updatedAt": "2026-12-17T04:05:21.336Z",
   "stories": [
+    {
+      "id": "wn_c022a45474",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
+      "hookHeadline": "DENVER NUGGETS FORWARD AARON GORDON (32) SHOOTS THE BALL",
+      "viralTitle": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls #shorts",
+      "summary": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
+      "sourceName": "The Lufkin Daily News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOV2dmYjI2N2ZubE5wcjlkd0EtZ3RZNzNHdVQ5Mlo2NWJ3VVdEY1NVWWtONUVwdkRjNEdWd2lLcG5ZVnlMTGQzNm1Tc2l5c1c1M3JuSG0tSXhuX1ZVSEFaeDZQd1ZneGxhakJQcXk0b2R0emdfbmlsVjkyeEtCRkhmZ2VCVXFXZkx1b2hSeTdZVFo0Xzl5TWxjdjBCb01Vc1EyUVpKSmJpQ3hUekRhSkFaUVNMYm4tMnNvbXpCSGViNVdVS1ktcnpyU0FZMEc0anVsUEc0SzR1dEFENDZEMTB3WFBPUXpvVGZtczFWcnB4d3FVckgxaG5kLVU2bDFDTGpOX3JjMnZQSzFLZ1c4NTZQSjk1MHFvbEcx?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 04:03:26 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Aaron Gordon",
+      "createdAt": "2026-12-17T04:05:17.201Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Denver Nuggets",
+          "canonicalTitle": "Denver Nuggets",
+          "role": "National Basketball Association team in Denver",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Aaron Gordon",
+          "canonicalTitle": "Aaron Gordon",
+          "role": "American basketball player (born 1995)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Chicago Bulls",
+          "canonicalTitle": "Chicago Bulls",
+          "role": "National Basketball Association team in Chicag",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Logo_of_Chicago_Bulls.svg/960px-Logo_of_Chicago_Bulls.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#DenverNuggets",
+        "#AaronGordon",
+        "#ChicagoBulls",
+        "#UnitedCenter"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Denver Nuggets",
+        "Aaron Gordon",
+        "Chicago Bulls",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "DenverNuggets",
+        "AaronGordon",
+        "ChicagoBulls",
+        "UnitedCenter"
+      ],
+      "youtubeDescription": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.\n\nReported via The Lufkin Daily News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #DenverNuggets #AaronGordon #ChicagoBulls #UnitedCenter",
+      "videoQueries": [
+        "Denver Nuggets interview speech news",
+        "Denver Nuggets forward Aaron Gordon news clip",
+        "Aaron Gordon news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center..",
+          "layout": "full",
+          "speakerName": "Denver Nuggets",
+          "speakerRole": "National Basketball Association team in Denver",
+          "subjects": [
+            {
+              "name": "Denver Nuggets",
+              "role": "National Basketball Association team in Denver",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Denver Nuggets news footage",
+          "visualPrompt": "News broadcast footage for Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f2fa8d4dae",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
+      "hookHeadline": "REPORTS: NUGGETS TRADE AARON GORDON AND PICKS TO CLIPPER",
+      "viralTitle": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players #shorts",
+      "summary": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
+      "sourceName": "NBA.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE40UkpnZmNUNkdZRUV6a2U0ajVTanlZVlctTXpnNXlnbjg2eUh0SF8xbUIwTmpyaVFVblItTDR4cG03aHJ0eEpXMFRiNncyeUNudXA0MXVqTTN0bWFmTUJ1b2d2QlR6TF9GMVpscw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 03:58:32 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Aaron Gordon",
+      "createdAt": "2026-12-17T04:05:17.202Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Aaron Gordon",
+          "canonicalTitle": "Aaron Gordon",
+          "role": "American basketball player (born 1995)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#AaronGordon",
+        "#Reports",
+        "#Nuggets",
+        "#Clippers"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Aaron Gordon",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "AaronGordon",
+        "Reports",
+        "Nuggets",
+        "Clippers"
+      ],
+      "youtubeDescription": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players\n\nReported via NBA.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #AaronGordon #Reports #Nuggets #Clippers",
+      "videoQueries": [
+        "Aaron Gordon interview speech news",
+        "Reports Nuggets trade Aaron Gordon news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players.",
+          "layout": "full",
+          "speakerName": "Aaron Gordon",
+          "speakerRole": "American basketball player (born 1995)",
+          "subjects": [
+            {
+              "name": "Aaron Gordon",
+              "role": "American basketball player (born 1995)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Aaron Gordon news footage",
+          "visualPrompt": "News broadcast footage for Reports: Nuggets trade Aaron Gordon and picks to Clippers for three players",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_18fb00f3fa",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
+      "hookHeadline": "'AVENGERS: DOOMSDAY' IS NOT A 'SAFE MOVIE' AND WAS 'MADE",
+      "viralTitle": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans #shorts",
+      "summary": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
+      "sourceName": "Variety",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWm5HTE5YajEwbGN2emtkNGY2MUpRc2tJOUR0U3pnbld1VXBkMlVMVDhUd0wzeGJxeGt3SXZuOE0yZUdJUVZPNHh1d1ozRmtUUnpCSXQzR29sZHowWXpUSTE1bDJvenpCdnhJSHdZOWRmZGZmTXZfOHNMVHQ2R3NhcXZJb0VsejlCVG04RVR4bU16MUtGMHpnNmtSNUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 02:22:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AvengersDoomsday",
+      "createdAt": "2026-12-17T04:05:18.193Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Avengers",
+        "#Doomsday",
+        "#SafeMovie",
+        "#Made"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "Avengers",
+        "Doomsday",
+        "SafeMovie",
+        "Made"
+      ],
+      "youtubeDescription": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans\n\nReported via Variety.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Avengers #Doomsday #SafeMovie #Made",
+      "videoQueries": [
+        "Avengers Doomsday Not Safe Movie news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Variety",
+          "subjects": [],
+          "videoQuery": "avengers doomsday safe movie news footage",
+          "visualPrompt": "News broadcast footage for 'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_06eb6e9247",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
+      "hookHeadline": "TO LAM’S G20 SUMMIT PARTICIPATION BOOSTS VIET NAM’S GLOB",
+      "viralTitle": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam #shorts",
+      "summary": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
+      "sourceName": "en.baochinhphu.vn",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObEdSbXh5YUlucDF5aVh5dzhvcndLaWUyMnVHd2hvT1hOc09RdjBnLWJBRnlsbVR5UEJhQ2YxTUJlYWNuNktiQWZqTkp0M1FIT1FyTFI3RlprVGh1SmZmRndFbVpUVVV5Q0ZUY1hNM2c1bFZ4N25IbTFqaEdwSnpINTFETDVlRU8wUzExMEktTDE2dHlZdFFkZ3JIMjRiRlp4VGtxeDNFV0JSYnQ1WnZ0bUpMS1ZlTHpXd2p5eG9wQ2RXamsxLVZCa0J5MnZnZzZNREE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 03:14:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T04:05:18.724Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Viet Nam",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#VietNam",
+        "#Summit",
+        "#Viet",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Viet Nam",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "VietNam",
+        "Summit",
+        "Viet",
+        "fyp"
+      ],
+      "youtubeDescription": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties\n\nReported via en.baochinhphu.vn.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #VietNam #Summit #Viet #fyp",
+      "videoQueries": [
+        "Viet Nam interview speech news",
+        "Lam G20 Summit participation boosts news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties.",
+          "layout": "full",
+          "speakerName": "Viet Nam",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Viet Nam",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Viet Nam news footage",
+          "visualPrompt": "News broadcast footage for To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d9e8320a7f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+      "hookHeadline": "MICROSOFT AND AMAZON JOIN TRUMP'S AI PACT AS TECH BOSS W",
+      "viralTitle": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-att #shorts",
+      "summary": "It comes as Microsoft boss Brad Smith told the BBC that the tech industry is \"struggling with cyber-attacks\".",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 03:28:01 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T04:05:18.851Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a4c/live/64381f40-f9c1-11f1-94be-a1221f30b990.jpg",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Trump",
+        "#Microsoft",
+        "#Amazon",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Trump",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Microsoft",
+        "Amazon",
+        "fyp"
+      ],
+      "youtubeDescription": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Trump #Microsoft #Amazon #fyp",
+      "videoQueries": [
+        "Trump interview speech news",
+        "Microsoft and Amazon join Trump news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks.",
+          "layout": "full",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States (2017–2021; sin",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trump news footage",
+          "visualPrompt": "News broadcast footage for Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_185734280a",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Liv and Dom left in a golf cart after Liv put B2A 😭",
+      "hookHeadline": "LIV AND DOM LEFT IN A GOLF CART AFTER LIV PUT B2A 😭",
+      "viralTitle": "Liv and Dom left in a golf cart after Liv put B2A 😭 #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=NJanm9TX7AI",
+      "videoRefUrl": "https://www.youtube.com/watch?v=NJanm9TX7AI",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-16T21:00:41+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T04:05:18.851Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/NJanm9TX7AI/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Liv and Dom left in a golf cart after Liv put B2A 😭\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #fyp #news",
+      "videoQueries": [
+        "Liv and Dom left golf news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Liv and Dom left in a golf cart after Liv put B2A 😭.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "left golf cart news footage",
+          "visualPrompt": "News broadcast footage for Liv and Dom left in a golf cart after Liv put B2A 😭",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "left golf cart news",
+          "visualPrompt": "Direct news footage showing key figures in Liv and Dom left in a golf cart after Liv put B2A 😭",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_a4ba2c3269",
       "category": "world",
@@ -755,491 +1278,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ede074e9bb",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Naomi Osaka in @robertwun for the 2026 Met Gala",
-      "hookHeadline": "NAOMI OSAKA IN @ROBERTWUN FOR THE 2026 MET GALA",
-      "viralTitle": "Naomi Osaka in @robertwun for the 2026 Met Gala #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=6ZgI6zqRH4c",
-      "videoRefUrl": "https://www.youtube.com/watch?v=6ZgI6zqRH4c",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-15T21:00:39+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-16T03:29:35.688Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/6ZgI6zqRH4c/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Naomi Osaka",
-          "canonicalTitle": "Naomi Osaka",
-          "role": "Japanese tennis player (born 1997)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Naomi_Osaka_%282025_DC_Open%29_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Met Gala",
-          "canonicalTitle": "Met Gala",
-          "role": "Annual fundraising gala held in New York City",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Outside_the_2026_Met_Gala_3.jpg/3840px-Outside_the_2026_Met_Gala_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#NaomiOsaka",
-        "#MetGala",
-        "#Gala",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Naomi Osaka",
-        "Met Gala",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "NaomiOsaka",
-        "MetGala",
-        "Gala",
-        "fyp"
-      ],
-      "youtubeDescription": "Naomi Osaka in @robertwun for the 2026 Met Gala\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #NaomiOsaka #MetGala #Gala #fyp",
-      "videoQueries": [
-        "Naomi Osaka interview speech news",
-        "Naomi Osaka robertwun for the news clip",
-        "Met Gala news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Naomi Osaka in @robertwun for the 2026 Met Gala.",
-          "layout": "full",
-          "speakerName": "Naomi Osaka",
-          "speakerRole": "Japanese tennis player (born 1997)",
-          "subjects": [
-            {
-              "name": "Naomi Osaka",
-              "role": "Japanese tennis player (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Naomi_Osaka_%282025_DC_Open%29_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Naomi Osaka news footage",
-          "visualPrompt": "News broadcast footage for Naomi Osaka in @robertwun for the 2026 Met Gala",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "layout": "split",
-          "speakerName": "Met Gala",
-          "speakerRole": "Annual fundraising gala held in New York City",
-          "subjects": [
-            {
-              "name": "Naomi Osaka",
-              "role": "Japanese tennis player (born 1997)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Naomi_Osaka_%282025_DC_Open%29_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Met Gala",
-              "role": "Annual fundraising gala held in New York City",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Outside_the_2026_Met_Gala_3.jpg/3840px-Outside_the_2026_Met_Gala_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Met Gala news",
-          "visualPrompt": "Direct news footage showing key figures in Naomi Osaka in @robertwun for the 2026 Met Gala",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_240379e91e",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Ohio Democrat Sherrod Brown is being sworn into office, cutting GOP's Senate majority in final days",
-      "hookHeadline": "SHERROD BROWN SWORN IN, SHRINKING GOP SENATE MAJORITY",
-      "viralTitle": "Sherrod Brown Sworn In: GOP Senate Majority Shrinks #shorts",
-      "summary": "Ohio Democrat Sherrod Brown has been sworn into the Senate, narrowing the Republican majority during the chamber's final days.",
-      "sourceName": "AP News",
-      "sourceUrl": "https://apnews.com/article/sherrod-brown-senate-ohio-democrat-swearing-cee68a4b5540231a0a638b25836010cf",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 07:40:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-15T16:23:07.157Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiHLNEbn3MuKD_m58ifR_5ZSX2pjZBwX9n3QVKqgF9vvSrUK_uNzOGX2FFar8",
-      "subjects": [],
-      "hashtags": [
-        "#SherrodBrown",
-        "#Senate",
-        "#USPolitics",
-        "#OhioPolitics",
-        "#GOP",
-        "#CapitolHill",
-        "#BreakingNews",
-        "#WashingtonDC",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "OhioDemocrat",
-        "SherrodBrown",
-        "Senate",
-        "fyp",
-        "USPolitics",
-        "OhioPolitics",
-        "GOP",
-        "CapitolHill",
-        "BreakingNews"
-      ],
-      "youtubeDescription": "Ohio Democrat Sherrod Brown is being sworn into office, cutting GOP's Senate majority in final days\nOhio Democrat Sherrod Brown has been sworn into the Senate, narrowing the Republican majority during the chamber's final days.\nReported via AP News.\nFollow @qabid1 for fast daily world news.\n#SherrodBrown #Senate #USPolitics #OhioPolitics #GOP #CapitolHill #BreakingNews #WashingtonDC #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Sherrod Brown Senate swearing in ceremony",
-        "US Capitol Senate floor session",
-        "US Capitol building exterior footage",
-        "Senate chamber floor proceedings",
-        "Sherrod Brown political career highlights",
-        "Ohio Democrat Sherrod Brown being news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Ohio Democrat Sherrod Brown is officially sworn into the Senate, effective immediately in Washington.",
-          "layout": "full",
-          "videoQuery": "Sherrod Brown Senate swearing in ceremony",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Footage of Sherrod Brown taking the oath of office inside the Senate chamber.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "This final maneuver officially cuts the current Republican Senate majority during the chamber's remaining days.",
-          "layout": "full",
-          "videoQuery": "US Capitol Senate floor session",
-          "speakerName": "N/A",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Wide shot of the US Senate floor with Senators working at their desks.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4c49e5a3da",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "ESO Director's 2026 End-of-Year Letter",
-      "hookHeadline": "ESO DIRECTOR REVEALS 2026 ROADMAP PLANS",
-      "viralTitle": "ESO Director Drops Major 2026 Updates! #shorts",
-      "summary": "The Elder Scrolls Online Director has published an official end-of-year letter outlining the game's strategic direction for 2026.",
-      "sourceName": "elderscrollsonline.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HWEVZdFlwTzgteWV4M2lTTzNCMUxsbmtlaTZ6Z1JDaC1tRUZPZzZVNWd1WnhwdlpXMThPbldzby1YYy1kdlF6UlVLQ3g1SnlXVzNTX1Iwbi11cnh3a2daSHpuZ24tVnc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 15 Dec 2026 15:09:36 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-15T16:24:25.274Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "ESO Director",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "End-of-Year Letter",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg/1280px-Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ESO",
-        "#ElderScrollsOnline",
-        "#GamingNews",
-        "#Bethesda",
-        "#MMORPG",
-        "#ESOFam",
-        "#GamingUpdate",
-        "#TechNews",
-        "#2026Gaming",
-        "#ZeniMax",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "ESO Director",
-        "End-of-Year Letter",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "ESODirector",
-        "EndOfYear",
-        "Director",
-        "YearLetter",
-        "ESO",
-        "ElderScrollsOnline"
-      ],
-      "youtubeDescription": "ESO Director's 2026 End-of-Year Letter\nThe Elder Scrolls Online Director has published an official end-of-year letter outlining the game's strategic direction for 2026.\nReported via elderscrollsonline.com.\nFollow @qabid1 for fast daily world news.\n#ESO #ElderScrollsOnline #GamingNews #Bethesda #MMORPG #ESOFam #GamingUpdate #TechNews #2026Gaming #ZeniMax #shorts #viral",
-      "videoQueries": [
-        "ESO Director end of year letter announcement",
-        "End-of-Year Letter ESO studio footage",
-        "Elder Scrolls Online website homepage",
-        "Elder Scrolls Online 2026 gameplay reveal",
-        "ZeniMax Online Studios developer update",
-        "Elder Scrolls Online game footage"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The Elder Scrolls Online Director has officially released a detailed end-of-year letter outlining the 2026 roadmap.",
-          "layout": "full",
-          "videoQuery": "ESO Director end of year letter announcement",
-          "speakerName": "ESO Director",
-          "speakerRole": "Game Director",
-          "subjects": [
-            {
-              "name": "ESO Director",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of the official ESO end-of-year letter document displayed on a clean digital interface.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The letter highlights core strategic initiatives and upcoming content goals planned for the entire 2026 calendar year.",
-          "layout": "full",
-          "videoQuery": "End-of-Year Letter ESO studio footage",
-          "speakerName": "ESO Director",
-          "speakerRole": "Game Director",
-          "subjects": [
-            {
-              "name": "End-of-Year Letter",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg/1280px-Annual_Report_of_the_Secretary_of_the_Interior_for_the_year_ended_June_30%2C_1897_%281898%29_%2814779556381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "High-quality cinematic shots of Elder Scrolls Online environment gameplay.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Players can access the full communication now via the official Elder Scrolls Online website to review updates.",
-          "layout": "full",
-          "videoQuery": "Elder Scrolls Online website homepage",
-          "speakerName": "ESO Director",
-          "speakerRole": "Game Director",
-          "subjects": [
-            {
-              "name": "ESO Director",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg/1280px-ESO_Director_General_presenting_at_the_ESO_Supernova_Planetarium_%26_Visitor_Centre_signing_event_%28vcenter_0671%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Screen recording of the official ESO website showing the letter header.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite-preview",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_43e40e6951",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Fat Joe’s sneaker of the year is not what we expected 👀",
-      "hookHeadline": "FAT JOE NAMES UNEXPECTED SNEAKER OF THE YEAR",
-      "viralTitle": "Fat Joe reveals his actual 2024 Sneaker of the Year #shorts",
-      "summary": "Rapper Fat Joe has officially revealed his pick for the top sneaker of the year, surprising many in the footwear community.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=X7sd4S29HhM",
-      "videoRefUrl": "https://www.youtube.com/watch?v=X7sd4S29HhM",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-15T15:55:13+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-15T16:25:20.593Z",
-      "heroImageUrl": "https://i1.ytimg.com/vi/X7sd4S29HhM/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Fat Joe",
-          "canonicalTitle": "Fat Joe",
-          "role": "American rapper (born 1970)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#fatjoe",
-        "#sneakerhead",
-        "#complex",
-        "#sneakergame",
-        "#kicks",
-        "#streetwear",
-        "#jdsports",
-        "#hiphopculture",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Fat Joe",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "FatJoe",
-        "fyp",
-        "news",
-        "fatjoe",
-        "sneakerhead",
-        "complex",
-        "sneakergame"
-      ],
-      "youtubeDescription": "Fat Joe’s sneaker of the year is not what we expected 👀\nRapper Fat Joe has officially revealed his pick for the top sneaker of the year, surprising many in the footwear community.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#fatjoe #sneakerhead #complex #sneakergame #kicks #streetwear #jdsports #hiphopculture #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Fat Joe Sneaker Shopping interview",
-        "Fat Joe Complex interview highlights",
-        "Fat Joe 2024 sneaker picks",
-        "Fat Joe interview speech news",
-        "Fat Joe sneaker the year news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Fat Joe just dropped his official pick for Sneaker of the Year and it’s throwing everyone off.",
-          "layout": "full",
-          "videoQuery": "Fat Joe Sneaker Shopping interview",
-          "speakerName": "Fat Joe",
-          "speakerRole": "American Rapper",
-          "subjects": [
-            {
-              "name": "Fat Joe",
-              "role": "American rapper (born 1970)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of Fat Joe talking passionately while gesturing with his hands.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The legendary rapper gave his take during a recent sit-down, choosing a silhouette that nobody saw coming.",
-          "layout": "full",
-          "videoQuery": "Fat Joe Complex interview highlights",
-          "speakerName": "Fat Joe",
-          "speakerRole": "American Rapper",
-          "subjects": [
-            {
-              "name": "Fat Joe",
-              "role": "American rapper (born 1970)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fat Joe sitting in a studio chair looking directly into the camera.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "You can catch the full breakdown of his top rotation right now over on the Complex YouTube channel.",
-          "layout": "full",
-          "videoQuery": "Fat Joe 2024 sneaker picks",
-          "speakerName": "Fat Joe",
-          "speakerRole": "American Rapper",
-          "subjects": [
-            {
-              "name": "Fat Joe",
-              "role": "American rapper (born 1970)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/FatJoeApr2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Quick cut montage of various high-end sneakers on a rotating display stand.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_ede074e9bb",
+      "headline": "Naomi Osaka in @robertwun for the 2026 Met Gala",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/5RoCvwfVSWM",
+      "usedSourceVideoIds": [
+        "dm:xabdbio"
+      ],
+      "finishedAt": "2026-12-17T04:05:13.954Z"
+    },
     {
       "id": "wn_74a22b1670",
       "headline": "Greta Gerwig's Netflix Narnia adaptation gets mystical new trailer featuring Aslan and the White Witch",

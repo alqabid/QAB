@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_mxr15z02_7e1b",
+    "createdAt": "2026-12-17T03:59:32.210Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/747462bf-419f-4fc2-b269-c2883021f1af/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
+      "videoId": "2940111158",
+      "vodOffset": 2970,
+      "createdAt": "2026-12-11T18:45:32Z",
+      "gameId": "509672",
+      "titleKey": "tota::just-chill",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "Just chill clip",
+      "viewCount": 830,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/747462bf-419f-4fc2-b269-c2883021f1af/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:EphemeralSnappyNeanderthalMoreCowbell-4j1UA5ZgfW1IRRrL",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/EphemeralSnappyNeanderthalMoreCowbell-4j1UA5ZgfW1IRRrL",
+        "videoId": "2940111158",
+        "vodOffset": 9170,
+        "createdAt": "2026-12-11T18:48:43Z",
+        "gameId": "509672",
+        "titleKey": "tota::bro-having-fun",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "Bro having fun",
+        "viewCount": 202,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/de372b46-81e2-47a0-8bc5-a866b5ad794d/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Lost His Mind Freestyling on Stream 💀 #shorts",
+      "hookHeadline": "TOTA DROPS UNEXPECTED TRAP BARS",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "DROPPED CRAZY BARS",
+      "thumbPill": "WENT UNHINGED",
+      "thumbScenePrompt": "Cinematic dark documentary studio portrait of streamer Tota under moody neon magenta and cyan rim lighting with a high-end streaming microphone.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "WILD BARS",
+        "bottomLine": "ZERO FILTER",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota leaning into a dark metallic studio microphone wearing an oversized dark streetwear hoodie, dramatic cinematic contrast with subtle pink smoke wafting in the background."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 10,
+          "endSec": 26.3,
+          "reason": "shocking and chaotic interaction leading to a wild question"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 21,
+          "endSec": 29.5,
+          "reason": "high energy countdown and chaotic hype moment"
+        }
+      ],
+      "introVoText": "Tota started dropping wild rhymes completely out of nowhere.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "DROPPED CRAZY BARS"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "DROPPED CRAZY BARS"
+        }
+      ],
+      "hookReason": "Viewers stick around to hear what bizarre phrase or rhyme Tota drops next as the energy escalates.",
+      "youtubeDescription": "Tota (@TOTAAMC) went totally off the rails during this stream. Watch the full moment!\n\nCredit: @TOTAAMC on Twitch\n\n#tota #twitch #livestream #freestyle #shorts"
+    }
+  },
+  {
     "id": "prop_mxqq8bon_3d9d",
     "createdAt": "2026-12-16T22:53:26.183Z",
     "status": "PENDING",
