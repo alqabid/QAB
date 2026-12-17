@@ -1,6 +1,466 @@
 {
-  "updatedAt": "2026-12-17T11:05:04.438Z",
+  "updatedAt": "2026-12-17T17:49:41.089Z",
   "stories": [
+    {
+      "id": "wn_a5d6f32e7b",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "This is a very valid request 🏈😆",
+      "hookHeadline": "ESPN DROPS THE MIC ON THIS VALID REQUEST",
+      "viralTitle": "ESPN Just Admitted This Request Was Valid #shorts",
+      "summary": "ESPN confirmed that a specific request is valid while promoting their Unlimited subscription service.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.youtube.com/watch?v=wy7IYybo4xM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=wy7IYybo4xM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T17:23:26+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T17:44:44.985Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/wy7IYybo4xM/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#ESPN",
+        "#NFL",
+        "#SportsNews",
+        "#ESPNUnlimited",
+        "#Football",
+        "#SportsTwitter",
+        "#ValidRequest",
+        "#ESPNPlus",
+        "#Shorts",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "This",
+        "fyp",
+        "news",
+        "ESPN",
+        "NFL",
+        "SportsNews",
+        "ESPNUnlimited",
+        "Football"
+      ],
+      "youtubeDescription": "This is a very valid request 🏈😆\nESPN confirmed that a specific request is valid while promoting their Unlimited subscription service.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#ESPN #NFL #SportsNews #ESPNUnlimited #Football #SportsTwitter #ValidRequest #ESPNPlus #Shorts #shorts #viral #trending",
+      "videoQueries": [
+        "ESPN social media valid request",
+        "ESPN Unlimited subscription interface",
+        "ESPN Unlimited premium tier marketing",
+        "ESPN Unlimited subscription promo",
+        "ESPN social media valid request post",
+        "ESPN Unlimited features overview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "ESPN officially labeled this specific request as 'very valid.'",
+          "layout": "full",
+          "videoQuery": "ESPN social media valid request",
+          "speakerName": "ESPN",
+          "speakerRole": "Sports Network",
+          "subjects": [],
+          "visualPrompt": "Close up of ESPN logo with text 'Very Valid Request' overlaid in bold tabloid font.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The network immediately pushed fans to subscribe to ESPN Unlimited.",
+          "layout": "full",
+          "videoQuery": "ESPN Unlimited subscription interface",
+          "speakerName": "ESPN",
+          "speakerRole": "Sports Network",
+          "subjects": [],
+          "visualPrompt": "Split screen showing ESPN app interface and a 'Subscribe' button being clicked.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This promo confirms ESPN is aggressively marketing their premium tier.",
+          "layout": "full",
+          "videoQuery": "ESPN Unlimited premium tier marketing",
+          "speakerName": "ESPN",
+          "speakerRole": "Sports Network",
+          "subjects": [],
+          "visualPrompt": "Fast-paced montage of ESPN content clips with 'Unlimited' branding flashing on screen.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4e98e1068c",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "'It's Feeling A Lot Like 2021': Asmongold Celebrates As He And xQc Lead Twitch With AI Coding Streams",
+      "hookHeadline": "ASMONGOLD CELEBRATES TWITCH AI CODING DOMINANCE",
+      "viralTitle": "Asmongold & xQc Crush Twitch With AI Coding! #shorts",
+      "summary": "Asmongold celebrates leading Twitch alongside xQc with AI coding streams, comparing the moment to 2021.",
+      "sourceName": "NDTV Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUDJ6RW5uR3BZcjFLNFA3MEZ5a1RVVFRxSk5JWG9iQXVyWVRNc18yQjU5TkdLYjlaWGljbEFocWpaZDhTMmh1SzZDbU1EN2hfWGtuTVFaSHpHcGs2SXZZSzYwYmhUTEpiaElDazVrTUdsbmdxSUlxOEdLVTZkRF90SjJmR0o1SHBERUEzc0VDYWpIU2xxRGRnUlZVZ1oyNU04REVfcmpzQzluMTZSek1NbGtla0ZwYU1sMGw3bTlMOTJwUkh3QXNkRXhrRlM2aUpUS3BiY0lEbWhZd19jWnRV?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 17 Dec 2026 07:21:38 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-17T17:45:40.155Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Asmongold",
+        "#xQc",
+        "#Twitch",
+        "#AICoding",
+        "#Streaming",
+        "#TechNews",
+        "#Gaming",
+        "#Streamers",
+        "#News",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "Feeling",
+        "Like",
+        "AsmongoldCelebrates",
+        "LeadTwitch",
+        "Asmongold",
+        "xQc",
+        "Twitch",
+        "AICoding",
+        "Streaming"
+      ],
+      "youtubeDescription": "'It's Feeling A Lot Like 2021': Asmongold Celebrates As He And xQc Lead Twitch With AI Coding Streams\nAsmongold celebrates leading Twitch alongside xQc with AI coding streams, comparing the moment to 2021.\nReported via NDTV Sports.\nFollow @qabid1 for fast daily world news.\n#Asmongold #xQc #Twitch #AICoding #Streaming #TechNews #Gaming #Streamers #News #QAB #shorts #viral",
+      "videoQueries": [
+        "Asmongold streaming AI coding",
+        "Asmongold reacting on stream",
+        "xQc Twitch stream setup",
+        "Twitch AI coding streams",
+        "Feeling Lot Like 2021 Asmongold news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Streamer Asmongold is celebrating as he and xQc dominate Twitch with AI coding streams.",
+          "layout": "full",
+          "videoQuery": "Asmongold streaming AI coding",
+          "speakerName": "Asmongold",
+          "speakerRole": "Streamer",
+          "subjects": [],
+          "visualPrompt": "Asmongold reacting live on his Twitch broadcast.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Asmongold declared on social media that it is feeling a lot like 2021 following the surge.",
+          "layout": "full",
+          "videoQuery": "Asmongold reacting on stream",
+          "speakerName": "Asmongold",
+          "speakerRole": "Streamer",
+          "subjects": [],
+          "visualPrompt": "Close up of Asmongold speaking during a broadcast.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The massive viewership puts both creators at the forefront of the platform's new programming trend.",
+          "layout": "full",
+          "videoQuery": "xQc Twitch stream setup",
+          "speakerName": "xQc",
+          "speakerRole": "Streamer",
+          "subjects": [],
+          "visualPrompt": "xQc broadcasting live on Twitch.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c62401a88e",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Justin Trudeau Reveals LOVE STORY With Katy Perry: Never-Before-Told Details!",
+      "hookHeadline": "JUSTIN TRUDEAU REVEALS ROMANCE DETAILS WITH KATY PERRY ON PO",
+      "viralTitle": "Justin Trudeau drops bombshell details on Katy Perry romance! #shorts",
+      "summary": "Former Canadian Prime Minister Justin Trudeau revealed never-before-told details of his romance with Katy Perry on the 'A Mug of Life' podcast.",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=yOXZ92NGMAc",
+      "videoRefUrl": "https://www.youtube.com/watch?v=yOXZ92NGMAc",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T14:00:22+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T17:46:29.725Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/yOXZ92NGMAc/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Justin Trudeau",
+          "canonicalTitle": "Justin Trudeau",
+          "role": "Prime Minister of Canada from 2015 to 2025",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Prime_Minister_Trudeau%27s_message_on_Christmas_2023_%280m29s%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "LOVE STORY",
+          "canonicalTitle": "Love Story (1970 film)",
+          "role": "1970 film directed by Arthur Hiller",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b7/Love_Story_%281970_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Katy Perry",
+          "canonicalTitle": "Katy Perry",
+          "role": "American singer (born 1984)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Katy_Perry_2026_Tribeca_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#JustinTrudeau",
+        "#KatyPerry",
+        "#AMugOfLife",
+        "#CelebrityNews",
+        "#Podcast",
+        "#News",
+        "#QAB",
+        "#Politics",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Justin Trudeau",
+        "LOVE STORY",
+        "Katy Perry",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "JustinTrudeau",
+        "LOVESTORY",
+        "KatyPerry",
+        "Reveals",
+        "AMugOfLife",
+        "CelebrityNews"
+      ],
+      "youtubeDescription": "Justin Trudeau Reveals LOVE STORY With Katy Perry: Never-Before-Told Details!\nFormer Canadian Prime Minister Justin Trudeau revealed never-before-told details of his romance with Katy Perry on the 'A Mug of Life' podcast.\nReported via Entertainment Tonight.\nFollow @qabid1 for fast daily world news.\n#JustinTrudeau #KatyPerry #AMugOfLife #CelebrityNews #Podcast #News #QAB #Politics #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Justin Trudeau podcast interview",
+        "Justin Trudeau A Mug of Life podcast",
+        "Katy Perry romance details",
+        "Justin Trudeau Katy Perry setup",
+        "Justin Trudeau interview speech news",
+        "Justin Trudeau Reveals LOVE STORY news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Former Canadian Prime Minister Justin Trudeau has revealed never-before-told details of his relationship with Katy Perry.",
+          "layout": "full",
+          "videoQuery": "Justin Trudeau podcast interview",
+          "speakerName": "Justin Trudeau",
+          "speakerRole": "Former Prime Minister of Canada",
+          "subjects": [
+            {
+              "name": "Justin Trudeau",
+              "role": "Prime Minister of Canada from 2015 to 2025",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Prime_Minister_Trudeau%27s_message_on_Christmas_2023_%280m29s%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Katy Perry",
+              "role": "American singer (born 1984)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Katy_Perry_2026_Tribeca_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Former Canadian Prime Minister Justin Trudeau speaking on a podcast.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Speaking on the A Mug of Life podcast, Trudeau shared their romance started after a mutual friend set them up.",
+          "layout": "full",
+          "videoQuery": "Justin Trudeau A Mug of Life podcast",
+          "speakerName": "Justin Trudeau",
+          "speakerRole": "Former Prime Minister of Canada",
+          "subjects": [
+            {
+              "name": "Justin Trudeau",
+              "role": "Prime Minister of Canada from 2015 to 2025",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Prime_Minister_Trudeau%27s_message_on_Christmas_2023_%280m29s%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Justin Trudeau speaking during a podcast recording session.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "The pair texted for ten days before meeting in person, where he says everything immediately clicked between them.",
+          "layout": "full",
+          "videoQuery": "Katy Perry romance details",
+          "speakerName": "Justin Trudeau",
+          "speakerRole": "Former Prime Minister of Canada",
+          "subjects": [
+            {
+              "name": "Justin Trudeau",
+              "role": "Prime Minister of Canada from 2015 to 2025",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Prime_Minister_Trudeau%27s_message_on_Christmas_2023_%280m29s%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Katy Perry",
+              "role": "American singer (born 1984)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Katy_Perry_2026_Tribeca_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Justin Trudeau discussing his relationship details on camera.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_54a3b7eacd",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Tyrese brought out the Double R 🏎️🔥 Tank VERZUZ Tyrese",
+      "hookHeadline": "TYRESE BROUGHT OUT THE DOUBLE R",
+      "viralTitle": "Tyrese Rolls Out The Double R #shorts",
+      "summary": "Tyrese made a major statement by bringing out the Double R.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=nxzBxelhfDA",
+      "videoRefUrl": "https://www.youtube.com/watch?v=nxzBxelhfDA",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T17:30:00+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-17T17:47:25.271Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/nxzBxelhfDA/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#Tyrese",
+        "#DoubleR",
+        "#Complex",
+        "#Verzuz",
+        "#RAndB",
+        "#MusicNews",
+        "#Viral",
+        "#Trending",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "Tyrese",
+        "Double",
+        "Tank",
+        "fyp",
+        "DoubleR",
+        "Complex",
+        "Verzuz",
+        "RAndB"
+      ],
+      "youtubeDescription": "Tyrese brought out the Double R 🏎️🔥 Tank VERZUZ Tyrese\nTyrese made a major statement by bringing out the Double R.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Tyrese #DoubleR #Complex #Verzuz #RAndB #MusicNews #Viral #Trending #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Tyrese Double R Complex interview",
+        "Tyrese Tank Verzuz appearance",
+        "Tyrese car collection interview",
+        "Tyrese brought out the Double news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Tyrese pulled up and officially brought out the Double R in epic fashion.",
+          "layout": "full",
+          "videoQuery": "Tyrese Double R Complex interview",
+          "speakerName": "Complex",
+          "speakerRole": "Culture Desk",
+          "subjects": [],
+          "visualPrompt": "Fast-paced kinetic typography with bold modern fonts over a stylized car background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The massive moment arrived amid heavy talk linking him to a potential Tank Verzuz matchup.",
+          "layout": "full",
+          "videoQuery": "Tyrese Tank Verzuz appearance",
+          "speakerName": "Complex",
+          "speakerRole": "Culture Desk",
+          "subjects": [],
+          "visualPrompt": "Split-screen graphic showing music artist archival footage and bold headline text.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_048b99c84a",
       "category": "sports",
@@ -368,119 +828,6 @@
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Detailed step-by-step graphic outlining digital safety and protection measures.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4c93f7e310",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.",
-      "hookHeadline": "TOM HOLLAND SHARES HIS BIGGEST SPOILER REGRET",
-      "viralTitle": "Tom Holland Reveals His Biggest MCU Spoiler Regret #shorts",
-      "summary": "Tom Holland revealed the one specific spoiler moment from his career that he wishes he could completely erase.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=rjb4ovDbuRQ",
-      "videoRefUrl": "https://www.youtube.com/watch?v=rjb4ovDbuRQ",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-16T19:00:15+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T11:02:37.634Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/rjb4ovDbuRQ/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Tom Holland",
-          "canonicalTitle": "Tom Holland",
-          "role": "British actor (born 1996)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#tomholland",
-        "#spiderman",
-        "#marvel",
-        "#mcu",
-        "#complex",
-        "#movie",
-        "#news",
-        "#hollywood",
-        "#viral",
-        "#shorts",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Tom Holland",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TomHolland",
-        "Holland",
-        "fyp",
-        "news",
-        "tomholland",
-        "spiderman",
-        "marvel"
-      ],
-      "youtubeDescription": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.\nTom Holland revealed the one specific spoiler moment from his career that he wishes he could completely erase.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#tomholland #spiderman #marvel #mcu #complex #movie #news #hollywood #viral #shorts #trending #hiphopnews",
-      "videoQueries": [
-        "Tom Holland interview Complex",
-        "Tom Holland talking about spoilers",
-        "Tom Holland movie interview",
-        "Tom Holland interview speech news",
-        "forgive you Tom Tom Holland news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "British actor Tom Holland just revealed the one massive spoiler moment he actually wishes he could erase.",
-          "layout": "full",
-          "videoQuery": "Tom Holland interview Complex",
-          "speakerName": "Tom Holland",
-          "speakerRole": "British actor (born 1996)",
-          "subjects": [
-            {
-              "name": "Tom Holland",
-              "role": "British actor (born 1996)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fast-paced kinetic typography showing Tom Holland name and headline.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The Marvel star opened up about his notorious history of leaking secrets during a recent sit-down with Complex.",
-          "layout": "full",
-          "videoQuery": "Tom Holland talking about spoilers",
-          "speakerName": "Tom Holland",
-          "speakerRole": "British actor (born 1996)",
-          "subjects": [
-            {
-              "name": "Tom Holland",
-              "role": "British actor (born 1996)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/3840px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "B-roll footage of Tom Holland in an interview setting.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1254,147 +1601,21 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e837ef1ce8",
-      "category": "world",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "A federal agent who shot Alex Pretti during the Trump administration’s aggressive immigration crackdown in Minneapolis was charged with second-degree murder on Tuesday. A New York Times video analysis from January revealed the flawed and lethal actions by the agents who shot and killed Pretti. It also broke down how the footage contradicted claims made by Trump administration officials. Watch here:",
-      "hookHeadline": "FEDERAL AGENT CHARGED WITH MURDER",
-      "viralTitle": "Agent Charged With Murder After Minneapolis Shooting #shorts",
-      "summary": "A federal agent involved in the shooting of Alex Pretti in Minneapolis was charged with second-degree murder following a New York Times video analysis that contradicted official claims.",
-      "sourceName": "Facebook",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUGtBTF8wMDlneFNUTDdtSC1EVWZHb1BfMVdEeEMtX092X05VM3lWem1zZHZfeXZ6MzNiY3hvY1VUOVFBMzNEaDZFVXAtYzUtZ1A5QlpwRXdPRVVpR1JUSE5RblJHYW1DbnhWaVRLQWZ1U0Q0Q1MtOWdWQjA3S2JCNENJNEticnlkcW5fVExKVUxDSkd6cGc5bldnM1B5TXZqaWR3NlB0c3FGQzlBRUFyd25xY1VnNkdEOTJuYzNlMm1LMUxXUjRPMl9Ecnl1R050cm1r?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 16 Dec 2026 03:19:55 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Pretti",
-      "createdAt": "2026-12-16T03:29:30.220Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alex_Pretti_shooting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Alex Pretti",
-          "canonicalTitle": "Killing of Alex Pretti",
-          "role": "2026 shooting by US Border Patrol agents",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alex_Pretti_shooting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Minneapolis",
-        "#AlexPretti",
-        "#ImmigrationCrackdown",
-        "#SecondDegreeMurder",
-        "#NYTAnalysis",
-        "#FederalAgent",
-        "#USNews",
-        "#Justice",
-        "#BorderPatrol",
-        "#TrumpAdmin",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Alex Pretti",
-        "Trump",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "AlexPretti",
-        "Minneapolis",
-        "Tuesday",
-        "ImmigrationCrackdown",
-        "SecondDegreeMurder",
-        "NYTAnalysis"
-      ],
-      "youtubeDescription": "A federal agent who shot Alex Pretti during the Trump administration’s aggressive immigration crackdown in Minneapolis was charged with second-degree murder on Tuesday. A New York Times video analysis from January revealed the flawed and lethal actions by the agents who shot and killed Pretti. It also broke down how the footage contradicted claims made by Trump administration officials. Watch here:\nA federal agent involved in the shooting of Alex Pretti in Minneapolis was charged with second-degree murder following a New York Times video analysis that contradicted official claims.\nReported via Facebook.\nFollow @qabid1 for fast daily world news.\n#Minneapolis #AlexPretti #ImmigrationCrackdown #SecondDegreeMurder #NYTAnalysis #FederalAgent #USNews #Justice #BorderPatrol #TrumpAdmin #shorts #viral",
-      "videoQueries": [
-        "Federal agent charged Alex Pretti murder",
-        "NYT video analysis Alex Pretti shooting",
-        "Trump administration claims contrasted with video evidence",
-        "Alex Pretti Minneapolis shooting news",
-        "Federal agent charged second-degree murder",
-        "Minneapolis immigration crackdown violence"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "A federal agent who shot Alex Pretti was charged with second-degree murder on Tuesday.",
-          "layout": "full",
-          "videoQuery": "Federal agent charged Alex Pretti murder",
-          "speakerName": "Alex Pretti",
-          "speakerRole": "Victim",
-          "subjects": [
-            {
-              "name": "Alex Pretti",
-              "role": "2026 shooting by US Border Patrol agents",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alex_Pretti_shooting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Breaking news graphic with red 'CHARGED' stamp over silhouette of federal agent and headline text.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The New York Times video analysis revealed flawed and lethal actions by the shooting agents.",
-          "layout": "full",
-          "videoQuery": "NYT video analysis Alex Pretti shooting",
-          "speakerName": "New York Times",
-          "speakerRole": "Investigative Source",
-          "subjects": [
-            {
-              "name": "Alex Pretti",
-              "role": "2026 shooting by US Border Patrol agents",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alex_Pretti_shooting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing NYT logo on left and blurred bodycam footage highlights on right.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The footage directly contradicted claims previously made by Trump administration officials about the incident.",
-          "layout": "full",
-          "videoQuery": "Trump administration claims contrasted with video evidence",
-          "speakerName": "Donald Trump",
-          "speakerRole": "President (2017-2021; sin)",
-          "subjects": [
-            {
-              "name": "Alex Pretti",
-              "role": "2026 shooting by US Border Patrol agents",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Alex_Pretti_shooting.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Side-by-side comparison of official statement text vs. video evidence timeline graphic.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_4c93f7e310",
+      "headline": "We forgive you, Tom. 😭 Tom Holland shares the one spoiler moment he wishes he could erase.",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/n2lWC6WgUc0",
+      "usedSourceVideoIds": [
+        "dm:xbcoqd2"
+      ],
+      "finishedAt": "2026-12-17T17:44:40.221Z"
+    },
     {
       "id": "wn_9f482c49b9",
       "headline": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",

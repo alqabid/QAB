@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mxruc1ce_1b15",
+    "createdAt": "2026-12-17T17:36:04.046Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/49c913f7-96c6-4cef-894f-ed1b27201a3a/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-10T22:47:49Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "tota",
+      "viewCount": 232,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/49c913f7-96c6-4cef-894f-ed1b27201a3a/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "When Tota tried this on stream... 🤯 #shorts",
+      "hookHeadline": "TOTA TRIES STREET FOOD ON STREAM",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "CAUGHT ON CAMERA",
+      "thumbPill": "RAW STREAM",
+      "thumbScenePrompt": "Cinematic dark documentary portrait of Tota holding steaming street food under dramatic neon rim lighting with deep shadowy textures.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "SMELL THIS",
+        "bottomLine": "PURE REACTION",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota standing in an atmospheric dark night street market, holding a decadent warm dessert crepe, dramatic lime rim lighting cutting through heavy shadow."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 28,
+          "endSec": 36.5,
+          "reason": "streamer hyped over how good the food smells"
+        },
+        {
+          "startSec": 43,
+          "endSec": 53,
+          "reason": "thanking the food vendor and greeting friends"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Tota tasted something unexpected while exploring on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "CAUGHT ON CAMERA"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CAUGHT ON CAMERA"
+        }
+      ],
+      "hookReason": "The sensory reaction and surprise interaction creates quick intrigue that keeps viewers watching until the sudden encounter at the end.",
+      "youtubeDescription": "Tota experiences an unforgettable food moment on stream! Credit: @TOTAAMC on TWITCH. #tota #irlstream #twitchmoments #shorts"
+    }
+  },
+  {
     "id": "prop_mxrfv9br_2b85",
     "createdAt": "2026-12-17T10:51:06.615Z",
     "status": "PENDING",

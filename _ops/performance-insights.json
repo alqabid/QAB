@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T10:45:29.056Z",
-  "totalVideos": 160,
-  "totalViews": 39983,
+  "updatedAt": "2026-12-17T17:29:08.382Z",
+  "totalVideos": 161,
+  "totalViews": 40248,
   "avgViews": 250,
   "topFormats": [
     {
@@ -15,10 +15,10 @@
     {
       "name": "clip",
       "count": 60,
-      "totalViews": 22897,
-      "avgViews": 382,
+      "totalViews": 23157,
+      "avgViews": 386,
       "avgLikes": 5,
-      "likeRatePct": 1.2
+      "likeRatePct": 1.21
     },
     {
       "name": "cartoon",
@@ -38,21 +38,21 @@
     },
     {
       "name": "news",
-      "count": 85,
-      "totalViews": 11717,
-      "avgViews": 138,
+      "count": 86,
+      "totalViews": 11722,
+      "avgViews": 136,
       "avgLikes": 2,
-      "likeRatePct": 1.37
+      "likeRatePct": 1.36
     }
   ],
   "topStreamers": [
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 8815,
-      "avgViews": 4408,
+      "totalViews": 8879,
+      "avgViews": 4440,
       "avgLikes": 53,
-      "likeRatePct": 1.2
+      "likeRatePct": 1.19
     },
     {
       "name": "Lee Majors",
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 7866,
+      "views": 7911,
       "likes": 98,
       "comments": 1,
-      "likeRatePct": 1.25,
+      "likeRatePct": 1.24,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4408 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (7866 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4440 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (7911 views)."
 }
