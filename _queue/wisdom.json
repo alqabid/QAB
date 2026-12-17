@@ -1,6 +1,188 @@
 {
-  "updatedAt": "2026-12-16T23:59:57.196Z",
+  "updatedAt": "2026-12-17T01:46:52.544Z",
   "items": [
+    {
+      "id": "wis_pin_8674355782_fd06",
+      "platform": "pinterest",
+      "title": "Lebensberatung",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.pinterest.com/pin/867435578262049734/",
+      "directVideoUrl": "https://v1.pinimg.com/videos/iht/hls/47/67/f2/4767f2829ee4ed4219fe480e5fec4050.m3u8",
+      "hlsVideoUrl": "https://v1.pinimg.com/videos/iht/hls/47/67/f2/4767f2829ee4ed4219fe480e5fec4050.m3u8",
+      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:52.182Z",
+      "vibe": "all",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_pin_1142084786_fd06",
+      "platform": "pinterest",
+      "title": "The weekendnd videos aesthetic",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.pinterest.com/pin/1142084786799251085/",
+      "directVideoUrl": "https://v1.pinimg.com/videos/iht/expMp4/75/62/2e/75622e2170f9ed15dd25d9fc2bcc7a75_540w.mp4",
+      "hlsVideoUrl": "https://v1.pinimg.com/videos/iht/hls/75/62/2e/75622e2170f9ed15dd25d9fc2bcc7a75.m3u8",
+      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:52.182Z",
+      "vibe": "all",
+      "wisdomScore": 45
+    },
+    {
+      "id": "wis_yt_qrnthguhiq_fccp",
+      "platform": "youtube",
+      "title": "These Words Have The Power To Change A Million Lives",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=QRNtH_GUHiQ",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/QRNtH_GUHiQ/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.337Z",
+      "vibe": "all",
+      "wisdomScore": 52
+    },
+    {
+      "id": "wis_yt_9igsh9iwma_fccp",
+      "platform": "youtube",
+      "title": "The Apollo Story",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=9igSh9IwMAc",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/9igSh9IwMAc/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.337Z",
+      "vibe": "all",
+      "wisdomScore": 52
+    },
+    {
+      "id": "wis_yt_mmcnymlrud_fcco",
+      "platform": "youtube",
+      "title": "Steve Harvey’s POWERFUL Advice: Believe in Your Journey",
+      "speaker": "Speaker",
+      "sourceUrl": "https://www.youtube.com/watch?v=MMCNYmLRUdE",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/MMCNYmLRUdE/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.337Z",
+      "vibe": "all",
+      "wisdomScore": 52
+    },
+    {
+      "id": "wis_dm_x2p8qb9_fc74",
+      "platform": "dailymotion",
+      "title": "Kobe Bryant Why I do I work so hard Sprite commercial",
+      "speaker": "JollitownPlays",
+      "sourceUrl": "https://www.dailymotion.com/video/x2p8qb9",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/9l3Wr1gshiFZ5JcXy/x480",
+      "durationSec": 29,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Fits Short (29s)",
+        "detail": "29s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.136Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x8kph6w_fc74",
+      "platform": "dailymotion",
+      "title": "How Kobe Bryant Inspired Me to Work Harder",
+      "speaker": "Goalcast",
+      "sourceUrl": "https://www.dailymotion.com/video/x8kph6w",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/UvzT81epTwZz5Pvvb/x480",
+      "durationSec": 154,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 3m Long",
+        "detail": "154s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.136Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x5voqst_fc74",
+      "platform": "dailymotion",
+      "title": "Kobe bryant interview and teammates",
+      "speaker": "ESNEWS",
+      "sourceUrl": "https://www.dailymotion.com/video/x5voqst",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/LCL2j1gwc38PkzRQs/x480",
+      "durationSec": 105,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "105s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.136Z",
+      "vibe": "all",
+      "wisdomScore": 78
+    },
+    {
+      "id": "wis_dm_x5vn0dz_fc74",
+      "platform": "dailymotion",
+      "title": "Kobe Bryant Interview",
+      "speaker": "ESNEWS",
+      "sourceUrl": "https://www.dailymotion.com/video/x5vn0dz",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/LC1It1gx63PZrpm_5/x480",
+      "durationSec": 136,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 3m Long",
+        "detail": "136s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-17T01:46:51.136Z",
+      "vibe": "all",
+      "wisdomScore": 78
+    },
     {
       "id": "wis_yt_mal03faqzq_vr0q",
       "platform": "youtube",
@@ -659,201 +841,6 @@
       "createdAt": "2026-12-15T18:34:56.673Z",
       "vibe": "all",
       "wisdomScore": 78
-    },
-    {
-      "id": "wis_dm_x9j5l4a_k1sx",
-      "platform": "dailymotion",
-      "title": "Honest advice moms would give their past selves",
-      "speaker": "SWNS",
-      "sourceUrl": "https://www.dailymotion.com/video/x9j5l4a",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/YMh4g1e7XnAM3Kr4f/x480",
-      "durationSec": 87,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "87s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:34:56.673Z",
-      "vibe": "all",
-      "wisdomScore": 78
-    },
-    {
-      "id": "wis_dm_x90te7k_k1sx",
-      "platform": "dailymotion",
-      "title": "7 Small Habits That Will Change Your Life Forever",
-      "speaker": "Life Lessons",
-      "sourceUrl": "https://www.dailymotion.com/video/x90te7k",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/WXB4m1gy4rBtZ2fkP/x480",
-      "durationSec": 49,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Fits Short (49s)",
-        "detail": "49s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T18:34:56.673Z",
-      "vibe": "all",
-      "wisdomScore": 85
-    },
-    {
-      "id": "wis_yt_5xbaddvcik_bipt",
-      "platform": "youtube",
-      "title": "The Most Eye Opening 60 Minutes Of Your Life",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=5xbADDvciko",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/5xbADDvciko/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.689Z",
-      "vibe": "all",
-      "wisdomScore": 52,
-      "queuedAt": "2026-12-15T22:27:17.881Z",
-      "youtubeUrl": "https://www.youtube.com/shorts/MbWLGxJ3RFM",
-      "renderedTitle": "Why Humility Matters More Than Keeping It",
-      "publishedAt": "2026-12-15T22:32:06.086Z"
-    },
-    {
-      "id": "wis_yt_u8oysa4uzm_bipt",
-      "platform": "youtube",
-      "title": "10 Minutes for the next 10 Years - Matthew McConaughey Motivational Speech",
-      "speaker": "Matthew McConaughey",
-      "sourceUrl": "https://www.youtube.com/watch?v=u8OySa4uZmU",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/u8OySa4uZmU/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.689Z",
-      "vibe": "all",
-      "wisdomScore": 58,
-      "youtubeUrl": "https://www.youtube.com/shorts/Qa8NHhHjkxA",
-      "renderedTitle": "Matthew McConaughey: Stop Falling Back, Start Falling Forward",
-      "publishedAt": "2026-12-15T18:34:10.792Z"
-    },
-    {
-      "id": "wis_yt_tbnzavrz9x_bipt",
-      "platform": "youtube",
-      "title": "WATCH THIS EVERYDAY AND CHANGE YOUR LIFE - Denzel Washington Motivational Speech",
-      "speaker": "Denzel Washington",
-      "sourceUrl": "https://www.youtube.com/watch?v=tbnzAVRZ9Xc",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/tbnzAVRZ9Xc/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.689Z",
-      "vibe": "all",
-      "wisdomScore": 72,
-      "youtubeUrl": "https://www.youtube.com/shorts/j1tVN3SGtUk",
-      "renderedTitle": "Denzel Washington: Fall Forward, Never Back",
-      "publishedAt": "2026-12-15T18:33:55.907Z"
-    },
-    {
-      "id": "wis_dm_x8ztv6k_bin7",
-      "platform": "dailymotion",
-      "title": "Denzel Washington Series Part 02",
-      "speaker": "dailyquotesdoze",
-      "sourceUrl": "https://www.dailymotion.com/video/x8ztv6k",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/WQsOS1fkDW2xXPXf8/x480",
-      "durationSec": 72,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "72s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.595Z",
-      "vibe": "all",
-      "wisdomScore": 71,
-      "youtubeUrl": "https://www.youtube.com/shorts/L4tkn0Gbl9I",
-      "renderedTitle": "Stop Chasing: The Kindest Thing You Can Do For Yourself",
-      "publishedAt": "2026-12-15T18:41:49.108Z"
-    },
-    {
-      "id": "wis_dm_x9uk3hu_bin7",
-      "platform": "dailymotion",
-      "title": "WATCH THIS EVERYDAY AND CHANGE YOUR LIFE - Denzel Washington Motivational Speech",
-      "speaker": "Motivational Hub",
-      "sourceUrl": "https://www.dailymotion.com/video/x9uk3hu",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/ZVl2o1fAUWmvpmAGO/x480",
-      "durationSec": 589,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.595Z",
-      "vibe": "all",
-      "wisdomScore": 72,
-      "youtubeUrl": "https://www.youtube.com/shorts/iKLhC1_zuI4",
-      "renderedTitle": "Denzel Washington: Why You Must Fall Forward Instead of Back",
-      "publishedAt": "2026-12-15T18:34:34.005Z"
-    },
-    {
-      "id": "wis_dm_x8m88q6_bin7",
-      "platform": "dailymotion",
-      "title": "CHANGE YOUR LIFE - Denzel Washington Motivational Speech",
-      "speaker": "Motivational Power",
-      "sourceUrl": "https://www.dailymotion.com/video/x8m88q6",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/V3jGk1g3WaJIQE-iq/x480",
-      "durationSec": 589,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "10m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:28:18.595Z",
-      "vibe": "all",
-      "wisdomScore": 72
-    },
-    {
-      "id": "wis_pin_7534382126_g40v",
-      "platform": "pinterest",
-      "title": "| Rap musik, Best rapper alive, Life advice quotes inspiration",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/753438212697804310/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/expMp4/f8/45/80/f8458084149d62c3e932ab53ddad3b78_720w.mp4",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original size in black & white with captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "PUBLISHED",
-      "createdAt": "2026-12-15T18:03:53.311Z",
-      "vibe": "all"
     }
   ],
   "publishedUrls": [
