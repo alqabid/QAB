@@ -1,5 +1,147 @@
 [
   {
+    "id": "prop_mxsu6l9y_16e2",
+    "createdAt": "2026-12-18T10:19:36.119Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f6cbb632-d280-4692-a984-a089362d4921/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
+      "videoId": "2940111158",
+      "vodOffset": 5741,
+      "createdAt": "2026-11-25T07:07:34Z",
+      "gameId": "509672",
+      "titleKey": "tota::w-vini",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "W Vini",
+      "viewCount": 6827,
+      "durationSec": 28.1,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f6cbb632-d280-4692-a984-a089362d4921/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:MildNimbleChickenDoubleRainbow-z8GlFkcMuUyaWWmc",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/MildNimbleChickenDoubleRainbow-z8GlFkcMuUyaWWmc",
+        "videoId": "2940111158",
+        "vodOffset": 1328,
+        "createdAt": "2026-11-25T05:54:46Z",
+        "gameId": "509672",
+        "titleKey": "tota::kkkkkkkkkkkkk",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "kkkkkkkkkkkkk",
+        "viewCount": 4758,
+        "durationSec": 24.8,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c995b82b-9cc4-4c38-b91d-1c209f5cf592/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "When A Random Fan Drops Streamer Gossip On Tota #shorts",
+      "hookHeadline": "RANDOM FAN DROPS STREAMER GOSSIP",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "HE DROPPED GOSSIP",
+      "thumbPill": "W VINI",
+      "thumbScenePrompt": "Moody dark documentary city street scene with dramatic rim lighting, featuring a streamer holding an IRL streaming rig in shock.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "TOTA",
+        "mainTitle": "HE BROKE",
+        "bottomLine": "ZERO WARNING",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota standing under dark cinematic night city lights wearing a streetwear hoodie, looking surprised with eyes wide open while holding an IRL camera rig."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 2.5,
+          "endSec": 19.8,
+          "reason": "recognizing streamer and revealing breakup gossip"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 4.5,
+          "endSec": 18.5,
+          "reason": "chaotic reaction shouting god damn"
+        }
+      ],
+      "introVoText": "A random fan dropped unexpected gossip on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "HE DROPPED GOSSIP"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HE DROPPED GOSSIP"
+        }
+      ],
+      "hookReason": "Viewers stay hooked to see the stranger reveal unexpected breakup gossip live in public.",
+      "youtubeDescription": "A random fan recognizes Tota on Twitch and instantly reveals unexpected news about Vini XT. Credit to @TOTAAMC on TWITCH. #tota #twitch #irl #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_mxsf9m5k_4cf4",
     "createdAt": "2026-12-18T03:22:02.984Z",
     "status": "PENDING",

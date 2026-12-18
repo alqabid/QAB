@@ -1,6 +1,579 @@
 {
-  "updatedAt": "2026-12-18T03:31:01.363Z",
+  "updatedAt": "2026-12-18T10:32:51.570Z",
   "stories": [
+    {
+      "id": "wn_19b4832500",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "‘Avengers: Doomsday’ shocking ending: Who dies and who heads to ‘Secret Wars’?",
+      "hookHeadline": "AVENGERS: DOOMSDAY ENDING REVEALED",
+      "viralTitle": "Who Dies in Avengers: Doomsday? #shorts",
+      "summary": "The Express Tribune reports on the shocking ending of 'Avengers: Doomsday' and which characters head to 'Secret Wars'.",
+      "sourceName": "The Express Tribune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeEw4TlMyNVVNbFVZNmRWM045UDRXdkpuUnp6WEJDSDV2NGJDdXBRSGN5cnR0MlFaVzRVb0xLWWhxQk4wOG5hTkp6S2htQ2h0WDZfTHpndlZxQkZ3Z3dzeHdKTjhYMF93TmFzWGUzbjJicVM0dkgyOHBfdVJkZW1GZzRFaFAybFVDSEtDMGpxTmJfUmpkQlpPSjQyR0lWbVZjNXBTaUFUOVduVnRQ0gG0AUFVX3lxTFBUNVR6VTY3dEpjWnJjMW1rSVpxNmdya2h2ODNSaGdDVFptYlh3ek1sYzdUTlptb0tJQ2p0Mk54TmJKNXZuMEFwNVlKVzZSMWJZckotMFFOMXFVUE81YV9uNXFkR3dwTW5raXVGdHlGRGxqWmpEYWFKdUZQQXNJN3R5N2xDdklJaWJpYXpBNVl3V2l1aUUteTBJcWowMnFJQ0VFVnE4WEk5TlRwUnIxSWxQVGp1bg?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 10:08:04 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Secret Wars",
+      "createdAt": "2026-12-18T10:27:36.785Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Secret Wars",
+          "canonicalTitle": "Secret Wars",
+          "role": "1984–1985 Marvel Comics limited series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#AvengersDoomsday",
+        "#Marvel",
+        "#SecretWars",
+        "#MCU",
+        "#MovieNews",
+        "#ExpressTribune",
+        "#FilmFacts",
+        "#SuperheroMovies",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Secret Wars",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "SecretWars",
+        "Avengers",
+        "Doomsday",
+        "fyp",
+        "AvengersDoomsday",
+        "Marvel",
+        "MCU"
+      ],
+      "youtubeDescription": "‘Avengers: Doomsday’ shocking ending: Who dies and who heads to ‘Secret Wars’?\nThe Express Tribune reports on the shocking ending of 'Avengers: Doomsday' and which characters head to 'Secret Wars'.\nReported via The Express Tribune.\nFollow @qabid1 for fast daily world news.\n#AvengersDoomsday #Marvel #SecretWars #MCU #MovieNews #ExpressTribune #FilmFacts #SuperheroMovies #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Avengers Doomsday ending reveal",
+        "Express Tribune Avengers Doomsday report",
+        "Marvel fans reacting Avengers Doomsday",
+        "Marvel Secret Wars characters",
+        "Avengers Doomsday trailer analysis",
+        "Marvel Cinematic Universe news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Avengers: Doomsday ends with shocking character deaths and a direct setup for Secret Wars.",
+          "layout": "full",
+          "videoQuery": "Avengers Doomsday ending reveal",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Secret Wars",
+              "role": "1984–1985 Marvel Comics limited series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic montage of Avengers characters in dramatic poses, dark lighting, title card 'AVENGERS: DOOMSDAY' appearing with glitch effect.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The Express Tribune details exactly who survives to bridge into the upcoming Secret Wars storyline.",
+          "layout": "full",
+          "videoQuery": "Express Tribune Avengers Doomsday report",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Secret Wars",
+              "role": "1984–1985 Marvel Comics limited series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left shows 'The Express Tribune' logo on newspaper texture; Right shows blurred comic book pages highlighting character names.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans are dissecting these final moments to predict the fate of key heroes in the next phase.",
+          "layout": "full",
+          "videoQuery": "Marvel fans reacting Avengers Doomsday",
+          "speakerName": "QAB",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Secret Wars",
+              "role": "1984–1985 Marvel Comics limited series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced cuts of social media comments and fan theories scrolling rapidly over a background of the Marvel Cinematic Universe logo.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_20aef82826",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs",
+      "hookHeadline": "HOLMES IS UNSTOPPABLE",
+      "viralTitle": "Texas Tech Star Leads Power Four in Sacks! #shorts",
+      "summary": "Texas Tech's A.J. Holmes holds the sack lead among Power Four teams as they enter the playoffs.",
+      "sourceName": "Red Raiders Wire",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOZlo2U3NFcGNVZWt6ZDlrYm43ZGozMm8yVkhCMEdIQmZsSmR1bXdFel9XcVUtQy1fUHhuSUw2bk9xdlRaMTk1MXRPbVVDSXBqUzdXSjNDd1E4YlB0MTBxb3ozR2p1X3ppOUFVb09HR1RHVVlJMnR5RjBtZnJaT3hNbzVXUEI0WEc1T2dtekFzanU5QnVCYmV0eW50Xy1JcWotZy1uLTIwclNuWDJlOUZnUV9zb2MyODZIaUFfN01vazVlYkdNX3Q5cHhjUzZDMDViTUc5S0J5SXBiUHNvX1Ewbi1hNklyZTZIOU5PdnhkWkxDUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 06:35:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-18T10:27:39.432Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Texas Tech",
+          "canonicalTitle": "Texas Tech University",
+          "role": "Public university in Lubbock, Texas, US",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Power Four",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg/1280px-FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#TexasTech",
+        "#Football",
+        "#Sacks",
+        "#RedRaiders",
+        "#CollegeFootball",
+        "#Athletics",
+        "#SportsNews",
+        "#DefensiveLine",
+        "#Playoffs",
+        "#AmericanFootball",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Texas Tech",
+        "Power Four",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "TexasTech",
+        "PowerFour",
+        "Holmes",
+        "fyp",
+        "Football",
+        "Sacks"
+      ],
+      "youtubeDescription": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs\nTexas Tech's A.J. Holmes holds the sack lead among Power Four teams as they enter the playoffs.\nReported via Red Raiders Wire.\nFollow @qabid1 for fast daily world news.\n#TexasTech #Football #Sacks #RedRaiders #CollegeFootball #Athletics #SportsNews #DefensiveLine #Playoffs #AmericanFootball #shorts #viral",
+      "videoQueries": [
+        "A.J. Holmes Texas Tech sack",
+        "Texas Tech football playoff stats",
+        "Texas Tech Red Raiders defense",
+        "Texas Tech football defense highlights",
+        "Power Four sack leaders stats",
+        "Texas Tech Red Raiders playoff entry"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Texas Tech's A.J. Holmes leads the Power Four in sacks.",
+          "layout": "full",
+          "videoQuery": "A.J. Holmes Texas Tech sack",
+          "speakerName": "A.J. Holmes",
+          "speakerRole": "Defensive Player",
+          "subjects": [
+            {
+              "name": "Texas Tech",
+              "role": "Public university in Lubbock, Texas, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of A.J. Holmes in Texas Tech uniform making a sack, intense expression, stadium background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "He tops the list entering the upcoming playoff games.",
+          "layout": "full",
+          "videoQuery": "Texas Tech football playoff stats",
+          "speakerName": "A.J. Holmes",
+          "speakerRole": "Defensive Player",
+          "subjects": [
+            {
+              "name": "Power Four",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg/1280px-FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen: A.J. Holmes on left, graphic showing sack leader stats on right.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "His pressure is a key factor for Lubbock's defense.",
+          "layout": "full",
+          "videoQuery": "Texas Tech Red Raiders defense",
+          "speakerName": "Texas Tech",
+          "speakerRole": "University Team",
+          "subjects": [
+            {
+              "name": "Texas Tech",
+              "role": "Public university in Lubbock, Texas, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Texas Tech defense lining up against an offense, high energy atmosphere.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b51de840da",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Uzbekistan Takes Its Place on the Global Stage at G20 Summit",
+      "hookHeadline": "UZBEKISTAN AT THE G20",
+      "viralTitle": "Uzbekistan Steps Onto The Global Stage At G20 Summit! #shorts",
+      "summary": "Uzbekistan takes its place on the global stage by participating in the G20 Summit.",
+      "sourceName": "The Diplomatic Insight",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9GQ2JBS0VER3YzRkdQSjhWRW13ZjVwb1hwVThYNGExdVNVNHh6eTNkOTdCQjQtV3VjYWdvUUU5cGdNcW1iV1kzOVhHQ2JMNVk5VmduVXRUaWpQbGNER2swdTdmY3VfeWJLWEV0RHBONHREWHlJaVdTdGhYTlR1NE0?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 10:03:09 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T10:28:47.812Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Uzbekistan",
+        "#G20",
+        "#G20Summit",
+        "#GlobalStage",
+        "#Diplomacy",
+        "#WorldNews",
+        "#Politics",
+        "#InternationalRelations",
+        "#QAB",
+        "#News",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "UzbekistanTakes",
+        "Place",
+        "GlobalStage",
+        "Summit",
+        "Uzbekistan",
+        "G20",
+        "G20Summit",
+        "Diplomacy",
+        "WorldNews"
+      ],
+      "youtubeDescription": "Uzbekistan Takes Its Place on the Global Stage at G20 Summit\nUzbekistan takes its place on the global stage by participating in the G20 Summit.\nReported via The Diplomatic Insight.\nFollow @qabid1 for fast daily world news.\n#Uzbekistan #G20 #G20Summit #GlobalStage #Diplomacy #WorldNews #Politics #InternationalRelations #QAB #News #shorts #viral",
+      "videoQueries": [
+        "Uzbekistan G20 Summit global stage",
+        "G20 Summit international leaders meeting",
+        "Uzbekistan state summit diplomatic event",
+        "Uzbekistan Takes Its Place the news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Uzbekistan officially takes its place on the global stage at the high-profile G20 Summit.",
+          "layout": "full",
+          "videoQuery": "Uzbekistan G20 Summit global stage",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Dynamic news broadcast graphic showing Uzbekistan flag and G20 Summit location.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The major diplomatic appearance highlights the nation's growing presence in international politics and global economic talks.",
+          "layout": "full",
+          "videoQuery": "G20 Summit international leaders meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Footage of international delegates gathering at the official G20 Summit venue.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_91eb5486ad",
+      "category": "tech",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
+      "hookHeadline": "ANTHROPIC CO-FOUNDER DANIELA AMODEI BECOMES AMERICA'S RICHES",
+      "viralTitle": "Anthropic's Daniela Amodei Makes History as America's Richest Self-Made Woman #shorts",
+      "summary": "Anthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 01:00:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T10:29:37.881Z",
+      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREJsEApAEXBfJC-s5STTDgP53ao3cAir_kWEkcWZE9j5gHWtysxl6BARBjp-E",
+      "subjects": [],
+      "hashtags": [
+        "#Anthropic",
+        "#DanielaAmodei",
+        "#TechNews",
+        "#Startup",
+        "#ArtificialIntelligence",
+        "#BusinessNews",
+        "#WomenInTech",
+        "#Wealth",
+        "#America",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Anthropic",
+        "DanielaAmodei",
+        "America",
+        "fyp",
+        "TechNews",
+        "Startup",
+        "ArtificialIntelligence",
+        "BusinessNews"
+      ],
+      "youtubeDescription": "Anthropic's Daniela Amodei becomes the richest self-made woman in America\nAnthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.\nReported via CNBC.\nFollow @qabid1 for fast daily world news.\n#Anthropic #DanielaAmodei #TechNews #Startup #ArtificialIntelligence #BusinessNews #WomenInTech #Wealth #America #QAB #shorts #viral",
+      "videoQueries": [
+        "Daniela Amodei Anthropic interview",
+        "Daniela Amodei richest self-made woman",
+        "Anthropic AI tech news footage",
+        "Daniela Amodei business announcement",
+        "Anthropic Daniela Amodei becomes the news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Anthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.",
+          "layout": "full",
+          "videoQuery": "Daniela Amodei Anthropic interview",
+          "speakerName": "Daniela Amodei",
+          "speakerRole": "Anthropic Co-Founder",
+          "subjects": [],
+          "visualPrompt": "Display Daniela Amodei portrait and headline news graphic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The massive milestone marks a major financial triumph for the prominent artificial intelligence executive.",
+          "layout": "full",
+          "videoQuery": "Daniela Amodei richest self-made woman",
+          "speakerName": "Daniela Amodei",
+          "speakerRole": "Anthropic Co-Founder",
+          "subjects": [],
+          "visualPrompt": "Show graphic highlighting milestone achievement and tech wealth.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Her leadership at the AI safety and research startup propelled her straight to the top of the financial charts.",
+          "layout": "full",
+          "videoQuery": "Anthropic AI tech news footage",
+          "speakerName": "Daniela Amodei",
+          "speakerRole": "Anthropic Co-Founder",
+          "subjects": [],
+          "visualPrompt": "Display Anthropic company logo and office workspace visuals.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_10342468fc",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Huda Takes a Second to Break Down Her Look",
+      "hookHeadline": "HUDA TAKES A SECOND TO BREAK DOWN HER LOOK",
+      "viralTitle": "Huda Breaks Down Her Iconic Look With Complex #shorts",
+      "summary": "Beauty mogul Huda takes a moment with Complex to break down her signature look step-by-step.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=dACsxu7j-Y0",
+      "videoRefUrl": "https://www.youtube.com/watch?v=dACsxu7j-Y0",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-17T16:32:37+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T10:30:31.819Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/dACsxu7j-Y0/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#Huda",
+        "#Complex",
+        "#Beauty",
+        "#Makeup",
+        "#Makeuptransformation",
+        "#Grwm",
+        "#Beautyroutine",
+        "#Viral",
+        "#Trending",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "HudaTakes",
+        "Second",
+        "BreakDown",
+        "Look",
+        "Huda",
+        "Complex",
+        "Beauty",
+        "Makeup"
+      ],
+      "youtubeDescription": "Huda Takes a Second to Break Down Her Look\nBeauty mogul Huda takes a moment with Complex to break down her signature look step-by-step.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Huda #Complex #Beauty #Makeup #Makeuptransformation #Grwm #Beautyroutine #Viral #Trending #Shorts #shorts #viral",
+      "videoQueries": [
+        "Huda Complex interview look breakdown",
+        "Huda makeup routine Complex video",
+        "Huda beauty look breakdown interview",
+        "Huda Takes Second Break Down news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Beauty icon Huda sat down with Complex to break down every detail of her signature look.",
+          "layout": "full",
+          "videoQuery": "Huda Complex interview look breakdown",
+          "speakerName": "Huda",
+          "speakerRole": "Beauty Mogul",
+          "subjects": [],
+          "visualPrompt": "Huda sitting down in the Complex studio ready to talk beauty.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The creator walked fans through her exact routine in a quick feature for the YouTube channel.",
+          "layout": "full",
+          "videoQuery": "Huda makeup routine Complex video",
+          "speakerName": "Huda",
+          "speakerRole": "Beauty Mogul",
+          "subjects": [],
+          "visualPrompt": "Close up of Huda explaining her glam process.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "You can catch the full breakdown right now over on the official Complex YouTube channel.",
+          "layout": "full",
+          "videoQuery": "Huda beauty look breakdown interview",
+          "speakerName": "Huda",
+          "speakerRole": "Beauty Mogul",
+          "subjects": [],
+          "visualPrompt": "Complex YouTube channel banner and video thumbnail.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_955f02344f",
       "category": "world",
@@ -224,112 +797,6 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4e98e1068c",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'It's Feeling A Lot Like 2021': Asmongold Celebrates As He And xQc Lead Twitch With AI Coding Streams",
-      "hookHeadline": "ASMONGOLD CELEBRATES TWITCH AI CODING DOMINANCE",
-      "viralTitle": "Asmongold & xQc Crush Twitch With AI Coding! #shorts",
-      "summary": "Asmongold celebrates leading Twitch alongside xQc with AI coding streams, comparing the moment to 2021.",
-      "sourceName": "NDTV Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUDJ6RW5uR3BZcjFLNFA3MEZ5a1RVVFRxSk5JWG9iQXVyWVRNc18yQjU5TkdLYjlaWGljbEFocWpaZDhTMmh1SzZDbU1EN2hfWGtuTVFaSHpHcGs2SXZZSzYwYmhUTEpiaElDazVrTUdsbmdxSUlxOEdLVTZkRF90SjJmR0o1SHBERUEzc0VDYWpIU2xxRGRnUlZVZ1oyNU04REVfcmpzQzluMTZSek1NbGtla0ZwYU1sMGw3bTlMOTJwUkh3QXNkRXhrRlM2aUpUS3BiY0lEbWhZd19jWnRV?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 07:21:38 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-17T17:45:40.155Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Asmongold",
-        "#xQc",
-        "#Twitch",
-        "#AICoding",
-        "#Streaming",
-        "#TechNews",
-        "#Gaming",
-        "#Streamers",
-        "#News",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "Feeling",
-        "Like",
-        "AsmongoldCelebrates",
-        "LeadTwitch",
-        "Asmongold",
-        "xQc",
-        "Twitch",
-        "AICoding",
-        "Streaming"
-      ],
-      "youtubeDescription": "'It's Feeling A Lot Like 2021': Asmongold Celebrates As He And xQc Lead Twitch With AI Coding Streams\nAsmongold celebrates leading Twitch alongside xQc with AI coding streams, comparing the moment to 2021.\nReported via NDTV Sports.\nFollow @qabid1 for fast daily world news.\n#Asmongold #xQc #Twitch #AICoding #Streaming #TechNews #Gaming #Streamers #News #QAB #shorts #viral",
-      "videoQueries": [
-        "Asmongold streaming AI coding",
-        "Asmongold reacting on stream",
-        "xQc Twitch stream setup",
-        "Twitch AI coding streams",
-        "Feeling Lot Like 2021 Asmongold news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Streamer Asmongold is celebrating as he and xQc dominate Twitch with AI coding streams.",
-          "layout": "full",
-          "videoQuery": "Asmongold streaming AI coding",
-          "speakerName": "Asmongold",
-          "speakerRole": "Streamer",
-          "subjects": [],
-          "visualPrompt": "Asmongold reacting live on his Twitch broadcast.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Asmongold declared on social media that it is feeling a lot like 2021 following the surge.",
-          "layout": "full",
-          "videoQuery": "Asmongold reacting on stream",
-          "speakerName": "Asmongold",
-          "speakerRole": "Streamer",
-          "subjects": [],
-          "visualPrompt": "Close up of Asmongold speaking during a broadcast.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "The massive viewership puts both creators at the forefront of the platform's new programming trend.",
-          "layout": "full",
-          "videoQuery": "xQc Twitch stream setup",
-          "speakerName": "xQc",
-          "speakerRole": "Streamer",
-          "subjects": [],
-          "visualPrompt": "xQc broadcasting live on Twitch.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -835,79 +1302,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_18fb00f3fa",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
-      "hookHeadline": "'AVENGERS: DOOMSDAY' IS NOT A 'SAFE MOVIE' AND WAS 'MADE",
-      "viralTitle": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans #shorts",
-      "summary": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
-      "sourceName": "Variety",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWm5HTE5YajEwbGN2emtkNGY2MUpRc2tJOUR0U3pnbld1VXBkMlVMVDhUd0wzeGJxeGt3SXZuOE0yZUdJUVZPNHh1d1ozRmtUUnpCSXQzR29sZHowWXpUSTE1bDJvenpCdnhJSHdZOWRmZGZmTXZfOHNMVHQ2R3NhcXZJb0VsejlCVG04RVR4bU16MUtGMHpnNmtSNUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 02:22:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#AvengersDoomsday",
-      "createdAt": "2026-12-17T04:05:18.193Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Avengers",
-        "#Doomsday",
-        "#SafeMovie",
-        "#Made"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "Avengers",
-        "Doomsday",
-        "SafeMovie",
-        "Made"
-      ],
-      "youtubeDescription": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans\n\nReported via Variety.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Avengers #Doomsday #SafeMovie #Made",
-      "videoQueries": [
-        "Avengers Doomsday Not Safe Movie news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Variety",
-          "subjects": [],
-          "videoQuery": "avengers doomsday safe movie news footage",
-          "visualPrompt": "News broadcast footage for 'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_06eb6e9247",
       "category": "politics",
       "region": "global",
@@ -993,97 +1387,37 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d9e8320a7f",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
-      "hookHeadline": "MICROSOFT AND AMAZON JOIN TRUMP'S AI PACT AS TECH BOSS W",
-      "viralTitle": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-att #shorts",
-      "summary": "It comes as Microsoft boss Brad Smith told the BBC that the tech industry is \"struggling with cyber-attacks\".",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 03:28:01 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T04:05:18.851Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a4c/live/64381f40-f9c1-11f1-94be-a1221f30b990.jpg",
-      "subjects": [
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Trump",
-        "#Microsoft",
-        "#Amazon",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Trump",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Microsoft",
-        "Amazon",
-        "fyp"
-      ],
-      "youtubeDescription": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Trump #Microsoft #Amazon #fyp",
-      "videoQueries": [
-        "Trump interview speech news",
-        "Microsoft and Amazon join Trump news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks.",
-          "layout": "full",
-          "speakerName": "Trump",
-          "speakerRole": "President of the United States (2017–2021; sin",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Trump news footage",
-          "visualPrompt": "News broadcast footage for Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_d9e8320a7f",
+      "headline": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/xgjY54HZFsY",
+      "usedSourceVideoIds": [
+        "dm:xc61gd6"
+      ],
+      "finishedAt": "2026-12-18T10:27:31.555Z"
+    },
+    {
+      "id": "wn_18fb00f3fa",
+      "headline": "'Avengers: Doomsday' Is Not a 'Safe Movie' and Was 'Made' for Fans",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-18T10:22:24.864Z"
+    },
+    {
+      "id": "wn_4e98e1068c",
+      "headline": "'It's Feeling A Lot Like 2021': Asmongold Celebrates As He And xQc Lead Twitch With AI Coding Streams",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-18T10:20:24.089Z"
+    },
     {
       "id": "wn_048b99c84a",
       "headline": "Fury vs Joshua Netflix Numbers Make the Case for Madison Square Garden",
