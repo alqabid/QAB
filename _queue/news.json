@@ -1,6 +1,444 @@
 {
-  "updatedAt": "2026-12-18T17:20:53.040Z",
+  "updatedAt": "2026-12-18T23:28:49.264Z",
   "stories": [
+    {
+      "id": "wn_0a56f13e83",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Brian Thompson’s son said no sentence can give my family a single second back with him",
+      "hookHeadline": "BRIAN THOMPSON’S SON: NO SENTENCE GIVES HIM BACK",
+      "viralTitle": "Brian Thompson’s Son Breaks Silence On Justice #shorts",
+      "summary": "Brian Thompson’s son stated that no sentence can restore the time lost to his family.",
+      "sourceName": "Fox News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1bWlZR1VWUHJXR3F5S0xkZDk3ZmJiN19HcU9LSXIzQXNrX2ZaRlJFR05jZzZwWVRVX1hxU3RUZ0Z2dTZPWVkxOUtnUVIySWJvTVY1NEhn?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 22:17:31 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Brian Thompson",
+      "createdAt": "2026-12-18T23:28:41.625Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brian_Thompson_Interview_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Brian Thompson",
+          "canonicalTitle": "Brian Thompson (actor)",
+          "role": "American actor (born 1959)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brian_Thompson_Interview_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BrianThompson",
+        "#EntertainmentNews",
+        "#FoxNews",
+        "#ActorTragedy",
+        "#Justice",
+        "#BreakingNews",
+        "#Shorts",
+        "#FamilyLoss",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Brian Thompson",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "BrianThompson",
+        "fyp",
+        "news",
+        "EntertainmentNews",
+        "FoxNews",
+        "ActorTragedy",
+        "Justice",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Brian Thompson’s son said no sentence can give my family a single second back with him\nBrian Thompson’s son stated that no sentence can restore the time lost to his family.\nReported via Fox News.\nFollow @qabid1 for fast daily world news.\n#BrianThompson #EntertainmentNews #FoxNews #ActorTragedy #Justice #BreakingNews #Shorts #FamilyLoss #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Brian Thompson son statement interview",
+        "Brian Thompson family grief reaction",
+        "Brian Thompson death impact family",
+        "Brian Thompson son interview",
+        "Brian Thompson family statement",
+        "Fox News Brian Thompson coverage"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Brian Thompson’s son declared no sentence can give his family a single second back with him.",
+          "layout": "full",
+          "videoQuery": "Brian Thompson son statement interview",
+          "speakerName": "Brian Thompson's Son",
+          "speakerRole": "Family Member",
+          "subjects": [
+            {
+              "name": "Brian Thompson",
+              "role": "American actor (born 1959)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brian_Thompson_Interview_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of a young man speaking emotionally, somber lighting, news interview setting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The actor’s family emphasized the permanent loss, stating no legal penalty restores their time together.",
+          "layout": "full",
+          "videoQuery": "Brian Thompson family grief reaction",
+          "speakerName": "Brian Thompson's Son",
+          "speakerRole": "Family Member",
+          "subjects": [
+            {
+              "name": "Brian Thompson",
+              "role": "American actor (born 1959)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brian_Thompson_Interview_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: archival photo of Brian Thompson on left, current news graphic on right.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This statement highlights the family's stance that justice cannot undo the personal tragedy of his death.",
+          "layout": "full",
+          "videoQuery": "Brian Thompson death impact family",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Brian Thompson",
+              "role": "American actor (born 1959)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Brian_Thompson_Interview_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News anchor in studio, serious expression, lower third graphic with headline.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e3e05ea62f",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Analysis | Trump sides with Russia and AI in a global summit",
+      "hookHeadline": "TRUMP SIDES WITH RUSSIA",
+      "viralTitle": "Trump Sides With Russia & AI at Global Summit #shorts",
+      "summary": "President Trump aligned with Russia and AI interests during a recent global summit.",
+      "sourceName": "The Washington Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY1o4a3R3eWpxZVVYdkZOUGxHTS00cWFUVXE4UUJfUVBRbl9veWViNDNnUmpPbERfeTdMZ1B2QlN4ZUVlVW9ZSlN4MkF5ZFlCWGdrSHl6R29FaU5QQ1lOb0JRQXNfbDVTTWVPSHdMSERsY2FpUURndVI3bE1GM2d6UWhlU21RMGdHbkxzeEg2UUp2eXJKcm5J?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 22:52:19 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T23:28:43.041Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Trump",
+        "#Russia",
+        "#Geopolitics",
+        "#Politics",
+        "#News",
+        "#Summit",
+        "#USA",
+        "#WorldNews",
+        "#BreakingNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Analysis",
+        "Russia",
+        "fyp",
+        "Geopolitics",
+        "Politics",
+        "News",
+        "Summit",
+        "USA"
+      ],
+      "youtubeDescription": "Analysis | Trump sides with Russia and AI in a global summit\nPresident Trump aligned with Russia and AI interests during a recent global summit.\nReported via The Washington Post.\nFollow @qabid1 for fast daily world news.\n#Trump #Russia #Geopolitics #Politics #News #Summit #USA #WorldNews #BreakingNews #QAB #shorts #viral",
+      "videoQueries": [
+        "Trump Russia summit alignment",
+        "Trump AI policy discussion",
+        "Trump tech leadership criticism",
+        "Trump Russia summit reaction",
+        "Trump AI policy global summit",
+        "Trump geopolitical stance interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Trump sided with Russia and AI at a global summit.",
+          "layout": "full",
+          "videoQuery": "Trump Russia summit alignment",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Trump standing at a podium or table during an international summit, serious expression, official backdrop",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This move aligns US policy with Russian interests on AI.",
+          "layout": "full",
+          "videoQuery": "Trump AI policy discussion",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing Trump speaking on left and map of US-Russia diplomatic connections on right",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Critics say this weakens US tech leadership globally.",
+          "layout": "full",
+          "videoQuery": "Trump tech leadership criticism",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Trump reacting to questions or press, with blurred background of newsroom or press conference",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f0d80d600f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
+      "hookHeadline": "SONY TESTS VERY DIRTY PS5 CONSOLES BECAUSE IT KNOWS YOU ",
+      "viralTitle": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There #shorts",
+      "summary": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
+      "sourceName": "Kotaku",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcGxYUU83UG9ONmg0RXdxdjRtZ1l1bjZxTGd4a0xRVHBrUzFtSDhSQmpid3dBNWNfS2xCMHM4YzB2d2pjYTRSZjBLWXVVNG5LRk9ZYUhKbTAyd0Jqd192UnBxV0JlQmNXWHEzVkZTYnRGc1JZM1BrcE0ydk5HN3NhUHIwSkpTZUtjRGRRWllodV9aWHlibDQ3VzBqczFKcTR6UnFjX1huQmFxV28?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 20:00:43 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T23:28:46.215Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Sony Tests Very",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SonyTestsVery",
+        "#SonyTests",
+        "#VeryDirty",
+        "#ConsolesBecause"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Sony Tests Very",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "SonyTestsVery",
+        "SonyTests",
+        "VeryDirty",
+        "ConsolesBecause"
+      ],
+      "youtubeDescription": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SonyTestsVery #SonyTests #VeryDirty #ConsolesBecause",
+      "videoQueries": [
+        "Sony Tests Very interview speech news",
+        "Sony Tests Very Dirty PS5 news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There.",
+          "layout": "full",
+          "speakerName": "Sony Tests Very",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Sony Tests Very",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Sony Tests Very news footage",
+          "visualPrompt": "News broadcast footage for Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_34790a9397",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "\"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about...",
+      "hookHeadline": "\"OBSESSION\" BREAKOUT STAR @INDENAVARRETTE SITS WITH COMP",
+      "viralTitle": "\"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar t #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=kDGwJVUhndM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=kDGwJVUhndM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-18T21:00:17+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T23:28:46.215Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/kDGwJVUhndM/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#Obsession",
+        "#Complex",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "Obsession",
+        "Complex",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "\"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about...\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #Obsession #Complex #fyp #news",
+      "videoQueries": [
+        "Obsession breakout star IndeNavarrette sits news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "\"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about....",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "obsession breakout star indenavarrette news footage",
+          "visualPrompt": "News broadcast footage for \"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about...",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "obsession breakout star indenavarrette news",
+          "visualPrompt": "Direct news footage showing key figures in \"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about...",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_ee36823dbb",
       "category": "world",
@@ -237,119 +675,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c313aba54a",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Burna Boy's viral video sparks mixed reactions after alleged Lagos altercation",
-      "hookHeadline": "BURNA BOY VIRAL VIDEO SPARKS LAGOS ALTERCATION FURY",
-      "viralTitle": "Burna Boy Viral Video Sparks Mixed Reactions! #shorts",
-      "summary": "A viral video showing Nigerian singer-songwriter Burna Boy in an alleged altercation in Lagos has sparked mixed reactions online.",
-      "sourceName": "Briefly News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOT043S2g1eGdBQnRBbnE0OHA2S3A1dHN4UXdHbkhhaU9yRGltQU9CaHVVdmg1eXczQTNnNEZxZFA1eS02Sm1PZE9DVlhaQW91enc3c1VVNEwwVzFqT0sybWkxRVBHYVpxcXlId3hfZGktMGJITzhoVEkwTTBxb0JNTWhfRXJ2UFFsREk5VGZCdFR3WkJGWkJaYXdyenkwR2ExenlEYUdGQnhmQXd3dU5mZTRxc2NEZTFwS1lraTlFUVh1MzhEOGh2TVhLaC1WVkJyNXc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 11:51:14 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-18T17:18:07.126Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Burna Boy",
-          "canonicalTitle": "Burna Boy",
-          "role": "Nigerian singer-songwriter (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#BurnaBoy",
-        "#Lagos",
-        "#ViralVideo",
-        "#Nigeria",
-        "#Entertainment",
-        "#MusicNews",
-        "#Trending",
-        "#Afrobeats",
-        "#News",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Burna Boy",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "BurnaBoy",
-        "Burna",
-        "Lagos",
-        "fyp",
-        "ViralVideo",
-        "Nigeria",
-        "Entertainment",
-        "MusicNews"
-      ],
-      "youtubeDescription": "Burna Boy's viral video sparks mixed reactions after alleged Lagos altercation\nA viral video showing Nigerian singer-songwriter Burna Boy in an alleged altercation in Lagos has sparked mixed reactions online.\nReported via Briefly News.\nFollow @qabid1 for fast daily world news.\n#BurnaBoy #Lagos #ViralVideo #Nigeria #Entertainment #MusicNews #Trending #Afrobeats #News #Shorts #shorts #viral",
-      "videoQueries": [
-        "Burna Boy viral video Lagos",
-        "Burna Boy Lagos altercation video",
-        "Nigerian singer Burna Boy viral clip",
-        "Burna Boy interview speech news",
-        "Burna Boy viral video sparks news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nigerian singer-songwriter Burna Boy is facing massive online debate following a viral video from Lagos.",
-          "layout": "full",
-          "videoQuery": "Burna Boy viral video Lagos",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Bold breaking news graphic showing Burna Boy name and Lagos dateline.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The footage captures an alleged altercation in the city, instantly dividing fans and critics across social media.",
-          "layout": "full",
-          "videoQuery": "Burna Boy Lagos altercation video",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast News Producer",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen displaying social media comment reactions alongside Lagos street footage.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1541,252 +1866,21 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0ec86b5727",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "U.S. planning to send hundreds of troops to Guantanamo Bay to conduct training, officials say",
-      "hookHeadline": "US TROOPS HEADING TO GUANTANAMO",
-      "viralTitle": "US Plans To Send Hundreds Of Troops To Guantanamo Bay #shorts",
-      "summary": "U.S. officials confirm plans to deploy hundreds of troops to Guantanamo Bay for training exercises.",
-      "sourceName": "CBS News",
-      "sourceUrl": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 02:30:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T11:01:00.903Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQZaN2ytYbB_GgvCXtn9Tz6NZD1V3Js_ndNGQBpl4gMCsScG7tKI2T_Yhj5qew",
-      "subjects": [
-        {
-          "name": "Guantanamo Bay",
-          "canonicalTitle": "Guantánamo Bay",
-          "role": "Bay in Guantánamo Province, Cuba",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#GuantanamoBay",
-        "#USMilitary",
-        "#BreakingNews",
-        "#Politics",
-        "#CBSNews",
-        "#Army",
-        "#Defense",
-        "#MilitaryNews",
-        "#Shorts",
-        "#WorldNews",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Guantanamo Bay",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "GuantanamoBay",
-        "Guantanamo",
-        "fyp",
-        "news",
-        "USMilitary",
-        "BreakingNews",
-        "Politics",
-        "CBSNews"
-      ],
-      "youtubeDescription": "U.S. planning to send hundreds of troops to Guantanamo Bay to conduct training, officials say\nU.S. officials confirm plans to deploy hundreds of troops to Guantanamo Bay for training exercises.\nReported via CBS News.\nFollow @qabid1 for fast daily world news.\n#GuantanamoBay #USMilitary #BreakingNews #Politics #CBSNews #Army #Defense #MilitaryNews #Shorts #WorldNews #shorts #viral",
-      "videoQueries": [
-        "US troops arriving Guantanamo Bay",
-        "Military training exercises Guantanamo Bay",
-        "Guantanamo Bay controversy history",
-        "US military preparation troops",
-        "Guantanamo Bay military base aerial view",
-        "US troops training at Guantanamo Bay"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "US officials confirm plans to send hundreds of troops to Guantanamo Bay.",
-          "layout": "full",
-          "videoQuery": "US troops arriving Guantanamo Bay",
-          "speakerName": "Reporter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Guantanamo Bay",
-              "role": "Bay in Guantánamo Province, Cuba",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Aerial drone shot of Guantanamo Bay base with American flags, fast zoom in.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The mission involves conducting specific military training operations within the facility.",
-          "layout": "full",
-          "videoQuery": "Military training exercises Guantanamo Bay",
-          "speakerName": "Reporter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Guantanamo Bay",
-              "role": "Bay in Guantánamo Province, Cuba",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left shows soldier in uniform, right shows training field at base.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This deployment marks a significant shift in activity at the controversial US site.",
-          "layout": "full",
-          "videoQuery": "Guantanamo Bay controversy history",
-          "speakerName": "Reporter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Guantanamo Bay",
-              "role": "Bay in Guantánamo Province, Cuba",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Archival footage of Guantanamo Bay gates, text overlay 'Significant Shift'.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Watch for further updates as the US military prepares for this operation.",
-          "layout": "full",
-          "videoQuery": "US military preparation troops",
-          "speakerName": "Reporter",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Guantanamo Bay",
-              "role": "Bay in Guantánamo Province, Cuba",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guantanamo_bay_satellite_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of soldier checking equipment, text overlay 'Stay Tuned'.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c2238ae97f",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "A company has been hacked and my data has been stolen",
-      "hookHeadline": "DATA BREACH PANIC: HOW TO PROTECT YOUR STOLEN INFO",
-      "viralTitle": "Massive Data Breach: What To Do Right Now! #shorts",
-      "summary": "As companies fall victim to growing data breaches, here are the essential steps you can take to protect yourself.",
-      "sourceName": "what should I do?",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 10:07:16 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T11:02:08.372Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9e84/live/0088c6e0-f95b-11f1-b36e-f5b06db2f034.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#DataBreach",
-        "#CyberSecurity",
-        "#TechNews",
-        "#Privacy",
-        "#OnlineSafety",
-        "#Hacked",
-        "#IdentityTheft",
-        "#TechTips",
-        "#DigitalSafety",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "fyp",
-        "news",
-        "DataBreach",
-        "CyberSecurity",
-        "TechNews",
-        "Privacy",
-        "OnlineSafety",
-        "Hacked"
-      ],
-      "youtubeDescription": "A company has been hacked and my data has been stolen\nAs companies fall victim to growing data breaches, here are the essential steps you can take to protect yourself.\nReported via what should I do?.\nFollow @qabid1 for fast daily world news.\n#DataBreach #CyberSecurity #TechNews #Privacy #OnlineSafety #Hacked #IdentityTheft #TechTips #DigitalSafety #QAB #shorts #viral",
-      "videoQueries": [
-        "Cybersecurity data breach news report",
-        "Data breach protection tech tips",
-        "Hacked data stolen warning video",
-        "company has been hacked and news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "As more companies fall victim to data breaches, millions of people find their personal data stolen.",
-          "layout": "full",
-          "videoQuery": "Cybersecurity data breach news report",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "News broadcast graphic showing a rising cybersecurity data breach warning.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Security experts reveal urgent steps you can take right now to protect your vulnerable personal information.",
-          "layout": "full",
-          "videoQuery": "Data breach protection tech tips",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Detailed step-by-step graphic outlining digital safety and protection measures.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_c313aba54a",
+      "headline": "Burna Boy's viral video sparks mixed reactions after alleged Lagos altercation",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/jCUtPWHwR3M",
+      "usedSourceVideoIds": [
+        "dm:x9zcpv4"
+      ],
+      "finishedAt": "2026-12-18T23:28:35.228Z"
+    },
     {
       "id": "wn_20aef82826",
       "headline": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs",
