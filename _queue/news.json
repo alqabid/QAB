@@ -1,6 +1,731 @@
 {
-  "updatedAt": "2026-12-18T10:32:51.570Z",
+  "updatedAt": "2026-12-18T17:20:53.040Z",
   "stories": [
+    {
+      "id": "wn_ee36823dbb",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Google says Gemini Helium cuts estimated coding...",
+      "hookHeadline": "GOOGLE GEMINI HELIUM CUTS CODING COSTS",
+      "viralTitle": "Google's New AI Gemini Helium Is Changing Coding Forever #shorts",
+      "summary": "Google announced that its new Gemini Helium model significantly reduces estimated coding costs.",
+      "sourceName": "Pluang",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPb0pWUFY4UHVLZ1hWbnp3a1A1UmZyM2JxZW1WME1SOGNRRzdnWkFhOWEyc0FvTXdJWDdxa1p0aHRad1JtXy1jY01ScDNjcnFwZGp3RldnaS1UcGh1aF94X3NldWNCYXByazFreGNobFdxVlBuX1ZxZUxWaWdESmUxamtBYmZKYm5QcW5RbkRXc25mNC15YjNJQnF4bw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 17:15:39 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Gemini Helium",
+      "createdAt": "2026-12-18T17:16:56.872Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Google",
+        "#GeminiHelium",
+        "#AI",
+        "#TechNews",
+        "#Coding",
+        "#ArtificialIntelligence",
+        "#GoogleAI",
+        "#FutureOfWork",
+        "#TechUpdate",
+        "#Innovation",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Google",
+        "GeminiHelium",
+        "fyp",
+        "news",
+        "AI",
+        "TechNews",
+        "Coding",
+        "ArtificialIntelligence"
+      ],
+      "youtubeDescription": "Google says Gemini Helium cuts estimated coding...\nGoogle announced that its new Gemini Helium model significantly reduces estimated coding costs.\nReported via Pluang.\nFollow @qabid1 for fast daily world news.\n#Google #GeminiHelium #AI #TechNews #Coding #ArtificialIntelligence #GoogleAI #FutureOfWork #TechUpdate #Innovation #shorts #viral",
+      "videoQueries": [
+        "Google Gemini Helium AI model launch",
+        "Gemini Helium reducing coding costs",
+        "Google Gemini Helium competitive advantage",
+        "Google Gemini Helium announcement",
+        "Gemini Helium coding cost reduction",
+        "Google AI model release"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Google just dropped Gemini Helium, a new AI model targeting coding.",
+          "layout": "full",
+          "videoQuery": "Google Gemini Helium AI model launch",
+          "speakerName": "Anchor",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Dynamic 3D render of the word 'Gemini Helium' glowing in neon blue against a dark tech background, fast-paced zoom effect.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The company states it cuts estimated coding costs dramatically.",
+          "layout": "full",
+          "videoQuery": "Gemini Helium reducing coding costs",
+          "speakerName": "Anchor",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Split screen: Left side shows a downward trending graph of costs, right side shows a close-up of Google's logo.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This move positions Gemini as a cheaper coding alternative.",
+          "layout": "full",
+          "videoQuery": "Google Gemini Helium competitive advantage",
+          "speakerName": "Anchor",
+          "speakerRole": "News Anchor",
+          "subjects": [],
+          "visualPrompt": "Motion graphics showing a shield icon labeled 'Gemini Helium' deflecting price tags, symbolizing cost efficiency.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f799071e6a",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "JUST WHO IS ROBERTO MARTINEZ?: Here is a detailed story on his philosophy and career",
+      "hookHeadline": "ROJA'S NEW BOSS REVEALED",
+      "viralTitle": "Who Is Roberto Martinez? Spain Manager Profile #shorts",
+      "summary": "Spanish football manager Roberto Martinez, born in 1973, is the subject of a detailed profile on his career and philosophy.",
+      "sourceName": "Front Row Soccer",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLUt3RUxGQm9HX09HNDg1c3IzOHk1SGlEZm9CanFwX2JTQWZycXQ0U3VSRE8zOGhGdEp3bTJZMkN6WldlMWVYcjMxYXZkZDczM1ZxdnRVd3VuR1YwQWc0S0txeVN4X3JYUkwtYTdvZEp6bndCUWt2M2RDY3pqREdzbVRHSDVfR1dHNlFLZlNXdnpQRFBkcnJWYmkwZHQ4ZmVORm9iSm5xRmFpXzN5WnNQcDRoQmV5c2plZEc2dXNNTkc3R1E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 16:11:52 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Roberto Martínez",
+      "createdAt": "2026-12-18T17:16:58.477Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "ROBERTO MARTINEZ",
+          "canonicalTitle": "Roberto Martínez",
+          "role": "Spanish football manager (born 1973)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#RobertoMartinez",
+        "#SpainFootball",
+        "#LaRoja",
+        "#FootballManager",
+        "#SoccerNews",
+        "#SportsShorts",
+        "#FootballProfile",
+        "#ManagerWatch",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "ROBERTO MARTINEZ",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ROBERTOMARTINEZ",
+        "Here",
+        "fyp",
+        "news",
+        "RobertoMartinez",
+        "SpainFootball",
+        "LaRoja"
+      ],
+      "youtubeDescription": "JUST WHO IS ROBERTO MARTINEZ?: Here is a detailed story on his philosophy and career\nSpanish football manager Roberto Martinez, born in 1973, is the subject of a detailed profile on his career and philosophy.\nReported via Front Row Soccer.\nFollow @qabid1 for fast daily world news.\n#RobertoMartinez #SpainFootball #LaRoja #FootballManager #SoccerNews #SportsShorts #FootballProfile #ManagerWatch #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Roberto Martinez Spain manager profile",
+        "Roberto Martinez tactical whiteboard analysis",
+        "Roberto Martinez sideline reaction crowd",
+        "Roberto Martinez Spain manager interview",
+        "Roberto Martinez football career highlights",
+        "Roberto Martinez management philosophy"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Spanish manager Roberto Martinez, born in 1973, is the focus of a major career profile.",
+          "layout": "full",
+          "videoQuery": "Roberto Martinez Spain manager profile",
+          "speakerName": "Roberto Martinez",
+          "speakerRole": "Spanish Football Manager",
+          "subjects": [
+            {
+              "name": "ROBERTO MARTINEZ",
+              "role": "Spanish football manager (born 1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic close-up of Roberto Martinez in a suit, intense gaze, stadium lights background",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The detailed story breaks down his specific tactical philosophy and managerial approach.",
+          "layout": "full",
+          "videoQuery": "Roberto Martinez tactical whiteboard analysis",
+          "speakerName": "Roberto Martinez",
+          "speakerRole": "Tactical Strategist",
+          "subjects": [
+            {
+              "name": "ROBERTO MARTINEZ",
+              "role": "Spanish football manager (born 1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Martinez pointing at a tactical board on left, fast-paced match footage on right",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans are dissecting every detail of his journey to understand his current impact.",
+          "layout": "full",
+          "videoQuery": "Roberto Martinez sideline reaction crowd",
+          "speakerName": "Roberto Martinez",
+          "speakerRole": "Team Director",
+          "subjects": [
+            {
+              "name": "ROBERTO MARTINEZ",
+              "role": "Spanish football manager (born 1973)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of Martinez on the touchline, arms crossed, spectators blurred in background",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c313aba54a",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Burna Boy's viral video sparks mixed reactions after alleged Lagos altercation",
+      "hookHeadline": "BURNA BOY VIRAL VIDEO SPARKS LAGOS ALTERCATION FURY",
+      "viralTitle": "Burna Boy Viral Video Sparks Mixed Reactions! #shorts",
+      "summary": "A viral video showing Nigerian singer-songwriter Burna Boy in an alleged altercation in Lagos has sparked mixed reactions online.",
+      "sourceName": "Briefly News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOT043S2g1eGdBQnRBbnE0OHA2S3A1dHN4UXdHbkhhaU9yRGltQU9CaHVVdmg1eXczQTNnNEZxZFA1eS02Sm1PZE9DVlhaQW91enc3c1VVNEwwVzFqT0sybWkxRVBHYVpxcXlId3hfZGktMGJITzhoVEkwTTBxb0JNTWhfRXJ2UFFsREk5VGZCdFR3WkJGWkJaYXdyenkwR2ExenlEYUdGQnhmQXd3dU5mZTRxc2NEZTFwS1lraTlFUVh1MzhEOGh2TVhLaC1WVkJyNXc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 11:51:14 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-18T17:18:07.126Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Burna Boy",
+          "canonicalTitle": "Burna Boy",
+          "role": "Nigerian singer-songwriter (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BurnaBoy",
+        "#Lagos",
+        "#ViralVideo",
+        "#Nigeria",
+        "#Entertainment",
+        "#MusicNews",
+        "#Trending",
+        "#Afrobeats",
+        "#News",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Burna Boy",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "BurnaBoy",
+        "Burna",
+        "Lagos",
+        "fyp",
+        "ViralVideo",
+        "Nigeria",
+        "Entertainment",
+        "MusicNews"
+      ],
+      "youtubeDescription": "Burna Boy's viral video sparks mixed reactions after alleged Lagos altercation\nA viral video showing Nigerian singer-songwriter Burna Boy in an alleged altercation in Lagos has sparked mixed reactions online.\nReported via Briefly News.\nFollow @qabid1 for fast daily world news.\n#BurnaBoy #Lagos #ViralVideo #Nigeria #Entertainment #MusicNews #Trending #Afrobeats #News #Shorts #shorts #viral",
+      "videoQueries": [
+        "Burna Boy viral video Lagos",
+        "Burna Boy Lagos altercation video",
+        "Nigerian singer Burna Boy viral clip",
+        "Burna Boy interview speech news",
+        "Burna Boy viral video sparks news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nigerian singer-songwriter Burna Boy is facing massive online debate following a viral video from Lagos.",
+          "layout": "full",
+          "videoQuery": "Burna Boy viral video Lagos",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold breaking news graphic showing Burna Boy name and Lagos dateline.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The footage captures an alleged altercation in the city, instantly dividing fans and critics across social media.",
+          "layout": "full",
+          "videoQuery": "Burna Boy Lagos altercation video",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast News Producer",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen displaying social media comment reactions alongside Lagos street footage.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ed53428aaf",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "WWE Legend Dave Bautista Calling For President Trump To Be Investigated",
+      "hookHeadline": "DAVE BAUTISTA CALLS FOR TRUMP INVESTIGATION",
+      "viralTitle": "WWE Legend Dave Bautista Demands Trump Investigation #shorts",
+      "summary": "WWE legend Dave Bautista is publicly calling for President Donald Trump to be investigated, according to reports.",
+      "sourceName": "The Spun",
+      "sourceUrl": "https://thespun.com/wrestling/wwe-legend-dave-bautista-calling-for-president-trump-to-be-investigated",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 08:30:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T17:18:45.092Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQd_FqSUjSUOwWqBZRIzJioggyR8nF1AKoFt33niT0u53nuoukUovZpDyhTcFg",
+      "subjects": [
+        {
+          "name": "WWE Legend Dave",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DaveBautista",
+        "#DonaldTrump",
+        "#WWE",
+        "#Politics",
+        "#BreakingNews",
+        "#TrumpNews",
+        "#Bautista",
+        "#USPolitics",
+        "#NewsUpdate",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "WWE Legend Dave",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "WWELegendDave",
+        "LegendDave",
+        "BautistaCalling",
+        "PresidentTrump",
+        "DaveBautista",
+        "DonaldTrump",
+        "WWE",
+        "Politics"
+      ],
+      "youtubeDescription": "WWE Legend Dave Bautista Calling For President Trump To Be Investigated\nWWE legend Dave Bautista is publicly calling for President Donald Trump to be investigated, according to reports.\nReported via The Spun.\nFollow @qabid1 for fast daily world news.\n#DaveBautista #DonaldTrump #WWE #Politics #BreakingNews #TrumpNews #Bautista #USPolitics #NewsUpdate #shorts #viral #trending",
+      "videoQueries": [
+        "Dave Bautista Donald Trump investigation demand",
+        "Dave Bautista WWE legend promo interview",
+        "Donald Trump speech press conference camera flash",
+        "Dave Bautista WWE wrestler promo interview",
+        "Donald Trump political press conference speech",
+        "Dave Bautista red carpet Hollywood interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "WWE legend Dave Bautista is publicly calling for President Donald Trump to face an official investigation.",
+          "layout": "full",
+          "videoQuery": "Dave Bautista Donald Trump investigation demand",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "WWE Legend Dave",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Broadcast news graphic featuring Dave Bautista alongside President Donald Trump with headline text overlay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Reports from outlet The Spun confirm the iconic former wrestling champion launched the dramatic demand.",
+          "layout": "full",
+          "videoQuery": "Dave Bautista WWE legend promo interview",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "WWE Legend Dave",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing news report context from The Spun next to footage of Dave Bautista.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The high-profile call highlights growing political commentary from the Hollywood action star against Trump.",
+          "layout": "full",
+          "videoQuery": "Donald Trump speech press conference camera flash",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Presenter",
+          "subjects": [
+            {
+              "name": "WWE Legend Dave",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Press cameras flashing at a Donald Trump event following high-profile political commentary.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ed4aa783a5",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest",
+      "hookHeadline": "NVIDIA STOCK VOLATILITY EXPLAINED",
+      "viralTitle": "Why Nvidia Stock Is Suddenly Moving Like A Rollercoaster #shorts",
+      "summary": "Three primary market forces are driving massive fluctuations in Nvidia’s stock price, with one specific factor posing the greatest risk.",
+      "sourceName": "Barron's",
+      "sourceUrl": "https://www.barrons.com/articles/nvidia-stock-lutnick-chips-ai-e5ff0754",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 18 Dec 2026 08:30:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T17:19:46.469Z",
+      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRheulPp6JXiyZKXeKy_Dkpybh391yhOxsYstnS_RQZEPUKe_yYVhfKU3crVmI",
+      "subjects": [
+        {
+          "name": "Forces Are Driving",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "name": "Key One",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/One-man_band_street_musician_Key_West_FL_February_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Nvidia",
+        "#StockMarket",
+        "#Investing",
+        "#NVDA",
+        "#FinanceNews",
+        "#TechStocks",
+        "#WallStreet",
+        "#MarketWatch",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Forces Are Driving",
+        "Key One",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "ForcesAreDriving",
+        "KeyOne",
+        "Forces",
+        "DrivingNvidia",
+        "Nvidia",
+        "StockMarket"
+      ],
+      "youtubeDescription": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest\nThree primary market forces are driving massive fluctuations in Nvidia’s stock price, with one specific factor posing the greatest risk.\nReported via Barron's.\nFollow @qabid1 for fast daily world news.\n#Nvidia #StockMarket #Investing #NVDA #FinanceNews #TechStocks #WallStreet #MarketWatch #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Nvidia stock market trading floor",
+        "Nvidia stock ticker analysis",
+        "Nvidia investment news report",
+        "Nvidia stock market analysis",
+        "Nvidia trading floor footage",
+        "Nvidia corporate headquarters exterior"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nvidia stock is currently facing extreme volatility driven by three distinct and powerful market forces.",
+          "layout": "full",
+          "videoQuery": "Nvidia stock market trading floor",
+          "speakerName": "N/A",
+          "speakerRole": "Market Analyst",
+          "subjects": [
+            {
+              "name": "Forces Are Driving",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced motion graphics showing a fluctuating stock ticker line over an Nvidia logo.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The primary driver remains the scariest, highlighting significant structural risks within the company's current valuation.",
+          "layout": "full",
+          "videoQuery": "Nvidia stock ticker analysis",
+          "speakerName": "N/A",
+          "speakerRole": "Market Analyst",
+          "subjects": [
+            {
+              "name": "Key One",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/One-man_band_street_musician_Key_West_FL_February_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of a professional trader looking concerned at multiple monitors displaying red stock charts.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Investors are now closely monitoring these shifts as the chip giant navigates this intense period.",
+          "layout": "full",
+          "videoQuery": "Nvidia investment news report",
+          "speakerName": "N/A",
+          "speakerRole": "Market Analyst",
+          "subjects": [
+            {
+              "name": "Forces Are Driving",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "B-roll of Nvidia microchips and server hardware racks in a high-tech data center.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.1-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_669122b1ff",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Why 'The Odyssey' is one of the Best Movies of 2026",
+      "hookHeadline": "WHY 'THE ODYSSEY' IS ONE OF THE BEST MOVIES OF 2026",
+      "viralTitle": "Why 'The Odyssey' is one of the Best Movies of 2026 #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=HTshHzfUWnw",
+      "videoRefUrl": "https://www.youtube.com/watch?v=HTshHzfUWnw",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-18T17:00:30+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-18T17:19:49.967Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/HTshHzfUWnw/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Best Movies",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Best_fiction_movies_-_39689488762.jpg/1280px-Best_fiction_movies_-_39689488762.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#BestMovies",
+        "#Odyssey",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Best Movies",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "BestMovies",
+        "Odyssey",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Why 'The Odyssey' is one of the Best Movies of 2026\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #BestMovies #Odyssey #fyp #news",
+      "videoQueries": [
+        "Best Movies interview speech news",
+        "Why The Odyssey one the news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Why 'The Odyssey' is one of the Best Movies of 2026.",
+          "layout": "full",
+          "speakerName": "Best Movies",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Best Movies",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Best_fiction_movies_-_39689488762.jpg/1280px-Best_fiction_movies_-_39689488762.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Best Movies news footage",
+          "visualPrompt": "News broadcast footage for Why 'The Odyssey' is one of the Best Movies of 2026",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "Best Movies",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Best Movies",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Best_fiction_movies_-_39689488762.jpg/1280px-Best_fiction_movies_-_39689488762.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "odyssey best movies 2026 news",
+          "visualPrompt": "Direct news footage showing key figures in Why 'The Odyssey' is one of the Best Movies of 2026",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_19b4832500",
       "category": "world",
@@ -125,143 +850,6 @@
             }
           ],
           "visualPrompt": "Fast-paced cuts of social media comments and fan theories scrolling rapidly over a background of the Marvel Cinematic Universe logo.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_20aef82826",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs",
-      "hookHeadline": "HOLMES IS UNSTOPPABLE",
-      "viralTitle": "Texas Tech Star Leads Power Four in Sacks! #shorts",
-      "summary": "Texas Tech's A.J. Holmes holds the sack lead among Power Four teams as they enter the playoffs.",
-      "sourceName": "Red Raiders Wire",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOZlo2U3NFcGNVZWt6ZDlrYm43ZGozMm8yVkhCMEdIQmZsSmR1bXdFel9XcVUtQy1fUHhuSUw2bk9xdlRaMTk1MXRPbVVDSXBqUzdXSjNDd1E4YlB0MTBxb3ozR2p1X3ppOUFVb09HR1RHVVlJMnR5RjBtZnJaT3hNbzVXUEI0WEc1T2dtekFzanU5QnVCYmV0eW50Xy1JcWotZy1uLTIwclNuWDJlOUZnUV9zb2MyODZIaUFfN01vazVlYkdNX3Q5cHhjUzZDMDViTUc5S0J5SXBiUHNvX1Ewbi1hNklyZTZIOU5PdnhkWkxDUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 06:35:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-18T10:27:39.432Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Texas Tech",
-          "canonicalTitle": "Texas Tech University",
-          "role": "Public university in Lubbock, Texas, US",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Power Four",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg/1280px-FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#TexasTech",
-        "#Football",
-        "#Sacks",
-        "#RedRaiders",
-        "#CollegeFootball",
-        "#Athletics",
-        "#SportsNews",
-        "#DefensiveLine",
-        "#Playoffs",
-        "#AmericanFootball",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Texas Tech",
-        "Power Four",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "TexasTech",
-        "PowerFour",
-        "Holmes",
-        "fyp",
-        "Football",
-        "Sacks"
-      ],
-      "youtubeDescription": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs\nTexas Tech's A.J. Holmes holds the sack lead among Power Four teams as they enter the playoffs.\nReported via Red Raiders Wire.\nFollow @qabid1 for fast daily world news.\n#TexasTech #Football #Sacks #RedRaiders #CollegeFootball #Athletics #SportsNews #DefensiveLine #Playoffs #AmericanFootball #shorts #viral",
-      "videoQueries": [
-        "A.J. Holmes Texas Tech sack",
-        "Texas Tech football playoff stats",
-        "Texas Tech Red Raiders defense",
-        "Texas Tech football defense highlights",
-        "Power Four sack leaders stats",
-        "Texas Tech Red Raiders playoff entry"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Texas Tech's A.J. Holmes leads the Power Four in sacks.",
-          "layout": "full",
-          "videoQuery": "A.J. Holmes Texas Tech sack",
-          "speakerName": "A.J. Holmes",
-          "speakerRole": "Defensive Player",
-          "subjects": [
-            {
-              "name": "Texas Tech",
-              "role": "Public university in Lubbock, Texas, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of A.J. Holmes in Texas Tech uniform making a sack, intense expression, stadium background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "He tops the list entering the upcoming playoff games.",
-          "layout": "full",
-          "videoQuery": "Texas Tech football playoff stats",
-          "speakerName": "A.J. Holmes",
-          "speakerRole": "Defensive Player",
-          "subjects": [
-            {
-              "name": "Power Four",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg/1280px-FOUR_CORNERS_POWER_PLANT_-_NARA_-_544105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen: A.J. Holmes on left, graphic showing sack leader stats on right.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "His pressure is a key factor for Lubbock's defense.",
-          "layout": "full",
-          "videoQuery": "Texas Tech Red Raiders defense",
-          "speakerName": "Texas Tech",
-          "speakerRole": "University Team",
-          "subjects": [
-            {
-              "name": "Texas Tech",
-              "role": "Public university in Lubbock, Texas, US",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of Texas Tech defense lining up against an offense, high energy atmosphere.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1196,200 +1784,21 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c022a45474",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
-      "hookHeadline": "DENVER NUGGETS FORWARD AARON GORDON (32) SHOOTS THE BALL",
-      "viralTitle": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls #shorts",
-      "summary": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
-      "sourceName": "The Lufkin Daily News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOV2dmYjI2N2ZubE5wcjlkd0EtZ3RZNzNHdVQ5Mlo2NWJ3VVdEY1NVWWtONUVwdkRjNEdWd2lLcG5ZVnlMTGQzNm1Tc2l5c1c1M3JuSG0tSXhuX1ZVSEFaeDZQd1ZneGxhakJQcXk0b2R0emdfbmlsVjkyeEtCRkhmZ2VCVXFXZkx1b2hSeTdZVFo0Xzl5TWxjdjBCb01Vc1EyUVpKSmJpQ3hUekRhSkFaUVNMYm4tMnNvbXpCSGViNVdVS1ktcnpyU0FZMEc0anVsUEc0SzR1dEFENDZEMTB3WFBPUXpvVGZtczFWcnB4d3FVckgxaG5kLVU2bDFDTGpOX3JjMnZQSzFLZ1c4NTZQSjk1MHFvbEcx?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 04:03:26 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Aaron Gordon",
-      "createdAt": "2026-12-17T04:05:17.201Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Denver Nuggets",
-          "canonicalTitle": "Denver Nuggets",
-          "role": "National Basketball Association team in Denver",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Aaron Gordon",
-          "canonicalTitle": "Aaron Gordon",
-          "role": "American basketball player (born 1995)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Aaron_Gordon_2019_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Chicago Bulls",
-          "canonicalTitle": "Chicago Bulls",
-          "role": "National Basketball Association team in Chicag",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Logo_of_Chicago_Bulls.svg/960px-Logo_of_Chicago_Bulls.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#DenverNuggets",
-        "#AaronGordon",
-        "#ChicagoBulls",
-        "#UnitedCenter"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Denver Nuggets",
-        "Aaron Gordon",
-        "Chicago Bulls",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "DenverNuggets",
-        "AaronGordon",
-        "ChicagoBulls",
-        "UnitedCenter"
-      ],
-      "youtubeDescription": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.\n\nReported via The Lufkin Daily News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #DenverNuggets #AaronGordon #ChicagoBulls #UnitedCenter",
-      "videoQueries": [
-        "Denver Nuggets interview speech news",
-        "Denver Nuggets forward Aaron Gordon news clip",
-        "Aaron Gordon news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center..",
-          "layout": "full",
-          "speakerName": "Denver Nuggets",
-          "speakerRole": "National Basketball Association team in Denver",
-          "subjects": [
-            {
-              "name": "Denver Nuggets",
-              "role": "National Basketball Association team in Denver",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/330px-Denver_Nuggets.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Denver Nuggets news footage",
-          "visualPrompt": "News broadcast footage for Denver Nuggets forward Aaron Gordon (32) shoots the ball against the Chicago Bulls during the first quarter at United Center.",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_06eb6e9247",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
-      "hookHeadline": "TO LAM’S G20 SUMMIT PARTICIPATION BOOSTS VIET NAM’S GLOB",
-      "viralTitle": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam #shorts",
-      "summary": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
-      "sourceName": "en.baochinhphu.vn",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObEdSbXh5YUlucDF5aVh5dzhvcndLaWUyMnVHd2hvT1hOc09RdjBnLWJBRnlsbVR5UEJhQ2YxTUJlYWNuNktiQWZqTkp0M1FIT1FyTFI3RlprVGh1SmZmRndFbVpUVVV5Q0ZUY1hNM2c1bFZ4N25IbTFqaEdwSnpINTFETDVlRU8wUzExMEktTDE2dHlZdFFkZ3JIMjRiRlp4VGtxeDNFV0JSYnQ1WnZ0bUpMS1ZlTHpXd2p5eG9wQ2RXamsxLVZCa0J5MnZnZzZNREE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 17 Dec 2026 03:14:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-17T04:05:18.724Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Viet Nam",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#VietNam",
-        "#Summit",
-        "#Viet",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Viet Nam",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "VietNam",
-        "Summit",
-        "Viet",
-        "fyp"
-      ],
-      "youtubeDescription": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties\n\nReported via en.baochinhphu.vn.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #VietNam #Summit #Viet #fyp",
-      "videoQueries": [
-        "Viet Nam interview speech news",
-        "Lam G20 Summit participation boosts news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties.",
-          "layout": "full",
-          "speakerName": "Viet Nam",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Viet Nam",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Vung_Tau%2C_Viet_Nam_2021.jpg/1280px-Vung_Tau%2C_Viet_Nam_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Viet Nam news footage",
-          "visualPrompt": "News broadcast footage for To Lam’s G20 Summit participation boosts Viet Nam’s global engagement and Viet Nam–U.S. ties",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_20aef82826",
+      "headline": "Texas Tech's A.J. Holmes leads Power Four in sacks entering playoffs",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/cVKCWqU4NgU",
+      "usedSourceVideoIds": [
+        "dm:xb1bg2a"
+      ],
+      "finishedAt": "2026-12-18T17:16:51.847Z"
+    },
     {
       "id": "wn_d9e8320a7f",
       "headline": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",

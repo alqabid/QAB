@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mxt8x7es_551d",
+    "createdAt": "2026-12-18T17:12:12.484Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5ce79b5f-9579-454f-ad29-6d0c109fa111/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/ResourcefulBadParrotTakeNRG-1j6ZiTCqub9Pb0ur",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ResourcefulBadParrotTakeNRG-1j6ZiTCqub9Pb0ur",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/ResourcefulBadParrotTakeNRG-1j6ZiTCqub9Pb0ur",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-11-25T03:40:55Z",
+      "gameId": "509658",
+      "titleKey": "duke-dennis::duke-new-house",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "duke new house",
+      "viewCount": 779,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5ce79b5f-9579-454f-ad29-6d0c109fa111/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Reveals His Brand New Empty House #shorts",
+      "hookHeadline": "DUKE SHOWS OFF EMPTY MANSION",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "EMPTY NEW HOUSE",
+      "thumbPill": "HOUSE TOUR",
+      "thumbScenePrompt": "Duke Dennis stands in an expansive modern luxury room with moody dark documentary lighting, soft neon rim lights, and snowboards leaning against an unfurnished wall.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "EMPTY HOUSE",
+        "bottomLine": "ZERO FURNITURE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis wearing a dark designer streetwear hoodie standing inside an empty luxury room with polished floors, dramatic top-down moody spotlighting, and neon blue rim lighting highlighting snowboards in the background."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 8.9,
+          "endSec": 25.6,
+          "reason": "reveals new house with zero furniture"
+        },
+        {
+          "startSec": 36,
+          "endSec": 59.4,
+          "reason": "shows mannequin and snowboard collection"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis revealed what his new mansion really looks like.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "EMPTY NEW HOUSE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "EMPTY NEW HOUSE"
+        }
+      ],
+      "hookReason": "Duke Dennis fans love personal life milestones, and hearing that his brand new house has zero furniture keeps viewers watching for the room ",
+      "youtubeDescription": "Duke Dennis gives viewers the first look inside his new house on stream. Credit: @DUKE on TWITCH. #dukedennis #shorts #streamer #housetour #twitch"
+    }
+  },
+  {
     "id": "prop_mxsu6l9y_16e2",
     "createdAt": "2026-12-18T10:19:36.119Z",
     "status": "PENDING",
