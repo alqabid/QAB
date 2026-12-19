@@ -1,5 +1,147 @@
 [
   {
+    "id": "prop_mxtunerd_c89b",
+    "createdAt": "2026-12-19T03:20:27.001Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/75b3d7c8-01d4-4edf-bac5-48dcdec5fc82/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-19T00:02:50Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::fanum-lowkey-tuff-dat",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "fanum lowkey tuff for dat 👀",
+      "viewCount": 2,
+      "durationSec": 20.2,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/75b3d7c8-01d4-4edf-bac5-48dcdec5fc82/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:CreativeCourageousCiderNerfBlueBlaster-IAs_J31OZRN8IHjs",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/CreativeCourageousCiderNerfBlueBlaster-IAs_J31OZRN8IHjs",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-18T22:23:52Z",
+        "gameId": "509672",
+        "titleKey": "duke-dennis::duke-amp",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "duke and amp",
+        "viewCount": 268,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/71f2cb74-8e79-458b-8157-80c9be7d140c/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Admits He Felt Like A Total Poser #shorts",
+      "hookHeadline": "DUKE ADMITS HE FELT FAKE",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "FELT LIKE A POSER",
+      "thumbPill": "RAW CONFESSION",
+      "thumbScenePrompt": "Duke Dennis looking down in stunned realization under dramatic cinematic studio rim lighting in a moody dark room.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "TOTAL POSER",
+        "bottomLine": "PURE CONFESSION",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis wearing a dark streetwear hoodie leaning forward with a candid reflective expression under moody high-contrast dark documentary studio spotlighting with subtle golden rim light."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 6.5,
+          "endSec": 17.5,
+          "reason": "duke self deprecating confession"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 47,
+          "endSec": 60,
+          "reason": "funny confusion over screws looking like pretzels"
+        }
+      ],
+      "introVoText": "Duke Dennis had an unexpected confession on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "20s · Balanced",
+          "totalSec": 20,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 20,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "FELT LIKE A POSER"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "FELT LIKE A POSER"
+        }
+      ],
+      "hookReason": "Duke Dennis's sudden vulnerable admission creates an unexpected shift in tone that viewers stay to understand.",
+      "youtubeDescription": "Duke Dennis gets surprisingly candid during his stream. Credit: @DUKE on TWITCH. #dukedennis #twitch #shorts #streamer"
+    }
+  },
+  {
     "id": "prop_mxtm3uj3_5ed6",
     "createdAt": "2026-12-18T23:21:17.391Z",
     "status": "PENDING",
