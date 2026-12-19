@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxumj5uv_2e32",
+    "createdAt": "2026-12-19T16:20:58.087Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/91294330-9aaa-417a-b6d4-1c78d0b3e813/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/PolishedAgitatedButterStrawBeary-cm1y0erWatW_SQsY",
+      "videoId": "2940111158",
+      "vodOffset": 2006,
+      "createdAt": "2026-11-25T06:05:18Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": ".",
+      "viewCount": 857,
+      "durationSec": 50.1,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/91294330-9aaa-417a-b6d4-1c78d0b3e813/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Sente O Gosto Ao Vivo 🤯 #shorts",
+      "hookHeadline": "TOTA TASTES SOMETHING UNEXPECTED HERE",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "SENTE O GOSTO",
+      "thumbPill": "STREET TASTE",
+      "thumbScenePrompt": "Dramatic cinematic dark documentary portrait of streamer Tota reacting intensely under moody neon streetlights and rim lighting in a midnight urban setting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "TASTE TEST",
+        "bottomLine": "SENTE A BASE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota reacting with a shocked humorous face while taking a street sip, sharp dual rim lighting, dark moody Brazilian city background."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 27.5,
+          "endSec": 49.5,
+          "reason": "energetic taste reaction and championship hype"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Tota did not expect this taste on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 68,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "SENTE O GOSTO"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "SENTE O GOSTO"
+        }
+      ],
+      "hookReason": "Tota's comedic energy and vivid reaction while tasting something on stream creates instant curiosity.",
+      "youtubeDescription": "Tota shares an unforgettable street tasting moment on stream.\n\nCredit: @TOTAAMC on TWITCH\n\n#tota #irl #twitchbrasil #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_mxu8vv92_c81d",
     "createdAt": "2026-12-19T09:58:56.246Z",
     "status": "PENDING",
