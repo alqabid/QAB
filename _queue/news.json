@@ -1,6 +1,979 @@
 {
-  "updatedAt": "2026-12-19T16:29:30.562Z",
+  "updatedAt": "2026-12-19T22:48:55.762Z",
   "stories": [
+    {
+      "id": "wn_7b22c21606",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
+      "hookHeadline": "BOISE STATE NEWS: MADDUX MADSEN DEALT BRUTAL INJURY UPDA",
+      "viralTitle": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash #shorts",
+      "summary": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
+      "sourceName": "ClutchPoints",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdkZ3bVk3WUhQWHZ6RDVxNFFSbVd1aEw2UkZDWlZxd2M3VGJST0JFeWZSY2pOVXBJd29iU0M5T3pna1lHYXNGVVV4VTc2VDA3TEt0TXRNaVR0Rk1GdXJZd192cjdGQkZqay1RQ09vZUdoZkJGdVVQbkpvVU1iTmpDb1BsallDVi1KVEVwMHA2OXlJS2ZKS1NkejM5UFBtZVNfOVppdS1KUXFSUUQ5?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:47:39 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "boise state",
+      "createdAt": "2026-12-19T22:48:51.893Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#BoiseState",
+        "#MadduxMadsen",
+        "#Texas",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BoiseState",
+        "MadduxMadsen",
+        "Texas",
+        "fyp"
+      ],
+      "youtubeDescription": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash\n\nReported via ClutchPoints.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #BoiseState #MadduxMadsen #Texas #fyp",
+      "videoQueries": [
+        "Boise State news Maddux Madsen news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "ClutchPoints",
+          "subjects": [],
+          "videoQuery": "boise state maddux madsen news footage",
+          "visualPrompt": "News broadcast footage for Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1a695f8a23",
+      "category": "sports",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "10-man Barcelona end 2026 with resounding victory over Real Sociedad",
+      "hookHeadline": "10-MAN BARCELONA END 2026 WITH RESOUNDING VICTORY OVER R",
+      "viralTitle": "10-man Barcelona end 2026 with resounding victory over Real Sociedad #shorts",
+      "summary": "10-man Barcelona end 2026 with resounding victory over Real Sociedad",
+      "sourceName": "Pulse Nigeria",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTFJxa3YxZXBHS0E1RXBISE5LSmFURWFjdTBGRUNsSlVqN0RNdmpvOEllLUFhemxPWEtxQ1Fxb0tuWS14anVzb0ViOFlKZnZTb2dBSDE5Y2dOb185OFdBMEN4RHlCSmEybzI1VDNUVDN5STRzZkdIa09Ea0N3eURkSVNOeEFKejRYbEZ2OTlqbkZPalZsU1VtaldjN09GQWZoVHJfZDFZajNCQWpINDFrTHR0MXp3Zw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:35:03 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Cancelo",
+      "createdAt": "2026-12-19T22:48:52.107Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Real Sociedad",
+          "canonicalTitle": "Real Sociedad",
+          "role": "Spanish sports club",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#RealSociedad",
+        "#Barcelona",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Real Sociedad",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "RealSociedad",
+        "Barcelona",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "10-man Barcelona end 2026 with resounding victory over Real Sociedad\n\nReported via Pulse Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #RealSociedad #Barcelona #fyp #news",
+      "videoQueries": [
+        "Real Sociedad interview speech news",
+        "10-man Barcelona end 2026 with news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "10-man Barcelona end 2026 with resounding victory over Real Sociedad.",
+          "layout": "full",
+          "speakerName": "Real Sociedad",
+          "speakerRole": "Spanish sports club",
+          "subjects": [
+            {
+              "name": "Real Sociedad",
+              "role": "Spanish sports club",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Real Sociedad news footage",
+          "visualPrompt": "News broadcast footage for 10-man Barcelona end 2026 with resounding victory over Real Sociedad",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e0d2ebbfe3",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Burna Boy’s viral gun video: Police make fresh revelation",
+      "hookHeadline": "BURNA BOY’S VIRAL GUN VIDEO: POLICE MAKE FRESH REVELATIO",
+      "viralTitle": "Burna Boy’s viral gun video: Police make fresh revelation #shorts",
+      "summary": "Burna Boy’s viral gun video: Police make fresh revelation",
+      "sourceName": "PM News Nigeria",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNb2R5V2Y5emRaVkVQd1hSTEtjSWRuTTVDNFVLOTdzcm9XS1N2dUt3Q0hKMldmTnJHbzJKYlUwaDVXNG1JOTF3WmNIV1dLd3c3VlU0eVE2Zzh0S1V1YlVQaFY5TG9qdzk4R0d2Tmk3dk5hcnpoRGROam9sOUU5SEI1NWlORGxqZWR6SWZXZTYwS0tXWFZPc0JCdA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:04:27 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-19T22:48:52.256Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Burna Boy",
+          "canonicalTitle": "Burna Boy",
+          "role": "Nigerian singer-songwriter (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#BurnaBoy",
+        "#Burna",
+        "#Police",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Burna Boy",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "BurnaBoy",
+        "Burna",
+        "Police",
+        "fyp"
+      ],
+      "youtubeDescription": "Burna Boy’s viral gun video: Police make fresh revelation\n\nReported via PM News Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BurnaBoy #Burna #Police #fyp",
+      "videoQueries": [
+        "Burna Boy interview speech news",
+        "Burna Boy viral gun video news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Burna Boy’s viral gun video: Police make fresh revelation.",
+          "layout": "full",
+          "speakerName": "Burna Boy",
+          "speakerRole": "Nigerian singer-songwriter (born 1991)",
+          "subjects": [
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Burna Boy news footage",
+          "visualPrompt": "News broadcast footage for Burna Boy’s viral gun video: Police make fresh revelation",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6027cfb169",
+      "category": "politics",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "‘Like a prison’: Hidden chaos at Trump’s G20",
+      "hookHeadline": "‘LIKE A PRISON’: HIDDEN CHAOS AT TRUMP’S G20",
+      "viralTitle": "‘Like a prison’: Hidden chaos at Trump’s G20 #shorts",
+      "summary": "‘Like a prison’: Hidden chaos at Trump’s G20",
+      "sourceName": "News.com.au",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPb0ZFbzBvY0V3dlRqdThxUWdrU2RjbHVxbU9HLTRfQmljNExtYUJoVV9ZSmN0dGUzT05lS256aENWUFpuOHV6d3ZkNjZScXRWWTdwWE1GaklzVVFBYzExQXZOb3FjQVNGU20yUjRNWWtVUmh1NDdMMzJUVzJjdHF5NGZjZGkxemZVcTREQ2RNQkg3TkVRaFpwSUZrOFN3SEVIaFhqY2ZRamI0b0NmN3pmcGVBTnc3bXFzYlNCWE1CTjJKN2lUWHh0NdIBzgFBVV95cUxOY3hGWUxRQTNCYXVKN1IxalhEUUFwSGYwUU1zenN5U1dyV1daYTBuRDJMa0N1VmRRNURnNm9aWER3ZkNpZDhLTGZCR1BMSW5iR2lVOHFBZFJjcTc4dVRZMHhIMkUxdjEyaEx1ZF9jMzdKeElFbTlUR1Vxa0s2R0twV2VadHg1aEo2a0oyYjl5bHdQY2wwU0t4Sm01anZnelZva2ZET0tjOFFqNFJyanRvbHJDUm5TQWxPR09JOFNlUlBxajlhSDN5c21ZWllYUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 21:22:30 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T22:48:52.435Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Trump",
+          "canonicalTitle": "Donald Trump",
+          "role": "President of the United States (2017–2021; sin",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Trump",
+        "#Like",
+        "#Hidden",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Trump",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Like",
+        "Hidden",
+        "fyp"
+      ],
+      "youtubeDescription": "‘Like a prison’: Hidden chaos at Trump’s G20\n\nReported via News.com.au.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Trump #Like #Hidden #fyp",
+      "videoQueries": [
+        "Trump interview speech news",
+        "Like prison Hidden chaos Trump news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "‘Like a prison’: Hidden chaos at Trump’s G20.",
+          "layout": "full",
+          "speakerName": "Trump",
+          "speakerRole": "President of the United States (2017–2021; sin",
+          "subjects": [
+            {
+              "name": "Trump",
+              "role": "President of the United States (2017–2021; sin",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Trump news footage",
+          "visualPrompt": "News broadcast footage for ‘Like a prison’: Hidden chaos at Trump’s G20",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_90ebf9beba",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
+      "hookHeadline": "NVIDIA MAY RELEASE THE GEFORCE RTX 6090 AND GEFORCE RTX ",
+      "viralTitle": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027. #shorts",
+      "summary": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
+      "sourceName": "GameGPU",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc2ROTTdVRWFtUlVFQ0RRUHJXTHZWX3Z4dk95bEJXdFp6RzBRYkI3Yk0xNjI3X20zVGRiLU45TnBrSkFRSENPd0FjTTVEN0NhVWFFbEFLNThzcUE0N1ZEVTRxU0loNk1jMEdnanRXSi1wakVwU0tKTUMyenl3UmFfakhPWi00bTJPaC1RS2dkV2FMM3BDWVlFUU81SGJmejBsUllncGY5X0ZIcmtZWDg1TlJmYjQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 17:56:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T22:48:52.681Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "GeForce RTX",
+          "canonicalTitle": "GeForce RTX 50 series",
+          "role": "Series of GPUs by Nvidia",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#GeForceRTX",
+        "#February",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "GeForce RTX",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "GeForceRTX",
+        "February",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.\n\nReported via GameGPU.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #GeForceRTX #February #fyp #news",
+      "videoQueries": [
+        "GeForce RTX interview speech news",
+        "NVIDIA may release the GeForce news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027..",
+          "layout": "full",
+          "speakerName": "GeForce RTX",
+          "speakerRole": "Series of GPUs by Nvidia",
+          "subjects": [
+            {
+              "name": "GeForce RTX",
+              "role": "Series of GPUs by Nvidia",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "GeForce RTX news footage",
+          "visualPrompt": "News broadcast footage for NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b1941a329c",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
+      "hookHeadline": "'OBSESSION' STAR INDE NAVARRETTE GAVE US HER HEAR ME OUT",
+      "viralTitle": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...intere #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=4LuzHT6PzwU",
+      "videoRefUrl": "https://www.youtube.com/watch?v=4LuzHT6PzwU",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-19T19:00:17+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T22:48:52.887Z",
+      "heroImageUrl": "https://i1.ytimg.com/vi/4LuzHT6PzwU/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Inde Navarrette",
+          "canonicalTitle": "Inde Navarrette",
+          "role": "American actress (born 2001)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Hear Me",
+          "canonicalTitle": "Lady (Hear Me Tonight)",
+          "role": "2000 single by Modjo",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Lady-modjo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#IndeNavarrette",
+        "#HearMe",
+        "#Obsession",
+        "#Hear"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Inde Navarrette",
+        "Hear Me",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "IndeNavarrette",
+        "HearMe",
+        "Obsession",
+        "Hear"
+      ],
+      "youtubeDescription": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #IndeNavarrette #HearMe #Obsession #Hear",
+      "videoQueries": [
+        "Inde Navarrette interview speech news",
+        "Obsession star Inde Navarrette gave news clip",
+        "Hear Me news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣.",
+          "layout": "full",
+          "speakerName": "Inde Navarrette",
+          "speakerRole": "American actress (born 2001)",
+          "subjects": [
+            {
+              "name": "Inde Navarrette",
+              "role": "American actress (born 2001)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Inde Navarrette news footage",
+          "visualPrompt": "News broadcast footage for 'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "Hear Me",
+          "speakerRole": "2000 single by Modjo",
+          "subjects": [
+            {
+              "name": "Inde Navarrette",
+              "role": "American actress (born 2001)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Hear Me",
+              "role": "2000 single by Modjo",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Lady-modjo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Hear Me news",
+          "visualPrompt": "Direct news footage showing key figures in 'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d58ada1c70",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Texas football news: Watch Arch Manning silence doubters early vs. Boise State in CFP",
+      "hookHeadline": "ARCH MANNING SILENCES DOUBTERS VS BOISE STATE",
+      "viralTitle": "Arch Manning’s CFP Debut vs Boise State #shorts",
+      "summary": "Arch Manning is set to silence early critics by performing in the CFP opener against Boise State.",
+      "sourceName": "ClutchPoints",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZUwzSFh2d3JEMHY0LVB0emYtSWk5RENYWHFWUV9YdkhoNk9uQUZoUDF4aEhlVUhrT1R5MDdSZ0Y1Zy1USHRRdy01dWM0Sngxb3ZpazVjcXI0TTUzaVBELXNZaldnVHdPLV9namJvVWJMNTI4NW41ZkV6WV8wSlRFdWNaWl9TWS1BcDJXY2NHMmZPeXJQXzBZdUZiRHBwWnVDZ2YxakZPZTBJTGpGMVJWRTgwWEs0UQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:40:04 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "boise state",
+      "createdAt": "2026-12-19T22:41:54.761Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Arch Manning",
+          "canonicalTitle": "Arch Manning",
+          "role": "American football player (born 2004)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#ArchManning",
+        "#TexasFootball",
+        "#CFP",
+        "#BoiseState",
+        "#CollegeFootball",
+        "#Longhorns",
+        "#FootballNews",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Arch Manning",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ArchManning",
+        "Texas",
+        "WatchArch",
+        "Manning",
+        "TexasFootball",
+        "CFP",
+        "BoiseState"
+      ],
+      "youtubeDescription": "Texas football news: Watch Arch Manning silence doubters early vs. Boise State in CFP\nArch Manning is set to silence early critics by performing in the CFP opener against Boise State.\nReported via ClutchPoints.\nFollow @qabid1 for fast daily world news.\n#ArchManning #TexasFootball #CFP #BoiseState #CollegeFootball #Longhorns #FootballNews #QAB #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Arch Manning Texas vs Boise State CFP",
+        "Texas Longhorns football Boise State matchup",
+        "Arch Manning pre-game interview Texas",
+        "Arch Manning early season performance",
+        "Arch Manning interview speech news",
+        "Texas football news Watch Arch news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Arch Manning enters the CFP opener against Boise State ready to silence early season doubters.",
+          "layout": "full",
+          "videoQuery": "Arch Manning Texas vs Boise State CFP",
+          "speakerName": "Arch Manning",
+          "speakerRole": "Texas Quarterback",
+          "subjects": [
+            {
+              "name": "Arch Manning",
+              "role": "American football player (born 2004)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-contrast slow-motion shot of Arch Manning in Texas uniform throwing a pass, stadium lights flaring, gritty tabloid aesthetic.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The matchup marks his first major test in the postseason bracket against the Broncos.",
+          "layout": "full",
+          "videoQuery": "Texas Longhorns football Boise State matchup",
+          "speakerName": "Arch Manning",
+          "speakerRole": "Texas Quarterback",
+          "subjects": [
+            {
+              "name": "Arch Manning",
+              "role": "American football player (born 2004)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Arch Manning on left, Boise State logo on right, bold red and white graphic overlay.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans expect a dominant performance to erase any lingering questions about his readiness.",
+          "layout": "full",
+          "videoQuery": "Arch Manning pre-game interview Texas",
+          "speakerName": "Arch Manning",
+          "speakerRole": "Texas Quarterback",
+          "subjects": [
+            {
+              "name": "Arch Manning",
+              "role": "American football player (born 2004)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Arch Manning’s face showing intense focus, crowd noise visualized as sound waves, punchy cut.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7cf9eb74fc",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
+      "hookHeadline": "STRICTLY FANS HAIL TABBY STOECKER AND ‘LEGENDARY’ MARK K",
+      "viralTitle": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first serie #shorts",
+      "summary": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
+      "sourceName": "London Evening Standard",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdzYwUXVWSVo4OG1OcHk3MlBvV1FXZVlUTTc0UHNFaDFmeTFlWXVGMUxkME5GUl9pLWV1aWRtV0RrN1Y5YkFWTFBXYWN0N2YzQjRHcDZLMFBOcUhScy1yNEtvQ2pZVWFsVlczVm1Lbnp6RDFFNldQNUUtS0lYdDIyZllPXzFjMzdvZXYtTkUza2E5QkY2OWhVdFQ0OHFVc1ZLdmpyRG04b2k?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:28:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#Strictly",
+      "createdAt": "2026-12-19T22:42:00.292Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Strictly",
+        "#TabbyStoecker",
+        "#MarkKarmalita",
+        "#Glitterball"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "Strictly",
+        "TabbyStoecker",
+        "MarkKarmalita",
+        "Glitterball"
+      ],
+      "youtubeDescription": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win\n\nReported via London Evening Standard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Strictly #TabbyStoecker #MarkKarmalita #Glitterball",
+      "videoQueries": [
+        "Strictly fans hail Tabby Stoecker news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "London Evening Standard",
+          "subjects": [],
+          "videoQuery": "strictly fans hail tabby news footage",
+          "visualPrompt": "News broadcast footage for Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bb25acacde",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+      "hookHeadline": "NDTV LIVE TV, LIVE ENGLISH NEWS CHANNEL, FREE LIVE STREA",
+      "viralTitle": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live Ne #shorts",
+      "summary": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+      "sourceName": "NDTV",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wMFg1cl9HcGJBVWJMdFVkc3VWN1VzVkFqTzVtMTg4TjhudHF2V1NnN2NaVVJ5VWl2WU1NWkJLeUdQQUw1TlBYdWJ4R3M?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 19:24:08 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T22:42:00.804Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Live",
+        "#LiveEnglish",
+        "#NewsChannel",
+        "#FreeLive"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Live",
+        "LiveEnglish",
+        "NewsChannel",
+        "FreeLive"
+      ],
+      "youtubeDescription": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News\n\nReported via NDTV.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Live #LiveEnglish #NewsChannel #FreeLive",
+      "videoQueries": [
+        "NDTV Live Live English News news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "NDTV",
+          "subjects": [],
+          "videoQuery": "ndtv english channel free news footage",
+          "visualPrompt": "News broadcast footage for NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5b4535bf34",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
+      "hookHeadline": "MEGABONK DEVELOPER'S SECRET IDENTITY REVEALED TO BE YOUT",
+      "viralTitle": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev #shorts",
+      "summary": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
+      "sourceName": "IGN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMjlkWXd4Z0tlSnc5ODVLZVBNVkJ5RzFjV3hXWlpQMUJ3U2NqeGRhVFo3Rl90RHQ3SGNsdVhVN3lWQzdlemZlV0gtUmU0LUhsVGZEZTRrS0xRNlhTeV9OMkthdnJmZWh1bEZyVThDQTVhNElSODd1R2ZKNmJRekJDelRTVWw5Y0xQSllhZ3l6cmlQRDRVQ3ZESl9VZXQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 19:28:19 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T22:42:01.644Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#MegabonkDeveloper",
+        "#SecretIdentity",
+        "#Revealed",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "MegabonkDeveloper",
+        "SecretIdentity",
+        "Revealed",
+        "fyp"
+      ],
+      "youtubeDescription": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev\n\nReported via IGN.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #MegabonkDeveloper #SecretIdentity #Revealed #fyp",
+      "videoQueries": [
+        "Megabonk Developer Secret Identity Revealed news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "IGN",
+          "subjects": [],
+          "videoQuery": "megabonk developer secret identity news footage",
+          "visualPrompt": "News broadcast footage for Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7d1a721693",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
+      "hookHeadline": "POSTGAME NOTES: #6 TENNESSEE 24, #11 IOWA 25",
+      "viralTitle": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25 #shorts",
+      "summary": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
+      "sourceName": "University of Tennessee Athletics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNejNjQU9PR1pUX19OSjFSeHlrTzZjLVkwYWRwSmZJbktOZ2JhNUNWZUlHVUtpNkFEUTYwX204a29NUm9LS1p0U21pY3J4N3JBN2dLOGxJRWIybmNfRXE1bjMtQ3I1ajNPZV9vMDgzSWxfTEthQ3hZRGNOM3ZFNzk1NXpaT3NhVmVYQktnZ1Radw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:30:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Tennessee",
+      "createdAt": "2026-12-19T22:42:02.527Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#PostgameNotes",
+        "#Tennessee",
+        "#Iowa",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "schools & campus",
+        "daily news",
+        "qab",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "PostgameNotes",
+        "Tennessee",
+        "Iowa",
+        "fyp"
+      ],
+      "youtubeDescription": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25\n\nReported via University of Tennessee Athletics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #PostgameNotes #Tennessee #Iowa #fyp",
+      "videoQueries": [
+        "Postgame Notes Tennessee Iowa news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "University of Tennessee Athletics",
+          "subjects": [],
+          "videoQuery": "postgame notes tennessee iowa news footage",
+          "visualPrompt": "News broadcast footage for Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_3f78112b25",
       "category": "world",
@@ -671,340 +1644,29 @@
       "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_19b4832500",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "‘Avengers: Doomsday’ shocking ending: Who dies and who heads to ‘Secret Wars’?",
-      "hookHeadline": "AVENGERS: DOOMSDAY ENDING REVEALED",
-      "viralTitle": "Who Dies in Avengers: Doomsday? #shorts",
-      "summary": "The Express Tribune reports on the shocking ending of 'Avengers: Doomsday' and which characters head to 'Secret Wars'.",
-      "sourceName": "The Express Tribune",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeEw4TlMyNVVNbFVZNmRWM045UDRXdkpuUnp6WEJDSDV2NGJDdXBRSGN5cnR0MlFaVzRVb0xLWWhxQk4wOG5hTkp6S2htQ2h0WDZfTHpndlZxQkZ3Z3dzeHdKTjhYMF93TmFzWGUzbjJicVM0dkgyOHBfdVJkZW1GZzRFaFAybFVDSEtDMGpxTmJfUmpkQlpPSjQyR0lWbVZjNXBTaUFUOVduVnRQ0gG0AUFVX3lxTFBUNVR6VTY3dEpjWnJjMW1rSVpxNmdya2h2ODNSaGdDVFptYlh3ek1sYzdUTlptb0tJQ2p0Mk54TmJKNXZuMEFwNVlKVzZSMWJZckotMFFOMXFVUE81YV9uNXFkR3dwTW5raXVGdHlGRGxqWmpEYWFKdUZQQXNJN3R5N2xDdklJaWJpYXpBNVl3V2l1aUUteTBJcWowMnFJQ0VFVnE4WEk5TlRwUnIxSWxQVGp1bg?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 10:08:04 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Secret Wars",
-      "createdAt": "2026-12-18T10:27:36.785Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Secret Wars",
-          "canonicalTitle": "Secret Wars",
-          "role": "1984–1985 Marvel Comics limited series",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#AvengersDoomsday",
-        "#Marvel",
-        "#SecretWars",
-        "#MCU",
-        "#MovieNews",
-        "#ExpressTribune",
-        "#FilmFacts",
-        "#SuperheroMovies",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Secret Wars",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "SecretWars",
-        "Avengers",
-        "Doomsday",
-        "fyp",
-        "AvengersDoomsday",
-        "Marvel",
-        "MCU"
-      ],
-      "youtubeDescription": "‘Avengers: Doomsday’ shocking ending: Who dies and who heads to ‘Secret Wars’?\nThe Express Tribune reports on the shocking ending of 'Avengers: Doomsday' and which characters head to 'Secret Wars'.\nReported via The Express Tribune.\nFollow @qabid1 for fast daily world news.\n#AvengersDoomsday #Marvel #SecretWars #MCU #MovieNews #ExpressTribune #FilmFacts #SuperheroMovies #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Avengers Doomsday ending reveal",
-        "Express Tribune Avengers Doomsday report",
-        "Marvel fans reacting Avengers Doomsday",
-        "Marvel Secret Wars characters",
-        "Avengers Doomsday trailer analysis",
-        "Marvel Cinematic Universe news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Avengers: Doomsday ends with shocking character deaths and a direct setup for Secret Wars.",
-          "layout": "full",
-          "videoQuery": "Avengers Doomsday ending reveal",
-          "speakerName": "QAB",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Secret Wars",
-              "role": "1984–1985 Marvel Comics limited series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Cinematic montage of Avengers characters in dramatic poses, dark lighting, title card 'AVENGERS: DOOMSDAY' appearing with glitch effect.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The Express Tribune details exactly who survives to bridge into the upcoming Secret Wars storyline.",
-          "layout": "full",
-          "videoQuery": "Express Tribune Avengers Doomsday report",
-          "speakerName": "QAB",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Secret Wars",
-              "role": "1984–1985 Marvel Comics limited series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left shows 'The Express Tribune' logo on newspaper texture; Right shows blurred comic book pages highlighting character names.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans are dissecting these final moments to predict the fate of key heroes in the next phase.",
-          "layout": "full",
-          "videoQuery": "Marvel fans reacting Avengers Doomsday",
-          "speakerName": "QAB",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Secret Wars",
-              "role": "1984–1985 Marvel Comics limited series",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Secretwars1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced cuts of social media comments and fan theories scrolling rapidly over a background of the Marvel Cinematic Universe logo.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b51de840da",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Uzbekistan Takes Its Place on the Global Stage at G20 Summit",
-      "hookHeadline": "UZBEKISTAN AT THE G20",
-      "viralTitle": "Uzbekistan Steps Onto The Global Stage At G20 Summit! #shorts",
-      "summary": "Uzbekistan takes its place on the global stage by participating in the G20 Summit.",
-      "sourceName": "The Diplomatic Insight",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9GQ2JBS0VER3YzRkdQSjhWRW13ZjVwb1hwVThYNGExdVNVNHh6eTNkOTdCQjQtV3VjYWdvUUU5cGdNcW1iV1kzOVhHQ2JMNVk5VmduVXRUaWpQbGNER2swdTdmY3VfeWJLWEV0RHBONHREWHlJaVdTdGhYTlR1NE0?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 10:03:09 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T10:28:47.812Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Uzbekistan",
-        "#G20",
-        "#G20Summit",
-        "#GlobalStage",
-        "#Diplomacy",
-        "#WorldNews",
-        "#Politics",
-        "#InternationalRelations",
-        "#QAB",
-        "#News",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "UzbekistanTakes",
-        "Place",
-        "GlobalStage",
-        "Summit",
-        "Uzbekistan",
-        "G20",
-        "G20Summit",
-        "Diplomacy",
-        "WorldNews"
-      ],
-      "youtubeDescription": "Uzbekistan Takes Its Place on the Global Stage at G20 Summit\nUzbekistan takes its place on the global stage by participating in the G20 Summit.\nReported via The Diplomatic Insight.\nFollow @qabid1 for fast daily world news.\n#Uzbekistan #G20 #G20Summit #GlobalStage #Diplomacy #WorldNews #Politics #InternationalRelations #QAB #News #shorts #viral",
-      "videoQueries": [
-        "Uzbekistan G20 Summit global stage",
-        "G20 Summit international leaders meeting",
-        "Uzbekistan state summit diplomatic event",
-        "Uzbekistan Takes Its Place the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Uzbekistan officially takes its place on the global stage at the high-profile G20 Summit.",
-          "layout": "full",
-          "videoQuery": "Uzbekistan G20 Summit global stage",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Dynamic news broadcast graphic showing Uzbekistan flag and G20 Summit location.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The major diplomatic appearance highlights the nation's growing presence in international politics and global economic talks.",
-          "layout": "full",
-          "videoQuery": "G20 Summit international leaders meeting",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [],
-          "visualPrompt": "Footage of international delegates gathering at the official G20 Summit venue.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_91eb5486ad",
-      "category": "tech",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
-      "hookHeadline": "ANTHROPIC CO-FOUNDER DANIELA AMODEI BECOMES AMERICA'S RICHES",
-      "viralTitle": "Anthropic's Daniela Amodei Makes History as America's Richest Self-Made Woman #shorts",
-      "summary": "Anthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.",
-      "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 01:00:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T10:29:37.881Z",
-      "heroImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREJsEApAEXBfJC-s5STTDgP53ao3cAir_kWEkcWZE9j5gHWtysxl6BARBjp-E",
-      "subjects": [],
-      "hashtags": [
-        "#Anthropic",
-        "#DanielaAmodei",
-        "#TechNews",
-        "#Startup",
-        "#ArtificialIntelligence",
-        "#BusinessNews",
-        "#WomenInTech",
-        "#Wealth",
-        "#America",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Anthropic",
-        "DanielaAmodei",
-        "America",
-        "fyp",
-        "TechNews",
-        "Startup",
-        "ArtificialIntelligence",
-        "BusinessNews"
-      ],
-      "youtubeDescription": "Anthropic's Daniela Amodei becomes the richest self-made woman in America\nAnthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.\nReported via CNBC.\nFollow @qabid1 for fast daily world news.\n#Anthropic #DanielaAmodei #TechNews #Startup #ArtificialIntelligence #BusinessNews #WomenInTech #Wealth #America #QAB #shorts #viral",
-      "videoQueries": [
-        "Daniela Amodei Anthropic interview",
-        "Daniela Amodei richest self-made woman",
-        "Anthropic AI tech news footage",
-        "Daniela Amodei business announcement",
-        "Anthropic Daniela Amodei becomes the news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Anthropic co-founder Daniela Amodei has officially become the richest self-made woman in America.",
-          "layout": "full",
-          "videoQuery": "Daniela Amodei Anthropic interview",
-          "speakerName": "Daniela Amodei",
-          "speakerRole": "Anthropic Co-Founder",
-          "subjects": [],
-          "visualPrompt": "Display Daniela Amodei portrait and headline news graphic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The massive milestone marks a major financial triumph for the prominent artificial intelligence executive.",
-          "layout": "full",
-          "videoQuery": "Daniela Amodei richest self-made woman",
-          "speakerName": "Daniela Amodei",
-          "speakerRole": "Anthropic Co-Founder",
-          "subjects": [],
-          "visualPrompt": "Show graphic highlighting milestone achievement and tech wealth.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Her leadership at the AI safety and research startup propelled her straight to the top of the financial charts.",
-          "layout": "full",
-          "videoQuery": "Anthropic AI tech news footage",
-          "speakerName": "Daniela Amodei",
-          "speakerRole": "Anthropic Co-Founder",
-          "subjects": [],
-          "visualPrompt": "Display Anthropic company logo and office workspace visuals.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_ef66d8ca44",
+      "headline": "Fashion’s image architect Law Roach, approves this message 😭We asked @luxurylaw fashion trends he...",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/CVJ3ACX-lks",
+      "usedSourceVideoIds": [
+        "dm:x9z8ny8"
+      ],
+      "finishedAt": "2026-12-19T22:48:47.951Z"
+    },
+    {
+      "id": "wn_b76d0315fe",
+      "headline": "Barcelona Beat Real Sociedad 3-0 Despite Playing With Ten Men",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-19T22:44:06.478Z"
+    },
     {
       "id": "wn_dd87ea2efe",
       "headline": "John Cena Undergoes New Hair Restoration Session Just Hours After Wrapping Latest Movie",

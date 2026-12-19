@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxv04xk4_52f8",
+    "createdAt": "2026-12-19T22:41:48.772Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6d4d313e-3bf1-4b3f-90dc-6e518a30d564/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
+      "videoId": "2940111158",
+      "vodOffset": 5218,
+      "createdAt": "2026-11-25T06:58:25Z",
+      "gameId": "509672",
+      "titleKey": "tota::kkkkkkkkkkkkkkkk",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "kkkkkkkkkkkkkkkk",
+      "viewCount": 752,
+      "durationSec": 49.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6d4d313e-3bf1-4b3f-90dc-6e518a30d564/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Reveals The Shocking Pain Behind His Split Tongue #shorts",
+      "hookHeadline": "HE REGRETS CUTTING HIS TONGUE",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "EXTREME BODY REGRET",
+      "thumbPill": "WATCH TRUTH",
+      "thumbScenePrompt": "Cinematic dark documentary studio portrait of Tota talking somberly into a broadcast mic under moody rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "TOTA",
+        "mainTitle": "BIG REGRET",
+        "bottomLine": "TOTAL RUIN",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota sitting in front of a dark podcast studio microphone, hands gesturing in regret, shrouded in moody crimson shadows."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 42,
+          "reason": "bizarre confession about tongue bifurcation regret"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "He permanently altered his body, but regrets it deeply.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "EXTREME BODY REGRET"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "EXTREME BODY REGRET"
+        }
+      ],
+      "hookReason": "A shocking real confession about extreme body modification creates instant curiosity and high retention.",
+      "youtubeDescription": "Tota discusses the intense pain and permanent speech damage from splitting his tongue. Streamer credit: @TOTAAMC on TWITCH.\n\n#shorts #tota #storytime #podcast #regret"
+    }
+  },
+  {
     "id": "prop_mxumj5uv_2e32",
     "createdAt": "2026-12-19T16:20:58.087Z",
     "status": "PENDING",
