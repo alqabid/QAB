@@ -1,5 +1,141 @@
 [
   {
+    "id": "prop_mxu8vv92_c81d",
+    "createdAt": "2026-12-19T09:58:56.246Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d7459def-7198-4e02-a5a4-067df1f67a0f/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
+      "videoId": "2940111158",
+      "vodOffset": 13485,
+      "createdAt": "2026-11-25T09:16:16Z",
+      "gameId": "509672",
+      "titleKey": "tota::nois-cria-kkkkkkkk",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "ÉNOIS CRIA KKKKKKKK",
+      "viewCount": 1593,
+      "durationSec": 16.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d7459def-7198-4e02-a5a4-067df1f67a0f/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:SmoothUnusualLyrebirdHumbleLife-DyWhZ0vHyX62irKc",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/SmoothUnusualLyrebirdHumbleLife-DyWhZ0vHyX62irKc",
+        "videoId": "2940111158",
+        "vodOffset": 2188,
+        "createdAt": "2026-11-25T06:08:59Z",
+        "gameId": "509672",
+        "titleKey": "tota::covardia-com-eliza-kkkkkkkk",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "COVARDIA COM A ELIZA KKKKKKKK",
+        "viewCount": 1175,
+        "durationSec": 16.1,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0cecf20b-23ee-43c9-b1eb-0d59ad7c333b/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Completely Snapped Over This 💀 #shorts",
+      "hookHeadline": "TOTA SNAPS OVER SNEAKERS",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "TAKE THEM OFF",
+      "thumbPill": "PURE CHAOS",
+      "thumbScenePrompt": "Cinematic dark documentary lighting illuminating a distressed streamer screaming at sandy footwear on a tropical island set with sharp rim lights and heavy shadows.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "TOTA",
+        "mainTitle": "NO SNEAKERS",
+        "bottomLine": "ON THE ISLAND",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota pointing aggressively downward in disbelief, wearing an oversized dark streetwear hoodie under harsh top-down studio spotlights against an ominous dim island backdrop."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 3,
+          "endSec": 15.6,
+          "reason": "chaotic rant about taking off shoes on an island"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0.5,
+          "endSec": 11.5,
+          "reason": "playful banter and chaotic laughter reaction"
+        }
+      ],
+      "introVoText": "Tota could not believe what someone wore on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 18,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "TAKE THEM OFF"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "TAKE THEM OFF"
+        }
+      ],
+      "hookReason": "The sheer confusion and explosive vocal outburst immediately compel viewers to find out who wore shoes where they shouldn't.",
+      "youtubeDescription": "Tota loses his mind over someone's footwear choice. Watch Tota live on TWITCH: https://twitch.tv/TOTAAMC\n\n#tota #twitch #streamer #clips #shorts"
+    }
+  },
+  {
     "id": "prop_mxtunerd_c89b",
     "createdAt": "2026-12-19T03:20:27.001Z",
     "status": "PENDING",

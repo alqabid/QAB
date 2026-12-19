@@ -1,6 +1,657 @@
 {
-  "updatedAt": "2026-12-19T03:29:56.277Z",
+  "updatedAt": "2026-12-19T10:11:17.188Z",
   "stories": [
+    {
+      "id": "wn_3f78112b25",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "See Santa arrive at C.A. Weis Elementary by helicopter in Pensacola",
+      "hookHeadline": "SANTA LANDS BY HELICOPTER AT PENSACOLA SCHOOL",
+      "viralTitle": "Santa's Helicopter Arrival in Pensacola #shorts",
+      "summary": "Santa Claus arrived at C.A. Weis Elementary in Pensacola via helicopter.",
+      "sourceName": "Pensacola News Journal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUFB5NkRkN1ByYm55c0F5blkwZzRKNXVKanJpeE1WckJJU2V1X2RDb0MxWlZVSUxiaDMzOWlTVzB6TUtDQXZoLWF2SjVSenNNZ0pVTmdDb1RrOHNuaXpDVjdMNW5sS2ZyQTBFY3ZXcTMzRUVwRTVPN1ZvNTFfZ2UtUFNuMzRXWTdSVzVaSDMtM3J4dDZKNEN5cWl5LU81WmZic0VYRzk0THBmWldGWmlWUkZHNzJ3QjNUQjA4Uy1UZm9LWlNLek1GYlpkT2lzbXlBdzVwRnJtZmxWXzVW?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 10:00:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Santa",
+      "createdAt": "2026-12-19T10:03:01.896Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Santa",
+        "#Pensacola",
+        "#WeisElementary",
+        "#HolidayMagic",
+        "#FloridaNews",
+        "#Christmas",
+        "#Helicopter",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Santa",
+        "WeisElementary",
+        "Pensacola",
+        "fyp",
+        "HolidayMagic",
+        "FloridaNews",
+        "Christmas",
+        "Helicopter"
+      ],
+      "youtubeDescription": "See Santa arrive at C.A. Weis Elementary by helicopter in Pensacola\nSanta Claus arrived at C.A. Weis Elementary in Pensacola via helicopter.\nReported via Pensacola News Journal.\nFollow @qabid1 for fast daily world news.\n#Santa #Pensacola #WeisElementary #HolidayMagic #FloridaNews #Christmas #Helicopter #QAB #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Santa helicopter arrival C.A. Weis Elementary",
+        "Pensacola Santa helicopter reaction",
+        "Santa interacting students Pensacola school",
+        "Pensacola Santa Claus helicopter",
+        "C.A. Weis Elementary Christmas event",
+        "Santa lands Pensacola school"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Santa Claus arrived at C.A. Weis Elementary in Pensacola by helicopter.",
+          "layout": "full",
+          "videoQuery": "Santa helicopter arrival C.A. Weis Elementary",
+          "speakerName": "Santa Claus",
+          "speakerRole": "Holiday Icon",
+          "subjects": [],
+          "visualPrompt": "A helicopter landing on the school playground with Santa stepping out, children cheering.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The surprise aerial arrival brought massive excitement to the elementary school.",
+          "layout": "full",
+          "videoQuery": "Pensacola Santa helicopter reaction",
+          "speakerName": "Narrator",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Close-up of children looking up in awe as the helicopter hovers, then landing.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This unique holiday spectacle marked a memorable start to the season for students.",
+          "layout": "full",
+          "videoQuery": "Santa interacting students Pensacola school",
+          "speakerName": "Narrator",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Santa hugging children and handing out gifts on the school lawn.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_156ff862cc",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Was Chelsea Green Able to Beat Blake Monroe on Big 12/18 WWE SmackDown?",
+      "hookHeadline": "CHELSEA GREEN FACES BLAKE MONROE ON WWE SMACKDOWN",
+      "viralTitle": "Chelsea Green Steps Into WWE SmackDown Ring! #shorts",
+      "summary": "Canadian professional wrestler Chelsea Green faces Blake Monroe on the December 18th edition of WWE SmackDown.",
+      "sourceName": "Last Word On Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbThpRy1haElIZV9ldXdaTHMwVWpTdDFvdDdnQUtLWmQ5aDFsQnU3SEZvMTVpZGYxcjNpUXIxLWx4a1hqTUtPXzRnUG1YMkhoN0NpbW0wY1oyRS04UnlibXRzNTluanhhdkVKem1wY0hQeXZtSHRKckpDbHdGbzBZWDVpd3QxODRoazRVZHhMZWZJLWd1MHllZGF6TjF2dTRJaVdfTTNZMjFHOUVXUFhKVUxrcG91c1U?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 09:46:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Big 12",
+      "createdAt": "2026-12-19T10:04:10.877Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Chelsea Green",
+          "canonicalTitle": "Chelsea Green",
+          "role": "Canadian professional wrestler and stuntwoman ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "WWE SmackDown",
+          "canonicalTitle": "WWE SmackDown",
+          "role": "Professional wrestling television program",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/WWE_SmackDown_%282024%29_Logo.svg/1280px-WWE_SmackDown_%282024%29_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#WWESmackDown",
+        "#ChelseaGreen",
+        "#Wrestling",
+        "#WWE",
+        "#Big1218",
+        "#ProWrestling",
+        "#SmackDown",
+        "#WrestlingNews",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Chelsea Green",
+        "WWE SmackDown",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ChelseaGreen",
+        "WWESmackDown",
+        "Able",
+        "BeatBlake",
+        "Wrestling",
+        "WWE"
+      ],
+      "youtubeDescription": "Was Chelsea Green Able to Beat Blake Monroe on Big 12/18 WWE SmackDown?\nCanadian professional wrestler Chelsea Green faces Blake Monroe on the December 18th edition of WWE SmackDown.\nReported via Last Word On Sports.\nFollow @qabid1 for fast daily world news.\n#WWESmackDown #ChelseaGreen #Wrestling #WWE #Big1218 #ProWrestling #SmackDown #WrestlingNews #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Chelsea Green WWE SmackDown match",
+        "Chelsea Green professional wrestler interview",
+        "WWE SmackDown wrestling ring action",
+        "Chelsea Green interview speech news",
+        "Was Chelsea Green Able Beat news clip",
+        "WWE SmackDown news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Canadian professional wrestler Chelsea Green stepped into the ring to face Blake Monroe on WWE SmackDown.",
+          "layout": "full",
+          "videoQuery": "Chelsea Green WWE SmackDown match",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Chelsea Green",
+              "role": "Canadian professional wrestler and stuntwoman ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Action shot of professional wrestler Chelsea Green in the WWE ring.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Fans tuned in to see if the stuntwoman could secure a victory during the major wrestling event.",
+          "layout": "full",
+          "videoQuery": "Chelsea Green professional wrestler interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Chelsea Green",
+              "role": "Canadian professional wrestler and stuntwoman ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Crowd cheering and focused camera on the wrestling ring ropes.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_dd87ea2efe",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "John Cena Undergoes New Hair Restoration Session Just Hours After Wrapping Latest Movie",
+      "hookHeadline": "JOHN CENA'S HAIR RESTORATION SESSION",
+      "viralTitle": "John Cena Gets Hair Restoration After Movie Wrap! #shorts",
+      "summary": "WWE star and actor John Cena underwent a new hair restoration session just hours after wrapping his latest film.",
+      "sourceName": "NDTV Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQNjNfUzUtRXhXTUpHQ0VfTjA5N01xT2Y3dlVUb1FUbEZBdFExTnFlVy1QdE9COVZrcEpBSjRXWkw1RkZYZ2lyX1hwdUhDal94TWxKY3VlanYwWlp0RU5PMkZ6ZUZzRXhqYXJaT3ZMSFVjNkZERXJqbVNfMnF6ZWtkRjRNQkRhc1hmb2tueUVjU0JISC1TRnE0dm5zNzUxbW5NbkxzdEowSGNMM2c5eFhnTnJNbmhsS3Z1RE5XZlZaaXFvTjdoNGc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 05:53:54 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-19T10:04:42.309Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#JohnCena",
+        "#WWE",
+        "#HairRestoration",
+        "#MovieNews",
+        "#CelebrityNews",
+        "#Entertainment",
+        "#NDTVSports",
+        "#Trending",
+        "#News",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "JohnCena",
+        "Undergoes",
+        "HairRestoration",
+        "SessionJust",
+        "WWE",
+        "MovieNews",
+        "CelebrityNews",
+        "Entertainment",
+        "NDTVSports"
+      ],
+      "youtubeDescription": "John Cena Undergoes New Hair Restoration Session Just Hours After Wrapping Latest Movie\nWWE star and actor John Cena underwent a new hair restoration session just hours after wrapping his latest film.\nReported via NDTV Sports.\nFollow @qabid1 for fast daily world news.\n#JohnCena #WWE #HairRestoration #MovieNews #CelebrityNews #Entertainment #NDTVSports #Trending #News #shorts #viral #trending",
+      "videoQueries": [
+        "John Cena hair restoration session",
+        "John Cena movie wrap interview",
+        "John Cena latest movie production",
+        "John Cena Undergoes New Hair news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "WWE legend John Cena just underwent a brand new hair restoration session.",
+          "layout": "full",
+          "videoQuery": "John Cena hair restoration session",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Fast-cut graphic showing John Cena's latest news headline.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The procedure took place mere hours after he wrapped filming on his latest movie.",
+          "layout": "full",
+          "videoQuery": "John Cena movie wrap interview",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [],
+          "visualPrompt": "Dynamic split screen highlighting movie set production.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ed74b3c522",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "Where Egypt, China and the Global South Stand After the G20 Summit",
+      "hookHeadline": "EGYPT, CHINA, AND THE GLOBAL SOUTH AT THE G20",
+      "viralTitle": "Where Egypt, China & Global South Stand After G20! #shorts",
+      "summary": "Modern Diplomacy examines the exact positions of Egypt, China, and the Global South following the G20 Summit.",
+      "sourceName": "Modern Diplomacy",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS0NvVDZ6X0dyWlpsZlJxeDlGMUM4bEJMemxhZm9kWFBMNlE2MDI1T2RGTV92LVc5STMxTEg5dzczNThERkxIRVB5VHd6cWE2Y253c250VkNXVjhaS2prTW9TRUR5SWdWUFRuc3dmUi1JbTlwZWRPYVF0bTJ6X0cySjJ5cm1ocHZhUEtFODRfSHAzOXg3czF0Mk52NDRSSzQwXzRCdUFfcw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 08:30:51 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T10:05:50.729Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#G20",
+        "#Egypt",
+        "#China",
+        "#GlobalSouth",
+        "#WorldNews",
+        "#Politics",
+        "#Diplomacy",
+        "#G20Summit",
+        "#NewsShorts",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "WhereEgypt",
+        "China",
+        "GlobalSouth",
+        "StandAfter",
+        "G20",
+        "Egypt",
+        "WorldNews",
+        "Politics",
+        "Diplomacy"
+      ],
+      "youtubeDescription": "Where Egypt, China and the Global South Stand After the G20 Summit\nModern Diplomacy examines the exact positions of Egypt, China, and the Global South following the G20 Summit.\nReported via Modern Diplomacy.\nFollow @qabid1 for fast daily world news.\n#G20 #Egypt #China #GlobalSouth #WorldNews #Politics #Diplomacy #G20Summit #NewsShorts #QAB #shorts #viral",
+      "videoQueries": [
+        "Egypt G20 Summit leaders meeting",
+        "Modern Diplomacy G20 analysis",
+        "China G20 Summit delegates speech",
+        "Global South G20 diplomatic talks",
+        "Where Egypt China and the news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Egypt, China, and the Global South take center stage following the latest G20 summit.",
+          "layout": "full",
+          "videoQuery": "Egypt G20 Summit leaders meeting",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "Bold graphic showing Egypt, China, and the G20 Summit location.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Modern Diplomacy breaks down the critical diplomatic stances adopted by developing nations.",
+          "layout": "full",
+          "videoQuery": "Modern Diplomacy G20 analysis",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "Document highlights showing geopolitical analysis of the Global South.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Strategic alliances shift as Beijing and Cairo navigate post-summit global economic policies.",
+          "layout": "full",
+          "videoQuery": "China G20 Summit delegates speech",
+          "speakerName": "News Anchor",
+          "speakerRole": "Lead Presenter",
+          "subjects": [],
+          "visualPrompt": "Clips of international delegates at the G20 summit table.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7023b67ebe",
+      "category": "tech",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Live coverage: SpaceX to launch Amazon Leo satellites from Florida",
+      "hookHeadline": "SPACEX TO LAUNCH AMAZON LEO SATELLITES",
+      "viralTitle": "SpaceX Set To Launch Amazon Leo Satellites Live From Florida #shorts",
+      "summary": "SpaceX is providing live coverage for the upcoming launch of Amazon Leo satellites from Florida.",
+      "sourceName": "Spaceflight Now",
+      "sourceUrl": "https://spaceflightnow.com/2026/12/18/live-coverage-spacex-to-launch-amazon-leo-satellites-from-florida/",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 00:50:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T10:07:02.276Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQSZuFYzWG3INrF-Luwew5drK-oI1jgTALmLbQinMECnc0qWwLh-lKptwA2o6g",
+      "subjects": [
+        {
+          "name": "Amazon Leo",
+          "canonicalTitle": "Amazon Leo",
+          "role": "Amazon satellite constellation and internet se",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/KA-03_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#SpaceX",
+        "#Amazon",
+        "#Leo",
+        "#Satellites",
+        "#Florida",
+        "#Space",
+        "#Tech",
+        "#Launch",
+        "#News",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Amazon Leo",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "AmazonLeo",
+        "Live",
+        "Amazon",
+        "Florida",
+        "SpaceX",
+        "Leo",
+        "Satellites"
+      ],
+      "youtubeDescription": "Live coverage: SpaceX to launch Amazon Leo satellites from Florida\nSpaceX is providing live coverage for the upcoming launch of Amazon Leo satellites from Florida.\nReported via Spaceflight Now.\nFollow @qabid1 for fast daily world news.\n#SpaceX #Amazon #Leo #Satellites #Florida #Space #Tech #Launch #News #QAB #shorts #viral",
+      "videoQueries": [
+        "SpaceX Amazon Leo satellite launch Florida",
+        "Amazon Leo satellite constellation",
+        "SpaceX live coverage Florida launch",
+        "Amazon Leo interview speech news",
+        "Live coverage SpaceX launch Amazon news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "SpaceX is launching Amazon Leo satellites from Florida with live coverage provided.",
+          "layout": "full",
+          "videoQuery": "SpaceX Amazon Leo satellite launch Florida",
+          "speakerName": "SpaceX",
+          "speakerRole": "Launch Provider",
+          "subjects": [
+            {
+              "name": "Amazon Leo",
+              "role": "Amazon satellite constellation and internet se",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/KA-03_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "SpaceX rocket preparing for launch in Florida.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The mission deploys Amazon Leo, an advanced satellite constellation and internet service.",
+          "layout": "full",
+          "videoQuery": "Amazon Leo satellite constellation",
+          "speakerName": "Amazon Leo",
+          "speakerRole": "Satellite Constellation",
+          "subjects": [
+            {
+              "name": "Amazon Leo",
+              "role": "Amazon satellite constellation and internet se",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/KA-03_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Animation of satellites orbiting Earth.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_640c5abb70",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "NBA YoungBoy’s reaction to being named our Best Rapper Alive for 2025 🏆",
+      "hookHeadline": "NBA YOUNGBOY'S REACTION TO BEING NAMED BEST RAPPER ALIVE FOR",
+      "viralTitle": "NBA YoungBoy Named Best Rapper Alive For 2025 By Complex #shorts",
+      "summary": "NBA YoungBoy reacts to being named the Best Rapper Alive for 2025 by Complex.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=Yg8uKQJvFxg",
+      "videoRefUrl": "https://www.youtube.com/watch?v=Yg8uKQJvFxg",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-18T19:00:15+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-19T10:08:01.187Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/Yg8uKQJvFxg/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "NBA YoungBoy",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/NBA_YOUNGBOY_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#nbayoungboy",
+        "#complex",
+        "#bestrapperalive",
+        "#hiphop",
+        "#rapnews",
+        "#music",
+        "#2025",
+        "#viral",
+        "#shorts",
+        "#trending",
+        "#hiphopnews",
+        "#genznews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "NBA YoungBoy",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "NBAYoungBoy",
+        "BestRapper",
+        "Alive",
+        "fyp",
+        "nbayoungboy",
+        "complex",
+        "bestrapperalive"
+      ],
+      "youtubeDescription": "NBA YoungBoy’s reaction to being named our Best Rapper Alive for 2025 🏆\nNBA YoungBoy reacts to being named the Best Rapper Alive for 2025 by Complex.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#nbayoungboy #complex #bestrapperalive #hiphop #rapnews #music #2025 #viral #shorts #trending #hiphopnews #genznews",
+      "videoQueries": [
+        "NBA YoungBoy Complex interview 2025",
+        "NBA YoungBoy best rapper alive reaction",
+        "NBA YoungBoy music news Complex",
+        "NBA YoungBoy interview speech news",
+        "NBA YoungBoy reaction being named news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Complex officially named NBA YoungBoy the Best Rapper Alive for the year 2025.",
+          "layout": "full",
+          "videoQuery": "NBA YoungBoy Complex interview 2025",
+          "speakerName": "Complex",
+          "speakerRole": "Culture Publication",
+          "subjects": [
+            {
+              "name": "NBA YoungBoy",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/NBA_YOUNGBOY_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Complex headline graphic showing NBA YoungBoy as Best Rapper Alive for 2025",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The major title sparked immediate reactions online from hip-hop fans across social media platforms.",
+          "layout": "full",
+          "videoQuery": "NBA YoungBoy best rapper alive reaction",
+          "speakerName": "Fans",
+          "speakerRole": "Social Media Audience",
+          "subjects": [
+            {
+              "name": "NBA YoungBoy",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/NBA_YOUNGBOY_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Social media feeds scrolling with fan reactions to the ranking",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_e3e05ea62f",
       "category": "politics",
@@ -460,142 +1111,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ed4aa783a5",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest",
-      "hookHeadline": "NVIDIA STOCK VOLATILITY EXPLAINED",
-      "viralTitle": "Why Nvidia Stock Is Suddenly Moving Like A Rollercoaster #shorts",
-      "summary": "Three primary market forces are driving massive fluctuations in Nvidia’s stock price, with one specific factor posing the greatest risk.",
-      "sourceName": "Barron's",
-      "sourceUrl": "https://www.barrons.com/articles/nvidia-stock-lutnick-chips-ai-e5ff0754",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 08:30:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T17:19:46.469Z",
-      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRheulPp6JXiyZKXeKy_Dkpybh391yhOxsYstnS_RQZEPUKe_yYVhfKU3crVmI",
-      "subjects": [
-        {
-          "name": "Forces Are Driving",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        },
-        {
-          "name": "Key One",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/One-man_band_street_musician_Key_West_FL_February_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Nvidia",
-        "#StockMarket",
-        "#Investing",
-        "#NVDA",
-        "#FinanceNews",
-        "#TechStocks",
-        "#WallStreet",
-        "#MarketWatch",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Forces Are Driving",
-        "Key One",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "ForcesAreDriving",
-        "KeyOne",
-        "Forces",
-        "DrivingNvidia",
-        "Nvidia",
-        "StockMarket"
-      ],
-      "youtubeDescription": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest\nThree primary market forces are driving massive fluctuations in Nvidia’s stock price, with one specific factor posing the greatest risk.\nReported via Barron's.\nFollow @qabid1 for fast daily world news.\n#Nvidia #StockMarket #Investing #NVDA #FinanceNews #TechStocks #WallStreet #MarketWatch #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Nvidia stock market trading floor",
-        "Nvidia stock ticker analysis",
-        "Nvidia investment news report",
-        "Nvidia stock market analysis",
-        "Nvidia trading floor footage",
-        "Nvidia corporate headquarters exterior"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Nvidia stock is currently facing extreme volatility driven by three distinct and powerful market forces.",
-          "layout": "full",
-          "videoQuery": "Nvidia stock market trading floor",
-          "speakerName": "N/A",
-          "speakerRole": "Market Analyst",
-          "subjects": [
-            {
-              "name": "Forces Are Driving",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fast-paced motion graphics showing a fluctuating stock ticker line over an Nvidia logo.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The primary driver remains the scariest, highlighting significant structural risks within the company's current valuation.",
-          "layout": "full",
-          "videoQuery": "Nvidia stock ticker analysis",
-          "speakerName": "N/A",
-          "speakerRole": "Market Analyst",
-          "subjects": [
-            {
-              "name": "Key One",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/One-man_band_street_musician_Key_West_FL_February_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of a professional trader looking concerned at multiple monitors displaying red stock charts.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Investors are now closely monitoring these shifts as the chip giant navigates this intense period.",
-          "layout": "full",
-          "videoQuery": "Nvidia investment news report",
-          "speakerName": "N/A",
-          "speakerRole": "Market Analyst",
-          "subjects": [
-            {
-              "name": "Forces Are Driving",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg/1280px-Two_of_the_driving_forces_behind_AVO_%28heic0212a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "B-roll of Nvidia microchips and server hardware racks in a high-tech data center.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.1-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_19b4832500",
       "category": "world",
       "region": "global",
@@ -927,111 +1442,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_10342468fc",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Huda Takes a Second to Break Down Her Look",
-      "hookHeadline": "HUDA TAKES A SECOND TO BREAK DOWN HER LOOK",
-      "viralTitle": "Huda Breaks Down Her Iconic Look With Complex #shorts",
-      "summary": "Beauty mogul Huda takes a moment with Complex to break down her signature look step-by-step.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=dACsxu7j-Y0",
-      "videoRefUrl": "https://www.youtube.com/watch?v=dACsxu7j-Y0",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-17T16:32:37+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T10:30:31.819Z",
-      "heroImageUrl": "https://i1.ytimg.com/vi/dACsxu7j-Y0/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#Huda",
-        "#Complex",
-        "#Beauty",
-        "#Makeup",
-        "#Makeuptransformation",
-        "#Grwm",
-        "#Beautyroutine",
-        "#Viral",
-        "#Trending",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "HudaTakes",
-        "Second",
-        "BreakDown",
-        "Look",
-        "Huda",
-        "Complex",
-        "Beauty",
-        "Makeup"
-      ],
-      "youtubeDescription": "Huda Takes a Second to Break Down Her Look\nBeauty mogul Huda takes a moment with Complex to break down her signature look step-by-step.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Huda #Complex #Beauty #Makeup #Makeuptransformation #Grwm #Beautyroutine #Viral #Trending #Shorts #shorts #viral",
-      "videoQueries": [
-        "Huda Complex interview look breakdown",
-        "Huda makeup routine Complex video",
-        "Huda beauty look breakdown interview",
-        "Huda Takes Second Break Down news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Beauty icon Huda sat down with Complex to break down every detail of her signature look.",
-          "layout": "full",
-          "videoQuery": "Huda Complex interview look breakdown",
-          "speakerName": "Huda",
-          "speakerRole": "Beauty Mogul",
-          "subjects": [],
-          "visualPrompt": "Huda sitting down in the Complex studio ready to talk beauty.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The creator walked fans through her exact routine in a quick feature for the YouTube channel.",
-          "layout": "full",
-          "videoQuery": "Huda makeup routine Complex video",
-          "speakerName": "Huda",
-          "speakerRole": "Beauty Mogul",
-          "subjects": [],
-          "visualPrompt": "Close up of Huda explaining her glam process.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "You can catch the full breakdown right now over on the official Complex YouTube channel.",
-          "layout": "full",
-          "videoQuery": "Huda beauty look breakdown interview",
-          "speakerName": "Huda",
-          "speakerRole": "Beauty Mogul",
-          "subjects": [],
-          "visualPrompt": "Complex YouTube channel banner and video thumbnail.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_955f02344f",
       "category": "world",
       "region": "us",
@@ -1259,6 +1669,18 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_ed4aa783a5",
+      "headline": "3 Forces Are Driving Nvidia’s Rollercoaster Stock Moves— the Key One Is the Scariest",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/ftiq_4pUbSA",
+      "usedSourceVideoIds": [
+        "dm:xa58ii4"
+      ],
+      "finishedAt": "2026-12-19T10:02:55.443Z"
+    },
     {
       "id": "wn_34790a9397",
       "headline": "\"Obsession\" breakout star @IndeNavarrette sits with Complex's @JilllianSuperstar to talk about...",
