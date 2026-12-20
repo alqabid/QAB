@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxw2m0v5_886c",
+    "createdAt": "2026-12-20T16:38:51.617Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/308f8c77-798a-4100-b27c-605128b70a50/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/DeafStylishAardvarkDeIlluminati-uQcsLQRsZDolmD9R",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DeafStylishAardvarkDeIlluminati-uQcsLQRsZDolmD9R",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/DeafStylishAardvarkDeIlluminati-uQcsLQRsZDolmD9R",
+      "videoId": "2963594273",
+      "vodOffset": 16664,
+      "createdAt": "2026-12-20T05:51:08Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::lmaooo",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "lmaooo",
+      "viewCount": 618,
+      "durationSec": 46.2,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/308f8c77-798a-4100-b27c-605128b70a50/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Couldn't Keep A Straight Face 😂 #shorts",
+      "hookHeadline": "DUKE DENNIS COULD NOT STOP LAUGHING",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "CANNOT STOP LAUGHING",
+      "thumbPill": "GUESS THE SCENT",
+      "thumbScenePrompt": "Duke Dennis smirking while clutching a dark designer hoodie and holding a sleek cologne atomizer under moody cinematic rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "HE CRACKED",
+        "bottomLine": "CANNOT LAUGH",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis pulled up in an oversized dark streetwear hoodie, smirking under dramatic moody studio rim lighting while holding a luxury black cologne bottle."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 21,
+          "endSec": 44.2,
+          "reason": "duke's cologne atomizer guess test"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis could barely keep a straight face on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "CANNOT STOP LAUGHING"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CANNOT STOP LAUGHING"
+        }
+      ],
+      "hookReason": "Viewers immediately want to know why Duke is hiding his face under his hoodie and what he is spraying.",
+      "youtubeDescription": "Duke Dennis tries his hardest not to laugh before pulling out the atomizer on stream. Credit: @DUKE on TWITCH. #dukedennis #twitch #shorts #trending"
+    }
+  },
+  {
     "id": "prop_mxvo65ao_109f",
     "createdAt": "2026-12-20T09:54:36.240Z",
     "status": "PENDING",
