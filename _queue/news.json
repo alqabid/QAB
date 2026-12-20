@@ -1,24 +1,156 @@
 {
-  "updatedAt": "2026-12-20T16:48:42.421Z",
+  "updatedAt": "2026-12-20T23:10:42.750Z",
   "stories": [
     {
-      "id": "wn_3dbf01f993",
+      "id": "wn_7dd1b4c62f",
+      "category": "world",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+      "hookHeadline": "BEAU GREAVES ELECTRIC COMEBACK STEALS LITTLER'S THUNDER",
+      "viralTitle": "Beau Greaves Steals Littler's Thunder #shorts",
+      "summary": "Beau Greaves executed an electric comeback to overcome Luke Littler in a major darts match.",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWDBhbDl0V3A5NnF6eF84WlVIMnp6bFROQUV0ZFg2amFwQThOSjdZdzdLSUExZlN1VGc2d1lRTjliU2Z5NG1YTTROYlpBRE8wMnlTOWM3ZFViUl9SSGwzZlprcFZrbjFuNlRtTExDYTk2NFh6VG1RWlI0bG1oZkRxR1czYkxCc042dmdPemRaR2J6aVFFaXVfR2JmTFNzWFMyTzV5X2VWSGdRSHpqRXZFYzZIUFFnRTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 23:05:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Beau Greaves",
+      "createdAt": "2026-12-20T23:10:34.377Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Luke Littler",
+          "canonicalTitle": "Luke Littler",
+          "role": "English darts player (born 2007)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Darts",
+        "#LukeLittler",
+        "#BeauGreaves",
+        "#PDCDarts",
+        "#DartsNews",
+        "#Comeback",
+        "#Sports",
+        "#Shorts",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Luke Littler",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "LukeLittler",
+        "BeauGreaves",
+        "fyp",
+        "news",
+        "Darts",
+        "PDCDarts",
+        "DartsNews"
+      ],
+      "youtubeDescription": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder\nBeau Greaves executed an electric comeback to overcome Luke Littler in a major darts match.\nReported via The Guardian.\nFollow @qabid1 for fast daily world news.\n#Darts #LukeLittler #BeauGreaves #PDCDarts #DartsNews #Comeback #Sports #Shorts #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Beau Greaves vs Luke Littler darts match",
+        "Luke Littler darts interview",
+        "Beau Greaves darts comeback",
+        "PDC Darts final highlights",
+        "Luke Littler interview speech news",
+        "Beau Greaves produces electric comeback news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Beau Greaves executed an electric comeback to steal the spotlight from Luke Littler.",
+          "layout": "full",
+          "videoQuery": "Beau Greaves vs Luke Littler darts match",
+          "speakerName": "Beau Greaves",
+          "speakerRole": "Darts Player",
+          "subjects": [
+            {
+              "name": "Luke Littler",
+              "role": "English darts player (born 2007)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-angle shot of darts tournament arena, crowd roaring, close-up of darts hitting board, split screen of two players.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The English darts star delivered a performance that completely overturned the expected outcome.",
+          "layout": "full",
+          "videoQuery": "Luke Littler darts interview",
+          "speakerName": "Luke Littler",
+          "speakerRole": "Darts Player",
+          "subjects": [
+            {
+              "name": "Luke Littler",
+              "role": "English darts player (born 2007)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of young darts player looking focused, holding darts, intense expression, stadium lights in background.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Greaves' electric finish silenced the favorite and took the final thunder from Littler.",
+          "layout": "full",
+          "videoQuery": "Beau Greaves darts comeback",
+          "speakerName": "Beau Greaves",
+          "speakerRole": "Darts Player",
+          "subjects": [
+            {
+              "name": "Luke Littler",
+              "role": "English darts player (born 2007)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2026-03-26_Premier_League_Darts_%E2%80%93_Night_8_%E2%80%93_Berlin_2026_by_Sandro_Halank%E2%80%93168.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Slow motion of a dart hitting the bullseye, player raising arms in victory, confetti falling, high energy.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_49a04432fd",
       "category": "sports",
       "region": "uk",
       "newsStyle": "tabloid-brief",
-      "headline": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE",
-      "hookHeadline": "LIVE*FREE*𝚆𝙰𝚃𝙲𝙷 ARSENAL VS. MANCHESTER UNITED 𝐋𝐈\ud835",
-      "viralTitle": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎ #shorts",
-      "summary": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE",
-      "sourceName": "The Stute",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxPNzZSUTk5ZHRqZTRwaG5QUDM5eHZBXzRIVjRYV0JTYlVpaEdldTJuUTVNaE1ZX3dVR09FUENYazZQTTEtSWtTcFZFUzlpOVRlVHJQcGdheWFzRERlNG83TkZvd3Q1TVBGQ2xfalVsRDhvT0hxQU5pRG5mVXNIOE5oWlh0TnNsN05BelFSUHRMM3VhazhuZEFDakMtSXpPNzNSUUVJQmZkUHJWTXNubjVsUHdQV0c3ZGxScHJfb3kxZG1Bbmw1SnhRd1RSR3pWMWNLNGpDX2FvZHdmd1c0Nmo1WWxJTmYtaFU1cG0td3Z5cGxIUUs5Q2JFTU9ITTJEcUVLbzhHQTdpdkRJSmRTQVFNblMycWZieFdVVmNSQlRCVEFxTGZiRTNxZUxKYTBJZkdyRmFwNU1IM2w3R3BSM2pEQTdweXVvVGdq?oc=5",
+      "headline": "Pochettino backs Manchester United to escape relegation after Arsenal defeat",
+      "hookHeadline": "POCCHETTI: UTD SAFE",
+      "viralTitle": "Pochettino Backs Man Utd Escaping Relegation #shorts",
+      "summary": "Mauricio Pochettino publicly backs Manchester United to escape relegation following their defeat by Arsenal.",
+      "sourceName": "dukagjini.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNVFYWERsbnVrTlpySmoxUFd3QlMtV1Fwei1yWjRUcG5WYW54MloxQTRyWGNZS1pfZ2dhVGxQVHZpQ0FzNWFoczF1bWlFX0tOc2RoYVhBSE9nUmJyM01zTGloNWZkT241WVAya1lJWVBpTFRJdjFGSjFVMEptSkQ4QXJhVkxOODktTlY3cG03X0Jsa3U2Sjd1NkhJOGdkSDNW?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 16:38:56 GMT",
+      "pubDate": "Sun, 20 Dec 2026 23:06:51 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "Arsenal",
-      "createdAt": "2026-12-20T16:47:17.207Z",
+      "xTrendTopic": "Manchester United",
+      "createdAt": "2026-12-20T23:10:35.476Z",
       "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
@@ -29,18 +161,18 @@
         }
       ],
       "hashtags": [
+        "#ManUtd",
+        "#Pochettino",
+        "#PremierLeague",
+        "#FootballNews",
+        "#Arsenal",
+        "#Relegation",
+        "#Utd",
+        "#Football",
+        "#Stats",
+        "#Sports",
         "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#ManchesterUnited",
-        "#Live",
-        "#Free",
-        "#Arsenal"
+        "#viral"
       ],
       "youtubeTags": [
         "shorts",
@@ -57,22 +189,30 @@
         "athlete",
         "breaking",
         "ManchesterUnited",
-        "Live",
-        "Free",
-        "Arsenal"
+        "Pochettino",
+        "Arsenal",
+        "fyp",
+        "ManUtd",
+        "PremierLeague",
+        "FootballNews"
       ],
-      "youtubeDescription": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE\n\nReported via The Stute.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ManchesterUnited #Live #Free #Arsenal",
+      "youtubeDescription": "Pochettino backs Manchester United to escape relegation after Arsenal defeat\nMauricio Pochettino publicly backs Manchester United to escape relegation following their defeat by Arsenal.\nReported via dukagjini.com.\nFollow @qabid1 for fast daily world news.\n#ManUtd #Pochettino #PremierLeague #FootballNews #Arsenal #Relegation #Utd #Football #Stats #Sports #shorts #viral",
       "videoQueries": [
+        "Mauricio Pochettino press conference Manchester United",
+        "Manchester United vs Arsenal match highlights",
+        "Pochettino reaction Manchester United relegation",
+        "Manchester United Premier League table",
         "Manchester United interview speech news",
-        "Live Free Arsenal Manchester United news clip"
+        "Pochettino backs Manchester United escape news clip"
       ],
       "beats": [
         {
-          "id": "beat-1",
-          "text": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE.",
+          "id": 1,
+          "text": "Mauricio Pochettino backs Manchester United to escape relegation after their Arsenal defeat.",
           "layout": "full",
-          "speakerName": "Manchester United",
-          "speakerRole": "Association football club in England",
+          "videoQuery": "Mauricio Pochettino press conference Manchester United",
+          "speakerName": "Mauricio Pochettino",
+          "speakerRole": "Manager",
           "subjects": [
             {
               "name": "Manchester United",
@@ -80,8 +220,293 @@
               "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "videoQuery": "Manchester United news footage",
-          "visualPrompt": "News broadcast footage for Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE",
+          "visualPrompt": "Mauricio Pochettino speaking intensely at a press conference, close-up shot, bright studio lighting",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The comment comes directly after Manchester United lost their match against Arsenal.",
+          "layout": "full",
+          "videoQuery": "Manchester United vs Arsenal match highlights",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Manchester United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Manchester United players dejected and Arsenal players celebrating, stadium background",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Pochettino insists the squad has the quality needed to survive the Premier League drop zone.",
+          "layout": "full",
+          "videoQuery": "Pochettino reaction Manchester United relegation",
+          "speakerName": "Mauricio Pochettino",
+          "speakerRole": "Manager",
+          "subjects": [
+            {
+              "name": "Manchester United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Mauricio Pochettino gesturing confidently, medium shot, red background graphics of Manchester United crest",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a71b5d0d6d",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Beau Greaves Risks Women's Series Ban After Ranking Rise",
+      "hookHeadline": "BEAU GREAVES RISKS WOMEN'S SERIES BAN AFTER RANKING RISE",
+      "viralTitle": "Beau Greaves Risks Women's Series Ban After Ranking Rise #shorts",
+      "summary": "Beau Greaves Risks Women's Series Ban After Ranking Rise",
+      "sourceName": "BeritaJejaring.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8wS2V6OXUwMWpHQ190T1JJZk1CMjkwN1hhTDFXdE15Y3pnNzFCVlpxR2VSdjRpRkdDaVdyUW5hWWY2VS1VTWlWbDRQZ3RUeTl3ZnlvZS1QNEQyaG94Y1BXZVdfVGJzRDJQdEFfT2U1UQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 20:39:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Beau Greaves",
+      "createdAt": "2026-12-20T23:10:38.766Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Series Ban",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#SeriesBan",
+        "#BeauGreaves",
+        "#RisksWomen",
+        "#Series"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Series Ban",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "SeriesBan",
+        "BeauGreaves",
+        "RisksWomen",
+        "Series"
+      ],
+      "youtubeDescription": "Beau Greaves Risks Women's Series Ban After Ranking Rise\n\nReported via BeritaJejaring.co.id.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #SeriesBan #BeauGreaves #RisksWomen #Series",
+      "videoQueries": [
+        "Series Ban interview speech news",
+        "Beau Greaves Risks Women Series news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Beau Greaves Risks Women's Series Ban After Ranking Rise.",
+          "layout": "full",
+          "speakerName": "Series Ban",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Series Ban",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Series Ban news footage",
+          "visualPrompt": "News broadcast footage for Beau Greaves Risks Women's Series Ban After Ranking Rise",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4986cf74b4",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist",
+      "hookHeadline": "EPIC GAMES SET TO BAN AI TRAINING ON ITS PRODUCTS IN IRO",
+      "viralTitle": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist #shorts",
+      "summary": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist",
+      "sourceName": "Polygon.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xcnRONEpROUwzZ1RpeFZKRTk4MmdjX29JSGRuNW9heVBaZ0pkWnFuRmJRUm10Y0pZUGFSYmRKa2kwSFowcloyRGsyWVdmWkF2d1V1U3U2clBfTjFwbEdhdXd3czlrb0dMNkRnc2FGUGR3Mko4cE9CUVg5TQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 21:03:51 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T23:10:39.848Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#EpicGames",
+        "#Training",
+        "#Products",
+        "#IronicTwist"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "EpicGames",
+        "Training",
+        "Products",
+        "IronicTwist"
+      ],
+      "youtubeDescription": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist\n\nReported via Polygon.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #EpicGames #Training #Products #IronicTwist",
+      "videoQueries": [
+        "Epic Games Set Ban Training news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Polygon.com",
+          "subjects": [],
+          "videoQuery": "epic games training products news footage",
+          "visualPrompt": "News broadcast footage for Epic Games Set to Ban AI Training on Its Products in Ironic Twist",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_df802a2b78",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet",
+      "hookHeadline": "NAV RAPPER QUIETLY HAD A RUTHLESS 2026 WITH YOUNG THUG A",
+      "viralTitle": "NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most  #shorts",
+      "summary": "NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet",
+      "sourceName": "www.mcgoo.com.au",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1WVzFRN0FpbU9KcXRXRW03S2ZXXzVxd3p3VVAzcjExenVxQWN4VUhjdlFnYXJsUnlMSUM1cy1EODdlQUVtWjctYTRSUGxMS2h4LVVIblVsNFg2b0pLWTYwU1NR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 20:33:23 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T23:10:40.314Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Young_Thug_at_FIU_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Young Thug",
+          "canonicalTitle": "Young Thug",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Young_Thug_at_FIU_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#YoungThug",
+        "#RapperQuietly",
+        "#Ruthless",
+        "#WithYoung"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Young Thug",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "YoungThug",
+        "RapperQuietly",
+        "Ruthless",
+        "WithYoung"
+      ],
+      "youtubeDescription": "NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet\n\nReported via www.mcgoo.com.au.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #YoungThug #RapperQuietly #Ruthless #WithYoung",
+      "videoQueries": [
+        "Young Thug interview speech news",
+        "NAV Rapper Quietly Had Ruthless news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet.",
+          "layout": "full",
+          "speakerName": "Young Thug",
+          "speakerRole": "American rapper (born 1991)",
+          "subjects": [
+            {
+              "name": "Young Thug",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Young_Thug_at_FIU_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Young Thug news footage",
+          "visualPrompt": "News broadcast footage for NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet",
           "transition": "none",
           "sfx": "boom"
         }
@@ -2128,222 +2553,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3f78112b25",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "See Santa arrive at C.A. Weis Elementary by helicopter in Pensacola",
-      "hookHeadline": "SANTA LANDS BY HELICOPTER AT PENSACOLA SCHOOL",
-      "viralTitle": "Santa's Helicopter Arrival in Pensacola #shorts",
-      "summary": "Santa Claus arrived at C.A. Weis Elementary in Pensacola via helicopter.",
-      "sourceName": "Pensacola News Journal",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUFB5NkRkN1ByYm55c0F5blkwZzRKNXVKanJpeE1WckJJU2V1X2RDb0MxWlZVSUxiaDMzOWlTVzB6TUtDQXZoLWF2SjVSenNNZ0pVTmdDb1RrOHNuaXpDVjdMNW5sS2ZyQTBFY3ZXcTMzRUVwRTVPN1ZvNTFfZ2UtUFNuMzRXWTdSVzVaSDMtM3J4dDZKNEN5cWl5LU81WmZic0VYRzk0THBmWldGWmlWUkZHNzJ3QjNUQjA4Uy1UZm9LWlNLek1GYlpkT2lzbXlBdzVwRnJtZmxWXzVW?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 10:00:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Santa",
-      "createdAt": "2026-12-19T10:03:01.896Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Santa",
-        "#Pensacola",
-        "#WeisElementary",
-        "#HolidayMagic",
-        "#FloridaNews",
-        "#Christmas",
-        "#Helicopter",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Santa",
-        "WeisElementary",
-        "Pensacola",
-        "fyp",
-        "HolidayMagic",
-        "FloridaNews",
-        "Christmas",
-        "Helicopter"
-      ],
-      "youtubeDescription": "See Santa arrive at C.A. Weis Elementary by helicopter in Pensacola\nSanta Claus arrived at C.A. Weis Elementary in Pensacola via helicopter.\nReported via Pensacola News Journal.\nFollow @qabid1 for fast daily world news.\n#Santa #Pensacola #WeisElementary #HolidayMagic #FloridaNews #Christmas #Helicopter #QAB #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Santa helicopter arrival C.A. Weis Elementary",
-        "Pensacola Santa helicopter reaction",
-        "Santa interacting students Pensacola school",
-        "Pensacola Santa Claus helicopter",
-        "C.A. Weis Elementary Christmas event",
-        "Santa lands Pensacola school"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Santa Claus arrived at C.A. Weis Elementary in Pensacola by helicopter.",
-          "layout": "full",
-          "videoQuery": "Santa helicopter arrival C.A. Weis Elementary",
-          "speakerName": "Santa Claus",
-          "speakerRole": "Holiday Icon",
-          "subjects": [],
-          "visualPrompt": "A helicopter landing on the school playground with Santa stepping out, children cheering.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The surprise aerial arrival brought massive excitement to the elementary school.",
-          "layout": "full",
-          "videoQuery": "Pensacola Santa helicopter reaction",
-          "speakerName": "Narrator",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Close-up of children looking up in awe as the helicopter hovers, then landing.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This unique holiday spectacle marked a memorable start to the season for students.",
-          "layout": "full",
-          "videoQuery": "Santa interacting students Pensacola school",
-          "speakerName": "Narrator",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Santa hugging children and handing out gifts on the school lawn.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ed74b3c522",
-      "category": "politics",
-      "region": "middle-east",
-      "newsStyle": "tabloid-brief",
-      "headline": "Where Egypt, China and the Global South Stand After the G20 Summit",
-      "hookHeadline": "EGYPT, CHINA, AND THE GLOBAL SOUTH AT THE G20",
-      "viralTitle": "Where Egypt, China & Global South Stand After G20! #shorts",
-      "summary": "Modern Diplomacy examines the exact positions of Egypt, China, and the Global South following the G20 Summit.",
-      "sourceName": "Modern Diplomacy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS0NvVDZ6X0dyWlpsZlJxeDlGMUM4bEJMemxhZm9kWFBMNlE2MDI1T2RGTV92LVc5STMxTEg5dzczNThERkxIRVB5VHd6cWE2Y253c250VkNXVjhaS2prTW9TRUR5SWdWUFRuc3dmUi1JbTlwZWRPYVF0bTJ6X0cySjJ5cm1ocHZhUEtFODRfSHAzOXg3czF0Mk52NDRSSzQwXzRCdUFfcw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 08:30:51 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T10:05:50.729Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#G20",
-        "#Egypt",
-        "#China",
-        "#GlobalSouth",
-        "#WorldNews",
-        "#Politics",
-        "#Diplomacy",
-        "#G20Summit",
-        "#NewsShorts",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "WhereEgypt",
-        "China",
-        "GlobalSouth",
-        "StandAfter",
-        "G20",
-        "Egypt",
-        "WorldNews",
-        "Politics",
-        "Diplomacy"
-      ],
-      "youtubeDescription": "Where Egypt, China and the Global South Stand After the G20 Summit\nModern Diplomacy examines the exact positions of Egypt, China, and the Global South following the G20 Summit.\nReported via Modern Diplomacy.\nFollow @qabid1 for fast daily world news.\n#G20 #Egypt #China #GlobalSouth #WorldNews #Politics #Diplomacy #G20Summit #NewsShorts #QAB #shorts #viral",
-      "videoQueries": [
-        "Egypt G20 Summit leaders meeting",
-        "Modern Diplomacy G20 analysis",
-        "China G20 Summit delegates speech",
-        "Global South G20 diplomatic talks",
-        "Where Egypt China and the news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Egypt, China, and the Global South take center stage following the latest G20 summit.",
-          "layout": "full",
-          "videoQuery": "Egypt G20 Summit leaders meeting",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Presenter",
-          "subjects": [],
-          "visualPrompt": "Bold graphic showing Egypt, China, and the G20 Summit location.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Modern Diplomacy breaks down the critical diplomatic stances adopted by developing nations.",
-          "layout": "full",
-          "videoQuery": "Modern Diplomacy G20 analysis",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Presenter",
-          "subjects": [],
-          "visualPrompt": "Document highlights showing geopolitical analysis of the Global South.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Strategic alliances shift as Beijing and Cairo navigate post-summit global economic policies.",
-          "layout": "full",
-          "videoQuery": "China G20 Summit delegates speech",
-          "speakerName": "News Anchor",
-          "speakerRole": "Lead Presenter",
-          "subjects": [],
-          "visualPrompt": "Clips of international delegates at the G20 summit table.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_3dbf01f993",
+      "headline": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/yxExITlcjz0",
+      "usedSourceVideoIds": [
+        "dm:xc5zfb2"
+      ],
+      "finishedAt": "2026-12-20T23:10:29.390Z"
+    },
     {
       "id": "wn_4b909e5986",
       "headline": "Thomas Castellanos, Texas Tech suffer CFP heartbreak in 2OT loss to Miami",

@@ -1,5 +1,152 @@
 [
   {
+    "id": "prop_mxwgc9ao_71bf",
+    "createdAt": "2026-12-20T23:03:10.608Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/13cbe5f0-f5ad-41d2-b93e-677926644bd7/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/AmorphousCooperativeKaleWutFace-c1L7skW8BC5dSqlC",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AmorphousCooperativeKaleWutFace-c1L7skW8BC5dSqlC",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/AmorphousCooperativeKaleWutFace-c1L7skW8BC5dSqlC",
+      "videoId": "",
+      "vodOffset": null,
+      "createdAt": "2026-12-18T22:54:12Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::pudgie",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "pudgie",
+      "viewCount": 322,
+      "durationSec": 21.4,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/13cbe5f0-f5ad-41d2-b93e-677926644bd7/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:PrettyAliveSardineVoteNay-AiUuN0i9FzlWuw6T",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/PrettyAliveSardineVoteNay-AiUuN0i9FzlWuw6T",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-18T22:55:21Z",
+        "gameId": "509672",
+        "titleKey": "duke-dennis::7-days-with-amp-day-1",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "7 DAYS WITH AMP DAY 1",
+        "viewCount": 226,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/84d9791c-dd22-4817-907b-65f94dc04aa6/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Had The Most Awkward Encounter In Public 😭 #shorts",
+      "hookHeadline": "DUKE DENNIS CALLS OUT STRANGER",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "CAUGHT OFF GUARD",
+      "thumbPill": "UNEXPECTED MOMENT",
+      "thumbScenePrompt": "Duke Dennis in dark documentary lighting wearing a stylish black streetwear jacket, standing in a dimly lit city street corner with subtle neon rim light and cinematic shadows.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "CALLED OUT",
+        "bottomLine": "IN PUBLIC",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis turning around with a surprised expression in sleek streetwear on a dark urban sidewalk under moody dramatic spotlights."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 1.5,
+          "endSec": 19,
+          "reason": "duke addresses pudgy and funny banter"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 7.7,
+          "endSec": 21.5,
+          "reason": "heated debate over airflow and stuffing"
+        },
+        {
+          "startSec": 44.5,
+          "endSec": 59.3,
+          "reason": "trying innovative alignment fixes"
+        }
+      ],
+      "introVoText": "Duke Dennis did not expect this wild public encounter.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "21s · Balanced",
+          "totalSec": 21,
+          "recommended": true
+        }
+      ],
+      "selectedDurationSec": 21,
+      "viralScore": 68,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "CAUGHT OFF GUARD"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CAUGHT OFF GUARD"
+        }
+      ],
+      "hookReason": "Duke's sudden awkward slip of the tongue and stranger interaction creates instant tension that makes viewers watch until the resolution.",
+      "youtubeDescription": "Duke Dennis gets into an unexpected conversation on stream. Credit: @DUKE on TWITCH. #dukedennis #twitch #streamer #clips #shorts"
+    }
+  },
+  {
     "id": "prop_mxw2m0v5_886c",
     "createdAt": "2026-12-20T16:38:51.617Z",
     "status": "PENDING",
