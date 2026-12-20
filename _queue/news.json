@@ -1,6 +1,564 @@
 {
-  "updatedAt": "2026-12-19T22:48:55.762Z",
+  "updatedAt": "2026-12-20T03:01:22.471Z",
   "stories": [
+    {
+      "id": "wn_a7c7bef65b",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Hangman Page Defeats Orange Cassidy at AEW Worlds End 2026, To Face Jon Moxley in C2 Final",
+      "hookHeadline": "HANGMAN PAGE DETHRONES ORANGE CASSIDY AT AEW WORLDS END 2026",
+      "viralTitle": "Hangman Page Beats Orange Cassidy at Worlds End 2026 #shorts",
+      "summary": "Hangman Page defeated Orange Cassidy at AEW Worlds End 2026 to secure a final match against Jon Moxley.",
+      "sourceName": "Howl.link",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1xWHd0aEpvdTZNXzNtTVhMUEcteTB1ckJ5WGlIdTlZRE5tVTBzUXhsSXVaVUxKakJVS05B?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 02:58:47 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AEWWorldsEnd",
+      "createdAt": "2026-12-20T03:00:38.661Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Orange_Cassidy_Photo_Op_Nightmare_Weekend_Chicago_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Orange Cassidy",
+          "canonicalTitle": "Orange Cassidy",
+          "role": "American professional wrestler (born 1984)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Orange_Cassidy_Photo_Op_Nightmare_Weekend_Chicago_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "AEW Worlds End",
+          "canonicalTitle": "AEW Worlds End",
+          "role": "All Elite Wrestling pay-per-view event series",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/AEW_Worlds_End.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#AEW",
+        "#HangmanPage",
+        "#OrangeCassidy",
+        "#WorldsEnd2026",
+        "#JonMoxley",
+        "#WrestlingNews",
+        "#ProWrestling",
+        "#AEWWorldsEnd",
+        "#HangmanVsCassidy",
+        "#C2Final",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Orange Cassidy",
+        "AEW Worlds End",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "OrangeCassidy",
+        "AEWWorldsEnd",
+        "HangmanPage",
+        "DefeatsOrange",
+        "AEW",
+        "WorldsEnd2026"
+      ],
+      "youtubeDescription": "Hangman Page Defeats Orange Cassidy at AEW Worlds End 2026, To Face Jon Moxley in C2 Final\nHangman Page defeated Orange Cassidy at AEW Worlds End 2026 to secure a final match against Jon Moxley.\nReported via Howl.link.\nFollow @qabid1 for fast daily world news.\n#AEW #HangmanPage #OrangeCassidy #WorldsEnd2026 #JonMoxley #WrestlingNews #ProWrestling #AEWWorldsEnd #HangmanVsCassidy #C2Final #shorts #viral",
+      "videoQueries": [
+        "Hangman Page wins AEW Worlds End 2026",
+        "Jon Moxley waiting for Hangman Page final",
+        "Orange Cassidy eliminated AEW Worlds End 2026",
+        "Hangman Page defeats Orange Cassidy AEW Worlds End 2026",
+        "Orange Cassidy post match interview AEW Worlds End",
+        "Jon Moxley reaction Hangman Page Worlds End 2026"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Hangman Page just defeated Orange Cassidy at AEW Worlds End 2026 to advance.",
+          "layout": "full",
+          "videoQuery": "Hangman Page wins AEW Worlds End 2026",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Reporter",
+          "subjects": [
+            {
+              "name": "Orange Cassidy",
+              "role": "American professional wrestler (born 1984)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Orange_Cassidy_Photo_Op_Nightmare_Weekend_Chicago_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Hangman Page celebrating victory over Orange Cassidy in the ring at AEW Worlds End 2026, confetti falling, intense crowd reaction.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The win secures Page's spot in the final against Jon Moxley for the title.",
+          "layout": "full",
+          "videoQuery": "Jon Moxley waiting for Hangman Page final",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Reporter",
+          "subjects": [
+            {
+              "name": "AEW Worlds End",
+              "role": "All Elite Wrestling pay-per-view event series",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/AEW_Worlds_End.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing Jon Moxley looking intense in the locker room and Hangman Page walking down the ramp.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Cassidy is eliminated, leaving Page as the sole challenger for the championship.",
+          "layout": "full",
+          "videoQuery": "Orange Cassidy eliminated AEW Worlds End 2026",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Reporter",
+          "subjects": [
+            {
+              "name": "Orange Cassidy",
+              "role": "American professional wrestler (born 1984)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Orange_Cassidy_Photo_Op_Nightmare_Weekend_Chicago_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Orange Cassidy sitting dejectedly in the ring while the referee raises Hangman Page's hand.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_cd67f6e75f",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
+      "hookHeadline": "QUARTERBACK JOE MILTON INJURES HIS LEFT ANKLE LATE IN TH",
+      "viralTitle": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seah #shorts",
+      "summary": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
+      "sourceName": "Seattle Post-Intelligencer",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMDVRVEhWSHZoUTVFU1N0OFFyVWQ4c1RJNG9zbGVCX2UyUXlIQUxoMExFZmFvNVVmN2lsMVE1U1JMOWpkMkdlWXFnYW5hdVdESW1ORHdIVkNUS3RVdUtQYzU0R05NMS1iVzFQTkxXakgyTzBBRzgxSUZGT2NRdnF3YnAyUkdJdFM2NjJ1dHlCTnAxUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 02:58:41 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Eagles",
+      "createdAt": "2026-12-20T03:00:40.731Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Quarterback Joe Milton",
+          "canonicalTitle": "Joe Milton",
+          "role": "American football player (born 2000)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#QuarterbackJoeMilton",
+        "#Quarterback",
+        "#Milton",
+        "#Eagles"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Quarterback Joe Milton",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "QuarterbackJoeMilton",
+        "Quarterback",
+        "Milton",
+        "Eagles"
+      ],
+      "youtubeDescription": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks\n\nReported via Seattle Post-Intelligencer.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #QuarterbackJoeMilton #Quarterback #Milton #Eagles",
+      "videoQueries": [
+        "Quarterback Joe Milton interview speech news",
+        "Quarterback Joe Milton injures his news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks.",
+          "layout": "full",
+          "speakerName": "Quarterback Joe Milton",
+          "speakerRole": "American football player (born 2000)",
+          "subjects": [
+            {
+              "name": "Quarterback Joe Milton",
+              "role": "American football player (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Quarterback Joe Milton news footage",
+          "visualPrompt": "News broadcast footage for Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_be7bb4b0b1",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
+      "hookHeadline": "JAXON SMITH-NJIGBA BREAKS SEAHAWKS' SINGLE-SEASON RECORD",
+      "viralTitle": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns #shorts",
+      "summary": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
+      "sourceName": "Seattle Seahawks",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjA1WllRVVY3a2dDYnZKdnFXTFdFMHpFN3BNQVpQSlY0SmRaNXFVLVpTRUtwRTY0SGhNcEd0WkhPYl9zdFFjNGNQU0c4N0xMQlRmSmswQjdDZktMT3QzS181dFZLbGJtSHZSNnhkdVE3Z00wd1FIQVE0b1ZmdzFkb0Zuelp3RDBQOE9uUkFQNUFLNVNMdFpmWWlpRDY5SFlLLWs2OU01NUt3LWtEaDRj?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 00:07:04 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Eagles",
+      "createdAt": "2026-12-20T03:00:41.487Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Receiving Touchdowns",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#ReceivingTouchdowns",
+        "#JaxonSmith",
+        "#NjigbaBreaks",
+        "#Seahawks"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Receiving Touchdowns",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "ReceivingTouchdowns",
+        "JaxonSmith",
+        "NjigbaBreaks",
+        "Seahawks"
+      ],
+      "youtubeDescription": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns\n\nReported via Seattle Seahawks.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #ReceivingTouchdowns #JaxonSmith #NjigbaBreaks #Seahawks",
+      "videoQueries": [
+        "Receiving Touchdowns interview speech news",
+        "Jaxon Smith-Njigba Breaks Seahawks Single-Season news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns.",
+          "layout": "full",
+          "speakerName": "Receiving Touchdowns",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Receiving Touchdowns",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Receiving Touchdowns news footage",
+          "visualPrompt": "News broadcast footage for Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7bd3a01c51",
+      "category": "politics",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Tinubu at G20 Summit: The inductive effect",
+      "hookHeadline": "TINUBU AT G20 SUMMIT: THE INDUCTIVE EFFECT",
+      "viralTitle": "Tinubu at G20 Summit: The inductive effect #shorts",
+      "summary": "Tinubu at G20 Summit: The inductive effect",
+      "sourceName": "The Sun Nigeria",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0xazByWGFmajd6WVg3SVlBR29Sa0tLYkoxTFFORmZiUURTckNpOXE3UC0wV3RvemY5OW5BVENSTWpfMDkxVmZaV05oT2txZXFaQ0dHRVZKX3FuaDdENmthbEpLd016R2tXZGg2VA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 00:30:46 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T03:00:41.861Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Tinubu",
+        "#Summit",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Tinubu",
+        "Summit",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Tinubu at G20 Summit: The inductive effect\n\nReported via The Sun Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Tinubu #Summit #fyp #news",
+      "videoQueries": [
+        "Tinubu G20 Summit The inductive news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Tinubu at G20 Summit: The inductive effect.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "The Sun Nigeria",
+          "subjects": [],
+          "videoQuery": "tinubu summit inductive effect news footage",
+          "visualPrompt": "News broadcast footage for Tinubu at G20 Summit: The inductive effect",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1333d0f27f",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled",
+      "hookHeadline": "SONY PREPARING 'ENHANCED SHOPPING EXPERIENCE' IN 2027 AS",
+      "viralTitle": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cance #shorts",
+      "summary": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled",
+      "sourceName": "Push Square",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQYVhJNGVIRU9qRGRXMGx2aTJ2V2R0WGlza3FVYjZiX0NVN3p1dUtwSktSZjRULXQ0V1JNb2NHd0NwOGtOMF9semN0NDFOemtUZEFveW5BYWRNR1c4dXVXcTZHeUo5cjdtVnV1dUpEc19kWnY1enMwNWs4ZnRkWkRKeGdGaDVLdVByVThLamJyd3RwUnNFcTBJREdvc0FGMnZpLUhyUkpOWVpLMlRib0tlMnVyN1BfYWdiaGt5a0ZaWnh4dw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 01:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T03:00:42.564Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SonyPreparing",
+        "#EnhancedShopping",
+        "#Experience",
+        "#Many"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "SonyPreparing",
+        "EnhancedShopping",
+        "Experience",
+        "Many"
+      ],
+      "youtubeDescription": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled\n\nReported via Push Square.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SonyPreparing #EnhancedShopping #Experience #Many",
+      "videoQueries": [
+        "Sony Preparing Enhanced Shopping Experience news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Push Square",
+          "subjects": [],
+          "videoQuery": "sony preparing enhanced shopping news footage",
+          "visualPrompt": "News broadcast footage for Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0eb3f265f6",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
+      "hookHeadline": "JAMES BLAKE AND THE ODYSSEY MUSIC AT SHRINE AUDITORIUM I",
+      "viralTitle": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets fo #shorts",
+      "summary": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
+      "sourceName": "KarloBag.eu",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdmNzcURqaVFUMHotbWFkYjB1a0VvSGpkY0s4X3l1QUVtQWIxbko3ZUc5SUk3NFdPUVN5a3lRTFBEdjl4Q1pTM1cxWkMzcDN4US03bl9hR2VqOVA5NHhSUndvUjNfVHNYMFl1c1NqWGswbE9EMnFpRldxSDk1d3lRLWlSWXhNWDJseHFaLW9aRWhqWmtkalRoSg?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 22:41:44 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T03:00:42.772Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "James Blake",
+          "canonicalTitle": "James Blake (musician)",
+          "role": "English singer-songwriter (born 1988)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Shrine Auditorium",
+          "canonicalTitle": "Shrine Auditorium and Expo Hall",
+          "role": "Large event venue in Los Angeles, California",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/The_Shrine_Auditorium_-_Al_Malaikah_Temple.JPG/3840px-The_Shrine_Auditorium_-_Al_Malaikah_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#JamesBlake",
+        "#ShrineAuditorium",
+        "#Odyssey",
+        "#Angeles"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "James Blake",
+        "Shrine Auditorium",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "JamesBlake",
+        "ShrineAuditorium",
+        "Odyssey",
+        "Angeles"
+      ],
+      "youtubeDescription": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event\n\nReported via KarloBag.eu.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #JamesBlake #ShrineAuditorium #Odyssey #Angeles",
+      "videoQueries": [
+        "James Blake interview speech news",
+        "James Blake and The Odyssey news clip",
+        "Shrine Auditorium news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event.",
+          "layout": "full",
+          "speakerName": "James Blake",
+          "speakerRole": "English singer-songwriter (born 1988)",
+          "subjects": [
+            {
+              "name": "James Blake",
+              "role": "English singer-songwriter (born 1988)",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "James Blake news footage",
+          "visualPrompt": "News broadcast footage for James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_7b22c21606",
       "category": "world",
@@ -156,94 +714,6 @@
           ],
           "videoQuery": "Real Sociedad news footage",
           "visualPrompt": "News broadcast footage for 10-man Barcelona end 2026 with resounding victory over Real Sociedad",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e0d2ebbfe3",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Burna Boy’s viral gun video: Police make fresh revelation",
-      "hookHeadline": "BURNA BOY’S VIRAL GUN VIDEO: POLICE MAKE FRESH REVELATIO",
-      "viralTitle": "Burna Boy’s viral gun video: Police make fresh revelation #shorts",
-      "summary": "Burna Boy’s viral gun video: Police make fresh revelation",
-      "sourceName": "PM News Nigeria",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNb2R5V2Y5emRaVkVQd1hSTEtjSWRuTTVDNFVLOTdzcm9XS1N2dUt3Q0hKMldmTnJHbzJKYlUwaDVXNG1JOTF3WmNIV1dLd3c3VlU0eVE2Zzh0S1V1YlVQaFY5TG9qdzk4R0d2Tmk3dk5hcnpoRGROam9sOUU5SEI1NWlORGxqZWR6SWZXZTYwS0tXWFZPc0JCdA?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:04:27 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-19T22:48:52.256Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Burna Boy",
-          "canonicalTitle": "Burna Boy",
-          "role": "Nigerian singer-songwriter (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#BurnaBoy",
-        "#Burna",
-        "#Police",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Burna Boy",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "BurnaBoy",
-        "Burna",
-        "Police",
-        "fyp"
-      ],
-      "youtubeDescription": "Burna Boy’s viral gun video: Police make fresh revelation\n\nReported via PM News Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BurnaBoy #Burna #Police #fyp",
-      "videoQueries": [
-        "Burna Boy interview speech news",
-        "Burna Boy viral gun video news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Burna Boy’s viral gun video: Police make fresh revelation.",
-          "layout": "full",
-          "speakerName": "Burna Boy",
-          "speakerRole": "Nigerian singer-songwriter (born 1991)",
-          "subjects": [
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Burna Boy news footage",
-          "visualPrompt": "News broadcast footage for Burna Boy’s viral gun video: Police make fresh revelation",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1647,6 +2117,18 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_e0d2ebbfe3",
+      "headline": "Burna Boy’s viral gun video: Police make fresh revelation",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/RdVnW89bGPs",
+      "usedSourceVideoIds": [
+        "dm:x9zcttm"
+      ],
+      "finishedAt": "2026-12-20T03:00:33.567Z"
+    },
     {
       "id": "wn_ef66d8ca44",
       "headline": "Fashion’s image architect Law Roach, approves this message 😭We asked @luxurylaw fashion trends he...",

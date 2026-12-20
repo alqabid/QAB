@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19T22:40:46.355Z",
-  "totalVideos": 167,
-  "totalViews": 41057,
-  "avgViews": 246,
+  "updatedAt": "2026-12-20T02:54:30.022Z",
+  "totalVideos": 168,
+  "totalViews": 41109,
+  "avgViews": 245,
   "topFormats": [
     {
       "name": "ranking",
@@ -15,7 +15,7 @@
     {
       "name": "clip",
       "count": 60,
-      "totalViews": 23794,
+      "totalViews": 23830,
       "avgViews": 397,
       "avgLikes": 5,
       "likeRatePct": 1.2
@@ -38,9 +38,9 @@
     },
     {
       "name": "news",
-      "count": 92,
-      "totalViews": 11892,
-      "avgViews": 129,
+      "count": 93,
+      "totalViews": 11908,
+      "avgViews": 128,
       "avgLikes": 2,
       "likeRatePct": 1.37
     }
@@ -49,18 +49,18 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9167,
-      "avgViews": 4584,
+      "totalViews": 9182,
+      "avgViews": 4591,
       "avgLikes": 54,
       "likeRatePct": 1.18
     },
     {
       "name": "Lee Majors",
       "count": 1,
-      "totalViews": 1439,
-      "avgViews": 1439,
+      "totalViews": 1441,
+      "avgViews": 1441,
       "avgLikes": 46,
-      "likeRatePct": 3.2
+      "likeRatePct": 3.19
     },
     {
       "name": "Kai Cenat vs Tylil",
@@ -81,7 +81,7 @@
     {
       "name": "Tota",
       "count": 2,
-      "totalViews": 1933,
+      "totalViews": 1934,
       "avgViews": 967,
       "avgLikes": 9,
       "likeRatePct": 0.93
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8160,
+      "views": 8170,
       "likes": 100,
       "comments": 1,
-      "likeRatePct": 1.23,
+      "likeRatePct": 1.22,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://www.youtube.com/shorts/r-Af17NEdAM",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 2983,
+      "views": 2985,
       "likes": 31,
       "comments": 1,
       "likeRatePct": 1.04,
@@ -126,7 +126,7 @@
       "url": "https://www.youtube.com/shorts/O5EgHCVFEac",
       "format": "clip",
       "streamer": "Rakai",
-      "views": 1508,
+      "views": 1509,
       "likes": 10,
       "comments": 0,
       "likeRatePct": 0.66,
@@ -138,7 +138,7 @@
       "url": "https://www.youtube.com/shorts/XLlfIxPGeRA",
       "format": "clip",
       "streamer": "Tota",
-      "views": 1461,
+      "views": 1462,
       "likes": 9,
       "comments": 0,
       "likeRatePct": 0.62,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4584 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8160 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4591 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8170 views)."
 }
