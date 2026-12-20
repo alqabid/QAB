@@ -1,6 +1,648 @@
 {
-  "updatedAt": "2026-12-20T03:01:22.471Z",
+  "updatedAt": "2026-12-20T10:08:37.019Z",
   "stories": [
+    {
+      "id": "wn_4b909e5986",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Thomas Castellanos, Texas Tech suffer CFP heartbreak in 2OT loss to Miami",
+      "hookHeadline": "TEXAS TECH CFP HEARTBREAK",
+      "viralTitle": "Texas Tech CFP Heartbreak: 2OT Loss to Miami #shorts",
+      "summary": "Texas Tech and Thomas Castellanos suffered a College Football Playoff heartbreak with a double-overtime loss to Miami.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQenJaRVM5ZHNBQy00a0N2Y2dVWml0eE5VYzI5TEpRTXVldXZpOUxSVUhpMjZXRC1LSjZwdENsRF9YVTN6RG5rSXVFZmFWUmhITGI5VWVMOWtQYTVsNWRlVzRLUGZRTWhIdjRhNHhkMUc2UEVtM1ByNDFzVE51OUFrOTB3RnhiUWJKdXFfQ1dtNGhzQjJkZjlwd0hPLV9ZSC1wTnZPMFVSSTByZW5ob1pJMzhocW1oUGM1QjRVWg?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 08:41:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "miami",
+      "createdAt": "2026-12-20T10:05:33.694Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Thomas_Castellanos_%2853245892146%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Thomas Castellanos",
+          "canonicalTitle": "Thomas Castellanos",
+          "role": "American football player (born 2003)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Thomas_Castellanos_%2853245892146%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Texas Tech",
+          "canonicalTitle": "Texas Tech University",
+          "role": "Public university in Lubbock, Texas, US",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#TexasTech",
+        "#CFP",
+        "#Miami",
+        "#CollegeFootball",
+        "#ThomasCastellanos",
+        "#SportsNews",
+        "#FootballHighlights",
+        "#RedRaider",
+        "#CFPHeartbreak",
+        "#ESPN",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Thomas Castellanos",
+        "Texas Tech",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ThomasCastellanos",
+        "TexasTech",
+        "Miami",
+        "fyp",
+        "CFP",
+        "CollegeFootball"
+      ],
+      "youtubeDescription": "Thomas Castellanos, Texas Tech suffer CFP heartbreak in 2OT loss to Miami\nTexas Tech and Thomas Castellanos suffered a College Football Playoff heartbreak with a double-overtime loss to Miami.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#TexasTech #CFP #Miami #CollegeFootball #ThomasCastellanos #SportsNews #FootballHighlights #RedRaider #CFPHeartbreak #ESPN #shorts #viral",
+      "videoQueries": [
+        "Thomas Castellanos Texas Tech CFP loss",
+        "Texas Tech vs Miami 2OT CFP",
+        "Texas Tech CFP elimination reaction",
+        "Thomas Castellanos Texas Tech CFP loss Miami",
+        "Texas Tech vs Miami 2OT CFP game",
+        "Texas Tech football CFP heartbreak reaction"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Texas Tech and Thomas Castellanos just suffered a brutal CFP heartbreak.",
+          "layout": "full",
+          "videoQuery": "Thomas Castellanos Texas Tech CFP loss",
+          "speakerName": "Thomas Castellanos",
+          "speakerRole": "Texas Tech Player",
+          "subjects": [
+            {
+              "name": "Thomas Castellanos",
+              "role": "American football player (born 2003)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Thomas_Castellanos_%2853245892146%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Texas Tech",
+              "role": "Public university in Lubbock, Texas, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Thomas Castellanos looking dejected on the field after the game, Texas Tech jerseys visible, stadium lights.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The Red Raiders fell to Miami in a grueling double-overtime thriller.",
+          "layout": "full",
+          "videoQuery": "Texas Tech vs Miami 2OT CFP",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Texas Tech",
+              "role": "Public university in Lubbock, Texas, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Texas Tech players and Miami players celebrating, scoreboard showing 2OT.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This loss ends their College Football Playoff run in painful fashion.",
+          "layout": "full",
+          "videoQuery": "Texas Tech CFP elimination reaction",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Texas Tech",
+              "role": "Public university in Lubbock, Texas, US",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Texas_Tech_University_seal.svg/330px-Texas_Tech_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Texas Tech team walking off the field in disappointment, fans in stands looking sad.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_750963ef5d",
+      "category": "entertainment",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Davido, Burna Boy reunite in Lagos after years of public rivalry",
+      "hookHeadline": "DAVIDO & BURNA BOY REUNITE IN LAGOS",
+      "viralTitle": "Davido and Burna Boy END FEUD in Lagos! #shorts",
+      "summary": "Nigerian music stars Davido and Burna Boy have reunited in Lagos following years of public rivalry.",
+      "sourceName": "The Sun Nigeria",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdE1nQlo0MFJLb0pKMlFGODlRcE95ZkYzdnJ5ODNZVFUtRktkTF8wc25mWnlIXzlrMTF2V2t0NmIzQm40SUJ5ZnctZ3BONjJWR2xoUE9idTFIeTV3c2RZcUNxRDNMN2VXMXNvX3poSTZ6WlpWam5UTGZXQjJQbUJ3QnNDQ2ZKRUs2b1E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 09:46:05 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Burna",
+      "createdAt": "2026-12-20T10:06:21.926Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Burna Boy",
+          "canonicalTitle": "Burna Boy",
+          "role": "Nigerian singer-songwriter (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Davido",
+          "canonicalTitle": "Davido",
+          "role": "Nigerian-American singer (born 1992)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Davido",
+        "#BurnaBoy",
+        "#Lagos",
+        "#Afrobeats",
+        "#Nigeria",
+        "#MusicNews",
+        "#CelebrityNews",
+        "#Reunion",
+        "#Entertainment",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Burna Boy",
+        "Davido",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "BurnaBoy",
+        "Burna",
+        "Lagos",
+        "Afrobeats",
+        "Nigeria",
+        "MusicNews",
+        "CelebrityNews"
+      ],
+      "youtubeDescription": "Davido, Burna Boy reunite in Lagos after years of public rivalry\nNigerian music stars Davido and Burna Boy have reunited in Lagos following years of public rivalry.\nReported via The Sun Nigeria.\nFollow @qabid1 for fast daily world news.\n#Davido #BurnaBoy #Lagos #Afrobeats #Nigeria #MusicNews #CelebrityNews #Reunion #Entertainment #QAB #shorts #viral",
+      "videoQueries": [
+        "Davido Burna Boy Lagos reunion",
+        "Davido Nigerian singer interview",
+        "Burna Boy singer songwriter performance",
+        "Burna Boy interview speech news",
+        "Davido Burna Boy reunite Lagos news clip",
+        "Davido news interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Nigerian music stars Davido and Burna Boy have reunited together in Lagos after years of public rivalry.",
+          "layout": "full",
+          "videoQuery": "Davido Burna Boy Lagos reunion",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Davido",
+              "role": "Nigerian-American singer (born 1992)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Burna Boy",
+              "role": "Nigerian singer-songwriter (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic split-screen or montage showing Davido and Burna Boy in Lagos.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The unexpected meeting ends a long-running feud between the two massive Nigerian singer-songwriters.",
+          "layout": "full",
+          "videoQuery": "Davido Nigerian singer interview",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Davido",
+              "role": "Nigerian-American singer (born 1992)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-impact tabloid graphic highlighting the end of their rivalry.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_ae91bf4765",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Rifts within Welsh Labour exposed as deputy contradicts leader on devolution policy",
+      "hookHeadline": "WELSH LABOUR RIFTS EXPOSED OVER DEVOLUTION",
+      "viralTitle": "Welsh Labour Civil War Exposed by Deputy Leader! #shorts",
+      "summary": "Welsh Labour deputy leader Carolyn Harris publicly contradicted the party leader by stating that calls to devolve more powers to Wales are not official party policy.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj20q0ldy3wro?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 08:49:42 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T10:07:08.927Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1d57/live/cde19910-fbc1-11f1-83aa-1be806eb3ef7.jpg",
+      "subjects": [
+        {
+          "name": "Welsh Labour",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#WelshLabour",
+        "#Wales",
+        "#Politics",
+        "#BBCTweets",
+        "#UKPolitics",
+        "#LabourParty",
+        "#Devolution",
+        "#NewsShorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Welsh Labour",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "WelshLabour",
+        "Rifts",
+        "fyp",
+        "news",
+        "Wales",
+        "Politics",
+        "BBCTweets",
+        "UKPolitics"
+      ],
+      "youtubeDescription": "Rifts within Welsh Labour exposed as deputy contradicts leader on devolution policy\nWelsh Labour deputy leader Carolyn Harris publicly contradicted the party leader by stating that calls to devolve more powers to Wales are not official party policy.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#WelshLabour #Wales #Politics #BBCTweets #UKPolitics #LabourParty #Devolution #NewsShorts #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Carolyn Harris Welsh Labour interview",
+        "Welsh Labour devolution policy BBC Politics",
+        "Welsh Labour leader devolution debate",
+        "Welsh Labour interview speech news",
+        "Rifts within Welsh Labour exposed news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Welsh Labour faces fresh division as deputy leader Carolyn Harris publicly contradicts the party leadership.",
+          "layout": "full",
+          "videoQuery": "Carolyn Harris Welsh Labour interview",
+          "speakerName": "Carolyn Harris",
+          "speakerRole": "Deputy Leader",
+          "subjects": [
+            {
+              "name": "Welsh Labour",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphic highlighting rifts within Welsh Labour over devolution policy.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Harris flatly declared that calls for the UK to devolve more powers to Wales are not party policy.",
+          "layout": "full",
+          "videoQuery": "Welsh Labour devolution policy BBC Politics",
+          "speakerName": "Carolyn Harris",
+          "speakerRole": "Deputy Leader",
+          "subjects": [
+            {
+              "name": "Welsh Labour",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Text graphic showing the exact quote regarding devolution and party policy.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8e16303fa3",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "5 Fun Gift Ideas For Anyone Who Loves Gadgets",
+      "hookHeadline": "5 FUN GIFT IDEAS FOR GADGET LOVERS",
+      "viralTitle": "5 Fun Gift Ideas For Anyone Who Loves Gadgets #shorts",
+      "summary": "SlashGear has published a list detailing five fun gift ideas for gadget lovers.",
+      "sourceName": "SlashGear",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5hUE9ISHRRYk9WVkJLSXhSVHljUVdVMndNdFNlNTZxVEhiMEI1MDJCMUR5Qmd6VWxONVRVd29zYVNDckZTNXItRTh3Y1dIWmMzMUxnTXplZllzN095Uk81bjhJb0JGZHJpenc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 01:45:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T10:08:13.939Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg/1280px-Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Loves Gadgets",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg/1280px-Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Tech",
+        "#Gadgets",
+        "#GiftIdeas",
+        "#SlashGear",
+        "#TechNews",
+        "#Shopping",
+        "#Electronics",
+        "#TechGifts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Loves Gadgets",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "LovesGadgets",
+        "GiftIdeas",
+        "Anyone",
+        "fyp",
+        "Tech",
+        "Gadgets",
+        "SlashGear"
+      ],
+      "youtubeDescription": "5 Fun Gift Ideas For Anyone Who Loves Gadgets\nSlashGear has published a list detailing five fun gift ideas for gadget lovers.\nReported via SlashGear.\nFollow @qabid1 for fast daily world news.\n#Tech #Gadgets #GiftIdeas #SlashGear #TechNews #Shopping #Electronics #TechGifts #shorts #viral #trending #technews",
+      "videoQueries": [
+        "SlashGear tech gift guide review",
+        "Electronics enthusiast testing new gadgets",
+        "Person browsing tech gift guide online",
+        "Loves Gadgets interview speech news",
+        "Fun Gift Ideas For Anyone news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "SlashGear released a brand new buying guide showcasing five fun gadget gift ideas.",
+          "layout": "full",
+          "videoQuery": "SlashGear tech gift guide review",
+          "speakerName": "News Anchor",
+          "speakerRole": "Tech Reporter",
+          "subjects": [
+            {
+              "name": "Loves Gadgets",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg/1280px-Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-tech news studio screen displaying digital text of top gadget recommendations.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The publication targeted dedicated tech and electronics enthusiasts with these curated product picks.",
+          "layout": "full",
+          "videoQuery": "Electronics enthusiast testing new gadgets",
+          "speakerName": "News Anchor",
+          "speakerRole": "Tech Reporter",
+          "subjects": [
+            {
+              "name": "Loves Gadgets",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg/1280px-Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showcasing modern tech devices alongside review footage of gadget testing.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Shoppers looking for modern tech presents can now review the full five-item recommendation list.",
+          "layout": "full",
+          "videoQuery": "Person browsing tech gift guide online",
+          "speakerName": "News Anchor",
+          "speakerRole": "Tech Reporter",
+          "subjects": [
+            {
+              "name": "Loves Gadgets",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg/1280px-Award_ceremony_of_Wiki_Loves_Monuments_2022_in_Liguria_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up view of a digital website article listing five gadget gift ideas.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f536d08ee7",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "Patriots receive huge Drake Maye boost in frantic NFL playoff race",
+      "hookHeadline": "DRAKE MAYE PLAYOFF BOOST",
+      "viralTitle": "Patriots get massive Drake Maye boost in playoff race #shorts",
+      "summary": "The New England Patriots have received a major Drake Maye boost in the middle of a frantic NFL playoff race.",
+      "sourceName": "Daily Mail",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWWVFMWpBX0dwNHhGbHZnbDVsZnB0RkZTNWpScTJlTEdtWnk1QmYxRDJyZjBobjNwQXlheXNsOHUtbE54TnV0ZHJ1X0VvWUFpWFVNQTROQXZWU2Vsbms0OWJ6T2JzVURBcTlrd3p2Q01SakpLTEh1N2drUmx1eWdHQkt0ZkZlTmZPUDFULVpfanB0NjRJWXVNN1ZMU1Q?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 19 Dec 2026 20:37:56 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-20T10:08:33.644Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Drake Maye",
+          "canonicalTitle": "Drake Maye",
+          "role": "American football player (born 2002)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DrakeMaye",
+        "#Patriots",
+        "#NewEnglandPatriots",
+        "#NFL",
+        "#NFLPlayoffs",
+        "#Football",
+        "#NFLNews",
+        "#PatsNation",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Drake Maye",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "DrakeMaye",
+        "Patriots",
+        "fyp",
+        "news",
+        "NewEnglandPatriots",
+        "NFL",
+        "NFLPlayoffs"
+      ],
+      "youtubeDescription": "Patriots receive huge Drake Maye boost in frantic NFL playoff race\nThe New England Patriots have received a major Drake Maye boost in the middle of a frantic NFL playoff race.\nReported via Daily Mail.\nFollow @qabid1 for fast daily world news.\n#DrakeMaye #Patriots #NewEnglandPatriots #NFL #NFLPlayoffs #Football #NFLNews #PatsNation #shorts #viral #trending #hiphopnews",
+      "videoQueries": [
+        "Drake Maye Patriots game action",
+        "Drake Maye quarterback warmup throws",
+        "Drake Maye celebrating on sideline",
+        "Drake Maye Patriots highlights",
+        "Drake Maye quarterback game action",
+        "New England Patriots sideline celebration"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The New England Patriots just caught a major Drake Maye boost in the NFL playoff race.",
+          "layout": "full",
+          "videoQuery": "Drake Maye Patriots game action",
+          "speakerName": "Culture Reporter",
+          "speakerRole": "Sports Desk Host",
+          "subjects": [
+            {
+              "name": "Drake Maye",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up action shot of New England Patriots quarterback Drake Maye preparing to throw on the football field.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The young quarterback is stepping up right as New England battles through a frantic postseason hunt.",
+          "layout": "full",
+          "videoQuery": "Drake Maye quarterback warmup throws",
+          "speakerName": "Culture Reporter",
+          "speakerRole": "Sports Desk Host",
+          "subjects": [
+            {
+              "name": "Drake Maye",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Drake Maye warming up and calling plays on the sideline in full New England Patriots uniform.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Daily Mail confirms this major boost delivers crucial momentum for New England down the final stretch.",
+          "layout": "full",
+          "videoQuery": "Drake Maye celebrating on sideline",
+          "speakerName": "Culture Reporter",
+          "speakerRole": "Sports Desk Host",
+          "subjects": [
+            {
+              "name": "Drake Maye",
+              "role": "American football player (born 2002)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Drake Maye celebrating with his Patriots teammates on the field during an intense NFL game.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.8-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_a7c7bef65b",
       "category": "world",
@@ -136,182 +778,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_cd67f6e75f",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
-      "hookHeadline": "QUARTERBACK JOE MILTON INJURES HIS LEFT ANKLE LATE IN TH",
-      "viralTitle": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seah #shorts",
-      "summary": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
-      "sourceName": "Seattle Post-Intelligencer",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMDVRVEhWSHZoUTVFU1N0OFFyVWQ4c1RJNG9zbGVCX2UyUXlIQUxoMExFZmFvNVVmN2lsMVE1U1JMOWpkMkdlWXFnYW5hdVdESW1ORHdIVkNUS3RVdUtQYzU0R05NMS1iVzFQTkxXakgyTzBBRzgxSUZGT2NRdnF3YnAyUkdJdFM2NjJ1dHlCTnAxUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 02:58:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Eagles",
-      "createdAt": "2026-12-20T03:00:40.731Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Quarterback Joe Milton",
-          "canonicalTitle": "Joe Milton",
-          "role": "American football player (born 2000)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#QuarterbackJoeMilton",
-        "#Quarterback",
-        "#Milton",
-        "#Eagles"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Quarterback Joe Milton",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "QuarterbackJoeMilton",
-        "Quarterback",
-        "Milton",
-        "Eagles"
-      ],
-      "youtubeDescription": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks\n\nReported via Seattle Post-Intelligencer.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #QuarterbackJoeMilton #Quarterback #Milton #Eagles",
-      "videoQueries": [
-        "Quarterback Joe Milton interview speech news",
-        "Quarterback Joe Milton injures his news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks.",
-          "layout": "full",
-          "speakerName": "Quarterback Joe Milton",
-          "speakerRole": "American football player (born 2000)",
-          "subjects": [
-            {
-              "name": "Quarterback Joe Milton",
-              "role": "American football player (born 2000)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Joe_Milton_Senior_Bowl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Quarterback Joe Milton news footage",
-          "visualPrompt": "News broadcast footage for Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_be7bb4b0b1",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
-      "hookHeadline": "JAXON SMITH-NJIGBA BREAKS SEAHAWKS' SINGLE-SEASON RECORD",
-      "viralTitle": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns #shorts",
-      "summary": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
-      "sourceName": "Seattle Seahawks",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjA1WllRVVY3a2dDYnZKdnFXTFdFMHpFN3BNQVpQSlY0SmRaNXFVLVpTRUtwRTY0SGhNcEd0WkhPYl9zdFFjNGNQU0c4N0xMQlRmSmswQjdDZktMT3QzS181dFZLbGJtSHZSNnhkdVE3Z00wd1FIQVE0b1ZmdzFkb0Zuelp3RDBQOE9uUkFQNUFLNVNMdFpmWWlpRDY5SFlLLWs2OU01NUt3LWtEaDRj?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 00:07:04 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Eagles",
-      "createdAt": "2026-12-20T03:00:41.487Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Receiving Touchdowns",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#ReceivingTouchdowns",
-        "#JaxonSmith",
-        "#NjigbaBreaks",
-        "#Seahawks"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Receiving Touchdowns",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "ReceivingTouchdowns",
-        "JaxonSmith",
-        "NjigbaBreaks",
-        "Seahawks"
-      ],
-      "youtubeDescription": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns\n\nReported via Seattle Seahawks.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #ReceivingTouchdowns #JaxonSmith #NjigbaBreaks #Seahawks",
-      "videoQueries": [
-        "Receiving Touchdowns interview speech news",
-        "Jaxon Smith-Njigba Breaks Seahawks Single-Season news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns.",
-          "layout": "full",
-          "speakerName": "Receiving Touchdowns",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Receiving Touchdowns",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG/1280px-Shane_Vereen_scores_TD_at_EWU_at_Cal_2009-09-12_2A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Receiving Touchdowns news footage",
-          "visualPrompt": "News broadcast footage for Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -625,95 +1091,6 @@
           "subjects": [],
           "videoQuery": "boise state maddux madsen news footage",
           "visualPrompt": "News broadcast footage for Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1a695f8a23",
-      "category": "sports",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "10-man Barcelona end 2026 with resounding victory over Real Sociedad",
-      "hookHeadline": "10-MAN BARCELONA END 2026 WITH RESOUNDING VICTORY OVER R",
-      "viralTitle": "10-man Barcelona end 2026 with resounding victory over Real Sociedad #shorts",
-      "summary": "10-man Barcelona end 2026 with resounding victory over Real Sociedad",
-      "sourceName": "Pulse Nigeria",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTFJxa3YxZXBHS0E1RXBISE5LSmFURWFjdTBGRUNsSlVqN0RNdmpvOEllLUFhemxPWEtxQ1Fxb0tuWS14anVzb0ViOFlKZnZTb2dBSDE5Y2dOb185OFdBMEN4RHlCSmEybzI1VDNUVDN5STRzZkdIa09Ea0N3eURkSVNOeEFKejRYbEZ2OTlqbkZPalZsU1VtaldjN09GQWZoVHJfZDFZajNCQWpINDFrTHR0MXp3Zw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:35:03 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Cancelo",
-      "createdAt": "2026-12-19T22:48:52.107Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Real Sociedad",
-          "canonicalTitle": "Real Sociedad",
-          "role": "Spanish sports club",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#RealSociedad",
-        "#Barcelona",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Real Sociedad",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "RealSociedad",
-        "Barcelona",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "10-man Barcelona end 2026 with resounding victory over Real Sociedad\n\nReported via Pulse Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #RealSociedad #Barcelona #fyp #news",
-      "videoQueries": [
-        "Real Sociedad interview speech news",
-        "10-man Barcelona end 2026 with news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "10-man Barcelona end 2026 with resounding victory over Real Sociedad.",
-          "layout": "full",
-          "speakerName": "Real Sociedad",
-          "speakerRole": "Spanish sports club",
-          "subjects": [
-            {
-              "name": "Real Sociedad",
-              "role": "Spanish sports club",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/330px-Real_Sociedad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Real Sociedad news footage",
-          "visualPrompt": "News broadcast footage for 10-man Barcelona end 2026 with resounding victory over Real Sociedad",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1788,335 +2165,37 @@
       "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f0d80d600f",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
-      "hookHeadline": "SONY TESTS VERY DIRTY PS5 CONSOLES BECAUSE IT KNOWS YOU ",
-      "viralTitle": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There #shorts",
-      "summary": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
-      "sourceName": "Kotaku",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcGxYUU83UG9ONmg0RXdxdjRtZ1l1bjZxTGd4a0xRVHBrUzFtSDhSQmpid3dBNWNfS2xCMHM4YzB2d2pjYTRSZjBLWXVVNG5LRk9ZYUhKbTAyd0Jqd192UnBxV0JlQmNXWHEzVkZTYnRGc1JZM1BrcE0ydk5HN3NhUHIwSkpTZUtjRGRRWllodV9aWHlibDQ3VzBqczFKcTR6UnFjX1huQmFxV28?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 20:00:43 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T23:28:46.215Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Sony Tests Very",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#SonyTestsVery",
-        "#SonyTests",
-        "#VeryDirty",
-        "#ConsolesBecause"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Sony Tests Very",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "SonyTestsVery",
-        "SonyTests",
-        "VeryDirty",
-        "ConsolesBecause"
-      ],
-      "youtubeDescription": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There\n\nReported via Kotaku.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SonyTestsVery #SonyTests #VeryDirty #ConsolesBecause",
-      "videoQueries": [
-        "Sony Tests Very interview speech news",
-        "Sony Tests Very Dirty PS5 news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There.",
-          "layout": "full",
-          "speakerName": "Sony Tests Very",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Sony Tests Very",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg/1280px-Sony_FE_4-70-200_G_OSS_Test_%2814125622804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Sony Tests Very news footage",
-          "visualPrompt": "News broadcast footage for Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ee36823dbb",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Google says Gemini Helium cuts estimated coding...",
-      "hookHeadline": "GOOGLE GEMINI HELIUM CUTS CODING COSTS",
-      "viralTitle": "Google's New AI Gemini Helium Is Changing Coding Forever #shorts",
-      "summary": "Google announced that its new Gemini Helium model significantly reduces estimated coding costs.",
-      "sourceName": "Pluang",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPb0pWUFY4UHVLZ1hWbnp3a1A1UmZyM2JxZW1WME1SOGNRRzdnWkFhOWEyc0FvTXdJWDdxa1p0aHRad1JtXy1jY01ScDNjcnFwZGp3RldnaS1UcGh1aF94X3NldWNCYXByazFreGNobFdxVlBuX1ZxZUxWaWdESmUxamtBYmZKYm5QcW5RbkRXc25mNC15YjNJQnF4bw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 17:15:39 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Gemini Helium",
-      "createdAt": "2026-12-18T17:16:56.872Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Google",
-        "#GeminiHelium",
-        "#AI",
-        "#TechNews",
-        "#Coding",
-        "#ArtificialIntelligence",
-        "#GoogleAI",
-        "#FutureOfWork",
-        "#TechUpdate",
-        "#Innovation",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Google",
-        "GeminiHelium",
-        "fyp",
-        "news",
-        "AI",
-        "TechNews",
-        "Coding",
-        "ArtificialIntelligence"
-      ],
-      "youtubeDescription": "Google says Gemini Helium cuts estimated coding...\nGoogle announced that its new Gemini Helium model significantly reduces estimated coding costs.\nReported via Pluang.\nFollow @qabid1 for fast daily world news.\n#Google #GeminiHelium #AI #TechNews #Coding #ArtificialIntelligence #GoogleAI #FutureOfWork #TechUpdate #Innovation #shorts #viral",
-      "videoQueries": [
-        "Google Gemini Helium AI model launch",
-        "Gemini Helium reducing coding costs",
-        "Google Gemini Helium competitive advantage",
-        "Google Gemini Helium announcement",
-        "Gemini Helium coding cost reduction",
-        "Google AI model release"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Google just dropped Gemini Helium, a new AI model targeting coding.",
-          "layout": "full",
-          "videoQuery": "Google Gemini Helium AI model launch",
-          "speakerName": "Anchor",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Dynamic 3D render of the word 'Gemini Helium' glowing in neon blue against a dark tech background, fast-paced zoom effect.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The company states it cuts estimated coding costs dramatically.",
-          "layout": "full",
-          "videoQuery": "Gemini Helium reducing coding costs",
-          "speakerName": "Anchor",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Split screen: Left side shows a downward trending graph of costs, right side shows a close-up of Google's logo.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This move positions Gemini as a cheaper coding alternative.",
-          "layout": "full",
-          "videoQuery": "Google Gemini Helium competitive advantage",
-          "speakerName": "Anchor",
-          "speakerRole": "News Anchor",
-          "subjects": [],
-          "visualPrompt": "Motion graphics showing a shield icon labeled 'Gemini Helium' deflecting price tags, symbolizing cost efficiency.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ed53428aaf",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "WWE Legend Dave Bautista Calling For President Trump To Be Investigated",
-      "hookHeadline": "DAVE BAUTISTA CALLS FOR TRUMP INVESTIGATION",
-      "viralTitle": "WWE Legend Dave Bautista Demands Trump Investigation #shorts",
-      "summary": "WWE legend Dave Bautista is publicly calling for President Donald Trump to be investigated, according to reports.",
-      "sourceName": "The Spun",
-      "sourceUrl": "https://thespun.com/wrestling/wwe-legend-dave-bautista-calling-for-president-trump-to-be-investigated",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 18 Dec 2026 08:30:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-18T17:18:45.092Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQd_FqSUjSUOwWqBZRIzJioggyR8nF1AKoFt33niT0u53nuoukUovZpDyhTcFg",
-      "subjects": [
-        {
-          "name": "WWE Legend Dave",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#DaveBautista",
-        "#DonaldTrump",
-        "#WWE",
-        "#Politics",
-        "#BreakingNews",
-        "#TrumpNews",
-        "#Bautista",
-        "#USPolitics",
-        "#NewsUpdate",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "WWE Legend Dave",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "WWELegendDave",
-        "LegendDave",
-        "BautistaCalling",
-        "PresidentTrump",
-        "DaveBautista",
-        "DonaldTrump",
-        "WWE",
-        "Politics"
-      ],
-      "youtubeDescription": "WWE Legend Dave Bautista Calling For President Trump To Be Investigated\nWWE legend Dave Bautista is publicly calling for President Donald Trump to be investigated, according to reports.\nReported via The Spun.\nFollow @qabid1 for fast daily world news.\n#DaveBautista #DonaldTrump #WWE #Politics #BreakingNews #TrumpNews #Bautista #USPolitics #NewsUpdate #shorts #viral #trending",
-      "videoQueries": [
-        "Dave Bautista Donald Trump investigation demand",
-        "Dave Bautista WWE legend promo interview",
-        "Donald Trump speech press conference camera flash",
-        "Dave Bautista WWE wrestler promo interview",
-        "Donald Trump political press conference speech",
-        "Dave Bautista red carpet Hollywood interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "WWE legend Dave Bautista is publicly calling for President Donald Trump to face an official investigation.",
-          "layout": "full",
-          "videoQuery": "Dave Bautista Donald Trump investigation demand",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "WWE Legend Dave",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Broadcast news graphic featuring Dave Bautista alongside President Donald Trump with headline text overlay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Reports from outlet The Spun confirm the iconic former wrestling champion launched the dramatic demand.",
-          "layout": "full",
-          "videoQuery": "Dave Bautista WWE legend promo interview",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "WWE Legend Dave",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing news report context from The Spun next to footage of Dave Bautista.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The high-profile call highlights growing political commentary from the Hollywood action star against Trump.",
-          "layout": "full",
-          "videoQuery": "Donald Trump speech press conference camera flash",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Presenter",
-          "subjects": [
-            {
-              "name": "WWE Legend Dave",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Big_Day_Out_%288392285402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Press cameras flashing at a Donald Trump event following high-profile political commentary.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_1a695f8a23",
+      "headline": "10-man Barcelona end 2026 with resounding victory over Real Sociedad",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/f1e9hPyavj8",
+      "usedSourceVideoIds": [
+        "dm:xausxou"
+      ],
+      "finishedAt": "2026-12-20T10:05:28.562Z"
+    },
+    {
+      "id": "wn_be7bb4b0b1",
+      "headline": "Jaxon Smith-Njigba Breaks Seahawks' Single-Season Record For Receiving Touchdowns",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-20T09:58:27.763Z"
+    },
+    {
+      "id": "wn_cd67f6e75f",
+      "headline": "Quarterback Joe Milton injures his left ankle late in the Eagles' loss to the Seahawks",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-20T09:56:53.250Z"
+    },
     {
       "id": "wn_e0d2ebbfe3",
       "headline": "Burna Boy’s viral gun video: Police make fresh revelation",

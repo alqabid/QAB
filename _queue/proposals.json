@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mxvo65ao_109f",
+    "createdAt": "2026-12-20T09:54:36.240Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Ray",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Ray"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f080c262-c883-4a57-94da-7bb42c93cfb9/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/EagerSpicyPangolinHassaanChop-T96XxkifgrOi_Y02",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:EagerSpicyPangolinHassaanChop-T96XxkifgrOi_Y02",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/EagerSpicyPangolinHassaanChop-T96XxkifgrOi_Y02",
+      "videoId": "2962531583",
+      "vodOffset": 14143,
+      "createdAt": "2026-12-19T03:06:16Z",
+      "gameId": "509672",
+      "titleKey": "ray::look-at-house",
+      "streamerName": "Ray",
+      "streamerHandle": "@RAYASIANBOY",
+      "platform": "TWITCH",
+      "title": "look at the house",
+      "viewCount": 13,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f080c262-c883-4a57-94da-7bb42c93cfb9/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Ray Gives The Worst House Tour In History #shorts",
+      "hookHeadline": "RAY REVEALS HIS DISASTER HOUSE TOUR",
+      "thumbKicker": "RAY",
+      "thumbHeadline": "WORST HOUSE TOUR EVER",
+      "thumbPill": "HOUSE TOUR",
+      "thumbScenePrompt": "Ray standing in the hallway of a chaotic modern apartment under dramatic dark documentary spotlighting, gesturing with disbelief toward a ruined floor as amber rim light catches his expressive face.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "RAY",
+        "mainTitle": "EVERY ROOM",
+        "bottomLine": "TOTAL DISASTER",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Ray wearing an oversized black streetwear hoodie, looking shocked and pointing down at the floor, captured in high-contrast cinematic shadows inside a dimly lit contemporary apartment corridor."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 9.8,
+          "endSec": 26.5,
+          "reason": "funny tour pointing out mess in each room"
+        },
+        {
+          "startSec": 43.4,
+          "endSec": 55.5,
+          "reason": "hilarious disbelief that mess is everywhere"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Ray gave a house tour nobody was prepared for.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "WORST HOUSE TOUR EVER"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WORST HOUSE TOUR EVER"
+        }
+      ],
+      "hookReason": "The hilarious escalation of Ray finding mess in literally every room creates instant comedic tension and high completion rate.",
+      "youtubeDescription": "Ray gives an unexpected tour of the house on stream and reveals pure chaos in every room. Credit: @RAYASIANBOY on TWITCH.\n\n#ray #rayasianboy #twitch #streamer #irl #shorts"
+    }
+  },
+  {
     "id": "prop_mxv97l2e_74c6",
     "createdAt": "2026-12-20T02:55:49.094Z",
     "status": "PENDING",
