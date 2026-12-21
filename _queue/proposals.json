@@ -1323,7 +1323,7 @@
   {
     "id": "prop_mxtm3uj3_5ed6",
     "createdAt": "2026-12-18T23:21:17.391Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "vibeCategory": "sports",
     "streamerName": "Tota",
@@ -1460,7 +1460,9 @@
       ],
       "hookReason": "Fast-paced stream reaction combined with high-energy Portuguese catchphrases creates instant viewer curiosity and scroll-stopping retention.",
       "youtubeDescription": "Check out this wild moment from Tota on Twitch! Make sure to follow @TOTAAMC on TWITCH for more clips!\n\n#Tota #Twitch #Shorts #TwitchClips #IRL"
-    }
+    },
+    "publishedAt": "2026-12-21T15:23:16.951Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/g6HN5Sp9SrY"
   },
   {
     "id": "prop_mxt8x7es_551d",
