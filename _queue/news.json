@@ -1,6 +1,372 @@
 {
-  "updatedAt": "2026-12-20T23:10:42.750Z",
+  "updatedAt": "2026-12-21T03:30:35.309Z",
   "stories": [
+    {
+      "id": "wn_495f2568ab",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Lions WR Amon-Ra St. Brown ruled out vs. Vikings with rib injury",
+      "hookHeadline": "LIONS WR AMON-RA ST. BROWN OUT VS. VIKINGS",
+      "viralTitle": "Lions Star OUT For Vikings Game #shorts",
+      "summary": "Lions wide receiver Amon-Ra St. Brown has been ruled out for the game against the Vikings due to a rib injury.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZjZjVFlid0dRcGptVHJhdFhMejN0YlcwbVIzemVpZ1NGb2ZDMDEyXzFsWVI0elZULVJuZExlbk8wQzh5SEk1NG9pZF9JYk9RWVFwT1FDVklfc0pSRTlEUDBTem5nczdXRHktN0Jpc0ZuY05mYXBlR2N4QjhBanVnOG0zYkx6X2s0bWsySUFWYkIxVWtGZHY0NnBibzJYcmFCalRUaUgzRm5IVWFld0h0QU1FdUQ0azhNb1pjVnVyVllQRUFnQm5z?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 03:22:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Vikings",
+      "createdAt": "2026-12-21T03:30:29.614Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#NFL",
+        "#Lions",
+        "#Vikings",
+        "#AmonRaStBrown",
+        "#InjuryNews",
+        "#Football",
+        "#SportsNews",
+        "#NFLInjuries",
+        "#DetroitLions",
+        "#MinnesotaVikings",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "Lions",
+        "Amon",
+        "Brown",
+        "Vikings",
+        "NFL",
+        "AmonRaStBrown",
+        "InjuryNews",
+        "Football"
+      ],
+      "youtubeDescription": "Lions WR Amon-Ra St. Brown ruled out vs. Vikings with rib injury\nLions wide receiver Amon-Ra St. Brown has been ruled out for the game against the Vikings due to a rib injury.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#NFL #Lions #Vikings #AmonRaStBrown #InjuryNews #Football #SportsNews #NFLInjuries #DetroitLions #MinnesotaVikings #shorts #viral",
+      "videoQueries": [
+        "Amon-Ra St. Brown rib injury news",
+        "Lions injury report Amon-Ra St. Brown",
+        "Lions offense without Amon-Ra St. Brown",
+        "Lions vs Vikings injury report",
+        "Amon-Ra St. Brown game out",
+        "NFL injury updates Lions Vikings"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Lions wide receiver Amon-Ra St. Brown is ruled out for the Vikings game.",
+          "layout": "full",
+          "videoQuery": "Amon-Ra St. Brown rib injury news",
+          "speakerName": "Amon-Ra St. Brown",
+          "speakerRole": "Wide Receiver, Detroit Lions",
+          "subjects": [],
+          "visualPrompt": "Close up of Amon-Ra St. Brown in Lions uniform looking concerned, stadium background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The team confirmed the decision due to a significant rib injury sustained recently.",
+          "layout": "full",
+          "videoQuery": "Lions injury report Amon-Ra St. Brown",
+          "speakerName": "Detroit Lions",
+          "speakerRole": "NFL Team",
+          "subjects": [],
+          "visualPrompt": "Split screen showing medical staff attending to a player and a graphic of a rib cage.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This major absence significantly impacts the Lions' offensive passing attack immediately.",
+          "layout": "full",
+          "videoQuery": "Lions offense without Amon-Ra St. Brown",
+          "speakerName": "NFL Analyst",
+          "speakerRole": "Sports Analyst",
+          "subjects": [],
+          "visualPrompt": "Footage of the Lions quarterback looking downfield, with St. Brown's name crossed out on a graphic.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_caaa3802d6",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
+      "hookHeadline": "BO NIX REACTS TO BRONCOS EXTENDING NFL RECORD WITH WILD ",
+      "viralTitle": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive #shorts",
+      "summary": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
+      "sourceName": "Bleacher Report",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaVNyQUFGZDdxVlYydU1YS1pIZ0RaUWswcHpDTnpMQVZrX3pRV1hCY3JKejNWOFA2VENGX1lybi1qS0EtWVVDMTZzbG81Y29GeHlYd2FzSXR3X05QU29tdGlFem1ZNFhrcEhmSE9DSzM1bWtZdWRVNEZOX2VHZ1lvNlRpVFBYY3RnVlZRb0swVzJLdUNzQWlaaDhiem14bFZQaGNSc2pxRTdocFZic0NkYmMwU0J3Ui1xaTFzQUVHUURVUExEeEpfT1ZB?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 03:19:04 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Broncos",
+      "createdAt": "2026-12-21T03:30:32.398Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#Reacts",
+        "#BroncosExtending",
+        "#RecordWith",
+        "#WildClutch"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "Reacts",
+        "BroncosExtending",
+        "RecordWith",
+        "WildClutch"
+      ],
+      "youtubeDescription": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders\n\nReported via Bleacher Report.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Reacts #BroncosExtending #RecordWith #WildClutch",
+      "videoQueries": [
+        "Nix Reacts Broncos Extending NFL news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Bleacher Report",
+          "subjects": [],
+          "videoQuery": "reacts broncos extending record news footage",
+          "visualPrompt": "News broadcast footage for Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f669c69bfb",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
+      "hookHeadline": "CHARACTER, CONVICTION: GAUTAM GAMBHIR BREAKS SILENCE AFT",
+      "viralTitle": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri #shorts",
+      "summary": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
+      "sourceName": "The Economic Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUFJvQ2wySjRmdG5iRnh4dlB0WXN6TFNuQy1ISDFkZVVGU3l1YjctNE8zdFB3YWpyWURwRk1pblEzbGVyUDl2UDlTOHpFWG1WbW93NjZ0TUdYT2JPRi16dld2Ymd1UnFORUpaY0NRUGRGYUlyWHV6RTI1RUh5amdHd0JDOGJZSnkteVJmMlNFbFVfR3FmQzc2V2F3ekVjZnpKbS0wM2RPbFdLdm0yWF9QRVFXUFNzZ3pCVXZNcFh6XzBua3NMRzVieHFINnhEVGdSNm8tMnJlcnE5NDBkU1NWQ1VNUTlNNGtMUDVrN0tNTHNoUdIB9wFBVV95cUxPZWtDS3VDeDhYeUIwVmJhVjJQSXp4ZU5OeUI0SlZOM0ZlOVlwdTRlTGR4emxzdXBkc3NzTWl0RDNURDVBZ0hReUFPZktvQWVTcG42NXIybmRTMlNvZ0wyYXBGNU91TGFTekxKY3ZGSklPOUZwZkw1cnBCRHFra1lBbl95cl9vcGtJUEMyUTVHU0lxX1lHS3NXWVRoYkRzckFnUlNZa1ZNZXNvRmJNOVZvNEhoa3ZwbDhld0t4RnBtVEhXTERpVVc4ZW0xZFZRamhKQ2xYTThxbDVNRDY2aTVmWkhJeUUzZnpiaUFWc1pZRlhLRkF2SUVv?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 07:30:15 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-21T03:30:32.605Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Gautam Gambhir",
+          "canonicalTitle": "Gautam Gambhir",
+          "role": "Coach of the Indian cricket team",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Sri Lanka",
+          "canonicalTitle": "Sri Lanka",
+          "role": "Country in South Asia",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/1280px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GautamGambhir",
+        "#SriLanka",
+        "#Character",
+        "#Lanka"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Gautam Gambhir",
+        "Sri Lanka",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "GautamGambhir",
+        "SriLanka",
+        "Character",
+        "Lanka"
+      ],
+      "youtubeDescription": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka\n\nReported via The Economic Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GautamGambhir #SriLanka #Character #Lanka",
+      "videoQueries": [
+        "Gautam Gambhir interview speech news",
+        "Character conviction Gautam Gambhir breaks news clip",
+        "Sri Lanka news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka.",
+          "layout": "full",
+          "speakerName": "Gautam Gambhir",
+          "speakerRole": "Coach of the Indian cricket team",
+          "subjects": [
+            {
+              "name": "Gautam Gambhir",
+              "role": "Coach of the Indian cricket team",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Gautam Gambhir news footage",
+          "visualPrompt": "News broadcast footage for Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_daa59d607e",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive",
+      "hookHeadline": "TRAVIS SCOTT’S SISTER TALKS ABOUT CACTUS JACK FOUNDATION",
+      "viralTitle": "Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive #shorts",
+      "summary": "Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive",
+      "sourceName": "CW39 Houston",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVDNCN3oxbGhPVmNiN1JWZ0M5aVd1WThiWS1CUG82MTJCemprcGFPSUNFdV9QMnl0WmxBZENtVWIzYnpSQ2ZuYXlXX0dxbVY0eER6cVdWdWpnVHoxb0lrWU80U3drZWs4QXE4cXNJaDFRaHZUNHBXck51b0RiQjFBX0VnMkpOTlVZVGZIeV9DUHhpMk9XWml5bjNGZFpQX3lfQlZXYWFLaS0ydUNk?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 20 Dec 2026 23:05:15 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T03:30:33.217Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#CactusJack",
+        "#Foundation",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Travis Scott",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "CactusJack",
+        "Foundation",
+        "fyp"
+      ],
+      "youtubeDescription": "Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive\n\nReported via CW39 Houston.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #CactusJack #Foundation #fyp",
+      "videoQueries": [
+        "Travis Scott interview speech news",
+        "Travis Scott sister talks about news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive.",
+          "layout": "full",
+          "speakerName": "Travis Scott",
+          "speakerRole": "American rapper (born 1991)",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Travis Scott news footage",
+          "visualPrompt": "News broadcast footage for Travis Scott’s sister talks about Cactus Jack Foundation’s free holiday drive",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_7dd1b4c62f",
       "category": "world",
@@ -130,225 +496,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_49a04432fd",
-      "category": "sports",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Pochettino backs Manchester United to escape relegation after Arsenal defeat",
-      "hookHeadline": "POCCHETTI: UTD SAFE",
-      "viralTitle": "Pochettino Backs Man Utd Escaping Relegation #shorts",
-      "summary": "Mauricio Pochettino publicly backs Manchester United to escape relegation following their defeat by Arsenal.",
-      "sourceName": "dukagjini.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNVFYWERsbnVrTlpySmoxUFd3QlMtV1Fwei1yWjRUcG5WYW54MloxQTRyWGNZS1pfZ2dhVGxQVHZpQ0FzNWFoczF1bWlFX0tOc2RoYVhBSE9nUmJyM01zTGloNWZkT241WVAya1lJWVBpTFRJdjFGSjFVMEptSkQ4QXJhVkxOODktTlY3cG03X0Jsa3U2Sjd1NkhJOGdkSDNW?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 23:06:51 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Manchester United",
-      "createdAt": "2026-12-20T23:10:35.476Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Manchester United",
-          "canonicalTitle": "Manchester United F.C.",
-          "role": "Association football club in England",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#ManUtd",
-        "#Pochettino",
-        "#PremierLeague",
-        "#FootballNews",
-        "#Arsenal",
-        "#Relegation",
-        "#Utd",
-        "#Football",
-        "#Stats",
-        "#Sports",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Manchester United",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "ManchesterUnited",
-        "Pochettino",
-        "Arsenal",
-        "fyp",
-        "ManUtd",
-        "PremierLeague",
-        "FootballNews"
-      ],
-      "youtubeDescription": "Pochettino backs Manchester United to escape relegation after Arsenal defeat\nMauricio Pochettino publicly backs Manchester United to escape relegation following their defeat by Arsenal.\nReported via dukagjini.com.\nFollow @qabid1 for fast daily world news.\n#ManUtd #Pochettino #PremierLeague #FootballNews #Arsenal #Relegation #Utd #Football #Stats #Sports #shorts #viral",
-      "videoQueries": [
-        "Mauricio Pochettino press conference Manchester United",
-        "Manchester United vs Arsenal match highlights",
-        "Pochettino reaction Manchester United relegation",
-        "Manchester United Premier League table",
-        "Manchester United interview speech news",
-        "Pochettino backs Manchester United escape news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Mauricio Pochettino backs Manchester United to escape relegation after their Arsenal defeat.",
-          "layout": "full",
-          "videoQuery": "Mauricio Pochettino press conference Manchester United",
-          "speakerName": "Mauricio Pochettino",
-          "speakerRole": "Manager",
-          "subjects": [
-            {
-              "name": "Manchester United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Mauricio Pochettino speaking intensely at a press conference, close-up shot, bright studio lighting",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The comment comes directly after Manchester United lost their match against Arsenal.",
-          "layout": "full",
-          "videoQuery": "Manchester United vs Arsenal match highlights",
-          "speakerName": "Narrator",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Manchester United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing Manchester United players dejected and Arsenal players celebrating, stadium background",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Pochettino insists the squad has the quality needed to survive the Premier League drop zone.",
-          "layout": "full",
-          "videoQuery": "Pochettino reaction Manchester United relegation",
-          "speakerName": "Mauricio Pochettino",
-          "speakerRole": "Manager",
-          "subjects": [
-            {
-              "name": "Manchester United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/330px-Manchester_United_FC_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Mauricio Pochettino gesturing confidently, medium shot, red background graphics of Manchester United crest",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a71b5d0d6d",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Beau Greaves Risks Women's Series Ban After Ranking Rise",
-      "hookHeadline": "BEAU GREAVES RISKS WOMEN'S SERIES BAN AFTER RANKING RISE",
-      "viralTitle": "Beau Greaves Risks Women's Series Ban After Ranking Rise #shorts",
-      "summary": "Beau Greaves Risks Women's Series Ban After Ranking Rise",
-      "sourceName": "BeritaJejaring.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8wS2V6OXUwMWpHQ190T1JJZk1CMjkwN1hhTDFXdE15Y3pnNzFCVlpxR2VSdjRpRkdDaVdyUW5hWWY2VS1VTWlWbDRQZ3RUeTl3ZnlvZS1QNEQyaG94Y1BXZVdfVGJzRDJQdEFfT2U1UQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 20:39:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Beau Greaves",
-      "createdAt": "2026-12-20T23:10:38.766Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Series Ban",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#SeriesBan",
-        "#BeauGreaves",
-        "#RisksWomen",
-        "#Series"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Series Ban",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "SeriesBan",
-        "BeauGreaves",
-        "RisksWomen",
-        "Series"
-      ],
-      "youtubeDescription": "Beau Greaves Risks Women's Series Ban After Ranking Rise\n\nReported via BeritaJejaring.co.id.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #SeriesBan #BeauGreaves #RisksWomen #Series",
-      "videoQueries": [
-        "Series Ban interview speech news",
-        "Beau Greaves Risks Women Series news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Beau Greaves Risks Women's Series Ban After Ranking Rise.",
-          "layout": "full",
-          "speakerName": "Series Ban",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Series Ban",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Paul_Lannin_%26_Dorothy%2C_Ban_Johnson%2C_J.J._Lannin_%26_wife_at_the_1916_World_Series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Series Ban news footage",
-          "visualPrompt": "News broadcast footage for Beau Greaves Risks Women's Series Ban After Ranking Rise",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -507,94 +654,6 @@
           ],
           "videoQuery": "Young Thug news footage",
           "visualPrompt": "News broadcast footage for NAV Rapper Quietly Had a Ruthless 2026 With Young Thug and Quavo — Toronto's Most Underrated Hitmaker Is Not Done Yet",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_de60e52cd8",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday",
-      "hookHeadline": "‘THANK YOU FOR HONOURING MY SON KING MALACHI’: MF DOOM’S",
-      "viralTitle": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile prai #shorts",
-      "summary": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday",
-      "sourceName": "Indiatimes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPckhVaDBFWWM5dk85U3lxWTZ1eGtKR21MMVdKV2F3LXVaT0Z5SVM3aWJEemo0bUVWWDR2dVFHbTc5Tm5vUENSV1U3QXhVdzRIU05MVmZUWXJjZ1kzck9jWFlJRHNOelliSkdlRFBURy10TlZrS2lVNFpGazN2NUpNTzVVT3BHVE1lWTJiUTNpNUhtNmZ4QjZLcVZWNjZjRXN2S2p6Y2hyczNEMUJZbkJDbWpqNnQ3Y0RxMjAwOWJQZVh1bEY4cGNVdWhiSlFMYXAzRkFXUWdjY2k1c3JON3hZTjNJMkxWSEdoQUlqRXhPZnZRallzU05tUE9TVXA5Yy0tV2hsaE5lY2Y0UG9ibWxZWlBQeU5XNFNyXzFFUTJjcGozaU5oZXdCOWFaNF9zd2fSAbQCQVVfeXFMTVlaVU56R2dDY3ZkT2NhT0pJTnM5eGdvTXRVd0FVV1FkTHdhN3JiaDdRNHNyQW4tRDRhcWpWS1YydWkxUEtiOTJzb3pRd3lHM1QzanRCUHJ5U3U2WkFyalVpcldhWjZ3Sm9YMk1LajJ5emRPS2lGSHNhSFViNzRJUGQ3RUk0bnBDeVJ2QmtYY3ZnOEptWjhEdlJkRGF2X1ZBalBFTzlNdVdPeHl6RUpodTlLOEhGMk9MMWdaTHZlQnJFalJmNDVPTElKVHBhM2lUWml0endNVFQ5anNTT3ZKTXllLThfamkwQWNZVVVzWGdKd2lFdndRZl9LLTkzdUQ5ZnU3Nk1mRmZVTjJKNVlfc0ROTUFoLWJxOG5icUZRUS12XzFvdVRGZ3dqNVYtNHdUWDZ3VUg?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 16:17:21 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-20T16:47:20.818Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MF_Doom_-_Hultsfred_2011_%28cropped%2Crotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "MF DOOM",
-          "canonicalTitle": "MF Doom",
-          "role": "British and American rapper (1971–2020)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MF_Doom_-_Hultsfred_2011_%28cropped%2Crotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#MFDOOM",
-        "#Thank",
-        "#KingMalachi",
-        "#JasmineDumile"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "MF DOOM",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "MFDOOM",
-        "Thank",
-        "KingMalachi",
-        "JasmineDumile"
-      ],
-      "youtubeDescription": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday\n\nReported via Indiatimes.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #MFDOOM #Thank #KingMalachi #JasmineDumile",
-      "videoQueries": [
-        "MF DOOM interview speech news",
-        "Thank you for honouring son news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday.",
-          "layout": "full",
-          "speakerName": "MF DOOM",
-          "speakerRole": "British and American rapper (1971–2020)",
-          "subjects": [
-            {
-              "name": "MF DOOM",
-              "role": "British and American rapper (1971–2020)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MF_Doom_-_Hultsfred_2011_%28cropped%2Crotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "MF DOOM news footage",
-          "visualPrompt": "News broadcast footage for ‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday",
           "transition": "none",
           "sfx": "boom"
         }
@@ -874,131 +933,6 @@
         }
       ],
       "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_750963ef5d",
-      "category": "entertainment",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Davido, Burna Boy reunite in Lagos after years of public rivalry",
-      "hookHeadline": "DAVIDO & BURNA BOY REUNITE IN LAGOS",
-      "viralTitle": "Davido and Burna Boy END FEUD in Lagos! #shorts",
-      "summary": "Nigerian music stars Davido and Burna Boy have reunited in Lagos following years of public rivalry.",
-      "sourceName": "The Sun Nigeria",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdE1nQlo0MFJLb0pKMlFGODlRcE95ZkYzdnJ5ODNZVFUtRktkTF8wc25mWnlIXzlrMTF2V2t0NmIzQm40SUJ5ZnctZ3BONjJWR2xoUE9idTFIeTV3c2RZcUNxRDNMN2VXMXNvX3poSTZ6WlpWam5UTGZXQjJQbUJ3QnNDQ2ZKRUs2b1E?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 09:46:05 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Burna",
-      "createdAt": "2026-12-20T10:06:21.926Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Burna Boy",
-          "canonicalTitle": "Burna Boy",
-          "role": "Nigerian singer-songwriter (born 1991)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Davido",
-          "canonicalTitle": "Davido",
-          "role": "Nigerian-American singer (born 1992)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Davido",
-        "#BurnaBoy",
-        "#Lagos",
-        "#Afrobeats",
-        "#Nigeria",
-        "#MusicNews",
-        "#CelebrityNews",
-        "#Reunion",
-        "#Entertainment",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Burna Boy",
-        "Davido",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "BurnaBoy",
-        "Burna",
-        "Lagos",
-        "Afrobeats",
-        "Nigeria",
-        "MusicNews",
-        "CelebrityNews"
-      ],
-      "youtubeDescription": "Davido, Burna Boy reunite in Lagos after years of public rivalry\nNigerian music stars Davido and Burna Boy have reunited in Lagos following years of public rivalry.\nReported via The Sun Nigeria.\nFollow @qabid1 for fast daily world news.\n#Davido #BurnaBoy #Lagos #Afrobeats #Nigeria #MusicNews #CelebrityNews #Reunion #Entertainment #QAB #shorts #viral",
-      "videoQueries": [
-        "Davido Burna Boy Lagos reunion",
-        "Davido Nigerian singer interview",
-        "Burna Boy singer songwriter performance",
-        "Burna Boy interview speech news",
-        "Davido Burna Boy reunite Lagos news clip",
-        "Davido news interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Nigerian music stars Davido and Burna Boy have reunited together in Lagos after years of public rivalry.",
-          "layout": "full",
-          "videoQuery": "Davido Burna Boy Lagos reunion",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Davido",
-              "role": "Nigerian-American singer (born 1992)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Burna Boy",
-              "role": "Nigerian singer-songwriter (born 1991)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Untold_2024_-Burna_Boy_%2853926047977%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic split-screen or montage showing Davido and Burna Boy in Lagos.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The unexpected meeting ends a long-running feud between the two massive Nigerian singer-songwriters.",
-          "layout": "full",
-          "videoQuery": "Davido Nigerian singer interview",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Davido",
-              "role": "Nigerian-American singer (born 1992)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-impact tabloid graphic highlighting the end of their rivalry.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -2556,6 +2490,42 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_750963ef5d",
+      "headline": "Davido, Burna Boy reunite in Lagos after years of public rivalry",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/aabNCrnWnzY",
+      "usedSourceVideoIds": [
+        "dm:x9z6id0"
+      ],
+      "finishedAt": "2026-12-21T03:30:22.594Z"
+    },
+    {
+      "id": "wn_de60e52cd8",
+      "headline": "‘Thank you for honouring my son King Malachi’: MF DOOM’s widow Jasmine Dumile praises Marvel for honouring late rapper and son in Avengers: Doomsday",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-21T03:25:07.956Z"
+    },
+    {
+      "id": "wn_a71b5d0d6d",
+      "headline": "Beau Greaves Risks Women's Series Ban After Ranking Rise",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-21T03:22:21.176Z"
+    },
+    {
+      "id": "wn_49a04432fd",
+      "headline": "Pochettino backs Manchester United to escape relegation after Arsenal defeat",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-21T03:21:11.532Z"
+    },
     {
       "id": "wn_3dbf01f993",
       "headline": "Live*Free*𝚆𝙰𝚃𝙲𝙷 Arsenal vs. Manchester United 𝐋𝐈𝐕𝐄 Ｓｔｒｅａｍ Ｆｒｅｅ ＯＮ Ｔｖ Ｃｈａｎｎｅｌ!PREMIER™LEAGUE",

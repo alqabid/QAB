@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxwpf9as_1727",
+    "createdAt": "2026-12-21T03:17:27.125Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/90ae22fb-d387-4ff8-9851-40b6efd03d2b/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/AltruisticGrotesqueOysterCharlietheUnicorn-SedPL8CwDDQUx3YN",
+      "videoId": "2964358305",
+      "vodOffset": 5402,
+      "createdAt": "2026-12-20T22:35:40Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::duke-was-lost-lmaoooo",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "duke was lost lmaoooo",
+      "viewCount": 89,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/90ae22fb-d387-4ff8-9851-40b6efd03d2b/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Had The Weirdest Encounter In Public 💀 #shorts",
+      "hookHeadline": "STRANGER LEAVES DUKE COMPLETELY BAFFLED",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "STRANGER CONFRONTATION",
+      "thumbPill": "AWKWARD MOMENT",
+      "thumbScenePrompt": "Duke Dennis looking completely bewildered and baffled in a dark moody supermarket aisle under dramatic cinematic rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "HE FROZE",
+        "bottomLine": "ZERO EXPLANATION",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis wearing a dark streetwear hoodie looking frozen in disbelief, illuminated by dramatic cold overhead spotlighting with dark blurred store shelves behind him."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 9.7,
+          "endSec": 51.7,
+          "reason": "awkward store interaction asking for candy canes"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis ran into the weirdest stranger on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "STRANGER CONFRONTATION"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "STRANGER CONFRONTATION"
+        }
+      ],
+      "hookReason": "The hilarious awkwardness of Duke mistaking a stranger's phone conversation creates instant tension and comedic payoff.",
+      "youtubeDescription": "Duke Dennis experiences the most awkward stranger interaction while searching for candy canes.\n\nCredit: @DUKE on TWITCH\n\n#dukedennis #twitch #irl #streamer #funny #shorts #qab"
+    }
+  },
+  {
     "id": "prop_mxwgc9ao_71bf",
     "createdAt": "2026-12-20T23:03:10.608Z",
     "status": "PENDING",
