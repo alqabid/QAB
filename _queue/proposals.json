@@ -1592,7 +1592,7 @@
   {
     "id": "prop_mxsu6l9y_16e2",
     "createdAt": "2026-12-18T10:19:36.119Z",
-    "status": "PENDING",
+    "status": "REJECTED",
     "format": "clip",
     "vibeCategory": "irl",
     "streamerName": "Tota",
@@ -1729,7 +1729,8 @@
       ],
       "hookReason": "Viewers stay hooked to see the stranger reveal unexpected breakup gossip live in public.",
       "youtubeDescription": "A random fan recognizes Tota on Twitch and instantly reveals unexpected news about Vini XT. Credit to @TOTAAMC on TWITCH. #tota #twitch #irl #streamer #shorts"
-    }
+    },
+    "rejectedAt": "2026-12-21T17:53:02.327Z"
   },
   {
     "id": "prop_mxsf9m5k_4cf4",
