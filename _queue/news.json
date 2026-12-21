@@ -1,6 +1,569 @@
 {
-  "updatedAt": "2026-12-21T15:23:27.618Z",
+  "updatedAt": "2026-12-21T21:14:32.512Z",
   "stories": [
+    {
+      "id": "wn_ac32e0944b",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Claude Opus 5.6 and Sonnet 5.6: What Changed, Prices, Limits",
+      "hookHeadline": "CLAUDE 5.6 JUST DROPPED",
+      "viralTitle": "Claude Opus 5.6 & Sonnet 5.6: New Prices & Limits #shorts",
+      "summary": "Anthropic has released Claude Opus and Sonnet 5.6, featuring updated pricing structures and operational limits.",
+      "sourceName": "Digital Boom",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pWTMxOFNtaHBoa1ZReXFEeVpaVjhwRTE4UmI5UUlzOEp5ZjFENjNBaC1tVndGazNZQ2RYQWQ2dmFsZUJySm14aEttSDFtNGF6UTAzRU1RRFV3QQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 21:08:38 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Opus 5.6",
+      "createdAt": "2026-12-21T21:14:23.907Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#ClaudeAI",
+        "#Anthropic",
+        "#ArtificialIntelligence",
+        "#TechNews",
+        "#AIUpdates",
+        "#Opus56",
+        "#Sonnet56",
+        "#TechTrends",
+        "#FutureTech",
+        "#DigitalBoom",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ClaudeOpus",
+        "Sonnet",
+        "WhatChanged",
+        "Prices",
+        "ClaudeAI",
+        "Anthropic",
+        "ArtificialIntelligence",
+        "TechNews"
+      ],
+      "youtubeDescription": "Claude Opus 5.6 and Sonnet 5.6: What Changed, Prices, Limits\nAnthropic has released Claude Opus and Sonnet 5.6, featuring updated pricing structures and operational limits.\nReported via Digital Boom.\nFollow @qabid1 for fast daily world news.\n#ClaudeAI #Anthropic #ArtificialIntelligence #TechNews #AIUpdates #Opus56 #Sonnet56 #TechTrends #FutureTech #DigitalBoom #shorts #viral",
+      "videoQueries": [
+        "Claude Opus 5.6 launch announcement",
+        "Claude Sonnet 5.6 pricing update",
+        "Anthropic Claude 5.6 features demonstration",
+        "AI model benchmark comparisons 2024",
+        "Claude Opus and Sonnet What news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Anthropic just launched Claude Opus 5.6 and Sonnet 5.6 with major updates.",
+          "layout": "full",
+          "videoQuery": "Claude Opus 5.6 launch announcement",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Bold red and white text overlay 'CLAUDE 5.6 RELEASED' over a dark, futuristic server room background with pulsing blue lights.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The new versions specifically address current pricing structures and usage limits.",
+          "layout": "full",
+          "videoQuery": "Claude Sonnet 5.6 pricing update",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Split screen: Left side shows a calculator icon with dollar signs, right side shows a gauge filling up to show limits.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Developers need to check the new specs before deploying these models.",
+          "layout": "full",
+          "videoQuery": "Anthropic Claude 5.6 features demonstration",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Close-up of a laptop screen displaying code snippets and API documentation with a 'NEW' badge in the corner.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_149f0197fa",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options",
+      "hookHeadline": "CHELSEA CONSIDER DANNY WELBECK START AGAINST ASTON VILLA",
+      "viralTitle": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options #shorts",
+      "summary": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options",
+      "sourceName": "gadget.qoo10.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdldjd2dac2RpbF9SUkxtNDhBQTBYdFNiV2ZLTnBkaS1PemgxelJ2ZTllbHlLcGJhWEhRTG5RMUJKbDVIT2JZV3pGcUdWcVJBSmlwOG93ZlY1ZHhYbk10bjZScmxxZjE1TFZlcC1tTlRNaGk4YVQ3c2RJcEJ3d2ppeUtYeHNma0pXLXZVYUFoUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 21:09:48 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Welbeck",
+      "createdAt": "2026-12-21T21:14:26.715Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Aston_Villa_FC_new_crest.svg/330px-Aston_Villa_FC_new_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Aston Villa",
+          "canonicalTitle": "Aston Villa F.C.",
+          "role": "Association football club in England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Aston_Villa_FC_new_crest.svg/330px-Aston_Villa_FC_new_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#AstonVilla",
+        "#ChelseaConsider",
+        "#DannyWelbeck",
+        "#StartAgainst"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Aston Villa",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "AstonVilla",
+        "ChelseaConsider",
+        "DannyWelbeck",
+        "StartAgainst"
+      ],
+      "youtubeDescription": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options\n\nReported via gadget.qoo10.co.id.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #AstonVilla #ChelseaConsider #DannyWelbeck #StartAgainst",
+      "videoQueries": [
+        "Aston Villa interview speech news",
+        "Chelsea Consider Danny Welbeck Start news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options.",
+          "layout": "full",
+          "speakerName": "Aston Villa",
+          "speakerRole": "Association football club in England",
+          "subjects": [
+            {
+              "name": "Aston Villa",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Aston_Villa_FC_new_crest.svg/330px-Aston_Villa_FC_new_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Aston Villa news footage",
+          "visualPrompt": "News broadcast footage for Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c6f8fdf840",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
+      "hookHeadline": "DEION SANDERS ISSUES CUT-OFF WARNING TO HIS OWN CHILDREN",
+      "viralTitle": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeu #shorts",
+      "summary": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
+      "sourceName": "AOL.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0zRF95VFpwOVl5d0pLYUxPb2NZRWlpSWdFcTlHYlRBc0dpYi1KVGdXalZOMFBOcXBBNFJ6aTE4YTc5ZmhKUksyZXNxdnoyRC1YVVhxdXRVcmViZHpnR1J1NUQ5SjNVU0kxamt1cHJ5SWRjQnVFRkZwMGVJdEM?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 20:30:32 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-21T21:14:27.690Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#DeionSanders",
+        "#Issues",
+        "#Warning",
+        "#ChildrenAfter"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DeionSanders",
+        "Issues",
+        "Warning",
+        "ChildrenAfter"
+      ],
+      "youtubeDescription": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”\n\nReported via AOL.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DeionSanders #Issues #Warning #ChildrenAfter",
+      "videoQueries": [
+        "Deion Sanders Issues Cut-Off Warning news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "AOL.com",
+          "subjects": [],
+          "videoQuery": "deion sanders issues cut-off news footage",
+          "visualPrompt": "News broadcast footage for Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_03ceae18a5",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "'Nothing is agreed' on budget following 'successful' talks",
+      "hookHeadline": "'NOTHING IS AGREED' ON BUDGET FOLLOWING 'SUCCESSFUL' TAL",
+      "viralTitle": "'Nothing is agreed' on budget following 'successful' talks #shorts",
+      "summary": "Deputy First Minster Emma Little-Pengelly has said it would be \"premature\" to suggest negotiations have concluded.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6lyynj3l5z7o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 21:09:44 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T21:14:28.204Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b303/live/70f2d960-adb7-11f1-b1d1-571ed4d7ff2c.jpg",
+      "subjects": [
+        {
+          "name": "Emma Little-Pengelly",
+          "canonicalTitle": "Emma Little-Pengelly",
+          "role": "Deputy First Minister of Northern Ireland sinc",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#EmmaLittlePengelly",
+        "#Nothing",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Emma Little-Pengelly",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "EmmaLittlePengelly",
+        "Nothing",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "'Nothing is agreed' on budget following 'successful' talks\n\nReported via BBC Politics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #EmmaLittlePengelly #Nothing #fyp #news",
+      "videoQueries": [
+        "Emma Little-Pengelly interview speech news",
+        "Nothing agreed budget following successful news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "'Nothing is agreed' on budget following 'successful' talks.",
+          "layout": "full",
+          "speakerName": "Emma Little-Pengelly",
+          "speakerRole": "Deputy First Minister of Northern Ireland sinc",
+          "subjects": [
+            {
+              "name": "Emma Little-Pengelly",
+              "role": "Deputy First Minister of Northern Ireland sinc",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Emma Little-Pengelly news footage",
+          "visualPrompt": "News broadcast footage for 'Nothing is agreed' on budget following 'successful' talks",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Deputy First Minster Emma Little-Pengelly has said it would be \"premature\" to suggest negotiations have concluded.",
+          "layout": "full",
+          "speakerName": "Emma Little-Pengelly",
+          "speakerRole": "Deputy First Minister of Northern Ireland sinc",
+          "subjects": [
+            {
+              "name": "Emma Little-Pengelly",
+              "role": "Deputy First Minister of Northern Ireland sinc",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "nothing agreed budget following news",
+          "visualPrompt": "Direct news footage showing key figures in 'Nothing is agreed' on budget following 'successful' talks",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_728a3871bc",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+      "hookHeadline": "MICROSOFT BOSS CALLS OUT 'EVER-INCREASING TAX' CREATED B",
+      "viralTitle": "Microsoft boss calls out 'ever-increasing tax' created by new AI models #shorts",
+      "summary": "Satya Nadella criticised major AI-focused companies for creating more cyber problems than the they fix.",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 20:46:23 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T21:14:28.457Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c9f0/live/1f4ba820-fd7c-11f1-bba7-8df62552dfa9.jpg",
+      "subjects": [
+        {
+          "name": "Satya Nadella",
+          "canonicalTitle": "Satya Nadella",
+          "role": "Indian-American business executive (born 1967)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SatyaNadella",
+        "#Microsoft",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Satya Nadella",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "SatyaNadella",
+        "Microsoft",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Microsoft boss calls out 'ever-increasing tax' created by new AI models\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SatyaNadella #Microsoft #fyp #news",
+      "videoQueries": [
+        "Satya Nadella interview speech news",
+        "Microsoft boss calls out ever-increasing news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Microsoft boss calls out 'ever-increasing tax' created by new AI models.",
+          "layout": "full",
+          "speakerName": "Satya Nadella",
+          "speakerRole": "Indian-American business executive (born 1967)",
+          "subjects": [
+            {
+              "name": "Satya Nadella",
+              "role": "Indian-American business executive (born 1967)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Satya Nadella news footage",
+          "visualPrompt": "News broadcast footage for Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Satya Nadella criticised major AI-focused companies for creating more cyber problems than the they fix.",
+          "layout": "full",
+          "speakerName": "Satya Nadella",
+          "speakerRole": "Indian-American business executive (born 1967)",
+          "subjects": [
+            {
+              "name": "Satya Nadella",
+              "role": "Indian-American business executive (born 1967)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "microsoft boss ever-increasing created news",
+          "visualPrompt": "Direct news footage showing key figures in Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1c0950919c",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Don't mess with the GOAT 😂",
+      "hookHeadline": "DON'T MESS WITH THE GOAT 😂",
+      "viralTitle": "Don't mess with the GOAT 😂 #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=Qtjsl7wY0WY",
+      "videoRefUrl": "https://www.youtube.com/watch?v=Qtjsl7wY0WY",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-21T19:00:39+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T21:14:28.457Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/Qtjsl7wY0WY/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Don't mess with the GOAT 😂\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #fyp #news",
+      "videoQueries": [
+        "Don mess with the GOAT news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Don't mess with the GOAT 😂.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "mess goat news footage",
+          "visualPrompt": "News broadcast footage for Don't mess with the GOAT 😂",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "mess goat news",
+          "visualPrompt": "Direct news footage showing key figures in Don't mess with the GOAT 😂",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_d932fe1a26",
       "category": "world",
@@ -130,154 +693,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a0725592d6",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Duke Blue Devils vs. USC Trojans | Players Era Showcase | ESPN College Basketball",
-      "hookHeadline": "USC DEFEATS DUKE 82-75",
-      "viralTitle": "USC Trojans Upset No. 16 Duke 82-75! #shorts",
-      "summary": "The No. 4 USC Trojans defeated the No. 16 Duke Blue Devils 82-75 in the Players Era Showcase, led by JuJu Watkins with 31 points.",
-      "sourceName": "ESPN",
-      "sourceUrl": "https://www.youtube.com/watch?v=5Y8FBI58AXw",
-      "videoRefUrl": "https://www.youtube.com/watch?v=5Y8FBI58AXw",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-21T05:20:46+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:36:14.218Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/5Y8FBI58AXw/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Duke Blue Devils",
-          "canonicalTitle": "Duke Blue Devils",
-          "role": "Intercollegiate sports teams of Duke Universit",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "USC Trojans",
-          "canonicalTitle": "USC Trojans",
-          "role": "Intercollegiate sports teams of the University",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#USCTrojans",
-        "#DukeBlueDevils",
-        "#CollegeBasketball",
-        "#PlayersEraShowcase",
-        "#JuJuWatkins",
-        "#ESPN",
-        "#NCAA",
-        "#BasketballHighlights",
-        "#SportsNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Duke Blue Devils",
-        "USC Trojans",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "DukeBlueDevils",
-        "USCTrojans",
-        "DukeBlue",
-        "Devils",
-        "CollegeBasketball",
-        "PlayersEraShowcase"
-      ],
-      "youtubeDescription": "Duke Blue Devils vs. USC Trojans | Players Era Showcase | ESPN College Basketball\nThe No. 4 USC Trojans defeated the No. 16 Duke Blue Devils 82-75 in the Players Era Showcase, led by JuJu Watkins with 31 points.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#USCTrojans #DukeBlueDevils #CollegeBasketball #PlayersEraShowcase #JuJuWatkins #ESPN #NCAA #BasketballHighlights #SportsNews #QAB #shorts #viral",
-      "videoQueries": [
-        "USC Trojans vs Duke Blue Devils basketball",
-        "JuJu Watkins Players Era Showcase highlights",
-        "USC Trojans basketball game action",
-        "Duke Blue Devils basketball game action",
-        "Duke Blue Devils interview speech news",
-        "Duke Blue Devils USC Trojans news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The number four USC Trojans defeated the number sixteen Duke Blue Devils eighty-two to seventy-five.",
-          "layout": "full",
-          "videoQuery": "USC Trojans vs Duke Blue Devils basketball",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "USC Trojans",
-              "role": "Intercollegiate sports teams of the University",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Duke Blue Devils",
-              "role": "Intercollegiate sports teams of Duke Universit",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Game scoreboard showing USC defeating Duke 82-75 during the Players Era Showcase.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "JuJu Watkins led the charge for the Trojans, dominating the court with thirty-one total points.",
-          "layout": "full",
-          "videoQuery": "JuJu Watkins Players Era Showcase highlights",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "USC Trojans",
-              "role": "Intercollegiate sports teams of the University",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "JuJu Watkins playing basketball and scoring during the game for USC.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The massive matchup took place during the high-stakes Players Era Showcase college basketball tournament.",
-          "layout": "full",
-          "videoQuery": "USC Trojans basketball game action",
-          "speakerName": "QAB News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "USC Trojans",
-              "role": "Intercollegiate sports teams of the University",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Duke Blue Devils",
-              "role": "Intercollegiate sports teams of Duke Universit",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Action shots of players on the court during the Players Era Showcase.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1537,121 +1952,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ae91bf4765",
-      "category": "politics",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Rifts within Welsh Labour exposed as deputy contradicts leader on devolution policy",
-      "hookHeadline": "WELSH LABOUR RIFTS EXPOSED OVER DEVOLUTION",
-      "viralTitle": "Welsh Labour Civil War Exposed by Deputy Leader! #shorts",
-      "summary": "Welsh Labour deputy leader Carolyn Harris publicly contradicted the party leader by stating that calls to devolve more powers to Wales are not official party policy.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj20q0ldy3wro?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 08:49:42 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-20T10:07:08.927Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1d57/live/cde19910-fbc1-11f1-83aa-1be806eb3ef7.jpg",
-      "subjects": [
-        {
-          "name": "Welsh Labour",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#WelshLabour",
-        "#Wales",
-        "#Politics",
-        "#BBCTweets",
-        "#UKPolitics",
-        "#LabourParty",
-        "#Devolution",
-        "#NewsShorts",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Welsh Labour",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "WelshLabour",
-        "Rifts",
-        "fyp",
-        "news",
-        "Wales",
-        "Politics",
-        "BBCTweets",
-        "UKPolitics"
-      ],
-      "youtubeDescription": "Rifts within Welsh Labour exposed as deputy contradicts leader on devolution policy\nWelsh Labour deputy leader Carolyn Harris publicly contradicted the party leader by stating that calls to devolve more powers to Wales are not official party policy.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#WelshLabour #Wales #Politics #BBCTweets #UKPolitics #LabourParty #Devolution #NewsShorts #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Carolyn Harris Welsh Labour interview",
-        "Welsh Labour devolution policy BBC Politics",
-        "Welsh Labour leader devolution debate",
-        "Welsh Labour interview speech news",
-        "Rifts within Welsh Labour exposed news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Welsh Labour faces fresh division as deputy leader Carolyn Harris publicly contradicts the party leadership.",
-          "layout": "full",
-          "videoQuery": "Carolyn Harris Welsh Labour interview",
-          "speakerName": "Carolyn Harris",
-          "speakerRole": "Deputy Leader",
-          "subjects": [
-            {
-              "name": "Welsh Labour",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphic highlighting rifts within Welsh Labour over devolution policy.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Harris flatly declared that calls for the UK to devolve more powers to Wales are not party policy.",
-          "layout": "full",
-          "videoQuery": "Welsh Labour devolution policy BBC Politics",
-          "speakerName": "Carolyn Harris",
-          "speakerRole": "Deputy Leader",
-          "subjects": [
-            {
-              "name": "Welsh Labour",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Welsh_Labour_Party_Conference_at_Llandudno_%281503306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Text graphic showing the exact quote regarding devolution and party policy.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_a0725592d6",
+      "headline": "Duke Blue Devils vs. USC Trojans | Players Era Showcase | ESPN College Basketball",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/k5Bp8zVffq0",
+      "usedSourceVideoIds": [
+        "dm:xa00lfk"
+      ],
+      "finishedAt": "2026-12-21T21:14:18.148Z"
+    },
     {
       "id": "wn_f669c69bfb",
       "headline": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",

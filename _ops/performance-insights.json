@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-21T11:24:46.689Z",
-  "totalVideos": 173,
-  "totalViews": 41424,
-  "avgViews": 239,
+  "updatedAt": "2026-12-21T20:38:30.991Z",
+  "totalVideos": 192,
+  "totalViews": 41595,
+  "avgViews": 217,
   "topFormats": [
     {
       "name": "ranking",
@@ -13,20 +13,20 @@
       "likeRatePct": 0.85
     },
     {
-      "name": "clip",
-      "count": 60,
-      "totalViews": 24022,
-      "avgViews": 400,
-      "avgLikes": 5,
-      "likeRatePct": 1.2
-    },
-    {
       "name": "cartoon",
       "count": 4,
       "totalViews": 1453,
       "avgViews": 363,
       "avgLikes": 3,
       "likeRatePct": 0.69
+    },
+    {
+      "name": "clip",
+      "count": 78,
+      "totalViews": 24142,
+      "avgViews": 310,
+      "avgLikes": 4,
+      "likeRatePct": 1.19
     },
     {
       "name": "comparison",
@@ -38,9 +38,9 @@
     },
     {
       "name": "news",
-      "count": 98,
-      "totalViews": 12031,
-      "avgViews": 123,
+      "count": 99,
+      "totalViews": 12082,
+      "avgViews": 122,
       "avgLikes": 2,
       "likeRatePct": 1.35
     }
@@ -49,16 +49,16 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9306,
-      "avgViews": 4653,
+      "totalViews": 9334,
+      "avgViews": 4667,
       "avgLikes": 55,
       "likeRatePct": 1.17
     },
     {
       "name": "Lee Majors",
       "count": 1,
-      "totalViews": 1441,
-      "avgViews": 1441,
+      "totalViews": 1442,
+      "avgViews": 1442,
       "avgLikes": 46,
       "likeRatePct": 3.19
     },
@@ -79,20 +79,20 @@
       "likeRatePct": 1.55
     },
     {
-      "name": "Tota",
-      "count": 2,
-      "totalViews": 1934,
-      "avgViews": 967,
-      "avgLikes": 9,
-      "likeRatePct": 0.93
+      "name": "Blueface Mom Says",
+      "count": 1,
+      "totalViews": 861,
+      "avgViews": 861,
+      "avgLikes": 6,
+      "likeRatePct": 0.7
     },
     {
-      "name": "Duke Dennis",
-      "count": 3,
-      "totalViews": 2899,
-      "avgViews": 966,
-      "avgLikes": 16,
-      "likeRatePct": 1.62
+      "name": "Rakai",
+      "count": 10,
+      "totalViews": 7140,
+      "avgViews": 714,
+      "avgLikes": 7,
+      "likeRatePct": 0.94
     }
   ],
   "topVideos": [
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8284,
+      "views": 8305,
       "likes": 101,
       "comments": 1,
       "likeRatePct": 1.22,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4653 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8284 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4667 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8305 views)."
 }
