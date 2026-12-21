@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_mxx6z9t3_1b82",
+    "createdAt": "2026-12-21T11:28:54.375Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0f571758-db39-41ea-bf96-3502db14b7dd/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/RoundModernTofuSoonerLater-VmfBBFfG2DJVyIVR",
+      "videoId": "2964358305",
+      "vodOffset": 9418,
+      "createdAt": "2026-12-20T23:42:37Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::house-looks-like-ice-cream-sandwich",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "The house looks like a ice cream sandwich 😂",
+      "viewCount": 27,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0f571758-db39-41ea-bf96-3502db14b7dd/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:FastOilyPotDendiFace-N3m0q7qgyfgdS_sf",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/FastOilyPotDendiFace-N3m0q7qgyfgdS_sf",
+        "videoId": "2964358305",
+        "vodOffset": 11794,
+        "createdAt": "2026-12-21T00:22:39Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "geeg",
+        "viewCount": 536,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/3a263bf2-90cb-4e76-8593-d9b2795ffdac/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis loses patience on stream 😂 #shorts",
+      "hookHeadline": "YOU LOOK FUCKING STUPID",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "ICE CREAM SANDWICH",
+      "thumbPill": "PURE CHAOS",
+      "thumbScenePrompt": "Cinematic dark documentary studio lighting featuring Duke Dennis looking annoyed in a modern minimalist room, dramatic rim lighting, moody shadows.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "ICE CREAM",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis sitting in a modern room with a deadpan, frustrated expression, cinematic neon accent lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 3.5,
+          "endSec": 13.5,
+          "reason": "intense confrontation hook"
+        },
+        {
+          "startSec": 15,
+          "endSec": 23,
+          "reason": "funny ice cream sandwich comparison"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 8,
+          "endSec": 13.9,
+          "reason": "comedic genuine frustration rant"
+        },
+        {
+          "startSec": 16,
+          "endSec": 29.5,
+          "reason": "hilarious food quality complaint"
+        }
+      ],
+      "introVoText": "Duke Dennis lost patience on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "ICE CREAM SANDWICH"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "ICE CREAM SANDWICH"
+        }
+      ],
+      "hookReason": "Viewers will stay to see what provoked Duke Dennis into calling someone out for looking stupid.",
+      "youtubeDescription": "Duke Dennis reacts and claps back on stream. Original stream by @DUKE on Twitch. #DukeDennis #shorts #twitch"
+    }
+  },
+  {
     "id": "prop_mxwpf9as_1727",
     "createdAt": "2026-12-21T03:17:27.125Z",
     "status": "PENDING",

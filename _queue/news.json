@@ -1,6 +1,704 @@
 {
-  "updatedAt": "2026-12-21T03:30:35.309Z",
+  "updatedAt": "2026-12-21T11:42:58.949Z",
   "stories": [
+    {
+      "id": "wn_d932fe1a26",
+      "category": "world",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Warning over 'potentially dangerous' fake squishy toys this Christmas",
+      "hookHeadline": "FAKE SQUISHY TOYS ARE DANGEROUS",
+      "viralTitle": "Warning Over 'Potentially Dangerous' Fake Squishy Toys This Christmas #shorts",
+      "summary": "Border Force warns consumers about safety risks associated with a surge in counterfeit squishy toys ahead of the Christmas holiday.",
+      "sourceName": "Sky News",
+      "sourceUrl": "https://www.youtube.com/watch?v=6N1YtGa6gxs",
+      "videoRefUrl": "https://www.youtube.com/watch?v=6N1YtGa6gxs",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-21T08:10:48+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:35:24.016Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/6N1YtGa6gxs/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Border Force",
+          "canonicalTitle": "Border Security Force",
+          "role": "Indian border force for Indo-Pakistan and Indo",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#SkyNews",
+        "#ChristmasSafety",
+        "#FakeToys",
+        "#ConsumerAlert",
+        "#BorderForce",
+        "#UKNews",
+        "#ToySafety",
+        "#Christmas2024",
+        "#Shorts",
+        "#NewsAlert",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Border Force",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BorderForce",
+        "Warning",
+        "Christmas",
+        "fyp",
+        "SkyNews",
+        "ChristmasSafety",
+        "FakeToys"
+      ],
+      "youtubeDescription": "Warning over 'potentially dangerous' fake squishy toys this Christmas\nBorder Force warns consumers about safety risks associated with a surge in counterfeit squishy toys ahead of the Christmas holiday.\nReported via Sky News.\nFollow @qabid1 for fast daily world news.\n#SkyNews #ChristmasSafety #FakeToys #ConsumerAlert #BorderForce #UKNews #ToySafety #Christmas2024 #Shorts #NewsAlert #shorts #viral",
+      "videoQueries": [
+        "Border Force counterfeit toy warning UK",
+        "Counterfeit squishy toys market surge",
+        "Shingi Mararike Sky News fake squishy toys report",
+        "Squishy toy safety concerns Christmas",
+        "Sky News consumer protection holiday report",
+        "Border Force interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Border Force warns that fake squishy toys pose serious safety risks this Christmas.",
+          "layout": "full",
+          "videoQuery": "Border Force counterfeit toy warning UK",
+          "speakerName": "Shingi Mararike",
+          "speakerRole": "Sky News Reporter",
+          "subjects": [
+            {
+              "name": "Border Force",
+              "role": "Indian border force for Indo-Pakistan and Indo",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close-up of a generic squishy toy with a red warning icon overlay, fast-paced news graphics.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The agency cites a significant surge in counterfeit products appearing in the market.",
+          "layout": "full",
+          "videoQuery": "Counterfeit squishy toys market surge",
+          "speakerName": "Shingi Mararike",
+          "speakerRole": "Sky News Reporter",
+          "subjects": [
+            {
+              "name": "Border Force",
+              "role": "Indian border force for Indo-Pakistan and Indo",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing a branded toy next to a blurry, low-quality fake version.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Shingi Mararike reports these items are labeled as potentially dangerous for children.",
+          "layout": "full",
+          "videoQuery": "Shingi Mararike Sky News fake squishy toys report",
+          "speakerName": "Shingi Mararike",
+          "speakerRole": "Sky News Reporter",
+          "subjects": [
+            {
+              "name": "Border Force",
+              "role": "Indian border force for Indo-Pakistan and Indo",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Medium shot of Shingi Mararike speaking directly to camera in a news room setting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a0725592d6",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Duke Blue Devils vs. USC Trojans | Players Era Showcase | ESPN College Basketball",
+      "hookHeadline": "USC DEFEATS DUKE 82-75",
+      "viralTitle": "USC Trojans Upset No. 16 Duke 82-75! #shorts",
+      "summary": "The No. 4 USC Trojans defeated the No. 16 Duke Blue Devils 82-75 in the Players Era Showcase, led by JuJu Watkins with 31 points.",
+      "sourceName": "ESPN",
+      "sourceUrl": "https://www.youtube.com/watch?v=5Y8FBI58AXw",
+      "videoRefUrl": "https://www.youtube.com/watch?v=5Y8FBI58AXw",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-21T05:20:46+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:36:14.218Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/5Y8FBI58AXw/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Duke Blue Devils",
+          "canonicalTitle": "Duke Blue Devils",
+          "role": "Intercollegiate sports teams of Duke Universit",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "USC Trojans",
+          "canonicalTitle": "USC Trojans",
+          "role": "Intercollegiate sports teams of the University",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#USCTrojans",
+        "#DukeBlueDevils",
+        "#CollegeBasketball",
+        "#PlayersEraShowcase",
+        "#JuJuWatkins",
+        "#ESPN",
+        "#NCAA",
+        "#BasketballHighlights",
+        "#SportsNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Duke Blue Devils",
+        "USC Trojans",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "DukeBlueDevils",
+        "USCTrojans",
+        "DukeBlue",
+        "Devils",
+        "CollegeBasketball",
+        "PlayersEraShowcase"
+      ],
+      "youtubeDescription": "Duke Blue Devils vs. USC Trojans | Players Era Showcase | ESPN College Basketball\nThe No. 4 USC Trojans defeated the No. 16 Duke Blue Devils 82-75 in the Players Era Showcase, led by JuJu Watkins with 31 points.\nReported via ESPN.\nFollow @qabid1 for fast daily world news.\n#USCTrojans #DukeBlueDevils #CollegeBasketball #PlayersEraShowcase #JuJuWatkins #ESPN #NCAA #BasketballHighlights #SportsNews #QAB #shorts #viral",
+      "videoQueries": [
+        "USC Trojans vs Duke Blue Devils basketball",
+        "JuJu Watkins Players Era Showcase highlights",
+        "USC Trojans basketball game action",
+        "Duke Blue Devils basketball game action",
+        "Duke Blue Devils interview speech news",
+        "Duke Blue Devils USC Trojans news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The number four USC Trojans defeated the number sixteen Duke Blue Devils eighty-two to seventy-five.",
+          "layout": "full",
+          "videoQuery": "USC Trojans vs Duke Blue Devils basketball",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "USC Trojans",
+              "role": "Intercollegiate sports teams of the University",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Duke Blue Devils",
+              "role": "Intercollegiate sports teams of Duke Universit",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Game scoreboard showing USC defeating Duke 82-75 during the Players Era Showcase.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "JuJu Watkins led the charge for the Trojans, dominating the court with thirty-one total points.",
+          "layout": "full",
+          "videoQuery": "JuJu Watkins Players Era Showcase highlights",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "USC Trojans",
+              "role": "Intercollegiate sports teams of the University",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "JuJu Watkins playing basketball and scoring during the game for USC.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The massive matchup took place during the high-stakes Players Era Showcase college basketball tournament.",
+          "layout": "full",
+          "videoQuery": "USC Trojans basketball game action",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "USC Trojans",
+              "role": "Intercollegiate sports teams of the University",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/USC_Trojans_logo.svg/250px-USC_Trojans_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Duke Blue Devils",
+              "role": "Intercollegiate sports teams of Duke Universit",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Athletics_logo.svg/250px-Duke_Athletics_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Action shots of players on the court during the Players Era Showcase.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c584c5c728",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Frankie Valli gets Hollywood Walk of Fame star in 2024. #BBCNews",
+      "hookHeadline": "FRANKIE VALLI HONORED ON HOLLYWOOD WALK OF FAME",
+      "viralTitle": "Frankie Valli Gets Hollywood Walk of Fame Star! #shorts",
+      "summary": "American singer Frankie Valli has received a star on the Hollywood Walk of Fame.",
+      "sourceName": "BBC News",
+      "sourceUrl": "https://www.youtube.com/watch?v=jtXFoLuGm3I",
+      "videoRefUrl": "https://www.youtube.com/watch?v=jtXFoLuGm3I",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-21T10:52:04+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:36:57.125Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/jtXFoLuGm3I/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Frankie Valli",
+          "canonicalTitle": "Frankie Valli",
+          "role": "American singer (1934–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#FrankieValli",
+        "#HollywoodWalkOfFame",
+        "#MusicNews",
+        "#BBCCelebrity",
+        "#Entertainment",
+        "#PopCulture",
+        "#MusicHistory",
+        "#Shorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Frankie Valli",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "FrankieValli",
+        "HollywoodWalk",
+        "Fame",
+        "fyp",
+        "HollywoodWalkOfFame",
+        "MusicNews",
+        "BBCCelebrity",
+        "Entertainment"
+      ],
+      "youtubeDescription": "Frankie Valli gets Hollywood Walk of Fame star in 2024. #BBCNews\nAmerican singer Frankie Valli has received a star on the Hollywood Walk of Fame.\nReported via BBC News.\nFollow @qabid1 for fast daily world news.\n#FrankieValli #HollywoodWalkOfFame #MusicNews #BBCCelebrity #Entertainment #PopCulture #MusicHistory #Shorts #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Frankie Valli Hollywood Walk of Fame star",
+        "Frankie Valli Hollywood Walk of Fame ceremony",
+        "Frankie Valli interview 2024",
+        "Frankie Valli interview speech news",
+        "Frankie Valli gets Hollywood Walk news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "American singer Frankie Valli has officially received a star on the Hollywood Walk of Fame.",
+          "layout": "full",
+          "videoQuery": "Frankie Valli Hollywood Walk of Fame star",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Frankie Valli",
+              "role": "American singer (1934–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Footage of Frankie Valli at his Hollywood Walk of Fame star ceremony.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The legendary performer was celebrated in 2024 with the prestigious entertainment industry recognition.",
+          "layout": "full",
+          "videoQuery": "Frankie Valli Hollywood Walk of Fame ceremony",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [
+            {
+              "name": "Frankie Valli",
+              "role": "American singer (1934–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of the Hollywood Walk of Fame star for Frankie Valli.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_cf2f527750",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Government says councils confident they can offer rough sleepers route off street by Christmas",
+      "hookHeadline": "COUNCILS CONFIDENT ROUGH SLEEPERS WILL GET ROUTES OFF STREET",
+      "viralTitle": "Government Claims Councils Will Clear Rough Sleepers By Christmas #shorts",
+      "summary": "The UK government states councils are confident they can offer rough sleepers a route off the streets by Christmas, though charities warn communal spaces may deter some people.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 11:16:21 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:37:55.393Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#UKNews",
+        "#RoughSleepers",
+        "#Homelessness",
+        "#BBCPolitics",
+        "#UKPolitics",
+        "#Christmas",
+        "#Charities",
+        "#Government",
+        "#SocialIssues",
+        "#NewsShorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Government",
+        "Christmas",
+        "fyp",
+        "news",
+        "UKNews",
+        "RoughSleepers",
+        "Homelessness",
+        "BBCPolitics",
+        "UKPolitics"
+      ],
+      "youtubeDescription": "Government says councils confident they can offer rough sleepers route off street by Christmas\nThe UK government states councils are confident they can offer rough sleepers a route off the streets by Christmas, though charities warn communal spaces may deter some people.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKNews #RoughSleepers #Homelessness #BBCPolitics #UKPolitics #Christmas #Charities #Government #SocialIssues #NewsShorts #shorts #viral",
+      "videoQueries": [
+        "Government officials discussing rough sleepers plan",
+        "BBC Politics news studio broadcast screen",
+        "Charity workers speaking about rough sleepers",
+        "UK Government officials press conference",
+        "Rough sleepers on UK city streets",
+        "BBC Politics news studio broadcast"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The government says local councils are confident they can offer rough sleepers a route off the streets by Christmas.",
+          "layout": "full",
+          "videoQuery": "Government officials discussing rough sleepers plan",
+          "speakerName": "Government Official",
+          "speakerRole": "UK Government Spokesperson",
+          "subjects": [],
+          "visualPrompt": "Bold news ticker showing government pledge on rough sleepers.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "However, official data does not show how many people accepted these offers or what specific housing they were actually given.",
+          "layout": "full",
+          "videoQuery": "BBC Politics news studio broadcast screen",
+          "speakerName": "News Anchor",
+          "speakerRole": "BBC Broadcaster",
+          "subjects": [],
+          "visualPrompt": "Data graphics highlighting missing statistics on rough sleeper acceptance rates.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Charities warn that an over-reliance on communal, dorm-like spaces will actively prevent some vulnerable people from coming indoors.",
+          "layout": "full",
+          "videoQuery": "Charity workers speaking about rough sleepers",
+          "speakerName": "Charity Representative",
+          "speakerRole": "Homelessness Charity Spokesperson",
+          "subjects": [],
+          "visualPrompt": "Street-level footage highlighting concerns over communal dormitory spaces.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b9e6cd93aa",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Apple TV Has Plenty of Buzzy Shows. But I Find Myself Reaching For One Underrated Gem.",
+      "hookHeadline": "APPLE TV'S UNDERRATED GEM",
+      "viralTitle": "Why Apple TV's Underrated Gem Is Worth Watching Now #shorts",
+      "summary": "Apple TV offers plenty of buzzy shows, but one underrated gem stands out as the ultimate watch.",
+      "sourceName": "Slate",
+      "sourceUrl": "https://slate.com/culture/2026/12/bad-monkey-season-2-apple-tv-show-vince-vaughn.html",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 21 Dec 2026 02:50:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:39:06.372Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTZHuig_TMjaU5b3b6ioLBm4PncQTnqYOsLW9bG77NQaBMeRs_6LYCJGki5KBs",
+      "subjects": [],
+      "hashtags": [
+        "#AppleTV",
+        "#Streaming",
+        "#TVShows",
+        "#BuzzyShows",
+        "#UnderratedGem",
+        "#Television",
+        "#MustWatch",
+        "#StreamNow",
+        "#PopCulture",
+        "#Entertainment",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Apple",
+        "Plenty",
+        "BuzzyShows",
+        "FindMyself",
+        "AppleTV",
+        "Streaming",
+        "TVShows",
+        "UnderratedGem"
+      ],
+      "youtubeDescription": "Apple TV Has Plenty of Buzzy Shows. But I Find Myself Reaching For One Underrated Gem.\nApple TV offers plenty of buzzy shows, but one underrated gem stands out as the ultimate watch.\nReported via Slate.\nFollow @qabid1 for fast daily world news.\n#AppleTV #Streaming #TVShows #BuzzyShows #UnderratedGem #Television #MustWatch #StreamNow #PopCulture #Entertainment #shorts #viral",
+      "videoQueries": [
+        "Apple TV streaming app interface",
+        "Apple TV original series shows",
+        "person watching television streaming",
+        "Apple Has Plenty Buzzy Shows news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Apple TV has plenty of buzzy shows capturing mainstream attention right now.",
+          "layout": "full",
+          "videoQuery": "Apple TV streaming app interface",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Displaying the Apple TV app menu.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "Critics and viewers often overlook one specific underrated gem on the platform.",
+          "layout": "full",
+          "videoQuery": "Apple TV original series shows",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Scrolling through Apple TV content library.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Despite major hits, many users find themselves consistently reaching for this hidden title.",
+          "layout": "full",
+          "videoQuery": "person watching television streaming",
+          "speakerName": "Anchor",
+          "speakerRole": "News Producer",
+          "subjects": [],
+          "visualPrompt": "Close up of someone selecting a show on TV.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3af39a06e4",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Ya gotta be quicker than that dot gif 😂Drake takes hydration breaks very seriously",
+      "hookHeadline": "DRAKE TAKES HYDRATION BREAKS VERY SERIOUSLY",
+      "viralTitle": "Drake Caught Mid-Concert Taking Serious Hydration Breaks #shorts",
+      "summary": "Drake went viral for taking hydration breaks very seriously during his latest performances.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=yP8cL7Waxyc",
+      "videoRefUrl": "https://www.youtube.com/watch?v=yP8cL7Waxyc",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-21T04:00:16+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-21T11:39:10.466Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/yP8cL7Waxyc/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#Drake",
+        "#Complex",
+        "#HipHop",
+        "#Viral",
+        "#Music",
+        "#Shorts",
+        "#Trending",
+        "#RapTV",
+        "#Pubity",
+        "#Culture",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "Drake",
+        "fyp",
+        "news",
+        "Complex",
+        "HipHop",
+        "Viral",
+        "Music",
+        "Shorts"
+      ],
+      "youtubeDescription": "Ya gotta be quicker than that dot gif 😂Drake takes hydration breaks very seriously\nDrake went viral for taking hydration breaks very seriously during his latest performances.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Drake #Complex #HipHop #Viral #Music #Shorts #Trending #RapTV #Pubity #Culture #shorts #viral",
+      "videoQueries": [
+        "Drake concert hydration break video",
+        "Drake Complex news report",
+        "Drake viral concert moments",
+        "gotta quicker than that dot news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Drake has social media buzzing after proving he takes his hydration breaks extremely seriously.",
+          "layout": "full",
+          "videoQuery": "Drake concert hydration break video",
+          "speakerName": "Complex News Desk",
+          "speakerRole": "Culture Reporter",
+          "subjects": [],
+          "visualPrompt": "Fast-paced split screen showing Drake on stage holding a water bottle.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "Complex spotted the hilarious moment online, captioning it with the classic quicker than that meme.",
+          "layout": "full",
+          "videoQuery": "Drake Complex news report",
+          "speakerName": "Complex News Desk",
+          "speakerRole": "Culture Reporter",
+          "subjects": [],
+          "visualPrompt": "Screenshot of the Complex headline and social media post.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_495f2568ab",
       "category": "world",
@@ -174,102 +872,6 @@
           "subjects": [],
           "videoQuery": "reacts broncos extending record news footage",
           "visualPrompt": "News broadcast footage for Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f669c69bfb",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
-      "hookHeadline": "CHARACTER, CONVICTION: GAUTAM GAMBHIR BREAKS SILENCE AFT",
-      "viralTitle": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri #shorts",
-      "summary": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
-      "sourceName": "The Economic Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUFJvQ2wySjRmdG5iRnh4dlB0WXN6TFNuQy1ISDFkZVVGU3l1YjctNE8zdFB3YWpyWURwRk1pblEzbGVyUDl2UDlTOHpFWG1WbW93NjZ0TUdYT2JPRi16dld2Ymd1UnFORUpaY0NRUGRGYUlyWHV6RTI1RUh5amdHd0JDOGJZSnkteVJmMlNFbFVfR3FmQzc2V2F3ekVjZnpKbS0wM2RPbFdLdm0yWF9QRVFXUFNzZ3pCVXZNcFh6XzBua3NMRzVieHFINnhEVGdSNm8tMnJlcnE5NDBkU1NWQ1VNUTlNNGtMUDVrN0tNTHNoUdIB9wFBVV95cUxPZWtDS3VDeDhYeUIwVmJhVjJQSXp4ZU5OeUI0SlZOM0ZlOVlwdTRlTGR4emxzdXBkc3NzTWl0RDNURDVBZ0hReUFPZktvQWVTcG42NXIybmRTMlNvZ0wyYXBGNU91TGFTekxKY3ZGSklPOUZwZkw1cnBCRHFra1lBbl95cl9vcGtJUEMyUTVHU0lxX1lHS3NXWVRoYkRzckFnUlNZa1ZNZXNvRmJNOVZvNEhoa3ZwbDhld0t4RnBtVEhXTERpVVc4ZW0xZFZRamhKQ2xYTThxbDVNRDY2aTVmWkhJeUUzZnpiaUFWc1pZRlhLRkF2SUVv?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 20 Dec 2026 07:30:15 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Viral on X",
-      "createdAt": "2026-12-21T03:30:32.605Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Gautam Gambhir",
-          "canonicalTitle": "Gautam Gambhir",
-          "role": "Coach of the Indian cricket team",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Sri Lanka",
-          "canonicalTitle": "Sri Lanka",
-          "role": "Country in South Asia",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/1280px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#GautamGambhir",
-        "#SriLanka",
-        "#Character",
-        "#Lanka"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Gautam Gambhir",
-        "Sri Lanka",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "GautamGambhir",
-        "SriLanka",
-        "Character",
-        "Lanka"
-      ],
-      "youtubeDescription": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka\n\nReported via The Economic Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GautamGambhir #SriLanka #Character #Lanka",
-      "videoQueries": [
-        "Gautam Gambhir interview speech news",
-        "Character conviction Gautam Gambhir breaks news clip",
-        "Sri Lanka news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka.",
-          "layout": "full",
-          "speakerName": "Gautam Gambhir",
-          "speakerRole": "Coach of the Indian cricket team",
-          "subjects": [
-            {
-              "name": "Gautam Gambhir",
-              "role": "Coach of the Indian cricket team",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Gautam Gambhir news footage",
-          "visualPrompt": "News broadcast footage for Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1179,138 +1781,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_f536d08ee7",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "Patriots receive huge Drake Maye boost in frantic NFL playoff race",
-      "hookHeadline": "DRAKE MAYE PLAYOFF BOOST",
-      "viralTitle": "Patriots get massive Drake Maye boost in playoff race #shorts",
-      "summary": "The New England Patriots have received a major Drake Maye boost in the middle of a frantic NFL playoff race.",
-      "sourceName": "Daily Mail",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWWVFMWpBX0dwNHhGbHZnbDVsZnB0RkZTNWpScTJlTEdtWnk1QmYxRDJyZjBobjNwQXlheXNsOHUtbE54TnV0ZHJ1X0VvWUFpWFVNQTROQXZWU2Vsbms0OWJ6T2JzVURBcTlrd3p2Q01SakpLTEh1N2drUmx1eWdHQkt0ZkZlTmZPUDFULVpfanB0NjRJWXVNN1ZMU1Q?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 20:37:56 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-20T10:08:33.644Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Drake Maye",
-          "canonicalTitle": "Drake Maye",
-          "role": "American football player (born 2002)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#DrakeMaye",
-        "#Patriots",
-        "#NewEnglandPatriots",
-        "#NFL",
-        "#NFLPlayoffs",
-        "#Football",
-        "#NFLNews",
-        "#PatsNation",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Drake Maye",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "DrakeMaye",
-        "Patriots",
-        "fyp",
-        "news",
-        "NewEnglandPatriots",
-        "NFL",
-        "NFLPlayoffs"
-      ],
-      "youtubeDescription": "Patriots receive huge Drake Maye boost in frantic NFL playoff race\nThe New England Patriots have received a major Drake Maye boost in the middle of a frantic NFL playoff race.\nReported via Daily Mail.\nFollow @qabid1 for fast daily world news.\n#DrakeMaye #Patriots #NewEnglandPatriots #NFL #NFLPlayoffs #Football #NFLNews #PatsNation #shorts #viral #trending #hiphopnews",
-      "videoQueries": [
-        "Drake Maye Patriots game action",
-        "Drake Maye quarterback warmup throws",
-        "Drake Maye celebrating on sideline",
-        "Drake Maye Patriots highlights",
-        "Drake Maye quarterback game action",
-        "New England Patriots sideline celebration"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The New England Patriots just caught a major Drake Maye boost in the NFL playoff race.",
-          "layout": "full",
-          "videoQuery": "Drake Maye Patriots game action",
-          "speakerName": "Culture Reporter",
-          "speakerRole": "Sports Desk Host",
-          "subjects": [
-            {
-              "name": "Drake Maye",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up action shot of New England Patriots quarterback Drake Maye preparing to throw on the football field.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The young quarterback is stepping up right as New England battles through a frantic postseason hunt.",
-          "layout": "full",
-          "videoQuery": "Drake Maye quarterback warmup throws",
-          "speakerName": "Culture Reporter",
-          "speakerRole": "Sports Desk Host",
-          "subjects": [
-            {
-              "name": "Drake Maye",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Drake Maye warming up and calling plays on the sideline in full New England Patriots uniform.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Daily Mail confirms this major boost delivers crucial momentum for New England down the final stretch.",
-          "layout": "full",
-          "videoQuery": "Drake Maye celebrating on sideline",
-          "speakerName": "Culture Reporter",
-          "speakerRole": "Sports Desk Host",
-          "subjects": [
-            {
-              "name": "Drake Maye",
-              "role": "American football player (born 2002)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Drake_Maye_Patriots_vs_Titans_NOV2024.png_%28section%29_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Drake Maye celebrating with his Patriots teammates on the field during an intense NFL game.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.8-flash",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_a7c7bef65b",
       "category": "world",
       "region": "global",
@@ -1594,902 +2064,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0eb3f265f6",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
-      "hookHeadline": "JAMES BLAKE AND THE ODYSSEY MUSIC AT SHRINE AUDITORIUM I",
-      "viralTitle": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets fo #shorts",
-      "summary": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
-      "sourceName": "KarloBag.eu",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdmNzcURqaVFUMHotbWFkYjB1a0VvSGpkY0s4X3l1QUVtQWIxbko3ZUc5SUk3NFdPUVN5a3lRTFBEdjl4Q1pTM1cxWkMzcDN4US03bl9hR2VqOVA5NHhSUndvUjNfVHNYMFl1c1NqWGswbE9EMnFpRldxSDk1d3lRLWlSWXhNWDJseHFaLW9aRWhqWmtkalRoSg?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:41:44 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-20T03:00:42.772Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "James Blake",
-          "canonicalTitle": "James Blake (musician)",
-          "role": "English singer-songwriter (born 1988)",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Shrine Auditorium",
-          "canonicalTitle": "Shrine Auditorium and Expo Hall",
-          "role": "Large event venue in Los Angeles, California",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/The_Shrine_Auditorium_-_Al_Malaikah_Temple.JPG/3840px-The_Shrine_Auditorium_-_Al_Malaikah_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#JamesBlake",
-        "#ShrineAuditorium",
-        "#Odyssey",
-        "#Angeles"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "James Blake",
-        "Shrine Auditorium",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "JamesBlake",
-        "ShrineAuditorium",
-        "Odyssey",
-        "Angeles"
-      ],
-      "youtubeDescription": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event\n\nReported via KarloBag.eu.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #JamesBlake #ShrineAuditorium #Odyssey #Angeles",
-      "videoQueries": [
-        "James Blake interview speech news",
-        "James Blake and The Odyssey news clip",
-        "Shrine Auditorium news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event.",
-          "layout": "full",
-          "speakerName": "James Blake",
-          "speakerRole": "English singer-songwriter (born 1988)",
-          "subjects": [
-            {
-              "name": "James Blake",
-              "role": "English singer-songwriter (born 1988)",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JamesBlake-byPhilipRomano.jpg/3840px-JamesBlake-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "James Blake news footage",
-          "visualPrompt": "News broadcast footage for James Blake and The Odyssey music at Shrine Auditorium in Los Angeles - tickets for the live concert event",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7b22c21606",
-      "category": "world",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
-      "hookHeadline": "BOISE STATE NEWS: MADDUX MADSEN DEALT BRUTAL INJURY UPDA",
-      "viralTitle": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash #shorts",
-      "summary": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
-      "sourceName": "ClutchPoints",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdkZ3bVk3WUhQWHZ6RDVxNFFSbVd1aEw2UkZDWlZxd2M3VGJST0JFeWZSY2pOVXBJd29iU0M5T3pna1lHYXNGVVV4VTc2VDA3TEt0TXRNaVR0Rk1GdXJZd192cjdGQkZqay1RQ09vZUdoZkJGdVVQbkpvVU1iTmpDb1BsallDVi1KVEVwMHA2OXlJS2ZKS1NkejM5UFBtZVNfOVppdS1KUXFSUUQ5?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:47:39 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "boise state",
-      "createdAt": "2026-12-19T22:48:51.893Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews",
-        "#breakingnews",
-        "#globalnews",
-        "#newsupdate",
-        "#dailynews",
-        "#BoiseState",
-        "#MadduxMadsen",
-        "#Texas",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "BoiseState",
-        "MadduxMadsen",
-        "Texas",
-        "fyp"
-      ],
-      "youtubeDescription": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash\n\nReported via ClutchPoints.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #BoiseState #MadduxMadsen #Texas #fyp",
-      "videoQueries": [
-        "Boise State news Maddux Madsen news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "ClutchPoints",
-          "subjects": [],
-          "videoQuery": "boise state maddux madsen news footage",
-          "visualPrompt": "News broadcast footage for Boise State news: Maddux Madsen dealt brutal injury update during Texas CFP clash",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6027cfb169",
-      "category": "politics",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "‘Like a prison’: Hidden chaos at Trump’s G20",
-      "hookHeadline": "‘LIKE A PRISON’: HIDDEN CHAOS AT TRUMP’S G20",
-      "viralTitle": "‘Like a prison’: Hidden chaos at Trump’s G20 #shorts",
-      "summary": "‘Like a prison’: Hidden chaos at Trump’s G20",
-      "sourceName": "News.com.au",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPb0ZFbzBvY0V3dlRqdThxUWdrU2RjbHVxbU9HLTRfQmljNExtYUJoVV9ZSmN0dGUzT05lS256aENWUFpuOHV6d3ZkNjZScXRWWTdwWE1GaklzVVFBYzExQXZOb3FjQVNGU20yUjRNWWtVUmh1NDdMMzJUVzJjdHF5NGZjZGkxemZVcTREQ2RNQkg3TkVRaFpwSUZrOFN3SEVIaFhqY2ZRamI0b0NmN3pmcGVBTnc3bXFzYlNCWE1CTjJKN2lUWHh0NdIBzgFBVV95cUxOY3hGWUxRQTNCYXVKN1IxalhEUUFwSGYwUU1zenN5U1dyV1daYTBuRDJMa0N1VmRRNURnNm9aWER3ZkNpZDhLTGZCR1BMSW5iR2lVOHFBZFJjcTc4dVRZMHhIMkUxdjEyaEx1ZF9jMzdKeElFbTlUR1Vxa0s2R0twV2VadHg1aEo2a0oyYjl5bHdQY2wwU0t4Sm01anZnelZva2ZET0tjOFFqNFJyanRvbHJDUm5TQWxPR09JOFNlUlBxajlhSDN5c21ZWllYUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 21:22:30 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T22:48:52.435Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trump",
-          "canonicalTitle": "Donald Trump",
-          "role": "President of the United States (2017–2021; sin",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#Trump",
-        "#Like",
-        "#Hidden",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Trump",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "Like",
-        "Hidden",
-        "fyp"
-      ],
-      "youtubeDescription": "‘Like a prison’: Hidden chaos at Trump’s G20\n\nReported via News.com.au.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Trump #Like #Hidden #fyp",
-      "videoQueries": [
-        "Trump interview speech news",
-        "Like prison Hidden chaos Trump news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "‘Like a prison’: Hidden chaos at Trump’s G20.",
-          "layout": "full",
-          "speakerName": "Trump",
-          "speakerRole": "President of the United States (2017–2021; sin",
-          "subjects": [
-            {
-              "name": "Trump",
-              "role": "President of the United States (2017–2021; sin",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Trump news footage",
-          "visualPrompt": "News broadcast footage for ‘Like a prison’: Hidden chaos at Trump’s G20",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_90ebf9beba",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
-      "hookHeadline": "NVIDIA MAY RELEASE THE GEFORCE RTX 6090 AND GEFORCE RTX ",
-      "viralTitle": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027. #shorts",
-      "summary": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
-      "sourceName": "GameGPU",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc2ROTTdVRWFtUlVFQ0RRUHJXTHZWX3Z4dk95bEJXdFp6RzBRYkI3Yk0xNjI3X20zVGRiLU45TnBrSkFRSENPd0FjTTVEN0NhVWFFbEFLNThzcUE0N1ZEVTRxU0loNk1jMEdnanRXSi1wakVwU0tKTUMyenl3UmFfakhPWi00bTJPaC1RS2dkV2FMM3BDWVlFUU81SGJmejBsUllncGY5X0ZIcmtZWDg1TlJmYjQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 17:56:07 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T22:48:52.681Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "GeForce RTX",
-          "canonicalTitle": "GeForce RTX 50 series",
-          "role": "Series of GPUs by Nvidia",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#GeForceRTX",
-        "#February",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "GeForce RTX",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "GeForceRTX",
-        "February",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.\n\nReported via GameGPU.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #GeForceRTX #February #fyp #news",
-      "videoQueries": [
-        "GeForce RTX interview speech news",
-        "NVIDIA may release the GeForce news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027..",
-          "layout": "full",
-          "speakerName": "GeForce RTX",
-          "speakerRole": "Series of GPUs by Nvidia",
-          "subjects": [
-            {
-              "name": "GeForce RTX",
-              "role": "Series of GPUs by Nvidia",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RTX_5090_-_du%C5%BCa_wydajno%C5%9B%C4%87_du%C5%BCym_kosztem_%282160p_30fps_VP9_LQ-96kbit_AAC%29-00.00.04.100.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "GeForce RTX news footage",
-          "visualPrompt": "News broadcast footage for NVIDIA may release the GeForce RTX 6090 and GeForce RTX 6080 in February 2027.",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b1941a329c",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
-      "hookHeadline": "'OBSESSION' STAR INDE NAVARRETTE GAVE US HER HEAR ME OUT",
-      "viralTitle": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...intere #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=4LuzHT6PzwU",
-      "videoRefUrl": "https://www.youtube.com/watch?v=4LuzHT6PzwU",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-19T19:00:17+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T22:48:52.887Z",
-      "heroImageUrl": "https://i1.ytimg.com/vi/4LuzHT6PzwU/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Inde Navarrette",
-          "canonicalTitle": "Inde Navarrette",
-          "role": "American actress (born 2001)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Hear Me",
-          "canonicalTitle": "Lady (Hear Me Tonight)",
-          "role": "2000 single by Modjo",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Lady-modjo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#IndeNavarrette",
-        "#HearMe",
-        "#Obsession",
-        "#Hear"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Inde Navarrette",
-        "Hear Me",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "IndeNavarrette",
-        "HearMe",
-        "Obsession",
-        "Hear"
-      ],
-      "youtubeDescription": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #IndeNavarrette #HearMe #Obsession #Hear",
-      "videoQueries": [
-        "Inde Navarrette interview speech news",
-        "Obsession star Inde Navarrette gave news clip",
-        "Hear Me news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣.",
-          "layout": "full",
-          "speakerName": "Inde Navarrette",
-          "speakerRole": "American actress (born 2001)",
-          "subjects": [
-            {
-              "name": "Inde Navarrette",
-              "role": "American actress (born 2001)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Inde Navarrette news footage",
-          "visualPrompt": "News broadcast footage for 'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "layout": "split",
-          "speakerName": "Hear Me",
-          "speakerRole": "2000 single by Modjo",
-          "subjects": [
-            {
-              "name": "Inde Navarrette",
-              "role": "American actress (born 2001)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Inde_Navarrette_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Hear Me",
-              "role": "2000 single by Modjo",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Lady-modjo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Hear Me news",
-          "visualPrompt": "Direct news footage showing key figures in 'Obsession' star Inde Navarrette gave us her Hear Me Out and she had some...interesting choices⁣⁣",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d58ada1c70",
-      "category": "world",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Texas football news: Watch Arch Manning silence doubters early vs. Boise State in CFP",
-      "hookHeadline": "ARCH MANNING SILENCES DOUBTERS VS BOISE STATE",
-      "viralTitle": "Arch Manning’s CFP Debut vs Boise State #shorts",
-      "summary": "Arch Manning is set to silence early critics by performing in the CFP opener against Boise State.",
-      "sourceName": "ClutchPoints",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZUwzSFh2d3JEMHY0LVB0emYtSWk5RENYWHFWUV9YdkhoNk9uQUZoUDF4aEhlVUhrT1R5MDdSZ0Y1Zy1USHRRdy01dWM0Sngxb3ZpazVjcXI0TTUzaVBELXNZaldnVHdPLV9namJvVWJMNTI4NW41ZkV6WV8wSlRFdWNaWl9TWS1BcDJXY2NHMmZPeXJQXzBZdUZiRHBwWnVDZ2YxakZPZTBJTGpGMVJWRTgwWEs0UQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:40:04 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "boise state",
-      "createdAt": "2026-12-19T22:41:54.761Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Arch Manning",
-          "canonicalTitle": "Arch Manning",
-          "role": "American football player (born 2004)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#ArchManning",
-        "#TexasFootball",
-        "#CFP",
-        "#BoiseState",
-        "#CollegeFootball",
-        "#Longhorns",
-        "#FootballNews",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#worldnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Arch Manning",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ArchManning",
-        "Texas",
-        "WatchArch",
-        "Manning",
-        "TexasFootball",
-        "CFP",
-        "BoiseState"
-      ],
-      "youtubeDescription": "Texas football news: Watch Arch Manning silence doubters early vs. Boise State in CFP\nArch Manning is set to silence early critics by performing in the CFP opener against Boise State.\nReported via ClutchPoints.\nFollow @qabid1 for fast daily world news.\n#ArchManning #TexasFootball #CFP #BoiseState #CollegeFootball #Longhorns #FootballNews #QAB #shorts #viral #trending #worldnews",
-      "videoQueries": [
-        "Arch Manning Texas vs Boise State CFP",
-        "Texas Longhorns football Boise State matchup",
-        "Arch Manning pre-game interview Texas",
-        "Arch Manning early season performance",
-        "Arch Manning interview speech news",
-        "Texas football news Watch Arch news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Arch Manning enters the CFP opener against Boise State ready to silence early season doubters.",
-          "layout": "full",
-          "videoQuery": "Arch Manning Texas vs Boise State CFP",
-          "speakerName": "Arch Manning",
-          "speakerRole": "Texas Quarterback",
-          "subjects": [
-            {
-              "name": "Arch Manning",
-              "role": "American football player (born 2004)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-contrast slow-motion shot of Arch Manning in Texas uniform throwing a pass, stadium lights flaring, gritty tabloid aesthetic.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The matchup marks his first major test in the postseason bracket against the Broncos.",
-          "layout": "full",
-          "videoQuery": "Texas Longhorns football Boise State matchup",
-          "speakerName": "Arch Manning",
-          "speakerRole": "Texas Quarterback",
-          "subjects": [
-            {
-              "name": "Arch Manning",
-              "role": "American football player (born 2004)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Arch Manning on left, Boise State logo on right, bold red and white graphic overlay.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans expect a dominant performance to erase any lingering questions about his readiness.",
-          "layout": "full",
-          "videoQuery": "Arch Manning pre-game interview Texas",
-          "speakerName": "Arch Manning",
-          "speakerRole": "Texas Quarterback",
-          "subjects": [
-            {
-              "name": "Arch Manning",
-              "role": "American football player (born 2004)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/UT_QB_Arch_Manning_20261121_1080px_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of Arch Manning’s face showing intense focus, crowd noise visualized as sound waves, punchy cut.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7cf9eb74fc",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
-      "hookHeadline": "STRICTLY FANS HAIL TABBY STOECKER AND ‘LEGENDARY’ MARK K",
-      "viralTitle": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first serie #shorts",
-      "summary": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
-      "sourceName": "London Evening Standard",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdzYwUXVWSVo4OG1OcHk3MlBvV1FXZVlUTTc0UHNFaDFmeTFlWXVGMUxkME5GUl9pLWV1aWRtV0RrN1Y5YkFWTFBXYWN0N2YzQjRHcDZLMFBOcUhScy1yNEtvQ2pZVWFsVlczVm1Lbnp6RDFFNldQNUUtS0lYdDIyZllPXzFjMzdvZXYtTkUza2E5QkY2OWhVdFQ0OHFVc1ZLdmpyRG04b2k?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:28:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#Strictly",
-      "createdAt": "2026-12-19T22:42:00.292Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Strictly",
-        "#TabbyStoecker",
-        "#MarkKarmalita",
-        "#Glitterball"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "Strictly",
-        "TabbyStoecker",
-        "MarkKarmalita",
-        "Glitterball"
-      ],
-      "youtubeDescription": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win\n\nReported via London Evening Standard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Strictly #TabbyStoecker #MarkKarmalita #Glitterball",
-      "videoQueries": [
-        "Strictly fans hail Tabby Stoecker news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "London Evening Standard",
-          "subjects": [],
-          "videoQuery": "strictly fans hail tabby news footage",
-          "visualPrompt": "News broadcast footage for Strictly fans hail Tabby Stoecker and ‘legendary’ Mark Karmalita after first series ends with Glitterball win",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_bb25acacde",
-      "category": "politics",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
-      "hookHeadline": "NDTV LIVE TV, LIVE ENGLISH NEWS CHANNEL, FREE LIVE STREA",
-      "viralTitle": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live Ne #shorts",
-      "summary": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wMFg1cl9HcGJBVWJMdFVkc3VWN1VzVkFqTzVtMTg4TjhudHF2V1NnN2NaVVJ5VWl2WU1NWkJLeUdQQUw1TlBYdWJ4R3M?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 19:24:08 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T22:42:00.804Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#Live",
-        "#LiveEnglish",
-        "#NewsChannel",
-        "#FreeLive"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "Live",
-        "LiveEnglish",
-        "NewsChannel",
-        "FreeLive"
-      ],
-      "youtubeDescription": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News\n\nReported via NDTV.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Live #LiveEnglish #NewsChannel #FreeLive",
-      "videoQueries": [
-        "NDTV Live Live English News news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "NDTV",
-          "subjects": [],
-          "videoQuery": "ndtv english channel free news footage",
-          "visualPrompt": "News broadcast footage for NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5b4535bf34",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
-      "hookHeadline": "MEGABONK DEVELOPER'S SECRET IDENTITY REVEALED TO BE YOUT",
-      "viralTitle": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev #shorts",
-      "summary": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
-      "sourceName": "IGN",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMjlkWXd4Z0tlSnc5ODVLZVBNVkJ5RzFjV3hXWlpQMUJ3U2NqeGRhVFo3Rl90RHQ3SGNsdVhVN3lWQzdlemZlV0gtUmU0LUhsVGZEZTRrS0xRNlhTeV9OMkthdnJmZWh1bEZyVThDQTVhNElSODd1R2ZKNmJRekJDelRTVWw5Y0xQSllhZ3l6cmlQRDRVQ3ZESl9VZXQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 19:28:19 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-19T22:42:01.644Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#MegabonkDeveloper",
-        "#SecretIdentity",
-        "#Revealed",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "MegabonkDeveloper",
-        "SecretIdentity",
-        "Revealed",
-        "fyp"
-      ],
-      "youtubeDescription": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev\n\nReported via IGN.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #MegabonkDeveloper #SecretIdentity #Revealed #fyp",
-      "videoQueries": [
-        "Megabonk Developer Secret Identity Revealed news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "IGN",
-          "subjects": [],
-          "videoQuery": "megabonk developer secret identity news footage",
-          "visualPrompt": "News broadcast footage for Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7d1a721693",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
-      "hookHeadline": "POSTGAME NOTES: #6 TENNESSEE 24, #11 IOWA 25",
-      "viralTitle": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25 #shorts",
-      "summary": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
-      "sourceName": "University of Tennessee Athletics",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNejNjQU9PR1pUX19OSjFSeHlrTzZjLVkwYWRwSmZJbktOZ2JhNUNWZUlHVUtpNkFEUTYwX204a29NUm9LS1p0U21pY3J4N3JBN2dLOGxJRWIybmNfRXE1bjMtQ3I1ajNPZV9vMDgzSWxfTEthQ3hZRGNOM3ZFNzk1NXpaT3NhVmVYQktnZ1Radw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 19 Dec 2026 22:30:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Tennessee",
-      "createdAt": "2026-12-19T22:42:02.527Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#PostgameNotes",
-        "#Tennessee",
-        "#Iowa",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "PostgameNotes",
-        "Tennessee",
-        "Iowa",
-        "fyp"
-      ],
-      "youtubeDescription": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25\n\nReported via University of Tennessee Athletics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #PostgameNotes #Tennessee #Iowa #fyp",
-      "videoQueries": [
-        "Postgame Notes Tennessee Iowa news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Postgame Notes: #6 Tennessee 24, #11 Iowa 25.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "University of Tennessee Athletics",
-          "subjects": [],
-          "videoQuery": "postgame notes tennessee iowa news footage",
-          "visualPrompt": "News broadcast footage for Postgame Notes: #6 Tennessee 24, #11 Iowa 25",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_f669c69bfb",
+      "headline": "Character, conviction: Gautam Gambhir breaks silence after ODI series win over Sri Lanka",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/VwfDhpwj94g",
+      "usedSourceVideoIds": [
+        "dm:xap6stu"
+      ],
+      "finishedAt": "2026-12-21T11:35:12.950Z"
+    },
     {
       "id": "wn_750963ef5d",
       "headline": "Davido, Burna Boy reunite in Lagos after years of public rivalry",
