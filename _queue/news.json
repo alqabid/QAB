@@ -1,6 +1,348 @@
 {
-  "updatedAt": "2026-12-22T12:41:54.578Z",
+  "updatedAt": "2026-12-22T15:50:29.545Z",
   "stories": [
+    {
+      "id": "wn_914eee722b",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
+      "hookHeadline": "THE LEGEND OF ZELDA TRAILER: THE ICONIC VIDEO GAME FRANC",
+      "viralTitle": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie #shorts",
+      "summary": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
+      "sourceName": "IMDb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE01N1BnTkxjaW5ENU9CYWNoMU9vNHZEOEI5MTNsRm52YUtQYjNmODgzdEFWcUdpLS1FeHBkVE5pU0VuRXBxWlJyYm1CWXBrLVh5RUlkeU9nWjBxR3JCRTJTQjFLZHNnTGc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 15:39:31 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "The Legend of Zelda",
+      "createdAt": "2026-12-22T15:50:24.826Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#Legend",
+        "#ZeldaTrailer",
+        "#IconicVideo",
+        "#GameFranchise"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "Legend",
+        "ZeldaTrailer",
+        "IconicVideo",
+        "GameFranchise"
+      ],
+      "youtubeDescription": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie\n\nReported via IMDb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Legend #ZeldaTrailer #IconicVideo #GameFranchise",
+      "videoQueries": [
+        "The Legend Zelda Trailer The news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "IMDb",
+          "subjects": [],
+          "videoQuery": "legend zelda trailer iconic news footage",
+          "visualPrompt": "News broadcast footage for The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_79d80e3640",
+      "category": "politics",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
+      "hookHeadline": "DEMOCRATS CALL PETE HEGSETH TO TESTIFY BEFORE CONGRESS O",
+      "viralTitle": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war #shorts",
+      "summary": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/22/pete-hegseth-testify-iran-senate",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 07:20:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T15:50:25.056Z",
+      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcS24ol45kvknNcUwf0CONQ35qY5zNl23HZMns4AGeBHtDpx3ZrFdGAg2otCX6I",
+      "subjects": [
+        {
+          "name": "Pete Hegseth",
+          "canonicalTitle": "Pete Hegseth",
+          "role": "American government official and television pe",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pete_Hegseth_Official_Portrait.jpg/3840px-Pete_Hegseth_Official_Portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#PeteHegseth",
+        "#Democrats",
+        "#Congress",
+        "#Iran"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Pete Hegseth",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "PeteHegseth",
+        "Democrats",
+        "Congress",
+        "Iran"
+      ],
+      "youtubeDescription": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war\n\nReported via The Guardian.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #PeteHegseth #Democrats #Congress #Iran",
+      "videoQueries": [
+        "Pete Hegseth interview speech news",
+        "Democrats call Pete Hegseth testify news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war.",
+          "layout": "full",
+          "speakerName": "Pete Hegseth",
+          "speakerRole": "American government official and television pe",
+          "subjects": [
+            {
+              "name": "Pete Hegseth",
+              "role": "American government official and television pe",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pete_Hegseth_Official_Portrait.jpg/3840px-Pete_Hegseth_Official_Portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Pete Hegseth news footage",
+          "visualPrompt": "News broadcast footage for Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0efdebdaaa",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "hookHeadline": "NASDAQ FALLS FOR THE FIRST TIME IN 5 DAYS AS CHIP STOCKS",
+      "viralTitle": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction  #shorts",
+      "summary": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 07:20:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T15:50:25.056Z",
+      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRxXvvVAl3XBMpXiSiBlILlqIm7SvCXhL6FUYGxo1FvNtTMtlkF8VEj-CdHPSc",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Nasdaq",
+        "#Live",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Nasdaq",
+        "Live",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates\n\nReported via CNBC.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Nasdaq #Live #fyp #news",
+      "videoQueries": [
+        "Nasdaq falls for the first news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "CNBC",
+          "subjects": [],
+          "videoQuery": "nasdaq falls first time news footage",
+          "visualPrompt": "News broadcast footage for Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7754eba4e8",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Dana White was at the Tyson-Holyfield Bite Fight",
+      "hookHeadline": "DANA WHITE WAS AT THE TYSON-HOLYFIELD BITE FIGHT",
+      "viralTitle": "Dana White was at the Tyson-Holyfield Bite Fight #shorts",
+      "summary": "Powered by Meta Glasses Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZHDirQg0Q4M",
+      "videoRefUrl": "https://www.youtube.com/watch?v=ZHDirQg0Q4M",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-22T15:00:18+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T15:50:25.779Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/ZHDirQg0Q4M/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Dana White",
+          "canonicalTitle": "Dana White",
+          "role": "American businessman (born 1969)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#DanaWhite",
+        "#Tyson",
+        "#HolyfieldBite",
+        "#Fight"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Dana White",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "DanaWhite",
+        "Tyson",
+        "HolyfieldBite",
+        "Fight"
+      ],
+      "youtubeDescription": "Dana White was at the Tyson-Holyfield Bite Fight\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #DanaWhite #Tyson #HolyfieldBite #Fight",
+      "videoQueries": [
+        "Dana White interview speech news",
+        "Dana White was the Tyson-Holyfield news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Dana White was at the Tyson-Holyfield Bite Fight.",
+          "layout": "full",
+          "speakerName": "Dana White",
+          "speakerRole": "American businessman (born 1969)",
+          "subjects": [
+            {
+              "name": "Dana White",
+              "role": "American businessman (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Dana White news footage",
+          "visualPrompt": "News broadcast footage for Dana White was at the Tyson-Holyfield Bite Fight",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Powered by Meta Glasses Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://insta",
+          "layout": "split",
+          "speakerName": "Dana White",
+          "speakerRole": "American businessman (born 1969)",
+          "subjects": [
+            {
+              "name": "Dana White",
+              "role": "American businessman (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "dana white tyson-holyfield bite news",
+          "visualPrompt": "Direct news footage showing key figures in Dana White was at the Tyson-Holyfield Bite Fight",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_4a5e5be4d3",
       "category": "world",
@@ -130,234 +472,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0c581f486e",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Kansas City Chiefs Running Back Ken Walker's Best Plays from 118-Yard, 2-Touchdown Game | Patriots vs. Chiefs",
-      "hookHeadline": "KEN WALKER EXPLODES: 118 YARDS, 2 TDS VS PATRIOTS",
-      "viralTitle": "Ken Walker's Monster 2-TD Game vs Patriots #shorts",
-      "summary": "Kansas City Chiefs running back Ken Walker rushed for 118 yards and two touchdowns against the New England Patriots.",
-      "sourceName": "Kansas City Chiefs",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORXYxQ05ONGpHN09UY2ZNSlB6eXplS3VfZVRiYjJIREd5V2ZNZV9kMjFnWHU3anp4ZEVkVVBnNzVxT01JM2lqSnNuNENEUzlzOW5LaWtNdjNtTllvM0tCb09EMHl5M3lxbGRLbjhUemNuUUlRY1JFS0x5MEhGc3pIZHBBMUZ2V1FWMW9ad1J2dEp3VzhlYmZad3pIT3VDT3FqYUE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 04:50:41 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Chiefs",
-      "createdAt": "2026-12-22T05:02:14.791Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Kansas City Chiefs",
-          "canonicalTitle": "Kansas City Chiefs",
-          "role": "NFL team in Kansas City, Missouri",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Chiefs",
-        "#KenWalker",
-        "#NFL",
-        "#Patriots",
-        "#FootballHighlights",
-        "#Touchdown",
-        "#RunningBack",
-        "#NFLHighlights",
-        "#KCChiefs",
-        "#Gridiron",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Kansas City Chiefs",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "KansasCityChiefs",
-        "KansasCity",
-        "ChiefsRunning",
-        "Back",
-        "Chiefs",
-        "KenWalker",
-        "NFL"
-      ],
-      "youtubeDescription": "Kansas City Chiefs Running Back Ken Walker's Best Plays from 118-Yard, 2-Touchdown Game | Patriots vs. Chiefs\nKansas City Chiefs running back Ken Walker rushed for 118 yards and two touchdowns against the New England Patriots.\nReported via Kansas City Chiefs.\nFollow @qabid1 for fast daily world news.\n#Chiefs #KenWalker #NFL #Patriots #FootballHighlights #Touchdown #RunningBack #NFLHighlights #KCChiefs #Gridiron #shorts #viral",
-      "videoQueries": [
-        "Ken Walker rushing yards Patriots",
-        "Ken Walker touchdown celebration Chiefs",
-        "Chiefs offense celebration Ken Walker",
-        "Ken Walker touchdowns Patriots Chiefs",
-        "Ken Walker 118 yard game highlights",
-        "Chiefs Patriots running back plays"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Ken Walker just crushed the Patriots defense with a massive 118-yard performance.",
-          "layout": "full",
-          "videoQuery": "Ken Walker rushing yards Patriots",
-          "speakerName": "Ken Walker",
-          "speakerRole": "Running Back",
-          "subjects": [
-            {
-              "name": "Kansas City Chiefs",
-              "role": "NFL team in Kansas City, Missouri",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Cinematic slow-motion shot of Ken Walker breaking through a tackle against Patriots defenders, mud flying, intense facial expression, high-contrast lighting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "He scored two touchdowns, physically dominating the line and converting key downs.",
-          "layout": "full",
-          "videoQuery": "Ken Walker touchdown celebration Chiefs",
-          "speakerName": "Ken Walker",
-          "speakerRole": "Running Back",
-          "subjects": [
-            {
-              "name": "Kansas City Chiefs",
-              "role": "NFL team in Kansas City, Missouri",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing two different touchdown runs by Ken Walker, ending with him sliding into the end zone, crowd reacting in background.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This dominant display proved the Chiefs' backfield is a serious offensive threat.",
-          "layout": "full",
-          "videoQuery": "Chiefs offense celebration Ken Walker",
-          "speakerName": "Kansas City Chiefs",
-          "speakerRole": "NFL Team",
-          "subjects": [
-            {
-              "name": "Kansas City Chiefs",
-              "role": "NFL team in Kansas City, Missouri",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of the Chiefs sideline celebrating, players high-fiving Ken Walker as he jogs back to the huddle, stadium lights glowing.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_fdbd0b310a",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.",
-      "hookHeadline": "BRITTANY MAHOMES WENT FOR SHORT HAIR AND FOLLOWS IN TAYL",
-      "viralTitle": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with  #shorts",
-      "summary": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.",
-      "sourceName": "MARCA",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOaFYwS0t3cDVYUEJQZ0ExNTFCcURnRXhHTmVCMGlzTk9VakZ1aTBVOU1aWm5wMm1PdW92VVRJV2pKWU9pNGJBRl9pdHRRNTZCNGlNbVpmZWpEZHNEQ3RjbURqQ1g1bTlhamdiRTZEbkowY2pEbEc3SHliMHNSNHNDaWttV2Y3YVRVU0FTdk9vTExLWkx6QWgwdDhQaW5SczJDNWtfaDB5Q3dFSGRJazV0MDdRVElNejVhNVJGYzdqUnpzR2JQUy1vRWdNd0FYQ2RFc2RIdl9kVmpKQ3FRMXlyUnRGaXpROWpQS3dIdNIB7AFBVV95cUxPWDRBb3B4WGJCUzJna2hGRVZFYUdGTV85ajhyUk5kSmhxdnlVSHdTbTNZSGRGOXB0RkRQSXROQ29OcXNpOHJWSE5BSE1YS0c3TWw3Q1Bfdm1lVDNiSDlWUGNyQm4tM0ZnQlVyYklmbnRUOVA0c0RkMElDVFpoSnFLbnIyU0ZUTlo3cVQ4NVkwZEJrS3Z4U09LS3dCMU9oeUJwOEZyZDMyZ3JWSElYQUFIV3l4WlJZYkVUNmJsaXM3aDlYazJfa0RIUXMya0F2bnQxYTUtR1lKcFQzUEo0Vy1DamlEUHFkaGZSZ1ZHeA?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 20:58:35 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Mahomes",
-      "createdAt": "2026-12-22T05:02:17.140Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/KC_Current_Championship_Celebration_11_24_2026_%2828%29_%28Mahomes%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Brittany Mahomes",
-          "canonicalTitle": "Brittany Mahomes",
-          "role": "American sports team owner (born 1995)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/KC_Current_Championship_Celebration_11_24_2026_%2828%29_%28Mahomes%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Taylor Swift",
-          "canonicalTitle": "Taylor Swift",
-          "role": "American singer-songwriter (born 1989)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#BrittanyMahomes",
-        "#TaylorSwift",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Brittany Mahomes",
-        "Taylor Swift",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "BrittanyMahomes",
-        "TaylorSwift",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.\n\nReported via MARCA.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #BrittanyMahomes #TaylorSwift #fyp #news",
-      "videoQueries": [
-        "Brittany Mahomes interview speech news",
-        "Brittany Mahomes went for short news clip",
-        "Taylor Swift news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob..",
-          "layout": "full",
-          "speakerName": "Brittany Mahomes",
-          "speakerRole": "American sports team owner (born 1995)",
-          "subjects": [
-            {
-              "name": "Brittany Mahomes",
-              "role": "American sports team owner (born 1995)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/KC_Current_Championship_Celebration_11_24_2026_%2828%29_%28Mahomes%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Brittany Mahomes news footage",
-          "visualPrompt": "News broadcast footage for Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1605,190 +1719,29 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_495f2568ab",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Lions WR Amon-Ra St. Brown ruled out vs. Vikings with rib injury",
-      "hookHeadline": "LIONS WR AMON-RA ST. BROWN OUT VS. VIKINGS",
-      "viralTitle": "Lions Star OUT For Vikings Game #shorts",
-      "summary": "Lions wide receiver Amon-Ra St. Brown has been ruled out for the game against the Vikings due to a rib injury.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZjZjVFlid0dRcGptVHJhdFhMejN0YlcwbVIzemVpZ1NGb2ZDMDEyXzFsWVI0elZULVJuZExlbk8wQzh5SEk1NG9pZF9JYk9RWVFwT1FDVklfc0pSRTlEUDBTem5nczdXRHktN0Jpc0ZuY05mYXBlR2N4QjhBanVnOG0zYkx6X2s0bWsySUFWYkIxVWtGZHY0NnBibzJYcmFCalRUaUgzRm5IVWFld0h0QU1FdUQ0azhNb1pjVnVyVllQRUFnQm5z?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 03:22:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Vikings",
-      "createdAt": "2026-12-21T03:30:29.614Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#NFL",
-        "#Lions",
-        "#Vikings",
-        "#AmonRaStBrown",
-        "#InjuryNews",
-        "#Football",
-        "#SportsNews",
-        "#NFLInjuries",
-        "#DetroitLions",
-        "#MinnesotaVikings",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Lions",
-        "Amon",
-        "Brown",
-        "Vikings",
-        "NFL",
-        "AmonRaStBrown",
-        "InjuryNews",
-        "Football"
-      ],
-      "youtubeDescription": "Lions WR Amon-Ra St. Brown ruled out vs. Vikings with rib injury\nLions wide receiver Amon-Ra St. Brown has been ruled out for the game against the Vikings due to a rib injury.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#NFL #Lions #Vikings #AmonRaStBrown #InjuryNews #Football #SportsNews #NFLInjuries #DetroitLions #MinnesotaVikings #shorts #viral",
-      "videoQueries": [
-        "Amon-Ra St. Brown rib injury news",
-        "Lions injury report Amon-Ra St. Brown",
-        "Lions offense without Amon-Ra St. Brown",
-        "Lions vs Vikings injury report",
-        "Amon-Ra St. Brown game out",
-        "NFL injury updates Lions Vikings"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Lions wide receiver Amon-Ra St. Brown is ruled out for the Vikings game.",
-          "layout": "full",
-          "videoQuery": "Amon-Ra St. Brown rib injury news",
-          "speakerName": "Amon-Ra St. Brown",
-          "speakerRole": "Wide Receiver, Detroit Lions",
-          "subjects": [],
-          "visualPrompt": "Close up of Amon-Ra St. Brown in Lions uniform looking concerned, stadium background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The team confirmed the decision due to a significant rib injury sustained recently.",
-          "layout": "full",
-          "videoQuery": "Lions injury report Amon-Ra St. Brown",
-          "speakerName": "Detroit Lions",
-          "speakerRole": "NFL Team",
-          "subjects": [],
-          "visualPrompt": "Split screen showing medical staff attending to a player and a graphic of a rib cage.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This major absence significantly impacts the Lions' offensive passing attack immediately.",
-          "layout": "full",
-          "videoQuery": "Lions offense without Amon-Ra St. Brown",
-          "speakerName": "NFL Analyst",
-          "speakerRole": "Sports Analyst",
-          "subjects": [],
-          "visualPrompt": "Footage of the Lions quarterback looking downfield, with St. Brown's name crossed out on a graphic.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_caaa3802d6",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
-      "hookHeadline": "BO NIX REACTS TO BRONCOS EXTENDING NFL RECORD WITH WILD ",
-      "viralTitle": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive #shorts",
-      "summary": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
-      "sourceName": "Bleacher Report",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQaVNyQUFGZDdxVlYydU1YS1pIZ0RaUWswcHpDTnpMQVZrX3pRV1hCY3JKejNWOFA2VENGX1lybi1qS0EtWVVDMTZzbG81Y29GeHlYd2FzSXR3X05QU29tdGlFem1ZNFhrcEhmSE9DSzM1bWtZdWRVNEZOX2VHZ1lvNlRpVFBYY3RnVlZRb0swVzJLdUNzQWlaaDhiem14bFZQaGNSc2pxRTdocFZic0NkYmMwU0J3Ui1xaTFzQUVHUURVUExEeEpfT1ZB?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 03:19:04 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Broncos",
-      "createdAt": "2026-12-21T03:30:32.398Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#Reacts",
-        "#BroncosExtending",
-        "#RecordWith",
-        "#WildClutch"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "Reacts",
-        "BroncosExtending",
-        "RecordWith",
-        "WildClutch"
-      ],
-      "youtubeDescription": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders\n\nReported via Bleacher Report.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #Reacts #BroncosExtending #RecordWith #WildClutch",
-      "videoQueries": [
-        "Nix Reacts Broncos Extending NFL news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Bleacher Report",
-          "subjects": [],
-          "videoQuery": "reacts broncos extending record news footage",
-          "visualPrompt": "News broadcast footage for Bo Nix Reacts to Broncos Extending NFL Record With Wild Clutch Stat After GW Drive vs. Raiders",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_fdbd0b310a",
+      "headline": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/h8x-4OrQLHc",
+      "usedSourceVideoIds": [
+        "dm:xbdq6si"
+      ],
+      "finishedAt": "2026-12-22T15:50:16.445Z"
+    },
+    {
+      "id": "wn_0c581f486e",
+      "headline": "Kansas City Chiefs Running Back Ken Walker's Best Plays from 118-Yard, 2-Touchdown Game | Patriots vs. Chiefs",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-22T15:42:15.845Z"
+    },
     {
       "id": "wn_149f0197fa",
       "headline": "Chelsea Consider Danny Welbeck Start Against Aston Villa as Alonso Weighs Options",

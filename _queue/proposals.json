@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxyvcn7g_a66b",
+    "createdAt": "2026-12-22T15:38:55.228Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e80c56fe-6029-4f7e-a7a9-89dd4873ec85/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/HomelyAverageCheesecakeBrokeBack-EZXKjQ85b5nT2MD2",
+      "videoId": "2964358305",
+      "vodOffset": 6126,
+      "createdAt": "2026-12-20T22:47:57Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::w-duke",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "w duke",
+      "viewCount": 624,
+      "durationSec": 35.8,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e80c56fe-6029-4f7e-a7a9-89dd4873ec85/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis caught in a weird moment on stream 😂 #shorts",
+      "hookHeadline": "DUKE CAUGHT ON CAMERA",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "WEIRD MOMENT",
+      "thumbPill": "WATCH THIS",
+      "thumbScenePrompt": "A gritty dark documentary studio shot of Duke Dennis looking sideways with a surprised expression under moody neon lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "WEIRD MOMENT",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "A gritty dark documentary studio shot of Duke Dennis looking sideways with a surprised expression under moody neon lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 25,
+          "reason": "funny banter about santa hat"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Nobody expected Duke Dennis to react like this on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "36s · Full Moment",
+          "totalSec": 36,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "WEIRD MOMENT"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WEIRD MOMENT"
+        }
+      ],
+      "hookReason": "The unusual interaction creates an immediate curiosity gap that forces viewers to watch until the final second.",
+      "youtubeDescription": "Duke Dennis caught in a wild moment on stream! Original stream clip from @DUKE on Twitch.\n\n#dukedennis #twitch #streamer #funny #shorts"
+    }
+  },
+  {
     "id": "prop_mxy8dy1o_1681",
     "createdAt": "2026-12-22T04:56:04.764Z",
     "status": "PENDING",
@@ -3946,125 +4064,5 @@
     },
     "publishedAt": "2026-12-08T09:07:37.886Z",
     "youtubeUrl": "https://www.youtube.com/shorts/MY9nn308_n8"
-  },
-  {
-    "id": "prop_mxdj1zys_cfdf",
-    "createdAt": "2026-12-07T17:11:33.460Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Ray",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Ray"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e4cd6d0b-d238-4f47-a573-d147252c48a2/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ApatheticSleepyStrawberryDAESuppy-sR3YZx2578H4pyX6",
-      "videoId": "2950428392",
-      "vodOffset": 3145,
-      "createdAt": "2026-12-05T23:11:27Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Ray",
-      "streamerHandle": "@RAYASIANBOY",
-      "platform": "TWITCH",
-      "title": "a",
-      "viewCount": 335,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e4cd6d0b-d238-4f47-a573-d147252c48a2/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Ray threatens to bite a dog on stream #shorts",
-      "hookHeadline": "RAY THREATENS TO BITE A DOG",
-      "thumbKicker": "RAY",
-      "thumbHeadline": "BITING A DOG",
-      "thumbPill": "WATCH FULL CLIP",
-      "thumbScenePrompt": "A moody dark-documentary style studio portrait of Ray looking intently at a small dog with dramatic high-contrast lighting and deep shadows.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "RAY",
-        "mainTitle": "BITING DOG",
-        "bottomLine": "PURE CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "A moody dark-documentary style studio portrait of Ray looking intently at a small dog with dramatic high-contrast lighting and deep shadows."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 2.5,
-          "endSec": 22.5,
-          "reason": "peak reaction"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Ray had a very strange conversation with a dog on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 90,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "BITING A DOG"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "BITING A DOG"
-        }
-      ],
-      "hookReason": "Viewers will stay to see how absurd Ray's interaction with the dog gets.",
-      "youtubeDescription": "Ray has an unhinged interaction with a dog on stream.\n\nCredits:\nStreamer: @RAYASIANBOY (Twitch)\n\n#Ray #Twitch #Shorts #Viral #FunnyMoments"
-    },
-    "publishedAt": "2026-12-07T17:24:18.473Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/pC4l4PruDME"
   }
 ]
