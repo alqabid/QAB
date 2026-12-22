@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_mxz7f68a_cadf",
+    "createdAt": "2026-12-22T21:16:48.586Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ffa82b1a-d600-49fc-a2bc-0fe3ec1d7ec3/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/DreamyFurtivePigeonCharlietheUnicorn-K-Z_icgrb9TRp-Mj",
+      "videoId": "2964514666",
+      "vodOffset": 4949,
+      "createdAt": "2026-12-21T01:57:07Z",
+      "gameId": "509672",
+      "titleKey": "rakai::rakai-got-robbed",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "Rakai got robbed 😂😂😭",
+      "viewCount": 406,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ffa82b1a-d600-49fc-a2bc-0fe3ec1d7ec3/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:SuaveApatheticCockroachTinyFace-z_o0mJavjqG4ECYW",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/SuaveApatheticCockroachTinyFace-z_o0mJavjqG4ECYW",
+        "videoId": "2964514666",
+        "vodOffset": 7100,
+        "createdAt": "2026-12-21T02:33:07Z",
+        "gameId": "509672",
+        "titleKey": "rakai::irronow",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "irronow",
+        "viewCount": 149,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/10e41e78-51be-4bde-bcc2-29838d1a76f0/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Rakai Suddenly Got Targeted On Stream 😭 #shorts",
+      "hookHeadline": "RAKAI GETS TARGETED MID STREAM",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "CAUGHT OFF GUARD",
+      "thumbPill": "WATCH CHAOS",
+      "thumbScenePrompt": "A dramatic dark documentary shot of streamer Rakai backing away in panicked shock under moody urban streetlights with deep crimson rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "RAKAI",
+        "mainTitle": "GOT ROBBED",
+        "bottomLine": "MID STREAM",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai wearing a dark streetwear hoodie looking terrified with hands up defensively, dark cinematic alley backdrop with moody crimson and yellow emergency reflections"
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 11.5,
+          "reason": "chaotic panic and repeated denials"
+        },
+        {
+          "startSec": 13.8,
+          "endSec": 22.5,
+          "reason": "frantic bargaining and shouting"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 17,
+          "endSec": 36.5,
+          "reason": "unwrapping present and reaction to legos"
+        },
+        {
+          "startSec": 53,
+          "endSec": 60,
+          "reason": "chaotic merry christmas present throwing"
+        }
+      ],
+      "introVoText": "Rakai thought it was love until chaos suddenly erupted.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "CAUGHT OFF GUARD"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CAUGHT OFF GUARD"
+        }
+      ],
+      "hookReason": "The immediate sudden panic and shouting creates instant high tension that forces viewers to stay to see the resolution.",
+      "youtubeDescription": "Rakai's stream turns into instant chaos out in public. Credit: Rakai (@2XRAKAI on TWITCH). #rakai #irlstream #twitchmoments #shorts"
+    }
+  },
+  {
     "id": "prop_mxyvcn7g_a66b",
     "createdAt": "2026-12-22T15:38:55.228Z",
     "status": "PENDING",
@@ -3909,160 +4067,5 @@
       "youtubeDescription": "🎬 Watch the Full Movie on MYM: Million Youth Media: https://www.youtube.com/watch?v=-5VYaTepAQA\n📌 Part 2 of 2 · \"The Orphan (2026) Crime Drama Award-winning Short Film | MYM\"\n📺 Creator Channel: MYM: Million Youth Media (https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg)\n\nWatch Part 2 of the award-winning short film 'The Orphan' by @MYMMILLIONYOUTHMEDIA on YouTube. Full film streaming on MYM: Million Youth Media! #TheOrphan #CrimeDrama #UKFilm #Shorts"
     },
     "rejectedAt": "2026-12-21T17:53:07.922Z"
-  },
-  {
-    "id": "prop_mxe81hmf_a346",
-    "createdAt": "2026-12-08T04:51:00.087Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Ray",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Ray"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/92267e4e-fa54-4e24-bece-3e9ab948592e/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ModernSpineyHamBrokeBack-caZF-nBrkiyPCq-D",
-      "videoId": "2951552817",
-      "vodOffset": 9900,
-      "createdAt": "2026-12-07T02:53:40Z",
-      "gameId": "509672",
-      "titleKey": "ray::what-did-he-say-lmao",
-      "streamerName": "Ray",
-      "streamerHandle": "@RAYASIANBOY",
-      "platform": "TWITCH",
-      "title": "What did he say? LMAO",
-      "viewCount": 11,
-      "durationSec": 40.4,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/92267e4e-fa54-4e24-bece-3e9ab948592e/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:AgreeableBumblingAlmondTBTacoRight-Tf9DoA3gicxiIw2R",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/AgreeableBumblingAlmondTBTacoRight-Tf9DoA3gicxiIw2R",
-        "videoId": "2951552817",
-        "vodOffset": 5234,
-        "createdAt": "2026-12-07T01:35:58Z",
-        "gameId": "509672",
-        "titleKey": "",
-        "streamerName": "Ray",
-        "streamerHandle": "@RAYASIANBOY",
-        "platform": "TWITCH",
-        "title": "IDK!?",
-        "viewCount": 46,
-        "durationSec": 30,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/4ff688cd-8857-4e15-93af-e1b66bc05d83/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Ray drops the wildest stream confession #shorts",
-      "hookHeadline": "RAY REVEALS A WEIRD SECRET",
-      "thumbKicker": "RAY",
-      "thumbHeadline": "WHAT DID HE SAY",
-      "thumbPill": "WATCH THIS",
-      "thumbScenePrompt": "Cinematic dark documentary studio lighting, Ray looking shocked and laughing in a high-tech streaming setup with dramatic colored backlighting and smoke effects.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "RAY",
-        "mainTitle": "WEIRD FLEX",
-        "bottomLine": "PURE CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Ray sitting in a dark gaming room with neon backlighting, making a shocked face and gesturing toward his chest."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 6.2,
-          "endSec": 11.4,
-          "reason": "unhinged question hook"
-        },
-        {
-          "startSec": 26,
-          "endSec": 39.9,
-          "reason": "hilarious shocking confession"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 13,
-          "endSec": 22,
-          "reason": "absurd logic debate"
-        }
-      ],
-      "introVoText": "Wait until you hear what Ray just admitted on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "irl",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "40s · Full Moment",
-          "totalSec": 40,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "WHAT DID HE SAY"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "WHAT DID HE SAY"
-        }
-      ],
-      "hookReason": "The bizarre and unexpected topic creates an immediate curiosity gap that forces viewers to watch until the punchline.",
-      "youtubeDescription": "Ray shares an unbelievable personal story live on Twitch (@RAYASIANBOY). Don't forget to like and subscribe for more viral clips!\n\n#Ray #Twitch #StreamerMoments #Shorts"
-    },
-    "publishedAt": "2026-12-08T09:07:37.886Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/MY9nn308_n8"
   }
 ]

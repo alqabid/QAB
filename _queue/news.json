@@ -1,6 +1,540 @@
 {
-  "updatedAt": "2026-12-22T15:50:29.545Z",
+  "updatedAt": "2026-12-22T21:24:11.140Z",
   "stories": [
+    {
+      "id": "wn_acbff7edb0",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Los Angeles Chamber Orchestra performs Christmas Oratorio",
+      "hookHeadline": "LA CHAMBER ORCHESTRA PERFORMS BACH'S CHRISTMAS ORATORIO",
+      "viralTitle": "Bach's Christmas Oratorio hits the stage in LA #shorts",
+      "summary": "The Los Angeles Chamber Orchestra performs Johann Sebastian Bach's 1734 oratorio, Christmas Oratorio.",
+      "sourceName": "San Francisco Classical Voice",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUkFkQ1lNdmFUTWx3cXBOVml0RnUxVHV5TWprcmFod1d0MzBiZi1GUU11enVIUHlYTVMyamU5aDZ5T2hUeW9Ha0xHb2oxMjJEOWFuY2hlSEl4SGEyWTBmRnhlUXBGWGw4SzRyaDZUaXJYdmYxa1pCNTFSMVVSUVdjY25rUk81Y09hQlZsYURVdVVYS2Jjb3d3ZGh3?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 21:20:12 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-22T21:23:29.232Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/BWV_248_Autograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Christmas Oratorio",
+          "canonicalTitle": "Christmas Oratorio",
+          "role": "1734 oratorio by Johann Sebastian Bach",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/BWV_248_Autograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Bach",
+        "#ChristmasOratorio",
+        "#ClassicalMusic",
+        "#LAChamberOrchestra",
+        "#Orchestra",
+        "#MusicNews",
+        "#JohannSebastianBach",
+        "#ClassicalShorts",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Christmas Oratorio",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ChristmasOratorio",
+        "AngelesChamber",
+        "Orchestra",
+        "fyp",
+        "Bach",
+        "ClassicalMusic",
+        "LAChamberOrchestra"
+      ],
+      "youtubeDescription": "Los Angeles Chamber Orchestra performs Christmas Oratorio\nThe Los Angeles Chamber Orchestra performs Johann Sebastian Bach's 1734 oratorio, Christmas Oratorio.\nReported via San Francisco Classical Voice.\nFollow @qabid1 for fast daily world news.\n#Bach #ChristmasOratorio #ClassicalMusic #LAChamberOrchestra #Orchestra #MusicNews #JohannSebastianBach #ClassicalShorts #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "LA Chamber Orchestra Christmas Oratorio",
+        "Johann Sebastian Bach Christmas Oratorio 1734",
+        "Christmas Oratorio live orchestra performance",
+        "Los Angeles Chamber Orchestra Christmas Oratorio performance",
+        "Bach Christmas Oratorio 1734 music video",
+        "LA Chamber Orchestra live classical concert"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The Los Angeles Chamber Orchestra performs Bach's Christmas Oratorio.",
+          "layout": "full",
+          "videoQuery": "LA Chamber Orchestra Christmas Oratorio",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Oratorio",
+              "role": "1734 oratorio by Johann Sebastian Bach",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/BWV_248_Autograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of the Los Angeles Chamber Orchestra performing on stage with festive lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The piece is a 1734 oratorio by Johann Sebastian Bach.",
+          "layout": "full",
+          "videoQuery": "Johann Sebastian Bach Christmas Oratorio 1734",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Oratorio",
+              "role": "1734 oratorio by Johann Sebastian Bach",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/BWV_248_Autograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Portrait of Johann Sebastian Bach overlaid with sheet music of the Christmas Oratorio.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This performance brings the classic holiday work to life.",
+          "layout": "full",
+          "videoQuery": "Christmas Oratorio live orchestra performance",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Oratorio",
+              "role": "1734 oratorio by Johann Sebastian Bach",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/BWV_248_Autograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of musicians playing instruments during a lively Christmas Oratorio performance.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_065cffb706",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who is Uli Latukefu? The Young Rock actor playing Ganondorf in the Legend of Zelda movie",
+      "hookHeadline": "ULI LATUKEFU CAST AS GANONDORF",
+      "viralTitle": "Who Is Uli Latukefu? The Young Rock Star Turning Into Ganondorf #shorts",
+      "summary": "Australian actor Uli Latukefu, known for his role in Young Rock, has been cast as Ganondorf in the upcoming Legend of Zelda movie.",
+      "sourceName": "Nacionale",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY3FVelpPZGNsUDVwWjFnYy1WOU1NWGRJYmpsZmdGZ1V0OUFXVjJQQlBzb1FkcXZnR3I0Y2J3ZGFuZ2t1bzlBS21VcnFmUi1ENTU2VnpWRlBfbzF6Vnd6ZFpiOTBCZnoxNjBUTF8wU2E3WEgwVFhoaE94NHBwYTFFVTdZWjl4YVl5SlFFY19OcjI4VnhfMnZGbkFFWQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 20:40:14 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Zelda",
+      "createdAt": "2026-12-22T21:23:31.384Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Uli Latukefu",
+          "canonicalTitle": "Uli Latukefu",
+          "role": "Australian actor and singer",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Young Rock",
+          "canonicalTitle": "Young Rock",
+          "role": "American television sitcom (2021–2023)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Young_Rock_title.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#LegendOfZelda",
+        "#Ganondorf",
+        "#UliLatukefu",
+        "#YoungRock",
+        "#HBO",
+        "#MovieNews",
+        "#Gaming",
+        "#Casting",
+        "#Entertainment",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Uli Latukefu",
+        "Young Rock",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "UliLatukefu",
+        "YoungRock",
+        "Latukefu",
+        "Ganondorf",
+        "LegendOfZelda",
+        "HBO",
+        "MovieNews"
+      ],
+      "youtubeDescription": "Who is Uli Latukefu? The Young Rock actor playing Ganondorf in the Legend of Zelda movie\nAustralian actor Uli Latukefu, known for his role in Young Rock, has been cast as Ganondorf in the upcoming Legend of Zelda movie.\nReported via Nacionale.\nFollow @qabid1 for fast daily world news.\n#LegendOfZelda #Ganondorf #UliLatukefu #YoungRock #HBO #MovieNews #Gaming #Casting #Entertainment #Shorts #shorts #viral",
+      "videoQueries": [
+        "Uli Latukefu Legend of Zelda Ganondorf casting",
+        "Uli Latukefu Young Rock sitcom scene",
+        "Uli Latukefu Australian actor singer profile",
+        "Uli Latukefu Legend of Zelda Ganondorf casting news",
+        "Uli Latukefu Young Rock interview",
+        "Legend of Zelda movie cast reveal"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Australian actor Uli Latukefu is officially cast as Ganondorf in the Legend of Zelda movie.",
+          "layout": "full",
+          "videoQuery": "Uli Latukefu Legend of Zelda Ganondorf casting",
+          "speakerName": "Uli Latukefu",
+          "speakerRole": "Actor",
+          "subjects": [
+            {
+              "name": "Uli Latukefu",
+              "role": "Australian actor and singer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "High-contrast promotional still of Uli Latukefu dressed in dark, menacing Ganondorf armor, standing against a fiery Hyrule Castle background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Fans recognize him from the American television sitcom Young Rock, where he played a key supporting role.",
+          "layout": "full",
+          "videoQuery": "Uli Latukefu Young Rock sitcom scene",
+          "speakerName": "Uli Latukefu",
+          "speakerRole": "Actor",
+          "subjects": [
+            {
+              "name": "Uli Latukefu",
+              "role": "Australian actor and singer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Young Rock",
+              "role": "American television sitcom (2021–2023)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Young_Rock_title.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left side shows Uli Latukefu in a casual sitcom setting from Young Rock; right side shows his intense movie trailer look.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "As an Australian singer and actor, this role marks his biggest breakthrough in Hollywood cinema.",
+          "layout": "full",
+          "videoQuery": "Uli Latukefu Australian actor singer profile",
+          "speakerName": "Uli Latukefu",
+          "speakerRole": "Actor and Singer",
+          "subjects": [
+            {
+              "name": "Uli Latukefu",
+              "role": "Australian actor and singer",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dynamic montage of Uli Latukefu performing and acting, transitioning into a cinematic close-up with dramatic lighting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6988281279",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government",
+      "hookHeadline": "COREY LEWANDOWSKI UNDER SCRUTINY FOR SHOWING D.H.S. BADG",
+      "viralTitle": "Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving G #shorts",
+      "summary": "Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/22/us/politics/corey-lewandowski-homeland-security-video-noem.html",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 12:50:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T21:23:55.715Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcStCUbseiJO50mIwfhH20pA0cBBOzKHNjvuA47AV26wpAbhRU8QXOlC_Yyupo4",
+      "subjects": [
+        {
+          "name": "Corey Lewandowski",
+          "canonicalTitle": "Corey Lewandowski",
+          "role": "American political operative and commentator (",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Corey_Lewandowski.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#CoreyLewandowski",
+        "#UnderScrutiny",
+        "#Showing",
+        "#Badge"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Corey Lewandowski",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "CoreyLewandowski",
+        "UnderScrutiny",
+        "Showing",
+        "Badge"
+      ],
+      "youtubeDescription": "Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #CoreyLewandowski #UnderScrutiny #Showing #Badge",
+      "videoQueries": [
+        "Corey Lewandowski interview speech news",
+        "Corey Lewandowski Under Scrutiny for news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government.",
+          "layout": "full",
+          "speakerName": "Corey Lewandowski",
+          "speakerRole": "American political operative and commentator (",
+          "subjects": [
+            {
+              "name": "Corey Lewandowski",
+              "role": "American political operative and commentator (",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Corey_Lewandowski.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Corey Lewandowski news footage",
+          "visualPrompt": "News broadcast footage for Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_102b8deeae",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
+      "hookHeadline": "LIVE UPDATES: SPACEX CATCHES STARSHIP SPACECRAFT SAFELY ",
+      "viralTitle": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major s #shorts",
+      "summary": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
+      "sourceName": "CNN",
+      "sourceUrl": "https://www.cnn.com/2026/12/21/science/live-news/spacex-starship-flight-16-double-catch-attempt",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Tue, 22 Dec 2026 13:00:00 -0800",
+      "isTrending": true,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T21:23:55.716Z",
+      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ9JcI8363r2UMoGDKTbQTQ0PjoR0HBBTHPHJbbjJEt8x4tem_3D08urwiqVro",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Live",
+        "#Starship",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Live",
+        "Starship",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’\n\nReported via CNN.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Live #Starship #fyp #news",
+      "videoQueries": [
+        "Live updates SpaceX catches Starship news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "CNN",
+          "subjects": [],
+          "videoQuery": "updates spacex catches starship news footage",
+          "visualPrompt": "News broadcast footage for Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_a11e3b7afd",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard",
+      "hookHeadline": "BILLBOARD CHART HISTORY IN 2026: MARIAH, J.LO, CIARA, GU",
+      "viralTitle": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard #shorts",
+      "summary": "Billboard Chart History 2026 brings together the best moments from Billboard’s Chart History series—featuring Mariah Carey, Jennifer Lopez, Ciara, Gunna, Busta Rhymes and more. Hear artists break down the real stories behind the hits: writing and recording memories, collaboration moments, and what it felt like watching",
+      "sourceName": "Billboard",
+      "sourceUrl": "https://www.youtube.com/watch?v=BSxbg6YU6r0",
+      "videoRefUrl": "https://www.youtube.com/watch?v=BSxbg6YU6r0",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-22T20:30:11+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-22T21:23:56.417Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/BSxbg6YU6r0/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Mariah Carey",
+          "canonicalTitle": "Mariah Carey",
+          "role": "American singer-songwriter (born 1969)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Mariah_Carey_Library_of_Congress_2023_1_Cropped_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Jennifer Lopez",
+          "canonicalTitle": "Jennifer Lopez",
+          "role": "American singer-songwriter and actress (born 1",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#MariahCarey",
+        "#JenniferLopez",
+        "#BillboardChart",
+        "#History"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Mariah Carey",
+        "Jennifer Lopez",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "MariahCarey",
+        "JenniferLopez",
+        "BillboardChart",
+        "History"
+      ],
+      "youtubeDescription": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard\n\nReported via Billboard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #MariahCarey #JenniferLopez #BillboardChart #History",
+      "videoQueries": [
+        "Mariah Carey interview speech news",
+        "Billboard Chart History 2026 Mariah news clip",
+        "Jennifer Lopez news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard.",
+          "layout": "full",
+          "speakerName": "Mariah Carey",
+          "speakerRole": "American singer-songwriter (born 1969)",
+          "subjects": [
+            {
+              "name": "Mariah Carey",
+              "role": "American singer-songwriter (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Mariah_Carey_Library_of_Congress_2023_1_Cropped_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Mariah Carey news footage",
+          "visualPrompt": "News broadcast footage for Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_914eee722b",
       "category": "entertainment",
@@ -230,113 +764,6 @@
           "visualPrompt": "News broadcast footage for Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
           "transition": "none",
           "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_7754eba4e8",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Dana White was at the Tyson-Holyfield Bite Fight",
-      "hookHeadline": "DANA WHITE WAS AT THE TYSON-HOLYFIELD BITE FIGHT",
-      "viralTitle": "Dana White was at the Tyson-Holyfield Bite Fight #shorts",
-      "summary": "Powered by Meta Glasses Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=ZHDirQg0Q4M",
-      "videoRefUrl": "https://www.youtube.com/watch?v=ZHDirQg0Q4M",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-22T15:00:18+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T15:50:25.779Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/ZHDirQg0Q4M/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Dana White",
-          "canonicalTitle": "Dana White",
-          "role": "American businessman (born 1969)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#DanaWhite",
-        "#Tyson",
-        "#HolyfieldBite",
-        "#Fight"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Dana White",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "DanaWhite",
-        "Tyson",
-        "HolyfieldBite",
-        "Fight"
-      ],
-      "youtubeDescription": "Dana White was at the Tyson-Holyfield Bite Fight\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #DanaWhite #Tyson #HolyfieldBite #Fight",
-      "videoQueries": [
-        "Dana White interview speech news",
-        "Dana White was the Tyson-Holyfield news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Dana White was at the Tyson-Holyfield Bite Fight.",
-          "layout": "full",
-          "speakerName": "Dana White",
-          "speakerRole": "American businessman (born 1969)",
-          "subjects": [
-            {
-              "name": "Dana White",
-              "role": "American businessman (born 1969)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Dana White news footage",
-          "visualPrompt": "News broadcast footage for Dana White was at the Tyson-Holyfield Bite Fight",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Powered by Meta Glasses Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://insta",
-          "layout": "split",
-          "speakerName": "Dana White",
-          "speakerRole": "American businessman (born 1969)",
-          "subjects": [
-            {
-              "name": "Dana White",
-              "role": "American businessman (born 1969)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "dana white tyson-holyfield bite news",
-          "visualPrompt": "Direct news footage showing key figures in Dana White was at the Tyson-Holyfield Bite Fight",
-          "transition": "none",
-          "sfx": "none"
         }
       ],
       "llmProvider": "deterministic-fallback",
@@ -1171,138 +1598,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_d932fe1a26",
-      "category": "world",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Warning over 'potentially dangerous' fake squishy toys this Christmas",
-      "hookHeadline": "FAKE SQUISHY TOYS ARE DANGEROUS",
-      "viralTitle": "Warning Over 'Potentially Dangerous' Fake Squishy Toys This Christmas #shorts",
-      "summary": "Border Force warns consumers about safety risks associated with a surge in counterfeit squishy toys ahead of the Christmas holiday.",
-      "sourceName": "Sky News",
-      "sourceUrl": "https://www.youtube.com/watch?v=6N1YtGa6gxs",
-      "videoRefUrl": "https://www.youtube.com/watch?v=6N1YtGa6gxs",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-21T08:10:48+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:35:24.016Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/6N1YtGa6gxs/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Border Force",
-          "canonicalTitle": "Border Security Force",
-          "role": "Indian border force for Indo-Pakistan and Indo",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#SkyNews",
-        "#ChristmasSafety",
-        "#FakeToys",
-        "#ConsumerAlert",
-        "#BorderForce",
-        "#UKNews",
-        "#ToySafety",
-        "#Christmas2024",
-        "#Shorts",
-        "#NewsAlert",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Border Force",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "BorderForce",
-        "Warning",
-        "Christmas",
-        "fyp",
-        "SkyNews",
-        "ChristmasSafety",
-        "FakeToys"
-      ],
-      "youtubeDescription": "Warning over 'potentially dangerous' fake squishy toys this Christmas\nBorder Force warns consumers about safety risks associated with a surge in counterfeit squishy toys ahead of the Christmas holiday.\nReported via Sky News.\nFollow @qabid1 for fast daily world news.\n#SkyNews #ChristmasSafety #FakeToys #ConsumerAlert #BorderForce #UKNews #ToySafety #Christmas2024 #Shorts #NewsAlert #shorts #viral",
-      "videoQueries": [
-        "Border Force counterfeit toy warning UK",
-        "Counterfeit squishy toys market surge",
-        "Shingi Mararike Sky News fake squishy toys report",
-        "Squishy toy safety concerns Christmas",
-        "Sky News consumer protection holiday report",
-        "Border Force interview speech news"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Border Force warns that fake squishy toys pose serious safety risks this Christmas.",
-          "layout": "full",
-          "videoQuery": "Border Force counterfeit toy warning UK",
-          "speakerName": "Shingi Mararike",
-          "speakerRole": "Sky News Reporter",
-          "subjects": [
-            {
-              "name": "Border Force",
-              "role": "Indian border force for Indo-Pakistan and Indo",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close-up of a generic squishy toy with a red warning icon overlay, fast-paced news graphics.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The agency cites a significant surge in counterfeit products appearing in the market.",
-          "layout": "full",
-          "videoQuery": "Counterfeit squishy toys market surge",
-          "speakerName": "Shingi Mararike",
-          "speakerRole": "Sky News Reporter",
-          "subjects": [
-            {
-              "name": "Border Force",
-              "role": "Indian border force for Indo-Pakistan and Indo",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing a branded toy next to a blurry, low-quality fake version.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Shingi Mararike reports these items are labeled as potentially dangerous for children.",
-          "layout": "full",
-          "videoQuery": "Shingi Mararike Sky News fake squishy toys report",
-          "speakerName": "Shingi Mararike",
-          "speakerRole": "Sky News Reporter",
-          "subjects": [
-            {
-              "name": "Border Force",
-              "role": "Indian border force for Indo-Pakistan and Indo",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BSF_Insignia.svg/250px-BSF_Insignia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Medium shot of Shingi Mararike speaking directly to camera in a news room setting.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_c584c5c728",
       "category": "entertainment",
       "region": "us",
@@ -1626,102 +1921,21 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3af39a06e4",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Ya gotta be quicker than that dot gif 😂Drake takes hydration breaks very seriously",
-      "hookHeadline": "DRAKE TAKES HYDRATION BREAKS VERY SERIOUSLY",
-      "viralTitle": "Drake Caught Mid-Concert Taking Serious Hydration Breaks #shorts",
-      "summary": "Drake went viral for taking hydration breaks very seriously during his latest performances.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=yP8cL7Waxyc",
-      "videoRefUrl": "https://www.youtube.com/watch?v=yP8cL7Waxyc",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-21T04:00:16+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:39:10.466Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/yP8cL7Waxyc/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#Drake",
-        "#Complex",
-        "#HipHop",
-        "#Viral",
-        "#Music",
-        "#Shorts",
-        "#Trending",
-        "#RapTV",
-        "#Pubity",
-        "#Culture",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "Drake",
-        "fyp",
-        "news",
-        "Complex",
-        "HipHop",
-        "Viral",
-        "Music",
-        "Shorts"
-      ],
-      "youtubeDescription": "Ya gotta be quicker than that dot gif 😂Drake takes hydration breaks very seriously\nDrake went viral for taking hydration breaks very seriously during his latest performances.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#Drake #Complex #HipHop #Viral #Music #Shorts #Trending #RapTV #Pubity #Culture #shorts #viral",
-      "videoQueries": [
-        "Drake concert hydration break video",
-        "Drake Complex news report",
-        "Drake viral concert moments",
-        "gotta quicker than that dot news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Drake has social media buzzing after proving he takes his hydration breaks extremely seriously.",
-          "layout": "full",
-          "videoQuery": "Drake concert hydration break video",
-          "speakerName": "Complex News Desk",
-          "speakerRole": "Culture Reporter",
-          "subjects": [],
-          "visualPrompt": "Fast-paced split screen showing Drake on stage holding a water bottle.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "Complex spotted the hilarious moment online, captioning it with the classic quicker than that meme.",
-          "layout": "full",
-          "videoQuery": "Drake Complex news report",
-          "speakerName": "Complex News Desk",
-          "speakerRole": "Culture Reporter",
-          "subjects": [],
-          "visualPrompt": "Screenshot of the Complex headline and social media post.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_7754eba4e8",
+      "headline": "Dana White was at the Tyson-Holyfield Bite Fight",
+      "category": "genz",
+      "newsStyle": "genz-culture",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/-wG2i-E9b3A",
+      "usedSourceVideoIds": [
+        "dm:x9wjm4s"
+      ],
+      "finishedAt": "2026-12-22T21:23:23.715Z"
+    },
     {
       "id": "wn_fdbd0b310a",
       "headline": "Brittany Mahomes went for short hair and follows in Taylor Swift's footsteps with a faux bob.",
