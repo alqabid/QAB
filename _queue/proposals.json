@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_mxy8dy1o_1681",
+    "createdAt": "2026-12-22T04:56:04.764Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f88a0bd8-75b6-4d41-abf1-a304d8c4a3e0/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/TolerantDarkClintPunchTrees-MKWu9S54BnaoMjbR",
+      "videoId": "2964358305",
+      "vodOffset": 12690,
+      "createdAt": "2026-12-21T00:37:16Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::their-gingerbread-house-came-back-together",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "their gingerbread house came back together",
+      "viewCount": 37,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f88a0bd8-75b6-4d41-abf1-a304d8c4a3e0/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Catches Him Stealing Credit On Stream 🤯 #shorts",
+      "hookHeadline": "HE TRIED TO STEAL THE CREDIT",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "CAUGHT STEALING",
+      "thumbPill": "WATCH THIS",
+      "thumbScenePrompt": "Dark documentary studio lighting with moody shadows, Duke Dennis leaning forward in a chair looking suspicious with intense contrast lighting, no text.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "CAUGHT",
+        "bottomLine": "STOLE CREDIT",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Dark documentary studio portrait of Duke Dennis looking intensely off-camera with dramatic rim lighting and shadows."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 2,
+          "endSec": 18,
+          "reason": "duke hypes javis saving the gingerbread"
+        },
+        {
+          "startSec": 21.5,
+          "endSec": 29.5,
+          "reason": "banter over taking credit"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis caught him trying to steal the credit on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "CAUGHT STEALING"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CAUGHT STEALING"
+        }
+      ],
+      "hookReason": "The dramatic confrontation and sudden call-out create an immediate curiosity gap that forces viewers to watch till the end.",
+      "youtubeDescription": "Duke Dennis calls out someone trying to take credit live on stream. Credit: @DUKE on TWITCH\n\n#shorts #dukedennis #twitch #drama"
+    }
+  },
+  {
     "id": "prop_mxxqo7pb_c957",
     "createdAt": "2026-12-21T20:40:10.751Z",
     "status": "PENDING",
@@ -3941,135 +4064,5 @@
     },
     "publishedAt": "2026-12-07T17:24:18.473Z",
     "youtubeUrl": "https://www.youtube.com/shorts/pC4l4PruDME"
-  },
-  {
-    "id": "prop_mxdizber_65bc",
-    "createdAt": "2026-12-07T17:09:28.323Z",
-    "status": "PUBLISHED",
-    "format": "comparison",
-    "sharedCategory": "irl",
-    "streamerName": "Tota",
-    "secondaryStreamerName": "IShowSpeed",
-    "footageStreamers": [
-      "Tota",
-      "IShowSpeed"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/380470fb-7df0-4d12-9c3a-70bc3fa36edb/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ce8186b9-ae67-490c-9610-931fc9db665f/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
-    "secondarySourceUrl": "https://www.twitch.tv/ishowspeed/clip/FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8",
-    "candidate": {
-      "clipId": "twitch:IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8",
-      "videoId": "2940111158",
-      "vodOffset": 7680,
-      "createdAt": "2026-12-01T03:11:21Z",
-      "gameId": "509672",
-      "titleKey": "tota::outside",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "outside",
-      "viewCount": 561,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/380470fb-7df0-4d12-9c3a-70bc3fa36edb/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": {
-      "clipId": "twitch:FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8",
-      "videoId": "2916135200",
-      "vodOffset": 2541,
-      "createdAt": "2026-12-06T21:02:56Z",
-      "gameId": "509672",
-      "titleKey": "ishowspeed::ishowspeed-joins-dance-battle-with-yn-spider-man-wins-does-backflip-at-end",
-      "streamerName": "IShowSpeed",
-      "streamerHandle": "@ISHOWSPEED",
-      "platform": "TWITCH",
-      "title": "Ishowspeed Joins a Dance Battle with YN Spider-Man and Wins!!! (DOES A BACKFLIP AT THE END)",
-      "viewCount": 33,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/ce8186b9-ae67-490c-9610-931fc9db665f/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota vs IShowSpeed (1V1 IRL CHAOS) — Who Won? 🥊 #shorts",
-      "hookHeadline": "TOTA VS ISHOWSPEED",
-      "thumbKicker": "1V1 IRL CHAOS",
-      "thumbHeadline": "TOTA VS ISHOWSPEED",
-      "thumbPill": "1V1 CLASH",
-      "thumbScenePrompt": "1v1 championship boxing face-off pitting Tota (red corner, red boxing gloves) vs IShowSpeed (blue corner, blue boxing gloves) for a irl showdown",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050507",
-        "accentColor": "#EF1A1A",
-        "topLine": "1V1 IRL CHAOS",
-        "mainTitle": "TOTA X ISHOWSPEED",
-        "bottomLine": "WHO WON?",
-        "fighterA": "TOTA",
-        "fighterB": "ISHOWSPEED",
-        "categoryBadge": "1V1 IRL CHAOS",
-        "sceneConcept": "Seamless editorial duo poster featuring Tota and IShowSpeed shoulder-to-shoulder matching a irl showdown inside dark investigative documentary collage with cold teal shadow on the upper-left, dark charcoal/crimson halftone texture on the upper-right separated by a torn-paper edge, and pure pitch-black lower third"
-      },
-      "highlightWindowsA": [
-        {
-          "startSec": 0,
-          "endSec": 20,
-          "reason": "peak reaction"
-        }
-      ],
-      "highlightWindowsB": [
-        {
-          "startSec": 15,
-          "endSec": 45,
-          "reason": "high energy dance battle climax and backflip"
-        }
-      ],
-      "introVoText": "1v1 irl chaos: Tota versus IShowSpeed. Watch both clips and pick your winner.",
-      "bridgeVoText": "Now here comes IShowSpeed with the response.",
-      "outroVoText": "Two completely different energy levels — back to back.",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "22s · Quick 1v1",
-          "totalSec": 22,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "32s · Balanced 1v1",
-          "totalSec": 32,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "44s · Full 1v1",
-          "totalSec": 44,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 32,
-      "youtubeDescription": "1v1 IRL Showdown: Tota vs IShowSpeed. Who won this round?\n\nClip 1 credit: @TOTAAMC on TWITCH (https://www.twitch.tv/totaamc/clip/IronicShyPanOpieOP-2PqCFPIjbEqj6rI8)\nClip 2 credit: @ISHOWSPEED on TWITCH (https://www.twitch.tv/ishowspeed/clip/FaintTsundereLeopardDansGame-SxIhUlF0rh1Dcf-8)\n\nSubscribe to QAB (@qabid1) for daily 1v1 streamer battles, clips, and news.\n#shorts #1v1 #tota #ishowspeed #streaming #twitch"
-    },
-    "publishedAt": "2026-12-07T17:26:52.435Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/6ohyDZcLhvU"
   }
 ]
