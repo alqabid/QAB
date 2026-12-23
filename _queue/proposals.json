@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_mxzm2xrd_9007",
+    "createdAt": "2026-12-23T04:07:11.977Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/67d12ed3-15ec-464b-809b-315dd9602077/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/StupidSnappySpiderWTRuck--QmxEQkt7p0EsWnl",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:StupidSnappySpiderWTRuck--QmxEQkt7p0EsWnl",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/StupidSnappySpiderWTRuck--QmxEQkt7p0EsWnl",
+      "videoId": "2966157747",
+      "vodOffset": 7989,
+      "createdAt": "2026-12-22T23:12:43Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::ayooo-fanum-lmaooooo",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "AYOOO FANUM LMAOOOOO",
+      "viewCount": 101,
+      "durationSec": 50.8,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/67d12ed3-15ec-464b-809b-315dd9602077/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Lost It When This Happened On Stream 😂 #shorts",
+      "hookHeadline": "DUKE DENNIS BOAT STREAM EXPOSED CHAOS",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "WHO FARTED",
+      "thumbPill": "PURE CHAOS",
+      "thumbScenePrompt": "A dramatic dark documentary studio shot of Duke Dennis in a dark streetwear hoodie reacting in disbelief, bathed in moody neon green rim lighting and cinematic shadow atmosphere.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "WHO FARTED",
+        "bottomLine": "PURE CHAOS",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in dark documentary lighting wearing a dark graphic streetwear hoodie with an astonished facial expression, framed by volumetric dark smoke and vibrant neon rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 25,
+          "endSec": 49.1,
+          "reason": "chaotic driving panic and unexpected fart reaction"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis was on a stream when complete chaos erupted.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "WHO FARTED"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WHO FARTED"
+        }
+      ],
+      "hookReason": "The sudden shift from a chaotic boat driving argument to an unexpected callout creates immediate visual replay energy.",
+      "youtubeDescription": "Duke Dennis experiences complete stream chaos live on Twitch. Credit: @DUKE on TWITCH.\n\n#dukedennis #shorts #twitch #amp #viralclips"
+    }
+  },
+  {
     "id": "prop_mxz7f68a_cadf",
     "createdAt": "2026-12-22T21:16:48.586Z",
     "status": "PENDING",
@@ -3934,138 +4052,5 @@
     },
     "publishedAt": "2026-12-13T23:40:52.258Z",
     "youtubeUrl": "https://www.youtube.com/shorts/T7l8_WPwrmI"
-  },
-  {
-    "id": "prop_mxmfzo2z_f2db",
-    "createdAt": "2026-12-13T22:55:41.483Z",
-    "status": "REJECTED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "MYM: Million Youth Media",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "MYM: Million Youth Media"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "youtube:-5VYaTepAQA:slice1_730",
-      "sourceType": "url",
-      "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-      "watchUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-      "videoId": "-5VYaTepAQA",
-      "vodOffset": 730,
-      "sectionStartSec": 730,
-      "sectionEndSec": 782,
-      "totalDurationSec": 1799,
-      "titleKey": "mym-million-youth-media::orphan-2026-crime-drama-award-winning-film-mym-1",
-      "streamerName": "MYM: Million Youth Media",
-      "streamerHandle": "@MYMMILLIONYOUTHMEDIA",
-      "platform": "YOUTUBE",
-      "title": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
-      "sourceVideoTitle": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
-      "sourceChannelName": "MYM: Million Youth Media",
-      "sourceChannelUrl": "https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg",
-      "partNumber": 2,
-      "requestedParts": 2,
-      "totalParts": 2,
-      "isMovieOrLongForm": true,
-      "viewCount": 2156260,
-      "durationSec": 52,
-      "thumbnailUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "User-submitted YouTube URL",
-      "templateHint": "split",
-      "isCustomYouTubeUrl": true,
-      "sliceReason": "most-replayed peak (74%)",
-      "sceneSummary": "",
-      "subtitleLang": "",
-      "sliceSubtitleCues": [],
-      "heatmapScore": 0.7405255790119171,
-      "heatmapPeakSec": 738,
-      "videoDescription": "Winner of the Royal Television Society East Award for Best Scripted Single.\n\nMakai Fray won Best Performance in a Leading Role at the BIFA Qualifying Mansfield Town Film Festival\n\nWhen a vulnerable teenager searching for belonging is groomed by a dangerous street figure, he’s pulled into the violent world of County Lines, forcing him to confront a past that refuses to stay buried.\n\nA gripping, raw"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "When a street encounter goes completely wrong... (Part 2) | MYM #shorts",
-      "hookHeadline": "STREET ENCOUNTER ESCALATES IN SECONDS",
-      "thumbKicker": "MYM: MILLION YOUTH MEDIA",
-      "thumbHeadline": "HE PULLED UP",
-      "thumbPill": "WATCH FULL FILM",
-      "thumbScenePrompt": "Cinematic gritty UK crime drama aesthetic with high-contrast shadows, a tense young man in a dark hoodie looking over his shoulder under flickering London streetlights.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "MYM MILLION YOUTH MEDIA",
-        "mainTitle": "HE GOT",
-        "bottomLine": "NO WAY OUT",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Intense cinematic UK alleyway standoff, shadows stretching across wet pavement, a hooded figure in streetwear staring down an approaching target."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 30.5,
-          "endSec": 51.8,
-          "reason": "intense drill soundtrack builds as characters spot their tar"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "This street encounter took an immediate dark turn.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 90,
-      "heatmapPeakSec": 738,
-      "sliceReason": "most-replayed peak (74%)",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "HE PULLED UP"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "HE PULLED UP"
-        }
-      ],
-      "hookReason": "The immediate escalation from casual street banter to spotting an armed target creates instant tension that hooks viewers until the confront",
-      "youtubeDescription": "🎬 Watch the Full Movie on MYM: Million Youth Media: https://www.youtube.com/watch?v=-5VYaTepAQA\n📌 Part 2 of 2 · \"The Orphan (2026) Crime Drama Award-winning Short Film | MYM\"\n📺 Creator Channel: MYM: Million Youth Media (https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg)\n\nWatch Part 2 of the award-winning short film 'The Orphan' by @MYMMILLIONYOUTHMEDIA on YouTube. Full film streaming on MYM: Million Youth Media! #TheOrphan #CrimeDrama #UKFilm #Shorts"
-    },
-    "rejectedAt": "2026-12-21T17:53:07.922Z"
   }
 ]

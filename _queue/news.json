@@ -1,6 +1,582 @@
 {
-  "updatedAt": "2026-12-22T21:24:11.140Z",
+  "updatedAt": "2026-12-23T04:21:28.666Z",
   "stories": [
+    {
+      "id": "wn_92c307a15c",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Clint Eastwood: The Good, the Never Bad and the Rarely Ugly",
+      "hookHeadline": "CLINT EASTWOOD'S LEGACY DEFINED",
+      "viralTitle": "Clint Eastwood: Never Bad, Rarely Ugly #shorts",
+      "summary": "Clint Eastwood's career is characterized by consistent excellence, rarely crossing into ugliness.",
+      "sourceName": "WSJ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeXlsc1pUTDRrZTkzdjFVaFNWcjR0THliM3JPN2pnNFQ5MHh5Z0FpeXIyWUpwekc5NFFaM2RoWldsbzE2SlVITnFnZzJMbVhacC16Ymd4QXgwRDQ2bUlyTGNxWkt5ZWYtbU84UF9YMW80MkNDU08wVFF3RVd2UTh6QjVSdERRTEluTVBIOGRDQnVJb2pBejVteW01VQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 04:14:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "The Good",
+      "createdAt": "2026-12-23T04:21:09.163Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "role": "American actor and filmmaker (1930–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Rarely Ugly",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/SQS408blocoH.JPG/1280px-SQS408blocoH.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#ClintEastwood",
+        "#Hollywood",
+        "#FilmHistory",
+        "#WSJ",
+        "#Cinema",
+        "#Legend",
+        "#MovieNews",
+        "#Acting",
+        "#Directing",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Clint Eastwood",
+        "Rarely Ugly",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ClintEastwood",
+        "RarelyUgly",
+        "Good",
+        "Never",
+        "Hollywood",
+        "FilmHistory"
+      ],
+      "youtubeDescription": "Clint Eastwood: The Good, the Never Bad and the Rarely Ugly\nClint Eastwood's career is characterized by consistent excellence, rarely crossing into ugliness.\nReported via WSJ.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #Hollywood #FilmHistory #WSJ #Cinema #Legend #MovieNews #Acting #Directing #Shorts #shorts #viral",
+      "videoQueries": [
+        "Clint Eastwood WSJ profile interview",
+        "Clint Eastwood film career highlights",
+        "Clint Eastwood WSJ article cover",
+        "Clint Eastwood directing scenes",
+        "Clint Eastwood public appearances",
+        "Clint Eastwood interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Clint Eastwood’s career is defined by consistent excellence, never bad.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood WSJ profile interview",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "American actor and filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic close-up of Clint Eastwood looking determined, high-contrast lighting, vintage film grain.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Critics note his work is rarely ugly, maintaining high standards.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood film career highlights",
+          "speakerName": "Rarely Ugly",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Rarely Ugly",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/SQS408blocoH.JPG/1280px-SQS408blocoH.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen showing classic Clint Eastwood movie stills with critical acclaim text overlays.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The WSJ headline captures his enduring legacy in Hollywood.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood WSJ article cover",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "American actor and filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Zoom in on WSJ headline text: 'Clint Eastwood: The Good, the Never Bad and the Rarely Ugly'.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8d4d80e4a7",
+      "category": "entertainment",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96",
+      "hookHeadline": "CLINT EASTWOOD DEAD AT 96",
+      "viralTitle": "Hollywood Legend Clint Eastwood Passes Away at 96 #shorts",
+      "summary": "American actor and filmmaker Clint Eastwood has died at the age of 96.",
+      "sourceName": "USA Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUGxuMl9jeGZzaTJ0dExoRzVYX0pFbHlRTTBNM3VURnBPQy1qNXpudVd0ci1CN2JkblpFSFhIUDhQZWhCLUtHYy1pS1ZCaUpJNi1YVE52dFFsUDJ2NGN0T3FsYWotQTB4dkJ6VURLTjlEb1hpYm5rV3ozSWdwVkZlWHRUNXlmcG5kcW9FUENZMzRjSlhORjIxczA4emVlMWVodE11TUFZN0dEM0pEeTY5RXF5VGo5Yk1FZHAtMzFBbw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 04:15:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Clint Eastwood",
+      "createdAt": "2026-12-23T04:21:12.632Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Steven Spielberg",
+          "canonicalTitle": "Steven Spielberg",
+          "role": "American filmmaker (born 1946)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "role": "American actor and filmmaker (1930–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#ClintEastwood",
+        "#RIPClintEastwood",
+        "#Hollywood",
+        "#MovieNews",
+        "#Entertainment",
+        "#FilmLegend",
+        "#BreakingNews",
+        "#USA Today",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Steven Spielberg",
+        "Clint Eastwood",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "StevenSpielberg",
+        "ClintEastwood",
+        "Schwarzenegger",
+        "fyp",
+        "RIPClintEastwood",
+        "Hollywood",
+        "MovieNews"
+      ],
+      "youtubeDescription": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96\nAmerican actor and filmmaker Clint Eastwood has died at the age of 96.\nReported via USA Today.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #RIPClintEastwood #Hollywood #MovieNews #Entertainment #FilmLegend #BreakingNews #USA Today #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Clint Eastwood death confirmation",
+        "Steven Spielberg reaction Clint Eastwood",
+        "Arnold Schwarzenegger Clint Eastwood tribute",
+        "Clint Eastwood filmography highlights",
+        "Clint Eastwood death reaction",
+        "Steven Spielberg Clint Eastwood tribute"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Hollywood icon Clint Eastwood has died at the age of 96.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood death confirmation",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "American actor and filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Archival footage of Clint Eastwood in classic Western roles, high contrast, dramatic lighting.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Director Steven Spielberg mourns the loss of his legendary peer.",
+          "layout": "full",
+          "videoQuery": "Steven Spielberg reaction Clint Eastwood",
+          "speakerName": "Steven Spielberg",
+          "speakerRole": "American filmmaker",
+          "subjects": [
+            {
+              "name": "Steven Spielberg",
+              "role": "American filmmaker (born 1946)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Steven Spielberg looking somber, possibly at a press event or behind the scenes.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Action star Arnold Schwarzenegger also joins the wave of tributes.",
+          "layout": "full",
+          "videoQuery": "Arnold Schwarzenegger Clint Eastwood tribute",
+          "speakerName": "Arnold Schwarzenegger",
+          "speakerRole": "Actor and former politician",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Arnold Schwarzenegger in a serious pose, perhaps with a photo of Eastwood.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Eastwood’s massive career spanned acting and directing for decades.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood filmography highlights",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "American actor and filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Montage of Eastwood’s most famous movie posters and iconic scenes.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_624f074d60",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs",
+      "hookHeadline": "GUJARAT SIGNS 305 RENEWABLE ENERGY MOUS, PROJECTS 5.6 LA",
+      "viralTitle": "Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs #shorts",
+      "summary": "Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs",
+      "sourceName": "Sarkaritel.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcDV5QkZqRzExYVlNd0ppYkVHWWhpdTFCM3I2VzhyeVZVT2lvUzR2Ym1hQ2RCR3lrY1h6aHBnaGswYUJhdnZURTR1WEwwaXNwUXhmWThUNTRVQW1wTHBHNWJyUFZDWmR2c0tSQnNEb0dxVmN0U1FiOTJ1N3ZaVXZnUw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 00:42:10 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T04:21:14.756Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Biju_Karakkonam.jpg/1280px-Biju_Karakkonam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Lakh Jobs",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Biju_Karakkonam.jpg/1280px-Biju_Karakkonam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#LakhJobs",
+        "#GujaratSigns",
+        "#RenewableEnergy",
+        "#Projects"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Lakh Jobs",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "LakhJobs",
+        "GujaratSigns",
+        "RenewableEnergy",
+        "Projects"
+      ],
+      "youtubeDescription": "Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs\n\nReported via Sarkaritel.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #LakhJobs #GujaratSigns #RenewableEnergy #Projects",
+      "videoQueries": [
+        "Lakh Jobs interview speech news",
+        "Gujarat Signs 305 Renewable Energy news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs.",
+          "layout": "full",
+          "speakerName": "Lakh Jobs",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Lakh Jobs",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Biju_Karakkonam.jpg/1280px-Biju_Karakkonam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Lakh Jobs news footage",
+          "visualPrompt": "News broadcast footage for Gujarat Signs 305 Renewable Energy MoUs, Projects 5.6 Lakh Jobs",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_d36c8c0829",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027",
+      "hookHeadline": "SONIC RACING: CROSSWORLDS DLC ‘EVANGELION PACK’ LAUNCHES",
+      "viralTitle": "Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027 #shorts",
+      "summary": "Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027",
+      "sourceName": "Gematsu",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX1U0S1dKMTc2a0RHNFV0VlBxUXhOTzFNbzJYYlBvMVFYN3VkNXBTR2xhYktKYXRtZkx4dXF1cVlyb0tnUlk1S0RLMGxYRURBcEJEY2pnWDFhOVk2MWJYU2hVXzZ4M2pldTRaZjNKd1d6Y1FBLV9vSnY2TVFfQkZJaEUtT0Z3VEZsLUQtb2pFUjFPVFFVcktRRHhfeG1LZFJoeGQ4?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 00:29:55 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T04:21:15.171Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Sonic_Racing_-_CrossWorlds_key_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Sonic Racing",
+          "canonicalTitle": "Sonic Racing: CrossWorlds",
+          "role": "2025 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Sonic_Racing_-_CrossWorlds_key_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#SonicRacing",
+        "#Pack",
+        "#January",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Sonic Racing",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "SonicRacing",
+        "Pack",
+        "January",
+        "fyp"
+      ],
+      "youtubeDescription": "Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027\n\nReported via Gematsu.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SonicRacing #Pack #January #fyp",
+      "videoQueries": [
+        "Sonic Racing interview speech news",
+        "Sonic Racing CrossWorlds DLC EVANGELION news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027.",
+          "layout": "full",
+          "speakerName": "Sonic Racing",
+          "speakerRole": "2025 video game",
+          "subjects": [
+            {
+              "name": "Sonic Racing",
+              "role": "2025 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Sonic_Racing_-_CrossWorlds_key_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Sonic Racing news footage",
+          "visualPrompt": "News broadcast footage for Sonic Racing: CrossWorlds DLC ‘EVANGELION Pack’ launches January 13, 2027",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_7b45995e90",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance",
+      "hookHeadline": "INSIDE TIMOTHÉE CHALAMET AND TRAVIS SCOTT'S RELATIONSHIP",
+      "viralTitle": "Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance #shorts",
+      "summary": "Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance",
+      "sourceName": "HOLA",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNS1TeF83R1RrVVQxVXVPNHhlb1RKSHQwbTk2TS1mbmdiZ0RzWDNNQUZDRG5ReWRlOHpPaWU0YXhac3o2VHdUenlDVHhwUnRwMUxRTDIwOGIzZ0VSY2NhcGFlQWgtR21KdnpDT1dzbVZYNWFPT19IOVhmQm1jcmtxanhCekNqOHU2RzBWbU5jR0FULTVKX1FxMEtzMktPOFh6eW9sWkVlOU9Ia05t?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 02:38:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T04:21:15.602Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Travis Scott",
+          "canonicalTitle": "Travis Scott",
+          "role": "American rapper (born 1991)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Kylie Jenner",
+          "canonicalTitle": "Kylie Jenner",
+          "role": "American media personality and socialite (born",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Kylie_Jenner2_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#KylieJenner",
+        "#InsideTimoth",
+        "#Chalamet"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Travis Scott",
+        "Kylie Jenner",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "KylieJenner",
+        "InsideTimoth",
+        "Chalamet"
+      ],
+      "youtubeDescription": "Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance\n\nReported via HOLA.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #KylieJenner #InsideTimoth #Chalamet",
+      "videoQueries": [
+        "Travis Scott interview speech news",
+        "Inside Timoth Chalamet and Travis news clip",
+        "Kylie Jenner news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance.",
+          "layout": "full",
+          "speakerName": "Travis Scott",
+          "speakerRole": "American rapper (born 1991)",
+          "subjects": [
+            {
+              "name": "Travis Scott",
+              "role": "American rapper (born 1991)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/TravisScott-byPhilipRomano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Travis Scott news footage",
+          "visualPrompt": "News broadcast footage for Inside Timothée Chalamet and Travis Scott's relationship amid Kylie Jenner romance",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_acbff7edb0",
       "category": "world",
@@ -134,149 +710,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_065cffb706",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who is Uli Latukefu? The Young Rock actor playing Ganondorf in the Legend of Zelda movie",
-      "hookHeadline": "ULI LATUKEFU CAST AS GANONDORF",
-      "viralTitle": "Who Is Uli Latukefu? The Young Rock Star Turning Into Ganondorf #shorts",
-      "summary": "Australian actor Uli Latukefu, known for his role in Young Rock, has been cast as Ganondorf in the upcoming Legend of Zelda movie.",
-      "sourceName": "Nacionale",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY3FVelpPZGNsUDVwWjFnYy1WOU1NWGRJYmpsZmdGZ1V0OUFXVjJQQlBzb1FkcXZnR3I0Y2J3ZGFuZ2t1bzlBS21VcnFmUi1ENTU2VnpWRlBfbzF6Vnd6ZFpiOTBCZnoxNjBUTF8wU2E3WEgwVFhoaE94NHBwYTFFVTdZWjl4YVl5SlFFY19OcjI4VnhfMnZGbkFFWQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 20:40:14 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Zelda",
-      "createdAt": "2026-12-22T21:23:31.384Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Uli Latukefu",
-          "canonicalTitle": "Uli Latukefu",
-          "role": "Australian actor and singer",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Young Rock",
-          "canonicalTitle": "Young Rock",
-          "role": "American television sitcom (2021–2023)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Young_Rock_title.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#LegendOfZelda",
-        "#Ganondorf",
-        "#UliLatukefu",
-        "#YoungRock",
-        "#HBO",
-        "#MovieNews",
-        "#Gaming",
-        "#Casting",
-        "#Entertainment",
-        "#Shorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Uli Latukefu",
-        "Young Rock",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "UliLatukefu",
-        "YoungRock",
-        "Latukefu",
-        "Ganondorf",
-        "LegendOfZelda",
-        "HBO",
-        "MovieNews"
-      ],
-      "youtubeDescription": "Who is Uli Latukefu? The Young Rock actor playing Ganondorf in the Legend of Zelda movie\nAustralian actor Uli Latukefu, known for his role in Young Rock, has been cast as Ganondorf in the upcoming Legend of Zelda movie.\nReported via Nacionale.\nFollow @qabid1 for fast daily world news.\n#LegendOfZelda #Ganondorf #UliLatukefu #YoungRock #HBO #MovieNews #Gaming #Casting #Entertainment #Shorts #shorts #viral",
-      "videoQueries": [
-        "Uli Latukefu Legend of Zelda Ganondorf casting",
-        "Uli Latukefu Young Rock sitcom scene",
-        "Uli Latukefu Australian actor singer profile",
-        "Uli Latukefu Legend of Zelda Ganondorf casting news",
-        "Uli Latukefu Young Rock interview",
-        "Legend of Zelda movie cast reveal"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Australian actor Uli Latukefu is officially cast as Ganondorf in the Legend of Zelda movie.",
-          "layout": "full",
-          "videoQuery": "Uli Latukefu Legend of Zelda Ganondorf casting",
-          "speakerName": "Uli Latukefu",
-          "speakerRole": "Actor",
-          "subjects": [
-            {
-              "name": "Uli Latukefu",
-              "role": "Australian actor and singer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-contrast promotional still of Uli Latukefu dressed in dark, menacing Ganondorf armor, standing against a fiery Hyrule Castle background.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fans recognize him from the American television sitcom Young Rock, where he played a key supporting role.",
-          "layout": "full",
-          "videoQuery": "Uli Latukefu Young Rock sitcom scene",
-          "speakerName": "Uli Latukefu",
-          "speakerRole": "Actor",
-          "subjects": [
-            {
-              "name": "Uli Latukefu",
-              "role": "Australian actor and singer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Young Rock",
-              "role": "American television sitcom (2021–2023)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Young_Rock_title.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left side shows Uli Latukefu in a casual sitcom setting from Young Rock; right side shows his intense movie trailer look.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "As an Australian singer and actor, this role marks his biggest breakthrough in Hollywood cinema.",
-          "layout": "full",
-          "videoQuery": "Uli Latukefu Australian actor singer profile",
-          "speakerName": "Uli Latukefu",
-          "speakerRole": "Actor and Singer",
-          "subjects": [
-            {
-              "name": "Uli Latukefu",
-              "role": "Australian actor and singer",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Latukefu_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic montage of Uli Latukefu performing and acting, transitioning into a cinematic close-up with dramatic lighting.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_6988281279",
       "category": "politics",
       "region": "global",
@@ -356,177 +789,6 @@
           ],
           "videoQuery": "Corey Lewandowski news footage",
           "visualPrompt": "News broadcast footage for Corey Lewandowski Under Scrutiny for Showing D.H.S. Badge at Hotel After Leaving Government",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_102b8deeae",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
-      "hookHeadline": "LIVE UPDATES: SPACEX CATCHES STARSHIP SPACECRAFT SAFELY ",
-      "viralTitle": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major s #shorts",
-      "summary": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
-      "sourceName": "CNN",
-      "sourceUrl": "https://www.cnn.com/2026/12/21/science/live-news/spacex-starship-flight-16-double-catch-attempt",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 13:00:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T21:23:55.716Z",
-      "heroImageUrl": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ9JcI8363r2UMoGDKTbQTQ0PjoR0HBBTHPHJbbjJEt8x4tem_3D08urwiqVro",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Live",
-        "#Starship",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Live",
-        "Starship",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’\n\nReported via CNN.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Live #Starship #fyp #news",
-      "videoQueries": [
-        "Live updates SpaceX catches Starship news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "CNN",
-          "subjects": [],
-          "videoQuery": "updates spacex catches starship news footage",
-          "visualPrompt": "News broadcast footage for Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a11e3b7afd",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard",
-      "hookHeadline": "BILLBOARD CHART HISTORY IN 2026: MARIAH, J.LO, CIARA, GU",
-      "viralTitle": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard #shorts",
-      "summary": "Billboard Chart History 2026 brings together the best moments from Billboard’s Chart History series—featuring Mariah Carey, Jennifer Lopez, Ciara, Gunna, Busta Rhymes and more. Hear artists break down the real stories behind the hits: writing and recording memories, collaboration moments, and what it felt like watching",
-      "sourceName": "Billboard",
-      "sourceUrl": "https://www.youtube.com/watch?v=BSxbg6YU6r0",
-      "videoRefUrl": "https://www.youtube.com/watch?v=BSxbg6YU6r0",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-22T20:30:11+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T21:23:56.417Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/BSxbg6YU6r0/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Mariah Carey",
-          "canonicalTitle": "Mariah Carey",
-          "role": "American singer-songwriter (born 1969)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Mariah_Carey_Library_of_Congress_2023_1_Cropped_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Jennifer Lopez",
-          "canonicalTitle": "Jennifer Lopez",
-          "role": "American singer-songwriter and actress (born 1",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#MariahCarey",
-        "#JenniferLopez",
-        "#BillboardChart",
-        "#History"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Mariah Carey",
-        "Jennifer Lopez",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "MariahCarey",
-        "JenniferLopez",
-        "BillboardChart",
-        "History"
-      ],
-      "youtubeDescription": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard\n\nReported via Billboard.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #MariahCarey #JenniferLopez #BillboardChart #History",
-      "videoQueries": [
-        "Mariah Carey interview speech news",
-        "Billboard Chart History 2026 Mariah news clip",
-        "Jennifer Lopez news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard.",
-          "layout": "full",
-          "speakerName": "Mariah Carey",
-          "speakerRole": "American singer-songwriter (born 1969)",
-          "subjects": [
-            {
-              "name": "Mariah Carey",
-              "role": "American singer-songwriter (born 1969)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Mariah_Carey_Library_of_Congress_2023_1_Cropped_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Mariah Carey news footage",
-          "visualPrompt": "News broadcast footage for Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1514,416 +1776,46 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1c0950919c",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Don't mess with the GOAT 😂",
-      "hookHeadline": "DON'T MESS WITH THE GOAT 😂",
-      "viralTitle": "Don't mess with the GOAT 😂 #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=Qtjsl7wY0WY",
-      "videoRefUrl": "https://www.youtube.com/watch?v=Qtjsl7wY0WY",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-21T19:00:39+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T21:14:28.457Z",
-      "heroImageUrl": "https://i2.ytimg.com/vi/Qtjsl7wY0WY/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Don't mess with the GOAT 😂\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #fyp #news",
-      "videoQueries": [
-        "Don mess with the GOAT news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Don't mess with the GOAT 😂.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "mess goat news footage",
-          "visualPrompt": "News broadcast footage for Don't mess with the GOAT 😂",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "mess goat news",
-          "visualPrompt": "Direct news footage showing key figures in Don't mess with the GOAT 😂",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c584c5c728",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Frankie Valli gets Hollywood Walk of Fame star in 2024. #BBCNews",
-      "hookHeadline": "FRANKIE VALLI HONORED ON HOLLYWOOD WALK OF FAME",
-      "viralTitle": "Frankie Valli Gets Hollywood Walk of Fame Star! #shorts",
-      "summary": "American singer Frankie Valli has received a star on the Hollywood Walk of Fame.",
-      "sourceName": "BBC News",
-      "sourceUrl": "https://www.youtube.com/watch?v=jtXFoLuGm3I",
-      "videoRefUrl": "https://www.youtube.com/watch?v=jtXFoLuGm3I",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-21T10:52:04+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:36:57.125Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/jtXFoLuGm3I/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Frankie Valli",
-          "canonicalTitle": "Frankie Valli",
-          "role": "American singer (1934–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#FrankieValli",
-        "#HollywoodWalkOfFame",
-        "#MusicNews",
-        "#BBCCelebrity",
-        "#Entertainment",
-        "#PopCulture",
-        "#MusicHistory",
-        "#Shorts",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Frankie Valli",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "FrankieValli",
-        "HollywoodWalk",
-        "Fame",
-        "fyp",
-        "HollywoodWalkOfFame",
-        "MusicNews",
-        "BBCCelebrity",
-        "Entertainment"
-      ],
-      "youtubeDescription": "Frankie Valli gets Hollywood Walk of Fame star in 2024. #BBCNews\nAmerican singer Frankie Valli has received a star on the Hollywood Walk of Fame.\nReported via BBC News.\nFollow @qabid1 for fast daily world news.\n#FrankieValli #HollywoodWalkOfFame #MusicNews #BBCCelebrity #Entertainment #PopCulture #MusicHistory #Shorts #shorts #viral #trending #celebritynews",
-      "videoQueries": [
-        "Frankie Valli Hollywood Walk of Fame star",
-        "Frankie Valli Hollywood Walk of Fame ceremony",
-        "Frankie Valli interview 2024",
-        "Frankie Valli interview speech news",
-        "Frankie Valli gets Hollywood Walk news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "American singer Frankie Valli has officially received a star on the Hollywood Walk of Fame.",
-          "layout": "full",
-          "videoQuery": "Frankie Valli Hollywood Walk of Fame star",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Frankie Valli",
-              "role": "American singer (1934–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Footage of Frankie Valli at his Hollywood Walk of Fame star ceremony.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The legendary performer was celebrated in 2024 with the prestigious entertainment industry recognition.",
-          "layout": "full",
-          "videoQuery": "Frankie Valli Hollywood Walk of Fame ceremony",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [
-            {
-              "name": "Frankie Valli",
-              "role": "American singer (1934–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Frankie_Valli_Liverpool_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of the Hollywood Walk of Fame star for Frankie Valli.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_cf2f527750",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Government says councils confident they can offer rough sleepers route off street by Christmas",
-      "hookHeadline": "COUNCILS CONFIDENT ROUGH SLEEPERS WILL GET ROUTES OFF STREET",
-      "viralTitle": "Government Claims Councils Will Clear Rough Sleepers By Christmas #shorts",
-      "summary": "The UK government states councils are confident they can offer rough sleepers a route off the streets by Christmas, though charities warn communal spaces may deter some people.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 11:16:21 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:37:55.393Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#UKNews",
-        "#RoughSleepers",
-        "#Homelessness",
-        "#BBCPolitics",
-        "#UKPolitics",
-        "#Christmas",
-        "#Charities",
-        "#Government",
-        "#SocialIssues",
-        "#NewsShorts",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "Government",
-        "Christmas",
-        "fyp",
-        "news",
-        "UKNews",
-        "RoughSleepers",
-        "Homelessness",
-        "BBCPolitics",
-        "UKPolitics"
-      ],
-      "youtubeDescription": "Government says councils confident they can offer rough sleepers route off street by Christmas\nThe UK government states councils are confident they can offer rough sleepers a route off the streets by Christmas, though charities warn communal spaces may deter some people.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#UKNews #RoughSleepers #Homelessness #BBCPolitics #UKPolitics #Christmas #Charities #Government #SocialIssues #NewsShorts #shorts #viral",
-      "videoQueries": [
-        "Government officials discussing rough sleepers plan",
-        "BBC Politics news studio broadcast screen",
-        "Charity workers speaking about rough sleepers",
-        "UK Government officials press conference",
-        "Rough sleepers on UK city streets",
-        "BBC Politics news studio broadcast"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The government says local councils are confident they can offer rough sleepers a route off the streets by Christmas.",
-          "layout": "full",
-          "videoQuery": "Government officials discussing rough sleepers plan",
-          "speakerName": "Government Official",
-          "speakerRole": "UK Government Spokesperson",
-          "subjects": [],
-          "visualPrompt": "Bold news ticker showing government pledge on rough sleepers.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "However, official data does not show how many people accepted these offers or what specific housing they were actually given.",
-          "layout": "full",
-          "videoQuery": "BBC Politics news studio broadcast screen",
-          "speakerName": "News Anchor",
-          "speakerRole": "BBC Broadcaster",
-          "subjects": [],
-          "visualPrompt": "Data graphics highlighting missing statistics on rough sleeper acceptance rates.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Charities warn that an over-reliance on communal, dorm-like spaces will actively prevent some vulnerable people from coming indoors.",
-          "layout": "full",
-          "videoQuery": "Charity workers speaking about rough sleepers",
-          "speakerName": "Charity Representative",
-          "speakerRole": "Homelessness Charity Spokesperson",
-          "subjects": [],
-          "visualPrompt": "Street-level footage highlighting concerns over communal dormitory spaces.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b9e6cd93aa",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Apple TV Has Plenty of Buzzy Shows. But I Find Myself Reaching For One Underrated Gem.",
-      "hookHeadline": "APPLE TV'S UNDERRATED GEM",
-      "viralTitle": "Why Apple TV's Underrated Gem Is Worth Watching Now #shorts",
-      "summary": "Apple TV offers plenty of buzzy shows, but one underrated gem stands out as the ultimate watch.",
-      "sourceName": "Slate",
-      "sourceUrl": "https://slate.com/culture/2026/12/bad-monkey-season-2-apple-tv-show-vince-vaughn.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 02:50:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T11:39:06.372Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTZHuig_TMjaU5b3b6ioLBm4PncQTnqYOsLW9bG77NQaBMeRs_6LYCJGki5KBs",
-      "subjects": [],
-      "hashtags": [
-        "#AppleTV",
-        "#Streaming",
-        "#TVShows",
-        "#BuzzyShows",
-        "#UnderratedGem",
-        "#Television",
-        "#MustWatch",
-        "#StreamNow",
-        "#PopCulture",
-        "#Entertainment",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Apple",
-        "Plenty",
-        "BuzzyShows",
-        "FindMyself",
-        "AppleTV",
-        "Streaming",
-        "TVShows",
-        "UnderratedGem"
-      ],
-      "youtubeDescription": "Apple TV Has Plenty of Buzzy Shows. But I Find Myself Reaching For One Underrated Gem.\nApple TV offers plenty of buzzy shows, but one underrated gem stands out as the ultimate watch.\nReported via Slate.\nFollow @qabid1 for fast daily world news.\n#AppleTV #Streaming #TVShows #BuzzyShows #UnderratedGem #Television #MustWatch #StreamNow #PopCulture #Entertainment #shorts #viral",
-      "videoQueries": [
-        "Apple TV streaming app interface",
-        "Apple TV original series shows",
-        "person watching television streaming",
-        "Apple Has Plenty Buzzy Shows news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Apple TV has plenty of buzzy shows capturing mainstream attention right now.",
-          "layout": "full",
-          "videoQuery": "Apple TV streaming app interface",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Displaying the Apple TV app menu.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "Critics and viewers often overlook one specific underrated gem on the platform.",
-          "layout": "full",
-          "videoQuery": "Apple TV original series shows",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Scrolling through Apple TV content library.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Despite major hits, many users find themselves consistently reaching for this hidden title.",
-          "layout": "full",
-          "videoQuery": "person watching television streaming",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Close up of someone selecting a show on TV.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_102b8deeae",
+      "headline": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/5YR8touet8A",
+      "usedSourceVideoIds": [
+        "x:2135462838684860821",
+        "dm:xc7g7gy"
+      ],
+      "finishedAt": "2026-12-23T04:21:02.809Z"
+    },
+    {
+      "id": "wn_1c0950919c",
+      "headline": "Don't mess with the GOAT 😂",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-23T04:15:44.516Z"
+    },
+    {
+      "id": "wn_a11e3b7afd",
+      "headline": "Billboard Chart History In 2026: Mariah, J.Lo, Ciara, Gunna & More | Billboard",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-23T04:14:06.533Z"
+    },
+    {
+      "id": "wn_065cffb706",
+      "headline": "Who is Uli Latukefu? The Young Rock actor playing Ganondorf in the Legend of Zelda movie",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-23T04:10:21.360Z"
+    },
     {
       "id": "wn_7754eba4e8",
       "headline": "Dana White was at the Tyson-Holyfield Bite Fight",
