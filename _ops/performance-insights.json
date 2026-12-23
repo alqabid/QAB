@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T15:24:03.510Z",
-  "totalVideos": 198,
-  "totalViews": 42025,
-  "avgViews": 212,
+  "updatedAt": "2026-12-23T20:59:42.102Z",
+  "totalVideos": 201,
+  "totalViews": 42061,
+  "avgViews": 209,
   "topFormats": [
     {
       "name": "ranking",
@@ -15,32 +15,32 @@
     {
       "name": "cartoon",
       "count": 4,
-      "totalViews": 1453,
-      "avgViews": 363,
+      "totalViews": 1454,
+      "avgViews": 364,
       "avgLikes": 3,
       "likeRatePct": 0.69
     },
     {
       "name": "clip",
-      "count": 79,
-      "totalViews": 24454,
-      "avgViews": 310,
+      "count": 81,
+      "totalViews": 24475,
+      "avgViews": 302,
       "avgLikes": 4,
       "likeRatePct": 1.18
     },
     {
       "name": "comparison",
       "count": 8,
-      "totalViews": 1573,
+      "totalViews": 1574,
       "avgViews": 197,
       "avgLikes": 3,
-      "likeRatePct": 1.34
+      "likeRatePct": 1.33
     },
     {
       "name": "news",
-      "count": 104,
-      "totalViews": 12200,
-      "avgViews": 117,
+      "count": 105,
+      "totalViews": 12213,
+      "avgViews": 116,
       "avgLikes": 2,
       "likeRatePct": 1.34
     }
@@ -49,8 +49,8 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9471,
-      "avgViews": 4736,
+      "totalViews": 9477,
+      "avgViews": 4739,
       "avgLikes": 55,
       "likeRatePct": 1.15
     },
@@ -65,8 +65,8 @@
     {
       "name": "Kai Cenat vs Tylil",
       "count": 1,
-      "totalViews": 1323,
-      "avgViews": 1323,
+      "totalViews": 1324,
+      "avgViews": 1324,
       "avgLikes": 12,
       "likeRatePct": 0.91
     },
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8428,
+      "views": 8434,
       "likes": 101,
       "comments": 1,
       "likeRatePct": 1.2,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4736 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8428 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4739 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8434 views)."
 }

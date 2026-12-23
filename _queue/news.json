@@ -1,6 +1,670 @@
 {
-  "updatedAt": "2026-12-23T20:18:35.027Z",
+  "updatedAt": "2026-12-23T21:15:07.031Z",
   "stories": [
+    {
+      "id": "wn_00485e0094",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Operation Christmas Drop Delivers Record Amount of Humanitarian Aid to Pacific Islands in 75th Year",
+      "hookHeadline": "RECORD AID DROP",
+      "viralTitle": "U.S. Military Sets New Aid Record in Pacific #shorts",
+      "summary": "Operation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands during its 75th year.",
+      "sourceName": "Air & Space Forces Magazine",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUHlqVTlyVEhjQnBwU0xjSmxqUXFFSjRFbk54dzZiU1hocFJTN1g1U1JSVnFEU3U2aTg0X1lOVkVudjFLWlpTWWEzSVBJTElfSHRrZnhfSnBKVEhnWV9sQXExVzBmOGptVUJMSGd5T0VaWnZMSTY5SEdiaHpOY251UklXeVhaeUpaVTY0eE1rUjc4UHVoZjdiNGdqdWpqN1hsRGZUaEFOZDdIVXc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 21:01:22 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-23T21:13:06.294Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Operation Christmas Drop",
+          "canonicalTitle": "Operation Christmas Drop",
+          "role": "Annual humanitarian airlift",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Humanitarian Aid",
+          "canonicalTitle": "Humanitarian aid",
+          "role": "Material or logistical assistance for people i",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/US_Navy_100125-N-6266K-238_A_Red_Cross_worker_picks_up_a_humanitarian_box_to_give_to_an_earthquake_survivor_in_Port-au-Prince.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#OperationChristmasDrop",
+        "#PacificAid",
+        "#MilitaryHumanitarian",
+        "#WorldNews",
+        "#USMilitary",
+        "#HumanitarianAid",
+        "#AirDrop",
+        "#PacificIslands",
+        "#BreakingNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Operation Christmas Drop",
+        "Humanitarian Aid",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "OperationChristmasDrop",
+        "HumanitarianAid",
+        "OperationChristmas",
+        "DropDelivers",
+        "PacificAid",
+        "MilitaryHumanitarian"
+      ],
+      "youtubeDescription": "Operation Christmas Drop Delivers Record Amount of Humanitarian Aid to Pacific Islands in 75th Year\nOperation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands during its 75th year.\nReported via Air & Space Forces Magazine.\nFollow @qabid1 for fast daily world news.\n#OperationChristmasDrop #PacificAid #MilitaryHumanitarian #WorldNews #USMilitary #HumanitarianAid #AirDrop #PacificIslands #BreakingNews #QAB #shorts #viral",
+      "videoQueries": [
+        "Operation Christmas Drop Pacific Islands aid drop",
+        "Christmas Drop 75th anniversary record delivery",
+        "U.S. Air Force C-130 humanitarian mission Pacific",
+        "Military cargo plane dropping supplies ocean",
+        "Operation Christmas Drop interview speech news",
+        "Operation Christmas Drop Delivers Record news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Operation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands.",
+          "layout": "full",
+          "videoQuery": "Operation Christmas Drop Pacific Islands aid drop",
+          "speakerName": "Operation Christmas Drop",
+          "speakerRole": "Annual humanitarian airlift",
+          "subjects": [
+            {
+              "name": "Operation Christmas Drop",
+              "role": "Annual humanitarian airlift",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of U.S. military cargo planes flying over turquoise Pacific ocean, dropping colorful bundles of supplies.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This massive delivery marks the operation's seventy-fifth year of continuous service.",
+          "layout": "full",
+          "videoQuery": "Christmas Drop 75th anniversary record delivery",
+          "speakerName": "Humanitarian Aid",
+          "speakerRole": "Material or logistical assistance",
+          "subjects": [
+            {
+              "name": "Operation Christmas Drop",
+              "role": "Annual humanitarian airlift",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Humanitarian Aid",
+              "role": "Material or logistical assistance for people i",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/US_Navy_100125-N-6266K-238_A_Red_Cross_worker_picks_up_a_humanitarian_box_to_give_to_an_earthquake_survivor_in_Port-au-Prince.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of a bundle of supplies with a red ribbon, transitioning to archival footage of previous drops.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The record volume highlights the critical need for logistics in remote regions.",
+          "layout": "full",
+          "videoQuery": "U.S. Air Force C-130 humanitarian mission Pacific",
+          "speakerName": "Operation Christmas Drop",
+          "speakerRole": "Annual humanitarian airlift",
+          "subjects": [
+            {
+              "name": "Operation Christmas Drop",
+              "role": "Annual humanitarian airlift",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Soldiers on the ground organizing heavy crates of food and medical supplies on a small island beach.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c784329c30",
+      "category": "sports",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup",
+      "hookHeadline": "RONALDO HITS 999! AL-NASSR CLINCH SAUDI SUPER CUP",
+      "viralTitle": "Ronaldo Scores! Al-Nassr Win Saudi Super Cup #shorts",
+      "summary": "Cristiano Ronaldo scored for Al-Nassr to secure a Saudi Super Cup victory, bringing him closer to his 1,000-goal career milestone.",
+      "sourceName": "Alton Telegraph",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSTY1Um51SmY4bk5Udl91QlZYRlZURVpic0lvVzhveTVoaGZTYXdsVXpBZzBVbWFCNmUtS0gzNlNCN3BCdXF4Z3pvY0J0NlJpWWdFUzA0NTBtWGhOY1pBbXI3ZnFXdmswUTFtcXNITlRab0FjUUpCMTlWa3l1eG93eFNRN3UyZFhxQ2hsZlFPZmJvTTRTeE9BSmZyb2JqRnp6MVE1bTFBNVE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 21:05:53 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Ronaldo",
+      "createdAt": "2026-12-23T21:13:08.140Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Cristiano Ronaldo",
+          "canonicalTitle": "Cristiano Ronaldo",
+          "role": "Portuguese footballer (born 1985)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Saudi Super Cup",
+          "canonicalTitle": "Saudi Super Cup",
+          "role": "Football tournament",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CristianoRonaldo",
+        "#AlNassr",
+        "#SaudiSuperCup",
+        "#1000Goals",
+        "#FootballNews",
+        "#CR7",
+        "#SaudiProLeague",
+        "#SportsViral",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Cristiano Ronaldo",
+        "Saudi Super Cup",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "CristianoRonaldo",
+        "SaudiSuperCup",
+        "Nassr",
+        "SaudiSuper",
+        "AlNassr",
+        "1000Goals"
+      ],
+      "youtubeDescription": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup\nCristiano Ronaldo scored for Al-Nassr to secure a Saudi Super Cup victory, bringing him closer to his 1,000-goal career milestone.\nReported via Alton Telegraph.\nFollow @qabid1 for fast daily world news.\n#CristianoRonaldo #AlNassr #SaudiSuperCup #1000Goals #FootballNews #CR7 #SaudiProLeague #SportsViral #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Cristiano Ronaldo Al-Nassr Saudi Super Cup goal",
+        "Cristiano Ronaldo 1000 goals milestone reaction",
+        "Al-Nassr Saudi Super Cup trophy lift",
+        "Al-Nassr Saudi Super Cup final match highlights",
+        "Cristiano Ronaldo celebration Saudi Super Cup",
+        "Al-Nassr team reaction Saudi Super Cup win"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Cristiano Ronaldo scored to help Al-Nassr win the Saudi Super Cup.",
+          "layout": "full",
+          "videoQuery": "Cristiano Ronaldo Al-Nassr Saudi Super Cup goal",
+          "speakerName": "Cristiano Ronaldo",
+          "speakerRole": "Portuguese footballer",
+          "subjects": [
+            {
+              "name": "Cristiano Ronaldo",
+              "role": "Portuguese footballer (born 1985)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Saudi Super Cup",
+              "role": "Football tournament",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of Cristiano Ronaldo scoring a goal for Al-Nassr in the Saudi Super Cup final.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This goal moves the Portuguese star closer to his 1,000th career goal.",
+          "layout": "full",
+          "videoQuery": "Cristiano Ronaldo 1000 goals milestone reaction",
+          "speakerName": "Cristiano Ronaldo",
+          "speakerRole": "Portuguese footballer",
+          "subjects": [
+            {
+              "name": "Cristiano Ronaldo",
+              "role": "Portuguese footballer (born 1985)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up of Ronaldo celebrating, with a graphic overlay showing his career goal count approaching 1,000.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Al-Nassr secured the trophy in the high-stakes Saudi Super Cup tournament.",
+          "layout": "full",
+          "videoQuery": "Al-Nassr Saudi Super Cup trophy lift",
+          "speakerName": "Al-Nassr",
+          "speakerRole": "Football club",
+          "subjects": [
+            {
+              "name": "Saudi Super Cup",
+              "role": "Football tournament",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Al-Nassr players lifting the Saudi Super Cup trophy amidst confetti and celebrations.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4779ecd354",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Avengers: Doomsday Directors Reveal Why Andrew Garfield’s Spider-Man Wasn’t in MCU Movie",
+      "hookHeadline": "ANDREW GARFIELD MISSING FROM AVENGERS: DOOMSDAY",
+      "viralTitle": "Why Andrew Garfield Was Left Out of Avengers Doomsday #shorts",
+      "summary": "Directors reveal the specific reason Andrew Garfield did not appear in the new Avengers movie.",
+      "sourceName": "SuperHeroHype",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcnBRMndGNlBPVU9iSnBsLVFuUlZVczB3emg4YkhsWGthd0tYMmR0VGY5YmJpRjM4MUNZS2lkTzFMRFlremZSZWE2eTA2d0VzWURYMXR5RlBGQnh4V1BuaTdLbjJoZkNsYjd6Mlh6SXEtcks4V0FzWFZNWXlwNjJtSTF1cHE1cEVuY3pLWlg1WHFwOGl1Ml9NQ1VOUVXSAaIBQVVfeXFMUG5WMmZYeW4yQlBTcnF6ZWI3VnB1b3BON2drWXFydzhnNnBFcHM4WE1kbkF1ci1kX0k3ZlFhZzMxclB6MVZlTGhTT3N5NW9sMEFFUHpQbGpTTkYwVTNTTVFmcjFQNmJWbkh2eVB5R1JZTDVxZE5MRFVnOVhtU2VXX29CNHRXVmNmaUEtczdXX012d2UtNjlib3E2M093OExKOWNR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 20:34:37 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Joe Russo",
+      "createdAt": "2026-12-23T21:13:13.882Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Andrew Garfield",
+          "canonicalTitle": "Andrew Garfield",
+          "role": "English and American actor (born 1983)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Marvel",
+        "#AvengersDoomsday",
+        "#SpiderMan",
+        "#AndrewGarfield",
+        "#MCU",
+        "#SuperHeroHype",
+        "#Doomsday",
+        "#EntertainmentNews",
+        "#Shorts",
+        "#MovieNews",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Andrew Garfield",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "AndrewGarfield",
+        "Avengers",
+        "DoomsdayDirectors",
+        "Reveal",
+        "Marvel",
+        "AvengersDoomsday",
+        "SpiderMan",
+        "MCU"
+      ],
+      "youtubeDescription": "Avengers: Doomsday Directors Reveal Why Andrew Garfield’s Spider-Man Wasn’t in MCU Movie\nDirectors reveal the specific reason Andrew Garfield did not appear in the new Avengers movie.\nReported via SuperHeroHype.\nFollow @qabid1 for fast daily world news.\n#Marvel #AvengersDoomsday #SpiderMan #AndrewGarfield #MCU #SuperHeroHype #Doomsday #EntertainmentNews #Shorts #MovieNews #shorts #viral",
+      "videoQueries": [
+        "Andrew Garfield Spider-Man interview Doomsday reveal",
+        "Doomsday directors Spider-Man casting decision",
+        "Andrew Garfield MCU future status",
+        "Andrew Garfield Avengers absence reason",
+        "Doomsday directors Spider-Man casting",
+        "Andrew Garfield MCU future"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Andrew Garfield excluded from Avengers Doomsday cast",
+          "layout": "full",
+          "videoQuery": "Andrew Garfield Spider-Man interview Doomsday reveal",
+          "speakerName": "Andrew Garfield",
+          "speakerRole": "Actor",
+          "subjects": [
+            {
+              "name": "Andrew Garfield",
+              "role": "English and American actor (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Avengers: Doomsday Directors Reveal Why Andrew Garfield’s Spider-Man Wasn’t in MCU Movie",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Directors explain why he was not chosen",
+          "layout": "full",
+          "videoQuery": "Doomsday directors Spider-Man casting decision",
+          "speakerName": "Directors",
+          "speakerRole": "Film Directors",
+          "subjects": [
+            {
+              "name": "Andrew Garfield",
+              "role": "English and American actor (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Avengers: Doomsday Directors Reveal Why Andrew Garfield’s Spider-Man Wasn’t in MCU Movie",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Andrew Garfield not part of current Marvel plans",
+          "layout": "full",
+          "videoQuery": "Andrew Garfield MCU future status",
+          "speakerName": "Andrew Garfield",
+          "speakerRole": "Actor",
+          "subjects": [
+            {
+              "name": "Andrew Garfield",
+              "role": "English and American actor (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Avengers: Doomsday Directors Reveal Why Andrew Garfield’s Spider-Man Wasn’t in MCU Movie",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_be1c167fa6",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
+      "hookHeadline": "VIBRANT GUJARAT SUMMIT 2027 TO FOCUS ON FTAS, DEFENCE, P",
+      "viralTitle": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles #shorts",
+      "summary": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
+      "sourceName": "ET Manufacturing",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNRkMwcndjUEtPaWpYR1RLcE1oYmQ3c2ZuVVBWVVU5M205VDlaZk1LRFlrWHZGOGJjeEhBclBraGp2ZXExbHVSMWpyQzRZdk44ckNOWmM2SDN2RExldnhBelNVN0VQWmZueDhDMko1bHpLU3JFYm44NjdwcFFWWUR1SzhZWTNMSTh1bENvN2lMNWhuckhkLWFycHNqWWNUT2I5ZzU3S3pfNEJ4RXFDRWFpUjJsUEtoblZjendQeGRneEI1aVlHeXdZckR6S0lTdzBGZ1VTUzAtaXFsMjDSAeABQVVfeXFMUE82RXBFNkZRa2g0SzZNM1l2aUJFZTg1cExyemNwb1lqV0ZZY25ycGZ0MTF0ajhNZWxldklSaDFyRWZnVklaTjdyanRMUnpTb2lFZDd0U284MVhfYTZEUXhSZDdiT1owdlBrTVJaTXE5TUtqb0phOXU0c18tZGxoZXA1MFktSWtuX3lmVlJsdlNFeEJDZFhBQTlUektsd1dneU9BUUJZQnNzTnV1aWNfZGNtNHIxa2Y2WlJUOVEyVkw2UWlZRVRWN3VtSFd4cjZYWndzNDVrWGcxNXFqODlmS00?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 18:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T21:13:14.514Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Vibrant Gujarat Summit",
+          "canonicalTitle": "Vibrant Gujarat Global Summit",
+          "role": "Biennial investors' summit in Gujarat, India",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#VibrantGujaratSummit",
+        "#VibrantGujarat",
+        "#Summit",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Vibrant Gujarat Summit",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "VibrantGujaratSummit",
+        "VibrantGujarat",
+        "Summit",
+        "fyp"
+      ],
+      "youtubeDescription": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles\n\nReported via ET Manufacturing.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #VibrantGujaratSummit #VibrantGujarat #Summit #fyp",
+      "videoQueries": [
+        "Vibrant Gujarat Summit interview speech news",
+        "Vibrant Gujarat Summit 2027 focus news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles.",
+          "layout": "full",
+          "speakerName": "Vibrant Gujarat Summit",
+          "speakerRole": "Biennial investors' summit in Gujarat, India",
+          "subjects": [
+            {
+              "name": "Vibrant Gujarat Summit",
+              "role": "Biennial investors' summit in Gujarat, India",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Vibrant Gujarat Summit news footage",
+          "visualPrompt": "News broadcast footage for Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c25439f6d5",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
+      "hookHeadline": "BLESSING ADEOYE JR.'S 2026 NON-GOTY AWARDS",
+      "viralTitle": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards #shorts",
+      "summary": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
+      "sourceName": "Giant Bomb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1SYUVxcG5SY0dYQW9YbFhYMEMyODRPaXhlQmkxaG0zeS1nR2VTbWprZGh6R084amdCTG9rWTJjYUpqRjFnUENpaEg4S2dud2JWRWd0dXI4X2k3ZzRibkJiN01rUmtyc2J2dXh1NC0zV2ktT2Znc1M4ZkdrTQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 19:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T21:13:15.134Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#BlessingAdeoye",
+        "#Awards",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "BlessingAdeoye",
+        "Awards",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards\n\nReported via Giant Bomb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #BlessingAdeoye #Awards #fyp #news",
+      "videoQueries": [
+        "Blessing Adeoye 2026 Non-GOTY Awards news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Giant Bomb",
+          "subjects": [],
+          "videoQuery": "blessing adeoye 2026 non-goty news footage",
+          "visualPrompt": "News broadcast footage for Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_2633aa29d4",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Not them struggling to pronounce King Bach's name",
+      "hookHeadline": "NOT THEM STRUGGLING TO PRONOUNCE KING BACH'S NAME",
+      "viralTitle": "Not them struggling to pronounce King Bach's name #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=VyGAhGTNtjw",
+      "videoRefUrl": "https://www.youtube.com/watch?v=VyGAhGTNtjw",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-23T21:00:08+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T21:13:15.410Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/VyGAhGTNtjw/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#KingBach",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KingBach",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Not them struggling to pronounce King Bach's name\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #KingBach #fyp #news",
+      "videoQueries": [
+        "Not them struggling pronounce King news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Not them struggling to pronounce King Bach's name.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "them struggling pronounce king news footage",
+          "visualPrompt": "News broadcast footage for Not them struggling to pronounce King Bach's name",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "them struggling pronounce king news",
+          "visualPrompt": "Direct news footage showing key figures in Not them struggling to pronounce King Bach's name",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_6bb8b4b18f",
       "category": "world",
@@ -130,138 +794,6 @@
         }
       ],
       "llmProvider": "groq:openai/gpt-oss-20b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_dcb8c83d32",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Legendary actor and director Clint Eastwood has died at 96",
-      "hookHeadline": "CLINT EASTWOOD DEAD AT 96",
-      "viralTitle": "Clint Eastwood Has Died At 96 #shorts",
-      "summary": "Legendary American actor and director Clint Eastwood has died at the age of 96.",
-      "sourceName": "Scripps News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUUEzMldibmFzNGh2TEhUTmlCVjZsQk5hN1Q2bEpYcW5lbGhQRkE3eldxRzFGUVpsOTM4Q3h0YUIxdjJCaDBpZVFDZHNjY0t2d2dPQkdTOVprWkFLTklxUVB5VGF4RUl3VnZZTlc0QzhOb0tmdHhHN2ZSMWNQNnhWSW1PbG1kdF8wTjQzU0x4TzN6V2VGZGdRTDRrRXBSZw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 15:43:57 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Clint Eastwood",
-      "createdAt": "2026-12-23T15:56:46.079Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Clint Eastwood",
-          "canonicalTitle": "Clint Eastwood",
-          "role": "American actor and filmmaker (1930–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#ClintEastwood",
-        "#RIPClintEastwood",
-        "#Hollywood",
-        "#MovieLegend",
-        "#BreakingNews",
-        "#FilmHistory",
-        "#Westerns",
-        "#Director",
-        "#Actor",
-        "#Cinema",
-        "#QAB",
-        "#shorts"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Clint Eastwood",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "ClintEastwood",
-        "Legendary",
-        "fyp",
-        "news",
-        "RIPClintEastwood",
-        "Hollywood",
-        "MovieLegend",
-        "BreakingNews"
-      ],
-      "youtubeDescription": "Legendary actor and director Clint Eastwood has died at 96\nLegendary American actor and director Clint Eastwood has died at the age of 96.\nReported via Scripps News.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #RIPClintEastwood #Hollywood #MovieLegend #BreakingNews #FilmHistory #Westerns #Director #Actor #Cinema #QAB #shorts",
-      "videoQueries": [
-        "Clint Eastwood death announcement headline",
-        "Clint Eastwood directing on set behind the scenes",
-        "Clint Eastwood action scene montage",
-        "Clint Eastwood funeral reaction clips",
-        "Clint Eastwood Unforgiven director interview",
-        "Clint Eastwood The Good The Bad And The Ugly"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Clint Eastwood is dead at 96.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood death announcement headline",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor and Director",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Black screen with white bold text 'CLINT EASTWOOD' fading in, followed by a still photo of his face with a somber tone.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The Hollywood icon and filmmaker has passed away.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood directing on set behind the scenes",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor and Director",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left side shows him holding a megaphone on a movie set, right side shows him in a classic western costume.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "He defined generations of American cinema and action.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood action scene montage",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor and Director",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of his most iconic action moments and dramatic close-ups, ending with a fade to black.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -1375,6 +1907,20 @@
     }
   ],
   "history": [
+    {
+      "id": "wn_dcb8c83d32",
+      "headline": "Legendary actor and director Clint Eastwood has died at 96",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/cpECdgXe9N0",
+      "usedSourceVideoIds": [
+        "dm:xc7nuj6",
+        "dm:xc7o9ha",
+        "dm:xc7oon2"
+      ],
+      "finishedAt": "2026-12-23T21:12:59.948Z"
+    },
     {
       "id": "wn_8d4d80e4a7",
       "headline": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96",
