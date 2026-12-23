@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_my0ad9jj_61a9",
+    "createdAt": "2026-12-23T15:27:04.591Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bf7be2a5-86ea-4569-9407-9e0e3b80ca44/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/RelatedAmericanHyenaStinkyCheese-Cefe_u_q5ndvt5lT",
+      "videoId": "2916135200",
+      "vodOffset": 1072,
+      "createdAt": "2026-12-22T16:44:02Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::street-fight",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "street fight",
+      "viewCount": 33,
+      "durationSec": 42.2,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bf7be2a5-86ea-4569-9407-9e0e3b80ca44/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Gets Confronted in New York Hood 😳 #shorts",
+      "hookHeadline": "SPEED GETS CONFRONTED IN NEW YORK",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "STREET CONFRONTATION",
+      "thumbPill": "NEW YORK HOOD",
+      "thumbScenePrompt": "Dark cinematic studio atmosphere highlighting Speed in a black streetwear hoodie with a shocked stance under dramatic neon red edge lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "BIGGIE SMALLS",
+        "bottomLine": "IN MY HOOD",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "High-contrast dark documentary aesthetic showing Speed recoiling in disbelief, lit by harsh red spotlights against a gritty urban alleyway silhouette."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 4.5,
+          "endSec": 22.5,
+          "reason": "heated street confrontation and biggie smalls claim"
+        },
+        {
+          "startSec": 25,
+          "endSec": 41.5,
+          "reason": "funny i run new york threat and reaction"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Speed got confronted by a stranger on a live-stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "42s · Full Moment",
+          "totalSec": 42,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "STREET CONFRONTATION"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "STREET CONFRONTATION"
+        }
+      ],
+      "hookReason": "The immediate threat and unexpected Biggie Smalls claim create intense mystery, driving viewers to see how Speed reacts.",
+      "youtubeDescription": "IShowSpeed encounters a strange confrontation while walking through New York. Credit to @ISHOWSPEED on TWITCH.\n\n#IShowSpeed #Speed #streetfight #shorts #IRL"
+    }
+  },
+  {
     "id": "prop_mxzm2xrd_9007",
     "createdAt": "2026-12-23T04:07:11.977Z",
     "status": "PENDING",
@@ -3913,144 +4036,5 @@
     },
     "publishedAt": "2026-12-14T10:11:59.766Z",
     "youtubeUrl": "https://www.youtube.com/shorts/r-Af17NEdAM"
-  },
-  {
-    "id": "prop_mxmfyvvm_0251",
-    "createdAt": "2026-12-13T22:55:04.930Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "MYM: Million Youth Media",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "MYM: Million Youth Media"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "youtube:-5VYaTepAQA:slice0_100",
-      "sourceType": "url",
-      "sourceUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-      "watchUrl": "https://www.youtube.com/watch?v=-5VYaTepAQA",
-      "videoId": "-5VYaTepAQA",
-      "vodOffset": 100,
-      "sectionStartSec": 100,
-      "sectionEndSec": 152,
-      "totalDurationSec": 1799,
-      "titleKey": "mym-million-youth-media::orphan-2026-crime-drama-award-winning-film-mym-0",
-      "streamerName": "MYM: Million Youth Media",
-      "streamerHandle": "@MYMMILLIONYOUTHMEDIA",
-      "platform": "YOUTUBE",
-      "title": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
-      "sourceVideoTitle": "The Orphan (2026) Crime Drama Award-winning Short Film | MYM",
-      "sourceChannelName": "MYM: Million Youth Media",
-      "sourceChannelUrl": "https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg",
-      "partNumber": 1,
-      "requestedParts": 2,
-      "totalParts": 2,
-      "isMovieOrLongForm": true,
-      "viewCount": 2156260,
-      "durationSec": 52,
-      "thumbnailUrl": "https://i.ytimg.com/vi_webp/-5VYaTepAQA/maxresdefault.webp",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "User-submitted YouTube URL",
-      "templateHint": "split",
-      "isCustomYouTubeUrl": true,
-      "sliceReason": "most-replayed peak (71%)",
-      "sceneSummary": "",
-      "subtitleLang": "",
-      "sliceSubtitleCues": [],
-      "heatmapScore": 0.7096691390740434,
-      "heatmapPeakSec": 108,
-      "videoDescription": "Winner of the Royal Television Society East Award for Best Scripted Single.\n\nMakai Fray won Best Performance in a Leading Role at the BIFA Qualifying Mansfield Town Film Festival\n\nWhen a vulnerable teenager searching for belonging is groomed by a dangerous street figure, he’s pulled into the violent world of County Lines, forcing him to confront a past that refuses to stay buried.\n\nA gripping, raw"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "He refused to give up his dad's watch... 💔 (Part 1/2) #shorts",
-      "hookHeadline": "HE REFUSED TO SURRENDER IT",
-      "thumbKicker": "CRIME DRAMA",
-      "thumbHeadline": "OVER A WATCH",
-      "thumbPill": "PART ONE",
-      "thumbScenePrompt": "Dark cinematic urban alleyway at night with deep dramatic shadows, a vintage watch lying shattered on wet pavement, and moody blue rim lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "MYM MILLION YOUTH MEDIA",
-        "mainTitle": "FATAL CHOICE",
-        "bottomLine": "OVER A WATCH",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "A distressed young man gripping an old vintage wristwatch tightly in a gritty dimly lit London alleyway under cold rain and moody streetlamp glow."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 2,
-          "endSec": 21,
-          "reason": "tense watch mugging escalates"
-        },
-        {
-          "startSec": 29.3,
-          "endSec": 49.5,
-          "reason": "heartbreaking revelation that father died"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "A robbery over a watch turns completely fatal.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 99,
-      "heatmapPeakSec": 108,
-      "sliceReason": "most-replayed peak (71%)",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "OVER A WATCH"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "OVER A WATCH"
-        }
-      ],
-      "hookReason": "The rapid escalation from a street robbery to a tragic loss of life delivers immediate emotional tension that keeps viewers watching to the ",
-      "youtubeDescription": "🎬 Watch the Full Movie on MYM: Million Youth Media: https://www.youtube.com/watch?v=-5VYaTepAQA\n📌 Part 1 of 2 · \"The Orphan (2026) Crime Drama Award-winning Short Film | MYM\"\n📺 Creator Channel: MYM: Million Youth Media (https://www.youtube.com/channel/UCxDlMk050xZJLRIIH3Ms4Fg)\n\nA heartbreaking robbery turns fatal over a family heirloom. Watch the full crime drama short film 'The Orphan' on @MYMMILLIONYOUTHMEDIA on YouTube.\n\n#TheOrphan #MillionYouthMedia #CrimeDrama #ShortFilm #Shorts"
-    },
-    "publishedAt": "2026-12-13T23:40:52.258Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/T7l8_WPwrmI"
   }
 ]

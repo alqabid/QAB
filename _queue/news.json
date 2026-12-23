@@ -1,6 +1,508 @@
 {
-  "updatedAt": "2026-12-23T04:21:28.666Z",
+  "updatedAt": "2026-12-23T16:02:18.757Z",
   "stories": [
+    {
+      "id": "wn_6bb8b4b18f",
+      "category": "world",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Clint Eastwood, colossus of American cinema over eight decades, dies aged 96",
+      "hookHeadline": "CLINT EASTWOOD, 96, DIES",
+      "viralTitle": "Clint Eastwood, 96, dies: The legend's final curtain #shorts",
+      "summary": "Clint Eastwood, the 96-year-old American film icon, has died, ending an eight-decade career.",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZnpIWU1GcmVwczhlN3J5enRrMUpuenhPN1ZOWHpFTmExbElZM045Vjh5c1RFbGV0Q3dTUDYzMVh5QXd3cnAwcFlsT0ZaRlZ0bmJUT3dMLUQyZWhOcWcybFlFTy1xeC02VkxtemVkd0RKU2syNHdOQks4TktaZWFJMmpSU0RLUklCQWhTa2FhSFdIdmE0eVhv?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 15:36:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Clint Eastwood",
+      "createdAt": "2026-12-23T15:56:43.313Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "role": "American actor and filmmaker (1930–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#ClintEastwood",
+        "#HollywoodLegend",
+        "#Cinema",
+        "#Actor",
+        "#Filmmaker",
+        "#Hollywood",
+        "#AmericanCinema",
+        "#Icon",
+        "#Legacy",
+        "#Obituary",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Clint Eastwood",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ClintEastwood",
+        "American",
+        "fyp",
+        "news",
+        "HollywoodLegend",
+        "Cinema",
+        "Actor"
+      ],
+      "youtubeDescription": "Clint Eastwood, colossus of American cinema over eight decades, dies aged 96\nClint Eastwood, the 96-year-old American film icon, has died, ending an eight-decade career.\nReported via The Guardian.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #HollywoodLegend #Cinema #Actor #Filmmaker #Hollywood #AmericanCinema #Icon #Legacy #Obituary #shorts #viral",
+      "videoQueries": [
+        "Clint Eastwood dies aged 96",
+        "Clint Eastwood career highlights",
+        "Clint Eastwood legacy ends",
+        "Clint Eastwood death",
+        "Clint Eastwood film career",
+        "Clint Eastwood obituary"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Clint Eastwood, 96-year-old American film legend, passes away after a career spanning eight decades.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood dies aged 96",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor/Filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Portrait of Clint Eastwood",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Eastwood's career included iconic roles and acclaimed directing across Hollywood's golden era.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood career highlights",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor/Filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Montage of Clint Eastwood films",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "His death marks the end of an era for American cinema.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood legacy ends",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor/Filmmaker",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Hollywood skyline at dusk",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:openai/gpt-oss-20b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_dcb8c83d32",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Legendary actor and director Clint Eastwood has died at 96",
+      "hookHeadline": "CLINT EASTWOOD DEAD AT 96",
+      "viralTitle": "Clint Eastwood Has Died At 96 #shorts",
+      "summary": "Legendary American actor and director Clint Eastwood has died at the age of 96.",
+      "sourceName": "Scripps News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUUEzMldibmFzNGh2TEhUTmlCVjZsQk5hN1Q2bEpYcW5lbGhQRkE3eldxRzFGUVpsOTM4Q3h0YUIxdjJCaDBpZVFDZHNjY0t2d2dPQkdTOVprWkFLTklxUVB5VGF4RUl3VnZZTlc0QzhOb0tmdHhHN2ZSMWNQNnhWSW1PbG1kdF8wTjQzU0x4TzN6V2VGZGdRTDRrRXBSZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 15:43:57 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Clint Eastwood",
+      "createdAt": "2026-12-23T15:56:46.079Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "role": "American actor and filmmaker (1930–2026)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#ClintEastwood",
+        "#RIPClintEastwood",
+        "#Hollywood",
+        "#MovieLegend",
+        "#BreakingNews",
+        "#FilmHistory",
+        "#Westerns",
+        "#Director",
+        "#Actor",
+        "#Cinema",
+        "#QAB",
+        "#shorts"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Clint Eastwood",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "ClintEastwood",
+        "Legendary",
+        "fyp",
+        "news",
+        "RIPClintEastwood",
+        "Hollywood",
+        "MovieLegend",
+        "BreakingNews"
+      ],
+      "youtubeDescription": "Legendary actor and director Clint Eastwood has died at 96\nLegendary American actor and director Clint Eastwood has died at the age of 96.\nReported via Scripps News.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #RIPClintEastwood #Hollywood #MovieLegend #BreakingNews #FilmHistory #Westerns #Director #Actor #Cinema #QAB #shorts",
+      "videoQueries": [
+        "Clint Eastwood death announcement headline",
+        "Clint Eastwood directing on set behind the scenes",
+        "Clint Eastwood action scene montage",
+        "Clint Eastwood funeral reaction clips",
+        "Clint Eastwood Unforgiven director interview",
+        "Clint Eastwood The Good The Bad And The Ugly"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Clint Eastwood is dead at 96.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood death announcement headline",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor and Director",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Black screen with white bold text 'CLINT EASTWOOD' fading in, followed by a still photo of his face with a somber tone.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The Hollywood icon and filmmaker has passed away.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood directing on set behind the scenes",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor and Director",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left side shows him holding a megaphone on a movie set, right side shows him in a classic western costume.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "He defined generations of American cinema and action.",
+          "layout": "full",
+          "videoQuery": "Clint Eastwood action scene montage",
+          "speakerName": "Clint Eastwood",
+          "speakerRole": "Actor and Director",
+          "subjects": [
+            {
+              "name": "Clint Eastwood",
+              "role": "American actor and filmmaker (1930–2026)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of his most iconic action moments and dramatic close-ups, ending with a fade to black.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3a33a97da1",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Medals stolen from ex armed forces minister's home",
+      "hookHeadline": "MEDALS STOLEN FROM AL CARNS' HOME",
+      "viralTitle": "Medals Stolen From Ex-Minister Al Carns' Home #shorts",
+      "summary": "Ex-armed forces minister Al Carns has reported that his military medals, including his Distinguished Service Order and Military Cross, were stolen from his home.",
+      "sourceName": "BBC Politics",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Wed, 23 Dec 2026 15:49:16 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T15:56:51.808Z",
+      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05e8/live/06c4d430-fee3-11f1-9964-5fae67907ab3.png",
+      "subjects": [
+        {
+          "name": "Distinguished Service Order",
+          "canonicalTitle": "Distinguished Service Order",
+          "role": "UK military decoration",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Military Cross",
+          "canonicalTitle": "Military Cross",
+          "role": "British military decoration",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Military_Cross_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#AlCarns",
+        "#UKNews",
+        "#Politics",
+        "#BBCOfficial",
+        "#NewsShorts",
+        "#Military",
+        "#Crime",
+        "#UKPolitics",
+        "#BreakingNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Distinguished Service Order",
+        "Military Cross",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "DistinguishedServiceOrder",
+        "MilitaryCross",
+        "Medals",
+        "fyp",
+        "AlCarns",
+        "UKNews",
+        "Politics"
+      ],
+      "youtubeDescription": "Medals stolen from ex armed forces minister's home\nEx-armed forces minister Al Carns has reported that his military medals, including his Distinguished Service Order and Military Cross, were stolen from his home.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#AlCarns #UKNews #Politics #BBCOfficial #NewsShorts #Military #Crime #UKPolitics #BreakingNews #QAB #shorts #viral",
+      "videoQueries": [
+        "Al Carns home burglary news",
+        "Distinguished Service Order Military Cross medals",
+        "Al Carns interview military medals stolen",
+        "Distinguished Service Order interview speech news",
+        "Medals stolen from armed forces news clip",
+        "Military Cross news interview"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Ex-armed forces minister Al Carns has confirmed his high-ranking military medals were stolen from his home.",
+          "layout": "full",
+          "videoQuery": "Al Carns home burglary news",
+          "speakerName": "Al Carns",
+          "speakerRole": "Ex-Armed Forces Minister",
+          "subjects": [
+            {
+              "name": "Distinguished Service Order",
+              "role": "UK military decoration",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphic showing text headlines about Al Carns and stolen medals.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The stolen decorations include his prestigious Distinguished Service Order, Military Cross, and OBE.",
+          "layout": "full",
+          "videoQuery": "Distinguished Service Order Military Cross medals",
+          "speakerName": "Al Carns",
+          "speakerRole": "Ex-Armed Forces Minister",
+          "subjects": [
+            {
+              "name": "Distinguished Service Order",
+              "role": "UK military decoration",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Military Cross",
+              "role": "British military decoration",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Military_Cross_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up stock footage of British military medals like the DSO and Military Cross.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3118ae7a48",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Dana White Reveals His Top 5 Boxers",
+      "hookHeadline": "DANA WHITE REVEALS HIS TOP 5 BOXERS",
+      "viralTitle": "Dana White Drops His Ultimate Top 5 Boxers #shorts",
+      "summary": "UFC CEO Dana White has officially revealed his personal top five boxers of all time during a recent feature.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=MR93681htZs",
+      "videoRefUrl": "https://www.youtube.com/watch?v=MR93681htZs",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-23T15:00:20+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-23T15:58:01.697Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/MR93681htZs/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Dana White",
+          "canonicalTitle": "Dana White",
+          "role": "American businessman (born 1969)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#danawhite",
+        "#boxing",
+        "#ufc",
+        "#complex",
+        "#sports",
+        "#boxers",
+        "#combat",
+        "#trending",
+        "#shorts",
+        "#viral",
+        "#hiphopnews",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Dana White",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "DanaWhite",
+        "Reveals",
+        "Boxers",
+        "fyp",
+        "danawhite",
+        "boxing",
+        "ufc"
+      ],
+      "youtubeDescription": "Dana White Reveals His Top 5 Boxers\nUFC CEO Dana White has officially revealed his personal top five boxers of all time during a recent feature.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#danawhite #boxing #ufc #complex #sports #boxers #combat #trending #shorts #viral #hiphopnews #rapnews",
+      "videoQueries": [
+        "Dana White Complex interview boxing",
+        "Dana White Meta Glasses interview",
+        "Dana White top five boxers",
+        "Dana White interview speech news",
+        "Dana White Reveals His Top news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Dana White just dropped his official top five boxers list in a brand new feature.",
+          "layout": "full",
+          "videoQuery": "Dana White Complex interview boxing",
+          "speakerName": "Dana White",
+          "speakerRole": "American businessman",
+          "subjects": [
+            {
+              "name": "Dana White",
+              "role": "American businessman (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Dana White talking during a feature interview",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "The UFC CEO broke down his elite ranking while wearing Meta Glasses for Complex.",
+          "layout": "full",
+          "videoQuery": "Dana White Meta Glasses interview",
+          "speakerName": "Dana White",
+          "speakerRole": "American businessman",
+          "subjects": [
+            {
+              "name": "Dana White",
+              "role": "American businessman (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ilham_Aliyev_received_Dana_White%2C_June_2025_%283x4_cropped_and_rotated_on_White%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of Dana White wearing tech glasses",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_92c307a15c",
       "category": "world",
@@ -135,167 +637,6 @@
             }
           ],
           "visualPrompt": "Zoom in on WSJ headline text: 'Clint Eastwood: The Good, the Never Bad and the Rarely Ugly'.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_8d4d80e4a7",
-      "category": "entertainment",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96",
-      "hookHeadline": "CLINT EASTWOOD DEAD AT 96",
-      "viralTitle": "Hollywood Legend Clint Eastwood Passes Away at 96 #shorts",
-      "summary": "American actor and filmmaker Clint Eastwood has died at the age of 96.",
-      "sourceName": "USA Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUGxuMl9jeGZzaTJ0dExoRzVYX0pFbHlRTTBNM3VURnBPQy1qNXpudVd0ci1CN2JkblpFSFhIUDhQZWhCLUtHYy1pS1ZCaUpJNi1YVE52dFFsUDJ2NGN0T3FsYWotQTB4dkJ6VURLTjlEb1hpYm5rV3ozSWdwVkZlWHRUNXlmcG5kcW9FUENZMzRjSlhORjIxczA4emVlMWVodE11TUFZN0dEM0pEeTY5RXF5VGo5Yk1FZHAtMzFBbw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 04:15:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Clint Eastwood",
-      "createdAt": "2026-12-23T04:21:12.632Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Steven Spielberg",
-          "canonicalTitle": "Steven Spielberg",
-          "role": "American filmmaker (born 1946)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Clint Eastwood",
-          "canonicalTitle": "Clint Eastwood",
-          "role": "American actor and filmmaker (1930–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#ClintEastwood",
-        "#RIPClintEastwood",
-        "#Hollywood",
-        "#MovieNews",
-        "#Entertainment",
-        "#FilmLegend",
-        "#BreakingNews",
-        "#USA Today",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Steven Spielberg",
-        "Clint Eastwood",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "StevenSpielberg",
-        "ClintEastwood",
-        "Schwarzenegger",
-        "fyp",
-        "RIPClintEastwood",
-        "Hollywood",
-        "MovieNews"
-      ],
-      "youtubeDescription": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96\nAmerican actor and filmmaker Clint Eastwood has died at the age of 96.\nReported via USA Today.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #RIPClintEastwood #Hollywood #MovieNews #Entertainment #FilmLegend #BreakingNews #USA Today #shorts #viral #trending #celebritynews",
-      "videoQueries": [
-        "Clint Eastwood death confirmation",
-        "Steven Spielberg reaction Clint Eastwood",
-        "Arnold Schwarzenegger Clint Eastwood tribute",
-        "Clint Eastwood filmography highlights",
-        "Clint Eastwood death reaction",
-        "Steven Spielberg Clint Eastwood tribute"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Hollywood icon Clint Eastwood has died at the age of 96.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood death confirmation",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "American actor and filmmaker",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Archival footage of Clint Eastwood in classic Western roles, high contrast, dramatic lighting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Director Steven Spielberg mourns the loss of his legendary peer.",
-          "layout": "full",
-          "videoQuery": "Steven Spielberg reaction Clint Eastwood",
-          "speakerName": "Steven Spielberg",
-          "speakerRole": "American filmmaker",
-          "subjects": [
-            {
-              "name": "Steven Spielberg",
-              "role": "American filmmaker (born 1946)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MKr25402_Steven_Spielberg_%28Berlinale_2023%29_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Steven Spielberg looking somber, possibly at a press event or behind the scenes.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Action star Arnold Schwarzenegger also joins the wave of tributes.",
-          "layout": "full",
-          "videoQuery": "Arnold Schwarzenegger Clint Eastwood tribute",
-          "speakerName": "Arnold Schwarzenegger",
-          "speakerRole": "Actor and former politician",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Arnold Schwarzenegger in a serious pose, perhaps with a photo of Eastwood.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Eastwood’s massive career spanned acting and directing for decades.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood filmography highlights",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "American actor and filmmaker",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Clint_Eastwood_1976_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Montage of Eastwood’s most famous movie posters and iconic scenes.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1163,622 +1504,23 @@
       "llmProvider": "groq:qwen/qwen3.8-27b",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4d5ce69bc8",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Beyond student recruitment: India Global Education Summit offers a window into India's knowledge economy",
-      "hookHeadline": "BEYOND STUDENT RECRUITMENT: INDIA GLOBAL EDUCATION SUMMI",
-      "viralTitle": "Beyond student recruitment: India Global Education Summit offers a window into Ind #shorts",
-      "summary": "Beyond student recruitment: India Global Education Summit offers a window into India's knowledge economy",
-      "sourceName": "The Koala News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNM1ZoWVV0ZHlsaWxKWkFROXBvSjlHcjZmMVFZWlBIeWpkSmxhWGQ4czlaNG5feXM1TmNMS2hpckd1ZmFLZ0dGdHZHVWJrLWhWN1laR1BuRzZHa1p5MG9QTE5RRGNicUQzNnlpRkZjNUYzVEtiWFFHR25tWlhpY05sWldtX3JiTnJneVVEQjJndFduNTFDaEFzOUpOWVRTZnd6ZG1nY05uTHpFVHFzWEJqOHE1TlNkMVFTOUNnNmdQdzNHZW53TUlJ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 03:10:30 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T05:02:18.129Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#Beyond",
-        "#IndiaGlobal",
-        "#EducationSummit",
-        "#India"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "Beyond",
-        "IndiaGlobal",
-        "EducationSummit",
-        "India"
-      ],
-      "youtubeDescription": "Beyond student recruitment: India Global Education Summit offers a window into India's knowledge economy\n\nReported via The Koala News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Beyond #IndiaGlobal #EducationSummit #India",
-      "videoQueries": [
-        "Beyond student recruitment India Global news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Beyond student recruitment: India Global Education Summit offers a window into India's knowledge economy.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "The Koala News",
-          "subjects": [],
-          "videoQuery": "beyond student recruitment india news footage",
-          "visualPrompt": "News broadcast footage for Beyond student recruitment: India Global Education Summit offers a window into India's knowledge economy",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f831fd1d31",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "hookHeadline": "APPLE PATCHES IPHONE ZERO-DAY VULNERABILITY SUSPECTED OF",
-      "viralTitle": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted  #shorts",
-      "summary": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1FLW5KQWhmdVAtMW92MXAyUFJyYmxrR25janVacVR1QUJMcG84WEthekxMQ0FpOWRldTN1cmtIM3FiQW13SXN3VHNCT3Rod0JXak9jeTB2N1ppVDhvVlhkVml1OXJqRUNJS0I5a1NOaHJleGYxRk0w?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 02:39:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T05:02:19.188Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#ApplePatches",
-        "#Zero",
-        "#VulnerabilitySuspected",
-        "#Exploitation"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "ApplePatches",
-        "Zero",
-        "VulnerabilitySuspected",
-        "Exploitation"
-      ],
-      "youtubeDescription": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks\n\nReported via The Hacker News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #ApplePatches #Zero #VulnerabilitySuspected #Exploitation",
-      "videoQueries": [
-        "Apple Patches iPhone Zero-Day Vulnerability news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "The Hacker News",
-          "subjects": [],
-          "videoQuery": "apple patches iphone zero-day news footage",
-          "visualPrompt": "News broadcast footage for Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_a583b6b9f7",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain",
-      "hookHeadline": "JONAH HILL JOINS ALEX MOSS' STARRY HIP-HOP CLIENT LIST W",
-      "viralTitle": "Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain #shorts",
-      "summary": "Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVjVXTkxZa2xfMG1yUGlxbTJ0ZVpSV2Qtbl94Q0JCYlUxSFk4TmR5MEsxU1drank4MzNaVFpTaG1jd0lPeUszSUtCa2xqbXVVWHlKQlB0NDZia0dOUmc0UVpYTjIxcHJHdHNaYkdndzF2dURhZGlScXBYQ3lnVHpxLVdXZkpFOXVlU0NjbXJWb1pfVWNPSENXNWVpakN0Y05VSUlCV3cwcw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 22:47:57 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T05:02:20.193Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#JonahHill",
-        "#JoinsAlex",
-        "#Moss",
-        "#Starry"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "JonahHill",
-        "JoinsAlex",
-        "Moss",
-        "Starry"
-      ],
-      "youtubeDescription": "Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain\n\nReported via Yahoo.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #JonahHill #JoinsAlex #Moss #Starry",
-      "videoQueries": [
-        "Jonah Hill Joins Alex Moss news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Yahoo",
-          "subjects": [],
-          "videoQuery": "jonah hill joins alex news footage",
-          "visualPrompt": "News broadcast footage for Jonah Hill Joins Alex Moss' Starry Hip-Hop Client List With Custom Chain",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_ac32e0944b",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Claude Opus 5.6 and Sonnet 5.6: What Changed, Prices, Limits",
-      "hookHeadline": "CLAUDE 5.6 JUST DROPPED",
-      "viralTitle": "Claude Opus 5.6 & Sonnet 5.6: New Prices & Limits #shorts",
-      "summary": "Anthropic has released Claude Opus and Sonnet 5.6, featuring updated pricing structures and operational limits.",
-      "sourceName": "Digital Boom",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pWTMxOFNtaHBoa1ZReXFEeVpaVjhwRTE4UmI5UUlzOEp5ZjFENjNBaC1tVndGazNZQ2RYQWQ2dmFsZUJySm14aEttSDFtNGF6UTAzRU1RRFV3QQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 21:08:38 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Opus 5.6",
-      "createdAt": "2026-12-21T21:14:23.907Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#ClaudeAI",
-        "#Anthropic",
-        "#ArtificialIntelligence",
-        "#TechNews",
-        "#AIUpdates",
-        "#Opus56",
-        "#Sonnet56",
-        "#TechTrends",
-        "#FutureTech",
-        "#DigitalBoom",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ClaudeOpus",
-        "Sonnet",
-        "WhatChanged",
-        "Prices",
-        "ClaudeAI",
-        "Anthropic",
-        "ArtificialIntelligence",
-        "TechNews"
-      ],
-      "youtubeDescription": "Claude Opus 5.6 and Sonnet 5.6: What Changed, Prices, Limits\nAnthropic has released Claude Opus and Sonnet 5.6, featuring updated pricing structures and operational limits.\nReported via Digital Boom.\nFollow @qabid1 for fast daily world news.\n#ClaudeAI #Anthropic #ArtificialIntelligence #TechNews #AIUpdates #Opus56 #Sonnet56 #TechTrends #FutureTech #DigitalBoom #shorts #viral",
-      "videoQueries": [
-        "Claude Opus 5.6 launch announcement",
-        "Claude Sonnet 5.6 pricing update",
-        "Anthropic Claude 5.6 features demonstration",
-        "AI model benchmark comparisons 2024",
-        "Claude Opus and Sonnet What news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Anthropic just launched Claude Opus 5.6 and Sonnet 5.6 with major updates.",
-          "layout": "full",
-          "videoQuery": "Claude Opus 5.6 launch announcement",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Bold red and white text overlay 'CLAUDE 5.6 RELEASED' over a dark, futuristic server room background with pulsing blue lights.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The new versions specifically address current pricing structures and usage limits.",
-          "layout": "full",
-          "videoQuery": "Claude Sonnet 5.6 pricing update",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Split screen: Left side shows a calculator icon with dollar signs, right side shows a gauge filling up to show limits.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Developers need to check the new specs before deploying these models.",
-          "layout": "full",
-          "videoQuery": "Anthropic Claude 5.6 features demonstration",
-          "speakerName": "Anchor",
-          "speakerRole": "News Producer",
-          "subjects": [],
-          "visualPrompt": "Close-up of a laptop screen displaying code snippets and API documentation with a 'NEW' badge in the corner.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c6f8fdf840",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
-      "hookHeadline": "DEION SANDERS ISSUES CUT-OFF WARNING TO HIS OWN CHILDREN",
-      "viralTitle": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeu #shorts",
-      "summary": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
-      "sourceName": "AOL.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0zRF95VFpwOVl5d0pLYUxPb2NZRWlpSWdFcTlHYlRBc0dpYi1KVGdXalZOMFBOcXBBNFJ6aTE4YTc5ZmhKUksyZXNxdnoyRC1YVVhxdXRVcmViZHpnR1J1NUQ5SjNVU0kxamt1cHJ5SWRjQnVFRkZwMGVJdEM?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 20:30:32 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Trending on X",
-      "createdAt": "2026-12-21T21:14:27.690Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#DeionSanders",
-        "#Issues",
-        "#Warning",
-        "#ChildrenAfter"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "DeionSanders",
-        "Issues",
-        "Warning",
-        "ChildrenAfter"
-      ],
-      "youtubeDescription": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”\n\nReported via AOL.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #DeionSanders #Issues #Warning #ChildrenAfter",
-      "videoQueries": [
-        "Deion Sanders Issues Cut-Off Warning news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "AOL.com",
-          "subjects": [],
-          "videoQuery": "deion sanders issues cut-off news footage",
-          "visualPrompt": "News broadcast footage for Deion Sanders Issues Cut-Off Warning to His Own Children After Rapper Drags Shedeur & Shilo Into His “Circus”: “Get Cut Off”",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_03ceae18a5",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "'Nothing is agreed' on budget following 'successful' talks",
-      "hookHeadline": "'NOTHING IS AGREED' ON BUDGET FOLLOWING 'SUCCESSFUL' TAL",
-      "viralTitle": "'Nothing is agreed' on budget following 'successful' talks #shorts",
-      "summary": "Deputy First Minster Emma Little-Pengelly has said it would be \"premature\" to suggest negotiations have concluded.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6lyynj3l5z7o?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 21:09:44 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T21:14:28.204Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b303/live/70f2d960-adb7-11f1-b1d1-571ed4d7ff2c.jpg",
-      "subjects": [
-        {
-          "name": "Emma Little-Pengelly",
-          "canonicalTitle": "Emma Little-Pengelly",
-          "role": "Deputy First Minister of Northern Ireland sinc",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#EmmaLittlePengelly",
-        "#Nothing",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Emma Little-Pengelly",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "EmmaLittlePengelly",
-        "Nothing",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "'Nothing is agreed' on budget following 'successful' talks\n\nReported via BBC Politics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #EmmaLittlePengelly #Nothing #fyp #news",
-      "videoQueries": [
-        "Emma Little-Pengelly interview speech news",
-        "Nothing agreed budget following successful news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "'Nothing is agreed' on budget following 'successful' talks.",
-          "layout": "full",
-          "speakerName": "Emma Little-Pengelly",
-          "speakerRole": "Deputy First Minister of Northern Ireland sinc",
-          "subjects": [
-            {
-              "name": "Emma Little-Pengelly",
-              "role": "Deputy First Minister of Northern Ireland sinc",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Emma Little-Pengelly news footage",
-          "visualPrompt": "News broadcast footage for 'Nothing is agreed' on budget following 'successful' talks",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Deputy First Minster Emma Little-Pengelly has said it would be \"premature\" to suggest negotiations have concluded.",
-          "layout": "full",
-          "speakerName": "Emma Little-Pengelly",
-          "speakerRole": "Deputy First Minister of Northern Ireland sinc",
-          "subjects": [
-            {
-              "name": "Emma Little-Pengelly",
-              "role": "Deputy First Minister of Northern Ireland sinc",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Emma_Little-Pengelly_Bilateral_meetings_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "nothing agreed budget following news",
-          "visualPrompt": "Direct news footage showing key figures in 'Nothing is agreed' on budget following 'successful' talks",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_728a3871bc",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-      "hookHeadline": "MICROSOFT BOSS CALLS OUT 'EVER-INCREASING TAX' CREATED B",
-      "viralTitle": "Microsoft boss calls out 'ever-increasing tax' created by new AI models #shorts",
-      "summary": "Satya Nadella criticised major AI-focused companies for creating more cyber problems than the they fix.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 21 Dec 2026 20:46:23 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-21T21:14:28.457Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c9f0/live/1f4ba820-fd7c-11f1-bba7-8df62552dfa9.jpg",
-      "subjects": [
-        {
-          "name": "Satya Nadella",
-          "canonicalTitle": "Satya Nadella",
-          "role": "Indian-American business executive (born 1967)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#SatyaNadella",
-        "#Microsoft",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Satya Nadella",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "SatyaNadella",
-        "Microsoft",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Microsoft boss calls out 'ever-increasing tax' created by new AI models\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #SatyaNadella #Microsoft #fyp #news",
-      "videoQueries": [
-        "Satya Nadella interview speech news",
-        "Microsoft boss calls out ever-increasing news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Microsoft boss calls out 'ever-increasing tax' created by new AI models.",
-          "layout": "full",
-          "speakerName": "Satya Nadella",
-          "speakerRole": "Indian-American business executive (born 1967)",
-          "subjects": [
-            {
-              "name": "Satya Nadella",
-              "role": "Indian-American business executive (born 1967)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Satya Nadella news footage",
-          "visualPrompt": "News broadcast footage for Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Satya Nadella criticised major AI-focused companies for creating more cyber problems than the they fix.",
-          "layout": "full",
-          "speakerName": "Satya Nadella",
-          "speakerRole": "Indian-American business executive (born 1967)",
-          "subjects": [
-            {
-              "name": "Satya Nadella",
-              "role": "Indian-American business executive (born 1967)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "microsoft boss ever-increasing created news",
-          "visualPrompt": "Direct news footage showing key figures in Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_8d4d80e4a7",
+      "headline": "Steven Spielberg, Schwarzenegger mourn movie legend Clint Eastwood, dead at 96",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/8SUyzsH64s4",
+      "usedSourceVideoIds": [
+        "dm:xc7oyd6",
+        "dm:xc7p9me",
+        "dm:xc7ovx6"
+      ],
+      "finishedAt": "2026-12-23T15:56:36.299Z"
+    },
     {
       "id": "wn_102b8deeae",
       "headline": "Live updates: SpaceX catches Starship spacecraft safely at launch tower in major step toward ‘holy grail of rocketry’",
