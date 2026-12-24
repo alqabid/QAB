@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_my1pjm5o_0610",
+    "createdAt": "2026-12-24T15:19:41.292Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1b6bcfec-8add-4316-b1fc-8b91de17ee6c/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/SpikyTiredPlumageFeelsBadMan-FondeE7a5omffTtB",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SpikyTiredPlumageFeelsBadMan-FondeE7a5omffTtB",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/SpikyTiredPlumageFeelsBadMan-FondeE7a5omffTtB",
+      "videoId": "2967145973",
+      "vodOffset": 3562,
+      "createdAt": "2026-12-23T23:20:21Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::lmaoooo",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "lmaoooo",
+      "viewCount": 354,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1b6bcfec-8add-4316-b1fc-8b91de17ee6c/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Reacts To Insane Splits On Stream 😭 #shorts",
+      "hookHeadline": "DUKE DENNIS REACTS TO INSANE SPLITS",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "REACTS TO INSANE SPLITS",
+      "thumbPill": "WILD REACTION",
+      "thumbScenePrompt": "Dramatic dark documentary studio setting featuring Duke Dennis wearing a black streetwear hoodie with a shocked facial expression under moody neon spotlights.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "WILD SPLITS",
+        "bottomLine": "IN DISBELIEF",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis in a black jacket and silver chain, leaning forward with a hilarious shocked expression in a dark documentary aesthetic background with red rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 21,
+          "endSec": 34.5,
+          "reason": "funny hype and grossed-out reaction to splits"
+        },
+        {
+          "startSec": 48,
+          "endSec": 57,
+          "reason": "hilarious unhinged closing joke"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Duke Dennis could not believe what he saw on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "REACTS TO INSANE SPLITS"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "REACTS TO INSANE SPLITS"
+        }
+      ],
+      "hookReason": "Duke's comical shock and unfiltered commentary create an instant scroll-stopping payoff for short-form viewers.",
+      "youtubeDescription": "Duke Dennis reacts to an old clip of his boy pulling off wild splits in the ring.\n\nCredit: @DUKE on TWITCH\n\n#dukedennis #twitch #reaction #shorts"
+    }
+  },
+  {
     "id": "prop_my11wr3i_6e85",
     "createdAt": "2026-12-24T04:18:03.438Z",
     "status": "PENDING",
@@ -3958,130 +4081,5 @@
     },
     "publishedAt": "2026-12-16T22:56:07.568Z",
     "youtubeUrl": "https://www.youtube.com/shorts/FArHFCLMpPU"
-  },
-  {
-    "id": "prop_mxpkfkq8_ccd3",
-    "createdAt": "2026-12-16T03:23:20.624Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Ray",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Ray"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/01199ab4-da72-4083-91ec-f979e52b0b45/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/ResilientZanyMushroomMau5-0My0CEjftlCqLLQd",
-      "videoId": "2954033079",
-      "vodOffset": 6317,
-      "createdAt": "2026-12-14T16:03:38Z",
-      "gameId": "509672",
-      "titleKey": "ray::rakai-exploring-cars",
-      "streamerName": "Ray",
-      "streamerHandle": "@RAYASIANBOY",
-      "platform": "TWITCH",
-      "title": "Rakai exploring cars",
-      "viewCount": 13,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/01199ab4-da72-4083-91ec-f979e52b0b45/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Ray Shares The Ultimate Luxury Car Negotiation Secret #shorts",
-      "hookHeadline": "RAY TRIES NEGOTIATING A LUXURY CAR",
-      "thumbKicker": "RAY",
-      "thumbHeadline": "LUXURY CAR DEAL TACTIC",
-      "thumbPill": "CAR SHOPPING",
-      "thumbScenePrompt": "Cinematic dark studio portrait of Ray standing in streetwear next to a sleek luxury S-Class supercar bathed in dramatic rim light and moody shadows.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "RAY",
-        "mainTitle": "CAR TACTICS",
-        "bottomLine": "BAD GUY ROUTINE",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Ray wearing a black hoodie in a dark moody showroom lit by neon edge lighting beside a high-end luxury sedan."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 24,
-          "endSec": 35.5,
-          "reason": "funny interaction when window gets rolled up"
-        },
-        {
-          "startSec": 37,
-          "endSec": 52.5,
-          "reason": "heated debate and banter over car price negotiation"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Ray learned the ultimate luxury car negotiation secret on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "LUXURY CAR DEAL TACTIC"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "LUXURY CAR DEAL TACTIC"
-        }
-      ],
-      "hookReason": "Viewers are drawn to high-value lifestyle decisions and high-tension car dealership negotiation tactics.",
-      "youtubeDescription": "Ray (@RAYASIANBOY) gets real advice on negotiating prices while exploring luxury cars on stream. Watch full streams on TWITCH: https://www.twitch.tv/rayasianboy\n\n#Ray #RayAsianBoy #IRL #LuxuryCars #Shorts"
-    },
-    "publishedAt": "2026-12-16T10:27:07.281Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/szA6_nmQPRo"
   }
 ]

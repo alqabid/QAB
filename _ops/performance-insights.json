@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T04:12:33.902Z",
-  "totalVideos": 202,
-  "totalViews": 42080,
+  "updatedAt": "2026-12-24T15:17:22.852Z",
+  "totalVideos": 203,
+  "totalViews": 42145,
   "avgViews": 208,
   "topFormats": [
     {
@@ -23,10 +23,10 @@
     {
       "name": "clip",
       "count": 81,
-      "totalViews": 24484,
-      "avgViews": 302,
+      "totalViews": 24532,
+      "avgViews": 303,
       "avgLikes": 4,
-      "likeRatePct": 1.18
+      "likeRatePct": 1.21
     },
     {
       "name": "comparison",
@@ -38,9 +38,9 @@
     },
     {
       "name": "news",
-      "count": 106,
-      "totalViews": 12223,
-      "avgViews": 115,
+      "count": 107,
+      "totalViews": 12240,
+      "avgViews": 114,
       "avgLikes": 2,
       "likeRatePct": 1.34
     }
@@ -49,8 +49,8 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9477,
-      "avgViews": 4739,
+      "totalViews": 9480,
+      "avgViews": 4740,
       "avgLikes": 55,
       "likeRatePct": 1.15
     },
@@ -89,8 +89,8 @@
     {
       "name": "Blake Lively",
       "count": 1,
-      "totalViews": 697,
-      "avgViews": 697,
+      "totalViews": 698,
+      "avgViews": 698,
       "avgLikes": 2,
       "likeRatePct": 0.29
     }
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8434,
+      "views": 8436,
       "likes": 101,
       "comments": 1,
       "likeRatePct": 1.2,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4739 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8434 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4740 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8436 views)."
 }
