@@ -1,6 +1,497 @@
 {
-  "updatedAt": "2026-12-23T21:15:07.031Z",
+  "updatedAt": "2026-12-24T04:24:45.558Z",
   "stories": [
+    {
+      "id": "wn_9c2a9190cd",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Utah Jazz vs New York Knicks Dec 23, 2026 Game - Scores, Stats & Highlights",
+      "hookHeadline": "JAZZ CLASH KNICKS",
+      "viralTitle": "Utah Jazz vs New York Knicks: Dec 23 Showdown #shorts",
+      "summary": "The Utah Jazz and New York Knicks meet for an NBA game on December 23, 2026.",
+      "sourceName": "NBA.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVmNLeUZxekExLUx2bk9vRzh0c2Q5UWlFZEQzcDF5bVpILUlsSzBJOXRWRzRmNXA2U2NVU0k0OVNWMUgwOXZBNjFNU1VVOV94WFhmMDVzTXQ3cXdpb1R4V0pYY2lLX2o4SmtsRlNuVHdVXzdUWjVoY0YtNTVjZUlhNmhDdEUwdw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 03:45:25 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Knicks",
+      "createdAt": "2026-12-24T04:23:13.359Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/500px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Utah Jazz",
+          "canonicalTitle": "Utah Jazz",
+          "role": "National Basketball Association team in Salt L",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/500px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "York Knicks",
+          "canonicalTitle": "New York Knicks",
+          "role": "National Basketball Association team in New Yo",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/25/New_York_Knicks_logo.svg/250px-New_York_Knicks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#NBA",
+        "#UtahJazz",
+        "#NYKnicks",
+        "#Basketball",
+        "#JazzVsKnicks",
+        "#NBAHighlights",
+        "#SportsNews",
+        "#Dec23",
+        "#SaltLakeCity",
+        "#NewYork",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Utah Jazz",
+        "York Knicks",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "UtahJazz",
+        "YorkKnicks",
+        "Game",
+        "Scores",
+        "NBA",
+        "NYKnicks"
+      ],
+      "youtubeDescription": "Utah Jazz vs New York Knicks Dec 23, 2026 Game - Scores, Stats & Highlights\nThe Utah Jazz and New York Knicks meet for an NBA game on December 23, 2026.\nReported via NBA.com.\nFollow @qabid1 for fast daily world news.\n#NBA #UtahJazz #NYKnicks #Basketball #JazzVsKnicks #NBAHighlights #SportsNews #Dec23 #SaltLakeCity #NewYork #shorts #viral",
+      "videoQueries": [
+        "Utah Jazz vs New York Knicks game",
+        "NBA team entrance Utah Jazz Knicks",
+        "NBA game highlights scores stats",
+        "Utah Jazz vs New York Knicks Dec 23 2026",
+        "NBA Utah Jazz game highlights",
+        "New York Knicks NBA action"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Utah Jazz face New York Knicks in an NBA clash on December 23, 2026.",
+          "layout": "full",
+          "videoQuery": "Utah Jazz vs New York Knicks game",
+          "speakerName": "Utah Jazz",
+          "speakerRole": "NBA Team",
+          "subjects": [
+            {
+              "name": "Utah Jazz",
+              "role": "National Basketball Association team in Salt L",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/500px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Utah Jazz and New York Knicks logos with a calendar flipping to December 23, 2026.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Both teams enter the court for this scheduled National Basketball Association contest.",
+          "layout": "full",
+          "videoQuery": "NBA team entrance Utah Jazz Knicks",
+          "speakerName": "New York Knicks",
+          "speakerRole": "NBA Team",
+          "subjects": [
+            {
+              "name": "Utah Jazz",
+              "role": "National Basketball Association team in Salt L",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/500px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Players from both teams walking onto the court with crowd noise and arena lighting.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans await scores, stats, and highlights from this specific December matchup.",
+          "layout": "full",
+          "videoQuery": "NBA game highlights scores stats",
+          "speakerName": "Utah Jazz",
+          "speakerRole": "NBA Team",
+          "subjects": [
+            {
+              "name": "Utah Jazz",
+              "role": "National Basketball Association team in Salt L",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/500px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of basketball dunks, shots, and scoreboard graphics displaying 'Dec 23'.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_939ec66303",
+      "category": "entertainment",
+      "region": "uk",
+      "newsStyle": "tabloid-brief",
+      "headline": "AEW announces Grand Slam London to kick off pre-Revolution tour",
+      "hookHeadline": "AEW ANNOUNCES GRAND SLAM LONDON TO KICK OFF PRE-REVOLUTION T",
+      "viralTitle": "AEW bombshell: Grand Slam London kicks off pre-Revolution tour #shorts",
+      "summary": "AEW announces Grand Slam London event to kick off their pre-Revolution tour.",
+      "sourceName": "F4W/WON",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1KcmNGYmhfZUJsRUtPUjd4aVFvWGlqd29oakgyWmRwWlJHZlFXZ1J4S2xsSGtHdVZobF8teHJTTmo4ZEhjanVmR09FVDYtQ1A0RE9ySzVkYzR4WEFqNUVFYk1CYkhYR24xai1mdmxtRTlsYmFITTA4WDdvZzA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 03:37:43 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "#AEWDynamite",
+      "createdAt": "2026-12-24T04:23:22.532Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#AEW",
+        "#Wrestling",
+        "#GrandSlamLondon",
+        "#Revolution",
+        "#Shorts",
+        "#Entertainment",
+        "#F4W",
+        "#WON",
+        "#UK",
+        "#Sports",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "GrandSlam",
+        "London",
+        "Revolution",
+        "fyp",
+        "AEW",
+        "Wrestling",
+        "GrandSlamLondon",
+        "Shorts",
+        "Entertainment"
+      ],
+      "youtubeDescription": "AEW announces Grand Slam London to kick off pre-Revolution tour\nAEW announces Grand Slam London event to kick off their pre-Revolution tour.\nReported via F4W/WON.\nFollow @qabid1 for fast daily world news.\n#AEW #Wrestling #GrandSlamLondon #Revolution #Shorts #Entertainment #F4W #WON #UK #Sports #shorts #viral",
+      "videoQueries": [
+        "AEW Grand Slam London announcement press conference",
+        "AEW Revolution tour kickoff event",
+        "AEW London stadium wrestling event",
+        "Tony Khan AEW press conference",
+        "AEW announces Grand Slam London news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "AEW announces Grand Slam London event",
+          "layout": "full",
+          "videoQuery": "AEW Grand Slam London announcement press conference",
+          "speakerName": "Tony Khan",
+          "speakerRole": "AEW President",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for AEW announces Grand Slam London to kick off pre-Revolution tour",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Kicks off pre-Revolution tour",
+          "layout": "full",
+          "videoQuery": "AEW Revolution tour kickoff event",
+          "speakerName": "Tony Khan",
+          "speakerRole": "AEW President",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for AEW announces Grand Slam London to kick off pre-Revolution tour",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "London stadium show confirmed",
+          "layout": "full",
+          "videoQuery": "AEW London stadium wrestling event",
+          "speakerName": "Tony Khan",
+          "speakerRole": "AEW President",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for AEW announces Grand Slam London to kick off pre-Revolution tour",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Major UK wrestling destination set",
+          "layout": "full",
+          "videoQuery": "Tony Khan AEW press conference",
+          "speakerName": "Tony Khan",
+          "speakerRole": "AEW President",
+          "subjects": [],
+          "visualPrompt": "Editorial footage for AEW announces Grand Slam London to kick off pre-Revolution tour",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_240453e03e",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
+      "hookHeadline": "MODI’S GLOBAL ASCENT AND DOMESTIC DESCENT: THE POLITICS ",
+      "viralTitle": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spec #shorts",
+      "summary": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
+      "sourceName": "Countercurrents",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMGQwUkxPU1E1SkJieHVfa2hpaEh6OWIwTmtJSzJvT3ZXbnlwLS04LVdoX2kxZ2E2clpZenZhVDBZNWxIWHRyMWl2eDJjdEEzTThfbF9yenlJQUIyei1uT2N3SFhxcHF1THdTSGgtblBRVV9BN2s3cnRsT0F3d3NseVQ3WXJGd3VyTGFZaXY2OW9SS1Mwd1JRWlRnZDRlclowX3lTOUVZTktELUFEaXpncTlNaThpQ2dnUlhVaGNPNA?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 03:17:26 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-24T04:23:23.437Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Diplomatic Spectacle",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#DiplomaticSpectacle",
+        "#Modi",
+        "#GlobalAscent",
+        "#DomesticDescent"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Diplomatic Spectacle",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "DiplomaticSpectacle",
+        "Modi",
+        "GlobalAscent",
+        "DomesticDescent"
+      ],
+      "youtubeDescription": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle\n\nReported via Countercurrents.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #DiplomaticSpectacle #Modi #GlobalAscent #DomesticDescent",
+      "videoQueries": [
+        "Diplomatic Spectacle interview speech news",
+        "Modi Global Ascent and Domestic news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle.",
+          "layout": "full",
+          "speakerName": "Diplomatic Spectacle",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Diplomatic Spectacle",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Diplomatic Spectacle news footage",
+          "visualPrompt": "News broadcast footage for Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_234b95eef5",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nintendo bringing back 2026 Switch Online icons",
+      "hookHeadline": "NINTENDO BRINGING BACK 2026 SWITCH ONLINE ICONS",
+      "viralTitle": "Nintendo bringing back 2026 Switch Online icons #shorts",
+      "summary": "Nintendo bringing back 2026 Switch Online icons",
+      "sourceName": "Nintendo Everything",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQkJLb2o2VXhhaWt2Q1B4aTI1T0M5RWpfNmcyZVd6bF9yVkxlSW51b19tdlNNYmJxVGZKb2x3QkRBTFdPamVrZFJhOE1LSFA5QlVJSzU2amtxN0M4SlVfNnB5aWRkQUdMS3Fob2xDVDAyb1VVQTUtdjI4UjdZMGR1NXlWQXVtUQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 01:17:15 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-24T04:23:24.312Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Nintendo",
+        "#SwitchOnline",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Nintendo",
+        "SwitchOnline",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Nintendo bringing back 2026 Switch Online icons\n\nReported via Nintendo Everything.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Nintendo #SwitchOnline #fyp #news",
+      "videoQueries": [
+        "Nintendo bringing back 2026 Switch news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Nintendo bringing back 2026 Switch Online icons.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Nintendo Everything",
+          "subjects": [],
+          "videoQuery": "nintendo bringing back 2026 news footage",
+          "visualPrompt": "News broadcast footage for Nintendo bringing back 2026 Switch Online icons",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_91967e7475",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
+      "hookHeadline": "TRAVIS SCOTT TEAMS UP WITH ‘GTA VI’ STAR MANNI L. PEREZ ",
+      "viralTitle": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’  #shorts",
+      "summary": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
+      "sourceName": "Rolling Stone",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQ2hiQTFJRGVMZUp3SFdrQXRCenBlTnpVOUtnRGlnRGpLWHhocUhCeWR1X25zb2xnam5TbjlxLWxONE82bGFWNk1OOGJzTDlIZnBCdHdDRjA3cnNNSkNyU1JxMW1pYXlWcDhPajhXWk9YeXZhQU44TzJBNHBaYzd1TDU5NENGSGZWS2ZKbW9Qbld3R1NNMDk4SGlHUHV5LTFZN1NtZWY3dmlKaGtPMDBEQTNSNGtEeWRI?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 00:48:36 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-24T04:23:24.956Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#TravisScott",
+        "#Teams",
+        "#With",
+        "#StarManni"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "TravisScott",
+        "Teams",
+        "With",
+        "StarManni"
+      ],
+      "youtubeDescription": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video\n\nReported via Rolling Stone.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Teams #With #StarManni",
+      "videoQueries": [
+        "Travis Scott Teams With GTA news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Rolling Stone",
+          "subjects": [],
+          "videoQuery": "travis scott teams star news footage",
+          "visualPrompt": "News broadcast footage for Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_00485e0094",
       "category": "world",
@@ -136,149 +627,6 @@
             }
           ],
           "visualPrompt": "Soldiers on the ground organizing heavy crates of food and medical supplies on a small island beach.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c784329c30",
-      "category": "sports",
-      "region": "middle-east",
-      "newsStyle": "tabloid-brief",
-      "headline": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup",
-      "hookHeadline": "RONALDO HITS 999! AL-NASSR CLINCH SAUDI SUPER CUP",
-      "viralTitle": "Ronaldo Scores! Al-Nassr Win Saudi Super Cup #shorts",
-      "summary": "Cristiano Ronaldo scored for Al-Nassr to secure a Saudi Super Cup victory, bringing him closer to his 1,000-goal career milestone.",
-      "sourceName": "Alton Telegraph",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSTY1Um51SmY4bk5Udl91QlZYRlZURVpic0lvVzhveTVoaGZTYXdsVXpBZzBVbWFCNmUtS0gzNlNCN3BCdXF4Z3pvY0J0NlJpWWdFUzA0NTBtWGhOY1pBbXI3ZnFXdmswUTFtcXNITlRab0FjUUpCMTlWa3l1eG93eFNRN3UyZFhxQ2hsZlFPZmJvTTRTeE9BSmZyb2JqRnp6MVE1bTFBNVE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 21:05:53 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Ronaldo",
-      "createdAt": "2026-12-23T21:13:08.140Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Cristiano Ronaldo",
-          "canonicalTitle": "Cristiano Ronaldo",
-          "role": "Portuguese footballer (born 1985)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Saudi Super Cup",
-          "canonicalTitle": "Saudi Super Cup",
-          "role": "Football tournament",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CristianoRonaldo",
-        "#AlNassr",
-        "#SaudiSuperCup",
-        "#1000Goals",
-        "#FootballNews",
-        "#CR7",
-        "#SaudiProLeague",
-        "#SportsViral",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Cristiano Ronaldo",
-        "Saudi Super Cup",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "CristianoRonaldo",
-        "SaudiSuperCup",
-        "Nassr",
-        "SaudiSuper",
-        "AlNassr",
-        "1000Goals"
-      ],
-      "youtubeDescription": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup\nCristiano Ronaldo scored for Al-Nassr to secure a Saudi Super Cup victory, bringing him closer to his 1,000-goal career milestone.\nReported via Alton Telegraph.\nFollow @qabid1 for fast daily world news.\n#CristianoRonaldo #AlNassr #SaudiSuperCup #1000Goals #FootballNews #CR7 #SaudiProLeague #SportsViral #shorts #viral #trending #sportsnews",
-      "videoQueries": [
-        "Cristiano Ronaldo Al-Nassr Saudi Super Cup goal",
-        "Cristiano Ronaldo 1000 goals milestone reaction",
-        "Al-Nassr Saudi Super Cup trophy lift",
-        "Al-Nassr Saudi Super Cup final match highlights",
-        "Cristiano Ronaldo celebration Saudi Super Cup",
-        "Al-Nassr team reaction Saudi Super Cup win"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Cristiano Ronaldo scored to help Al-Nassr win the Saudi Super Cup.",
-          "layout": "full",
-          "videoQuery": "Cristiano Ronaldo Al-Nassr Saudi Super Cup goal",
-          "speakerName": "Cristiano Ronaldo",
-          "speakerRole": "Portuguese footballer",
-          "subjects": [
-            {
-              "name": "Cristiano Ronaldo",
-              "role": "Portuguese footballer (born 1985)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Saudi Super Cup",
-              "role": "Football tournament",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide shot of Cristiano Ronaldo scoring a goal for Al-Nassr in the Saudi Super Cup final.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "This goal moves the Portuguese star closer to his 1,000th career goal.",
-          "layout": "full",
-          "videoQuery": "Cristiano Ronaldo 1000 goals milestone reaction",
-          "speakerName": "Cristiano Ronaldo",
-          "speakerRole": "Portuguese footballer",
-          "subjects": [
-            {
-              "name": "Cristiano Ronaldo",
-              "role": "Portuguese footballer (born 1985)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of Ronaldo celebrating, with a graphic overlay showing his career goal count approaching 1,000.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Al-Nassr secured the trophy in the high-stakes Saudi Super Cup tournament.",
-          "layout": "full",
-          "videoQuery": "Al-Nassr Saudi Super Cup trophy lift",
-          "speakerName": "Al-Nassr",
-          "speakerRole": "Football club",
-          "subjects": [
-            {
-              "name": "Saudi Super Cup",
-              "role": "Football tournament",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Saudi_Super_Cup_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Al-Nassr players lifting the Saudi Super Cup trophy amidst confetti and celebrations.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1669,244 +2017,23 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_914eee722b",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
-      "hookHeadline": "THE LEGEND OF ZELDA TRAILER: THE ICONIC VIDEO GAME FRANC",
-      "viralTitle": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie #shorts",
-      "summary": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
-      "sourceName": "IMDb",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE01N1BnTkxjaW5ENU9CYWNoMU9vNHZEOEI5MTNsRm52YUtQYjNmODgzdEFWcUdpLS1FeHBkVE5pU0VuRXBxWlJyYm1CWXBrLVh5RUlkeU9nWjBxR3JCRTJTQjFLZHNnTGc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 15:39:31 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "The Legend of Zelda",
-      "createdAt": "2026-12-22T15:50:24.826Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#Legend",
-        "#ZeldaTrailer",
-        "#IconicVideo",
-        "#GameFranchise"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "Legend",
-        "ZeldaTrailer",
-        "IconicVideo",
-        "GameFranchise"
-      ],
-      "youtubeDescription": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie\n\nReported via IMDb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Legend #ZeldaTrailer #IconicVideo #GameFranchise",
-      "videoQueries": [
-        "The Legend Zelda Trailer The news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "IMDb",
-          "subjects": [],
-          "videoQuery": "legend zelda trailer iconic news footage",
-          "visualPrompt": "News broadcast footage for The Legend Of Zelda Trailer: The Iconic Video Game Franchise Is Now An Epic Movie",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_79d80e3640",
-      "category": "politics",
-      "region": "uk",
-      "newsStyle": "tabloid-brief",
-      "headline": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
-      "hookHeadline": "DEMOCRATS CALL PETE HEGSETH TO TESTIFY BEFORE CONGRESS O",
-      "viralTitle": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war #shorts",
-      "summary": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
-      "sourceName": "The Guardian",
-      "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/22/pete-hegseth-testify-iran-senate",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 07:20:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T15:50:25.056Z",
-      "heroImageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcS24ol45kvknNcUwf0CONQ35qY5zNl23HZMns4AGeBHtDpx3ZrFdGAg2otCX6I",
-      "subjects": [
-        {
-          "name": "Pete Hegseth",
-          "canonicalTitle": "Pete Hegseth",
-          "role": "American government official and television pe",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pete_Hegseth_Official_Portrait.jpg/3840px-Pete_Hegseth_Official_Portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#PeteHegseth",
-        "#Democrats",
-        "#Congress",
-        "#Iran"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Pete Hegseth",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "PeteHegseth",
-        "Democrats",
-        "Congress",
-        "Iran"
-      ],
-      "youtubeDescription": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war\n\nReported via The Guardian.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #PeteHegseth #Democrats #Congress #Iran",
-      "videoQueries": [
-        "Pete Hegseth interview speech news",
-        "Democrats call Pete Hegseth testify news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war.",
-          "layout": "full",
-          "speakerName": "Pete Hegseth",
-          "speakerRole": "American government official and television pe",
-          "subjects": [
-            {
-              "name": "Pete Hegseth",
-              "role": "American government official and television pe",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pete_Hegseth_Official_Portrait.jpg/3840px-Pete_Hegseth_Official_Portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Pete Hegseth news footage",
-          "visualPrompt": "News broadcast footage for Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_0efdebdaaa",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "hookHeadline": "NASDAQ FALLS FOR THE FIRST TIME IN 5 DAYS AS CHIP STOCKS",
-      "viralTitle": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction  #shorts",
-      "summary": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-      "sourceName": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Tue, 22 Dec 2026 07:20:00 -0800",
-      "isTrending": true,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-22T15:50:25.056Z",
-      "heroImageUrl": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRxXvvVAl3XBMpXiSiBlILlqIm7SvCXhL6FUYGxo1FvNtTMtlkF8VEj-CdHPSc",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Nasdaq",
-        "#Live",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Nasdaq",
-        "Live",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates\n\nReported via CNBC.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Nasdaq #Live #fyp #news",
-      "videoQueries": [
-        "Nasdaq falls for the first news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "CNBC",
-          "subjects": [],
-          "videoQuery": "nasdaq falls first time news footage",
-          "visualPrompt": "News broadcast footage for Nasdaq falls for the first time in 5 days as chip stocks react to new restriction bill: Live updates",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_c784329c30",
+      "headline": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/m0KZJMsnSmw",
+      "usedSourceVideoIds": [
+        "dm:xc7uk8y",
+        "dm:xc66cne",
+        "dm:xc7uk96"
+      ],
+      "finishedAt": "2026-12-24T04:23:06.477Z"
+    },
     {
       "id": "wn_dcb8c83d32",
       "headline": "Legendary actor and director Clint Eastwood has died at 96",

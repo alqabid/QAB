@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my11wr3i_6e85",
+    "createdAt": "2026-12-24T04:18:03.438Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0149346a-2bf1-4972-ae41-5b9d78dff057/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/ArtsySuaveMartenPanicBasket-zB4nns7AhGOHkK5w",
+      "videoId": "2966157747",
+      "vodOffset": 6734,
+      "createdAt": "2026-12-22T22:52:19Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::duke-press-doordash-dude-pranking-kai",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "DUKE PRESS DOORDASH DUDE FOR PRANKING KAI",
+      "viewCount": 130,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0149346a-2bf1-4972-ae41-5b9d78dff057/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:ColdCleanMinkPMSTwin-GjLfjBZXiLnF7xg-",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/duke/clip/ColdCleanMinkPMSTwin-GjLfjBZXiLnF7xg-",
+        "videoId": "2966157747",
+        "vodOffset": 5318,
+        "createdAt": "2026-12-23T05:52:38Z",
+        "gameId": "509672",
+        "titleKey": "duke-dennis::lmao-wtf",
+        "streamerName": "Duke Dennis",
+        "streamerHandle": "@DUKE",
+        "platform": "TWITCH",
+        "title": "LMAO WTF",
+        "viewCount": 14,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/9d21806f-031c-4ca1-a2f5-a34c52842aea/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Confronts Doordash Driver After Prank #shorts",
+      "hookHeadline": "DOORDASH DRIVER PRANKED",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "PRANKED",
+      "thumbPill": "WATCH FULL CLIP",
+      "thumbScenePrompt": "Cinematic dark documentary lighting, Duke Dennis confronting a bewildered Doordash delivery driver with silly string residue, dramatic shadows, moody studio atmosphere.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "PRANKED",
+        "bottomLine": "CAUGHT ON TAPE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Dark documentary studio lighting featuring Duke Dennis confronting someone over a prank with moody neon accents."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 21.5,
+          "endSec": 35.5,
+          "reason": "duke confronts prankster over silly string"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 32,
+          "endSec": 54.5,
+          "reason": "funny banter and fan interaction"
+        }
+      ],
+      "introVoText": "Duke Dennis caught the delivery guy red-handed.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "PRANKED"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "PRANKED"
+        }
+      ],
+      "hookReason": "Viewers stay curious to see how Duke Dennis reacts to getting pranked by the delivery guy.",
+      "youtubeDescription": "Duke Dennis handles a wild Doordash delivery prank on stream. \n\nCredit: @DUKE on Twitch\n\n#DukeDennis #shorts #twitch #funny #prank"
+    }
+  },
+  {
     "id": "prop_my0mk6og_32bc",
     "createdAt": "2026-12-23T21:08:22.864Z",
     "status": "PENDING",
@@ -3935,113 +4083,5 @@
     },
     "publishedAt": "2026-12-16T10:27:07.281Z",
     "youtubeUrl": "https://www.youtube.com/shorts/szA6_nmQPRo"
-  },
-  {
-    "id": "prop_mxo726me_9b6d",
-    "createdAt": "2026-12-15T04:21:14.631Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Rakai",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Rakai"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8f1530c2-7476-4f86-91dd-d37ad5a7352e/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/AssiduousSlickRedpandaLitty-tPaQMTAXWqSZ63B2",
-      "videoId": "2958943642",
-      "vodOffset": 12495,
-      "createdAt": "2026-12-15T02:11:39Z",
-      "gameId": "509672",
-      "titleKey": "rakai::mystery-girl",
-      "streamerName": "Rakai",
-      "streamerHandle": "@2XRAKAI",
-      "platform": "TWITCH",
-      "title": "Mystery girl",
-      "viewCount": 1343,
-      "durationSec": 17.9,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8f1530c2-7476-4f86-91dd-d37ad5a7352e/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Rakai Panics When His Screen Almost Shows Everything #shorts",
-      "hookHeadline": "RAKAI PANICS OVER SCREEN LEAK",
-      "thumbKicker": "RAKAI",
-      "thumbHeadline": "CAUGHT ON STREAM",
-      "thumbPill": "SECRET REVEALED",
-      "thumbScenePrompt": "Cinematic dark documentary lighting capturing Rakai looking shocked toward an off-screen monitor, hands raised in panic inside a moody neon studio room.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "RAKAI",
-        "mainTitle": "DONT LOOK",
-        "bottomLine": "STREAM PANIC",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Rakai seated in a gaming chair leaning forward with widened eyes and hands frantically gesturing at the monitor, dressed in a dark hoodie under moody red and gold backlights."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 3.8,
-          "endSec": 17.8,
-          "reason": "frantic panic and funny threat"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Rakai instantly panicked when his private screen almost leaked.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 18,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "CAUGHT ON STREAM"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "CAUGHT ON STREAM"
-        }
-      ],
-      "hookReason": "Sudden panic and genuine frantic shouting create immediate tension that forces viewers to stay and see what was almost exposed.",
-      "youtubeDescription": "Rakai desperately tries to hide his screen before it gets exposed on stream.\n\nCreator: @2XRAKAI on Twitch\n\n#rakai #twitchclips #streamerfails #shorts #exposed"
-    },
-    "publishedAt": "2026-12-15T10:46:44.215Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/jWl7pQu5clM"
   }
 ]
