@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_my21og4u_2767",
+    "createdAt": "2026-12-24T20:59:22.158Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "Duke Dennis",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Duke Dennis"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1e363be7-5e19-43f0-b382-a3a90a0a3eef/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/duke/clip/GentleDeterminedClamMVGame-Y5qBOA_C04Jrg9Bn",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:GentleDeterminedClamMVGame-Y5qBOA_C04Jrg9Bn",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/duke/clip/GentleDeterminedClamMVGame-Y5qBOA_C04Jrg9Bn",
+      "videoId": "2967145973",
+      "vodOffset": 4522,
+      "createdAt": "2026-12-23T23:38:00Z",
+      "gameId": "509672",
+      "titleKey": "duke-dennis::girl-asks-duke-if-she-can-come-christmas-party",
+      "streamerName": "Duke Dennis",
+      "streamerHandle": "@DUKE",
+      "platform": "TWITCH",
+      "title": "A girl asks duke if she can come to the Christmas party😂",
+      "viewCount": 20,
+      "durationSec": 50.7,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/1e363be7-5e19-43f0-b382-a3a90a0a3eef/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Duke Dennis Reacts To A Girl Asking To Come To The Christmas Party #shorts",
+      "hookHeadline": "DUKE DENNIS SHUTS DOWN PARTY INVITE",
+      "thumbKicker": "DUKE DENNIS",
+      "thumbHeadline": "TOO LATE BRO",
+      "thumbPill": "CHRISTMAS PARTY",
+      "thumbScenePrompt": "Moody cinematic portrait of streamer Duke Dennis in dark stylish streetwear illuminated by gold studio spotlights and cold winter shadows.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "DUKE DENNIS",
+        "mainTitle": "TOO LATE",
+        "bottomLine": "PARTY INVITE",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Duke Dennis sitting in dark documentary studio lighting looking directly into camera with high contrast yellow rim lighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 4.9,
+          "endSec": 46.9,
+          "reason": "reading dm asking about christmas party"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Watch Duke Dennis react when a girl DMs him on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "TOO LATE BRO"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "TOO LATE BRO"
+        }
+      ],
+      "hookReason": "Duke's iconic smooth reaction and blunt rejection of late party invites creates instant funny, relatable engagement.",
+      "youtubeDescription": "Duke Dennis reacts on stream after a girl asks if she can come to the Christmas party. \n\nCredit: @DUKE on TWITCH\n\n#DukeDennis #Shorts #Twitch #AMP #Gaming"
+    }
+  },
+  {
     "id": "prop_my1pjm5o_0610",
     "createdAt": "2026-12-24T15:19:41.292Z",
     "status": "PENDING",
@@ -3951,135 +4069,5 @@
     },
     "publishedAt": "2026-12-16T23:02:41.074Z",
     "youtubeUrl": "https://www.youtube.com/shorts/v_LoW-RLvyc"
-  },
-  {
-    "id": "prop_mxq9x587_a489",
-    "createdAt": "2026-12-16T15:16:50.743Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Ray",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Ray"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2aa20e85-8a90-44ce-9ce2-613363360e46/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/FineSuperManateeStinkyCheese-WaBQ1LlLax6IuT9Q",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:FineSuperManateeStinkyCheese-WaBQ1LlLax6IuT9Q",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/rayasianboy/clip/FineSuperManateeStinkyCheese-WaBQ1LlLax6IuT9Q",
-      "videoId": "2959828521",
-      "vodOffset": 7574,
-      "createdAt": "2026-12-16T00:34:14Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Ray",
-      "streamerHandle": "@RAYASIANBOY",
-      "platform": "TWITCH",
-      "title": "fanet",
-      "viewCount": 18,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2aa20e85-8a90-44ce-9ce2-613363360e46/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/e28abf74-6b35-4952-ad1a-d014efee48bc-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "When Fans Mistake You For Someone Else With Ray 💀 #shorts",
-      "hookHeadline": "THEY THOUGHT HE WAS SOMEONE ELSE",
-      "thumbKicker": "RAY",
-      "thumbHeadline": "WRONG GUY",
-      "thumbPill": "PURE AWKWARD",
-      "thumbScenePrompt": "Cinematic dark documentary lighting with Ray standing in an energetic urban setting looking baffled as fans swarm the wrong person under dramatic rim light.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "RAY",
-        "mainTitle": "WRONG GUY",
-        "bottomLine": "TOTAL CONFUSION",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Ray in a sleek oversized black streetwear hoodie looking sideways with a smirk while surrounded by shadowy figures in a moody urban night setting with crimson rim lighting."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 0.1,
-          "endSec": 11.5,
-          "reason": "fans mistake him for phantom"
-        },
-        {
-          "startSec": 24.5,
-          "endSec": 34,
-          "reason": "hilarious reaction to taking food plate"
-        },
-        {
-          "startSec": 40,
-          "endSec": 51.7,
-          "reason": "chaotic age and snacks banter"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Fans rushed in expecting someone else entirely on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "WRONG GUY"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "WRONG GUY"
-        }
-      ],
-      "hookReason": "Viewers love secondhand embarrassment and awkward mistaken identity encounters in real life.",
-      "youtubeDescription": "Fans approached thinking they met Phantom while Ray was right there watching the awkward mix-up unfold.\n\nCredit: @RAYASIANBOY on Twitch\n\n#ray #rayasianboy #streamer #irl #twitch #shorts"
-    },
-    "publishedAt": "2026-12-16T22:56:07.568Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/FArHFCLMpPU"
   }
 ]
