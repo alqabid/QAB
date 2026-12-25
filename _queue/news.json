@@ -1,6 +1,583 @@
 {
-  "updatedAt": "2026-12-25T11:34:17.729Z",
+  "updatedAt": "2026-12-25T18:33:23.942Z",
   "stories": [
+    {
+      "id": "wn_560f11f145",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Newcastle United take new stadium plans to supporters as January sessions approach",
+      "hookHeadline": "NEWCASTLE STADIUM PLAN VOTE",
+      "viralTitle": "Newcastle United reveal stadium plans to fans #shorts",
+      "summary": "Newcastle United is taking its new stadium plans to supporters ahead of January sessions.",
+      "sourceName": "Football Ground Guide",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb2tBcTI3NTc4eTlaLUpiWVIwLUJ0YW5od2VZNjV4djVCRWVEZ3hoUFlZX2p6Q0FFVkxpek5Td09OMXZjQURLYnJpLTY3RFA3UmhYRG1FZ3VGaTNGSFlnV1ROcGt2Tm9meFlvNUs0b2tVaXJYTmZsM1BGdm5GWnVLNWljN1pXQ3E1b1dhYTNJLU5DTGpIWms5R2JpTEx6NS1KZldRRzVHNnBVOFJvSXhEU0pFbjNtcFNWeWp2OVo5UVlQdw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 18:16:53 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Newcastle",
+      "createdAt": "2026-12-25T18:32:14.726Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Newcastle United",
+          "canonicalTitle": "Newcastle United F.C.",
+          "role": "Association football club in England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Newcastle",
+        "#NUFC",
+        "#PremierLeague",
+        "#FootballNews",
+        "#Stadium",
+        "#Magpies",
+        "#Football",
+        "#SportsNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Newcastle United",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "NewcastleUnited",
+        "January",
+        "fyp",
+        "news",
+        "Newcastle",
+        "NUFC",
+        "PremierLeague"
+      ],
+      "youtubeDescription": "Newcastle United take new stadium plans to supporters as January sessions approach\nNewcastle United is taking its new stadium plans to supporters ahead of January sessions.\nReported via Football Ground Guide.\nFollow @qabid1 for fast daily world news.\n#Newcastle #NUFC #PremierLeague #FootballNews #Stadium #Magpies #Football #SportsNews #shorts #viral #trending #worldnews",
+      "videoQueries": [
+        "Newcastle United stadium plans announcement",
+        "Newcastle United January supporter sessions",
+        "Newcastle United fan reaction stadium vote",
+        "Newcastle United new stadium plans announcement",
+        "Newcastle United supporters meeting January",
+        "Newcastle United stadium voting process"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Newcastle United is taking its new stadium plans directly to supporters.",
+          "layout": "full",
+          "videoQuery": "Newcastle United stadium plans announcement",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of St James' Park with a digital overlay of stadium concept blueprints.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The club prepares fans for the upcoming January meeting sessions.",
+          "layout": "full",
+          "videoQuery": "Newcastle United January supporter sessions",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of a calendar highlighting January dates with a clock ticking.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Supporters will review the proposed changes before final decisions are made.",
+          "layout": "full",
+          "videoQuery": "Newcastle United fan reaction stadium vote",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Crowd of magpie-clad fans holding up phones and looking at documents.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_e240e072b3",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Dortmund and Newcastle United keen on Lazio midfielder Belahyane",
+      "hookHeadline": "DORTMUND & NEWCASTLE TARGET LAZIO STAR",
+      "viralTitle": "Dortmund & Newcastle Want Lazio Midfielder #shorts",
+      "summary": "Borussia Dortmund and Newcastle United are actively interested in signing Lazio midfielder Belahyane.",
+      "sourceName": "Bulinews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRjctekE4NEhQemhlQk9nTVQwQVh1SlBYaUl0b2JDbG5KZUc1VEk0d0NjRDgyeEdoanZ5TzRxNEptdWVVT0NWZUZSNmp3T0c5VktOUWVHd0VYTEw0NmZNbWk4T0xzVW00TmpBbVdSMWw1Z042dUNQUXE0aHVWWlNrXzFqV1FPdjhBMFE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 18:27:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Newcastle",
+      "createdAt": "2026-12-25T18:32:17.043Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Newcastle United",
+          "canonicalTitle": "Newcastle United F.C.",
+          "role": "Association football club in England",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Dortmund",
+        "#Newcastle",
+        "#Lazio",
+        "#TransferNews",
+        "#Belahyane",
+        "#Football",
+        "#Soccer",
+        "#BVB",
+        "#NUFC",
+        "#PremierLeague",
+        "#Bundesliga",
+        "#FootballTransfers"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Newcastle United",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "NewcastleUnited",
+        "Dortmund",
+        "Lazio",
+        "Belahyane",
+        "Newcastle",
+        "TransferNews",
+        "Football"
+      ],
+      "youtubeDescription": "Dortmund and Newcastle United keen on Lazio midfielder Belahyane\nBorussia Dortmund and Newcastle United are actively interested in signing Lazio midfielder Belahyane.\nReported via Bulinews.\nFollow @qabid1 for fast daily world news.\n#Dortmund #Newcastle #Lazio #TransferNews #Belahyane #Football #Soccer #BVB #NUFC #PremierLeague #Bundesliga #FootballTransfers",
+      "videoQueries": [
+        "Lazio midfielder Belahyane transfer rumors",
+        "Newcastle United transfer news Belahyane",
+        "Lazio football club midfielders",
+        "Borussia Dortmund transfer target Belahyane",
+        "Newcastle United interview speech news",
+        "Dortmund and Newcastle United keen news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Borussia Dortmund and Newcastle United are both targeting Lazio midfielder Belahyane.",
+          "layout": "full",
+          "videoQuery": "Lazio midfielder Belahyane transfer rumors",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Borussia Dortmund and Newcastle United logos with Lazio player Belahyane highlighted in the center.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Both clubs are keen to secure the midfielder's signature for their squads.",
+          "layout": "full",
+          "videoQuery": "Newcastle United transfer news Belahyane",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of Newcastle and Dortmund training grounds with text overlay 'Transfer Interest'.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Lazio fans will be watching closely as this transfer battle intensifies.",
+          "layout": "full",
+          "videoQuery": "Lazio football club midfielders",
+          "speakerName": "Narrator",
+          "speakerRole": "Sports Anchor",
+          "subjects": [
+            {
+              "name": "Newcastle United",
+              "role": "Association football club in England",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Lazio stadium crowd reacting with anticipation, overlaid with transfer market graphics.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c6dd35e102",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Disney’s Twist on Our Family’s Favorite Christmas Food Tradition",
+      "hookHeadline": "DISNEY'S SHOCKING TWIST ON CLASSIC CHRISTMAS FOOD",
+      "viralTitle": "Disney's Twist on Our Family's Favorite Christmas Food #shorts",
+      "summary": "Disney reimagines a traditional American Christmas dish in their new film adaptation.",
+      "sourceName": "Disney Tourist Blog",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNUNHVWJhUjY1QzJuQzk0SVNKWTVabFRITmlJMnZaMk1BWFVPeFV3cGJmM3hJYmQ1eTBwc3p0Zi1qTGFYdC1VWENHUEVzcXEyRlJta3o4X2wxQVh0VEpTM1pDS2ZGLUV0WXExUW94SE5mMXlpT3pTdzJaMDFncXBvRE1WVHU5eGtvdmsxdVRUcjI2bjZ4b2hmaGFROWtYZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 14:15:52 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-25T18:32:22.710Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Our_Family_Wedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Our Family",
+          "canonicalTitle": "Our Family Wedding",
+          "role": "2010 American film",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Our_Family_Wedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Disney",
+        "#Christmas",
+        "#Foodie",
+        "#Shorts",
+        "#Entertainment",
+        "#Film",
+        "#Tradition",
+        "#DisneyMagic",
+        "#Holiday",
+        "#News",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Our Family",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "OurFamily",
+        "Disney",
+        "Twist",
+        "Family",
+        "Christmas",
+        "Foodie",
+        "Shorts",
+        "Entertainment"
+      ],
+      "youtubeDescription": "Disney’s Twist on Our Family’s Favorite Christmas Food Tradition\nDisney reimagines a traditional American Christmas dish in their new film adaptation.\nReported via Disney Tourist Blog.\nFollow @qabid1 for fast daily world news.\n#Disney #Christmas #Foodie #Shorts #Entertainment #Film #Tradition #DisneyMagic #Holiday #News #shorts #viral",
+      "videoQueries": [
+        "Disney film Our Family food tradition",
+        "Disney adaptation holiday dish",
+        "Our Family 2010 film food scene",
+        "Disney film Christmas food tradition",
+        "Disney holiday movie cuisine",
+        "Our Family interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Disney twists Our Family food tradition",
+          "layout": "full",
+          "videoQuery": "Disney film Our Family food tradition",
+          "speakerName": "Disney",
+          "speakerRole": "Production Studio",
+          "subjects": [
+            {
+              "name": "Our Family",
+              "role": "2010 American film",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Our_Family_Wedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Disney’s Twist on Our Family’s Favorite Christmas Food Tradition",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Christmas dish gets new spin",
+          "layout": "full",
+          "videoQuery": "Disney adaptation holiday dish",
+          "speakerName": "Disney",
+          "speakerRole": "Production Studio",
+          "subjects": [
+            {
+              "name": "Our Family",
+              "role": "2010 American film",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Our_Family_Wedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Disney’s Twist on Our Family’s Favorite Christmas Food Tradition",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans react to creative change",
+          "layout": "full",
+          "videoQuery": "Our Family 2010 film food scene",
+          "speakerName": "Fans",
+          "speakerRole": "Audience",
+          "subjects": [
+            {
+              "name": "Our Family",
+              "role": "2010 American film",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Our_Family_Wedding.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Disney’s Twist on Our Family’s Favorite Christmas Food Tradition",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_0b6ea2f5ea",
+      "category": "politics",
+      "region": "europe",
+      "newsStyle": "tabloid-brief",
+      "headline": "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments",
+      "hookHeadline": "CM REVANTH REDDY TO TOUR ITALY, DAVOS SUMMIT IN JANUARY ",
+      "viralTitle": "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments #shorts",
+      "summary": "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments",
+      "sourceName": "Deccan Chronicle",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbWhnWFZiblktcWdwQmZBN0Z6NXlTSFpJLUxVcWVxbm01RGNSWFE5MElCbTdkalVnZ21XY3REQ3lqZ1NydUV4TUZzbGhNR0owdHZ5VTlRZDEtNjBySGI2OElNWWxjakJnaGRyTlBZLThqQW5UTjlpV25mLUh3ZU5GT1NCdktYUXFRSTlhUXN5MXdBczNmZ1RVVUdtd3l4UlRpMFhCdV91eUlqYXhTTUh4cEJwNWhQMElmU05CMEw1Tm9hd1hIN3VBQmdfVFlJeGE1V01NUEc3YjNfSXJiVjRZ0gHkAUFVX3lxTE1Pb0ltSmw2aEtHYTZCcWliVzdGWk9BM2hhdTJZSHNvazJ5Y2huZ2RBSzFxNVRiSjZSV1NONEE1TVpTbXFsVjlMNXhaQWlMZ0FqR2libkZ1RGdoQUFBVktIU2NBV3MxenplaURUaXRwY1lHbkowZkVBUUV4dGoxcGxmUlhZVVZGZy1mYXZIZHpOYllOeFJhS0p4NldrbmdRYmNkaURRUVQyRkhPV3BzcEpndXlJOEtURG9lY1pjTWhGb0ZseEtLdHkzRGdfeVMyRUhRcHg5S0xWRmNmd3VIaFA1dDQwaw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 15:13:24 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T18:32:24.220Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "CM Revanth Reddy",
+          "canonicalTitle": "Revanth Reddy",
+          "role": "Chief Minister of Telangana (born 1969)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "January To Woo",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/S.K.H._Lam_Woo_Memorial_Secondary_School_in_January_2023.jpg/1280px-S.K.H._Lam_Woo_Memorial_Secondary_School_in_January_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#CMRevanthReddy",
+        "#JanuaryToWoo",
+        "#RevanthReddy",
+        "#TourItaly"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "CM Revanth Reddy",
+        "January To Woo",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "CMRevanthReddy",
+        "JanuaryToWoo",
+        "RevanthReddy",
+        "TourItaly"
+      ],
+      "youtubeDescription": "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments\n\nReported via Deccan Chronicle.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #CMRevanthReddy #JanuaryToWoo #RevanthReddy #TourItaly",
+      "videoQueries": [
+        "CM Revanth Reddy interview speech news",
+        "Revanth Reddy Tour Italy Davos news clip",
+        "January To Woo news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments.",
+          "layout": "full",
+          "speakerName": "CM Revanth Reddy",
+          "speakerRole": "Chief Minister of Telangana (born 1969)",
+          "subjects": [
+            {
+              "name": "CM Revanth Reddy",
+              "role": "Chief Minister of Telangana (born 1969)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "CM Revanth Reddy news footage",
+          "visualPrompt": "News broadcast footage for CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_409e9b6333",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Wait Donnell speaks fluent Korean?",
+      "hookHeadline": "WAIT DONNELL SPEAKS FLUENT KOREAN?",
+      "viralTitle": "Wait Donnell speaks fluent Korean? #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=z72jattta8Y",
+      "videoRefUrl": "https://www.youtube.com/watch?v=z72jattta8Y",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-24T21:00:33+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T18:32:25.029Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/z72jattta8Y/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#WaitDonnell",
+        "#Korean",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "WaitDonnell",
+        "Korean",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "Wait Donnell speaks fluent Korean?\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #WaitDonnell #Korean #fyp #news",
+      "videoQueries": [
+        "Wait Donnell speaks fluent Korean news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Wait Donnell speaks fluent Korean?.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "wait donnell speaks fluent news footage",
+          "visualPrompt": "News broadcast footage for Wait Donnell speaks fluent Korean?",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "wait donnell speaks fluent news",
+          "visualPrompt": "Direct news footage showing key figures in Wait Donnell speaks fluent Korean?",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_21c28c0ed2",
       "category": "world",
@@ -104,250 +681,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b2c8ddf6e5",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Who's playing in the NFL Christmas games? Triple-header schedule",
-      "hookHeadline": "NFL CHRISTMAS TRIPLE-HEADER CONFIRMED",
-      "viralTitle": "3 NFL Games On Christmas Day! 🎄#shorts",
-      "summary": "The NFL has confirmed a triple-header schedule for Christmas Day games.",
-      "sourceName": "The Oklahoman",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNclVWRm95MEluZ3J3TGt3bUI4cE5TY0lYckRZdEdoZ0Z4enNSU3c3WXpnTFJkbFBZZUp0eTBTRDNTbUF2NzVFMHZ2dXplNHEwNmdBSzRGRkpGaEpHMjMtQ3pGTVAzLVplU2RLMWJuejZFSVQxX3lVSVYyN2Z0c2s3bzZvMTJQcnUwM01xcFlzMjFPekkzWUlsWXF2Uk9Iek5IeGxqUENEMHVIM3JHNHpMd2xGY25sUGp0MS16X2lPcFUzNXk3ZWc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 11:02:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "christmas",
-      "createdAt": "2026-12-25T11:28:10.389Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "NFL Christmas",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NFL",
-        "#ChristmasGames",
-        "#TripleHeader",
-        "#Football",
-        "#NFTonChristmas",
-        "#SportsNews",
-        "#HolidayGames",
-        "#NFLNews",
-        "#FootballFans",
-        "#ChristmasDay",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "NFL Christmas",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NFLChristmas",
-        "Christmas",
-        "Triple",
-        "fyp",
-        "NFL",
-        "ChristmasGames",
-        "TripleHeader"
-      ],
-      "youtubeDescription": "Who's playing in the NFL Christmas games? Triple-header schedule\nThe NFL has confirmed a triple-header schedule for Christmas Day games.\nReported via The Oklahoman.\nFollow @qabid1 for fast daily world news.\n#NFL #ChristmasGames #TripleHeader #Football #NFTonChristmas #SportsNews #HolidayGames #NFLNews #FootballFans #ChristmasDay #shorts #viral",
-      "videoQueries": [
-        "NFL Christmas Day triple header announcement",
-        "NFL Christmas Day game schedule graphics",
-        "NFL Christmas games confirmed schedule news",
-        "NFL Christmas Day triple header schedule",
-        "NFL Christmas games announcement",
-        "NFL holiday football schedule details"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The NFL is locking in a triple-header for Christmas Day.",
-          "layout": "full",
-          "videoQuery": "NFL Christmas Day triple header announcement",
-          "speakerName": "NFL Christmas",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "NFL Christmas",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Dynamic graphic showing three football fields side-by-side under Christmas lights, bold text 'TRIPLE HEADER'.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fans will watch three separate games on the big day.",
-          "layout": "full",
-          "videoQuery": "NFL Christmas Day game schedule graphics",
-          "speakerName": "NFL Christmas",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "NFL Christmas",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing three different stadium crowds cheering simultaneously, festive holiday decorations visible.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This massive schedule confirms the holiday football lineup.",
-          "layout": "full",
-          "videoQuery": "NFL Christmas games confirmed schedule news",
-          "speakerName": "NFL Christmas",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "NFL Christmas",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up of a TV screen displaying the NFL Christmas Day schedule with 'CONFIRMED' stamp overlay.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_758f00938b",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "The ‘Harry Potter’ HBO series is finally here: Where to stream the first two episodes now",
-      "hookHeadline": "HARRY POTTER HBO SERIES STREAMING NOW",
-      "viralTitle": "Harry Potter HBO Series First Two Episodes Are Here! #shorts",
-      "summary": "The first two episodes of the Harry Potter HBO series are now available to stream.",
-      "sourceName": "NJ.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPX2t5Ym44MjF5Q2xEQjd3QWdKUHVSZEc0YWxLTThlSFl0bmFNUFprVmdVb3BLZ1NHQ2ktVVNqWkROelpZUV8yTUJ0dXJFbE5udWV4NWxDQzNXZ2JKcExKbUpqLVdHV3N4Zm9iMk5GRFU0UHNpSXR4TERVdFp2elphWnpEU0tNQzVIdU1XYjRYWFMzaGtOOEJyc0hSYlR6dFZyQjh1c0ZnaDdnVHhzajlVQUMzVWZQU2h1anQ3bkVn0gHSAUFVX3lxTE1BQVdXcTcwQWstNXQyTTlkczlkTTB5SWc2Z3VvRnN3ejZEdE1YOGs5WVdJTGREamYtVkhtUlpkbWNMVi1PUktzQWg1dk9yZWhZOWU1QnBSZmtQZkpsTjM1MHhUMm5wbEtzYkUzbFFVbWN2eDh5LVNVa0lyYkpjTzRtcU1nUWE0WGRnVW5pdmI5YV9aUEtab2dWbEpxRXJNQ1VsLXNUdE9nR0pPMjNFbkx6aTB5LURSajRlblczM0RDZ1VUaTlVcEVhUnZKdXd2R2NmQQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 11:01:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "#HarryPotterHBO",
-      "createdAt": "2026-12-25T11:29:05.895Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Harry Potter",
-          "canonicalTitle": "Harry Potter",
-          "role": "Series of fantasy novels by J. K. Rowling",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#HarryPotter",
-        "#HBOMax",
-        "#Streaming",
-        "#Series",
-        "#Entertainment",
-        "#TVNews",
-        "#PopCulture",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Harry Potter",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "HarryPotter",
-        "Where",
-        "fyp",
-        "news",
-        "HBOMax",
-        "Streaming",
-        "Series",
-        "Entertainment"
-      ],
-      "youtubeDescription": "The ‘Harry Potter’ HBO series is finally here: Where to stream the first two episodes now\nThe first two episodes of the Harry Potter HBO series are now available to stream.\nReported via NJ.com.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #HBOMax #Streaming #Series #Entertainment #TVNews #PopCulture #QAB #shorts #viral #trending #celebritynews",
-      "videoQueries": [
-        "Harry Potter HBO series streaming",
-        "Harry Potter first two episodes",
-        "Harry Potter series NJ.com news",
-        "Harry Potter interview speech news",
-        "The Harry Potter HBO series news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "The brand new Harry Potter HBO series is officially here and available to stream.",
-          "layout": "full",
-          "videoQuery": "Harry Potter HBO series streaming",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Close up of a television screen showing the Harry Potter HBO series title card.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fans can now watch the very first two episodes of the anticipated adaptation right away.",
-          "layout": "full",
-          "videoQuery": "Harry Potter first two episodes",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Harry Potter",
-              "role": "Series of fantasy novels by J. K. Rowling",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Displaying a streaming platform interface highlighting the Harry Potter episodes.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -473,250 +806,6 @@
             }
           ],
           "visualPrompt": "News anchor desk with breaking news banner",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_94d199c3e6",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges",
-      "hookHeadline": "CRIMSON DESERT DEV DETAILS SWITCH 2 CHALLENGES",
-      "viralTitle": "Crimson Desert Developer Reveals Nintendo Switch 2 Plans! #shorts",
-      "summary": "The developer of Crimson Desert explains the challenges and reasons behind bringing the upcoming video game to the Nintendo Switch 2.",
-      "sourceName": "GoNintendo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWVRWQ0VOeEc4NTRzUzY5RHpSSy1IRWcwU0NZZ3VYRmhnS1Jud2JWRlRYWnlTdmFhc1VlQ1g1eEJDdjR2eF9oTGxndHRpZ1ZsZ3JsRElzMzJvTE9rUThLTTdHZ2xrZmRiMWxubGtUZFI1S1VVbi1VLUJfMldtLUNJQXliMlNlemNub0EtVGFweU5XZzctR1pjLXNST3gwUlQ3RFN3Z2h5RWZ0M3RzRDdiUlFySUNoRUd0Vkpr?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 06:32:27 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T11:30:39.719Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Crimson Desert",
-          "canonicalTitle": "Crimson Desert",
-          "role": "2026 video game",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CrimsonDesert",
-        "#Switch2",
-        "#Nintendo",
-        "#GamingNews",
-        "#TechNews",
-        "#VideoGames",
-        "#Gamer",
-        "#NintendoSwitch2",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Crimson Desert",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "CrimsonDesert",
-        "Switch",
-        "fyp",
-        "news",
-        "Switch2",
-        "Nintendo",
-        "GamingNews"
-      ],
-      "youtubeDescription": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges\nThe developer of Crimson Desert explains the challenges and reasons behind bringing the upcoming video game to the Nintendo Switch 2.\nReported via GoNintendo.\nFollow @qabid1 for fast daily world news.\n#CrimsonDesert #Switch2 #Nintendo #GamingNews #TechNews #VideoGames #Gamer #NintendoSwitch2 #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Crimson Desert Nintendo Switch 2",
-        "Crimson Desert gameplay trailer",
-        "Nintendo Switch 2 console reveal",
-        "Crimson Desert interview speech news",
-        "Crimson Desert dev explains why news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat_1",
-          "text": "Crimson Desert developers reveal why they are bringing the upcoming video game to the Nintendo Switch 2.",
-          "layout": "full",
-          "videoQuery": "Crimson Desert Nintendo Switch 2",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crimson Desert",
-              "role": "2026 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Cinematic footage of Crimson Desert gameplay.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat_2",
-          "text": "The development team has detailed the specific technical challenges involved in bringing the major title to the new Nintendo hardware.",
-          "layout": "full",
-          "videoQuery": "Crimson Desert gameplay trailer",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Crimson Desert",
-              "role": "2026 video game",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of developer discussing game graphics.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_437b00f42b",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "YVL IS OUTSIDE! Ken Carson is HERE",
-      "hookHeadline": "KEN CARSON CONFIRMS YVL IS OUTSIDE",
-      "viralTitle": "Ken Carson Pulls Up And Denies The Rumors #shorts",
-      "summary": "American rapper Ken Carson officially announced that YVL is outside during a recent Complex feature.",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=JGW1jbRMl_Q",
-      "videoRefUrl": "https://www.youtube.com/watch?v=JGW1jbRMl_Q",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-24T23:00:05+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T11:31:47.456Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/JGW1jbRMl_Q/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Ken Carson",
-          "canonicalTitle": "Ken Carson",
-          "role": "American rapper (born 2000)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#kencarson",
-        "#yvl",
-        "#complex",
-        "#rap",
-        "#hiphop",
-        "#music",
-        "#newmusic",
-        "#trending",
-        "#viral",
-        "#shorts",
-        "#hiphopnews",
-        "#rapnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Ken Carson",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "KenCarson",
-        "Carson",
-        "fyp",
-        "news",
-        "kencarson",
-        "yvl",
-        "complex"
-      ],
-      "youtubeDescription": "YVL IS OUTSIDE! Ken Carson is HERE\nAmerican rapper Ken Carson officially announced that YVL is outside during a recent Complex feature.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#kencarson #yvl #complex #rap #hiphop #music #newmusic #trending #viral #shorts #hiphopnews #rapnews",
-      "videoQueries": [
-        "Ken Carson Complex interview",
-        "Ken Carson YVL is outside",
-        "Ken Carson YouTube Complex",
-        "Ken Carson interview speech news",
-        "YVL OUTSIDE Ken Carson HERE news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "American rapper Ken Carson pulled up to Complex to drop massive updates on the culture.",
-          "layout": "full",
-          "videoQuery": "Ken Carson Complex interview",
-          "speakerName": "Complex Host",
-          "speakerRole": "Interviewer",
-          "subjects": [
-            {
-              "name": "Ken Carson",
-              "role": "American rapper (born 2000)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Ken Carson sitting down for the Complex interview setup.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "The 2000-born hitmaker made it clear that YVL is officially outside right now.",
-          "layout": "full",
-          "videoQuery": "Ken Carson YVL is outside",
-          "speakerName": "Ken Carson",
-          "speakerRole": "American Rapper",
-          "subjects": [
-            {
-              "name": "Ken Carson",
-              "role": "American rapper (born 2000)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Ken Carson speaking directly to the camera during the feature.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "beat-3",
-          "text": "Fans can subscribe to Complex on YouTube and check their socials for the full drop.",
-          "layout": "full",
-          "videoQuery": "Ken Carson YouTube Complex",
-          "speakerName": "Complex Narrator",
-          "speakerRole": "Channel Curator",
-          "subjects": [
-            {
-              "name": "Ken Carson",
-              "role": "American rapper (born 2000)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Complex YouTube channel banner and social media links displayed.",
           "transition": "none",
           "sfx": "none"
         }
@@ -977,244 +1066,45 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_240453e03e",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
-      "hookHeadline": "MODI’S GLOBAL ASCENT AND DOMESTIC DESCENT: THE POLITICS ",
-      "viralTitle": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spec #shorts",
-      "summary": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
-      "sourceName": "Countercurrents",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMGQwUkxPU1E1SkJieHVfa2hpaEh6OWIwTmtJSzJvT3ZXbnlwLS04LVdoX2kxZ2E2clpZenZhVDBZNWxIWHRyMWl2eDJjdEEzTThfbF9yenlJQUIyei1uT2N3SFhxcHF1THdTSGgtblBRVV9BN2s3cnRsT0F3d3NseVQ3WXJGd3VyTGFZaXY2OW9SS1Mwd1JRWlRnZDRlclowX3lTOUVZTktELUFEaXpncTlNaThpQ2dnUlhVaGNPNA?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 03:17:26 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-24T04:23:23.437Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Diplomatic Spectacle",
-          "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#DiplomaticSpectacle",
-        "#Modi",
-        "#GlobalAscent",
-        "#DomesticDescent"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Diplomatic Spectacle",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "DiplomaticSpectacle",
-        "Modi",
-        "GlobalAscent",
-        "DomesticDescent"
-      ],
-      "youtubeDescription": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle\n\nReported via Countercurrents.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #DiplomaticSpectacle #Modi #GlobalAscent #DomesticDescent",
-      "videoQueries": [
-        "Diplomatic Spectacle interview speech news",
-        "Modi Global Ascent and Domestic news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle.",
-          "layout": "full",
-          "speakerName": "Diplomatic Spectacle",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Diplomatic Spectacle",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg/1280px-THOUSAND_TROOPS_ON_PARADE_PROVIDE_SPECTACLE_FOR_COLOMBIA_STATE_VISIT_MOD_45161705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "videoQuery": "Diplomatic Spectacle news footage",
-          "visualPrompt": "News broadcast footage for Modi’s Global Ascent and Domestic Descent: The Politics Behind the Diplomatic Spectacle",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_234b95eef5",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nintendo bringing back 2026 Switch Online icons",
-      "hookHeadline": "NINTENDO BRINGING BACK 2026 SWITCH ONLINE ICONS",
-      "viralTitle": "Nintendo bringing back 2026 Switch Online icons #shorts",
-      "summary": "Nintendo bringing back 2026 Switch Online icons",
-      "sourceName": "Nintendo Everything",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQkJLb2o2VXhhaWt2Q1B4aTI1T0M5RWpfNmcyZVd6bF9yVkxlSW51b19tdlNNYmJxVGZKb2x3QkRBTFdPamVrZFJhOE1LSFA5QlVJSzU2amtxN0M4SlVfNnB5aWRkQUdMS3Fob2xDVDAyb1VVQTUtdjI4UjdZMGR1NXlWQXVtUQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 01:17:15 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-24T04:23:24.312Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Nintendo",
-        "#SwitchOnline",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Nintendo",
-        "SwitchOnline",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Nintendo bringing back 2026 Switch Online icons\n\nReported via Nintendo Everything.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Nintendo #SwitchOnline #fyp #news",
-      "videoQueries": [
-        "Nintendo bringing back 2026 Switch news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Nintendo bringing back 2026 Switch Online icons.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Nintendo Everything",
-          "subjects": [],
-          "videoQuery": "nintendo bringing back 2026 news footage",
-          "visualPrompt": "News broadcast footage for Nintendo bringing back 2026 Switch Online icons",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_91967e7475",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
-      "hookHeadline": "TRAVIS SCOTT TEAMS UP WITH ‘GTA VI’ STAR MANNI L. PEREZ ",
-      "viralTitle": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’  #shorts",
-      "summary": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
-      "sourceName": "Rolling Stone",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQ2hiQTFJRGVMZUp3SFdrQXRCenBlTnpVOUtnRGlnRGpLWHhocUhCeWR1X25zb2xnam5TbjlxLWxONE82bGFWNk1OOGJzTDlIZnBCdHdDRjA3cnNNSkNyU1JxMW1pYXlWcDhPajhXWk9YeXZhQU44TzJBNHBaYzd1TDU5NENGSGZWS2ZKbW9Qbld3R1NNMDk4SGlHUHV5LTFZN1NtZWY3dmlKaGtPMDBEQTNSNGtEeWRI?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 00:48:36 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-24T04:23:24.956Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#TravisScott",
-        "#Teams",
-        "#With",
-        "#StarManni"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScott",
-        "Teams",
-        "With",
-        "StarManni"
-      ],
-      "youtubeDescription": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video\n\nReported via Rolling Stone.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Teams #With #StarManni",
-      "videoQueries": [
-        "Travis Scott Teams With GTA news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Rolling Stone",
-          "subjects": [],
-          "videoQuery": "travis scott teams star news footage",
-          "visualPrompt": "News broadcast footage for Travis Scott Teams Up With ‘GTA VI’ Star Manni L. Perez for ‘Burn This Shit Down’ Video",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_94d199c3e6",
+      "headline": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/T0wCDoYdp8s",
+      "usedSourceVideoIds": [
+        "dm:xao4qoi"
+      ],
+      "finishedAt": "2026-12-25T18:32:09.564Z"
+    },
+    {
+      "id": "wn_437b00f42b",
+      "headline": "YVL IS OUTSIDE! Ken Carson is HERE",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-25T18:27:06.301Z"
+    },
+    {
+      "id": "wn_758f00938b",
+      "headline": "The ‘Harry Potter’ HBO series is finally here: Where to stream the first two episodes now",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-25T18:24:46.929Z"
+    },
+    {
+      "id": "wn_b2c8ddf6e5",
+      "headline": "Who's playing in the NFL Christmas games? Triple-header schedule",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-25T18:20:34.984Z"
+    },
     {
       "id": "wn_da0b73f7f5",
       "headline": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast",

@@ -1,5 +1,163 @@
 [
   {
+    "id": "prop_my3bbr19_6fca",
+    "createdAt": "2026-12-25T18:17:12.093Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a64ca31a-4ed2-49d1-bc0e-be957f2096f7/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/UnusualTentativeSquidJonCarnage-zf7SBnRXPHr6Z753",
+      "videoId": "2940111158",
+      "vodOffset": 12801,
+      "createdAt": "2026-12-02T02:27:03Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "tota",
+      "viewCount": 3245,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a64ca31a-4ed2-49d1-bc0e-be957f2096f7/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:ScrumptiousCarelessRaisinCmonBruh-2d3lqaMNuHtVQ1Fi",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/totaamc/clip/ScrumptiousCarelessRaisinCmonBruh-2d3lqaMNuHtVQ1Fi",
+        "videoId": "2940111158",
+        "vodOffset": 11891,
+        "createdAt": "2026-12-02T16:38:15Z",
+        "gameId": "509672",
+        "titleKey": "",
+        "streamerName": "Tota",
+        "streamerHandle": "@TOTAAMC",
+        "platform": "TWITCH",
+        "title": "tota",
+        "viewCount": 1018,
+        "durationSec": 60,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/5abca9f2-811e-46e1-9da8-eea9128cb43e/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Put FP On The Spot Live! 😱 #shorts",
+      "hookHeadline": "TOTA CALLS OUT FP ON STREAM",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "CALLS OUT FP",
+      "thumbPill": "WATCH MOMENT",
+      "thumbScenePrompt": "Dark documentary studio scene featuring streamer Tota illuminated by sharp green rim lighting in a futuristic dark setting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "CALLED OUT",
+        "bottomLine": "FP ON SPOT",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota wearing stylish dark streetwear in a dark studio ambient room with neon green highlights, looking directly at the camera with dramatic hand gesture."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 5.5,
+          "endSec": 16,
+          "reason": "energetic banter hyping up Bruninha"
+        },
+        {
+          "startSec": 20.5,
+          "endSec": 30,
+          "reason": "calling out FP to bring the rhythm"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 7.5,
+          "endSec": 24.5,
+          "reason": "singing along to energetic funk track"
+        },
+        {
+          "startSec": 40.5,
+          "endSec": 59.1,
+          "reason": "fast beat chant and sudden reaction"
+        }
+      ],
+      "introVoText": "Tota put FP on the spot on stream right here.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 70,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "CALLS OUT FP"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "CALLS OUT FP"
+        }
+      ],
+      "hookReason": "Fast energy and sudden crew callout build suspense for how FP will handle the rhythm.",
+      "youtubeDescription": "Tota calls out FP and challenges the rhythm live on stream.\n\nCredit: @TOTAAMC on TWITCH\n\n#tota #twitch #shorts #viral"
+    }
+  },
+  {
     "id": "prop_my2wefgi_6b16",
     "createdAt": "2026-12-25T11:19:22.818Z",
     "status": "PENDING",
@@ -3858,155 +4016,5 @@
     },
     "publishedAt": "2026-12-21T14:47:00.792Z",
     "youtubeUrl": "https://www.youtube.com/shorts/gHjlyzev-XI"
-  },
-  {
-    "id": "prop_mxr15z02_7e1b",
-    "createdAt": "2026-12-17T03:59:32.210Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/747462bf-419f-4fc2-b269-c2883021f1af/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/ManlySpicyKaleBatChest-Y7ARqbC9WZFQK9iT",
-      "videoId": "2940111158",
-      "vodOffset": 2970,
-      "createdAt": "2026-12-11T18:45:32Z",
-      "gameId": "509672",
-      "titleKey": "tota::just-chill",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "Just chill clip",
-      "viewCount": 830,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/747462bf-419f-4fc2-b269-c2883021f1af/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:EphemeralSnappyNeanderthalMoreCowbell-4j1UA5ZgfW1IRRrL",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/totaamc/clip/EphemeralSnappyNeanderthalMoreCowbell-4j1UA5ZgfW1IRRrL",
-        "videoId": "2940111158",
-        "vodOffset": 9170,
-        "createdAt": "2026-12-11T18:48:43Z",
-        "gameId": "509672",
-        "titleKey": "tota::bro-having-fun",
-        "streamerName": "Tota",
-        "streamerHandle": "@TOTAAMC",
-        "platform": "TWITCH",
-        "title": "Bro having fun",
-        "viewCount": 202,
-        "durationSec": 30,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/de372b46-81e2-47a0-8bc5-a866b5ad794d/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota Lost His Mind Freestyling on Stream 💀 #shorts",
-      "hookHeadline": "TOTA DROPS UNEXPECTED TRAP BARS",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "DROPPED CRAZY BARS",
-      "thumbPill": "WENT UNHINGED",
-      "thumbScenePrompt": "Cinematic dark documentary studio portrait of streamer Tota under moody neon magenta and cyan rim lighting with a high-end streaming microphone.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "TOTA",
-        "mainTitle": "WILD BARS",
-        "bottomLine": "ZERO FILTER",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota leaning into a dark metallic studio microphone wearing an oversized dark streetwear hoodie, dramatic cinematic contrast with subtle pink smoke wafting in the background."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 10,
-          "endSec": 26.3,
-          "reason": "shocking and chaotic interaction leading to a wild question"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 21,
-          "endSec": 29.5,
-          "reason": "high energy countdown and chaotic hype moment"
-        }
-      ],
-      "introVoText": "Tota started dropping wild rhymes completely out of nowhere.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "DROPPED CRAZY BARS"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "DROPPED CRAZY BARS"
-        }
-      ],
-      "hookReason": "Viewers stick around to hear what bizarre phrase or rhyme Tota drops next as the energy escalates.",
-      "youtubeDescription": "Tota (@TOTAAMC) went totally off the rails during this stream. Watch the full moment!\n\nCredit: @TOTAAMC on Twitch\n\n#tota #twitch #livestream #freestyle #shorts"
-    },
-    "publishedAt": "2026-12-21T14:47:14.832Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/SV_GXbD0yGI"
   }
 ]
