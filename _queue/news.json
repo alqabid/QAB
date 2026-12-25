@@ -1,6 +1,594 @@
 {
-  "updatedAt": "2026-12-25T18:33:23.942Z",
+  "updatedAt": "2026-12-25T23:48:07.074Z",
   "stories": [
+    {
+      "id": "wn_716f07812e",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "The Detroit Lions are officially playoff-bound. With the Green Bay Packers’ loss to the Chicago Bears, the Lions clinched a 2026 NFL playoffs spot. See link below ⬇️ 📸 Geoff Stellfox, Getty Images",
+      "hookHeadline": "LIONS CLINCH 2026 PLAYOFF SPOT",
+      "viralTitle": "Detroit Lions Officially In 2026 Playoffs #shorts",
+      "summary": "The Detroit Lions secured a 2026 NFL playoff berth following the Green Bay Packers' loss to the Chicago Bears.",
+      "sourceName": "Facebook",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQnkzVWp6RldySnlueGVkQlFHd1RJdnltdFJlTVhadU5oVUtJS3c0NFZJLS11RDQ5bk54WW8zdUxMZ2J6NXliNHFNeDhhUWNBRFdMUGlRbW1XdmxxSWVKSEdFYzNDZ3c4Q2xNeTF6UWxqVlJRWUpramV2aHJyWVA0dFFlVkNqMkhub3h6d2g2S25oLWFSbVJ0ZDdDaGY2UXZyU0VOckR5eFRpTEtwN0Z6SVZsa3J5SXBXZHBwaVBpZHBDNDc2NTdTMnl1ZDQzaXVxVjVkNkNSU1NVZjFENjhv?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 23:30:29 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Packers",
+      "createdAt": "2026-12-25T23:46:12.619Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Detroit_Lions_logo.svg/250px-Detroit_Lions_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Detroit Lions",
+          "canonicalTitle": "Detroit Lions",
+          "role": "NFL team in Detroit, Michigan",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Detroit_Lions_logo.svg/250px-Detroit_Lions_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Green Bay Packers",
+          "canonicalTitle": "Green Bay Packers",
+          "role": "NFL team in Green Bay, Wisconsin",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Green_Bay_Packers_logo.svg/250px-Green_Bay_Packers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Chicago Bears",
+          "canonicalTitle": "Chicago Bears",
+          "role": "NFL team in Chicago, Illinois",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/Chicago_Bears_logo_primary.svg/330px-Chicago_Bears_logo_primary.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#DetroitLions",
+        "#NFLPlayoffs",
+        "#LionsNation",
+        "#GreenBayPackers",
+        "#ChicagoBears",
+        "#NFLNews",
+        "#SportsViral",
+        "#FootballHighlights",
+        "#PlayoffBound",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Detroit Lions",
+        "Green Bay Packers",
+        "Chicago Bears",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "DetroitLions",
+        "GreenBayPackers",
+        "ChicagoBears",
+        "With",
+        "NFLPlayoffs"
+      ],
+      "youtubeDescription": "The Detroit Lions are officially playoff-bound. With the Green Bay Packers’ loss to the Chicago Bears, the Lions clinched a 2026 NFL playoffs spot. See link below ⬇️ 📸 Geoff Stellfox, Getty Images\nThe Detroit Lions secured a 2026 NFL playoff berth following the Green Bay Packers' loss to the Chicago Bears.\nReported via Facebook.\nFollow @qabid1 for fast daily world news.\n#DetroitLions #NFLPlayoffs #LionsNation #GreenBayPackers #ChicagoBears #NFLNews #SportsViral #FootballHighlights #PlayoffBound #shorts #viral #trending",
+      "videoQueries": [
+        "Detroit Lions 2026 playoff clinch",
+        "Green Bay Packers loss to Chicago Bears",
+        "Detroit Lions fans celebrate playoff spot",
+        "Detroit Lions 2026 playoff clinch reaction",
+        "NFL standings Detroit Lions vs Green Bay",
+        "Detroit Lions interview speech news"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Detroit Lions are officially locked into the 2026 NFL playoffs.",
+          "layout": "full",
+          "videoQuery": "Detroit Lions 2026 playoff clinch",
+          "speakerName": "Detroit Lions",
+          "speakerRole": "NFL Team",
+          "subjects": [
+            {
+              "name": "Detroit Lions",
+              "role": "NFL team in Detroit, Michigan",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Detroit_Lions_logo.svg/250px-Detroit_Lions_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Bold graphic overlay with Detroit Lions logo and 'PLAYOFFS CLINCHED' text, stadium background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This happened after the Green Bay Packers lost to the Chicago Bears.",
+          "layout": "full",
+          "videoQuery": "Green Bay Packers loss to Chicago Bears",
+          "speakerName": "Green Bay Packers",
+          "speakerRole": "NFL Team",
+          "subjects": [
+            {
+              "name": "Green Bay Packers",
+              "role": "NFL team in Green Bay, Wisconsin",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Green_Bay_Packers_logo.svg/250px-Green_Bay_Packers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            },
+            {
+              "name": "Chicago Bears",
+              "role": "NFL team in Chicago, Illinois",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/Chicago_Bears_logo_primary.svg/330px-Chicago_Bears_logo_primary.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Packers dejected players and Bears celebrating, score bug visible.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The Lions now secure their spot for the upcoming postseason.",
+          "layout": "full",
+          "videoQuery": "Detroit Lions fans celebrate playoff spot",
+          "speakerName": "Detroit Lions",
+          "speakerRole": "NFL Team",
+          "subjects": [
+            {
+              "name": "Detroit Lions",
+              "role": "NFL team in Detroit, Michigan",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Detroit_Lions_logo.svg/250px-Detroit_Lions_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Montage of Lions fans cheering in stands, confetti falling, high energy atmosphere.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f281246391",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Merry Christmas, now let’s watch the Braves win the 2021 World Series",
+      "hookHeadline": "BRAVES WIN 2021 WORLD SERIES IN HOLIDAY SPIRIT",
+      "viralTitle": "Braves Win 2021 World Series: Christmas Cheer #shorts",
+      "summary": "The Atlanta Braves secured the 2021 World Series title, marking a festive victory for the franchise.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQR0thLTR3cEg3a1ZpRjhBajY0eF9jbk55aU1pN2pDeGpyNWpremRVZS1lb1k1eFhuajNUWWs1X0gzYzJiODBQcmoyYkJSM29SZ3pJa3dGN0JXUmdEZXlwUWFiUklGbV8xRWhKS1AweWxqc2FaQmNIa3A1VnRHT0dnUmk0Q09yVGFhR1E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 20:00:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Merry Christmas",
+      "createdAt": "2026-12-25T23:46:14.199Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Merry Christmas",
+          "canonicalTitle": "Merry Christmas Everyone",
+          "role": "1985 single by Shakin' Stevens",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "World Series",
+          "canonicalTitle": "World Series",
+          "role": "Major League Baseball championship",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/World_Series_Trophy_%2848262268286%29.jpg/3840px-World_Series_Trophy_%2848262268286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#Braves",
+        "#WorldSeries",
+        "#Baseball",
+        "#Mlb",
+        "#SportsNews",
+        "#Christmas",
+        "#Win",
+        "#2021",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Merry Christmas",
+        "World Series",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MerryChristmas",
+        "WorldSeries",
+        "Braves",
+        "fyp",
+        "Baseball",
+        "Mlb",
+        "SportsNews"
+      ],
+      "youtubeDescription": "Merry Christmas, now let’s watch the Braves win the 2021 World Series\nThe Atlanta Braves secured the 2021 World Series title, marking a festive victory for the franchise.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#Braves #WorldSeries #Baseball #Mlb #SportsNews #Christmas #Win #2021 #shorts #viral #trending #celebritynews",
+      "videoQueries": [
+        "Atlanta Braves 2021 World Series trophy",
+        "Braves fans celebrating Christmas World Series win",
+        "Braves 2021 World Series champions banner",
+        "Atlanta Braves 2021 World Series victory",
+        "MLB World Series 2021 champions",
+        "Braves celebration 2021 World Series"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "The Atlanta Braves have officially won the 2021 World Series championship.",
+          "layout": "full",
+          "videoQuery": "Atlanta Braves 2021 World Series trophy",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "World Series",
+              "role": "Major League Baseball championship",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/World_Series_Trophy_%2848262268286%29.jpg/3840px-World_Series_Trophy_%2848262268286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Wide shot of Atlanta Braves players hoisting the World Series trophy amidst confetti and fireworks.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Fans are celebrating this major victory alongside the holiday season cheer.",
+          "layout": "full",
+          "videoQuery": "Braves fans celebrating Christmas World Series win",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "World Series",
+              "role": "Major League Baseball championship",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/World_Series_Trophy_%2848262268286%29.jpg/3840px-World_Series_Trophy_%2848262268286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen: Left shows cheering fans in winter gear, right shows festive Christmas lights.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This title cements the Braves as the 2021 Major League Baseball champions.",
+          "layout": "full",
+          "videoQuery": "Braves 2021 World Series champions banner",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "World Series",
+              "role": "Major League Baseball championship",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/World_Series_Trophy_%2848262268286%29.jpg/3840px-World_Series_Trophy_%2848262268286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Close up of the Braves logo and the 2021 World Series champion banner being raised.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_462103f399",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
+      "hookHeadline": "BELICHICK MAY BOWL MYSTERY",
+      "viralTitle": "Will Belichick Take a Mayo Bath? #shorts",
+      "summary": "Duke's Mayo Bowl organizers ask if legendary coach Bill Belichick will partake in the traditional post-game mayonnaise bath.",
+      "sourceName": "The Mercury News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE45Y1J6SWNSQnNtbVNjbWRVeklqSmh6STRBaVZzcS1qbmV5N1lUejZkMnJvMW0yOE9YT2RkYi10dHRvbUVMR2lYVFg0a0JrRVI4RlpBQmpibW9ZUmQ1d3NiVEhhaUlzQVpBYUhfNlZaZ2JDZDc3bHlMczBR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 23:05:18 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T23:46:42.302Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Duke%27s_Mayo_Bowl_logo.svg/250px-Duke%27s_Mayo_Bowl_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Mayo Bowl",
+          "canonicalTitle": "Duke's Mayo Bowl",
+          "role": "Annual college football bowl game played in Ch",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Duke%27s_Mayo_Bowl_logo.svg/250px-Duke%27s_Mayo_Bowl_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Bill Belichick",
+          "canonicalTitle": "Bill Belichick",
+          "role": "American football coach (born 1952)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CollegeFootball",
+        "#DukeMayoBowl",
+        "#Belichick",
+        "#NFL",
+        "#MayoBowl",
+        "#SportsTradition",
+        "#Coach",
+        "#Duke",
+        "#FootballSeason",
+        "#Viral",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Mayo Bowl",
+        "Bill Belichick",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "MayoBowl",
+        "BillBelichick",
+        "Duke",
+        "WillBill",
+        "CollegeFootball",
+        "DukeMayoBowl",
+        "Belichick"
+      ],
+      "youtubeDescription": "The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?\nDuke's Mayo Bowl organizers ask if legendary coach Bill Belichick will partake in the traditional post-game mayonnaise bath.\nReported via The Mercury News.\nFollow @qabid1 for fast daily world news.\n#CollegeFootball #DukeMayoBowl #Belichick #NFL #MayoBowl #SportsTradition #Coach #Duke #FootballSeason #Viral #shorts #viral",
+      "videoQueries": [
+        "Bill Belichick Duke Mayo Bowl interview",
+        "Duke Mayo Bowl postgame tradition",
+        "Bill Belichick press conference mayo",
+        "Mayo Bowl interview speech news",
+        "The burning question Duke Mayo news clip",
+        "Bill Belichick news interview"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Duke Mayo Bowl asks if Belichick will bath in mayo",
+          "layout": "full",
+          "videoQuery": "Bill Belichick Duke Mayo Bowl interview",
+          "speakerName": "Duke Mayo Bowl Organizers",
+          "speakerRole": "Event Planners",
+          "subjects": [
+            {
+              "name": "Bill Belichick",
+              "role": "American football coach (born 1952)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Tradition demands mayo bath for coach",
+          "layout": "full",
+          "videoQuery": "Duke Mayo Bowl postgame tradition",
+          "speakerName": "Bowl Spokesperson",
+          "speakerRole": "Media Contact",
+          "subjects": [
+            {
+              "name": "Bill Belichick",
+              "role": "American football coach (born 1952)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Belichick known for quirky sideline habits",
+          "layout": "full",
+          "videoQuery": "Bill Belichick press conference mayo",
+          "speakerName": "Sports Analyst",
+          "speakerRole": "Commentator",
+          "subjects": [
+            {
+              "name": "Bill Belichick",
+              "role": "American football coach (born 1952)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b7c5fc21f1",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "The Biggest Crypto Celebrity Controversies of 2026",
+      "hookHeadline": "THE BIGGEST CRYPTO CELEBRITY CONTROVERSIES OF 2026",
+      "viralTitle": "The Biggest Crypto Celebrity Controversies of 2026 #shorts",
+      "summary": "The Biggest Crypto Celebrity Controversies of 2026",
+      "sourceName": "Cryptonews.net",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5xQWs4ZGZuMWtkVk5KSldiZS1zdTdwa3VmNEFvSzNuM2o1RFhfTEhTUkVtNzJlQVFNeDZDeDBBREVrYUJlaHNWdUdSRG81YWxKRUpLaU1R?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 20:15:34 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T23:46:43.922Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#BiggestCrypto",
+        "#CelebrityControversies",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "BiggestCrypto",
+        "CelebrityControversies",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "The Biggest Crypto Celebrity Controversies of 2026\n\nReported via Cryptonews.net.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #BiggestCrypto #CelebrityControversies #fyp #news",
+      "videoQueries": [
+        "The Biggest Crypto Celebrity Controversies news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Biggest Crypto Celebrity Controversies of 2026.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Cryptonews.net",
+          "subjects": [],
+          "videoQuery": "biggest crypto celebrity controversies news footage",
+          "visualPrompt": "News broadcast footage for The Biggest Crypto Celebrity Controversies of 2026",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_3420322574",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Fenway Bowl Notebook: Merry Christmas from the Dukes",
+      "hookHeadline": "FENWAY BOWL NOTEBOOK: MERRY CHRISTMAS FROM THE DUKES",
+      "viralTitle": "Fenway Bowl Notebook: Merry Christmas from the Dukes #shorts",
+      "summary": "Fenway Bowl Notebook: Merry Christmas from the Dukes",
+      "sourceName": "James Madison University Athletics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY3FqczlTWTllR0VQWXZGOHBrZ2VTcURCU0kzRURVZTZReUpmajEyVTk0NkJ2YUlaRzE3a2pwaFU2SWtCajZDVXhqcG96LWtjazZVOGIwSGhqQk5nUnFsRHNPcEp4ZHMtSlRWejZ1dzU0MDVXMk1wOHdHakpIYmtPVXhWdFdZbGhHLW1UZkJ6N2RQQWtZb2RrUDFDeEZidlE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 21:24:20 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Merry Christmas",
+      "createdAt": "2026-12-25T23:46:44.433Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Merry Christmas",
+          "canonicalTitle": "Merry Christmas Everyone",
+          "role": "1985 single by Shakin' Stevens",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#MerryChristmas",
+        "#FenwayBowl",
+        "#Notebook",
+        "#Dukes"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "schools & campus",
+        "daily news",
+        "qab",
+        "Merry Christmas",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "MerryChristmas",
+        "FenwayBowl",
+        "Notebook",
+        "Dukes"
+      ],
+      "youtubeDescription": "Fenway Bowl Notebook: Merry Christmas from the Dukes\n\nReported via James Madison University Athletics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #MerryChristmas #FenwayBowl #Notebook #Dukes",
+      "videoQueries": [
+        "Merry Christmas interview speech news",
+        "Fenway Bowl Notebook Merry Christmas news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Fenway Bowl Notebook: Merry Christmas from the Dukes.",
+          "layout": "full",
+          "speakerName": "Merry Christmas",
+          "speakerRole": "1985 single by Shakin' Stevens",
+          "subjects": [
+            {
+              "name": "Merry Christmas",
+              "role": "1985 single by Shakin' Stevens",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Merry Christmas news footage",
+          "visualPrompt": "News broadcast footage for Fenway Bowl Notebook: Merry Christmas from the Dukes",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_560f11f145",
       "category": "world",
@@ -125,138 +713,6 @@
             }
           ],
           "visualPrompt": "Crowd of magpie-clad fans holding up phones and looking at documents.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e240e072b3",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Dortmund and Newcastle United keen on Lazio midfielder Belahyane",
-      "hookHeadline": "DORTMUND & NEWCASTLE TARGET LAZIO STAR",
-      "viralTitle": "Dortmund & Newcastle Want Lazio Midfielder #shorts",
-      "summary": "Borussia Dortmund and Newcastle United are actively interested in signing Lazio midfielder Belahyane.",
-      "sourceName": "Bulinews",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRjctekE4NEhQemhlQk9nTVQwQVh1SlBYaUl0b2JDbG5KZUc1VEk0d0NjRDgyeEdoanZ5TzRxNEptdWVVT0NWZUZSNmp3T0c5VktOUWVHd0VYTEw0NmZNbWk4T0xzVW00TmpBbVdSMWw1Z042dUNQUXE0aHVWWlNrXzFqV1FPdjhBMFE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 18:27:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Newcastle",
-      "createdAt": "2026-12-25T18:32:17.043Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Newcastle United",
-          "canonicalTitle": "Newcastle United F.C.",
-          "role": "Association football club in England",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#Dortmund",
-        "#Newcastle",
-        "#Lazio",
-        "#TransferNews",
-        "#Belahyane",
-        "#Football",
-        "#Soccer",
-        "#BVB",
-        "#NUFC",
-        "#PremierLeague",
-        "#Bundesliga",
-        "#FootballTransfers"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Newcastle United",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "NewcastleUnited",
-        "Dortmund",
-        "Lazio",
-        "Belahyane",
-        "Newcastle",
-        "TransferNews",
-        "Football"
-      ],
-      "youtubeDescription": "Dortmund and Newcastle United keen on Lazio midfielder Belahyane\nBorussia Dortmund and Newcastle United are actively interested in signing Lazio midfielder Belahyane.\nReported via Bulinews.\nFollow @qabid1 for fast daily world news.\n#Dortmund #Newcastle #Lazio #TransferNews #Belahyane #Football #Soccer #BVB #NUFC #PremierLeague #Bundesliga #FootballTransfers",
-      "videoQueries": [
-        "Lazio midfielder Belahyane transfer rumors",
-        "Newcastle United transfer news Belahyane",
-        "Lazio football club midfielders",
-        "Borussia Dortmund transfer target Belahyane",
-        "Newcastle United interview speech news",
-        "Dortmund and Newcastle United keen news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Borussia Dortmund and Newcastle United are both targeting Lazio midfielder Belahyane.",
-          "layout": "full",
-          "videoQuery": "Lazio midfielder Belahyane transfer rumors",
-          "speakerName": "Narrator",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Newcastle United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing Borussia Dortmund and Newcastle United logos with Lazio player Belahyane highlighted in the center.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Both clubs are keen to secure the midfielder's signature for their squads.",
-          "layout": "full",
-          "videoQuery": "Newcastle United transfer news Belahyane",
-          "speakerName": "Narrator",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Newcastle United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of Newcastle and Dortmund training grounds with text overlay 'Transfer Interest'.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Lazio fans will be watching closely as this transfer battle intensifies.",
-          "layout": "full",
-          "videoQuery": "Lazio football club midfielders",
-          "speakerName": "Narrator",
-          "speakerRole": "Sports Anchor",
-          "subjects": [
-            {
-              "name": "Newcastle United",
-              "role": "Association football club in England",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/330px-Newcastle_United_FC_2026_crest.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Lazio stadium crowd reacting with anticipation, overlaid with transfer market graphics.",
           "transition": "none",
           "sfx": "none"
         }
@@ -973,102 +1429,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_e385c9c179",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Gujarat Signs 59 MoUs, Expects 52,000 Jobs Ahead of Summit",
-      "hookHeadline": "GUJARAT SIGNS 59 MOUS FOR 52,000 JOBS",
-      "viralTitle": "Gujarat Secures 59 MoUs Ahead Of Summit! #shorts",
-      "summary": "Gujarat signed 59 MoUs expecting to create 52,000 jobs ahead of the upcoming summit.",
-      "sourceName": "Rediff Money",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRXAybjhpMFFiXzZKZ1N2V3FtNHp5TnB6ZDlTc0dzOWFDWjdDWU9GRUdtV2UxZkFCc2xiNVlkR29Fc0NWR0dmVmR3blpkejZfV3B0NlBlQ3F1d1lvYUJ6VVBlMWVmNnhkY3J1M3hrX0lXNmYzM2JHblNFZElLZFV2cE1IZmE3WFVSVndtZk9RWkQ2RmFRRUhsZ3F1Q3h5blBJV2hpMlIxbk1jTzVNaFHSAbMBQVVfeXFMTVllS1dNUUpBSzRoRXo4MGVpcXRJZm5iNnpHblg2akxRalZJUzJ6TDFPNjNzTGx6UU93RjNrQ2hTVUhzdFVMQ2VSbGVqdGFuUndhc3pXck5BUEJtc3JtbTY5ckdfZTdDb1hXZEdUNUZQMHcyZzhycmFCakN1bzRXeG5GUUI5RktiWkJ5bVJFRnZJLXdqbkt6dlYxY0JjY0ZtZzhFazRHWFNpNFpobXdJb2pQM3c?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 11:39:24 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-24T15:35:14.134Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Gujarat",
-        "#MoU",
-        "#Jobs",
-        "#BusinessNews",
-        "#IndianEconomy",
-        "#Summit",
-        "#Investment",
-        "#NewsShorts",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "GujaratSigns",
-        "Expects",
-        "JobsAhead",
-        "Summit",
-        "Gujarat",
-        "MoU",
-        "Jobs",
-        "BusinessNews",
-        "IndianEconomy"
-      ],
-      "youtubeDescription": "Gujarat Signs 59 MoUs, Expects 52,000 Jobs Ahead of Summit\nGujarat signed 59 MoUs expecting to create 52,000 jobs ahead of the upcoming summit.\nReported via Rediff Money.\nFollow @qabid1 for fast daily world news.\n#Gujarat #MoU #Jobs #BusinessNews #IndianEconomy #Summit #Investment #NewsShorts #shorts #viral #trending #politics",
-      "videoQueries": [
-        "Gujarat summit official documents signing",
-        "Gujarat business district aerial view",
-        "Rediff Money news report graphics",
-        "Gujarat Signs MoUs Expects 000 news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Gujarat has officially signed fifty-nine new memorandums of understanding ahead of its upcoming business summit.",
-          "layout": "full",
-          "videoQuery": "Gujarat summit official documents signing",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Bold on-screen graphics showing 59 MoUs signed in Gujarat.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The major investment agreements are expected to generate fifty-two thousand new jobs across the region.",
-          "layout": "full",
-          "videoQuery": "Gujarat business district aerial view",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Busy industrial and commercial skyline representing new job creation.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_e240e072b3",
+      "headline": "Dortmund and Newcastle United keen on Lazio midfielder Belahyane",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/BbnfDLYsByU",
+      "usedSourceVideoIds": [
+        "dm:x9xp9ma"
+      ],
+      "finishedAt": "2026-12-25T23:46:07.714Z"
+    },
     {
       "id": "wn_94d199c3e6",
       "headline": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges",
