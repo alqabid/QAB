@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_my2gpzci_2a0d",
+    "createdAt": "2026-12-25T04:00:27.954Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/966180d2-a129-41d3-b3a9-8b3f58984f1d/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/BashfulStupidDeerDancingBanana-AbhZ_3c3HoBGG3ax",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:BashfulStupidDeerDancingBanana-AbhZ_3c3HoBGG3ax",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/BashfulStupidDeerDancingBanana-AbhZ_3c3HoBGG3ax",
+      "videoId": "2913223522",
+      "vodOffset": 6797,
+      "createdAt": "2026-12-23T22:21:09Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::speed-tries-pick-up-dog-from-daycare",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "speed tries to pick up a dog from daycare",
+      "viewCount": 20,
+      "durationSec": 58.9,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/966180d2-a129-41d3-b3a9-8b3f58984f1d/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed Tries To Pick Up His Dog At The WRONG Daycare 💀 #shorts",
+      "hookHeadline": "SPEED CALLS THE WRONG DAYCARE",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "WRONG DOG DAYCARE",
+      "thumbPill": "WRONG DAYCARE",
+      "thumbScenePrompt": "Dark cinematic studio setup featuring IShowSpeed holding a smartphone with a confused expression under dramatic neon lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "WRONG ONE",
+        "bottomLine": "DAYCARE FAIL",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed looking shocked holding a smartphone in a dark studio setting illuminated by intense dramatic green spotlight contrast."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 15.5,
+          "endSec": 54.5,
+          "reason": "speed asks for his dog before realizing he is at the wrong d"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Speed tried picking up his dog at the wrong location on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "WRONG DOG DAYCARE"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "WRONG DOG DAYCARE"
+        }
+      ],
+      "hookReason": "Viewers stay to watch Speed's funny realization after attempting to retrieve his dog from the wrong daycare.",
+      "youtubeDescription": "IShowSpeed calls the wrong dog daycare while trying to pick up his dog Tony live on stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#ishowspeed #speed #twitch #fails #shorts"
+    }
+  },
+  {
     "id": "prop_my21og4u_2767",
     "createdAt": "2026-12-24T20:59:22.158Z",
     "status": "PENDING",
@@ -3909,165 +4027,5 @@
     },
     "publishedAt": "2026-12-21T14:47:46.516Z",
     "youtubeUrl": "https://www.youtube.com/shorts/iU2_wRpagYQ"
-  },
-  {
-    "id": "prop_mxqq5inj_4050",
-    "createdAt": "2026-12-16T22:51:15.247Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "IShowSpeed",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "IShowSpeed"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a331ae9d-f9f6-464e-b0dd-3254bf8ea8b8/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/GloriousBlitheZucchiniBuddhaBar-r1rdJy6BNR8ySJAJ",
-      "videoId": "2911712860",
-      "vodOffset": 1800,
-      "createdAt": "2026-12-16T15:36:56Z",
-      "gameId": "509672",
-      "titleKey": "ishowspeed::speed-meeting-annabelle",
-      "streamerName": "IShowSpeed",
-      "streamerHandle": "@ISHOWSPEED",
-      "platform": "TWITCH",
-      "title": "speed meeting Annabelle",
-      "viewCount": 24,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a331ae9d-f9f6-464e-b0dd-3254bf8ea8b8/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:CovertSuperGerbilCopyThis-R94W6aMgHl7PgWYc",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CovertSuperGerbilCopyThis-R94W6aMgHl7PgWYc",
-        "videoId": "2911712860",
-        "vodOffset": 8159,
-        "createdAt": "2026-12-15T04:46:29Z",
-        "gameId": "509672",
-        "titleKey": "ishowspeed::somebody-close-door",
-        "streamerName": "IShowSpeed",
-        "streamerHandle": "@ISHOWSPEED",
-        "platform": "TWITCH",
-        "title": "somebody close that door",
-        "viewCount": 27,
-        "durationSec": 60,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/916038ed-a325-4c03-9e67-c44f78b97cef/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "IShowSpeed Meets The Real Annabelle Doll IRL 😳 #shorts",
-      "hookHeadline": "SPEED MET THE REAL ANNABELLE DOLL",
-      "thumbKicker": "ISHOWSPEED",
-      "thumbHeadline": "MET REAL ANNABELLE",
-      "thumbPill": "HAUNTED MUSEUM",
-      "thumbScenePrompt": "Dark moody cinematic lighting highlighting Speed looking shocked next to the real glass casing of the possessed Annabelle doll.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "ISHOWSPEED",
-        "mainTitle": "ANNABELLE",
-        "bottomLine": "IN REAL LIFE",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "IShowSpeed wearing a black hoodie staring in excitement and shock at the iconic glass display case containing the haunted Annabelle doll inside a dim museum illuminated with deep red accent lighting."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 14,
-          "endSec": 30,
-          "reason": "speed hilariously freaks out meeting annabelle"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 0,
-          "endSec": 9.8,
-          "reason": "initial weird noise reaction"
-        },
-        {
-          "startSec": 13.7,
-          "endSec": 26.8,
-          "reason": "frantically yelling to close the door"
-        },
-        {
-          "startSec": 43.2,
-          "endSec": 57,
-          "reason": "asking chat if they heard it"
-        }
-      ],
-      "introVoText": "Speed came face to face with the real Annabelle doll on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 90,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "MET REAL ANNABELLE"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "MET REAL ANNABELLE"
-        }
-      ],
-      "hookReason": "Speed reacting energetically to a famously terrifying horror icon creates a hilarious juxtaposition that hooks viewers instantly.",
-      "youtubeDescription": "IShowSpeed comes face to face with the legendary Annabelle doll during an IRL museum stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#IShowSpeed #Annabelle #IRL #Shorts"
-    },
-    "publishedAt": "2026-12-16T23:02:41.074Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/v_LoW-RLvyc"
   }
 ]

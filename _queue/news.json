@@ -1,6 +1,447 @@
 {
-  "updatedAt": "2026-12-24T21:09:08.786Z",
+  "updatedAt": "2026-12-25T04:04:52.633Z",
   "stories": [
+    {
+      "id": "wn_ba3bc9dfd1",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "2026 NBA Christmas Day games, ranked: LeBron vs. Lakers, Spurs-Knicks Finals rematch and renewed rivalries",
+      "hookHeadline": "2026 NBA CHRISTMAS CARD",
+      "viralTitle": "LeBron vs Lakers & Spurs-Knicks Rematch: 2026 NBA Christmas Ranked #shorts",
+      "summary": "The 2026 NBA Christmas Day slate features LeBron James facing the Lakers and a renewed Spurs-Knicks rivalry.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcjNEWG51WTlVaXZGT3U0bnBDOWlJVHJHeHRoNmtuNV8yLW12d3dOdFU5LWNOMnljbThhQjRkOVI5LVBoTF9nSDJBRW9kMXEwdThEZ181anBUV0VEWG1ycDVhV3Q2YU1CR0h1VjRvQ21ZekpKWGE1YmpxUTA1NUxrZTFuelEySnpUQWtjdDhxbWFLN2NPa0twNTZabG1reHBLX1p6aGZYNDNuUkJZNGNTU3RyWjZKSV81ZnFKaElrRzN2Q29mTlFEaXlhVEp4dVZ0MmQ5Ukt1OTh2YWJRSTVXMWJUaFBmNUJnY0E?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 04:01:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-25T04:04:43.571Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Spurs-Knicks Finals",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#NBA",
+        "#LeBronJames",
+        "#Lakers",
+        "#Spurs",
+        "#Knicks",
+        "#NBAChristmas",
+        "#Basketball",
+        "#NBARanked",
+        "#SportsNews",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Spurs-Knicks Finals",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "SpursKnicksFinals",
+        "Christmas",
+        "Lakers",
+        "Spurs",
+        "NBA",
+        "LeBronJames",
+        "Knicks"
+      ],
+      "youtubeDescription": "2026 NBA Christmas Day games, ranked: LeBron vs. Lakers, Spurs-Knicks Finals rematch and renewed rivalries\nThe 2026 NBA Christmas Day slate features LeBron James facing the Lakers and a renewed Spurs-Knicks rivalry.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#NBA #LeBronJames #Lakers #Spurs #Knicks #NBAChristmas #Basketball #NBARanked #SportsNews #QAB #shorts #viral",
+      "videoQueries": [
+        "LeBron James vs Lakers NBA game",
+        "Spurs Knicks NBA rivalry highlights",
+        "Yahoo Sports NBA Christmas ranking",
+        "NBA Christmas Day schedule announcement",
+        "LeBron James NBA Lakers game",
+        "2026 NBA Christmas Day schedule"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "LeBron James faces the Lakers in the 2026 NBA Christmas Day lineup.",
+          "layout": "full",
+          "videoQuery": "LeBron James vs Lakers NBA game",
+          "speakerName": "LeBron James",
+          "speakerRole": "NBA Player",
+          "subjects": [
+            {
+              "name": "Spurs-Knicks Finals",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Cinematic close-up of LeBron James in Lakers jersey, intense gaze, Christmas lights bokeh background.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Spurs and Knicks clash again in a renewed rivalry matchup.",
+          "layout": "full",
+          "videoQuery": "Spurs Knicks NBA rivalry highlights",
+          "speakerName": "Spurs-Knicks",
+          "speakerRole": "NBA Teams",
+          "subjects": [
+            {
+              "name": "Spurs-Knicks Finals",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen showing Spurs and Knicks logos with fiery collision effect, sports graphics style.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Yahoo Sports ranks these matchups as the top holiday events.",
+          "layout": "full",
+          "videoQuery": "Yahoo Sports NBA Christmas ranking",
+          "speakerName": "Yahoo Sports",
+          "speakerRole": "Sports Media",
+          "subjects": [
+            {
+              "name": "Spurs-Knicks Finals",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Animated ranking list appearing on screen with NBA Christmas theme, bold red and white graphics.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 4,
+          "text": "Viewers get the definitive guide to who plays when.",
+          "layout": "full",
+          "videoQuery": "NBA Christmas Day schedule announcement",
+          "speakerName": "NBA",
+          "speakerRole": "League",
+          "subjects": [
+            {
+              "name": "Spurs-Knicks Finals",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of NBA players celebrating, ending with a 'Christmas Day' calendar graphic.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_da0b73f7f5",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast",
+      "hookHeadline": "MIKE MCDANIEL HEADS TO NETFLIX CHRISTMAS BROADCAST",
+      "viralTitle": "Mike McDaniel Joins Netflix Christmas Day Broadcast #shorts",
+      "summary": "NFL coach Mike McDaniel will participate in a Netflix Christmas Day broadcast.",
+      "sourceName": "NBC Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQUhheXR3b0NEWnhlNE9URlR1NGRiMFFJWnhZTDVnTlBuTDhmeTJPNDlZNHJxV1pfY1dvQWkydG9qaUFKVUdDVkRmdmtiWldSUGExQWpzdkVxX2lLbzIwUnRxWWZhcjdwbFJDSkVFb0dKclU0cUViTmZoaVZBRDNBTl82VXQyTm5UY3BFWmRiTmZTeS1HdlkyV1NJWFBoOW1SX0JGU2g0MFltaTNmLThzOVlYeFdJbExSaWY5X3dobzZYVDNiUUUw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 03:35:18 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-25T04:04:45.509Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Mike McDaniel",
+          "canonicalTitle": "Mike McDaniel",
+          "role": "American football coach (born 1983)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#MikeMcDaniel",
+        "#NFL",
+        "#Netflix",
+        "#ChristmasDay",
+        "#FootballNews",
+        "#Entertainment",
+        "#QB1",
+        "#MiamiDolphins",
+        "#SportsNews",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Mike McDaniel",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "MikeMcDaniel",
+        "Mike",
+        "Netflix",
+        "Christmas",
+        "NFL",
+        "ChristmasDay",
+        "FootballNews",
+        "Entertainment"
+      ],
+      "youtubeDescription": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast\nNFL coach Mike McDaniel will participate in a Netflix Christmas Day broadcast.\nReported via NBC Sports.\nFollow @qabid1 for fast daily world news.\n#MikeMcDaniel #NFL #Netflix #ChristmasDay #FootballNews #Entertainment #QB1 #MiamiDolphins #SportsNews #Shorts #shorts #viral",
+      "videoQueries": [
+        "Mike McDaniel Netflix Christmas Day broadcast",
+        "Mike McDaniel holiday special appearance",
+        "Mike McDaniel Dolphins head coach profile",
+        "Mike McDaniel interview Netflix special",
+        "Mike McDaniel Dolphins coach news",
+        "Netflix Christmas Day live event football"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast.",
+          "layout": "full",
+          "videoQuery": "Mike McDaniel Netflix Christmas Day broadcast",
+          "speakerName": "Mike McDaniel",
+          "speakerRole": "American football coach",
+          "subjects": [
+            {
+              "name": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Mike McDaniel in a suit, smiling, studio lighting, Netflix logo background",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The NFL coach joins the holiday special this Christmas Day.",
+          "layout": "full",
+          "videoQuery": "Mike McDaniel holiday special appearance",
+          "speakerName": "Mike McDaniel",
+          "speakerRole": "American football coach",
+          "subjects": [
+            {
+              "name": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Mike McDaniel talking, Christmas decorations, festive atmosphere",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Fans get a unique look at the Dolphins head coach.",
+          "layout": "full",
+          "videoQuery": "Mike McDaniel Dolphins head coach profile",
+          "speakerName": "Mike McDaniel",
+          "speakerRole": "American football coach",
+          "subjects": [
+            {
+              "name": "Mike McDaniel",
+              "role": "American football coach (born 1983)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Mike McDaniel on the sideline, Dolphins colors, intense coaching moment",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_6d7b82e5d5",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "3 Third-Party Products Compatible With Ryobi 40V Batteries",
+      "hookHeadline": "3 THIRD-PARTY PRODUCTS COMPATIBLE WITH RYOBI 40V BATTERI",
+      "viralTitle": "3 Third-Party Products Compatible With Ryobi 40V Batteries #shorts",
+      "summary": "3 Third-Party Products Compatible With Ryobi 40V Batteries",
+      "sourceName": "SlashGear",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQ1pTdWdyQk01aXA2eWk3S3Y1bWhCbjdqNlRNVlNHNHA5dlMzcU8xUVhPbFZrZUlxa1VhclNHLUxKUlR3bW9PemQxMENacmxqS0dOMWpTTElLdmVpb1dQeHIyS004N1dzWXV5M1BnOWtzMjVPaTBveTVyWlBydGdtSU1CUDlUQkpGNF9jbmhHMlU5UFdMQVE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 23:15:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T04:04:48.008Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Third",
+        "#PartyProducts",
+        "#CompatibleWith",
+        "#Ryobi"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Third",
+        "PartyProducts",
+        "CompatibleWith",
+        "Ryobi"
+      ],
+      "youtubeDescription": "3 Third-Party Products Compatible With Ryobi 40V Batteries\n\nReported via SlashGear.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Third #PartyProducts #CompatibleWith #Ryobi",
+      "videoQueries": [
+        "Third-Party Products Compatible With Ryobi news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "3 Third-Party Products Compatible With Ryobi 40V Batteries.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "SlashGear",
+          "subjects": [],
+          "videoQuery": "third-party products compatible ryobi news footage",
+          "visualPrompt": "News broadcast footage for 3 Third-Party Products Compatible With Ryobi 40V Batteries",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_5c9e76871f",
+      "category": "genz",
+      "region": "us",
+      "newsStyle": "genz-culture",
+      "headline": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
+      "hookHeadline": "YNW MELLY LAWYER BLASTS STATE FOR TREATING RAPPER LIKE A",
+      "viralTitle": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing' #shorts",
+      "summary": "Melly's attorney goes off in the courtroom. Continue reading&hellip;",
+      "sourceName": "XXL Mag",
+      "sourceUrl": "https://www.xxlmag.com/ynw-melly-attorney-blasts-prosecutors-double-murder-retrial/",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Thu, 24 Dec 2026 21:34:40 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T04:04:48.663Z",
+      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-ynw-mell-attorney-blasts-prosecutors.jpg?format=natural",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#MellyLawyer",
+        "#BlastsState",
+        "#TreatingRapper",
+        "#Like"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "MellyLawyer",
+        "BlastsState",
+        "TreatingRapper",
+        "Like"
+      ],
+      "youtubeDescription": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'\n\nReported via XXL Mag.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #MellyLawyer #BlastsState #TreatingRapper #Like",
+      "videoQueries": [
+        "YNW Melly Lawyer Blasts State news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "XXL Mag",
+          "subjects": [],
+          "videoQuery": "melly lawyer blasts state news footage",
+          "visualPrompt": "News broadcast footage for YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Melly's attorney goes off in the courtroom. Continue reading&hellip;",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "XXL Mag",
+          "subjects": [],
+          "videoQuery": "melly lawyer blasts state news",
+          "visualPrompt": "Direct news footage showing key figures in YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_e385c9c179",
       "category": "politics",
@@ -86,137 +527,6 @@
           "speakerRole": "Broadcast Journalist",
           "subjects": [],
           "visualPrompt": "Busy industrial and commercial skyline representing new job creation.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_1dba0a5b35",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "New Tomb Raider Gameplay Gets Mixed Response, But It Looks Cool",
-      "hookHeadline": "NEW TOMB RAIDER GAMEPLAY GETS MIXED RESPONSE",
-      "viralTitle": "New Tomb Raider Gameplay Divides Fans! #shorts",
-      "summary": "New Tomb Raider gameplay has sparked a mixed response from fans while still looking cool.",
-      "sourceName": "Nintendo Life",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRXdPYVA2WlVFOFlHNmlUVExfdjltY0kxNGFmRzFUYzdyQkRQbFgzRDRCbGM2dGZMSzJqWWJ4aVJYZkNCR0E1NFVHUnJac05yanhST0tPdC1xZDJqUTFJR2lWQXcwZGViazU0czlYNWdzZWpnNUlvYzBaei1UTE9obHhhdk9Uc0VqeGg2bkMxRGxSdTJYSkphTWQ0YWtxdHUycnZSeDVKTQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 13:45:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-24T15:35:40.520Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tomb_Raider_Logo_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Tomb Raider",
-          "canonicalTitle": "Tomb Raider",
-          "role": "Video game franchise",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tomb_Raider_Logo_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#TombRaider",
-        "#Gaming",
-        "#NintendoLife",
-        "#VideoGames",
-        "#Gameplay",
-        "#TechNews",
-        "#GamingNews",
-        "#Gamers",
-        "#QAB",
-        "#shorts",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Tomb Raider",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "TombRaider",
-        "GameplayGets",
-        "MixedResponse",
-        "LooksCool",
-        "Gaming",
-        "NintendoLife",
-        "VideoGames"
-      ],
-      "youtubeDescription": "New Tomb Raider Gameplay Gets Mixed Response, But It Looks Cool\nNew Tomb Raider gameplay has sparked a mixed response from fans while still looking cool.\nReported via Nintendo Life.\nFollow @qabid1 for fast daily world news.\n#TombRaider #Gaming #NintendoLife #VideoGames #Gameplay #TechNews #GamingNews #Gamers #QAB #shorts #viral #trending",
-      "videoQueries": [
-        "Tomb Raider gameplay trailer reveal",
-        "Tomb Raider video game franchise",
-        "gaming news updates 2026",
-        "Tomb Raider interview speech news",
-        "New Tomb Raider Gameplay Gets news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Fresh Tomb Raider gameplay footage has just been released to the public.",
-          "layout": "full",
-          "videoQuery": "Tomb Raider gameplay trailer reveal",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tomb Raider",
-              "role": "Video game franchise",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tomb_Raider_Logo_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of dramatic Tomb Raider gameplay footage showing action scenes.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The latest reveal has triggered a notably mixed response across the gaming community.",
-          "layout": "full",
-          "videoQuery": "Tomb Raider video game franchise",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tomb Raider",
-              "role": "Video game franchise",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tomb_Raider_Logo_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen showing mixed fan reactions and game graphics.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Despite the divided reception, critics agree the new title still looks undeniably cool.",
-          "layout": "full",
-          "videoQuery": "Tomb Raider gameplay trailer reveal",
-          "speakerName": "News Anchor",
-          "speakerRole": "Broadcast Producer",
-          "subjects": [
-            {
-              "name": "Tomb Raider",
-              "role": "Video game franchise",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tomb_Raider_Logo_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "High-impact visual showcasing the coolest moments from the Tomb Raider gameplay.",
           "transition": "none",
           "sfx": "none"
         }
@@ -764,266 +1074,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6bb8b4b18f",
-      "category": "world",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Clint Eastwood, colossus of American cinema over eight decades, dies aged 96",
-      "hookHeadline": "CLINT EASTWOOD, 96, DIES",
-      "viralTitle": "Clint Eastwood, 96, dies: The legend's final curtain #shorts",
-      "summary": "Clint Eastwood, the 96-year-old American film icon, has died, ending an eight-decade career.",
-      "sourceName": "The Guardian",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZnpIWU1GcmVwczhlN3J5enRrMUpuenhPN1ZOWHpFTmExbElZM045Vjh5c1RFbGV0Q3dTUDYzMVh5QXd3cnAwcFlsT0ZaRlZ0bmJUT3dMLUQyZWhOcWcybFlFTy1xeC02VkxtemVkd0RKU2syNHdOQks4TktaZWFJMmpSU0RLUklCQWhTa2FhSFdIdmE0eVhv?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 15:36:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Clint Eastwood",
-      "createdAt": "2026-12-23T15:56:43.313Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Clint Eastwood",
-          "canonicalTitle": "Clint Eastwood",
-          "role": "American actor and filmmaker (1930–2026)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#ClintEastwood",
-        "#HollywoodLegend",
-        "#Cinema",
-        "#Actor",
-        "#Filmmaker",
-        "#Hollywood",
-        "#AmericanCinema",
-        "#Icon",
-        "#Legacy",
-        "#Obituary",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Clint Eastwood",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ClintEastwood",
-        "American",
-        "fyp",
-        "news",
-        "HollywoodLegend",
-        "Cinema",
-        "Actor"
-      ],
-      "youtubeDescription": "Clint Eastwood, colossus of American cinema over eight decades, dies aged 96\nClint Eastwood, the 96-year-old American film icon, has died, ending an eight-decade career.\nReported via The Guardian.\nFollow @qabid1 for fast daily world news.\n#ClintEastwood #HollywoodLegend #Cinema #Actor #Filmmaker #Hollywood #AmericanCinema #Icon #Legacy #Obituary #shorts #viral",
-      "videoQueries": [
-        "Clint Eastwood dies aged 96",
-        "Clint Eastwood career highlights",
-        "Clint Eastwood legacy ends",
-        "Clint Eastwood death",
-        "Clint Eastwood film career",
-        "Clint Eastwood obituary"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Clint Eastwood, 96-year-old American film legend, passes away after a career spanning eight decades.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood dies aged 96",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor/Filmmaker",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Portrait of Clint Eastwood",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Eastwood's career included iconic roles and acclaimed directing across Hollywood's golden era.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood career highlights",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor/Filmmaker",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Montage of Clint Eastwood films",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "His death marks the end of an era for American cinema.",
-          "layout": "full",
-          "videoQuery": "Clint Eastwood legacy ends",
-          "speakerName": "Clint Eastwood",
-          "speakerRole": "Actor/Filmmaker",
-          "subjects": [
-            {
-              "name": "Clint Eastwood",
-              "role": "American actor and filmmaker (1930–2026)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Hollywood skyline at dusk",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:openai/gpt-oss-20b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3a33a97da1",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Medals stolen from ex armed forces minister's home",
-      "hookHeadline": "MEDALS STOLEN FROM AL CARNS' HOME",
-      "viralTitle": "Medals Stolen From Ex-Minister Al Carns' Home #shorts",
-      "summary": "Ex-armed forces minister Al Carns has reported that his military medals, including his Distinguished Service Order and Military Cross, were stolen from his home.",
-      "sourceName": "BBC Politics",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 15:49:16 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-23T15:56:51.808Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05e8/live/06c4d430-fee3-11f1-9964-5fae67907ab3.png",
-      "subjects": [
-        {
-          "name": "Distinguished Service Order",
-          "canonicalTitle": "Distinguished Service Order",
-          "role": "UK military decoration",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Military Cross",
-          "canonicalTitle": "Military Cross",
-          "role": "British military decoration",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Military_Cross_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#AlCarns",
-        "#UKNews",
-        "#Politics",
-        "#BBCOfficial",
-        "#NewsShorts",
-        "#Military",
-        "#Crime",
-        "#UKPolitics",
-        "#BreakingNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Distinguished Service Order",
-        "Military Cross",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "DistinguishedServiceOrder",
-        "MilitaryCross",
-        "Medals",
-        "fyp",
-        "AlCarns",
-        "UKNews",
-        "Politics"
-      ],
-      "youtubeDescription": "Medals stolen from ex armed forces minister's home\nEx-armed forces minister Al Carns has reported that his military medals, including his Distinguished Service Order and Military Cross, were stolen from his home.\nReported via BBC Politics.\nFollow @qabid1 for fast daily world news.\n#AlCarns #UKNews #Politics #BBCOfficial #NewsShorts #Military #Crime #UKPolitics #BreakingNews #QAB #shorts #viral",
-      "videoQueries": [
-        "Al Carns home burglary news",
-        "Distinguished Service Order Military Cross medals",
-        "Al Carns interview military medals stolen",
-        "Distinguished Service Order interview speech news",
-        "Medals stolen from armed forces news clip",
-        "Military Cross news interview"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Ex-armed forces minister Al Carns has confirmed his high-ranking military medals were stolen from his home.",
-          "layout": "full",
-          "videoQuery": "Al Carns home burglary news",
-          "speakerName": "Al Carns",
-          "speakerRole": "Ex-Armed Forces Minister",
-          "subjects": [
-            {
-              "name": "Distinguished Service Order",
-              "role": "UK military decoration",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphic showing text headlines about Al Carns and stolen medals.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "The stolen decorations include his prestigious Distinguished Service Order, Military Cross, and OBE.",
-          "layout": "full",
-          "videoQuery": "Distinguished Service Order Military Cross medals",
-          "speakerName": "Al Carns",
-          "speakerRole": "Ex-Armed Forces Minister",
-          "subjects": [
-            {
-              "name": "Distinguished Service Order",
-              "role": "UK military decoration",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Distinguished_Service_Order_badge_%28United_Kingdom%29_-_Tallinn_Museum_of_Orders.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Military Cross",
-              "role": "British military decoration",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Military_Cross_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close-up stock footage of British military medals like the DSO and Military Cross.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_1dba0a5b35",
+      "headline": "New Tomb Raider Gameplay Gets Mixed Response, But It Looks Cool",
+      "category": "tech",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/HEoRxvMNPyg",
+      "usedSourceVideoIds": [
+        "dm:x9xfdxa"
+      ],
+      "finishedAt": "2026-12-25T04:04:37.988Z"
+    },
     {
       "id": "wn_8b3cf29eb3",
       "headline": "Trending Topics: Christmas Day storylines",
