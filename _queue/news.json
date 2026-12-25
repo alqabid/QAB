@@ -1,43 +1,149 @@
 {
-  "updatedAt": "2026-12-25T04:04:52.633Z",
+  "updatedAt": "2026-12-25T11:34:17.729Z",
   "stories": [
     {
-      "id": "wn_ba3bc9dfd1",
-      "category": "sports",
-      "region": "us",
+      "id": "wn_21c28c0ed2",
+      "category": "world",
+      "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "2026 NBA Christmas Day games, ranked: LeBron vs. Lakers, Spurs-Knicks Finals rematch and renewed rivalries",
-      "hookHeadline": "2026 NBA CHRISTMAS CARD",
-      "viralTitle": "LeBron vs Lakers & Spurs-Knicks Rematch: 2026 NBA Christmas Ranked #shorts",
-      "summary": "The 2026 NBA Christmas Day slate features LeBron James facing the Lakers and a renewed Spurs-Knicks rivalry.",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcjNEWG51WTlVaXZGT3U0bnBDOWlJVHJHeHRoNmtuNV8yLW12d3dOdFU5LWNOMnljbThhQjRkOVI5LVBoTF9nSDJBRW9kMXEwdThEZ181anBUV0VEWG1ycDVhV3Q2YU1CR0h1VjRvQ21ZekpKWGE1YmpxUTA1NUxrZTFuelEySnpUQWtjdDhxbWFLN2NPa0twNTZabG1reHBLX1p6aGZYNDNuUkJZNGNTU3RyWjZKSV81ZnFKaElrRzN2Q29mTlFEaXlhVEp4dVZ0MmQ5Ukt1OTh2YWJRSTVXMWJUaFBmNUJnY0E?oc=5",
+      "headline": "Finding Christmas magic in the simplest moments",
+      "hookHeadline": "CHRISTMAS MAGIC ISN'T ABOUT THE GIFTS. IT'S ABOUT THE SIMPLE",
+      "viralTitle": "The Real Meaning of Christmas Magic 🎄 #shorts",
+      "summary": "Iowa Agribusiness Radio Network highlights that true Christmas magic is found in the simplest moments, not material things.",
+      "sourceName": "Iowa Agribusiness Radio Network",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXdIZGl3SjdzUzBka0dabFpKQzMxcnJCYUNaSm1SM1dzNVBFOUlOSnZ4TGF4MFZvU2U5VXByRFNDUlA2MzFYNko2dUdvNE5iM2d2SG5xS1hTWXh3NUVYZk5sOS03aENuQ0NjWl9KTjRoX3hEdG55MTZLTzR4cVk5Zm5WanhUQXhBRzFkOFVUWmhLY2c?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 04:01:00 GMT",
+      "pubDate": "Fri, 25 Dec 2026 11:21:51 GMT",
       "isTrending": true,
       "isXTrend": true,
       "xTrendTopic": "christmas",
-      "createdAt": "2026-12-25T04:04:43.571Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "createdAt": "2026-12-25T11:28:08.659Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Christmas",
+        "#ChristmasMagic",
+        "#SimpleThings",
+        "#HolidaySpirit",
+        "#FamilyTime",
+        "#Gratitude",
+        "#Shorts",
+        "#News",
+        "#Iowa",
+        "#Festive",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "FindingChristmas",
+        "fyp",
+        "news",
+        "Christmas",
+        "ChristmasMagic",
+        "SimpleThings",
+        "HolidaySpirit",
+        "FamilyTime"
+      ],
+      "youtubeDescription": "Finding Christmas magic in the simplest moments\nIowa Agribusiness Radio Network highlights that true Christmas magic is found in the simplest moments, not material things.\nReported via Iowa Agribusiness Radio Network.\nFollow @qabid1 for fast daily world news.\n#Christmas #ChristmasMagic #SimpleThings #HolidaySpirit #FamilyTime #Gratitude #Shorts #News #Iowa #Festive #shorts #viral",
+      "videoQueries": [
+        "Christmas tree lights glowing close up",
+        "Family laughing around fireplace",
+        "Child opening gift slow motion",
+        "Cozy holiday morning coffee",
+        "Finding Christmas magic the simplest news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Iowa Agribusiness Radio Network says Christmas magic lives in simple moments.",
+          "layout": "full",
+          "videoQuery": "Christmas tree lights glowing close up",
+          "speakerName": "Iowa Agribusiness Radio Network",
+          "speakerRole": "Media Source",
+          "subjects": [],
+          "visualPrompt": "Warm, cinematic shot of a lit Christmas tree with soft bokeh lights, cozy atmosphere.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "They reject the noise of shopping, focusing on the quiet joy instead.",
+          "layout": "full",
+          "videoQuery": "Family laughing around fireplace",
+          "speakerName": "Iowa Agribusiness Radio Network",
+          "speakerRole": "Media Source",
+          "subjects": [],
+          "visualPrompt": "Split screen: busy mall crowd on left, quiet family hugging on right.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The real gift is the time spent together, not the price tag.",
+          "layout": "full",
+          "videoQuery": "Child opening gift slow motion",
+          "speakerName": "Iowa Agribusiness Radio Network",
+          "speakerRole": "Media Source",
+          "subjects": [],
+          "visualPrompt": "Close up of a child's face lighting up with joy, wrapping paper in foreground.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b2c8ddf6e5",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Who's playing in the NFL Christmas games? Triple-header schedule",
+      "hookHeadline": "NFL CHRISTMAS TRIPLE-HEADER CONFIRMED",
+      "viralTitle": "3 NFL Games On Christmas Day! 🎄#shorts",
+      "summary": "The NFL has confirmed a triple-header schedule for Christmas Day games.",
+      "sourceName": "The Oklahoman",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNclVWRm95MEluZ3J3TGt3bUI4cE5TY0lYckRZdEdoZ0Z4enNSU3c3WXpnTFJkbFBZZUp0eTBTRDNTbUF2NzVFMHZ2dXplNHEwNmdBSzRGRkpGaEpHMjMtQ3pGTVAzLVplU2RLMWJuejZFSVQxX3lVSVYyN2Z0c2s3bzZvMTJQcnUwM01xcFlzMjFPekkzWUlsWXF2Uk9Iek5IeGxqUENEMHVIM3JHNHpMd2xGY25sUGp0MS16X2lPcFUzNXk3ZWc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 11:02:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-25T11:28:10.389Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "subjects": [
         {
-          "name": "Spurs-Knicks Finals",
+          "name": "NFL Christmas",
           "role": "Public Figure",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
         }
       ],
       "hashtags": [
-        "#NBA",
-        "#LeBronJames",
-        "#Lakers",
-        "#Spurs",
-        "#Knicks",
-        "#NBAChristmas",
-        "#Basketball",
-        "#NBARanked",
+        "#NFL",
+        "#ChristmasGames",
+        "#TripleHeader",
+        "#Football",
+        "#NFTonChristmas",
         "#SportsNews",
-        "#QAB",
+        "#HolidayGames",
+        "#NFLNews",
+        "#FootballFans",
+        "#ChristmasDay",
         "#shorts",
         "#viral"
       ],
@@ -49,99 +155,81 @@
         "sports",
         "daily news",
         "qab",
-        "Spurs-Knicks Finals",
+        "NFL Christmas",
         "sportsnews",
         "highlights",
         "sportsshorts",
         "athlete",
         "breaking",
-        "SpursKnicksFinals",
+        "NFLChristmas",
         "Christmas",
-        "Lakers",
-        "Spurs",
-        "NBA",
-        "LeBronJames",
-        "Knicks"
+        "Triple",
+        "fyp",
+        "NFL",
+        "ChristmasGames",
+        "TripleHeader"
       ],
-      "youtubeDescription": "2026 NBA Christmas Day games, ranked: LeBron vs. Lakers, Spurs-Knicks Finals rematch and renewed rivalries\nThe 2026 NBA Christmas Day slate features LeBron James facing the Lakers and a renewed Spurs-Knicks rivalry.\nReported via Yahoo Sports.\nFollow @qabid1 for fast daily world news.\n#NBA #LeBronJames #Lakers #Spurs #Knicks #NBAChristmas #Basketball #NBARanked #SportsNews #QAB #shorts #viral",
+      "youtubeDescription": "Who's playing in the NFL Christmas games? Triple-header schedule\nThe NFL has confirmed a triple-header schedule for Christmas Day games.\nReported via The Oklahoman.\nFollow @qabid1 for fast daily world news.\n#NFL #ChristmasGames #TripleHeader #Football #NFTonChristmas #SportsNews #HolidayGames #NFLNews #FootballFans #ChristmasDay #shorts #viral",
       "videoQueries": [
-        "LeBron James vs Lakers NBA game",
-        "Spurs Knicks NBA rivalry highlights",
-        "Yahoo Sports NBA Christmas ranking",
-        "NBA Christmas Day schedule announcement",
-        "LeBron James NBA Lakers game",
-        "2026 NBA Christmas Day schedule"
+        "NFL Christmas Day triple header announcement",
+        "NFL Christmas Day game schedule graphics",
+        "NFL Christmas games confirmed schedule news",
+        "NFL Christmas Day triple header schedule",
+        "NFL Christmas games announcement",
+        "NFL holiday football schedule details"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "LeBron James faces the Lakers in the 2026 NBA Christmas Day lineup.",
+          "text": "The NFL is locking in a triple-header for Christmas Day.",
           "layout": "full",
-          "videoQuery": "LeBron James vs Lakers NBA game",
-          "speakerName": "LeBron James",
-          "speakerRole": "NBA Player",
+          "videoQuery": "NFL Christmas Day triple header announcement",
+          "speakerName": "NFL Christmas",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
-              "name": "Spurs-Knicks Finals",
+              "name": "NFL Christmas",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Cinematic close-up of LeBron James in Lakers jersey, intense gaze, Christmas lights bokeh background.",
+          "visualPrompt": "Dynamic graphic showing three football fields side-by-side under Christmas lights, bold text 'TRIPLE HEADER'.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "Spurs and Knicks clash again in a renewed rivalry matchup.",
+          "text": "Fans will watch three separate games on the big day.",
           "layout": "full",
-          "videoQuery": "Spurs Knicks NBA rivalry highlights",
-          "speakerName": "Spurs-Knicks",
-          "speakerRole": "NBA Teams",
+          "videoQuery": "NFL Christmas Day game schedule graphics",
+          "speakerName": "NFL Christmas",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
-              "name": "Spurs-Knicks Finals",
+              "name": "NFL Christmas",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Split screen showing Spurs and Knicks logos with fiery collision effect, sports graphics style.",
+          "visualPrompt": "Split screen showing three different stadium crowds cheering simultaneously, festive holiday decorations visible.",
           "transition": "none",
           "sfx": "none"
         },
         {
           "id": 3,
-          "text": "Yahoo Sports ranks these matchups as the top holiday events.",
+          "text": "This massive schedule confirms the holiday football lineup.",
           "layout": "full",
-          "videoQuery": "Yahoo Sports NBA Christmas ranking",
-          "speakerName": "Yahoo Sports",
-          "speakerRole": "Sports Media",
+          "videoQuery": "NFL Christmas games confirmed schedule news",
+          "speakerName": "NFL Christmas",
+          "speakerRole": "Public Figure",
           "subjects": [
             {
-              "name": "Spurs-Knicks Finals",
+              "name": "NFL Christmas",
               "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2005_09_FedEx_Stadium_Washington_Redskins_vs_New_York_Giants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
             }
           ],
-          "visualPrompt": "Animated ranking list appearing on screen with NBA Christmas theme, bold red and white graphics.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 4,
-          "text": "Viewers get the definitive guide to who plays when.",
-          "layout": "full",
-          "videoQuery": "NBA Christmas Day schedule announcement",
-          "speakerName": "NBA",
-          "speakerRole": "League",
-          "subjects": [
-            {
-              "name": "Spurs-Knicks Finals",
-              "role": "Public Figure",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg/1280px-New_York_Knicks_vs._San_Antonio_Spurs%2C_Round_4%2C_Game_2%2C_June_5%2C_MSG_Finals_Watch_Party_Check_Point_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of NBA players celebrating, ending with a 'Christmas Day' calendar graphic.",
+          "visualPrompt": "Close-up of a TV screen displaying the NFL Christmas Day schedule with 'CONFIRMED' stamp overlay.",
           "transition": "none",
           "sfx": "none"
         }
@@ -151,45 +239,45 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_da0b73f7f5",
+      "id": "wn_758f00938b",
       "category": "entertainment",
       "region": "global",
       "newsStyle": "tabloid-brief",
-      "headline": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast",
-      "hookHeadline": "MIKE MCDANIEL HEADS TO NETFLIX CHRISTMAS BROADCAST",
-      "viralTitle": "Mike McDaniel Joins Netflix Christmas Day Broadcast #shorts",
-      "summary": "NFL coach Mike McDaniel will participate in a Netflix Christmas Day broadcast.",
-      "sourceName": "NBC Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQUhheXR3b0NEWnhlNE9URlR1NGRiMFFJWnhZTDVnTlBuTDhmeTJPNDlZNHJxV1pfY1dvQWkydG9qaUFKVUdDVkRmdmtiWldSUGExQWpzdkVxX2lLbzIwUnRxWWZhcjdwbFJDSkVFb0dKclU0cUViTmZoaVZBRDNBTl82VXQyTm5UY3BFWmRiTmZTeS1HdlkyV1NJWFBoOW1SX0JGU2g0MFltaTNmLThzOVlYeFdJbExSaWY5X3dobzZYVDNiUUUw?oc=5",
+      "headline": "The ‘Harry Potter’ HBO series is finally here: Where to stream the first two episodes now",
+      "hookHeadline": "HARRY POTTER HBO SERIES STREAMING NOW",
+      "viralTitle": "Harry Potter HBO Series First Two Episodes Are Here! #shorts",
+      "summary": "The first two episodes of the Harry Potter HBO series are now available to stream.",
+      "sourceName": "NJ.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPX2t5Ym44MjF5Q2xEQjd3QWdKUHVSZEc0YWxLTThlSFl0bmFNUFprVmdVb3BLZ1NHQ2ktVVNqWkROelpZUV8yTUJ0dXJFbE5udWV4NWxDQzNXZ2JKcExKbUpqLVdHV3N4Zm9iMk5GRFU0UHNpSXR4TERVdFp2elphWnpEU0tNQzVIdU1XYjRYWFMzaGtOOEJyc0hSYlR6dFZyQjh1c0ZnaDdnVHhzajlVQUMzVWZQU2h1anQ3bkVn0gHSAUFVX3lxTE1BQVdXcTcwQWstNXQyTTlkczlkTTB5SWc2Z3VvRnN3ejZEdE1YOGs5WVdJTGREamYtVkhtUlpkbWNMVi1PUktzQWg1dk9yZWhZOWU1QnBSZmtQZkpsTjM1MHhUMm5wbEtzYkUzbFFVbWN2eDh5LVNVa0lyYkpjTzRtcU1nUWE0WGRnVW5pdmI5YV9aUEtab2dWbEpxRXJNQ1VsLXNUdE9nR0pPMjNFbkx6aTB5LURSajRlblczM0RDZ1VUaTlVcEVhUnZKdXd2R2NmQQ?oc=5",
       "videoRefUrl": "",
       "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 03:35:18 GMT",
+      "pubDate": "Fri, 25 Dec 2026 11:01:00 GMT",
       "isTrending": true,
       "isXTrend": true,
-      "xTrendTopic": "christmas",
-      "createdAt": "2026-12-25T04:04:45.509Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "xTrendTopic": "#HarryPotterHBO",
+      "createdAt": "2026-12-25T11:29:05.895Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "subjects": [
         {
-          "name": "Mike McDaniel",
-          "canonicalTitle": "Mike McDaniel",
-          "role": "American football coach (born 1983)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "name": "Harry Potter",
+          "canonicalTitle": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ],
       "hashtags": [
-        "#MikeMcDaniel",
-        "#NFL",
-        "#Netflix",
-        "#ChristmasDay",
-        "#FootballNews",
+        "#HarryPotter",
+        "#HBOMax",
+        "#Streaming",
+        "#Series",
         "#Entertainment",
-        "#QB1",
-        "#MiamiDolphins",
-        "#SportsNews",
-        "#Shorts",
+        "#TVNews",
+        "#PopCulture",
+        "#QAB",
         "#shorts",
-        "#viral"
+        "#viral",
+        "#trending",
+        "#celebritynews"
       ],
       "youtubeTags": [
         "shorts",
@@ -199,86 +287,441 @@
         "entertainment",
         "daily news",
         "qab",
-        "Mike McDaniel",
+        "Harry Potter",
         "celebritynews",
         "popculture",
         "musicnews",
         "celeb",
-        "MikeMcDaniel",
-        "Mike",
-        "Netflix",
-        "Christmas",
-        "NFL",
-        "ChristmasDay",
-        "FootballNews",
+        "HarryPotter",
+        "Where",
+        "fyp",
+        "news",
+        "HBOMax",
+        "Streaming",
+        "Series",
         "Entertainment"
       ],
-      "youtubeDescription": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast\nNFL coach Mike McDaniel will participate in a Netflix Christmas Day broadcast.\nReported via NBC Sports.\nFollow @qabid1 for fast daily world news.\n#MikeMcDaniel #NFL #Netflix #ChristmasDay #FootballNews #Entertainment #QB1 #MiamiDolphins #SportsNews #Shorts #shorts #viral",
+      "youtubeDescription": "The ‘Harry Potter’ HBO series is finally here: Where to stream the first two episodes now\nThe first two episodes of the Harry Potter HBO series are now available to stream.\nReported via NJ.com.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #HBOMax #Streaming #Series #Entertainment #TVNews #PopCulture #QAB #shorts #viral #trending #celebritynews",
       "videoQueries": [
-        "Mike McDaniel Netflix Christmas Day broadcast",
-        "Mike McDaniel holiday special appearance",
-        "Mike McDaniel Dolphins head coach profile",
-        "Mike McDaniel interview Netflix special",
-        "Mike McDaniel Dolphins coach news",
-        "Netflix Christmas Day live event football"
+        "Harry Potter HBO series streaming",
+        "Harry Potter first two episodes",
+        "Harry Potter series NJ.com news",
+        "Harry Potter interview speech news",
+        "The Harry Potter HBO series news clip"
       ],
       "beats": [
         {
           "id": 1,
-          "text": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast.",
+          "text": "The brand new Harry Potter HBO series is officially here and available to stream.",
           "layout": "full",
-          "videoQuery": "Mike McDaniel Netflix Christmas Day broadcast",
-          "speakerName": "Mike McDaniel",
-          "speakerRole": "American football coach",
+          "videoQuery": "Harry Potter HBO series streaming",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Mike McDaniel",
-              "role": "American football coach (born 1983)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Mike McDaniel in a suit, smiling, studio lighting, Netflix logo background",
+          "visualPrompt": "Close up of a television screen showing the Harry Potter HBO series title card.",
           "transition": "none",
           "sfx": "boom"
         },
         {
           "id": 2,
-          "text": "The NFL coach joins the holiday special this Christmas Day.",
+          "text": "Fans can now watch the very first two episodes of the anticipated adaptation right away.",
           "layout": "full",
-          "videoQuery": "Mike McDaniel holiday special appearance",
-          "speakerName": "Mike McDaniel",
-          "speakerRole": "American football coach",
+          "videoQuery": "Harry Potter first two episodes",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
           "subjects": [
             {
-              "name": "Mike McDaniel",
-              "role": "American football coach (born 1983)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
             }
           ],
-          "visualPrompt": "Split screen: Mike McDaniel talking, Christmas decorations, festive atmosphere",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Fans get a unique look at the Dolphins head coach.",
-          "layout": "full",
-          "videoQuery": "Mike McDaniel Dolphins head coach profile",
-          "speakerName": "Mike McDaniel",
-          "speakerRole": "American football coach",
-          "subjects": [
-            {
-              "name": "Mike McDaniel",
-              "role": "American football coach (born 1983)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mike_McDaniel_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Mike McDaniel on the sideline, Dolphins colors, intense coaching moment",
+          "visualPrompt": "Displaying a streaming platform interface highlighting the Harry Potter episodes.",
           "transition": "none",
           "sfx": "none"
         }
       ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_67f258e78e",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "This Gay Week 42: LGBTQ+ Rights, International Politics and Artificial Intelligence",
+      "hookHeadline": "LGBTQ+ RIGHTS AND AI IN THE SPOTLIGHT",
+      "viralTitle": "LGBTQ+ Rights & AI Take Center Stage #shorts",
+      "summary": "Recent discussions highlight the intersection of LGBTQ+ rights, international politics, and artificial intelligence.",
+      "sourceName": "The Good Men Project",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa3pqcDJJYzg4d2tVZmtpN3M3T193ZWRxZVVaS2YtMktnSkc5Q1ZoSExzVWs1SkR4bV9uS19yUGxBRERMcWJxblpjZEViOFRZeDlicF94cTg5UHNNbjZjRkQxRy1Rdmxwbnl0M0Z1NEpETUlvWkh1ZWR2VktaMVRHcnZocFJxc1g3elNNOVZjNl9pUGhNSnZneTJkX19aeElra3JyREJCemFxZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 10:41:15 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T11:29:52.496Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png/1280px-Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Artificial Intelligence",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png/1280px-Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#LGBTQ",
+        "#Politics",
+        "#ArtificialIntelligence",
+        "#TechNews",
+        "#GlobalNews",
+        "#HumanRights",
+        "#CurrentEvents",
+        "#News",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Artificial Intelligence",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "ArtificialIntelligence",
+        "This",
+        "Week",
+        "Rights",
+        "LGBTQ",
+        "Politics",
+        "TechNews",
+        "GlobalNews"
+      ],
+      "youtubeDescription": "This Gay Week 42: LGBTQ+ Rights, International Politics and Artificial Intelligence\nRecent discussions highlight the intersection of LGBTQ+ rights, international politics, and artificial intelligence.\nReported via The Good Men Project.\nFollow @qabid1 for fast daily world news.\n#LGBTQ #Politics #ArtificialIntelligence #TechNews #GlobalNews #HumanRights #CurrentEvents #News #shorts #viral #trending #politics",
+      "videoQueries": [
+        "Artificial Intelligence tech discussion",
+        "LGBTQ+ rights international politics",
+        "Global news broadcast studio",
+        "Artificial Intelligence interview speech news",
+        "This Gay Week LGBTQ Rights news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Artificial Intelligence intersects with LGBTQ+ rights and international politics in a major new report.",
+          "layout": "full",
+          "videoQuery": "Artificial Intelligence tech discussion",
+          "speakerName": "Artificial Intelligence",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Artificial Intelligence",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png/1280px-Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Futuristic AI visual graphic on news screen",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The latest updates focus heavily on global policy changes affecting communities worldwide.",
+          "layout": "full",
+          "videoQuery": "LGBTQ+ rights international politics",
+          "speakerName": "Artificial Intelligence",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Artificial Intelligence",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png/1280px-Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "World map graphic with political discussion overlays",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Observers are tracking how technological advancements will shape future human rights legislation globally.",
+          "layout": "full",
+          "videoQuery": "Global news broadcast studio",
+          "speakerName": "Artificial Intelligence",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Artificial Intelligence",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png/1280px-Timeline_of_artificial_intelligence_training_computation_for_the_last_8_decades.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "News anchor desk with breaking news banner",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_94d199c3e6",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges",
+      "hookHeadline": "CRIMSON DESERT DEV DETAILS SWITCH 2 CHALLENGES",
+      "viralTitle": "Crimson Desert Developer Reveals Nintendo Switch 2 Plans! #shorts",
+      "summary": "The developer of Crimson Desert explains the challenges and reasons behind bringing the upcoming video game to the Nintendo Switch 2.",
+      "sourceName": "GoNintendo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWVRWQ0VOeEc4NTRzUzY5RHpSSy1IRWcwU0NZZ3VYRmhnS1Jud2JWRlRYWnlTdmFhc1VlQ1g1eEJDdjR2eF9oTGxndHRpZ1ZsZ3JsRElzMzJvTE9rUThLTTdHZ2xrZmRiMWxubGtUZFI1S1VVbi1VLUJfMldtLUNJQXliMlNlemNub0EtVGFweU5XZzctR1pjLXNST3gwUlQ3RFN3Z2h5RWZ0M3RzRDdiUlFySUNoRUd0Vkpr?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 06:32:27 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T11:30:39.719Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Crimson Desert",
+          "canonicalTitle": "Crimson Desert",
+          "role": "2026 video game",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#CrimsonDesert",
+        "#Switch2",
+        "#Nintendo",
+        "#GamingNews",
+        "#TechNews",
+        "#VideoGames",
+        "#Gamer",
+        "#NintendoSwitch2",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Crimson Desert",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "CrimsonDesert",
+        "Switch",
+        "fyp",
+        "news",
+        "Switch2",
+        "Nintendo",
+        "GamingNews"
+      ],
+      "youtubeDescription": "Crimson Desert dev explains why they're bringing the game to Switch 2, details challenges\nThe developer of Crimson Desert explains the challenges and reasons behind bringing the upcoming video game to the Nintendo Switch 2.\nReported via GoNintendo.\nFollow @qabid1 for fast daily world news.\n#CrimsonDesert #Switch2 #Nintendo #GamingNews #TechNews #VideoGames #Gamer #NintendoSwitch2 #QAB #shorts #viral #trending",
+      "videoQueries": [
+        "Crimson Desert Nintendo Switch 2",
+        "Crimson Desert gameplay trailer",
+        "Nintendo Switch 2 console reveal",
+        "Crimson Desert interview speech news",
+        "Crimson Desert dev explains why news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat_1",
+          "text": "Crimson Desert developers reveal why they are bringing the upcoming video game to the Nintendo Switch 2.",
+          "layout": "full",
+          "videoQuery": "Crimson Desert Nintendo Switch 2",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crimson Desert",
+              "role": "2026 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Cinematic footage of Crimson Desert gameplay.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat_2",
+          "text": "The development team has detailed the specific technical challenges involved in bringing the major title to the new Nintendo hardware.",
+          "layout": "full",
+          "videoQuery": "Crimson Desert gameplay trailer",
+          "speakerName": "News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Crimson Desert",
+              "role": "2026 video game",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Crimson_Desert_Steam_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of developer discussing game graphics.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_437b00f42b",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "YVL IS OUTSIDE! Ken Carson is HERE",
+      "hookHeadline": "KEN CARSON CONFIRMS YVL IS OUTSIDE",
+      "viralTitle": "Ken Carson Pulls Up And Denies The Rumors #shorts",
+      "summary": "American rapper Ken Carson officially announced that YVL is outside during a recent Complex feature.",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=JGW1jbRMl_Q",
+      "videoRefUrl": "https://www.youtube.com/watch?v=JGW1jbRMl_Q",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-24T23:00:05+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-25T11:31:47.456Z",
+      "heroImageUrl": "https://i3.ytimg.com/vi/JGW1jbRMl_Q/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Ken Carson",
+          "canonicalTitle": "Ken Carson",
+          "role": "American rapper (born 2000)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#kencarson",
+        "#yvl",
+        "#complex",
+        "#rap",
+        "#hiphop",
+        "#music",
+        "#newmusic",
+        "#trending",
+        "#viral",
+        "#shorts",
+        "#hiphopnews",
+        "#rapnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Ken Carson",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KenCarson",
+        "Carson",
+        "fyp",
+        "news",
+        "kencarson",
+        "yvl",
+        "complex"
+      ],
+      "youtubeDescription": "YVL IS OUTSIDE! Ken Carson is HERE\nAmerican rapper Ken Carson officially announced that YVL is outside during a recent Complex feature.\nReported via Complex.\nFollow @qabid1 for fast daily world news.\n#kencarson #yvl #complex #rap #hiphop #music #newmusic #trending #viral #shorts #hiphopnews #rapnews",
+      "videoQueries": [
+        "Ken Carson Complex interview",
+        "Ken Carson YVL is outside",
+        "Ken Carson YouTube Complex",
+        "Ken Carson interview speech news",
+        "YVL OUTSIDE Ken Carson HERE news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "American rapper Ken Carson pulled up to Complex to drop massive updates on the culture.",
+          "layout": "full",
+          "videoQuery": "Ken Carson Complex interview",
+          "speakerName": "Complex Host",
+          "speakerRole": "Interviewer",
+          "subjects": [
+            {
+              "name": "Ken Carson",
+              "role": "American rapper (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Ken Carson sitting down for the Complex interview setup.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The 2000-born hitmaker made it clear that YVL is officially outside right now.",
+          "layout": "full",
+          "videoQuery": "Ken Carson YVL is outside",
+          "speakerName": "Ken Carson",
+          "speakerRole": "American Rapper",
+          "subjects": [
+            {
+              "name": "Ken Carson",
+              "role": "American rapper (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Ken Carson speaking directly to the camera during the feature.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "beat-3",
+          "text": "Fans can subscribe to Complex on YouTube and check their socials for the full drop.",
+          "layout": "full",
+          "videoQuery": "Ken Carson YouTube Complex",
+          "speakerName": "Complex Narrator",
+          "speakerRole": "Channel Curator",
+          "subjects": [
+            {
+              "name": "Ken Carson",
+              "role": "American rapper (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Complex YouTube channel banner and social media links displayed.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -769,314 +1212,29 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_00485e0094",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Operation Christmas Drop Delivers Record Amount of Humanitarian Aid to Pacific Islands in 75th Year",
-      "hookHeadline": "RECORD AID DROP",
-      "viralTitle": "U.S. Military Sets New Aid Record in Pacific #shorts",
-      "summary": "Operation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands during its 75th year.",
-      "sourceName": "Air & Space Forces Magazine",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUHlqVTlyVEhjQnBwU0xjSmxqUXFFSjRFbk54dzZiU1hocFJTN1g1U1JSVnFEU3U2aTg0X1lOVkVudjFLWlpTWWEzSVBJTElfSHRrZnhfSnBKVEhnWV9sQXExVzBmOGptVUJMSGd5T0VaWnZMSTY5SEdiaHpOY251UklXeVhaeUpaVTY0eE1rUjc4UHVoZjdiNGdqdWpqN1hsRGZUaEFOZDdIVXc?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 21:01:22 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "christmas",
-      "createdAt": "2026-12-23T21:13:06.294Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Operation Christmas Drop",
-          "canonicalTitle": "Operation Christmas Drop",
-          "role": "Annual humanitarian airlift",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Humanitarian Aid",
-          "canonicalTitle": "Humanitarian aid",
-          "role": "Material or logistical assistance for people i",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/US_Navy_100125-N-6266K-238_A_Red_Cross_worker_picks_up_a_humanitarian_box_to_give_to_an_earthquake_survivor_in_Port-au-Prince.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#OperationChristmasDrop",
-        "#PacificAid",
-        "#MilitaryHumanitarian",
-        "#WorldNews",
-        "#USMilitary",
-        "#HumanitarianAid",
-        "#AirDrop",
-        "#PacificIslands",
-        "#BreakingNews",
-        "#QAB",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Operation Christmas Drop",
-        "Humanitarian Aid",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "OperationChristmasDrop",
-        "HumanitarianAid",
-        "OperationChristmas",
-        "DropDelivers",
-        "PacificAid",
-        "MilitaryHumanitarian"
-      ],
-      "youtubeDescription": "Operation Christmas Drop Delivers Record Amount of Humanitarian Aid to Pacific Islands in 75th Year\nOperation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands during its 75th year.\nReported via Air & Space Forces Magazine.\nFollow @qabid1 for fast daily world news.\n#OperationChristmasDrop #PacificAid #MilitaryHumanitarian #WorldNews #USMilitary #HumanitarianAid #AirDrop #PacificIslands #BreakingNews #QAB #shorts #viral",
-      "videoQueries": [
-        "Operation Christmas Drop Pacific Islands aid drop",
-        "Christmas Drop 75th anniversary record delivery",
-        "U.S. Air Force C-130 humanitarian mission Pacific",
-        "Military cargo plane dropping supplies ocean",
-        "Operation Christmas Drop interview speech news",
-        "Operation Christmas Drop Delivers Record news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Operation Christmas Drop delivered a record amount of humanitarian aid to Pacific Islands.",
-          "layout": "full",
-          "videoQuery": "Operation Christmas Drop Pacific Islands aid drop",
-          "speakerName": "Operation Christmas Drop",
-          "speakerRole": "Annual humanitarian airlift",
-          "subjects": [
-            {
-              "name": "Operation Christmas Drop",
-              "role": "Annual humanitarian airlift",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Wide shot of U.S. military cargo planes flying over turquoise Pacific ocean, dropping colorful bundles of supplies.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "This massive delivery marks the operation's seventy-fifth year of continuous service.",
-          "layout": "full",
-          "videoQuery": "Christmas Drop 75th anniversary record delivery",
-          "speakerName": "Humanitarian Aid",
-          "speakerRole": "Material or logistical assistance",
-          "subjects": [
-            {
-              "name": "Operation Christmas Drop",
-              "role": "Annual humanitarian airlift",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Humanitarian Aid",
-              "role": "Material or logistical assistance for people i",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/US_Navy_100125-N-6266K-238_A_Red_Cross_worker_picks_up_a_humanitarian_box_to_give_to_an_earthquake_survivor_in_Port-au-Prince.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of a bundle of supplies with a red ribbon, transitioning to archival footage of previous drops.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The record volume highlights the critical need for logistics in remote regions.",
-          "layout": "full",
-          "videoQuery": "U.S. Air Force C-130 humanitarian mission Pacific",
-          "speakerName": "Operation Christmas Drop",
-          "speakerRole": "Annual humanitarian airlift",
-          "subjects": [
-            {
-              "name": "Operation Christmas Drop",
-              "role": "Annual humanitarian airlift",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11%2C_2013_131211-F-NA975-171.jpg/3840px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Soldiers on the ground organizing heavy crates of food and medical supplies on a small island beach.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_be1c167fa6",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
-      "hookHeadline": "VIBRANT GUJARAT SUMMIT 2027 TO FOCUS ON FTAS, DEFENCE, P",
-      "viralTitle": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles #shorts",
-      "summary": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
-      "sourceName": "ET Manufacturing",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNRkMwcndjUEtPaWpYR1RLcE1oYmQ3c2ZuVVBWVVU5M205VDlaZk1LRFlrWHZGOGJjeEhBclBraGp2ZXExbHVSMWpyQzRZdk44ckNOWmM2SDN2RExldnhBelNVN0VQWmZueDhDMko1bHpLU3JFYm44NjdwcFFWWUR1SzhZWTNMSTh1bENvN2lMNWhuckhkLWFycHNqWWNUT2I5ZzU3S3pfNEJ4RXFDRWFpUjJsUEtoblZjendQeGRneEI1aVlHeXdZckR6S0lTdzBGZ1VTUzAtaXFsMjDSAeABQVVfeXFMUE82RXBFNkZRa2g0SzZNM1l2aUJFZTg1cExyemNwb1lqV0ZZY25ycGZ0MTF0ajhNZWxldklSaDFyRWZnVklaTjdyanRMUnpTb2lFZDd0U284MVhfYTZEUXhSZDdiT1owdlBrTVJaTXE5TUtqb0phOXU0c18tZGxoZXA1MFktSWtuX3lmVlJsdlNFeEJDZFhBQTlUektsd1dneU9BUUJZQnNzTnV1aWNfZGNtNHIxa2Y2WlJUOVEyVkw2UWlZRVRWN3VtSFd4cjZYWndzNDVrWGcxNXFqODlmS00?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 18:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-23T21:13:14.514Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Vibrant Gujarat Summit",
-          "canonicalTitle": "Vibrant Gujarat Global Summit",
-          "role": "Biennial investors' summit in Gujarat, India",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#politics",
-        "#worldpolitics",
-        "#breakingnews",
-        "#government",
-        "#headlines",
-        "#VibrantGujaratSummit",
-        "#VibrantGujarat",
-        "#Summit",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Vibrant Gujarat Summit",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "VibrantGujaratSummit",
-        "VibrantGujarat",
-        "Summit",
-        "fyp"
-      ],
-      "youtubeDescription": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles\n\nReported via ET Manufacturing.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #VibrantGujaratSummit #VibrantGujarat #Summit #fyp",
-      "videoQueries": [
-        "Vibrant Gujarat Summit interview speech news",
-        "Vibrant Gujarat Summit 2027 focus news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles.",
-          "layout": "full",
-          "speakerName": "Vibrant Gujarat Summit",
-          "speakerRole": "Biennial investors' summit in Gujarat, India",
-          "subjects": [
-            {
-              "name": "Vibrant Gujarat Summit",
-              "role": "Biennial investors' summit in Gujarat, India",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Prime_Minister%2C_Shri_Narendra_Modi_addressing_at_the_Vibrant_Gujarat_Global_Summit_2017%2C_at_Mahatma_Mandir%2C_in_Gandhinagar%2C_Gujarat_on_January_10%2C_2017_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Vibrant Gujarat Summit news footage",
-          "visualPrompt": "News broadcast footage for Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c25439f6d5",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
-      "hookHeadline": "BLESSING ADEOYE JR.'S 2026 NON-GOTY AWARDS",
-      "viralTitle": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards #shorts",
-      "summary": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
-      "sourceName": "Giant Bomb",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1SYUVxcG5SY0dYQW9YbFhYMEMyODRPaXhlQmkxaG0zeS1nR2VTbWprZGh6R084amdCTG9rWTJjYUpqRjFnUENpaEg4S2dud2JWRWd0dXI4X2k3ZzRibkJiN01rUmtyc2J2dXh1NC0zV2ktT2Znc1M4ZkdrTQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Wed, 23 Dec 2026 19:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-23T21:13:15.134Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#BlessingAdeoye",
-        "#Awards",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "BlessingAdeoye",
-        "Awards",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards\n\nReported via Giant Bomb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #BlessingAdeoye #Awards #fyp #news",
-      "videoQueries": [
-        "Blessing Adeoye 2026 Non-GOTY Awards news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Blessing Adeoye Jr.'s 2026 Non-GOTY Awards.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Giant Bomb",
-          "subjects": [],
-          "videoQuery": "blessing adeoye 2026 non-goty news footage",
-          "visualPrompt": "News broadcast footage for Blessing Adeoye Jr.'s 2026 Non-GOTY Awards",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_da0b73f7f5",
+      "headline": "Mike McDaniel will participate in Netflix’s Christmas Day broadcast",
+      "category": "entertainment",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/0Fm2uTm-ID0",
+      "usedSourceVideoIds": [
+        "dm:xc3c2hq"
+      ],
+      "finishedAt": "2026-12-25T11:28:03.160Z"
+    },
+    {
+      "id": "wn_ba3bc9dfd1",
+      "headline": "2026 NBA Christmas Day games, ranked: LeBron vs. Lakers, Spurs-Knicks Finals rematch and renewed rivalries",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-25T11:22:06.287Z"
+    },
     {
       "id": "wn_1dba0a5b35",
       "headline": "New Tomb Raider Gameplay Gets Mixed Response, But It Looks Cool",
