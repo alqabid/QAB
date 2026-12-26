@@ -15,6 +15,9 @@ import {
 } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
+import { isMotionGraphicsLayout, MotionGraphicsBeatView } from "./motion/DocumentaryMotionScenes";
 import { loadBrandFonts } from "./fonts";
 import type {
   BibliographySource,
@@ -1248,6 +1251,24 @@ const BeatSceneView: React.FC<{
     layout = "impact-word";
   }
 
+  // 0. VOX / JOHNNY HARRIS / MAGNATESMEDIA MOTION GRAPHICS SCENES
+  if (isMotionGraphicsLayout(layout)) {
+    return (
+      <AbsoluteFill>
+        <MotionGraphicsBeatView
+          beat={beat}
+          beatIndex={beatIndex}
+          accentColor={accentColor}
+          visualStyle={visualStyle}
+        />
+        {showCaptions && (
+          <SubtleCinemaSubtitles captions={beat.captions} audioDelayFrames={audioDelayFrames} />
+        )}
+        <ChapterOpenerOverlay beat={beat} accentColor={accentColor} />
+      </AbsoluteFill>
+    );
+  }
+
   // 1. PURE DARK CINEMA PAUSE FRAME
   if (layout === "black-breath") {
     const safeEnd = Math.max(24, durationInFrames - 10);
@@ -2261,7 +2282,13 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
               </TransitionSeries.Sequence>
 
               <TransitionSeries.Transition
-                presentation={fade() as ReturnType<typeof fade>}
+                presentation={
+                  (isMotionGraphicsLayout(beat.layout) || visualStyle === "motion-graphics")
+                    ? idx % 2 === 0
+                      ? (slide({ direction: "from-right" }) as unknown as ReturnType<typeof fade>)
+                      : (wipe({ direction: "from-left" }) as unknown as ReturnType<typeof fade>)
+                    : (fade() as ReturnType<typeof fade>)
+                }
                 timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
               />
             </React.Fragment>

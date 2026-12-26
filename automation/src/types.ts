@@ -461,6 +461,7 @@ export type WorldNewsJobProps = {
 
 export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
 export type DocumentaryVisualStyle =
+  | "motion-graphics"
   | "cinematic-hybrid"
   | "animated-explainer"
   | "kinetic-editorial"
@@ -506,7 +507,25 @@ export type DocumentaryBeatLayout =
   | "timeline-arc"
   | "stat-impact"
   | "quote-spotlight"
-  | "music-moment";
+  | "music-moment"
+  | "motion-chart"
+  | "motion-collage"
+  | "motion-map-network"
+  | "motion-split-compare"
+  | "motion-kinetic-headlines"
+  | "motion-process-flow";
+
+export type DocumentaryMotionData = {
+  chartPoints?: Array<{ label: string; value: number; display?: string }>;
+  chartUnit?: string;
+  mapNodes?: Array<{ name: string; x: number; y: number; active?: boolean }>;
+  compareLeft?: { label: string; value: string; percent: number };
+  compareRight?: { label: string; value: string; percent: number };
+  flowSteps?: Array<{ step: string; title: string; detail?: string }>;
+  collagePhotos?: string[];
+  highlightPhrase?: string;
+  pressSource?: string;
+};
 
 export type DocumentaryVisualCue = {
   kind: "video" | "photo" | "clipping";
@@ -581,6 +600,7 @@ export type DocumentaryBeat = {
   statValue?: string;
   statLabel?: string;
   shotRecipe?: ShotcraftRecipe;
+  motionData?: DocumentaryMotionData;
   social?: VerifiedSocial;
   timelineNodes?: DocumentaryTimelineNode[];
   citationLabel?: string;

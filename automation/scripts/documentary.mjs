@@ -46,6 +46,7 @@ import {
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
 import { detectSmartEditorialStartSec, polishNarrationAudio } from "./lib/smart-editor.mjs";
 import { assignShotcraftRecipesToBeats, getDirectorStylePreset, pickBestDirectorStyle } from "./lib/director-styles.mjs";
+import { planMotionGraphicsForBeats } from "./lib/motion-planner.mjs";
 import {
   designAutonomousThumbnailBrief,
   renderOpenSourceProThumbnail,
@@ -691,7 +692,7 @@ Return JSON:
       "beats": [
         {
           "id": "ch-1-b1",
-          "layout": "narrative-flow|cinema-broll|impact-word|quote-spotlight|black-breath|timeline-arc",
+          "layout": "narrative-flow|cinema-broll|impact-word|quote-spotlight|black-breath|timeline-arc|motion-chart|motion-collage|motion-map-network|motion-split-compare|motion-kinetic-headlines|motion-process-flow",
           "narration": "35-65 word engaging spoken paragraph",
           "visualQuery": "specific YouTube/archive video search query matching what is spoken",
           "aiVideoPrompt": "short 16:9 35mm cinema visual prompt depicting this exact scene",
@@ -1901,6 +1902,12 @@ export async function produceDocumentary(opts = {}) {
       const musicDir = path.join(PATHS.automation, "public", "audio", "music");
       renderedBeats = assignShotcraftRecipesToBeats(renderedBeats, {
         visualStyle: doc.visualStyle || "cinematic-hybrid",
+      });
+      renderedBeats = planMotionGraphicsForBeats(renderedBeats, {
+        visualStyle: doc.visualStyle || "cinematic-hybrid",
+        localImages,
+        research,
+        topic: doc.canonicalTitle || topic,
       });
       if (!opts.demo && engineConfig.musicEngine === "ace-step") {
         const aceOut = path.join(publicStageDir, "acestep-score.mp3");

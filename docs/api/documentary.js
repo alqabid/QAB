@@ -711,6 +711,12 @@ Return JSON:
         "quote-spotlight",
         "music-moment",
         "cinematic-video",
+        "motion-chart",
+        "motion-collage",
+        "motion-map-network",
+        "motion-split-compare",
+        "motion-kinetic-headlines",
+        "motion-process-flow",
       ]);
 
       const enrichedChapters = baseChapters.map((ch) => ({
@@ -943,6 +949,12 @@ Return JSON with this exact schema:
           "quote-spotlight",
           "music-moment",
           "cinematic-video",
+          "motion-chart",
+          "motion-collage",
+          "motion-map-network",
+          "motion-split-compare",
+          "motion-kinetic-headlines",
+          "motion-process-flow",
           "paper-dossier",
           "dossier-split",
           "social-spotlight",

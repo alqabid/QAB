@@ -5978,6 +5978,7 @@ function switchYouTubeVideoMode(mode) {
 
 const TRENDING_STYLE_OPTIONS = [
   { id: "auto", label: "Auto Style" },
+  { id: "motion-graphics", label: "Motion Pro" },
   { id: "cinematic-hybrid", label: "Hybrid" },
   { id: "animated-explainer", label: "Animated" },
   { id: "kinetic-editorial", label: "Editorial" },

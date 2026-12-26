@@ -7,6 +7,21 @@
  */
 
 export const DIRECTOR_VISUAL_STYLES = {
+  "motion-graphics": {
+    id: "motion-graphics",
+    label: "Motion Graphics Pro (Vox / Johnny Harris)",
+    shortLabel: "Motion Pro",
+    description: "Animated SVG charts, 3D photo collages, vector maps, press highlights, and explainer flows.",
+    animatedFocus: true,
+    accentHex: "#FACC15",
+    secondaryHex: "#38BDF8",
+    surfaceHex: "#070D17",
+    gridOpacity: 0.2,
+    prefersAiVideo: true,
+    stageVariant: "orbit-grid",
+    recommendedCategories: ["explainer", "business", "finance", "tech", "world", "history", "science"],
+    recipeCycle: ["kinetic-stat-burst", "timeline-chronicle", "split-evidence-desk", "spotlight-quote-card"],
+  },
   "cinematic-hybrid": {
     id: "cinematic-hybrid",
     label: "Cinematic Hybrid",
@@ -118,17 +133,17 @@ export function pickBestDirectorStyle({ topic = "", category = "", lastUsedStyle
   const candidates = [];
 
   if (/\b(ai|artificial intelligence|chip|gpu|nvidia|apple|openai|google|robot|quantum|space|nasa|spacex|rocket|crypto|bitcoin|software|cyber|hack|tech)\b/.test(hay)) {
-    candidates.push("tech-blueprint", "animated-explainer", "cinematic-hybrid");
+    candidates.push("tech-blueprint", "motion-graphics", "animated-explainer", "cinematic-hybrid");
   } else if (/\b(economy|inflation|bank|market|stock|billion|tariff|crash|money|finance|how .+ works|explained|science|climate|energy|health)\b/.test(hay)) {
-    candidates.push("animated-explainer", "kinetic-editorial", "tech-blueprint");
+    candidates.push("motion-graphics", "animated-explainer", "kinetic-editorial", "tech-blueprint");
   } else if (/\b(murder|mystery|scandal|fraud|heist|arrest|lawsuit|trial|secret|history|empire|downfall|collapse|investigation|missing|mafia|war)\b/.test(hay)) {
-    candidates.push("noir-chronicle", "kinetic-editorial", "cinematic-hybrid");
+    candidates.push("noir-chronicle", "motion-graphics", "kinetic-editorial", "cinematic-hybrid");
   } else if (/\b(music|rapper|album|streamer|tiktok|youtube|viral|meme|movie|gaming|esports|anime|celebrity|drama|pop|tour)\b/.test(hay)) {
-    candidates.push("stylized-cartoon", "cinematic-hybrid", "kinetic-editorial");
+    candidates.push("stylized-cartoon", "motion-graphics", "cinematic-hybrid", "kinetic-editorial");
   } else if (/\b(election|senate|president|policy|media|news|sport|nba|nfl|fifa|ufc|olympic|world cup|championship)\b/.test(hay)) {
-    candidates.push("kinetic-editorial", "cinematic-hybrid", "animated-explainer");
+    candidates.push("motion-graphics", "kinetic-editorial", "cinematic-hybrid", "animated-explainer");
   } else {
-    candidates.push("cinematic-hybrid", "animated-explainer", "kinetic-editorial");
+    candidates.push("motion-graphics", "cinematic-hybrid", "animated-explainer", "kinetic-editorial");
   }
 
   const prev = String(lastUsedStyle || "").trim().toLowerCase();

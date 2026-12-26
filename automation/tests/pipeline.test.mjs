@@ -72,6 +72,14 @@ import {
   stripWikiDisambiguation as apiStripWikiDisambiguation,
 } from "../../docs/api/_visual-search.js";
 import {
+  MOTION_GRAPHICS_LAYOUTS,
+  extractChartDataFromText,
+  extractComparisonFromText,
+  extractFlowStepsFromText,
+  extractLocationsFromText,
+  planMotionGraphicsForBeats,
+} from "../scripts/lib/motion-planner.mjs";
+import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
   getJobCheckpoint,
@@ -1320,7 +1328,8 @@ test("Documentary cinema editing upgrade includes Cold Open, color LUTs, 6 camer
   assert.match(qabDocSrc, /getCameraTransform/);
   assert.match(qabDocSrc, /cues\[activeIdx - 1\]/);
   assert.match(qabDocSrc, /if \(active\.hasMusicSnippet\) return 0/);
-  assert.equal(/slide\(\{/.test(qabDocSrc), false, "Documentary transitions should use cinema fade dissolves instead of slide");
+  assert.match(qabDocSrc, /fade\(\)/, "Cinema cuts should preserve fade dissolves");
+  assert.match(qabDocSrc, /isMotionGraphicsLayout\(beat\.layout\)/, "Slide/wipe transitions should be scoped to motion-graphics scenes");
 
   const docScriptSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
   assert.match(docScriptSrc, /const COLD_OPEN_FRAMES = 105/);
@@ -2103,4 +2112,65 @@ test("autonomous zero-template AI thumbnail designer communicates exact topic & 
   assert.match(indexHtml, /id="docThumbLiveImg"/);
   assert.match(indexHtml, /id="docRedesignThumbBtn"/);
   assert.match(indexHtml, /id="docThumbRefStrip"/);
+});
+
+test("Remotion 4.0.548 motion graphics suite, planner, transitions, and UI integration", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(AUTOMATION_ROOT, "package.json"), "utf8"));
+  for (const dep of ["@remotion/paths", "@remotion/shapes", "@remotion/noise", "@remotion/motion-blur"]) {
+    assert.equal(pkg.dependencies?.[dep], "4.0.548", `Expected ${dep}@4.0.548 in package.json`);
+  }
+
+  // Planner helpers
+  const locs = extractLocationsFromText("The deal moved from New York to London and then Tokyo.");
+  assert.ok(locs.length >= 3);
+  assert.equal(locs[0].name, "NEW YORK");
+
+  const pts = extractChartDataFromText("Revenue jumped from $1.2 billion to $4.8 billion and $9.5 billion.", "$9.5B", "2024");
+  assert.ok(pts.length >= 3);
+
+  const cmp = extractComparisonFromText("Nvidia vs AMD market dominance hits 78% share.");
+  assert.equal(cmp.compareLeft.value, "78%");
+  assert.equal(cmp.compareRight.value, "22%");
+
+  const steps = extractFlowStepsFromText("First, chips were scarce. Second, demand exploded worldwide. Third, prices surged overnight.", "Supply Shock");
+  assert.equal(steps.length, 3);
+
+  // Planner upgrades beats cleanly, never repeats identical motion-* layout back-to-back, respects black-breath & music-moment
+  const planned = planMotionGraphicsForBeats(
+    [
+      { id: "b1", layout: "narrative-flow", narration: "Revenue jumped from $2B to $14B worldwide.", chapterTitle: "Scale" },
+      { id: "b2", layout: "black-breath", narration: "Silence.", chapterTitle: "Pause" },
+      { id: "b3", layout: "cinema-broll", narration: "Supply chains connected New York, London, and Tokyo.", chapterTitle: "Routes" },
+      { id: "b4", layout: "music-moment", narration: "Hit single dropped.", chapterTitle: "Music" },
+      { id: "b5", layout: "narrative-flow", narration: "Nvidia vs AMD sparked a massive rivalry.", chapterTitle: "Rivalry" },
+      { id: "b6", layout: "cinema-broll", narration: "A new court report revealed internal memos.", chapterTitle: "Memo" },
+    ],
+    { visualStyle: "motion-graphics", localImages: [{ relPath: "doc-assets/x/img-1.jpg" }] }
+  );
+  assert.equal(planned[1].layout, "black-breath");
+  assert.equal(planned[3].layout, "music-moment");
+  assert.ok(MOTION_GRAPHICS_LAYOUTS.includes(planned[0].layout));
+  assert.ok(planned[0].motionData);
+  assert.equal(planned[2].layout, "motion-map-network");
+  assert.ok(planned[2].motionData.mapNodes.length >= 2);
+  assert.notEqual(planned[4].layout, planned[5].layout);
+
+  // Source assertions
+  const scenesSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
+  assert.match(scenesSrc, /@remotion\/paths/);
+  assert.match(scenesSrc, /@remotion\/shapes/);
+  assert.match(scenesSrc, /@remotion\/noise/);
+  assert.equal(/<feTurbulence/.test(scenesSrc), false, "Avoid slow CPU feTurbulence filters");
+
+  const docCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.match(docCompSrc, /@remotion\/transitions\/slide/);
+  assert.match(docCompSrc, /@remotion\/transitions\/wipe/);
+  assert.match(docCompSrc, /MotionGraphicsBeatView/);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /value="motion-graphics"/);
+  assert.match(indexHtml, /Remotion Motion Suite/);
+
+  const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJsSrc, /"motion-graphics"/);
 });
