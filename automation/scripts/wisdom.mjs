@@ -101,6 +101,18 @@ export function buildWisdomClarityFilterSpec(aspect = "9:16") {
   );
 }
 
+export const VALID_SHORT_EDIT_STYLES = new Set([
+  "original",
+  "motion-graphics",
+  "animated-story",
+  "kinetic-minimal",
+]);
+
+export function normalizeShortEditStyle(raw = "original") {
+  const s = String(raw || "").trim().toLowerCase();
+  return VALID_SHORT_EDIT_STYLES.has(s) ? s : "original";
+}
+
 export const buildMonochromeFilterSpec = buildWisdomClarityFilterSpec;
 
 const WISDOM_LESSON_RE =
@@ -904,11 +916,13 @@ export async function produceWisdomVideo(opts = {}) {
   const musicCandidate = path.join(PATHS.automation, "public", "audio", "music", "doc-dark-ambient.mp3");
   const musicSrc = fs.existsSync(musicCandidate) ? "audio/music/doc-dark-ambient.mp3" : undefined;
 
+  const resolvedEditStyle = normalizeShortEditStyle(opts.editStyle || opts.edit_style || "original");
   const jobProps = {
     projectId,
     title: finalTitle,
     aspect: requestedAspect,
     isCountdown,
+    editStyle: resolvedEditStyle,
     brandName: "QAB",
     brandHandle: "@qabid1",
     fps: FPS,
@@ -1066,6 +1080,7 @@ if (isMain) {
     else if (a.startsWith("--vibe=")) cfg.vibe = a.slice(7);
     else if (a.startsWith("--mode=")) cfg.mode = a.slice(7);
     else if (a.startsWith("--aspect=")) cfg.aspect = a.slice(9);
+    else if (a.startsWith("--edit-style=")) cfg.editStyle = a.slice(13);
   }
 
   const run = cfg.scout ? scoutWisdomQueue(cfg) : produceWisdomVideo(cfg);

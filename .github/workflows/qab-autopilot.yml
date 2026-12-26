@@ -72,6 +72,8 @@ on:
           - split-broadcast
           - direct-clip
           - deep-brief
+          - motion-graphics
+          - animated-story
       x_url:
         description: "Optional public X (x.com / twitter.com) post URL for direct publish-news"
         required: false

@@ -22,6 +22,7 @@ import { wipe } from "@remotion/transitions/wipe";
 import { flip } from "@remotion/transitions/flip";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { loadBrandFonts } from "./fonts";
+import { ShortMotionHudOverlay } from "./motion/ShortMotionGraphics";
 import type {
   CaptionPage,
   NewsBeat,
@@ -1492,6 +1493,14 @@ export const QabNewsShort: React.FC<WorldNewsJobProps> = ({
             QAB · @qabid1 · Follow for Daily News
           </span>
         </div>
+      ) : null}
+
+      {(newsStyle === "motion-graphics" || newsStyle === "animated-story") ? (
+        <ShortMotionHudOverlay
+          aspect="9:16"
+          accentColor={theme.accent}
+          durationInFrames={totalFrames}
+        />
       ) : null}
 
       {resolvedMusicSrc && effectiveMusicVolume > 0 ? (

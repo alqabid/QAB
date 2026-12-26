@@ -12,6 +12,7 @@ import {
   matchesRegionTruth,
   pickCategoryMusicTrack,
   countTodayNewsPublishes,
+  normalizeNewsStyle,
   parseFeedXml,
 } from "../scripts/world-news.mjs";
 import * as apiNews from "../../docs/api/news.js";
@@ -79,6 +80,7 @@ import {
   extractLocationsFromText,
   planMotionGraphicsForBeats,
 } from "../scripts/lib/motion-planner.mjs";
+import { normalizeShortEditStyle } from "../scripts/wisdom.mjs";
 import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
@@ -2173,4 +2175,49 @@ test("Remotion 4.0.548 motion graphics suite, planner, transitions, and UI integ
 
   const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
   assert.match(appJsSrc, /"motion-graphics"/);
+});
+
+test("universal Choose Editing Style system works across Wisdom, News, and Shorts", () => {
+  assert.equal(normalizeShortEditStyle("original"), "original");
+  assert.equal(normalizeShortEditStyle("motion-graphics"), "motion-graphics");
+  assert.equal(normalizeShortEditStyle("animated-story"), "animated-story");
+  assert.equal(normalizeShortEditStyle("kinetic-minimal"), "kinetic-minimal");
+  assert.equal(normalizeShortEditStyle("unknown-xyz"), "original");
+
+  assert.equal(normalizeNewsStyle("motion-graphics"), "motion-graphics");
+  assert.equal(normalizeNewsStyle("animated-story"), "animated-story");
+
+  const shortMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
+  assert.match(shortMotionSrc, /@remotion\/paths/);
+  assert.match(shortMotionSrc, /@remotion\/shapes/);
+  assert.match(shortMotionSrc, /@remotion\/noise/);
+  assert.equal(/<feTurbulence/.test(shortMotionSrc), false);
+
+  const wisdomCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdom.tsx"), "utf8");
+  assert.match(wisdomCompSrc, /ShortAnimatedGraphicsStage/);
+  assert.match(wisdomCompSrc, /ShortMotionHudOverlay/);
+  assert.match(wisdomCompSrc, /<Audio src=\{src\} startFrom=\{startFrom\} volume=\{1\.0\} \/>/);
+
+  const newsCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabNewsShort.tsx"), "utf8");
+  assert.match(newsCompSrc, /ShortMotionHudOverlay/);
+
+  const shortCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabShort.tsx"), "utf8");
+  assert.match(shortCompSrc, /ShortMotionHudOverlay/);
+
+  const wfSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(wfSrc, /motion-graphics/);
+  assert.match(wfSrc, /animated-story/);
+  const inputsSection = wfSrc.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+  const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
+  assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /id="editStyleModal"/);
+  assert.match(indexHtml, /id="wisdomEditStyleSelect"/);
+  assert.match(indexHtml, /id="createEditStyleSelect"/);
+  assert.match(indexHtml, /data-pick-edit-style="animated-story"/);
+  assert.match(indexHtml, /data-pick-edit-style="kinetic-minimal"/);
+
+  const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJsSrc, /function promptEditStyleModal/);
 });

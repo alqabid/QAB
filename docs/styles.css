@@ -4596,3 +4596,89 @@ button {
   font-size: 12px;
   line-height: 1.45;
 }
+
+/* ===== Universal Choose Editing Style Modal ===== */
+.edit-style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .edit-style-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edit-style-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2, rgba(15, 23, 42, 0.04));
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.edit-style-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.edit-style-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: rgba(100, 116, 139, 0.16);
+  color: var(--ink);
+}
+
+.edit-style-badge.accent {
+  background: rgba(56, 189, 248, 0.18);
+  color: #0284c7;
+}
+
+.edit-style-badge.glow {
+  background: rgba(250, 204, 21, 0.22);
+  color: #a16207;
+}
+
+.edit-style-badge.gold {
+  background: rgba(245, 158, 11, 0.2);
+  color: #b45309;
+}
+
+[data-theme="dark"] .edit-style-badge.accent {
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .edit-style-badge.glow {
+  color: #fde047;
+}
+
+[data-theme="dark"] .edit-style-badge.gold {
+  color: #fbbf24;
+}
+
+.edit-style-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.edit-style-desc {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--muted);
+}

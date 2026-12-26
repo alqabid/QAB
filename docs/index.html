@@ -395,7 +395,17 @@
               </div>
             </div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end; margin-top:4px">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:4px">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label for="createEditStyleSelect" style="font-size:12px; font-weight:600; color:var(--muted);">Editing Style</label>
+                <select id="createEditStyleSelect" class="sb-pill-select" title="Choose editing style for Shorts">
+                  <option value="ask" selected>Ask Me Every Time</option>
+                  <option value="original">Keep Original Video (HD)</option>
+                  <option value="motion-graphics">Motion Graphics Overlay</option>
+                  <option value="animated-story">Full Animated Graphics Set</option>
+                  <option value="kinetic-minimal">Kinetic Minimal Editorial</option>
+                </select>
+              </div>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
                 <input id="createSeamlessLoopChk" type="checkbox" />
                 Seamless Loop Ending
@@ -1152,6 +1162,8 @@
             />
             <select id="newsStyleSelect" class="sb-pill-select" title="Video Style">
               <option value="tabloid-brief" selected>Style: Tabloid Brief</option>
+              <option value="motion-graphics">Style: Motion Graphics</option>
+              <option value="animated-story">Style: Animated Graphics</option>
               <option value="genz-culture">Style: Culture</option>
               <option value="auto">Style: Auto Mix</option>
               <option value="direct-clip">Style: Direct Clip</option>
@@ -1205,10 +1217,17 @@
             <div>
               <h2 class="page-title">Wisdom Studio</h2>
               <p class="page-desc">
-                Full speeches, life lessons, and relatable stories from Pinterest, Instagram, Facebook &amp; YouTube in crystal-clear original color with synced captions.
+                Full speeches, life lessons, and relatable stories in original HD color or full animated motion graphics with synced captions.
               </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+              <select id="wisdomEditStyleSelect" class="sb-pill-select" title="Choose editing style when posting Wisdom clips">
+                <option value="ask" selected>Style: Ask Me Every Time</option>
+                <option value="original">Style: Keep Original Video</option>
+                <option value="motion-graphics">Style: Motion Graphics Overlay</option>
+                <option value="animated-story">Style: Full Animated Graphics</option>
+                <option value="kinetic-minimal">Style: Kinetic Minimal Editorial</option>
+              </select>
               <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
                 Scan Clips
               </button>
@@ -1624,8 +1643,52 @@
       </aside>
     </div>
 
+    <!-- Universal Choose Editing Style Modal -->
+    <div id="editStyleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editStyleModalTitle">
+      <div class="modal-card" style="max-width: 620px;">
+        <div class="preview-modal-head">
+          <div>
+            <strong id="editStyleModalTitle">Choose Editing Style</strong>
+            <div id="editStyleModalSub" class="mono" style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+              Pick how this video should be edited before publishing
+            </div>
+          </div>
+          <button id="closeEditStyleModalBtn" type="button" class="pill-btn pill-soft" style="padding:5px 12px; font-size:12px">Cancel</button>
+        </div>
+        <div class="edit-style-grid">
+          <button type="button" class="edit-style-card" data-pick-edit-style="original">
+            <span class="edit-style-badge">HD</span>
+            <strong class="edit-style-title">Keep Original Video</strong>
+            <span class="edit-style-desc">Clean vivid full-color original footage with synced captions.</span>
+          </button>
+          <button type="button" class="edit-style-card" data-pick-edit-style="motion-graphics">
+            <span class="edit-style-badge accent">HUD</span>
+            <strong class="edit-style-title">Motion Graphics Overlay</strong>
+            <span class="edit-style-desc">Original video + SVG corner traces, progress ring, audio wave &amp; keyword pops.</span>
+          </button>
+          <button type="button" class="edit-style-card" data-pick-edit-style="animated-story">
+            <span class="edit-style-badge glow">PRO</span>
+            <strong class="edit-style-title">Full Animated Graphics Set</strong>
+            <span class="edit-style-desc">Glowing constellation grid, spinning PiP speaker portal &amp; kinetic word stage.</span>
+          </button>
+          <button type="button" class="edit-style-card" data-pick-edit-style="kinetic-minimal">
+            <span class="edit-style-badge gold">STOIC</span>
+            <strong class="edit-style-title">Kinetic Minimal Editorial</strong>
+            <span class="edit-style-desc">Deep charcoal-gold canvas with bold serif quote reveals &amp; glowing underline.</span>
+          </button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); cursor:pointer;">
+            <input id="editStyleRememberChk" type="checkbox" />
+            Remember this choice for this studio
+          </label>
+          <span class="doc-social-meta">Zero cost · Remotion Motion Suite</span>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=39"></script>
+    <script src="app.js?v=40"></script>
   </body>
 </html>

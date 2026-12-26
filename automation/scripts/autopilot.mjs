@@ -95,6 +95,14 @@ const overrideVo = (process.env.OVERRIDE_VO || "").trim();
 const overrideDurationSec = Math.max(0, Math.min(58, Number(process.env.OVERRIDE_DURATION_SEC || 0) || 0));
 const overrideThumbStyle = (process.env.OVERRIDE_THUMB_STYLE || "").trim();
 const seamlessLoop = process.env.SEAMLESS_LOOP === "true";
+const requestedEditStyle = (() => {
+  const raw = String(
+    process.env.EDIT_STYLE || incomingCartoonConfig?.editStyle || incomingCartoonConfig?.edit_style || "original"
+  )
+    .trim()
+    .toLowerCase();
+  return ["original", "motion-graphics", "animated-story", "kinetic-minimal"].includes(raw) ? raw : "original";
+})();
 const requestedFormatRaw = (
   formatFlag ? formatFlag.split("=")[1] : process.env.AUTOPILOT_FORMAT || "auto"
 )
@@ -1802,6 +1810,7 @@ async function main() {
         sfxCues: fx.sfxCues,
         stickerCues: fx.stickerCues,
         seamlessLoop,
+        editStyle: requestedEditStyle,
         musicSrc: job.musicSrc,
         musicBaseVolume: job.musicBaseVolume,
         continuousVoRel: job.continuousVoRel,

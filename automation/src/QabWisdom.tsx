@@ -10,7 +10,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import type { CaptionPage, WisdomJobProps, WisdomSegment } from "./types";
+import { evolvePath } from "@remotion/paths";
+import { Star } from "@remotion/shapes";
+import { ShortAnimatedGraphicsStage, ShortMotionHudOverlay } from "./motion/ShortMotionGraphics";
+import type { CaptionPage, ShortEditStyle, WisdomJobProps, WisdomSegment } from "./types";
 
 const FPS = 30;
 const SLATE_FRAMES = 42;
@@ -99,10 +102,15 @@ const CountdownSlate: React.FC<{
   title: string;
   speaker: string;
   aspect: "9:16" | "16:9";
-}> = ({ number, title, speaker, aspect }) => {
+  editStyle?: ShortEditStyle;
+}> = ({ number, title, speaker, aspect, editStyle = "original" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: { damping: 18, stiffness: 120 } });
+  const isStyled = editStyle !== "original";
+  const ruleProg = interpolate(frame, [4, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const rulePath = "M 0 2 L 160 2";
+  const ruleEvolved = evolvePath(ruleProg, rulePath);
   const opacity = interpolate(frame, [0, 8, SLATE_FRAMES - 8, SLATE_FRAMES], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -148,14 +156,30 @@ const CountdownSlate: React.FC<{
         >
           {speaker}
         </div>
-        <div
-          style={{
-            width: 56,
-            height: 2,
-            backgroundColor: "rgba(255,255,255,0.45)",
-            margin: "20px auto",
-          }}
-        />
+        {isStyled ? (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, margin: "20px auto" }}>
+            <Star points={4} innerRadius={4} outerRadius={11} fill="#FACC15" />
+            <svg width="160" height="4" viewBox="0 0 160 4">
+              <path
+                d={rulePath}
+                stroke="#FACC15"
+                strokeWidth={3}
+                fill="none"
+                strokeDasharray={ruleEvolved.strokeDasharray}
+                strokeDashoffset={ruleEvolved.strokeDashoffset}
+              />
+            </svg>
+          </div>
+        ) : (
+          <div
+            style={{
+              width: 56,
+              height: 2,
+              backgroundColor: "rgba(255,255,255,0.45)",
+              margin: "20px auto",
+            }}
+          />
+        )}
         <div
           style={{
             fontFamily: '"Plus Jakarta Sans", "Inter", sans-serif',
@@ -176,7 +200,8 @@ const WisdomClipScene: React.FC<{
   seg: WisdomSegment;
   aspect: "9:16" | "16:9";
   brandHandle: string;
-}> = ({ seg, aspect, brandHandle }) => {
+  editStyle?: ShortEditStyle;
+}> = ({ seg, aspect, brandHandle, editStyle = "original" }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(
     frame,
@@ -186,6 +211,26 @@ const WisdomClipScene: React.FC<{
   );
   const src = resolveAssetUrl(seg.videoSrc);
   const startFrom = Math.max(0, Number(seg.startFromFrame) || 0);
+
+  // Full Animated Graphics Set or Luxury Kinetic Minimal Stage (original audio always preserved!)
+  if (editStyle === "animated-story" || editStyle === "kinetic-minimal") {
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#050506", opacity: fade }}>
+        {src ? <Audio src={src} startFrom={startFrom} volume={1.0} /> : null}
+        <ShortAnimatedGraphicsStage
+          mode={editStyle}
+          aspect={aspect}
+          videoSrc={src}
+          startFromFrame={startFrom}
+          captions={seg.captions || []}
+          title={seg.title || "Life Wisdom"}
+          speaker={seg.speaker || "Reflection"}
+          brandHandle={brandHandle || "@qabid1"}
+          accentColor="#FACC15"
+        />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#050506", opacity: fade }}>
@@ -254,6 +299,15 @@ const WisdomClipScene: React.FC<{
       </div>
 
       <WisdomCaptions captions={seg.captions || []} aspect={aspect} />
+      {editStyle === "motion-graphics" ? (
+        <ShortMotionHudOverlay
+          aspect={aspect}
+          captions={seg.captions || []}
+          accentColor="#FACC15"
+          speakerLabel={seg.speaker || ""}
+          durationInFrames={seg.durationInFrames}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -359,11 +413,17 @@ export const QabWisdom: React.FC<WisdomJobProps> = (props) => {
               title={item.seg.title}
               speaker={item.seg.speaker}
               aspect={props.aspect}
+              editStyle={props.editStyle || "original"}
             />
           </Sequence>
         ) : (
           <Sequence key={item.key} from={item.start} durationInFrames={item.dur}>
-            <WisdomClipScene seg={item.seg} aspect={props.aspect} brandHandle={props.brandHandle} />
+            <WisdomClipScene
+              seg={item.seg}
+              aspect={props.aspect}
+              brandHandle={props.brandHandle}
+              editStyle={props.editStyle || "original"}
+            />
           </Sequence>
         )
       )}

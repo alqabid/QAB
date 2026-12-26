@@ -1406,6 +1406,8 @@ const VALID_NEWS_STYLES = new Set([
   "split-broadcast",
   "direct-clip",
   "deep-brief",
+  "motion-graphics",
+  "animated-story",
 ]);
 
 export function normalizeNewsStyle(raw) {

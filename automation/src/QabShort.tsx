@@ -13,6 +13,7 @@ import {
 import tokens from "../../_brand/tokens.json";
 import { loadBrandFonts } from "./fonts";
 import { QabCartoonShort } from "./QabCartoonShort";
+import { ShortMotionHudOverlay } from "./motion/ShortMotionGraphics";
 import type { CaptionPage, ShortJobProps, TimelineSegment } from "./types";
 
 function resolveMedia(src?: string): string | undefined {
@@ -1051,5 +1052,20 @@ export const QabShort: React.FC<ShortJobProps> = (props) => {
   if (props.cartoonScene) {
     return <QabCartoonShort {...props} cartoonScene={props.cartoonScene} />;
   }
-  return <QabLiveShort {...props} />;
+  const style = props.editStyle || "original";
+  if (style === "original") {
+    return <QabLiveShort {...props} />;
+  }
+  return (
+    <AbsoluteFill>
+      <QabLiveShort {...props} />
+      <ShortMotionHudOverlay
+        aspect="9:16"
+        captions={props.globalCaptions || props.captions || []}
+        speakerLabel={props.streamerHandle || ""}
+        accentColor="#FACC15"
+        durationInFrames={props.durationInFrames}
+      />
+    </AbsoluteFill>
+  );
 };

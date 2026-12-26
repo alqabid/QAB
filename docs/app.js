@@ -4657,10 +4657,19 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
     }
 
     const btn = document.getElementById("quickPublishBtn");
-    btn.disabled = true;
     const rankingTopic = getSelectedRankingTopic();
     const clipCount = isLinkMode ? resolveCreateClipCount() : "1";
     const resolvedFmt = youtubeUrl && state.selectedFormat !== "ranking" ? "clip" : state.selectedFormat;
+    let editStyle = document.getElementById("createEditStyleSelect")?.value || "ask";
+    if (resolvedFmt !== "cartoon" && editStyle === "ask") {
+      const picked = await promptEditStyleModal({
+        title: youtubeUrl ? "YouTube Link Short" : streamerInput || "Live Short",
+        selectId: "createEditStyleSelect",
+      });
+      if (!picked) return;
+      editStyle = picked;
+    }
+    btn.disabled = true;
     try {
       const ok = await triggerWorkflow({
         action: "live",
@@ -4670,6 +4679,9 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
         seamless_loop: state.seamlessLoop ? "true" : "false",
+        ...(resolvedFmt !== "cartoon" && editStyle !== "original"
+          ? { cartoon_config: JSON.stringify({ editStyle }) }
+          : {}),
       });
       if (ok) {
         addActiveTrack({
@@ -6893,15 +6905,66 @@ async function handleRemoveWisdomItem(id) {
   }
 }
 
+function promptEditStyleModal({ title = "", selectId = "" } = {}) {
+  const modal = document.getElementById("editStyleModal");
+  const sub = document.getElementById("editStyleModalSub");
+  const rememberChk = document.getElementById("editStyleRememberChk");
+  const closeBtn = document.getElementById("closeEditStyleModalBtn");
+  if (!modal) return Promise.resolve("original");
+
+  if (sub) {
+    sub.textContent = title
+      ? `Choose how to edit "${String(title).slice(0, 62)}"`
+      : "Pick how this video should be edited before publishing";
+  }
+  if (rememberChk) rememberChk.checked = false;
+  modal.classList.remove("hidden");
+
+  return new Promise((resolve) => {
+    const cards = modal.querySelectorAll("[data-pick-edit-style]");
+    const cleanup = (value) => {
+      modal.classList.add("hidden");
+      closeBtn?.removeEventListener("click", onCancel);
+      modal.removeEventListener("click", onBackdrop);
+      cards.forEach((c) => c.removeEventListener("click", onPick));
+      if (value && rememberChk?.checked && selectId) {
+        const sel = document.getElementById(selectId);
+        if (sel) sel.value = value;
+      }
+      resolve(value);
+    };
+    const onCancel = () => cleanup(null);
+    const onBackdrop = (e) => {
+      if (e.target === modal) cleanup(null);
+    };
+    const onPick = (e) => {
+      const val = e.currentTarget?.dataset?.pickEditStyle || "original";
+      cleanup(val);
+    };
+    closeBtn?.addEventListener("click", onCancel);
+    modal.addEventListener("click", onBackdrop);
+    cards.forEach((c) => c.addEventListener("click", onPick));
+  });
+}
+
 async function handlePublishWisdomSingle(id, mode = "short") {
   if (!requireAuth()) return;
   const item = (state.wisdomItems || []).find((x) => x.id === id);
   if (!item) return;
+  let editStyle = document.getElementById("wisdomEditStyleSelect")?.value || "ask";
+  if (editStyle === "ask") {
+    const picked = await promptEditStyleModal({
+      title: item.title || item.speaker || "Wisdom Clip",
+      selectId: "wisdomEditStyleSelect",
+    });
+    if (!picked) return;
+    editStyle = picked;
+  }
   const aspect = mode === "long" ? "16:9" : "9:16";
   const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
   const ok = await triggerWorkflow({
     action: "publish-wisdom",
-    wisdom_config: JSON.stringify({ id: item.id, mode, aspect }),
+    wisdom_config: JSON.stringify({ id: item.id, mode, aspect, editStyle }),
     privacy_status: privacy,
   });
   if (ok) {
@@ -6946,10 +7009,19 @@ async function handleCompileWisdomCountdown() {
   const mode = document.getElementById("wisdomCompileFormatSelect")?.value || "short";
   const aspect = mode === "long" ? "16:9" : "9:16";
   const customTitle = document.getElementById("wisdomCompileTitleInput")?.value?.trim() || "";
+  let editStyle = document.getElementById("wisdomEditStyleSelect")?.value || "ask";
+  if (editStyle === "ask") {
+    const picked = await promptEditStyleModal({
+      title: customTitle || `Wisdom Countdown (${ids.length} Clips)`,
+      selectId: "wisdomEditStyleSelect",
+    });
+    if (!picked) return;
+    editStyle = picked;
+  }
   const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
   const ok = await triggerWorkflow({
     action: "publish-wisdom",
-    wisdom_config: JSON.stringify({ ids, mode, aspect, isCountdown: true, customTitle }),
+    wisdom_config: JSON.stringify({ ids, mode, aspect, isCountdown: true, customTitle, editStyle }),
     privacy_status: privacy,
   });
   if (ok) {

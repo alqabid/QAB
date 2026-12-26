@@ -255,9 +255,16 @@ export type SourceVideoCallout = {
   ctaText?: string;
 };
 
+export type ShortEditStyle =
+  | "original"
+  | "motion-graphics"
+  | "animated-story"
+  | "kinetic-minimal";
+
 export type ShortJobProps = {
   projectId: string;
   format?: ShortFormat;
+  editStyle?: ShortEditStyle;
   videoSrc: string;
   durationInFrames: number;
   fps: number;
@@ -404,7 +411,9 @@ export type NewsStyle =
   | "genz-culture"
   | "split-broadcast"
   | "direct-clip"
-  | "deep-brief";
+  | "deep-brief"
+  | "motion-graphics"
+  | "animated-story";
 
 export type NewsSubject = {
   name: string;
@@ -671,6 +680,7 @@ export type WisdomJobProps = {
   title: string;
   aspect: "9:16" | "16:9";
   isCountdown: boolean;
+  editStyle?: ShortEditStyle;
   brandName: string;
   brandHandle: string;
   fps: number;
