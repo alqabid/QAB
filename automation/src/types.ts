@@ -460,6 +460,19 @@ export type WorldNewsJobProps = {
 };
 
 export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
+export type DocumentaryVisualStyle =
+  | "cinematic-hybrid"
+  | "animated-explainer"
+  | "kinetic-editorial"
+  | "tech-blueprint"
+  | "noir-chronicle"
+  | "stylized-cartoon";
+export type ShotcraftRecipe =
+  | "none"
+  | "kinetic-stat-burst"
+  | "timeline-chronicle"
+  | "split-evidence-desk"
+  | "spotlight-quote-card";
 export type DocumentaryThumbMood = "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
 export type DocumentaryBeatLayout =
   | "narrative-flow"
@@ -548,6 +561,7 @@ export type DocumentaryBeat = {
   quoteAuthor?: string;
   statValue?: string;
   statLabel?: string;
+  shotRecipe?: ShotcraftRecipe;
   social?: VerifiedSocial;
   timelineNodes?: DocumentaryTimelineNode[];
   citationLabel?: string;
@@ -565,6 +579,7 @@ export type DocumentaryJobProps = {
   title: string;
   subtitle: string;
   tone: DocumentaryTone;
+  visualStyle?: DocumentaryVisualStyle;
   accentColor: string;
   brandName: string;
   brandHandle: string;
@@ -587,6 +602,7 @@ export type DocumentaryThumbProps = {
   plaqueSub?: string;
   kicker?: string;
   mood: DocumentaryThumbMood;
+  visualStyle?: DocumentaryVisualStyle;
   accentColor: string;
   bgImageSrc?: string;
   subjectCutoutSrc?: string;

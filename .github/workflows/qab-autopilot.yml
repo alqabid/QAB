@@ -19,6 +19,8 @@ on:
           - live
           - render-storyboard
           - render-documentary
+          - scout-trending-video
+          - autopilot-trending-video
           - scout-wisdom
           - publish-wisdom
           - scout-news
@@ -308,6 +310,8 @@ jobs:
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTO_LONGFORM_ENABLED: ${{ vars.AUTO_LONGFORM_ENABLED || 'false' }}
+          MAX_DAILY_LONGFORM_POSTS: ${{ vars.MAX_DAILY_LONGFORM_POSTS || '2' }}
           AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
           ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
@@ -345,6 +349,14 @@ jobs:
               else
                 node scripts/world-news.mjs --scout --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
               fi
+              UTC_HOUR=$(date -u +%H)
+              if [ "$UTC_HOUR" -ge 12 ] && [ "$UTC_HOUR" -le 15 ]; then
+                if [ "$AUTO_LONGFORM_ENABLED" = "true" ]; then
+                  node scripts/trending-longform.mjs --autopilot --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
+                else
+                  node scripts/trending-longform.mjs --scout --category=all 2>&1 | tee -a /tmp/qab-engine.log || true
+                fi
+              fi
             else
               npm run propose 2>&1 | tee /tmp/qab-engine.log
             fi
@@ -354,6 +366,10 @@ jobs:
             node scripts/storyboard.mjs --storyboard-id="$STORYBOARD_ID" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "render-documentary" ]; then
             node scripts/documentary.mjs 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "scout-trending-video" ]; then
+            node scripts/trending-longform.mjs --scout --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine.log
+          elif [ "$ACTION" = "autopilot-trending-video" ]; then
+            node scripts/trending-longform.mjs --autopilot --category="$NEWS_CATEGORY" 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "scout-wisdom" ]; then
             node scripts/wisdom.mjs --scout 2>&1 | tee /tmp/qab-engine.log
           elif [ "$ACTION" = "publish-wisdom" ]; then
@@ -434,6 +450,8 @@ jobs:
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTO_LONGFORM_ENABLED: ${{ vars.AUTO_LONGFORM_ENABLED || 'false' }}
+          MAX_DAILY_LONGFORM_POSTS: ${{ vars.MAX_DAILY_LONGFORM_POSTS || '2' }}
           AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
           ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}
@@ -549,6 +567,8 @@ jobs:
           NEWS_STYLE: ${{ inputs.news_style || 'auto' }}
           AUTO_PUBLISH_NEWS: ${{ vars.AUTO_PUBLISH_NEWS || 'true' }}
           MAX_DAILY_NEWS_POSTS: ${{ vars.MAX_DAILY_NEWS_POSTS || '6' }}
+          AUTO_LONGFORM_ENABLED: ${{ vars.AUTO_LONGFORM_ENABLED || 'false' }}
+          MAX_DAILY_LONGFORM_POSTS: ${{ vars.MAX_DAILY_LONGFORM_POSTS || '2' }}
           AUTOPILOT_NEWS_CATEGORIES: ${{ vars.AUTOPILOT_NEWS_CATEGORIES || 'entertainment,genz,sports,tech' }}
           ENABLE_AUTO_COMMENT: ${{ vars.ENABLE_AUTO_COMMENT || 'true' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || '' }}

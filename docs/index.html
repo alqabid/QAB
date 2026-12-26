@@ -42,11 +42,6 @@
             <button type="button" class="nav-btn active" data-nav="home">Home</button>
             <button type="button" class="nav-btn" data-nav="documentary">Videos</button>
             <button type="button" class="nav-btn" data-nav="create">Shorts</button>
-            <button type="button" class="nav-btn" data-nav="news">
-              News
-              <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
-            </button>
-            <button type="button" class="nav-btn" data-nav="wisdom">Wisdom</button>
             <button type="button" class="nav-btn" data-nav="approvals">
               Queue
               <span id="navBadgeCount" class="nav-badge-yellow empty">0</span>
@@ -250,9 +245,13 @@
         <section id="page-create" class="page">
           <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill active" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill" data-nav="news">
+              World News
+              <span id="navNewsBadge" class="nav-badge-yellow empty">0</span>
+            </button>
+            <button type="button" class="subnav-pill" data-nav="wisdom">Wisdom</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
-            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
+            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard</button>
           </div>
           <div class="page-head">
             <div>
@@ -418,9 +417,10 @@
         <section id="page-cartoon" class="page">
           <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill" data-nav="news">World News</button>
+            <button type="button" class="subnav-pill" data-nav="wisdom">Wisdom</button>
             <button type="button" class="subnav-pill active" data-nav="cartoon">2D Cartoon</button>
-            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
+            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard</button>
           </div>
           <div class="page-head">
             <div>
@@ -545,9 +545,10 @@
         <section id="page-storyboard" class="page">
           <div class="workspace-subnav" aria-label="Shorts Studio modes">
             <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill" data-nav="news">World News</button>
+            <button type="button" class="subnav-pill" data-nav="wisdom">Wisdom</button>
             <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
-            <button type="button" class="subnav-pill active" data-nav="storyboard">Storyboard Chat</button>
-            <button type="button" class="subnav-pill" data-nav="documentary">YouTube Videos (16:9) →</button>
+            <button type="button" class="subnav-pill active" data-nav="storyboard">Storyboard</button>
           </div>
           <div class="page-head">
             <div>
@@ -687,11 +688,25 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 Research &amp; Draft
               </button>
+              <button id="ytModeTrendingBtn" type="button" class="yt-mode-btn" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                Trending (3–5m)
+              </button>
               <button id="ytModeScriptBtn" type="button" class="yt-mode-btn" role="tab" aria-selected="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                 From Script
               </button>
             </div>
+          </div>
+
+          <div id="docQueueAlert" class="live-banner hidden" style="margin-bottom:14px">
+            <div class="live-banner-left">
+              <span class="nav-live-dot active"></span>
+              <span id="docQueueAlertText">Rendering video in background...</span>
+            </div>
+            <button type="button" class="pill-btn pill-soft" style="padding:6px 12px; font-size:12px" data-nav="tracker">
+              View Queue →
+            </button>
           </div>
 
           <div id="ytAiSetupPanel" class="doc-setup-card">
@@ -727,13 +742,26 @@
                   <button type="button" class="streamer-chip" data-doctype="topic">Topic</button>
                 </div>
               </div>
-              <div class="field-wrap" style="min-width: 185px;">
+              <div class="field-wrap" style="min-width: 215px;">
                 <label>Target Length</label>
                 <div class="streamer-chips" id="docDurationChips">
                   <button type="button" class="streamer-chip" data-docdur="3">3 min</button>
+                  <button type="button" class="streamer-chip" data-docdur="4">4 min</button>
                   <button type="button" class="streamer-chip selected" data-docdur="5">5 min</button>
                   <button type="button" class="streamer-chip" data-docdur="8">8 min</button>
                 </div>
+              </div>
+              <div class="field-wrap" style="flex: 1.2; min-width: 185px;">
+                <label for="docVisualStyleSelect">Animation &amp; Edit Style</label>
+                <select id="docVisualStyleSelect" class="field-input">
+                  <option value="auto" selected>Auto-Rotate (Best Fit)</option>
+                  <option value="cinematic-hybrid">Cinematic Hybrid (Clips + Motion)</option>
+                  <option value="animated-explainer">Animated Explainer (Vectors + Data)</option>
+                  <option value="kinetic-editorial">Kinetic Editorial (Vox Style)</option>
+                  <option value="tech-blueprint">Tech Blueprint (CAD + Telemetry)</option>
+                  <option value="noir-chronicle">Noir Chronicle (Investigative)</option>
+                  <option value="stylized-cartoon">Stylized Pop Motion (Vibrant)</option>
+                </select>
               </div>
               <div class="field-wrap" style="flex: 1.2; min-width: 185px;">
                 <label for="docToneSelect">Visual Tone</label>
@@ -779,6 +807,43 @@
               </label>
               <span id="docStatusMsg" class="doc-status-msg"></span>
             </div>
+          </div>
+
+          <div id="ytTrendingPanel" class="doc-setup-card hidden">
+            <div class="trend-panel-head">
+              <div>
+                <h3 style="margin:0; font-size:18px;">Trending 3–5 Minute Videos</h3>
+                <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">
+                  Zero-cost discovery from Google News, Wikipedia Most-Read &amp; Reddit. Full 16:9 videos (not Shorts) mixing real footage, animated stages, Shotcraft stat callouts, and designed thumbnails.
+                </p>
+              </div>
+              <div class="trend-actions-row">
+                <button id="trendScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 15px; font-size:12.5px;">
+                  Scan Trending
+                </button>
+                <button id="trendCloudScoutBtn" type="button" class="pill-btn pill-soft" style="padding:9px 15px; font-size:12.5px;">
+                  Auto-Scout Cloud
+                </button>
+                <button id="trendAutoPublishBtn" type="button" class="pill-btn pill-dark" style="padding:9px 15px; font-size:12.5px;">
+                  Auto-Publish Top Trend (3–5m)
+                </button>
+              </div>
+            </div>
+
+            <div class="trend-toolbar">
+              <div class="streamer-chips" id="trendingCategoryChips">
+                <button type="button" class="streamer-chip selected" data-trendcat="all">All</button>
+                <button type="button" class="streamer-chip" data-trendcat="tech">Tech &amp; AI</button>
+                <button type="button" class="streamer-chip" data-trendcat="business">Business</button>
+                <button type="button" class="streamer-chip" data-trendcat="world">World</button>
+                <button type="button" class="streamer-chip" data-trendcat="entertainment">Culture</button>
+                <button type="button" class="streamer-chip" data-trendcat="sports">Sports</button>
+                <button type="button" class="streamer-chip" data-trendcat="science">Science</button>
+              </div>
+              <span id="trendStatusMsg" class="doc-status-msg"></span>
+            </div>
+
+            <div id="trendingLongFormList" class="trend-grid"></div>
           </div>
 
           <div id="ytScriptSetupPanel" class="doc-setup-card hidden">
@@ -1046,6 +1111,13 @@
 
         <!-- PAGE 2D: WORLDWIDE TRENDING NEWS STUDIO -->
         <section id="page-news" class="page">
+          <div class="workspace-subnav" aria-label="Shorts Studio modes">
+            <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill active" data-nav="news">World News</button>
+            <button type="button" class="subnav-pill" data-nav="wisdom">Wisdom</button>
+            <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
+            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard</button>
+          </div>
           <div class="page-head">
             <div>
               <h2 class="page-title">World News Desk</h2>
@@ -1130,6 +1202,13 @@
 
         <!-- PAGE 2F: WISDOM STUDIO -->
         <section id="page-wisdom" class="page">
+          <div class="workspace-subnav" aria-label="Shorts Studio modes">
+            <button type="button" class="subnav-pill" data-nav="create">Live Clips &amp; Movies</button>
+            <button type="button" class="subnav-pill" data-nav="news">World News</button>
+            <button type="button" class="subnav-pill active" data-nav="wisdom">Wisdom</button>
+            <button type="button" class="subnav-pill" data-nav="cartoon">2D Cartoon</button>
+            <button type="button" class="subnav-pill" data-nav="storyboard">Storyboard</button>
+          </div>
           <div class="page-head">
             <div>
               <h2 class="page-title">Wisdom Studio</h2>
@@ -1439,9 +1518,21 @@
         <section id="homeOpenStackCard" class="open-stack-card" aria-label="Active Production Engines">
           <div class="open-stack-head">
             <h3 class="open-stack-title">Active Production Engines</h3>
-            <span class="doc-mini-badge">8 Open-Source Modules</span>
+            <span class="doc-mini-badge">11 Open-Source Modules</span>
           </div>
           <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>HyperFrames / OpenMotion</strong><span class="open-stack-role">6 animated &amp; hybrid Remotion stages</span></div>
+              <span class="open-stack-lic">OSS Pattern</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>Video-Shotcraft + Rea-Video</strong><span class="open-stack-role">2.5D stat bursts, timelines &amp; quote cards</span></div>
+              <span class="open-stack-lic">OSS Pattern</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>Video-Use / FFmpeg Polish</strong><span class="open-stack-role">Dead-air trim, EQ, comp &amp; -16 LUFS</span></div>
+              <span class="open-stack-lic">LGPL/GPL</span>
+            </div>
             <div class="open-stack-row">
               <div><strong>Wan 2.2</strong><span class="open-stack-role">I2V / T2V 14B cinema shots</span></div>
               <span class="open-stack-lic">Apache 2.0</span>
@@ -1527,6 +1618,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=35"></script>
+    <script src="app.js?v=36"></script>
   </body>
 </html>

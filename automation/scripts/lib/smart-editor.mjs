@@ -87,3 +87,66 @@ export async function trimAudioSilenceEdges(
   }
   return { ok: false, path: null };
 }
+
+/**
+ * Broadcast-grade zero-cost narration polish (inspired by video-use & ffmpeg-skill):
+ * 1) Dead-air edge removal + micro-pause tightening
+ * 2) High-pass rumble cut (80 Hz)
+ * 3) Gentle broadcast compression for consistent speaking level
+ * 4) EBU R128 loudness normalization (-16 LUFS, true-peak -1.5 dBTP)
+ * Safe fallback: returns original inputAudioPath if FFmpeg fails or rejects filters.
+ */
+export async function polishNarrationAudio(
+  inputAudioPath,
+  outputAudioPath,
+  { thresholdDb = "-40dB", targetLufs = -16, timeoutMs = 25_000 } = {}
+) {
+  if (!inputAudioPath || !fs.existsSync(inputAudioPath)) {
+    return { ok: false, path: inputAudioPath || null, polished: false };
+  }
+  const dest = outputAudioPath || inputAudioPath;
+  fs.mkdirSync(path.dirname(path.resolve(dest)), { recursive: true });
+  const inPlace = path.resolve(inputAudioPath) === path.resolve(dest);
+  const tmpOut = inPlace ? `${dest}.polish.mp3` : dest;
+
+  const filterChain = [
+    `silenceremove=start_periods=1:start_silence=0.05:start_threshold=${thresholdDb}`,
+    `areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=${thresholdDb},areverse`,
+    `silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=${thresholdDb}`,
+    `highpass=f=80`,
+    `acompressor=threshold=-20dB:ratio=2.8:attack=12:release=140:makeup=2`,
+    `loudnorm=I=${targetLufs}:TP=-1.5:LRA=9`,
+  ].join(",");
+
+  try {
+    await runCommand(
+      ffmpegPath,
+      [
+        "-y",
+        "-i",
+        inputAudioPath,
+        "-af",
+        filterChain,
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "192k",
+        "-ar",
+        "48000",
+        tmpOut,
+      ],
+      { timeoutMs }
+    );
+    if (fs.existsSync(tmpOut) && fs.statSync(tmpOut).size > 1200) {
+      if (inPlace) {
+        fs.renameSync(tmpOut, dest);
+      }
+      return { ok: true, path: dest, polished: true, engine: "ffmpeg:broadcast-polish" };
+    }
+  } catch {
+    try {
+      if (inPlace && fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut);
+    } catch {}
+  }
+  return { ok: false, path: inputAudioPath, polished: false };
+}

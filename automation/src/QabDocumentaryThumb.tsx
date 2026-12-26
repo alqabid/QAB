@@ -30,6 +30,8 @@ export const QabDocumentaryThumb: React.FC<DocumentaryThumbProps> = ({
   documentaryTitle,
   plaqueTitle = "",
   mood = "empire-noir",
+  visualStyle,
+  accentColor = "#EF4444",
   bgImageSrc,
   subjectCutoutSrc,
   subjectPhotoFallbackSrc,
@@ -122,6 +124,64 @@ export const QabDocumentaryThumb: React.FC<DocumentaryThumbProps> = ({
           zIndex: 6,
         }}
       />
+
+      {/* Visual-style graphic framing for animated/blueprint/pop 16:9 thumbnails */}
+      {visualStyle && visualStyle !== "cinematic-hybrid" && visualStyle !== "noir-chronicle" && (
+        <AbsoluteFill style={{ pointerEvents: "none", zIndex: 8 }}>
+          {visualStyle === "stylized-cartoon" ? (
+            <AbsoluteFill
+              style={{
+                opacity: 0.22,
+                backgroundImage: `radial-gradient(${accentColor} 2px, transparent 2px)`,
+                backgroundSize: "24px 24px",
+              }}
+            />
+          ) : (
+            <AbsoluteFill
+              style={{
+                opacity: visualStyle === "tech-blueprint" ? 0.26 : 0.14,
+                backgroundImage: `linear-gradient(to right, ${accentColor}55 1px, transparent 1px), linear-gradient(to bottom, ${accentColor}55 1px, transparent 1px)`,
+                backgroundSize: "52px 52px",
+              }}
+            />
+          )}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 10,
+              background: `linear-gradient(90deg, ${accentColor} 0%, rgba(255,255,255,0.25) 65%, transparent 100%)`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 42,
+              right: 52,
+              padding: "8px 18px",
+              borderRadius: 999,
+              backgroundColor: "rgba(5, 8, 16, 0.78)",
+              border: `1.5px solid ${accentColor}`,
+              fontFamily: INTER_FONT,
+              fontWeight: 700,
+              fontSize: 18,
+              letterSpacing: "0.14em",
+              color: "#FFFFFF",
+              textTransform: "uppercase",
+            }}
+          >
+            {visualStyle === "tech-blueprint"
+              ? "DEEP DIVE"
+              : visualStyle === "stylized-cartoon"
+                ? "MOTION STORY"
+                : visualStyle === "kinetic-editorial"
+                  ? "EXPLAINED"
+                  : "ANIMATED"}
+          </div>
+        </AbsoluteFill>
+      )}
 
       {/* 35mm Film Grain texture matching Founders, Inc. thumbnail */}
       <svg

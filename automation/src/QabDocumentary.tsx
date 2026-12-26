@@ -23,6 +23,7 @@ import type {
   DocumentaryJobProps,
   DocumentaryTone,
   DocumentaryVisualCue,
+  DocumentaryVisualStyle,
   VerifiedSocial,
 } from "./types";
 
@@ -877,13 +878,352 @@ const ChapterOpenerOverlay: React.FC<{ beat: DocumentaryBeat; accentColor: strin
   );
 };
 
+/**
+ * Procedural motion-graphics stage inspired by HyperFrames, OpenMotion, and Lemo-Opuscar.
+ * Adds crisp vector geometry, blueprint grids, orbital telemetry, or halftone pop depth
+ * without external video dependencies or CPU-heavy filters.
+ */
+const AnimatedExplainerStage: React.FC<{
+  visualStyle?: DocumentaryVisualStyle;
+  accentColor: string;
+  beatIndex: number;
+  subtle?: boolean;
+}> = ({ visualStyle = "cinematic-hybrid", accentColor, beatIndex, subtle = false }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  if (visualStyle === "cinematic-hybrid" || visualStyle === "noir-chronicle") {
+    return null;
+  }
+
+  const p = interpolate(frame, [0, Math.max(60, durationInFrames)], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const driftX = Math.round(p * 48 * (beatIndex % 2 === 0 ? 1 : -1));
+  const driftY = Math.round(Math.sin(p * Math.PI * 2) * 14);
+  const rotSlow = (frame * 0.22 + beatIndex * 28) % 360;
+  const rotCounter = (-frame * 0.14 + beatIndex * 14) % 360;
+  const opacityScale = subtle ? 0.48 : 0.85;
+
+  const isBlueprint = visualStyle === "tech-blueprint";
+  const isPop = visualStyle === "stylized-cartoon";
+  const isEditorial = visualStyle === "kinetic-editorial";
+
+  const strokeColor = accentColor || (isBlueprint ? "#22D3EE" : isPop ? "#EC4899" : "#38BDF8");
+
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden", zIndex: 14, opacity: opacityScale }}>
+      {/* Animated grid / halftone substrate */}
+      {isPop ? (
+        <AbsoluteFill
+          style={{
+            opacity: 0.18,
+            backgroundImage: `radial-gradient(${strokeColor} 2px, transparent 2px)`,
+            backgroundSize: "28px 28px",
+            transform: `translate(${driftX * 0.4}px, ${driftY * 0.6}px)`,
+          }}
+        />
+      ) : (
+        <AbsoluteFill
+          style={{
+            opacity: isBlueprint ? 0.22 : isEditorial ? 0.12 : 0.16,
+            backgroundImage: `linear-gradient(to right, ${strokeColor}44 1px, transparent 1px), linear-gradient(to bottom, ${strokeColor}44 1px, transparent 1px)`,
+            backgroundSize: isBlueprint ? "56px 56px" : "84px 84px",
+            transform: `translate(${driftX * 0.5}px, ${driftY * 0.3}px)`,
+          }}
+        />
+      )}
+
+      {/* Ambient vector glow orb */}
+      <div
+        style={{
+          position: "absolute",
+          right: isEditorial ? -120 : -60,
+          top: -90,
+          width: 620,
+          height: 620,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, ${strokeColor}33 0%, transparent 66%)`,
+          transform: `translate(${-driftX * 0.4}px, ${driftY}px)`,
+        }}
+      />
+
+      {/* Orbital / CAD rings for Animated Explainer & Tech Blueprint */}
+      {(visualStyle === "animated-explainer" || isBlueprint) && (
+        <svg
+          width="540"
+          height="540"
+          viewBox="0 0 540 540"
+          style={{
+            position: "absolute",
+            right: -84,
+            bottom: -96,
+            opacity: isBlueprint ? 0.38 : 0.28,
+          }}
+        >
+          <g transform={`translate(270 270) rotate(${rotSlow.toFixed(1)})`}>
+            <circle cx="0" cy="0" r="220" fill="none" stroke={strokeColor} strokeWidth="1.5" strokeDasharray="10 14" />
+            <circle cx="220" cy="0" r="6" fill={strokeColor} />
+            <circle cx="-220" cy="0" r="4" fill="#FFFFFF" />
+          </g>
+          <g transform={`translate(270 270) rotate(${rotCounter.toFixed(1)})`}>
+            <circle cx="0" cy="0" r="150" fill="none" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="6 10" opacity="0.65" />
+            <rect x="-152" y="-12" width="4" height="24" fill={strokeColor} />
+          </g>
+          {isBlueprint && (
+            <g stroke={strokeColor} strokeWidth="1" opacity="0.55">
+              <line x1="270" y1="20" x2="270" y2="520" />
+              <line x1="20" y1="270" x2="520" y2="270" />
+            </g>
+          )}
+        </svg>
+      )}
+
+      {/* Editorial dynamic diagonal accent bars */}
+      {(isEditorial || isPop) && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: isPop ? 7 : 4,
+            background: `linear-gradient(90deg, ${strokeColor} 0%, ${strokeColor}00 ${Math.round(45 + p * 45)}%)`,
+          }}
+        />
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * 2.5D Shotcraft motion overlays (inspired by Vincentwei1021/video-shotcraft).
+ * Surfaces crisp data callouts, mini chronology bars, or evidence strips cleanly
+ * in the upper-right / side margin so main typography and subtitles never collide.
+ */
+const ShotcraftMotionOverlay: React.FC<{
+  beat: DocumentaryBeat;
+  visualStyle?: DocumentaryVisualStyle;
+  accentColor: string;
+}> = ({ beat, visualStyle = "cinematic-hybrid", accentColor }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const recipe = beat.shotRecipe || "none";
+  if (recipe === "none") return null;
+
+  const layout = beat.layout || "narrative-flow";
+  // Avoid duplicating full-screen layouts already showing the same info
+  if (layout === "black-breath" || layout === "music-moment" || layout === "quote-spotlight") return null;
+  if (recipe === "kinetic-stat-burst" && layout === "impact-word") return null;
+  if (recipe === "timeline-chronicle" && layout === "timeline-arc") return null;
+
+  const delay = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES + 4 : 6;
+  const enter = spring({
+    frame: Math.max(0, frame - delay),
+    fps,
+    config: { damping: 20, stiffness: 135 },
+  });
+  if (enter <= 0.02) return null;
+
+  const slideX = interpolate(enter, [0, 1], [34, 0]);
+  const accent = accentColor || "#38BDF8";
+  const animatedStat = beat.statValue
+    ? parseAnimatedStat(beat.statValue, Math.max(0, frame - delay))
+    : "";
+  const isPop = visualStyle === "stylized-cartoon";
+
+  if (recipe === "kinetic-stat-burst" && beat.statValue) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 66,
+          right: 72,
+          maxWidth: 390,
+          padding: "16px 22px",
+          borderRadius: isPop ? 18 : 10,
+          backgroundColor: "rgba(6, 9, 16, 0.78)",
+          borderLeft: `4px solid ${accent}`,
+          borderTop: "1px solid rgba(255,255,255,0.12)",
+          borderRight: "1px solid rgba(255,255,255,0.12)",
+          borderBottom: "1px solid rgba(255,255,255,0.12)",
+          boxShadow: "0 18px 46px rgba(0,0,0,0.62)",
+          opacity: enter,
+          transform: `translateX(${slideX}px) scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
+          zIndex: 28,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: INTER_FONT,
+            fontWeight: 800,
+            fontSize: animatedStat.length > 9 ? 40 : 52,
+            lineHeight: 0.98,
+            letterSpacing: "-0.04em",
+            color: "#FFFFFF",
+          }}
+        >
+          {animatedStat}
+        </div>
+        {beat.statLabel && (
+          <div
+            style={{
+              marginTop: 6,
+              fontFamily: MONO_FONT,
+              fontWeight: 600,
+              fontSize: 12,
+              letterSpacing: "0.14em",
+              color: "rgba(255,255,255,0.72)",
+              textTransform: "uppercase",
+            }}
+          >
+            {beat.statLabel}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (recipe === "split-evidence-desk") {
+    const label = beat.citationLabel || `PART ${String(beat.chapterIndex).padStart(2, "0")}`;
+    const kickerText = beat.chapterEra ? beat.chapterEra.toUpperCase() : "KEY CONTEXT";
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 66,
+          right: 72,
+          padding: "12px 18px",
+          borderRadius: 8,
+          backgroundColor: "rgba(6, 9, 16, 0.72)",
+          border: "1px solid rgba(255,255,255,0.14)",
+          opacity: enter,
+          transform: `translateX(${slideX}px)`,
+          zIndex: 28,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: accent }} />
+        <div>
+          <div
+            style={{
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: 11,
+              letterSpacing: "0.18em",
+              color: accent,
+            }}
+          >
+            {kickerText}
+          </div>
+          <div
+            style={{
+              fontFamily: INTER_FONT,
+              fontWeight: 600,
+              fontSize: 14,
+              color: "rgba(255,255,255,0.88)",
+            }}
+          >
+            {label}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (recipe === "spotlight-quote-card" && beat.highlightText) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 66,
+          right: 72,
+          maxWidth: 380,
+          padding: "14px 18px",
+          borderRadius: 8,
+          backgroundColor: "rgba(6, 9, 16, 0.72)",
+          borderTop: `2px solid ${accent}`,
+          opacity: enter,
+          transform: `translateX(${slideX}px)`,
+          zIndex: 28,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: SERIF_FONT,
+            fontSize: 20,
+            lineHeight: 1.28,
+            color: "#FFFFFF",
+          }}
+        >
+          “{beat.highlightText.slice(0, 92)}”
+        </div>
+      </div>
+    );
+  }
+
+  if (recipe === "timeline-chronicle") {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 68,
+          right: 72,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "10px 16px",
+          borderRadius: 999,
+          backgroundColor: "rgba(6, 9, 16, 0.72)",
+          border: "1px solid rgba(255,255,255,0.14)",
+          opacity: enter,
+          transform: `translateX(${slideX}px)`,
+          zIndex: 28,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: MONO_FONT,
+            fontWeight: 700,
+            fontSize: 12,
+            letterSpacing: "0.14em",
+            color: accent,
+          }}
+        >
+          {beat.chapterEra || `CH ${String(beat.chapterIndex).padStart(2, "0")}`}
+        </span>
+        <span style={{ width: 22, height: 1, backgroundColor: "rgba(255,255,255,0.35)" }} />
+        <span
+          style={{
+            fontFamily: INTER_FONT,
+            fontWeight: 600,
+            fontSize: 13,
+            color: "rgba(255,255,255,0.88)",
+            maxWidth: 210,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {beat.chapterTitle}
+        </span>
+      </div>
+    );
+  }
+
+  return null;
+};
+
 const BeatSceneView: React.FC<{
   beat: DocumentaryBeat;
   beatIndex: number;
   tone: DocumentaryTone;
+  visualStyle?: DocumentaryVisualStyle;
   accentColor: string;
   showCaptions: boolean;
-}> = ({ beat, beatIndex, tone, accentColor, showCaptions }) => {
+}> = ({ beat, beatIndex, tone, visualStyle = "cinematic-hybrid", accentColor, showCaptions }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
@@ -1049,6 +1389,21 @@ const BeatSceneView: React.FC<{
         tone={tone}
         dimOpacity={layout === "cinema-broll" ? 0.2 : layout === "music-moment" ? 0.62 : 0.42}
         forceBlurBg={layout === "music-moment" || layout === "timeline-arc"}
+      />
+
+      {/* PROCEDURAL MOTION-GRAPHICS STAGE (HyperFrames / OpenMotion / Lemo-Opuscar) */}
+      <AnimatedExplainerStage
+        visualStyle={visualStyle}
+        accentColor={accentColor}
+        beatIndex={beatIndex}
+        subtle={layout === "cinema-broll"}
+      />
+
+      {/* 2.5D SHOTCRAFT OVERLAYS (stats, context strips, quote cards, mini chronology) */}
+      <ShotcraftMotionOverlay
+        beat={beat}
+        visualStyle={visualStyle}
+        accentColor={accentColor}
       />
 
       {/* FOUNDERS / VOX KINETIC NARRATIVE FLOW */}
@@ -1818,6 +2173,7 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
   title,
   subtitle,
   tone = "investigative",
+  visualStyle = "cinematic-hybrid",
   accentColor = "#EF4444",
   brandName = "QAB",
   brandHandle = "@qabid1",
@@ -1877,6 +2233,7 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
                   beat={beat}
                   beatIndex={idx}
                   tone={tone}
+                  visualStyle={visualStyle}
                   accentColor={accentColor}
                   showCaptions={showCaptions}
                 />

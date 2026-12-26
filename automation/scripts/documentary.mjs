@@ -43,7 +43,8 @@ import {
   searchYouTubePersonAppearances,
 } from "./lib/media-researcher.mjs";
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
-import { detectSmartEditorialStartSec } from "./lib/smart-editor.mjs";
+import { detectSmartEditorialStartSec, polishNarrationAudio } from "./lib/smart-editor.mjs";
+import { assignShotcraftRecipesToBeats, getDirectorStylePreset, pickBestDirectorStyle } from "./lib/director-styles.mjs";
 import { buildDocumentaryScorePrompt, generateAceStepScore } from "./lib/open-audio.mjs";
 import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
@@ -98,6 +99,8 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     durationMinutes: Number(cfg.duration || cfg.durationMinutes || env.DOC_DURATION || 5) || 5,
     subjectType: String(cfg.subject_type || cfg.subjectType || "auto").trim() || "auto",
     tone: String(cfg.tone || cfg.doc_tone || env.DOC_TONE || "investigative").trim() || "investigative",
+    visualStyle:
+      String(cfg.visual_style || cfg.visualStyle || env.DOC_VISUAL_STYLE || "auto").trim() || "auto",
     thumbMood:
       String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "mugshot-drama").trim() ||
       "mugshot-drama",
@@ -117,9 +120,11 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     else if (arg.startsWith("--duration=")) out.durationMinutes = Number(arg.slice("--duration=".length)) || 5;
     else if (arg.startsWith("--subject-type=")) out.subjectType = arg.slice("--subject-type=".length).trim();
     else if (arg.startsWith("--tone=")) out.tone = arg.slice("--tone=".length).trim();
+    else if (arg.startsWith("--visual-style=")) out.visualStyle = arg.slice("--visual-style=".length).trim();
     else if (arg.startsWith("--thumb-mood=")) out.thumbMood = arg.slice("--thumb-mood=".length).trim();
   }
-  out.durationMinutes = out.durationMinutes <= 3 ? 3 : out.durationMinutes >= 8 ? 8 : 5;
+  out.durationMinutes =
+    out.durationMinutes <= 3 ? 3 : out.durationMinutes === 4 ? 4 : out.durationMinutes >= 8 ? 8 : 5;
   return out;
 }
 
@@ -376,6 +381,7 @@ async function buildCartoonThumbnailAssets({
     plaqueTitle: String(thumbCfg.plaqueTitle || subjectName),
     plaqueSub: String(thumbCfg.plaqueSub || research.bioFacts?.born || ""),
     mood,
+    visualStyle: doc.visualStyle || "cinematic-hybrid",
     accentColor: doc.accentColor || "#EF4444",
     bgImageSrc: bgRel || undefined,
     subjectCutoutSrc: cutoutRel || undefined,
@@ -1181,6 +1187,12 @@ export async function produceDocumentary(opts = {}) {
             });
 
       const isScriptToVideo = queuedDoc?.creationMode === "script-to-video";
+      const rawVisualStyle = String(queuedDoc?.visualStyle || opts.visualStyle || "auto").trim().toLowerCase();
+      const resolvedVisualStyle =
+        rawVisualStyle && rawVisualStyle !== "auto"
+          ? getDirectorStylePreset(rawVisualStyle).id
+          : pickBestDirectorStyle({ topic, category: queuedDoc?.category || opts.tone || "" });
+      const stylePreset = getDirectorStylePreset(resolvedVisualStyle);
       doc = {
         projectId,
         creationMode: queuedDoc?.creationMode || "ai-research",
@@ -1189,8 +1201,9 @@ export async function produceDocumentary(opts = {}) {
         canonicalTitle: research.canonicalTitle || topic,
         subjectType: research.subjectType || "topic",
         tone: queuedDoc?.tone || opts.tone || "investigative",
+        visualStyle: resolvedVisualStyle,
         thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
-        accentColor: blueprint.accentColor || "#EF4444",
+        accentColor: blueprint.accentColor || stylePreset.accentHex || "#EF4444",
         youtubeTitle:
           isScriptToVideo && queuedDoc?.youtubeTitle
             ? queuedDoc.youtubeTitle
@@ -1617,6 +1630,7 @@ export async function produceDocumentary(opts = {}) {
                 speed: 0.94,
               });
               if (ttsRes?.ok && fs.existsSync(voAbs)) {
+                await polishNarrationAudio(voAbs, voAbs).catch(() => null);
                 voRel = `doc-assets/${projectId}/${voFilename}`;
                 const probed = await probeMedia(voAbs);
                 audioDurSec = Math.max(2.5, probed.durationSec || 4);
@@ -1786,6 +1800,9 @@ export async function produceDocumentary(opts = {}) {
       }
 
       const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+      renderedBeats = assignShotcraftRecipesToBeats(renderedBeats, {
+        visualStyle: doc.visualStyle || "cinematic-hybrid",
+      });
       if (!opts.demo && engineConfig.musicEngine === "ace-step") {
         const aceOut = path.join(publicStageDir, "acestep-score.mp3");
         const acePrompt = buildDocumentaryScorePrompt({
@@ -1859,6 +1876,7 @@ export async function produceDocumentary(opts = {}) {
         title: doc.youtubeTitle,
         subtitle: doc.logline,
         tone: doc.tone,
+        visualStyle: doc.visualStyle || "cinematic-hybrid",
         accentColor: doc.accentColor,
         brandName: "QAB",
         brandHandle: "@qabid1",

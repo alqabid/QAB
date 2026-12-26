@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { WORKSPACE_ROOT } from "./lib/env.mjs";
 import { normalizeWisdomUrlKey } from "./lib/wisdom-scout.mjs";
+import { normalizeTrendingTopicKey } from "./lib/trending-topics.mjs";
 import { stripGitConflictMarkers } from "./lib/engine-status.mjs";
 import { mergeCheckpointsDb } from "./lib/checkpoint.mjs";
 
@@ -12,6 +13,7 @@ const TRACKED_FILES = [
   "_queue/news.json",
   "_queue/documentaries.json",
   "_queue/wisdom.json",
+  "_queue/trending-longform.json",
   "_ops/content-calendar.csv",
   "_ops/processed-clips.json",
   "_ops/engine-status.json",
@@ -398,6 +400,55 @@ export function mergeWisdomDb(baseObj = {}, localObj = {}, remoteObj = {}) {
   };
 }
 
+export function mergeTrendingLongFormDb(baseObj = {}, localObj = {}, remoteObj = {}) {
+  const merged = mergeDocumentaries(baseObj, localObj, remoteObj);
+  const keySet = new Set();
+  const logMap = new Map();
+
+  for (const obj of [baseObj, remoteObj, localObj]) {
+    for (const k of Array.isArray(obj?.publishedKeys) ? obj.publishedKeys : []) {
+      const norm = normalizeTrendingTopicKey(k);
+      if (norm) keySet.add(norm);
+    }
+    for (const item of Array.isArray(obj?.items) ? obj.items : []) {
+      if (String(item?.status || "").toUpperCase() === "PUBLISHED" || Boolean(item?.youtubeUrl)) {
+        const norm = normalizeTrendingTopicKey(item?.key || item?.topic || item?.title || "");
+        if (norm) keySet.add(norm);
+      }
+    }
+    for (const entry of Array.isArray(obj?.publishedLog) ? obj.publishedLog : []) {
+      if (!entry || typeof entry !== "object") continue;
+      const logKey = `${entry.id || entry.key || ""}|${entry.publishedAt || ""}`;
+      if (logKey !== "|") logMap.set(logKey, entry);
+    }
+  }
+
+  for (const item of merged.items || []) {
+    const norm = normalizeTrendingTopicKey(item?.key || item?.topic || item?.title || "");
+    if (norm && keySet.has(norm) && String(item?.status || "").toUpperCase() !== "PUBLISHED") {
+      item.status = "PUBLISHED";
+    }
+  }
+
+  const publishedLog = Array.from(logMap.values())
+    .sort((a, b) => Date.parse(a?.publishedAt || 0) - Date.parse(b?.publishedAt || 0))
+    .slice(-60);
+
+  return {
+    ...merged,
+    lastStyle: localObj?.lastStyle || remoteObj?.lastStyle || baseObj?.lastStyle || "",
+    lastCategory: localObj?.lastCategory || remoteObj?.lastCategory || baseObj?.lastCategory || "all",
+    sourcesChecked:
+      Array.isArray(localObj?.sourcesChecked) && localObj.sourcesChecked.length
+        ? localObj.sourcesChecked
+        : Array.isArray(remoteObj?.sourcesChecked)
+          ? remoteObj.sourcesChecked
+          : [],
+    publishedKeys: Array.from(keySet).slice(-200),
+    publishedLog,
+  };
+}
+
 export function mergeEngineStatus(localObj = null, remoteObj = null) {
   if (!remoteObj || typeof remoteObj !== "object") return localObj || {};
   if (!localObj || typeof localObj !== "object") return remoteObj || {};
@@ -524,6 +575,14 @@ async function syncStateMain() {
         writeWorkspaceFile(
           "_queue/wisdom.json",
           `${JSON.stringify(mergeWisdomDb(baseWisdom, localWisdom, remoteWisdom), null, 2)}\n`
+        );
+
+        const remoteTrending = safeJsonParse(readWorkspaceFile("_queue/trending-longform.json"), { items: [] });
+        const baseTrending = safeJsonParse(baseSnap["_queue/trending-longform.json"], { items: [] });
+        const localTrending = safeJsonParse(localSnap["_queue/trending-longform.json"], { items: [] });
+        writeWorkspaceFile(
+          "_queue/trending-longform.json",
+          `${JSON.stringify(mergeTrendingLongFormDb(baseTrending, localTrending, remoteTrending), null, 2)}\n`
         );
 
         const remoteCsv = readWorkspaceFile("_ops/content-calendar.csv");

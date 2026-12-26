@@ -17,7 +17,7 @@ import {
 import * as apiNews from "../../docs/api/news.js";
 import { cleanXTrendTopic } from "../scripts/lib/x-trends.mjs";
 import { cleanXTrendTopic as apiCleanXTrendTopic } from "../../docs/api/_x-trends.js";
-import { mergeDocumentaries, mergeNewsDb, resetBranchToOriginMain } from "../scripts/sync-state.mjs";
+import { mergeDocumentaries, mergeNewsDb, mergeTrendingLongFormDb, resetBranchToOriginMain } from "../scripts/sync-state.mjs";
 import {
   buildEngagementComment,
   formatGoogleApiError,
@@ -41,6 +41,25 @@ import {
 } from "../scripts/scout.mjs";
 import { withTimeout } from "../scripts/lib/free-llm.mjs";
 import { runCommand } from "../scripts/lib/env.mjs";
+import {
+  DIRECTOR_STYLE_IDS,
+  DIRECTOR_VISUAL_STYLES,
+  assignShotcraftRecipesToBeats,
+  extractBeatStatMetric,
+  getDirectorStylePreset,
+  pickBestDirectorStyle,
+} from "../scripts/lib/director-styles.mjs";
+import {
+  TRENDING_VIDEO_CATEGORIES,
+  normalizeTrendingTopicKey,
+  scoreLongFormTrendWorthiness,
+} from "../scripts/lib/trending-topics.mjs";
+import {
+  TRENDING_VIDEO_CATEGORIES as apiTrendingCategories,
+  normalizeTrendingTopicKey as apiNormalizeTrendingTopicKey,
+  scoreLongFormTrendWorthiness as apiScoreLongFormTrendWorthiness,
+} from "../../docs/api/_trending-topics.js";
+import { countTodayLongFormPublishes } from "../scripts/trending-longform.mjs";
 import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
@@ -1855,4 +1874,136 @@ test("Wisdom & Monochrome Studio, Pinterest extractor, countdown advice, and 7-t
   assert.equal(/\bnavigateTo\("tracker"\)\s*;/.test(compilePubBody), false, "Countdown publish must keep user in Wisdom");
   assert.match(appJsSrc, /renderWisdomQueueAlert/);
   assert.match(appJsSrc, /getWisdomPublishedUrlSet/);
+});
+
+test("director visual styles, Shotcraft recipes, trending 3-5m factory, and 5-pillar UI", () => {
+  // 1. Director style library & auto-rotation
+  assert.ok(DIRECTOR_STYLE_IDS.length >= 6);
+  for (const id of DIRECTOR_STYLE_IDS) {
+    const p = DIRECTOR_VISUAL_STYLES[id];
+    assert.equal(p.id, id);
+    assert.ok(p.label && p.accentHex && Array.isArray(p.recipeCycle) && p.recipeCycle.length > 0);
+  }
+  assert.equal(getDirectorStylePreset("unknown-style").id, "cinematic-hybrid");
+  assert.equal(pickBestDirectorStyle({ topic: "Nvidia AI Chip War", category: "tech" }), "tech-blueprint");
+  assert.notEqual(
+    pickBestDirectorStyle({ topic: "Nvidia AI Chip War", category: "tech", lastUsedStyle: "tech-blueprint" }),
+    "tech-blueprint"
+  );
+  assert.equal(pickBestDirectorStyle({ topic: "Inside the FTX Fraud Collapse", category: "business" }), "noir-chronicle");
+
+  // 2. Stat extraction & Shotcraft recipe assignment
+  const stat1 = extractBeatStatMetric("The startup lost $4.2 billion in less than two weeks.");
+  assert.equal(stat1?.statValue, "$4.2B");
+  const stat2 = extractBeatStatMetric("Adoption surged 340% among creators worldwide.");
+  assert.equal(stat2?.statValue, "340%");
+
+  const styledBeats = assignShotcraftRecipesToBeats(
+    [
+      { id: "b1", layout: "narrative-flow", narration: "Revenue hit $8.5 billion in 2025.", chapterIndex: 1, chapterTitle: "Scale" },
+      { id: "b2", layout: "black-breath", narration: "Pause here.", chapterIndex: 1, chapterTitle: "Pause" },
+      { id: "b3", layout: "cinema-broll", narration: "Global supply chains shifted rapidly after the announcement.", chapterIndex: 2, chapterTitle: "Shift" },
+      { id: "b4", layout: "timeline-arc", narration: "From launch to global scale.", chapterIndex: 2, chapterTitle: "Arc", timelineNodes: [{ year: "2020", label: "Start" }, { year: "2025", label: "Peak" }] },
+    ],
+    { visualStyle: "animated-explainer" }
+  );
+  assert.equal(styledBeats[0].shotRecipe, "kinetic-stat-burst");
+  assert.equal(styledBeats[1].shotRecipe, "none");
+  assert.notEqual(styledBeats[2].shotRecipe, "none");
+  assert.equal(styledBeats[3].shotRecipe, "timeline-chronicle");
+
+  // 3. Trending 3-5m parity between automation/ and docs/api/
+  assert.deepEqual(TRENDING_VIDEO_CATEGORIES, apiTrendingCategories);
+  const sampleTitle = "Why Nvidia's $3 Trillion AI Chip Lead Faces a Huge 2026 Shift - Reuters";
+  assert.equal(normalizeTrendingTopicKey(sampleTitle), apiNormalizeTrendingTopicKey(sampleTitle));
+  assert.equal(
+    scoreLongFormTrendWorthiness({ title: sampleTitle, source: "Reuters" }),
+    apiScoreLongFormTrendWorthiness({ title: sampleTitle, source: "Reuters" })
+  );
+  assert.ok(scoreLongFormTrendWorthiness({ title: sampleTitle, source: "Reuters" }) >= 75);
+  assert.equal(scoreLongFormTrendWorthiness({ title: "Best coupon code promo code deal of the day", source: "Blog" }), 0);
+
+  // 4. Daily long-form publish cap counting
+  const todayPrefix = new Date().toISOString().slice(0, 10);
+  assert.equal(
+    countTodayLongFormPublishes({
+      publishedLog: [
+        { id: "t1", key: "k1", publishedAt: `${todayPrefix}T10:00:00Z` },
+        { id: "t2", key: "k2", publishedAt: "2020-01-01T10:00:00Z" },
+      ],
+      items: [
+        { id: "t1", key: "k1", status: "PUBLISHED", publishedAt: `${todayPrefix}T10:00:00Z` },
+        { id: "t3", key: "k3", status: "PUBLISHED", publishedAt: `${todayPrefix}T14:00:00Z` },
+      ],
+    }),
+    2
+  );
+
+  const mergedTrending = mergeTrendingLongFormDb(
+    { items: [], publishedKeys: ["old topic"], publishedLog: [] },
+    {
+      lastStyle: "tech-blueprint",
+      items: [{ id: "tr_loc", key: "nvidia chip war", title: "Nvidia Chip War", status: "PUBLISHED", youtubeUrl: "https://youtu.be/abc", updatedAt: `${todayPrefix}T11:00:00Z` }],
+      publishedLog: [{ id: "tr_loc", key: "nvidia chip war", publishedAt: `${todayPrefix}T11:00:00Z`, visualStyle: "tech-blueprint" }],
+    },
+    {
+      lastCategory: "tech",
+      sourcesChecked: ["Google News RSS"],
+      items: [
+        { id: "tr_loc", key: "nvidia chip war", title: "Nvidia Chip War", status: "READY", updatedAt: `${todayPrefix}T10:00:00Z` },
+        { id: "tr_rem", key: "space launch", title: "Space Launch", status: "READY", updatedAt: `${todayPrefix}T12:00:00Z` },
+      ],
+      publishedLog: [{ id: "tr_loc", key: "nvidia chip war", publishedAt: `${todayPrefix}T11:00:00Z`, visualStyle: "tech-blueprint" }],
+    }
+  );
+  assert.equal(mergedTrending.lastStyle, "tech-blueprint");
+  assert.equal(mergedTrending.lastCategory, "tech");
+  assert.deepEqual(mergedTrending.sourcesChecked, ["Google News RSS"]);
+  assert.ok(mergedTrending.publishedKeys.includes("old topic"));
+  assert.ok(mergedTrending.publishedKeys.includes("nvidia chip war"));
+  assert.equal(mergedTrending.publishedLog.length, 1);
+  assert.equal(mergedTrending.items.find((x) => x.id === "tr_loc")?.status, "PUBLISHED");
+  assert.equal(mergedTrending.items.find((x) => x.id === "tr_rem")?.status, "READY");
+
+  // 5. Remotion compositions expose AnimatedExplainerStage, ShotcraftMotionOverlay & visualStyle
+  const docCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.match(docCompSrc, /const AnimatedExplainerStage/);
+  assert.match(docCompSrc, /const ShotcraftMotionOverlay/);
+  const docThumbSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentaryThumb.tsx"), "utf8");
+  assert.match(docThumbSrc, /visualStyle/);
+  const smartEditorSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "smart-editor.mjs"), "utf8");
+  assert.match(smartEditorSrc, /export async function polishNarrationAudio/);
+
+  // 6. Workflow stays <= 25 inputs and wires new trending actions
+  const wfSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  assert.match(wfSrc, /scout-trending-video/);
+  assert.match(wfSrc, /autopilot-trending-video/);
+  assert.match(wfSrc, /AUTO_LONGFORM_ENABLED/);
+  const inputsSection = wfSrc.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+  const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
+  assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
+
+  // 7. 5-pillar UI, Trending (3-5m) panel, style selector, and preserved DOM IDs
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  const navBlock = indexHtml.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)?.[0] || "";
+  const topNavBtns = navBlock.match(/class="nav-btn/g) || [];
+  assert.equal(topNavBtns.length, 5, "Top navbar should be streamlined to 5 pillars");
+  for (const id of [
+    "homeHeroWrap",
+    "ytModeTrendingBtn",
+    "ytTrendingPanel",
+    "trendScanBtn",
+    "trendCloudScoutBtn",
+    "trendAutoPublishBtn",
+    "trendingLongFormList",
+    "docVisualStyleSelect",
+    "docQueueAlert",
+  ]) {
+    assert.match(indexHtml, new RegExp(`id="${id}"`), `Missing #${id} in docs/index.html`);
+  }
+
+  const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJsSrc, /pageName === "news"/);
+  assert.match(appJsSrc, /pageName === "wisdom"/);
+  assert.match(appJsSrc, /renderTrendingLongFormList/);
 });

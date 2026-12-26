@@ -125,6 +125,11 @@ const state = {
   isScanningWisdom: false,
   processedClips: [],
   documentaries: [],
+  trendingItems: [],
+  trendingCategory: "all",
+  trendingPublishedKeys: [],
+  trendingSourcesChecked: [],
+  isScanningTrending: false,
   checkpoints: { jobs: {} },
   activeDoc: null,
   docCreationMode: "ai-research",
@@ -298,7 +303,15 @@ function showToast(msg, type = "info", opts = {}) {
 }
 
 function getPrimaryNavGroup(pageName) {
-  if (pageName === "create" || pageName === "cartoon" || pageName === "storyboard") return "create";
+  if (
+    pageName === "create" ||
+    pageName === "news" ||
+    pageName === "wisdom" ||
+    pageName === "cartoon" ||
+    pageName === "storyboard"
+  ) {
+    return "create";
+  }
   if (pageName === "documentary") return "documentary";
   if (pageName === "approvals" || pageName === "tracker") return "approvals";
   return pageName;
@@ -2078,6 +2091,7 @@ async function refreshAll() {
       newsFile,
       wisdomFile,
       documentariesFile,
+      trendingFile,
       processedClipsFile,
       checkpointsFile,
       runsRes,
@@ -2092,6 +2106,7 @@ async function refreshAll() {
       readRepoFile("_queue/news.json").catch(() => ({ text: "{\"stories\":[]}", sha: null })),
       readRepoFile("_queue/wisdom.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_queue/documentaries.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
+      readRepoFile("_queue/trending-longform.json").catch(() => ({ text: "{\"items\":[]}", sha: null })),
       readRepoFile("_ops/processed-clips.json").catch(() => ({ text: "[]", sha: null })),
       readRepoFile("_ops/checkpoints.json").catch(() => ({ text: "{\"jobs\":{}}", sha: null })),
       ghApi(`/actions/workflows/${CONFIG.workflowFile}/runs?per_page=15`).catch(() => ({
@@ -2245,6 +2260,17 @@ async function refreshAll() {
       state.wisdomPublishedUrls = [];
     }
     renderWisdomFeed();
+    try {
+      const trParsed = JSON.parse(trendingFile?.text || "{}");
+      if (Array.isArray(trParsed?.items) && trParsed.items.length > 0) {
+        state.trendingItems = trParsed.items;
+      }
+      state.trendingPublishedKeys = Array.isArray(trParsed?.publishedKeys) ? trParsed.publishedKeys : [];
+      state.trendingSourcesChecked = Array.isArray(trParsed?.sourcesChecked) ? trParsed.sourcesChecked : [];
+    } catch {
+      // keep existing live-scanned items
+    }
+    renderTrendingLongFormList();
     try {
       const parsedCkpt = JSON.parse(checkpointsFile?.text || "{}");
       state.checkpoints =
@@ -5388,6 +5414,7 @@ function syncActiveDocEditsFromDom() {
     d.creationMode === "script-to-video"
       ? document.getElementById("scriptToneSelect")?.value || d.tone
       : document.getElementById("docToneSelect")?.value || d.tone;
+  d.visualStyle = document.getElementById("docVisualStyleSelect")?.value || d.visualStyle || "auto";
   d.videoFormat =
     d.creationMode === "script-to-video"
       ? document.getElementById("scriptFormatSelect")?.value || d.videoFormat || "video-essay"
@@ -5628,6 +5655,7 @@ async function handlePublishDocumentary() {
         topic: saved.topic,
         duration: saved.durationMinutes || 5,
         tone: saved.tone || "investigative",
+        visual_style: saved.visualStyle || "auto",
         thumb_mood: saved.thumbMood || "empire-noir",
       }),
       privacy_status: privacy,
@@ -5659,17 +5687,264 @@ async function handlePublishDocumentary() {
   }
 }
 
+function showDocQueueAlert(message = "") {
+  const banner = document.getElementById("docQueueAlert");
+  const textEl = document.getElementById("docQueueAlertText");
+  if (!banner || !textEl) return;
+  textEl.textContent = message;
+  banner.classList.remove("hidden");
+}
+
 function switchYouTubeVideoMode(mode) {
-  const isScript = mode === "script" || mode === "script-to-video";
-  state.docCreationMode = isScript ? "script-to-video" : "ai-research";
+  const resolved = mode === "script" || mode === "script-to-video"
+    ? "script"
+    : mode === "trending"
+      ? "trending"
+      : "ai";
+  state.docCreationMode =
+    resolved === "script" ? "script-to-video" : resolved === "trending" ? "trending" : "ai-research";
+
   const aiBtn = document.getElementById("ytModeAiBtn");
+  const trendBtn = document.getElementById("ytModeTrendingBtn");
   const scriptBtn = document.getElementById("ytModeScriptBtn");
-  aiBtn?.classList.toggle("active", !isScript);
-  aiBtn?.setAttribute("aria-selected", String(!isScript));
-  scriptBtn?.classList.toggle("active", isScript);
-  scriptBtn?.setAttribute("aria-selected", String(isScript));
-  document.getElementById("ytAiSetupPanel")?.classList.toggle("hidden", isScript);
-  document.getElementById("ytScriptSetupPanel")?.classList.toggle("hidden", !isScript);
+
+  aiBtn?.classList.toggle("active", resolved === "ai");
+  aiBtn?.setAttribute("aria-selected", String(resolved === "ai"));
+  trendBtn?.classList.toggle("active", resolved === "trending");
+  trendBtn?.setAttribute("aria-selected", String(resolved === "trending"));
+  scriptBtn?.classList.toggle("active", resolved === "script");
+  scriptBtn?.setAttribute("aria-selected", String(resolved === "script"));
+
+  document.getElementById("ytAiSetupPanel")?.classList.toggle("hidden", resolved !== "ai");
+  document.getElementById("ytTrendingPanel")?.classList.toggle("hidden", resolved !== "trending");
+  document.getElementById("ytScriptSetupPanel")?.classList.toggle("hidden", resolved !== "script");
+
+  if (resolved === "trending" && (!state.trendingItems || state.trendingItems.length === 0)) {
+    renderTrendingLongFormList();
+  }
+}
+
+const TRENDING_STYLE_OPTIONS = [
+  { id: "auto", label: "Auto Style" },
+  { id: "cinematic-hybrid", label: "Hybrid" },
+  { id: "animated-explainer", label: "Animated" },
+  { id: "kinetic-editorial", label: "Editorial" },
+  { id: "tech-blueprint", label: "Blueprint" },
+  { id: "noir-chronicle", label: "Noir" },
+  { id: "stylized-cartoon", label: "Pop Motion" },
+];
+
+function renderTrendingLongFormList() {
+  const container = document.getElementById("trendingLongFormList");
+  if (!container) return;
+
+  const cat = state.trendingCategory || "all";
+  const list = (state.trendingItems || []).filter((it) => {
+    if (!it || it.status === "DISMISSED") return false;
+    if (cat !== "all" && it.category && it.category !== cat) return false;
+    return true;
+  });
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="trend-empty">
+        ${
+          state.isScanningTrending
+            ? "Scanning Google News, Wikipedia Most-Read &amp; Reddit for trending 3–5 minute video ideas..."
+            : "Click <strong>Scan Trending</strong> to fetch live 3–5 minute video topics with zero API keys."
+        }
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list
+    .map((item) => {
+      const styleVal = item.visualStyle || "cinematic-hybrid";
+      const isPublished = item.status === "PUBLISHED";
+      const dur = Number(item.durationMinutes) || 4;
+      const optionsHtml = TRENDING_STYLE_OPTIONS.map(
+        (opt) => `<option value="${opt.id}" ${opt.id === styleVal ? "selected" : ""}>${opt.label}</option>`
+      ).join("");
+      return `
+        <article class="trend-card" data-trend-id="${escapeHtml(item.id)}">
+          <div class="trend-card-top">
+            <span class="trend-score-pill">SCORE ${escapeHtml(String(item.score || 70))}</span>
+            <span class="trend-mode-pill">${escapeHtml(item.modeBadge || (dur + "m 16:9"))} · ${dur}m</span>
+          </div>
+          <h4 class="trend-card-title">${escapeHtml(item.title || item.topic)}</h4>
+          <div class="trend-card-meta">
+            <strong>${escapeHtml(item.source || "Trending")}</strong> · ${escapeHtml((item.summary || "").slice(0, 120))}
+          </div>
+          <div class="trend-card-controls">
+            ${
+              isPublished && item.youtubeUrl
+                ? `<a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-soft" style="padding:6px 11px; font-size:11.5px;">Published ↗</a>`
+                : `
+                  <select class="sb-pill-select trend-style-select" data-trend-style="${escapeHtml(item.id)}" style="font-size:11.5px; padding:5px 9px;">
+                    ${optionsHtml}
+                  </select>
+                  <button type="button" class="pill-btn pill-dark" style="padding:6px 12px; font-size:11.5px;" data-trend-publish="${escapeHtml(item.id)}">
+                    Publish ${dur}m
+                  </button>
+                  <button type="button" class="pill-btn pill-outline" style="padding:6px 10px; font-size:11.5px;" data-trend-draft="${escapeHtml(item.id)}">
+                    Edit
+                  </button>
+                  <button type="button" class="pill-btn pill-soft" style="padding:6px 9px; font-size:11.5px;" data-trend-dismiss="${escapeHtml(item.id)}" title="Dismiss">
+                    ×
+                  </button>
+                `
+            }
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  container.querySelectorAll("[data-trend-style]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const id = sel.dataset.trendStyle;
+      const found = (state.trendingItems || []).find((x) => x.id === id);
+      if (found) found.visualStyle = sel.value;
+    });
+  });
+  container.querySelectorAll("[data-trend-publish]").forEach((btn) => {
+    btn.addEventListener("click", () => handlePublishTrendingItem(btn.dataset.trendPublish));
+  });
+  container.querySelectorAll("[data-trend-draft]").forEach((btn) => {
+    btn.addEventListener("click", () => handleOpenTrendInEditor(btn.dataset.trendDraft));
+  });
+  container.querySelectorAll("[data-trend-dismiss]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.trendDismiss;
+      state.trendingItems = (state.trendingItems || []).map((x) =>
+        x.id === id ? { ...x, status: "DISMISSED" } : x
+      );
+      renderTrendingLongFormList();
+    });
+  });
+}
+
+async function handleScanTrendingTopics() {
+  if (!requireAuth()) return;
+  const statusEl = document.getElementById("trendStatusMsg");
+  const btn = document.getElementById("trendScanBtn");
+  state.isScanningTrending = true;
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "Scanning live trending sources...";
+  renderTrendingLongFormList();
+
+  try {
+    const res = await fetch("/api/trending-longform", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        action: "scan",
+        category: state.trendingCategory || "all",
+        limit: 12,
+        excludeKeys: state.trendingPublishedKeys || [],
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+
+    state.trendingItems = Array.isArray(data.items) ? data.items : [];
+    state.trendingSourcesChecked = Array.isArray(data.sourcesChecked) ? data.sourcesChecked : [];
+    if (statusEl) {
+      statusEl.textContent = `Found ${state.trendingItems.length} topics (${state.trendingSourcesChecked.join(", ") || "live feeds"}).`;
+    }
+    showToast(`Found ${state.trendingItems.length} trending 3–5 min topics!`, "success");
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `Scan failed: ${err.message}`;
+    showToast(`Trending scan failed: ${err.message}`, "error");
+  } finally {
+    state.isScanningTrending = false;
+    if (btn) btn.disabled = false;
+    renderTrendingLongFormList();
+  }
+}
+
+async function handleCloudScoutTrending() {
+  if (!requireAuth()) return;
+  const ok = await triggerWorkflow({
+    action: "scout-trending-video",
+    news_category: state.trendingCategory || "all",
+  });
+  if (ok) {
+    showDocQueueAlert("Cloud scout dispatched for trending 3–5 min topics.");
+    showToast("Cloud trending scout started in background.", "success");
+  }
+}
+
+async function handlePublishTrendingItem(trendId) {
+  if (!requireAuth()) return;
+  const item = (state.trendingItems || []).find((x) => x.id === trendId);
+  if (!item) return;
+
+  const visualStyle = item.visualStyle || "auto";
+  const duration = Number(item.durationMinutes) || 4;
+  const privacy = document.getElementById("docPrivacySelect")?.value || "public";
+  const ok = await triggerWorkflow({
+    action: "render-documentary",
+    doc_config: JSON.stringify({
+      topic: item.topic || item.title,
+      duration,
+      tone: item.tone || "prestige",
+      visual_style: visualStyle,
+      thumb_mood: visualStyle === "noir-chronicle" ? "scandal-files" : "empire-noir",
+    }),
+    privacy_status: privacy,
+  });
+
+  if (ok) {
+    addActiveTrack({
+      id: `trk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      action: "render-documentary",
+      format: "documentary",
+      title: item.title || item.topic,
+      streamerName: item.source || "Trending 3–5m",
+      proposalId: item.id,
+      dispatchedAtMs: Date.now(),
+      matchedRunId: null,
+      status: "dispatching",
+      youtubeUrl: "",
+      completedAtMs: null,
+    });
+    showDocQueueAlert(`Queued ${duration}m video in background: "${(item.title || item.topic).slice(0, 62)}"`);
+    showToast(`Queued "${(item.topic || item.title).slice(0, 40)}" in background!`, "success");
+  }
+}
+
+async function handleAutoPublishTopTrend() {
+  if (!requireAuth()) return;
+  const privacy = document.getElementById("docPrivacySelect")?.value || "public";
+  const ok = await triggerWorkflow({
+    action: "autopilot-trending-video",
+    news_category: state.trendingCategory || "all",
+    privacy_status: privacy,
+  });
+  if (ok) {
+    showDocQueueAlert("Auto-publishing top trending 3–5 min video in background.");
+    showToast("Trending 3–5m autopilot dispatched!", "success");
+  }
+}
+
+function handleOpenTrendInEditor(trendId) {
+  const item = (state.trendingItems || []).find((x) => x.id === trendId);
+  if (!item) return;
+  switchYouTubeVideoMode("ai");
+  const topicInput = document.getElementById("docTopicInput");
+  if (topicInput) topicInput.value = item.topic || item.title || "";
+  const styleSelect = document.getElementById("docVisualStyleSelect");
+  if (styleSelect && item.visualStyle) styleSelect.value = item.visualStyle;
+  const toneSelect = document.getElementById("docToneSelect");
+  if (toneSelect && item.tone) toneSelect.value = item.tone;
+  state.docDurationMinutes = Number(item.durationMinutes) || 4;
+  document.querySelectorAll("#docDurationChips .streamer-chip").forEach((b) => {
+    b.classList.toggle("selected", Number(b.dataset.docdur) === state.docDurationMinutes);
+  });
+  showToast("Loaded into Research & Draft editor.", "info");
 }
 
 function updateScriptWordCounter() {
@@ -5916,7 +6191,20 @@ function bindDocumentaryEvents() {
   });
 
   document.getElementById("ytModeAiBtn")?.addEventListener("click", () => switchYouTubeVideoMode("ai"));
+  document.getElementById("ytModeTrendingBtn")?.addEventListener("click", () => switchYouTubeVideoMode("trending"));
   document.getElementById("ytModeScriptBtn")?.addEventListener("click", () => switchYouTubeVideoMode("script"));
+  document.getElementById("trendScanBtn")?.addEventListener("click", handleScanTrendingTopics);
+  document.getElementById("trendCloudScoutBtn")?.addEventListener("click", handleCloudScoutTrending);
+  document.getElementById("trendAutoPublishBtn")?.addEventListener("click", handleAutoPublishTopTrend);
+  document.querySelectorAll("#trendingCategoryChips .streamer-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.trendingCategory = btn.dataset.trendcat || "all";
+      document.querySelectorAll("#trendingCategoryChips .streamer-chip").forEach((b) => {
+        b.classList.toggle("selected", b === btn);
+      });
+      renderTrendingLongFormList();
+    });
+  });
   document.getElementById("scriptBodyInput")?.addEventListener("input", updateScriptWordCounter);
   document.getElementById("scriptBuildBtn")?.addEventListener("click", handleBuildScriptToVideo);
   document.getElementById("docResearchBtn")?.addEventListener("click", () => handleResearchDocumentary());
@@ -6496,6 +6784,7 @@ async function init() {
   renderStoryboardPage();
   renderNewsFeed();
   renderWisdomFeed();
+  renderTrendingLongFormList();
   bindEvents();
 
   const rawHash = window.location.hash || "";
