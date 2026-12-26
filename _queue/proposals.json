@@ -1,5 +1,111 @@
 [
   {
+    "id": "prop_my4ojr5p_55d9",
+    "createdAt": "2026-12-26T17:15:06.685Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/43eeaf22-516f-4136-b5f4-9f0a547d862a/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/InnocentGrossAlbatrossFUNgineer-Md48lJP_MwKRhIE4",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:InnocentGrossAlbatrossFUNgineer-Md48lJP_MwKRhIE4",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/InnocentGrossAlbatrossFUNgineer-Md48lJP_MwKRhIE4",
+      "videoId": "2940111158",
+      "vodOffset": 46431,
+      "createdAt": "2026-12-25T11:06:22Z",
+      "gameId": "509672",
+      "titleKey": "tota::tota-living-good",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "tota is living good",
+      "viewCount": 951,
+      "durationSec": 15.3,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/43eeaf22-516f-4136-b5f4-9f0a547d862a/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Explains Why His Mansion Area Is Untouchable #shorts",
+      "hookHeadline": "TOTA CLAIMS HE IS UNTOUCHABLE",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "THE SAFEST MANSION",
+      "thumbPill": "WATCH CLIP",
+      "thumbScenePrompt": "Cinematic dark documentary shot of a streamer pointing out over a luxury mansion balcony at night with dramatic neon lime and golden rim lighting.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "SAFE ZONE",
+        "bottomLine": "CELEB MANSION",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota dressed in casual street clothes leaning against a lavish balcony railing, gesturing outward toward wealthy neighboring estates under moody spotlighting."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 14.6,
+          "reason": "boasting about safe rich neighborhood"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Tota thought this neighborhood was completely untouchable on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 18,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "THE SAFEST MANSION"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "THE SAFEST MANSION"
+        }
+      ],
+      "hookReason": "Viewers are drawn in by bold claims of ultimate safety in elite celebrity neighborhoods.",
+      "youtubeDescription": "Tota breaks down why his neighborhood is the safest place around. Watch Tota live on TWITCH at https://twitch.tv/TOTAAMC\n\n#tota #irl #twitch #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_my4aw4j4_3bcd",
     "createdAt": "2026-12-26T10:52:49.264Z",
     "status": "PENDING",
@@ -3903,160 +4009,5 @@
       "youtubeDescription": "A random fan recognizes Tota on Twitch and instantly reveals unexpected news about Vini XT. Credit to @TOTAAMC on TWITCH. #tota #twitch #irl #streamer #shorts"
     },
     "rejectedAt": "2026-12-21T17:53:02.327Z"
-  },
-  {
-    "id": "prop_mxsf9m5k_4cf4",
-    "createdAt": "2026-12-18T03:22:02.984Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b240d393-f494-400e-b6b6-e80ffc46aa82/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/DepressedCreativeCourgetteDBstyle-xlMEQ8WazoctpVT2",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:DepressedCreativeCourgetteDBstyle-xlMEQ8WazoctpVT2",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/DepressedCreativeCourgetteDBstyle-xlMEQ8WazoctpVT2",
-      "videoId": "2940111158",
-      "vodOffset": 2430,
-      "createdAt": "2026-12-14T12:07:35Z",
-      "gameId": "509672",
-      "titleKey": "tota::brazil",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "This is Brazil",
-      "viewCount": 225,
-      "durationSec": 30,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b240d393-f494-400e-b6b6-e80ffc46aa82/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:SincereHappyCaterpillarPeteZaroll-T2ZWEMeF9jI2Ni2E",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/totaamc/clip/SincereHappyCaterpillarPeteZaroll-T2ZWEMeF9jI2Ni2E",
-        "videoId": "",
-        "vodOffset": null,
-        "createdAt": "2026-11-18T11:40:30Z",
-        "gameId": "509672",
-        "titleKey": "tota::bruh-can-do-everything-smash",
-        "streamerName": "Tota",
-        "streamerHandle": "@TOTAAMC",
-        "platform": "TWITCH",
-        "title": "that bruh can do everything to smash",
-        "viewCount": 130,
-        "durationSec": 17,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/2bf2f53d-9abb-4430-b471-2cac0d513699/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota Lost Complete Control On Stream 🤯 #shorts",
-      "hookHeadline": "TOTA SNAPS DURING BRAZIL STREAM",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "HE LOST IT",
-      "thumbPill": "PURE CHAOS",
-      "thumbScenePrompt": "Cinematic dark documentary lighting framing Brazilian streamer Tota gesturing wildly in front of streaming monitors and studio cameras with neon rim lights.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "TOTA",
-        "mainTitle": "SIT DOWN",
-        "bottomLine": "TOTAL CHAOS",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota standing in an agitated pose pointing aggressively off-camera in a dark moody streaming studio with glowing monitors in the background."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 3.5,
-          "endSec": 16.5,
-          "reason": "chaotic chant and energetic shouting build-up"
-        },
-        {
-          "startSec": 19,
-          "endSec": 27.5,
-          "reason": "loud vocal celebration reaction"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 8,
-          "endSec": 17,
-          "reason": "high energy reaction to impressive cooking"
-        }
-      ],
-      "introVoText": "Tota completely lost control on this live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "irl",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "30s · Full Moment",
-          "totalSec": 30,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "HE LOST IT"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "HE LOST IT"
-        }
-      ],
-      "hookReason": "High-intensity shouting and sudden unpredictable room energy trigger instant retention curiosity.",
-      "youtubeDescription": "Brazilian streamer Tota explodes in chaotic shouting during a live stream. Credit: @TOTAAMC on TWITCH. #tota #twitchbrazil #streamerclips #shorts"
-    },
-    "publishedAt": "2026-12-21T15:00:13.006Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/2l3OYnhVGxU"
   }
 ]

@@ -1,6 +1,673 @@
 {
-  "updatedAt": "2026-12-26T11:04:32.836Z",
+  "updatedAt": "2026-12-26T17:24:50.893Z",
   "stories": [
+    {
+      "id": "wn_d91b6b8517",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "South Africa gets bowled out for 247 against England in Boxing Day test",
+      "hookHeadline": "SA BOWLED OUT FOR 247",
+      "viralTitle": "England Crushes South Africa On Boxing Day #shorts",
+      "summary": "South Africa was bowled out for 247 against England during the Boxing Day test.",
+      "sourceName": "pmg-ky2.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQbDUwbjRrdEZ1ZUdsUHNYREdPRzYxR0lQcjhHbXg1UFNUR3hON2hjTTJGRmEwZHRLOVl5Y2Y4Y0xMVjhWd0cyLTVzWDZIQmE3MC0tejhGSXhhMzZDRFd5QWFuYlJBZm9FdldxNnhZRlVZekdtM1UzV2F5RFlrMmNKQmc3R21TUHNYRFQwVkZjSXpOWEZGTEU2NHJoZ0RTTHB0TXZZUXJLRzNNalN4OU95LXhZdThnaTcwWnZfVUZCZ3M0bFZqYVJfemhYRktONHdQemVVOWxiRldPVWtuWWFRbHh3NzRIbVU5N1hmTmx0SQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 17:12:09 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Boxing Day",
+      "createdAt": "2026-12-26T17:19:16.615Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Boxing Day",
+          "canonicalTitle": "Boxing Day",
+          "role": "British-origin holiday on 26 December",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Cricket",
+        "#BoxingDayTest",
+        "#EnglandVsSouthAfrica",
+        "#SAvsENG",
+        "#CricketNews",
+        "#TestCricket",
+        "#SportsNews",
+        "#QAB",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Boxing Day",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "BoxingDay",
+        "SouthAfrica",
+        "England",
+        "Boxing",
+        "Cricket",
+        "BoxingDayTest",
+        "EnglandVsSouthAfrica"
+      ],
+      "youtubeDescription": "South Africa gets bowled out for 247 against England in Boxing Day test\nSouth Africa was bowled out for 247 against England during the Boxing Day test.\nReported via pmg-ky2.com.\nFollow @qabid1 for fast daily world news.\n#Cricket #BoxingDayTest #EnglandVsSouthAfrica #SAvsENG #CricketNews #TestCricket #SportsNews #QAB #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "South Africa bowled out 247 England Boxing Day test",
+        "Boxing Day test match England South Africa highlights",
+        "England cricket team celebration Boxing Day",
+        "South Africa cricket team dejected batting",
+        "Boxing Day interview speech news",
+        "South Africa gets bowled out news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "South Africa got bowled out for just 247 runs against England.",
+          "layout": "full",
+          "videoQuery": "South Africa bowled out 247 England Boxing Day test",
+          "speakerName": "QAB",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of cricket stadium, scoreboard showing South Africa total 247, players walking off field.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This collapse happened during the high-stakes Boxing Day test match.",
+          "layout": "full",
+          "videoQuery": "Boxing Day test match England South Africa highlights",
+          "speakerName": "QAB",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: left side England bowler celebrating, right side South Africa batsman leaving crease.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "England dominated the innings to secure a massive lead in the game.",
+          "layout": "full",
+          "videoQuery": "England cricket team celebration Boxing Day",
+          "speakerName": "QAB",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "England cricket team hugging and celebrating on the field, fans cheering in stands.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_26e085d8c1",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "JK Rowling defends casting of Paapa Essiedu as Snape in latest ‘Harry Potter’ adaptation",
+      "hookHeadline": "ROWLING BACKS ESSIEDU FOR SNAPE",
+      "viralTitle": "JK Rowling Defends Paapa Essiedu As Snape #shorts",
+      "summary": "JK Rowling has publicly defended the casting of Paapa Essiedu as Severus Snape in the new Harry Potter adaptation.",
+      "sourceName": "The News International",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdTRqYUxxb3VfN3lfRl82NGZlT05FUGpxeFFuZWxMbU5VRE5vY2RYT0tjTDA4TVRUQ2IwRm9pdmo2ZGt2ZTk3WjdIb2czZE1hcXRRSy03X1UyWEVpMTBoQWpXZlBVaWJDd3N6TTNuSXI1UGhpODRlU3lwQzA5eUZvako0aVdpMEY5aDk3bG1pNEFaUXRLeDdPZWlZYnRqbGhkeVUyRWpwRGItTzhSa1lZU3Q3Rmh6Y2trbFAxZWU0Tzk2MGPSAcMBQVVfeXFMT3U0amFMcW91Xzd5X0ZfNjRmZU9ORVBqcXhRbmVsTG1OVUROb2NkWE9LY0wwOE1UVENiMEZvaXZqNmRrdmU5N1o3SG9nM2RNYXF0UUstN19VMlhFaTEwaEFqV2ZQVWliQ3dzek0zbklyNVBoaTg0ZVN5cEMwOXlGb2pKNGlXaTBGOWg5N2xtaTRBWlF0S3g3T2VpWWJ0amxoZHlVMkVqcERiLU84UmtZWVN0N0ZoemNra2xQMWVlNE85NjBj?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 12:49:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-26T17:19:18.739Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "JK Rowling",
+          "canonicalTitle": "J. K. Rowling",
+          "role": "British author (born 1965)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Paapa Essiedu",
+          "canonicalTitle": "Paapa Essiedu",
+          "role": "British actor (born 1990)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Paapa_Essiedu_%28The_Outrun%2C_Berlinale_2024%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Harry Potter",
+          "canonicalTitle": "Harry Potter",
+          "role": "Series of fantasy novels by J. K. Rowling",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#HarryPotter",
+        "#JKRowling",
+        "#PaapaEssiedu",
+        "#Snape",
+        "#Casting",
+        "#EntertainmentNews",
+        "#WizardingWorld",
+        "#NewAdaptation",
+        "#BookToScreen",
+        "#QAB",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "JK Rowling",
+        "Paapa Essiedu",
+        "Harry Potter",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "JKRowling",
+        "PaapaEssiedu",
+        "HarryPotter",
+        "Rowling",
+        "Snape",
+        "Casting"
+      ],
+      "youtubeDescription": "JK Rowling defends casting of Paapa Essiedu as Snape in latest ‘Harry Potter’ adaptation\nJK Rowling has publicly defended the casting of Paapa Essiedu as Severus Snape in the new Harry Potter adaptation.\nReported via The News International.\nFollow @qabid1 for fast daily world news.\n#HarryPotter #JKRowling #PaapaEssiedu #Snape #Casting #EntertainmentNews #WizardingWorld #NewAdaptation #BookToScreen #QAB #shorts #viral",
+      "videoQueries": [
+        "JK Rowling defends Paapa Essiedu Snape casting",
+        "Paapa Essiedu Harry Potter Snape news",
+        "JK Rowling interview Harry Potter film",
+        "New Harry Potter adaptation casting announcement",
+        "JK Rowling interview speech news",
+        "Rowling defends casting Paapa Essiedu news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "JK Rowling defends casting Paapa Essiedu as Snape in the new Harry Potter adaptation.",
+          "layout": "full",
+          "videoQuery": "JK Rowling defends Paapa Essiedu Snape casting",
+          "speakerName": "JK Rowling",
+          "speakerRole": "British author",
+          "subjects": [
+            {
+              "name": "JK Rowling",
+              "role": "British author (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Paapa Essiedu",
+              "role": "British actor (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Paapa_Essiedu_%28The_Outrun%2C_Berlinale_2024%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "JK Rowling speaking directly to camera, serious expression, studio lighting, news interview style.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The British actor is set to portray the iconic Potions Master in the upcoming series.",
+          "layout": "full",
+          "videoQuery": "Paapa Essiedu Harry Potter Snape news",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Paapa Essiedu",
+              "role": "British actor (born 1990)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Paapa_Essiedu_%28The_Outrun%2C_Berlinale_2024%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split screen: Left shows Paapa Essiedu in a suit, Right shows Severus Snape from original films.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Rowling’s endorsement aims to quell fan backlash over the new casting choice.",
+          "layout": "full",
+          "videoQuery": "JK Rowling interview Harry Potter film",
+          "speakerName": "Narrator",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "JK Rowling",
+              "role": "British author (born 1965)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Harry Potter",
+              "role": "Series of fantasy novels by J. K. Rowling",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harry_Potter_logo.svg/1280px-Harry_Potter_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "JK Rowling nodding firmly, background blurred social media comments about Snape casting.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_f97b3685ca",
+      "category": "politics",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "Nigeria’s 2027 Election and Dangerous Business of Buying Global Legitimacy",
+      "hookHeadline": "NIGERIA'S 2027 ELECTION BID",
+      "viralTitle": "Nigeria's 2027 Election and Buying Global Legitimacy #shorts",
+      "summary": "Realnews Magazine examines the dangerous business surrounding Nigeria's upcoming 2027 election and global legitimacy efforts.",
+      "sourceName": "Realnews Magazine",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeWd1Z28tMXNFUWlYRVFlSjFoX0lTVERyQ0hpVlhiUlVzRnNiQ3d1MXBVLVZYQ3ByV1FsQ0R4Y3VZa3hoZE9sUzZIR3I4VHR2QlplVmhOVko5NlF0dTFoamtDTUxYX1gydlhqUW1aNjhQM2hDLS1FMHpoZkFsWEQzTEpkSjBsVUZ5Vkl2WW1kS2M2SnJvbHZPdzVJOWJSem5Id2tWc1BR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 16:51:10 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-26T17:19:45.932Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#Nigeria",
+        "#Nigeria2027",
+        "#Politics",
+        "#GlobalLegitimacy",
+        "#RealnewsMagazine",
+        "#AfricanPolitics",
+        "#News",
+        "#QAB",
+        "#Election2027",
+        "#CurrentEvents",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Nigeria",
+        "Election",
+        "DangerousBusiness",
+        "BuyingGlobal",
+        "Nigeria2027",
+        "Politics",
+        "GlobalLegitimacy",
+        "RealnewsMagazine",
+        "AfricanPolitics"
+      ],
+      "youtubeDescription": "Nigeria’s 2027 Election and Dangerous Business of Buying Global Legitimacy\nRealnews Magazine examines the dangerous business surrounding Nigeria's upcoming 2027 election and global legitimacy efforts.\nReported via Realnews Magazine.\nFollow @qabid1 for fast daily world news.\n#Nigeria #Nigeria2027 #Politics #GlobalLegitimacy #RealnewsMagazine #AfricanPolitics #News #QAB #Election2027 #CurrentEvents #shorts #viral",
+      "videoQueries": [
+        "Nigeria 2027 election Realnews Magazine report",
+        "Nigeria global legitimacy political report",
+        "Nigerian politics election news update",
+        "Nigeria 2027 election Realnews Magazine",
+        "Nigeria 2027 Election and Dangerous news clip"
+      ],
+      "beats": [
+        {
+          "id": "1",
+          "text": "Nigeria faces intense scrutiny as preparations begin for the high-stakes 2027 general election.",
+          "layout": "full",
+          "videoQuery": "Nigeria 2027 election Realnews Magazine report",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Bold graphic map of Nigeria with 2027 election overlay",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "2",
+          "text": "New reports highlight a dangerous business model focused on securing global legitimacy abroad.",
+          "layout": "full",
+          "videoQuery": "Nigeria global legitimacy political report",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Newspaper headlines highlighting global political influence and legitimacy",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": "3",
+          "text": "Realnews Magazine exposes the strategy behind international image-building ahead of the vote.",
+          "layout": "full",
+          "videoQuery": "Nigerian politics election news update",
+          "speakerName": "QAB Anchor",
+          "speakerRole": "Broadcast Journalist",
+          "subjects": [],
+          "visualPrompt": "Magazine publication graphics detailing political strategy",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c7c5f862e2",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Final Fantasy 7 Rebirth's New Path Tracing Mod Is Incredible",
+      "hookHeadline": "FINAL FANTASY 7 REBIRTH PATH TRACING MOD REVEALED",
+      "viralTitle": "FF7 Rebirth's New Path Tracing Mod Is Incredible! #shorts",
+      "summary": "Digital Foundry highlighted an incredible new path tracing graphics mod for Final Fantasy 7 Rebirth.",
+      "sourceName": "Digital Foundry",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQV201OTNJNkE4U29rV2x4R3otZmU1Vy1FOUVZSXNDSUh3STBTcWVDUVc0VWQ0emRETVY3ZHk3MlVaYnk2cmV5cm5SUDkzVDRTdkJVODhWN09VYzdFdnZhaERLUWFkcU5ETWYzM21sSTUzMm14NjdKWjE3MjFyb01CSm1DRllHVmZ4U3VYampWbGpQSldHWTRaTGNQTzVkVUZY?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 15:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-26T17:20:30.583Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Path Tracing",
+          "canonicalTitle": "Path tracing",
+          "role": "Computer graphics method",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#FF7Rebirth",
+        "#FinalFantasy",
+        "#DigitalFoundry",
+        "#PathTracing",
+        "#GamingNews",
+        "#GamingMods",
+        "#TechNews",
+        "#GraphicsMod",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Path Tracing",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "PathTracing",
+        "FinalFantasy",
+        "Rebirth",
+        "Incredible",
+        "FF7Rebirth",
+        "DigitalFoundry",
+        "GamingNews"
+      ],
+      "youtubeDescription": "Final Fantasy 7 Rebirth's New Path Tracing Mod Is Incredible\nDigital Foundry highlighted an incredible new path tracing graphics mod for Final Fantasy 7 Rebirth.\nReported via Digital Foundry.\nFollow @qabid1 for fast daily world news.\n#FF7Rebirth #FinalFantasy #DigitalFoundry #PathTracing #GamingNews #GamingMods #TechNews #GraphicsMod #shorts #viral #trending #technews",
+      "videoQueries": [
+        "Final Fantasy 7 Rebirth path tracing mod gameplay",
+        "Final Fantasy 7 Rebirth graphics mod comparison",
+        "Digital Foundry Final Fantasy 7 Rebirth review",
+        "Final Fantasy 7 Rebirth path tracing mod",
+        "Digital Foundry Final Fantasy 7 Rebirth",
+        "Final Fantasy 7 Rebirth graphics comparison"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Digital Foundry has showcased a brand-new path tracing mod for Final Fantasy 7 Rebirth.",
+          "layout": "full",
+          "videoQuery": "Final Fantasy 7 Rebirth path tracing mod gameplay",
+          "speakerName": "Anchor",
+          "speakerRole": "QAB Tech Presenter",
+          "subjects": [
+            {
+              "name": "Path Tracing",
+              "role": "Computer graphics method",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "High-tech news screen displaying gameplay footage of Final Fantasy 7 Rebirth with enhanced lighting effects.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "The visual upgrade implements path tracing, an advanced computer graphics method for realistic lighting.",
+          "layout": "full",
+          "videoQuery": "Final Fantasy 7 Rebirth graphics mod comparison",
+          "speakerName": "Anchor",
+          "speakerRole": "QAB Tech Presenter",
+          "subjects": [
+            {
+              "name": "Path Tracing",
+              "role": "Computer graphics method",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Split-screen graphics showcasing side-by-side rendering showing path tracing lighting computer graphics tech.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Tech analysis outlet Digital Foundry examined the custom modification and branded the visual results incredible.",
+          "layout": "full",
+          "videoQuery": "Digital Foundry Final Fantasy 7 Rebirth review",
+          "speakerName": "Anchor",
+          "speakerRole": "QAB Tech Presenter",
+          "subjects": [
+            {
+              "name": "Path Tracing",
+              "role": "Computer graphics method",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Digital Foundry presentation screen analyzing computer graphics performance and visual detail on screen.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.6-flash",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b666164e4d",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team",
+      "hookHeadline": "KENDRICK PERKINS SNAPS AT BOSTON CELTICS BEING VIEWED AS ONE",
+      "viralTitle": "Perkins blasts Celtics as one-dimensional #shorts",
+      "summary": "NBA analyst Kendrick Perkins criticized the Boston Celtics, stating they are viewed as a one-dimensional team despite being title contenders.",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNHpwczZ5VmhTRkk0Yl9wbHNFOUZJT1Q0Zll3WFd1dXllT0VTdWNWdFNFWW5uWnB4Wmp0djZJWFl3ZklHR1ZXaVNqb0VnMnNmVzE0R3FydUhNSjRZMVlEMEFKYWNLcnBHZ3hnQVA2T2dLUUpWeFZndmw2d1Brb2l2X0stT3NjMEdQWHlySVVTZUU?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 16:00:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-26T17:20:36.493Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Kendrick_Perkins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Kendrick Perkins",
+          "canonicalTitle": "Kendrick Perkins",
+          "role": "American basketball player (born 1984)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Kendrick_Perkins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Boston Celtics",
+          "canonicalTitle": "Boston Celtics",
+          "role": "Basketball team in Boston, Massachusetts",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Boston_Celtics.svg/250px-Boston_Celtics.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#celtics",
+        "#nba",
+        "#kendrickperkins",
+        "#boston",
+        "#titlecontenders",
+        "#basketball",
+        "#sportsanalysis",
+        "#shorts",
+        "#one-dimensional",
+        "#nbaanalysis",
+        "#viral",
+        "#trending"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Kendrick Perkins",
+        "Boston Celtics",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KendrickPerkins",
+        "BostonCeltics",
+        "fyp",
+        "news",
+        "celtics",
+        "nba"
+      ],
+      "youtubeDescription": "Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team\nNBA analyst Kendrick Perkins criticized the Boston Celtics, stating they are viewed as a one-dimensional team despite being title contenders.\nReported via Yahoo.\nFollow @qabid1 for fast daily world news.\n#celtics #nba #kendrickperkins #boston #titlecontenders #basketball #sportsanalysis #shorts #one-dimensional #nbaanalysis #viral #trending",
+      "videoQueries": [
+        "Kendrick Perkins Boston Celtics one-dimensional analysis",
+        "Kendrick Perkins title contenders criticism",
+        "Boston Celtics offensive strategy Perkins",
+        "NBA analyst Perkins snaps at Celtics",
+        "Kendrick Perkins interview speech news",
+        "Kendrick Perkins snaps title contenders news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Perkins slams Celtics as one-dimensional title contender",
+          "layout": "full",
+          "videoQuery": "Kendrick Perkins Boston Celtics one-dimensional analysis",
+          "speakerName": "Kendrick Perkins",
+          "speakerRole": "NBA analyst",
+          "subjects": [
+            {
+              "name": "Boston Celtics",
+              "role": "Basketball team in Boston, Massachusetts",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Boston_Celtics.svg/250px-Boston_Celtics.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Celtics viewed lacking offensive diversity despite talent",
+          "layout": "full",
+          "videoQuery": "Kendrick Perkins title contenders criticism",
+          "speakerName": "Kendrick Perkins",
+          "speakerRole": "NBA analyst",
+          "subjects": [
+            {
+              "name": "Boston Celtics",
+              "role": "Basketball team in Boston, Massachusetts",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Boston_Celtics.svg/250px-Boston_Celtics.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Perkins demands Celtics expand game beyond current identity",
+          "layout": "full",
+          "videoQuery": "Boston Celtics offensive strategy Perkins",
+          "speakerName": "Kendrick Perkins",
+          "speakerRole": "NBA analyst",
+          "subjects": [
+            {
+              "name": "Boston Celtics",
+              "role": "Basketball team in Boston, Massachusetts",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Boston_Celtics.svg/250px-Boston_Celtics.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_d08e705309",
       "category": "world",
@@ -125,138 +792,6 @@
             }
           ],
           "visualPrompt": "Slow motion shot of Eagles players walking off field with heads down.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_de8d1f942e",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Labour MPs fear trail hunting ban won’t happen as Boxing Day hunts return",
-      "hookHeadline": "LABOUR MPS WARN: NO BAN ON BOXING DAY HUNTS",
-      "viralTitle": "Labour MPs Fear Trail Hunting Ban Won't Happen As Boxing Day Hunts Return #shorts",
-      "summary": "Labour MPs express concern that the trail hunting ban will not materialize as Boxing Day hunts are set to return.",
-      "sourceName": "PinkNews",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZWDhZYWNKa2U4dGVwMW5lRm1hR01RTDVDN1daY09LVFg4VWp2ZkNaYjBVMWFoZzlRTUJYTXNxVERINk40TUtqcG1SQUc4S0E4RHhZZ21Zc2dkYjdmNERRMVJuU0hJUkdlaXNIbWltejFpazdnT0RKTTZhN2d5UQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 10:53:11 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Boxing Day",
-      "createdAt": "2026-12-26T11:00:03.682Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Boxing Day",
-          "canonicalTitle": "Boxing Day",
-          "role": "British-origin holiday on 26 December",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#BoxingDay",
-        "#HuntingBan",
-        "#LabourParty",
-        "#UKPolitics",
-        "#TrailHunting",
-        "#PinkNews",
-        "#SportsDebate",
-        "#UKNews",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Boxing Day",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "BoxingDay",
-        "Labour",
-        "Boxing",
-        "fyp",
-        "HuntingBan",
-        "LabourParty",
-        "UKPolitics"
-      ],
-      "youtubeDescription": "Labour MPs fear trail hunting ban won’t happen as Boxing Day hunts return\nLabour MPs express concern that the trail hunting ban will not materialize as Boxing Day hunts are set to return.\nReported via PinkNews.\nFollow @qabid1 for fast daily world news.\n#BoxingDay #HuntingBan #LabourParty #UKPolitics #TrailHunting #PinkNews #SportsDebate #UKNews #shorts #viral #trending #sportsnews",
-      "videoQueries": [
-        "Labour MPs trail hunting ban concern",
-        "Boxing Day hunts return UK news",
-        "UK Parliament hunting legislation debate",
-        "Labour MPs debate trail hunting ban",
-        "Boxing Day hunts return UK",
-        "Trail hunting ban legislation status"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Labour MPs fear the trail hunting ban simply won't happen.",
-          "layout": "full",
-          "videoQuery": "Labour MPs trail hunting ban concern",
-          "speakerName": "Labour MPs",
-          "speakerRole": "Politicians",
-          "subjects": [
-            {
-              "name": "Boxing Day",
-              "role": "British-origin holiday on 26 December",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "News graphic showing Labour Party logo with a red exclamation mark and headline text 'Ban Won't Happen'.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Their warning comes as Boxing Day hunts are set to return.",
-          "layout": "full",
-          "videoQuery": "Boxing Day hunts return UK news",
-          "speakerName": "Narrator",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Boxing Day",
-              "role": "British-origin holiday on 26 December",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Split screen: Left side shows a calendar page for December 26th, right side shows archival footage of a horse and rider in a field.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This clash highlights the urgency over the pending legislation.",
-          "layout": "full",
-          "videoQuery": "UK Parliament hunting legislation debate",
-          "speakerName": "Narrator",
-          "speakerRole": "Anchor",
-          "subjects": [
-            {
-              "name": "Boxing Day",
-              "role": "British-origin holiday on 26 December",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Fast-paced montage of parliamentary chambers and news tickers scrolling with 'Hunting Ban' headlines.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1862,83 +2397,21 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_6d7b82e5d5",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "3 Third-Party Products Compatible With Ryobi 40V Batteries",
-      "hookHeadline": "3 THIRD-PARTY PRODUCTS COMPATIBLE WITH RYOBI 40V BATTERI",
-      "viralTitle": "3 Third-Party Products Compatible With Ryobi 40V Batteries #shorts",
-      "summary": "3 Third-Party Products Compatible With Ryobi 40V Batteries",
-      "sourceName": "SlashGear",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQ1pTdWdyQk01aXA2eWk3S3Y1bWhCbjdqNlRNVlNHNHA5dlMzcU8xUVhPbFZrZUlxa1VhclNHLUxKUlR3bW9PemQxMENacmxqS0dOMWpTTElLdmVpb1dQeHIyS004N1dzWXV5M1BnOWtzMjVPaTBveTVyWlBydGdtSU1CUDlUQkpGNF9jbmhHMlU5UFdMQVE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 23:15:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T04:04:48.008Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#Third",
-        "#PartyProducts",
-        "#CompatibleWith",
-        "#Ryobi"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "Third",
-        "PartyProducts",
-        "CompatibleWith",
-        "Ryobi"
-      ],
-      "youtubeDescription": "3 Third-Party Products Compatible With Ryobi 40V Batteries\n\nReported via SlashGear.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Third #PartyProducts #CompatibleWith #Ryobi",
-      "videoQueries": [
-        "Third-Party Products Compatible With Ryobi news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "3 Third-Party Products Compatible With Ryobi 40V Batteries.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "SlashGear",
-          "subjects": [],
-          "videoQuery": "third-party products compatible ryobi news footage",
-          "visualPrompt": "News broadcast footage for 3 Third-Party Products Compatible With Ryobi 40V Batteries",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_de8d1f942e",
+      "headline": "Labour MPs fear trail hunting ban won’t happen as Boxing Day hunts return",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/7E-pQxoTATs",
+      "usedSourceVideoIds": [
+        "dm:xc8c1vm"
+      ],
+      "finishedAt": "2026-12-26T17:19:10.253Z"
+    },
     {
       "id": "wn_9c6b71747a",
       "headline": "Seattle Seahawks' defense stonewalls Los Angeles Rams quarterback Matthew Stafford with fourth-down sack",
