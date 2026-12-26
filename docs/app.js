@@ -5198,44 +5198,270 @@ function handleCustomThumbFile(file) {
   reader.readAsDataURL(file);
 }
 
+function loadImgElement(src) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => resolve(im);
+    im.onerror = reject;
+    im.src = src;
+  });
+}
+
+async function composeProThumbnailOnCanvas({ bgDataUrl = "", headlineLines = [], designSpec = {} } = {}) {
+  const W = 1280;
+  const H = 720;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  const accent = designSpec.accentColor || "#38BDF8";
+  const primary = designSpec.primaryTextColor || "#FFFFFF";
+  const highlight = designSpec.highlightTextColor || "#FACC15";
+  const placement = designSpec.placement || "bottom-left";
+  const scrimStyle = designSpec.scrimStyle || "bottom-fade";
+
+  // 1. Background (real searched photo or FLUX artwork; clean cinematic gradient only if zero network)
+  if (bgDataUrl) {
+    try {
+      const img = await loadImgElement(bgDataUrl);
+      const iw = img.naturalWidth || img.width || W;
+      const ih = img.naturalHeight || img.height || H;
+      const scale = Math.max(W / iw, H / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (W - dw) / 2;
+      const dy = Math.min(0, Math.max(H - dh, (H - dh) * 0.25));
+      ctx.filter = "contrast(1.09) saturate(1.12)";
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.filter = "none";
+    } catch {
+      const bgGrad = ctx.createRadialGradient(W * 0.7, H * 0.35, 80, W * 0.5, H * 0.5, W * 0.85);
+      bgGrad.addColorStop(0, `${accent}55`);
+      bgGrad.addColorStop(0.55, "#0f172a");
+      bgGrad.addColorStop(1, "#05070c");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
+  } else {
+    const bgGrad = ctx.createRadialGradient(W * 0.7, H * 0.35, 80, W * 0.5, H * 0.5, W * 0.85);
+    bgGrad.addColorStop(0, `${accent}55`);
+    bgGrad.addColorStop(0.55, "#0f172a");
+    bgGrad.addColorStop(1, "#05070c");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // 2. Directional cinema scrim so text pops effortlessly with zero boxes or plaques
+  let scrim;
+  if (scrimStyle === "left-fade") {
+    scrim = ctx.createLinearGradient(0, 0, W * 0.78, 0);
+    scrim.addColorStop(0, "rgba(4, 6, 12, 0.9)");
+    scrim.addColorStop(0.55, "rgba(4, 6, 12, 0.48)");
+    scrim.addColorStop(1, "rgba(4, 6, 12, 0.04)");
+  } else if (scrimStyle === "right-fade") {
+    scrim = ctx.createLinearGradient(W, 0, W * 0.22, 0);
+    scrim.addColorStop(0, "rgba(4, 6, 12, 0.9)");
+    scrim.addColorStop(0.55, "rgba(4, 6, 12, 0.48)");
+    scrim.addColorStop(1, "rgba(4, 6, 12, 0.04)");
+  } else if (scrimStyle === "top-fade") {
+    scrim = ctx.createLinearGradient(0, 0, 0, H * 0.78);
+    scrim.addColorStop(0, "rgba(4, 6, 12, 0.88)");
+    scrim.addColorStop(0.55, "rgba(4, 6, 12, 0.44)");
+    scrim.addColorStop(1, "rgba(4, 6, 12, 0.06)");
+  } else {
+    scrim = ctx.createLinearGradient(0, H, 0, H * 0.16);
+    scrim.addColorStop(0, "rgba(4, 6, 12, 0.92)");
+    scrim.addColorStop(0.52, "rgba(4, 6, 12, 0.5)");
+    scrim.addColorStop(1, "rgba(4, 6, 12, 0.05)");
+  }
+  ctx.fillStyle = scrim;
+  ctx.fillRect(0, 0, W, H);
+
+  // 3. Topic-communicating bold typography
+  const lines = Array.isArray(headlineLines) && headlineLines.length
+    ? headlineLines.slice(0, 3)
+    : [{ text: "FEATURED STORY", highlight: true }];
+  const longest = lines.reduce((m, l) => Math.max(m, String(l.text || "").length), 4);
+  const fontSize =
+    lines.length >= 3
+      ? longest <= 12 ? 96 : longest <= 18 ? 78 : 64
+      : longest <= 10 ? 124 : longest <= 16 ? 98 : longest <= 22 ? 80 : 66;
+  const lineH = Math.round(fontSize * 0.97);
+  const family =
+    designSpec.typography === "editorial-serif"
+      ? "Georgia, 'DM Serif Display', serif"
+      : designSpec.typography === "brutalist-impact"
+        ? "Impact, 'Arial Black', Inter, sans-serif"
+        : "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+  const weight = designSpec.typography === "editorial-serif" ? "700" : "900";
+  ctx.font = `${weight} ${fontSize}px ${family}`;
+  ctx.textBaseline = "top";
+
+  const totalTextH = lines.length * lineH;
+  let x = 68;
+  let y = H - totalTextH - 60;
+  let align = "left";
+  if (placement === "top-left") {
+    x = 68;
+    y = 62;
+    align = "left";
+  } else if (placement === "right-stack") {
+    x = W - 68;
+    y = Math.round((H - totalTextH) / 2);
+    align = "right";
+  } else if (placement === "top-center") {
+    x = Math.round(W / 2);
+    y = 58;
+    align = "center";
+  } else if (placement === "center-bottom") {
+    x = Math.round(W / 2);
+    y = H - totalTextH - 56;
+    align = "center";
+  }
+  ctx.textAlign = align;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 8;
+
+  lines.forEach((line, idx) => {
+    ctx.fillStyle = line.highlight ? highlight : primary;
+    ctx.fillText(String(line.text || ""), x, y + idx * lineH, W - 136);
+  });
+
+  return canvas.toDataURL("image/jpeg", 0.9);
+}
+
+function renderThumbRefStrip(refs = [], selectedUrl = "") {
+  const strip = document.getElementById("docThumbRefStrip");
+  if (!strip) return;
+  if (!Array.isArray(refs) || refs.length === 0) {
+    strip.innerHTML = "";
+    strip.classList.add("hidden");
+    return;
+  }
+  strip.classList.remove("hidden");
+  strip.innerHTML = refs
+    .slice(0, 6)
+    .map((r) => {
+      const active = r.url === selectedUrl ? "active" : "";
+      const title = escapeHtml(r.title || r.source || "Reference");
+      return `
+        <button type="button" class="doc-thumb-ref-item ${active}" data-ref-url="${escapeHtml(r.url)}" title="Use photo from ${title}">
+          <img src="${escapeHtml(r.url)}" alt="${title}" loading="lazy" />
+        </button>
+      `;
+    })
+    .join("");
+  strip.querySelectorAll("[data-ref-url]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      handleDesignProThumbnail({ preferredImageUrl: btn.dataset.refUrl || "" });
+    });
+  });
+}
+
 function updateDocThumbPreview() {
   const doc = state.activeDoc;
-  const fallbackHook = String(doc?.youtubeTitle || doc?.topic || "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 5)
-    .join(" ")
-    .toUpperCase();
-  const word =
-    document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() ||
-    doc?.thumbnail?.displayWord ||
-    fallbackHook ||
-    "TOPIC";
-
-  const wordEl = document.getElementById("docThumbStageWord");
-  const imgEl = document.getElementById("docThumbStageImg");
-  const silEl = document.getElementById("docThumbStageSilhouette");
+  const liveImg = document.getElementById("docThumbLiveImg");
+  const placeholder = document.getElementById("docThumbPlaceholder");
+  const pill = document.getElementById("docThumbProviderPill");
   const summaryEl = document.getElementById("docThumbConceptSummary");
 
-  if (wordEl) wordEl.textContent = word;
+  const approvedUrl = doc?.thumbnail?.approvedDataUrl || "";
+  if (liveImg && placeholder) {
+    if (approvedUrl) {
+      liveImg.src = approvedUrl;
+      liveImg.classList.remove("hidden");
+      placeholder.classList.add("hidden");
+    } else {
+      liveImg.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+    }
+  }
+  if (pill) {
+    const prov = doc?.thumbnail?.provider || "";
+    if (prov) {
+      pill.textContent = prov;
+      pill.classList.remove("hidden");
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
   if (summaryEl) {
     summaryEl.textContent =
       doc?.thumbnail?.conceptSummary ||
-      "AI Art Director will design a unique thumbnail directly from your video's exact topic and story angle. No fixed template is used.";
+      "Searches real photos of the exact topic or person and uses Gemini Image, Qwen-Image, HiDream-I1, FLUX, BiRefNet & IC-Light to design a unique 16:9 thumbnail.";
   }
-
-  const portraitUrl = doc?.research?.leadImageUrl || doc?.research?.images?.[0]?.url || "";
-  if (imgEl && silEl) {
-    if (portraitUrl) {
-      imgEl.src = portraitUrl;
-      imgEl.classList.remove("hidden");
-      silEl.classList.add("hidden");
-    } else {
-      imgEl.classList.add("hidden");
-      silEl.classList.remove("hidden");
-    }
-  }
+  renderThumbRefStrip(doc?.thumbnail?.referenceImages || [], doc?.thumbnail?.selectedReferenceUrl || "");
   renderCustomThumbPreview();
+}
+
+async function handleDesignProThumbnail({ preferredImageUrl = "", forceNewSeed = false } = {}) {
+  const doc = state.activeDoc;
+  if (!doc || !requireAuth()) return;
+  const loadingEl = document.getElementById("docThumbLoadingOverlay");
+  const loadingTxt = document.getElementById("docThumbLoadingText");
+  const btn = document.getElementById("docRedesignThumbBtn");
+  if (loadingEl) loadingEl.classList.remove("hidden");
+  if (loadingTxt) {
+    loadingTxt.textContent = preferredImageUrl
+      ? "Redesigning thumbnail with selected real photo..."
+      : "Searching real topic photos & designing pro thumbnail...";
+  }
+  if (btn) btn.disabled = true;
+
+  try {
+    const headlineOverride = document.getElementById("docThumbWordInput")?.value?.trim() || "";
+    const customDirection = document.getElementById("docThumbPromptInput")?.value?.trim() || "";
+    const res = await fetch("/api/thumbnail-design", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        topic: doc.canonicalTitle || doc.topic,
+        title: document.getElementById("docTitleInput")?.value?.trim() || doc.youtubeTitle || doc.topic,
+        logline: document.getElementById("docLoglineInput")?.value?.trim() || doc.logline || "",
+        subjectType: doc.subjectType || "topic",
+        customDirection,
+        preferredImageUrl,
+        headlineOverride: forceNewSeed ? "" : headlineOverride,
+        seed: Math.floor(Math.random() * 99999),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+
+    let finalDataUrl = "";
+    if (data.isFullAiDesign && data.imageDataUrl) {
+      finalDataUrl = data.imageDataUrl;
+    } else {
+      finalDataUrl = await composeProThumbnailOnCanvas({
+        bgDataUrl: data.artworkDataUrl || data.referenceDataUrl || "",
+        headlineLines: data.headlineLines || [],
+        designSpec: data.designSpec || {},
+      });
+    }
+
+    doc.thumbnail = doc.thumbnail || {};
+    doc.thumbnail.approvedDataUrl = finalDataUrl;
+    doc.thumbnail.provider = data.provider || "ai-design";
+    doc.thumbnail.conceptSummary = data.conceptSummary || doc.thumbnail.conceptSummary;
+    doc.thumbnail.referenceImages = Array.isArray(data.referenceImages) ? data.referenceImages : [];
+    doc.thumbnail.selectedReferenceUrl = data.selectedReferenceUrl || preferredImageUrl || "";
+    if (Array.isArray(data.headlineLines) && data.headlineLines.length && !headlineOverride) {
+      const hookStr = data.headlineLines.map((l) => l.text).join(" ").slice(0, 48);
+      doc.thumbnail.displayWord = hookStr;
+      const wordIn = document.getElementById("docThumbWordInput");
+      if (wordIn) wordIn.value = hookStr;
+    }
+    updateDocThumbPreview();
+  } catch (err) {
+    showToast(`Thumbnail design failed: ${err.message}`, "error");
+  } finally {
+    if (loadingEl) loadingEl.classList.add("hidden");
+    if (btn) btn.disabled = false;
+  }
 }
 
 function renderDocumentaryDossier() {
@@ -5455,9 +5681,13 @@ async function saveDocumentaryToRepo(statusVal = "DRAFT") {
   if (!doc) return null;
   doc.status = statusVal;
 
-  // Upload custom 1280x720 thumbnail asset if attached in browser memory
-  if (doc.thumbnail?.mode === "custom" && typeof doc.thumbnail.customThumbDataUrl === "string") {
-    const m = doc.thumbnail.customThumbDataUrl.match(/^data:image\/[^;]+;base64,(.+)$/);
+  // Upload custom or approved live-designed 1280x720 thumbnail asset so YouTube matches Studio preview
+  const uploadDataUrl =
+    doc.thumbnail?.mode === "custom"
+      ? doc.thumbnail.customThumbDataUrl
+      : doc.thumbnail?.approvedDataUrl || "";
+  if (typeof uploadDataUrl === "string" && uploadDataUrl.startsWith("data:image/")) {
+    const m = uploadDataUrl.match(/^data:image\/[^;]+;base64,(.+)$/);
     if (m) {
       const safeId = String(doc.id || "doc").toLowerCase().replace(/[^a-z0-9_-]/g, "");
       const thumbPath = `_queue/doc-thumbs/${safeId}.jpg`;
@@ -5470,14 +5700,16 @@ async function saveDocumentaryToRepo(statusVal = "DRAFT") {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: `chore(studio): upload custom documentary thumbnail for ${safeId} [skip ci]`,
+          message: `chore(studio): upload documentary thumbnail for ${safeId} [skip ci]`,
           content: m[1],
           ...(existingSha ? { sha: existingSha } : {}),
           branch: CONFIG.branch,
         }),
       });
+      doc.thumbnail.mode = "custom";
       doc.thumbnail.customThumbRepoPath = thumbPath;
       delete doc.thumbnail.customThumbDataUrl;
+      delete doc.thumbnail.approvedDataUrl;
     }
   }
 
@@ -5638,6 +5870,7 @@ async function handleResearchDocumentary(opts = {}) {
     if (!data?.doc) throw new Error("No documentary draft returned.");
     state.activeDoc = data.doc;
     renderDocumentaryDossier();
+    handleDesignProThumbnail();
     if (statusEl) {
       const sCount = (data.doc.research?.verifiedSocials || []).length;
       const bCount = (data.doc.research?.bibliography || []).length;
@@ -6017,6 +6250,7 @@ async function handleBuildScriptToVideo() {
     }
     state.activeDoc = data.doc;
     renderDocumentaryDossier();
+    handleDesignProThumbnail();
     const sPosts = (data.doc.research?.socialPosts || []).length;
     const sVids = (data.doc.research?.socialVideoUrls || []).length;
     const chLen = (data.doc.chapters || []).length;
@@ -6245,7 +6479,7 @@ function bindDocumentaryEvents() {
   });
   document.getElementById("docTitleInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbWordInput")?.addEventListener("input", updateDocThumbPreview);
-  document.getElementById("docThumbPlaqueInput")?.addEventListener("input", updateDocThumbPreview);
+  document.getElementById("docRedesignThumbBtn")?.addEventListener("click", () => handleDesignProThumbnail({ forceNewSeed: true }));
   document.getElementById("docThumbModeGen")?.addEventListener("click", () => setDocThumbMode("generated"));
   document.getElementById("docThumbModeCustom")?.addEventListener("click", () => setDocThumbMode("custom"));
   const fileIn = document.getElementById("docCustomThumbFile");

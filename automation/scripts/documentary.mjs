@@ -35,7 +35,8 @@ import {
   searchWikimediaVideos,
 } from "./lib/doc-media.mjs";
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
-import { generateFreeAiImage } from "./lib/free-image.mjs";
+import { generateFreeAiImage, relightSubjectWithIcLight } from "./lib/free-image.mjs";
+import { searchTopicVisualReferences, stripWikiDisambiguation } from "./lib/visual-search.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getGeminiImageModels } from "./lib/gemini.mjs";
 import {
@@ -47,6 +48,7 @@ import { detectSmartEditorialStartSec, polishNarrationAudio } from "./lib/smart-
 import { assignShotcraftRecipesToBeats, getDirectorStylePreset, pickBestDirectorStyle } from "./lib/director-styles.mjs";
 import {
   designAutonomousThumbnailBrief,
+  renderOpenSourceProThumbnail,
   renderSelfDesignedThumbnailWithGemini,
 } from "./lib/thumb-designer.mjs";
 import { buildDocumentaryScorePrompt, generateAceStepScore } from "./lib/open-audio.mjs";
@@ -358,25 +360,46 @@ async function buildCartoonThumbnailAssets({
   let fallbackRel = "";
   let selfDesignedRel = "";
 
-  // 1. Download verified subject photo when available (used as visual reference or cutout)
+  // 1. Search real high-res photos & posters of the actual person/movie/topic (Bing + Wikipedia + Wikimedia)
   const leadPhotoPath = path.join(workDir, "lead-photo.jpg");
+  const refPhotoPaths = [];
   let hasLeadPhoto = false;
-  if (!demoMode && research.leadImageUrl) {
-    const dl = await downloadImageSafe(research.leadImageUrl, leadPhotoPath);
-    if (dl) {
-      hasLeadPhoto = true;
-      const fbName = "thumb-fallback.jpg";
-      fs.copyFileSync(dl, path.join(publicStageDir, fbName));
-      fallbackRel = `doc-assets/${doc.projectId}/${fbName}`;
+  if (!demoMode) {
+    const candidateUrls = [];
+    if (research.leadImageUrl) candidateUrls.push(research.leadImageUrl);
+    try {
+      const searchedRefs = await searchTopicVisualReferences({
+        topic: doc.topic || subjectName,
+        title: doc.youtubeTitle || doc.topic,
+        subjectType: doc.subjectType || "topic",
+        limit: 6,
+      });
+      for (const r of searchedRefs) {
+        if (r?.url && !candidateUrls.includes(r.url)) candidateUrls.push(r.url);
+      }
+    } catch {}
+
+    for (let i = 0; i < candidateUrls.length && refPhotoPaths.length < 2; i++) {
+      const targetPath = refPhotoPaths.length === 0 ? leadPhotoPath : path.join(workDir, `ref-photo-${i + 1}.jpg`);
+      const dl = await downloadImageSafe(candidateUrls[i], targetPath);
+      if (dl && fs.existsSync(dl)) {
+        refPhotoPaths.push(dl);
+        if (!hasLeadPhoto) {
+          hasLeadPhoto = true;
+          const fbName = "thumb-fallback.jpg";
+          fs.copyFileSync(dl, path.join(publicStageDir, fbName));
+          fallbackRel = `doc-assets/${doc.projectId}/${fbName}`;
+        }
+      }
     }
   }
 
   if (!demoMode) {
-    // 2. Primary path: ask Gemini Image to design & render the COMPLETE 1280x720 thumbnail itself
+    // 2. Tier 1: Ask Gemini Image to design the COMPLETE 1280x720 thumbnail using REAL searched photo(s)
     const selfOut = path.join(workDir, "thumb-self-designed.jpg");
     const selfRes = await renderSelfDesignedThumbnailWithGemini({
       directDesignPrompt: brief.directDesignPrompt,
-      referencePhotoPath: hasLeadPhoto && doc.subjectType === "person" ? leadPhotoPath : "",
+      referencePhotoPaths: refPhotoPaths,
       outPath: selfOut,
     });
     if (selfRes?.ok && selfRes.path && fs.existsSync(selfRes.path)) {
@@ -385,41 +408,64 @@ async function buildCartoonThumbnailAssets({
       selfDesignedRel = `doc-assets/${doc.projectId}/${stagedSelf}`;
       console.log(`[DOC:THUMB] AI self-designed 1280x720 thumbnail (${selfRes.provider}).`);
     } else {
-      // 3. Fallback path: generate bespoke story-driven artwork (FLUX) + freeform AI-directed typography
-      const bgRaw = path.join(workDir, "thumb-bg.png");
-      const seed = Math.abs(
-        String(doc.youtubeTitle || doc.topic || "qab")
-          .split("")
-          .reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 17)
-      ) % 99999;
-      const bgRes = await generateFreeAiImage({
-        prompt: brief.artworkPrompt,
-        outPath: bgRaw,
-        width: 1280,
-        height: 720,
+      // 3. Tier 2: Open-source native typography poster models (Qwen/Qwen-Image Apache 2.0 -> HiDream-I1 MIT)
+      const ossOut = path.join(workDir, "thumb-oss-designed.jpg");
+      const seed =
+        Math.abs(
+          String(doc.youtubeTitle || doc.topic || "qab")
+            .split("")
+            .reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 17)
+        ) % 99999;
+      const ossRes = await renderOpenSourceProThumbnail({
+        directDesignPrompt: brief.directDesignPrompt,
+        outPath: ossOut,
         seed,
       });
-      if (bgRes?.path && fs.existsSync(bgRes.path)) {
-        const bgName = "thumb-bg.png";
-        fs.copyFileSync(bgRes.path, path.join(publicStageDir, bgName));
-        bgRel = `doc-assets/${doc.projectId}/${bgName}`;
-      }
-
-      if (brief.designSpec.includeSubjectCutout && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
-        const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
-        const paintedPath = await stylizePortraitWithGemini(
-          leadPhotoPath,
-          `dramatic editorial portrait photograph of ${subjectName}, cohesive cinematic lighting, zero text`,
-          rawPortrait
-        );
-        const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
-        const cutPng = path.join(workDir, "thumb-cutout.png");
-        const cutRes = await removeBackgroundToPng(cutSource, cutPng, {
-          model: cutoutModel || process.env.CUTOUT_MODEL || "",
+      if (ossRes?.ok && ossRes.path && fs.existsSync(ossRes.path)) {
+        const stagedOss = "thumb-oss-designed.jpg";
+        fs.copyFileSync(ossRes.path, path.join(publicStageDir, stagedOss));
+        selfDesignedRel = `doc-assets/${doc.projectId}/${stagedOss}`;
+        console.log(`[DOC:THUMB] Open-source pro thumbnail (${ossRes.provider}).`);
+      } else {
+        // 4. Tier 3: Real searched photo/FLUX artwork + BiRefNet cutout + IC-Light relighting + freeform typography
+        const bgRaw = path.join(workDir, "thumb-bg.png");
+        const bgRes = await generateFreeAiImage({
+          prompt: brief.artworkPrompt,
+          outPath: bgRaw,
+          width: 1280,
+          height: 720,
+          seed,
         });
-        if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
-          fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, "thumb-cutout.png"));
-          cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
+        if (bgRes?.path && fs.existsSync(bgRes.path)) {
+          const bgName = "thumb-bg.png";
+          fs.copyFileSync(bgRes.path, path.join(publicStageDir, bgName));
+          bgRel = `doc-assets/${doc.projectId}/${bgName}`;
+        }
+
+        if (brief.designSpec.includeSubjectCutout && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
+          const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
+          const cleanName = stripWikiDisambiguation(subjectName);
+          const paintedPath = await stylizePortraitWithGemini(
+            leadPhotoPath,
+            `dramatic editorial portrait photograph of ${cleanName}, cohesive cinematic lighting, zero text`,
+            rawPortrait
+          );
+          const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
+          const cutPng = path.join(workDir, "thumb-cutout.png");
+          const cutRes = await removeBackgroundToPng(cutSource, cutPng, {
+            model: cutoutModel || process.env.CUTOUT_MODEL || "",
+          });
+          if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
+            const relitPath = path.join(workDir, "thumb-cutout-relit.png");
+            const relitRes = relightSubjectWithIcLight({
+              imagePath: cutRes.pngPath,
+              prompt: `dramatic cinematic poster lighting matching ${brief.designSpec.highlightTextColor} accent rim light`,
+              outPath: relitPath,
+            });
+            const finalCut = relitRes?.path && fs.existsSync(relitRes.path) ? relitRes.path : cutRes.pngPath;
+            fs.copyFileSync(finalCut, path.join(publicStageDir, "thumb-cutout.png"));
+            cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
+          }
         }
       }
     }

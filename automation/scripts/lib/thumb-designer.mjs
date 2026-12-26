@@ -4,6 +4,8 @@ import { GoogleGenAI } from "@google/genai";
 import { ffmpegPath, runCommand } from "./env.mjs";
 import { generateFreeLlmJson } from "./free-llm.mjs";
 import { getGeminiImageModels } from "./gemini.mjs";
+import { stripWikiDisambiguation } from "./visual-search.mjs";
+import { generateProDesignImage } from "./free-image.mjs";
 
 const PLACEMENT_OPTIONS = [
   "top-left",
@@ -63,7 +65,7 @@ function cleanTitleWords(raw = "") {
  * that communicate the exact idea of the video (never generic filler).
  */
 export function deriveTopicHeadlineLines(title = "", topic = "") {
-  const source = cleanTitleWords(title || topic);
+  const source = cleanTitleWords(stripWikiDisambiguation(title || topic));
   if (!source) return [{ text: "WATCH THIS", highlight: true }];
 
   const words = source.split(/\s+/).filter(Boolean);
@@ -122,8 +124,8 @@ export function buildFallbackThumbnailBrief({
   research = {},
   customDirection = "",
 } = {}) {
-  const cleanTitle = cleanTitleWords(title || topic) || cleanTitleWords(topic) || "Breaking Story";
-  const cleanTopic = cleanTitleWords(topic || research?.canonicalTitle || cleanTitle);
+  const cleanTitle = cleanTitleWords(stripWikiDisambiguation(title || topic)) || cleanTitleWords(stripWikiDisambiguation(topic)) || "Breaking Story";
+  const cleanTopic = cleanTitleWords(stripWikiDisambiguation(topic || research?.canonicalTitle || cleanTitle));
   const hashVal = fnvHash(`${cleanTitle}|${cleanTopic}`);
 
   const placement = PLACEMENT_OPTIONS[hashVal % PLACEMENT_OPTIONS.length];
@@ -348,6 +350,7 @@ ${customDirection ? `CREATOR VISUAL NOTE: ${customDirection}` : ""}`;
 export async function renderSelfDesignedThumbnailWithGemini({
   directDesignPrompt,
   referencePhotoPath = "",
+  referencePhotoPaths = [],
   outPath,
   timeoutMs = 40_000,
 } = {}) {
@@ -361,15 +364,20 @@ export async function renderSelfDesignedThumbnailWithGemini({
     const ai = new GoogleGenAI({ apiKey });
     const models = await getGeminiImageModels(apiKey);
     const parts = [];
-    if (referencePhotoPath && fs.existsSync(referencePhotoPath)) {
-      const ext = path.extname(referencePhotoPath).toLowerCase();
-      const mime = ext === ".png" ? "image/png" : "image/jpeg";
-      parts.push({
-        inlineData: {
-          mimeType: mime,
-          data: fs.readFileSync(referencePhotoPath).toString("base64"),
-        },
-      });
+    const allRefs = Array.from(
+      new Set([referencePhotoPath, ...(Array.isArray(referencePhotoPaths) ? referencePhotoPaths : [])].filter(Boolean))
+    ).slice(0, 2);
+    for (const refPath of allRefs) {
+      if (fs.existsSync(refPath)) {
+        const ext = path.extname(refPath).toLowerCase();
+        const mime = ext === ".png" ? "image/png" : "image/jpeg";
+        parts.push({
+          inlineData: {
+            mimeType: mime,
+            data: fs.readFileSync(refPath).toString("base64"),
+          },
+        });
+      }
     }
     parts.push({ text: directDesignPrompt });
 
@@ -428,5 +436,66 @@ export async function renderSelfDesignedThumbnailWithGemini({
     } catch {}
   }
 
+  return { ok: false, path: null, provider: "" };
+}
+
+/**
+ * Generates a full-bleed self-designed 1280x720 thumbnail using native-typography
+ * open-source models (Qwen/Qwen-Image Apache 2.0 -> HiDream-I1 MIT).
+ * Returns ok=true ONLY when a typography-capable model succeeded so FLUX-only
+ * outputs still receive crisp freeform Remotion typography compositing.
+ */
+export async function renderOpenSourceProThumbnail({
+  directDesignPrompt,
+  outPath,
+  seed = 42,
+} = {}) {
+  if (!directDesignPrompt || !outPath) {
+    return { ok: false, path: null, provider: "" };
+  }
+  const tmpRaw = `${outPath}.oss.png`;
+  try {
+    const res = await generateProDesignImage({
+      prompt: directDesignPrompt,
+      outPath: tmpRaw,
+      width: 1280,
+      height: 720,
+      seed,
+    });
+    const prov = String(res?.provider || "").toLowerCase();
+    const isTypographyModel = prov.includes("qwen-image") || prov.includes("hidream");
+    if (res?.path && fs.existsSync(res.path) && isTypographyModel) {
+      await runCommand(
+        ffmpegPath,
+        [
+          "-y",
+          "-i",
+          tmpRaw,
+          "-vf",
+          "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+          "-frames:v",
+          "1",
+          "-update",
+          "1",
+          "-q:v",
+          "2",
+          outPath,
+        ],
+        { timeoutMs: 20_000 }
+      );
+      try {
+        if (fs.existsSync(tmpRaw)) fs.unlinkSync(tmpRaw);
+      } catch {}
+      if (fs.existsSync(outPath) && fs.statSync(outPath).size >= 15_000) {
+        return { ok: true, path: outPath, provider: res.provider };
+      }
+    }
+  } catch (err) {
+    console.warn("[DOC:THUMB] Open-source pro thumbnail skipped:", String(err?.message || err).slice(0, 100));
+  } finally {
+    try {
+      if (fs.existsSync(tmpRaw)) fs.unlinkSync(tmpRaw);
+    } catch {}
+  }
   return { ok: false, path: null, provider: "" };
 }

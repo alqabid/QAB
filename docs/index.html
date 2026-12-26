@@ -920,16 +920,28 @@
                     </div>
                   </div>
 
-                  <!-- Autonomous Self-Designed Thumbnail Preview (zero template) -->
+                  <!-- Autonomous Self-Designed Thumbnail Preview (zero template, real searched photos) -->
                   <div id="docThumbGenPanel">
                     <div id="docThumbPreview" class="doc-thumb-stage">
-                      <div class="doc-thumb-overhead"></div>
-                      <div id="docThumbStageWord" class="doc-thumb-behind-word"></div>
-                      <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
-                      <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
+                      <img id="docThumbLiveImg" class="doc-thumb-live-img hidden" alt="AI Designed 16:9 Thumbnail" />
+                      <div id="docThumbPlaceholder" class="doc-thumb-placeholder">
+                        Click <strong>Design / New Variation</strong> to search real photos &amp; design a 16:9 thumbnail
+                      </div>
+                      <div id="docThumbLoadingOverlay" class="doc-thumb-loading hidden">
+                        <span class="nav-live-dot active"></span>
+                        <span id="docThumbLoadingText">Searching real topic photos &amp; designing thumbnail...</span>
+                      </div>
+                      <span id="docThumbProviderPill" class="doc-thumb-provider-pill hidden"></span>
                     </div>
+                    <div class="doc-thumb-action-row">
+                      <button id="docRedesignThumbBtn" type="button" class="pill-btn pill-dark" style="padding:7px 14px; font-size:12px;">
+                        Design / New Variation
+                      </button>
+                      <span id="docThumbRefLabel" class="doc-social-meta">Searches real photos of this topic automatically</span>
+                    </div>
+                    <div id="docThumbRefStrip" class="doc-thumb-ref-strip hidden" aria-label="Real reference photos"></div>
                     <p id="docThumbConceptSummary" class="doc-thumb-concept-summary">
-                      AI Art Director will design a unique thumbnail directly from your video&apos;s exact topic and story angle. No fixed template is used.
+                      Searches real photos of the exact topic or person and uses Gemini Image, Qwen-Image, HiDream-I1, FLUX, BiRefNet &amp; IC-Light to design a unique 16:9 thumbnail.
                     </p>
                     <div class="field-wrap" style="margin-top: 8px;">
                       <label for="docThumbWordInput">Topic / Hook on Thumbnail (Auto-Generated)</label>
@@ -1497,9 +1509,21 @@
         <section id="homeOpenStackCard" class="open-stack-card" aria-label="Active Production Engines">
           <div class="open-stack-head">
             <h3 class="open-stack-title">Active Production Engines</h3>
-            <span class="doc-mini-badge">11 Open-Source Modules</span>
+            <span class="doc-mini-badge">14 Open-Source Modules</span>
           </div>
           <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>Qwen-Image</strong><span class="open-stack-role">Native typography &amp; poster thumbnail design</span></div>
+              <span class="open-stack-lic">Apache 2.0</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>HiDream-I1</strong><span class="open-stack-role">17B MoE composition &amp; graphic visuals</span></div>
+              <span class="open-stack-lic">MIT</span>
+            </div>
+            <div class="open-stack-row">
+              <div><strong>IC-Light</strong><span class="open-stack-role">Subject relighting &amp; rim-light harmony</span></div>
+              <span class="open-stack-lic">Apache 2.0</span>
+            </div>
             <div class="open-stack-row">
               <div><strong>HyperFrames / OpenMotion</strong><span class="open-stack-role">6 animated &amp; hybrid Remotion stages</span></div>
               <span class="open-stack-lic">OSS Pattern</span>
@@ -1597,6 +1621,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=37"></script>
+    <script src="app.js?v=38"></script>
   </body>
 </html>

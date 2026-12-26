@@ -13,29 +13,71 @@ def _result(ok, **extra):
     return 0 if ok else 1
 
 
-def generate_image(prompt: str, out_path: str, width: int, height: int, seed: int) -> int:
+def generate_image(prompt: str, out_path: str, width: int, height: int, seed: int, mode: str = "default") -> int:
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     hf_token = os.environ.get("HF_TOKEN", "").strip() or None
 
-    # 1. Hugging Face InferenceClient (router / hf-inference FLUX.1-schnell)
+    # Design mode prioritizes native typography & poster-grade open-source models:
+    # Qwen/Qwen-Image (Apache 2.0) -> HiDream-ai/HiDream-I1 (MIT) -> FLUX.1-schnell
+    model_order = (
+        [
+            "Qwen/Qwen-Image",
+            "HiDream-ai/HiDream-I1-Fast",
+            "black-forest-labs/FLUX.1-schnell",
+        ]
+        if mode == "design"
+        else ["black-forest-labs/FLUX.1-schnell"]
+    )
+
+    # 1. Hugging Face InferenceClient (router / hf-inference)
     if hf_token:
-        try:
-            from huggingface_hub import InferenceClient
+        for model_id in model_order:
+            try:
+                from huggingface_hub import InferenceClient
 
-            client = InferenceClient(api_key=hf_token)
-            img = client.text_to_image(
-                prompt,
-                model="black-forest-labs/FLUX.1-schnell",
-                width=width,
-                height=height,
-            )
-            img.save(out_path)
-            if os.path.exists(out_path) and os.path.getsize(out_path) > 3000:
-                return _result(True, provider="huggingface:flux-1-schnell", path=out_path)
-        except Exception as exc:
-            sys.stderr.write(f"[HF_STUDIO] InferenceClient skipped: {str(exc)[:140]}\n")
+                client = InferenceClient(api_key=hf_token)
+                img = client.text_to_image(
+                    prompt,
+                    model=model_id,
+                    width=width,
+                    height=height,
+                )
+                img.save(out_path)
+                if os.path.exists(out_path) and os.path.getsize(out_path) > 3000:
+                    short_name = model_id.split("/")[-1].lower()
+                    return _result(True, provider=f"huggingface:{short_name}", path=out_path)
+            except Exception as exc:
+                sys.stderr.write(f"[HF_STUDIO] InferenceClient {model_id} skipped: {str(exc)[:140]}\n")
 
-    # 2. Public Gradio Space FLUX.1-schnell fallback (free ZeroGPU Space)
+    # 2. Public ZeroGPU Spaces for graphic/poster typography models (free)
+    if mode == "design":
+        design_spaces = [
+            ("Qwen/Qwen-Image", "qwen-image"),
+            ("HiDream-ai/HiDream-I1-Dev", "hidream-i1-dev"),
+        ]
+        for space_id, label in design_spaces:
+            try:
+                from gradio_client import Client
+
+                client = _make_gradio_client(space_id, hf_token)
+                res = None
+                for api_ep in ("/infer", "/predict", "/generate"):
+                    try:
+                        res = client.predict(prompt, api_name=api_ep)
+                        break
+                    except Exception:
+                        continue
+                img_path = res[0] if isinstance(res, (list, tuple)) else res
+                if isinstance(img_path, dict):
+                    img_path = img_path.get("path") or img_path.get("url")
+                if img_path and os.path.exists(str(img_path)):
+                    shutil.copyfile(str(img_path), out_path)
+                    if os.path.exists(out_path) and os.path.getsize(out_path) > 3000:
+                        return _result(True, provider=f"hf-space:{label}", path=out_path)
+            except Exception as exc:
+                sys.stderr.write(f"[HF_STUDIO] Design space {space_id} skipped: {str(exc)[:140]}\n")
+
+    # 3. Public Gradio Space FLUX.1-schnell fallback (free ZeroGPU Space)
     try:
         from gradio_client import Client
 
@@ -60,6 +102,37 @@ def generate_image(prompt: str, out_path: str, width: int, height: int, seed: in
         sys.stderr.write(f"[HF_STUDIO] Space image skipped: {str(exc)[:140]}\n")
 
     return _result(False, error="No HF image endpoint succeeded")
+
+
+def relight_subject(image_path: str, prompt: str, out_path: str) -> int:
+    """Harmonizes a subject portrait cutout with target poster lighting using IC-Light (Apache 2.0)."""
+    if not os.path.exists(image_path):
+        return _result(False, error="Missing input image for IC-Light relighting")
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    hf_token = os.environ.get("HF_TOKEN", "").strip() or None
+    try:
+        from gradio_client import handle_file
+
+        client = _make_gradio_client("lllyasviel/IC-Light", hf_token)
+        res = client.predict(
+            input_fg=handle_file(image_path),
+            prompt=prompt,
+            api_name="/process_relight",
+        )
+        # IC-Light commonly returns (gallery_list, ...) or a file path dict
+        candidate = res[0] if isinstance(res, (list, tuple)) and res else res
+        if isinstance(candidate, (list, tuple)) and candidate:
+            candidate = candidate[0]
+        if isinstance(candidate, dict):
+            candidate = candidate.get("image") or candidate.get("path") or candidate.get("url")
+        if isinstance(candidate, dict):
+            candidate = candidate.get("path") or candidate.get("url")
+        if candidate and os.path.exists(str(candidate)) and os.path.getsize(str(candidate)) > 3000:
+            shutil.copyfile(str(candidate), out_path)
+            return _result(True, provider="hf-space:ic-light", path=out_path)
+    except Exception as exc:
+        sys.stderr.write(f"[HF_STUDIO] IC-Light relight skipped: {str(exc)[:140]}\n")
+    return _result(False, error="IC-Light ZeroGPU Space unavailable or busy")
 
 
 def animate_portrait(image_path: str, audio_path: str, out_path: str) -> int:
@@ -415,6 +488,12 @@ def main():
     p_img.add_argument("--width", type=int, default=768)
     p_img.add_argument("--height", type=int, default=1344)
     p_img.add_argument("--seed", type=int, default=42)
+    p_img.add_argument("--mode", default="default")
+
+    p_relight = sub.add_parser("relight")
+    p_relight.add_argument("--image", required=True)
+    p_relight.add_argument("--prompt", required=True)
+    p_relight.add_argument("--out", required=True)
 
     p_anim = sub.add_parser("animate")
     p_anim.add_argument("--image", required=True)
@@ -446,7 +525,9 @@ def main():
 
     args = parser.parse_args()
     if args.cmd == "image":
-        sys.exit(generate_image(args.prompt, args.out, args.width, args.height, args.seed))
+        sys.exit(generate_image(args.prompt, args.out, args.width, args.height, args.seed, mode=args.mode))
+    if args.cmd == "relight":
+        sys.exit(relight_subject(args.image, args.prompt, args.out))
     if args.cmd == "animate":
         sys.exit(animate_portrait(args.image, args.audio, args.out))
     if args.cmd == "ltx":

@@ -62,6 +62,16 @@ import {
 import { countTodayLongFormPublishes } from "../scripts/trending-longform.mjs";
 import { buildFallbackThumbnailBrief, deriveTopicHeadlineLines } from "../scripts/lib/thumb-designer.mjs";
 import {
+  isBlockedStockImageUrl,
+  parseBingImageHtml,
+  stripWikiDisambiguation,
+} from "../scripts/lib/visual-search.mjs";
+import {
+  isBlockedStockImageUrl as apiIsBlockedStockImageUrl,
+  parseBingImageHtml as apiParseBingImageHtml,
+  stripWikiDisambiguation as apiStripWikiDisambiguation,
+} from "../../docs/api/_visual-search.js";
+import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
   getJobCheckpoint,
@@ -2059,4 +2069,38 @@ test("autonomous zero-template AI thumbnail designer communicates exact topic & 
   const docScriptSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
   assert.match(docScriptSrc, /designAutonomousThumbnailBrief/);
   assert.match(docScriptSrc, /renderSelfDesignedThumbnailWithGemini/);
+  assert.match(docScriptSrc, /renderOpenSourceProThumbnail/);
+  assert.match(docScriptSrc, /searchTopicVisualReferences/);
+  assert.match(docScriptSrc, /relightSubjectWithIcLight/);
+
+  // Parity checks between automation/scripts/lib/visual-search.mjs & docs/api/_visual-search.js
+  assert.equal(stripWikiDisambiguation("King (2026 film)"), "King");
+  assert.equal(stripWikiDisambiguation("King (2026 film)"), apiStripWikiDisambiguation("King (2026 film)"));
+  assert.equal(stripWikiDisambiguation("Burna Boy (musician)"), "Burna Boy");
+  assert.equal(isBlockedStockImageUrl("https://image.shutterstock.com/photo.jpg"), true);
+  assert.equal(
+    isBlockedStockImageUrl("https://m.media-amazon.com/images/poster.jpg"),
+    apiIsBlockedStockImageUrl("https://m.media-amazon.com/images/poster.jpg")
+  );
+  const sampleBing = 'murl&quot;:&quot;https:\\/\\/m.media-amazon.com\\/poster.jpg&quot; murl&quot;:&quot;https://www.shutterstock.com/wm.jpg&quot;';
+  assert.deepEqual(parseBingImageHtml(sampleBing), apiParseBingImageHtml(sampleBing));
+  assert.equal(parseBingImageHtml(sampleBing).length, 1);
+
+  // Brief cleans Wikipedia disambiguation syntax so thumbnails never say "(2026 film)"
+  const kingBrief = buildFallbackThumbnailBrief({ title: "King (2026 film)", topic: "King (2026 film)" });
+  assert.equal(/2026 film/i.test(kingBrief.headlineLines.map((l) => l.text).join(" ")), false);
+  assert.match(kingBrief.headlineLines.map((l) => l.text).join(" "), /KING/i);
+
+  // Python HF Studio integrates Qwen-Image, HiDream-I1, and IC-Light
+  const hfPySrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "py", "hf_studio.py"), "utf8");
+  assert.match(hfPySrc, /Qwen\/Qwen-Image/);
+  assert.match(hfPySrc, /HiDream-ai\/HiDream-I1/);
+  assert.match(hfPySrc, /lllyasviel\/IC-Light/);
+
+  // Fake CSS brown-oval silhouette mockup must be completely gone from Studio HTML/CSS
+  assert.equal(/doc-thumb-silhouette/.test(indexHtml), false, "Fake brown oval silhouette must be deleted");
+  assert.equal(/doc-thumb-overhead/.test(indexHtml), false, "Fake overhead light bar must be deleted");
+  assert.match(indexHtml, /id="docThumbLiveImg"/);
+  assert.match(indexHtml, /id="docRedesignThumbBtn"/);
+  assert.match(indexHtml, /id="docThumbRefStrip"/);
 });

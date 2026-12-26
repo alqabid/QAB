@@ -162,6 +162,146 @@ export async function generateFreeAiImage({
   return null;
 }
 
+/**
+ * Generates poster/thumbnail-grade imagery prioritizing native typography open-source models:
+ * Qwen/Qwen-Image (Apache 2.0) -> HiDream-ai/HiDream-I1-Fast (MIT) -> ZeroGPU Spaces -> FLUX.1-schnell.
+ */
+export async function generateProDesignImage({
+  prompt,
+  outPath,
+  width = 1280,
+  height = 720,
+  seed = 42,
+} = {}) {
+  const cleanPrompt = String(prompt || "").trim();
+  if (!cleanPrompt || !outPath) return null;
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+
+  const hfToken = process.env.HF_TOKEN?.trim();
+  if (hfToken) {
+    const designModels = [
+      { id: "Qwen/Qwen-Image", tag: "hf-router:qwen-image" },
+      { id: "HiDream-ai/HiDream-I1-Fast", tag: "hf-router:hidream-i1-fast" },
+    ];
+    for (const model of designModels) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 32_000);
+        const res = await fetch(
+          `https://router.huggingface.co/hf-inference/models/${model.id}`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${hfToken}`,
+              "Content-Type": "application/json",
+              Accept: "image/png",
+            },
+            body: JSON.stringify({
+              inputs: cleanPrompt.slice(0, 1200),
+              parameters: {
+                width,
+                height,
+                seed,
+              },
+            }),
+            signal: controller.signal,
+          }
+        );
+        clearTimeout(timer);
+        const ctype = (res.headers.get("content-type") || "").toLowerCase();
+        if (res.ok && ctype.includes("image")) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length >= 6000) {
+            fs.writeFileSync(outPath, buf);
+            return { path: outPath, provider: model.tag };
+          }
+        } else {
+          console.warn(`[FREE-IMG] ${model.id} skipped (HTTP ${res.status}).`);
+        }
+      } catch (err) {
+        console.warn(`[FREE-IMG] ${model.id} skipped:`, String(err?.message || err).slice(0, 100));
+      }
+    }
+  }
+
+  // Tier 3: Python ZeroGPU Spaces (Qwen-Image / HiDream-I1-Dev / FLUX)
+  if (commandExists(PATHS.venvPython)) {
+    const hfScript = path.join(PATHS.automation, "scripts", "py", "hf_studio.py");
+    if (fs.existsSync(hfScript)) {
+      try {
+        const pyRes = spawnSync(
+          PATHS.venvPython,
+          [
+            hfScript,
+            "image",
+            "--mode",
+            "design",
+            "--prompt",
+            cleanPrompt.slice(0, 1000),
+            "--out",
+            outPath,
+            "--width",
+            String(width),
+            "--height",
+            String(height),
+            "--seed",
+            String(seed),
+          ],
+          { cwd: PATHS.automation, encoding: "utf8", timeout: 55_000, windowsHide: true }
+        );
+        if (pyRes.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size >= 6000) {
+          let provider = "hf-space:qwen-image";
+          try {
+            const parsed = JSON.parse(String(pyRes.stdout || "").trim().split("\n").pop() || "{}");
+            if (parsed.provider) provider = parsed.provider;
+          } catch {}
+          return { path: outPath, provider };
+        }
+      } catch {
+        // Non-fatal fallback
+      }
+    }
+  }
+
+  // Tier 4: General FLUX / Cloudflare / Pollinations fallback
+  return generateFreeAiImage({ prompt: cleanPrompt, outPath, width, height, seed });
+}
+
+/**
+ * Relights a cutout subject photo to match cinematic poster lighting via IC-Light (Apache 2.0).
+ * Non-fatal: returns null if Python venv or ZeroGPU Space is unavailable.
+ */
+export function relightSubjectWithIcLight({ imagePath, prompt, outPath } = {}) {
+  if (!imagePath || !fs.existsSync(imagePath) || !outPath || !commandExists(PATHS.venvPython)) {
+    return null;
+  }
+  const hfScript = path.join(PATHS.automation, "scripts", "py", "hf_studio.py");
+  if (!fs.existsSync(hfScript)) return null;
+  try {
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    const res = spawnSync(
+      PATHS.venvPython,
+      [
+        hfScript,
+        "relight",
+        "--image",
+        imagePath,
+        "--prompt",
+        String(prompt || "cinematic rim light, dramatic studio poster illumination").slice(0, 400),
+        "--out",
+        outPath,
+      ],
+      { cwd: PATHS.automation, encoding: "utf8", timeout: 45_000, windowsHide: true }
+    );
+    if (res.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size >= 5000) {
+      return { path: outPath, provider: "hf-space:ic-light" };
+    }
+  } catch {
+    // Non-fatal
+  }
+  return null;
+}
+
 export async function generateCartoonCharacterSprite({
   prompt,
   outPath,
