@@ -1,6 +1,616 @@
 {
-  "updatedAt": "2026-12-26T17:24:50.900Z",
+  "updatedAt": "2026-12-26T19:03:09.958Z",
   "items": [
+    {
+      "id": "doc_my4sdhpi_c5cf",
+      "creationMode": "ai-research",
+      "videoFormat": "documentary",
+      "topic": "Avengers: Doomsday",
+      "canonicalTitle": "Avengers: Endgame",
+      "subjectType": "topic",
+      "durationMinutes": 3,
+      "tone": "prestige",
+      "thumbMood": "auto",
+      "youtubeTitle": "Avengers: Doomsday",
+      "logline": "=== VERIFIED OPEN-WEB CONSENSUS (2 verified sources across Bing News, Hacker News Press) ===\n2 verified sources (1 Tier-1) across 2 engines.\n[tier-2-reputable | 1x | Yahoo] 5 Reasons Why Avengers: Doomsday Has The Worst",
+      "youtubeDescription": "=== VERIFIED OPEN-WEB CONSENSUS (2 verified sources across Bing News, Hacker News Press) ===\n2 verified sources (1 Tier-1) across 2 engines.\n[tier-2-reputable | 1x | Yahoo] 5 Reasons Why Avengers: Doomsday Has The Worst\n\nCHAPTERS:\n00:00 — The Catalyst\n00:45 — How It Started\n01:30 — The Turning Point\n\nVERIFIED OFFICIAL SOCIALS & LINKS (Avengers: Endgame):\n• X (Twitter): @avengers — https://x.com/avengers (Verified via Wikidata (Q23781155) · X Verified)\n• Official Website: marvel.com — https://www.marvel.com/movies/avengers-endgame (Verified via Wikidata (Q23781155))\n\nSOURCES & BIBLIOGRAPHY:\n[1] Wikipedia: Avengers: Endgame — Wikipedia — https://en.wikipedia.org/wiki/Avengers:_Endgame\n[2] Wikidata: Avengers: Endgame (Q23781155) Structured Record — https://www.wikidata.org/wiki/Q23781155\n[3] X (Twitter): Avengers: Endgame — Official X (Twitter) (@avengers) — https://x.com/avengers\n[4] Official Website: Avengers: Endgame — Official Official Website (marvel.com) — https://www.marvel.com/movies/avengers-endgame\n[5] Yahoo (2026-12-26): 5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene — https://www.yahoo.com/entertainment/movies/articles/5-reasons-why-avengers-doomsday-131800809.html\n[6] BGR on MSN (2026-12-25): Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash — https://www.msn.com/en-us/news/other/avengers-doomsday-directors-respond-to-runtime-rumors-amid-fan-backlash/ar-AA2kluLv?ocid=BingNewsVerp\n[7] graphics.wsj.com (2015-04-21): 50 Years of 'Avengers' Comic Book Covers Through Color — http://graphics.wsj.com/avengers/\n[8] penny-arcade.com (2011-12-27): Avenger controller company pisses off gaming community with bad customer support — http://penny-arcade.com/2011/12/26/just-wow1\n[9] torrentfreak.com (2012-05-08): The Avengers: Why Pirates Failed To Prevent A Box Office Record — http://torrentfreak.com/the-avengers-why-pirates-failed-to-prevent-a-box-office-record-120508/\n[10] mashable.com (2014-11-08): Google ordered to help Marvel hunt for 'Avengers' trailer leaker — http://mashable.com/2014/11/06/disney-google-avengers-leaker/\n[11] torrentfreak.com (2026-12-18): Avengers, Dune and Harry Potter Got a Pirate Site Blockade Before Their Release — https://torrentfreak.com/avengers-dune-and-harry-potter-got-a-pirate-site-blockade-before-their-release/\n[12] YouTube: Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED — https://www.youtube.com/watch?v=IEr_yj-8MmM\n\n#documentary #biography #videoessay",
+      "accentColor": "#F59E0B",
+      "llmProvider": "dossier-deterministic",
+      "status": "QUEUED",
+      "createdAt": "2026-12-26T19:02:12.966Z",
+      "updatedAt": "2026-12-26T19:03:05.430Z",
+      "thumbnail": {
+        "displayWord": "AVENGERS",
+        "conceptSummary": "Real searched topic visual paired with editorial serif typography highlighting \"Avengers: Endgame\".",
+        "topicLabel": "",
+        "documentaryTitle": "Avengers: Doomsday",
+        "plaqueTitle": "",
+        "plaqueSub": "",
+        "mood": "auto",
+        "portraitPrompt": "Original 16:9 visual concept dramatizing \"Avengers\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+        "scenePrompt": "Original 16:9 visual concept dramatizing \"Avengers\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+        "mode": "custom",
+        "provider": "real-photo-search",
+        "referenceImages": [
+          {
+            "url": "https://cdn.wallpapersafari.com/0/69/FjlcXZh.jpg",
+            "source": "bing-images",
+            "title": ""
+          },
+          {
+            "url": "https://images.hdqwalls.com/wallpapers/poster-avengers-endgame-ni.jpg",
+            "source": "bing-images",
+            "title": ""
+          },
+          {
+            "url": "https://images.hdqwalls.com/wallpapers/avengers-infinity-war-and-endgame-poster-w7.jpg",
+            "source": "bing-images",
+            "title": ""
+          },
+          {
+            "url": "https://mrwallpaper.com/images/high/avengers-endgame-3g05af54i7np2zw8.jpg",
+            "source": "bing-images",
+            "title": ""
+          },
+          {
+            "url": "https://images.hdqwalls.com/download/iron-man-and-captain-america-in-avengers-end-game-t9-2560x1440.jpg",
+            "source": "bing-images",
+            "title": ""
+          },
+          {
+            "url": "https://wallpapers.com/images/hd/avengers-endgame-3ogdiynbx2259y55.jpg",
+            "source": "bing-images",
+            "title": ""
+          }
+        ],
+        "selectedReferenceUrl": "https://wallpaperaccess.com/full/1422116.jpg",
+        "customThumbRepoPath": "_queue/doc-thumbs/doc_my4sdhpi_c5cf.jpg"
+      },
+      "research": {
+        "qid": "Q23781155",
+        "description": "2019 film directed by Anthony and Joe Russo",
+        "wikipediaUrl": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+        "wikidataUrl": "https://www.wikidata.org/wiki/Q23781155",
+        "leadImageUrl": "",
+        "bioFacts": {
+          "awards": [
+            "MTV Movie Award for Best Villain",
+            "Teen Choice Award for Best Villain",
+            "Kids' Choice Award for Favorite Movie"
+          ]
+        },
+        "verifiedSocials": [
+          {
+            "platform": "x",
+            "label": "X (Twitter)",
+            "handle": "@avengers",
+            "url": "https://x.com/avengers",
+            "verifiedSource": "Verified via Wikidata (Q23781155) · X Verified",
+            "followers": "7.7M",
+            "bio": "#AvengersDoomsday is now playing in theaters.",
+            "avatarUrl": "https://pbs.twimg.com/profile_images/2003467331897298944/QITeYVPE_normal.jpg"
+          },
+          {
+            "platform": "website",
+            "label": "Official Website",
+            "handle": "marvel.com",
+            "url": "https://www.marvel.com/movies/avengers-endgame",
+            "verifiedSource": "Verified via Wikidata (Q23781155)"
+          }
+        ],
+        "socialPosts": [
+          {
+            "platform": "youtube",
+            "handle": "",
+            "creditLabel": "YouTube",
+            "url": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+            "isVideoCandidate": true,
+            "title": "Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED",
+            "snippet": "YouTube · Avengers: Endgame documentary interview clip",
+            "engine": "YouTube Search",
+            "directVideoUrl": ""
+          },
+          {
+            "platform": "youtube",
+            "handle": "",
+            "creditLabel": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+            "isVideoCandidate": true,
+            "title": "Marvel Studios’ Avengers: Endgame | “Most Likely To…”",
+            "snippet": "YouTube · Avengers: Endgame documentary interview clip",
+            "engine": "YouTube Search",
+            "directVideoUrl": ""
+          },
+          {
+            "platform": "youtube",
+            "handle": "",
+            "creditLabel": "YouTube",
+            "url": "https://www.youtube.com/watch?v=N_sASevJEvk",
+            "isVideoCandidate": true,
+            "title": "Smart Hulk Diner Scene - Avengers: Endgame (2019) Movie Clip HD",
+            "snippet": "YouTube · Avengers: Endgame documentary interview clip",
+            "engine": "YouTube Search",
+            "directVideoUrl": ""
+          },
+          {
+            "platform": "youtube",
+            "handle": "",
+            "creditLabel": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+            "isVideoCandidate": true,
+            "title": "'Avengers: Endgame' Cast on Their Marvel Journeys, Stan Lee's Legacy & Saying Goodbye",
+            "snippet": "YouTube · Avengers: Endgame documentary interview clip",
+            "engine": "YouTube Search",
+            "directVideoUrl": ""
+          }
+        ],
+        "socialVideoUrls": [
+          {
+            "url": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+            "sourceUrl": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+            "platform": "youtube",
+            "credit": "YouTube",
+            "title": "Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+            "sourceUrl": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+            "platform": "youtube",
+            "credit": "YouTube",
+            "title": "Marvel Studios’ Avengers: Endgame | “Most Likely To…”"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=N_sASevJEvk",
+            "sourceUrl": "https://www.youtube.com/watch?v=N_sASevJEvk",
+            "platform": "youtube",
+            "credit": "YouTube",
+            "title": "Smart Hulk Diner Scene - Avengers: Endgame (2019) Movie Clip HD"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+            "sourceUrl": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+            "platform": "youtube",
+            "credit": "YouTube",
+            "title": "'Avengers: Endgame' Cast on Their Marvel Journeys, Stan Lee's Legacy & Saying Goodbye"
+          }
+        ],
+        "socialPlatformCounts": {
+          "x": 0,
+          "instagram": 0,
+          "tiktok": 0,
+          "youtube": 4
+        },
+        "bibliography": [
+          {
+            "id": 1,
+            "title": "Avengers: Endgame — Wikipedia",
+            "publisher": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+            "date": "",
+            "type": "encyclopedia"
+          },
+          {
+            "id": 2,
+            "title": "Avengers: Endgame (Q23781155) Structured Record",
+            "publisher": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q23781155",
+            "date": "",
+            "type": "wikidata"
+          },
+          {
+            "id": 3,
+            "title": "Avengers: Endgame — Official X (Twitter) (@avengers)",
+            "publisher": "X (Twitter)",
+            "url": "https://x.com/avengers",
+            "date": "",
+            "type": "official"
+          },
+          {
+            "id": 4,
+            "title": "Avengers: Endgame — Official Official Website (marvel.com)",
+            "publisher": "Official Website",
+            "url": "https://www.marvel.com/movies/avengers-endgame",
+            "date": "",
+            "type": "official"
+          },
+          {
+            "id": 5,
+            "title": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene",
+            "publisher": "Yahoo",
+            "url": "https://www.yahoo.com/entertainment/movies/articles/5-reasons-why-avengers-doomsday-131800809.html",
+            "date": "2026-12-26",
+            "type": "news"
+          },
+          {
+            "id": 6,
+            "title": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash",
+            "publisher": "BGR on MSN",
+            "url": "https://www.msn.com/en-us/news/other/avengers-doomsday-directors-respond-to-runtime-rumors-amid-fan-backlash/ar-AA2kluLv?ocid=BingNewsVerp",
+            "date": "2026-12-25",
+            "type": "news"
+          },
+          {
+            "id": 7,
+            "title": "50 Years of 'Avengers' Comic Book Covers Through Color",
+            "publisher": "graphics.wsj.com",
+            "url": "http://graphics.wsj.com/avengers/",
+            "date": "2015-04-21",
+            "type": "news",
+            "legitimacyTier": "tier-1-verified",
+            "corroborationCount": 1
+          },
+          {
+            "id": 8,
+            "title": "Avenger controller company pisses off gaming community with bad customer support",
+            "publisher": "penny-arcade.com",
+            "url": "http://penny-arcade.com/2011/12/26/just-wow1",
+            "date": "2011-12-27",
+            "type": "news",
+            "legitimacyTier": "tier-3-general",
+            "corroborationCount": 1
+          },
+          {
+            "id": 9,
+            "title": "The Avengers: Why Pirates Failed To Prevent A Box Office Record",
+            "publisher": "torrentfreak.com",
+            "url": "http://torrentfreak.com/the-avengers-why-pirates-failed-to-prevent-a-box-office-record-120508/",
+            "date": "2012-05-08",
+            "type": "news",
+            "legitimacyTier": "tier-3-general",
+            "corroborationCount": 1
+          },
+          {
+            "id": 10,
+            "title": "Google ordered to help Marvel hunt for 'Avengers' trailer leaker",
+            "publisher": "mashable.com",
+            "url": "http://mashable.com/2014/11/06/disney-google-avengers-leaker/",
+            "date": "2014-11-08",
+            "type": "news",
+            "legitimacyTier": "tier-3-general",
+            "corroborationCount": 1
+          },
+          {
+            "id": 11,
+            "title": "Avengers, Dune and Harry Potter Got a Pirate Site Blockade Before Their Release",
+            "publisher": "torrentfreak.com",
+            "url": "https://torrentfreak.com/avengers-dune-and-harry-potter-got-a-pirate-site-blockade-before-their-release/",
+            "date": "2026-12-18",
+            "type": "news",
+            "legitimacyTier": "tier-3-general",
+            "corroborationCount": 1
+          },
+          {
+            "id": 12,
+            "title": "Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED",
+            "publisher": "YouTube",
+            "url": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+            "date": "",
+            "type": "social",
+            "legitimacyTier": "social-verified"
+          },
+          {
+            "id": 13,
+            "title": "Marvel Studios’ Avengers: Endgame | “Most Likely To…”",
+            "publisher": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+            "date": "",
+            "type": "social",
+            "legitimacyTier": "social-verified"
+          },
+          {
+            "id": 14,
+            "title": "Smart Hulk Diner Scene - Avengers: Endgame (2019) Movie Clip HD",
+            "publisher": "YouTube",
+            "url": "https://www.youtube.com/watch?v=N_sASevJEvk",
+            "date": "",
+            "type": "social",
+            "legitimacyTier": "social-verified"
+          },
+          {
+            "id": 15,
+            "title": "'Avengers: Endgame' Cast on Their Marvel Journeys, Stan Lee's Legacy & Saying Goodbye",
+            "publisher": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+            "date": "",
+            "type": "social",
+            "legitimacyTier": "social-verified"
+          }
+        ],
+        "images": [],
+        "news": [
+          {
+            "title": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene",
+            "link": "https://www.yahoo.com/entertainment/movies/articles/5-reasons-why-avengers-doomsday-131800809.html",
+            "snippet": "Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this disastrous sequence.",
+            "source": "Yahoo",
+            "pubDate": "2026-12-26",
+            "engine": "Bing News"
+          },
+          {
+            "title": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash",
+            "link": "https://www.msn.com/en-us/news/other/avengers-doomsday-directors-respond-to-runtime-rumors-amid-fan-backlash/ar-AA2kluLv?ocid=BingNewsVerp",
+            "snippet": "\"Avengers: Doomsday\" is about half an hour shorter than \"Endgame,\" and while some fans wanted more, the Russo brothers are happy with the film's length.",
+            "source": "BGR on MSN",
+            "pubDate": "2026-12-25",
+            "engine": "Bing News"
+          }
+        ],
+        "webResults": [
+          {
+            "title": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene",
+            "url": "https://www.yahoo.com/entertainment/movies/articles/5-reasons-why-avengers-doomsday-131800809.html",
+            "snippet": "Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this disastrous sequence.",
+            "source": "Yahoo",
+            "engine": "Bing News · Yahoo",
+            "date": "2026-12-26",
+            "legitimacyScore": 78,
+            "legitimacyTier": "tier-2-reputable",
+            "domain": "yahoo.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 100,
+            "trustScore": 59,
+            "enginesMatched": [
+              "Bing News"
+            ]
+          },
+          {
+            "title": "50 Years of 'Avengers' Comic Book Covers Through Color",
+            "url": "http://graphics.wsj.com/avengers/",
+            "snippet": "22 pts / 3 comments press link on graphics.wsj.com",
+            "source": "graphics.wsj.com",
+            "engine": "Hacker News Press",
+            "date": "2015-04-21",
+            "legitimacyScore": 92,
+            "legitimacyTier": "tier-1-verified",
+            "domain": "graphics.wsj.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 50,
+            "trustScore": 56,
+            "enginesMatched": [
+              "Hacker News Press"
+            ]
+          },
+          {
+            "title": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash",
+            "url": "https://www.msn.com/en-us/news/other/avengers-doomsday-directors-respond-to-runtime-rumors-amid-fan-backlash/ar-AA2kluLv?ocid=BingNewsVerp",
+            "snippet": "\"Avengers: Doomsday\" is about half an hour shorter than \"Endgame,\" and while some fans wanted more, the Russo brothers are happy with the film's length.",
+            "source": "BGR on MSN",
+            "engine": "Bing News · BGR on MSN",
+            "date": "2026-12-25",
+            "legitimacyScore": 52,
+            "legitimacyTier": "tier-3-general",
+            "domain": "msn.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 100,
+            "trustScore": 46,
+            "enginesMatched": [
+              "Bing News"
+            ]
+          },
+          {
+            "title": "Avenger controller company pisses off gaming community with bad customer support",
+            "url": "http://penny-arcade.com/2011/12/26/just-wow1",
+            "snippet": "271 pts / 90 comments press link on penny-arcade.com",
+            "source": "penny-arcade.com",
+            "engine": "Hacker News Press",
+            "date": "2011-12-27",
+            "legitimacyScore": 52,
+            "legitimacyTier": "tier-3-general",
+            "domain": "penny-arcade.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 50,
+            "trustScore": 36,
+            "enginesMatched": [
+              "Hacker News Press"
+            ]
+          },
+          {
+            "title": "The Avengers: Why Pirates Failed To Prevent A Box Office Record",
+            "url": "http://torrentfreak.com/the-avengers-why-pirates-failed-to-prevent-a-box-office-record-120508/",
+            "snippet": "183 pts / 137 comments press link on torrentfreak.com",
+            "source": "torrentfreak.com",
+            "engine": "Hacker News Press",
+            "date": "2012-05-08",
+            "legitimacyScore": 52,
+            "legitimacyTier": "tier-3-general",
+            "domain": "torrentfreak.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 50,
+            "trustScore": 36,
+            "enginesMatched": [
+              "Hacker News Press"
+            ]
+          },
+          {
+            "title": "Google ordered to help Marvel hunt for 'Avengers' trailer leaker",
+            "url": "http://mashable.com/2014/11/06/disney-google-avengers-leaker/",
+            "snippet": "32 pts / 19 comments press link on mashable.com",
+            "source": "mashable.com",
+            "engine": "Hacker News Press",
+            "date": "2014-11-08",
+            "legitimacyScore": 52,
+            "legitimacyTier": "tier-3-general",
+            "domain": "mashable.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 50,
+            "trustScore": 36,
+            "enginesMatched": [
+              "Hacker News Press"
+            ]
+          },
+          {
+            "title": "Avengers, Dune and Harry Potter Got a Pirate Site Blockade Before Their Release",
+            "url": "https://torrentfreak.com/avengers-dune-and-harry-potter-got-a-pirate-site-blockade-before-their-release/",
+            "snippet": "22 pts / 0 comments press link on torrentfreak.com",
+            "source": "torrentfreak.com",
+            "engine": "Hacker News Press",
+            "date": "2026-12-18",
+            "legitimacyScore": 52,
+            "legitimacyTier": "tier-3-general",
+            "domain": "torrentfreak.com",
+            "corroborationCount": 1,
+            "commonnessScore": 0,
+            "topicRelevance": 50,
+            "trustScore": 36,
+            "enginesMatched": [
+              "Hacker News Press"
+            ]
+          }
+        ],
+        "enginesQueried": [
+          "Google News",
+          "DuckDuckGo",
+          "Bing News",
+          "Hacker News Press",
+          "Wikinews",
+          "Reddit",
+          "Wikipedia",
+          "Wikidata",
+          "X (Twitter)",
+          "Instagram",
+          "TikTok",
+          "YouTube"
+        ],
+        "consensus": {
+          "verifiedSourceCount": 2,
+          "tier1Count": 1,
+          "corroboratedCount": 0,
+          "enginesWithHits": [
+            "Bing News",
+            "Hacker News Press"
+          ],
+          "commonFacts": [],
+          "consensusSummary": "2 verified sources (1 Tier-1) across 2 engines."
+        },
+        "titleBreakdown": {
+          "coreSubject": "Avengers",
+          "subjectType": "topic",
+          "centralQuestion": "Avengers: Doomsday",
+          "wikiQueries": [
+            "Avengers"
+          ],
+          "webQueries": [
+            "Avengers: Doomsday"
+          ],
+          "chapterOutline": [],
+          "provider": "heuristic"
+        }
+      },
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "The Catalyst",
+          "eraLabel": "PROLOGUE",
+          "startSec": 0,
+          "summary": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene. Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this dis",
+          "beats": [
+            {
+              "id": "ch-1-b1",
+              "layout": "narrative-flow",
+              "narration": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene. Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this disastrous sequence.",
+              "visualQuery": "Avengers The Catalyst documentary footage",
+              "aiVideoPrompt": "35mm cinema film frame depicting Avengers: The Catalyst",
+              "emphasisWords": [],
+              "onScreenTitle": "The Catalyst",
+              "statValue": "CH.1",
+              "statLabel": "2019 film directed by Anthony and Joe Russo",
+              "socialPlatform": "",
+              "socialHandle": "",
+              "citationIds": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "ch-1-b2",
+              "layout": "cinema-broll",
+              "narration": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash. \"Avengers: Doomsday\" is about half an hour shorter than \"Endgame,\" and while some fans wanted more, the Russo brothers are happy with the film's length.",
+              "visualQuery": "Avengers archival video",
+              "aiVideoPrompt": "Atmospheric documentary b-roll of Avengers",
+              "emphasisWords": [],
+              "onScreenTitle": "Plot",
+              "statValue": "",
+              "statLabel": "",
+              "socialPlatform": "",
+              "socialHandle": "",
+              "citationIds": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "number": 2,
+          "title": "How It Started",
+          "eraLabel": "ORIGINS",
+          "startSec": 45,
+          "summary": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene (Yahoo).",
+          "beats": [
+            {
+              "id": "ch-2-b2",
+              "layout": "narrative-flow",
+              "narration": "Avengers: Endgame is a 2019 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the direct sequel to Avengers: Infinity War (2018) and the 22nd film in the Marvel Cinematic Universe (MCU).",
+              "visualQuery": "Avengers archival video",
+              "aiVideoPrompt": "Atmospheric documentary b-roll of Avengers",
+              "emphasisWords": [],
+              "onScreenTitle": "Cast",
+              "statValue": "",
+              "statLabel": "",
+              "socialPlatform": "",
+              "socialHandle": "",
+              "citationIds": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-3",
+          "number": 3,
+          "title": "The Turning Point",
+          "eraLabel": "TURNING POINT",
+          "startSec": 90,
+          "summary": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title. The Russo brothers joined as directors in April 2015, with M",
+          "beats": [
+            {
+              "id": "ch-3-b1",
+              "layout": "impact-word",
+              "narration": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title. The Russo brothers joined as directors in April 2015, with Markus and McFeely signing on to write the script a month later. It is a conclusion to the story of the MCU up to that point, ending several main characters' story arcs...",
+              "visualQuery": "Avengers The Turning Point documentary footage",
+              "aiVideoPrompt": "35mm cinema film frame depicting Avengers: The Turning Point",
+              "emphasisWords": [],
+              "onScreenTitle": "The Turning Point",
+              "statValue": "CH.3",
+              "statLabel": "2019 film directed by Anthony and Joe Russo",
+              "socialPlatform": "",
+              "socialHandle": "",
+              "citationIds": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "visualStyle": "cinematic-hybrid",
+      "engineConfig": {
+        "aiVideoEngine": "auto",
+        "musicEngine": "curated",
+        "cutoutModel": "birefnet-general-lite",
+        "sttEngine": "auto",
+        "smartEditing": true
+      }
+    },
     {
       "id": "doc_mxoxymw9_fc50",
       "creationMode": "ai-research",
