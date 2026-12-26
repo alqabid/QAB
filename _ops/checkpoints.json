@@ -1,6 +1,1986 @@
 {
-  "updatedAt": "2026-12-26T17:24:50.911Z",
+  "updatedAt": "2026-12-26T19:14:41.890Z",
   "jobs": {
+    "doc_my4sdhpi_c5cf": {
+      "jobId": "doc_my4sdhpi_c5cf",
+      "action": "render-documentary",
+      "title": "Avengers: Doomsday",
+      "status": "COMPLETED",
+      "completedStages": [
+        "research",
+        "thumbnail",
+        "media",
+        "voiceover",
+        "render",
+        "upload"
+      ],
+      "pausedStage": "",
+      "pauseReason": "",
+      "data": {
+        "action": "render-documentary",
+        "title": "Avengers: Doomsday",
+        "research": {
+          "topic": "Avengers: Doomsday",
+          "canonicalTitle": "Avengers: Endgame",
+          "subjectType": "topic",
+          "bioFacts": {
+            "awards": [
+              "MTV Movie Award for Best Villain",
+              "Teen Choice Award for Best Villain",
+              "Kids' Choice Award for Favorite Movie"
+            ]
+          },
+          "verifiedSocials": [
+            {
+              "platform": "x",
+              "label": "X (Twitter)",
+              "handle": "@avengers",
+              "url": "https://x.com/avengers",
+              "verifiedSource": "Verified via Wikidata (Q23781155) · X Verified",
+              "followers": "7.7M",
+              "bio": "#AvengersDoomsday is now playing in theaters.",
+              "avatarUrl": "https://pbs.twimg.com/profile_images/2003467331897298944/QITeYVPE_normal.jpg"
+            },
+            {
+              "platform": "website",
+              "label": "Official Website",
+              "handle": "marvel.com",
+              "url": "https://www.marvel.com/movies/avengers-endgame",
+              "verifiedSource": "Verified via Wikidata (Q23781155)"
+            }
+          ],
+          "socialVideoUrls": [
+            {
+              "url": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+              "sourceUrl": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+              "sourceUrl": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Marvel Studios’ Avengers: Endgame | “Most Likely To…”"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=N_sASevJEvk",
+              "sourceUrl": "https://www.youtube.com/watch?v=N_sASevJEvk",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Smart Hulk Diner Scene - Avengers: Endgame (2019) Movie Clip HD"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+              "sourceUrl": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "'Avengers: Endgame' Cast on Their Marvel Journeys, Stan Lee's Legacy & Saying Goodbye"
+            }
+          ],
+          "images": [],
+          "bibliography": [
+            {
+              "id": 1,
+              "title": "Avengers: Endgame — Wikipedia",
+              "publisher": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+              "date": "",
+              "type": "encyclopedia"
+            },
+            {
+              "id": 2,
+              "title": "Avengers: Endgame (Q23781155) Structured Record",
+              "publisher": "Wikidata",
+              "url": "https://www.wikidata.org/wiki/Q23781155",
+              "date": "",
+              "type": "wikidata"
+            },
+            {
+              "id": 3,
+              "title": "Avengers: Endgame — Official X (Twitter) (@avengers)",
+              "publisher": "X (Twitter)",
+              "url": "https://x.com/avengers",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 4,
+              "title": "Avengers: Endgame — Official Official Website (marvel.com)",
+              "publisher": "Official Website",
+              "url": "https://www.marvel.com/movies/avengers-endgame",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 5,
+              "title": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene",
+              "publisher": "Yahoo",
+              "url": "https://www.yahoo.com/entertainment/movies/articles/5-reasons-why-avengers-doomsday-131800809.html",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 6,
+              "title": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash",
+              "publisher": "BGR on MSN",
+              "url": "https://www.msn.com/en-us/news/other/avengers-doomsday-directors-respond-to-runtime-rumors-amid-fan-backlash/ar-AA2kluLv?ocid=BingNewsVerp",
+              "date": "2026-12-25",
+              "type": "news"
+            },
+            {
+              "id": 7,
+              "title": "50 Years of 'Avengers' Comic Book Covers Through Color",
+              "publisher": "graphics.wsj.com",
+              "url": "http://graphics.wsj.com/avengers/",
+              "date": "2015-04-21",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 8,
+              "title": "Avenger controller company pisses off gaming community with bad customer support",
+              "publisher": "penny-arcade.com",
+              "url": "http://penny-arcade.com/2011/12/26/just-wow1",
+              "date": "2011-12-27",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 1
+            },
+            {
+              "id": 9,
+              "title": "The Avengers: Why Pirates Failed To Prevent A Box Office Record",
+              "publisher": "torrentfreak.com",
+              "url": "http://torrentfreak.com/the-avengers-why-pirates-failed-to-prevent-a-box-office-record-120508/",
+              "date": "2012-05-08",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 1
+            },
+            {
+              "id": 10,
+              "title": "Google ordered to help Marvel hunt for 'Avengers' trailer leaker",
+              "publisher": "mashable.com",
+              "url": "http://mashable.com/2014/11/06/disney-google-avengers-leaker/",
+              "date": "2014-11-08",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 1
+            },
+            {
+              "id": 11,
+              "title": "Avengers, Dune and Harry Potter Got a Pirate Site Blockade Before Their Release",
+              "publisher": "torrentfreak.com",
+              "url": "https://torrentfreak.com/avengers-dune-and-harry-potter-got-a-pirate-site-blockade-before-their-release/",
+              "date": "2026-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 1
+            },
+            {
+              "id": 12,
+              "title": "Avengers: Endgame Cast Answer 50 of the Most Searched Marvel Questions | WIRED",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=IEr_yj-8MmM",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 13,
+              "title": "Marvel Studios’ Avengers: Endgame | “Most Likely To…”",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=JWYPT4r9kLU",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 14,
+              "title": "Smart Hulk Diner Scene - Avengers: Endgame (2019) Movie Clip HD",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=N_sASevJEvk",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 15,
+              "title": "'Avengers: Endgame' Cast on Their Marvel Journeys, Stan Lee's Legacy & Saying Goodbye",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=ECdQ6OV-rkU",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            }
+          ],
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+        },
+        "docMeta": {
+          "projectId": "doc_my4sdhpi_c5cf",
+          "creationMode": "ai-research",
+          "videoFormat": "documentary",
+          "topic": "Avengers: Doomsday",
+          "canonicalTitle": "Avengers: Endgame",
+          "subjectType": "topic",
+          "tone": "prestige",
+          "visualStyle": "cinematic-hybrid",
+          "thumbMood": "auto",
+          "accentColor": "#F59E0B",
+          "youtubeTitle": "Avengers: Doomsday",
+          "logline": "=== VERIFIED OPEN-WEB CONSENSUS (2 verified sources across Bing News, Hacker News Press) ===\n2 verified sources (1 Tier-1) across 2 engines.\n[tier-2-reputable | 1x | Yahoo] 5 Reasons Why Avengers: Doomsday Has The Worst",
+          "thumbnail": {
+            "displayWord": "AVENGERS",
+            "conceptSummary": "Real searched topic visual paired with editorial serif typography highlighting \"Avengers: Endgame\".",
+            "topicLabel": "",
+            "documentaryTitle": "Avengers: Doomsday",
+            "plaqueTitle": "",
+            "plaqueSub": "",
+            "mood": "auto",
+            "portraitPrompt": "Original 16:9 visual concept dramatizing \"Avengers\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "scenePrompt": "Original 16:9 visual concept dramatizing \"Avengers\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "mode": "custom",
+            "provider": "real-photo-search",
+            "referenceImages": [
+              {
+                "url": "https://cdn.wallpapersafari.com/0/69/FjlcXZh.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://images.hdqwalls.com/wallpapers/poster-avengers-endgame-ni.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://images.hdqwalls.com/wallpapers/avengers-infinity-war-and-endgame-poster-w7.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://mrwallpaper.com/images/high/avengers-endgame-3g05af54i7np2zw8.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://images.hdqwalls.com/download/iron-man-and-captain-america-in-avengers-end-game-t9-2560x1440.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://wallpapers.com/images/hd/avengers-endgame-3ogdiynbx2259y55.jpg",
+                "source": "bing-images",
+                "title": ""
+              }
+            ],
+            "selectedReferenceUrl": "https://wallpaperaccess.com/full/1422116.jpg",
+            "customThumbRepoPath": "_queue/doc-thumbs/doc_my4sdhpi_c5cf.jpg"
+          },
+          "chapters": [
+            {
+              "id": "ch-1",
+              "number": 1,
+              "title": "The Catalyst",
+              "eraLabel": "PROLOGUE",
+              "startSec": 0,
+              "summary": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene. Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this dis",
+              "beats": [
+                {
+                  "id": "ch-1-b1",
+                  "layout": "narrative-flow",
+                  "narration": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene. Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this disastrous sequence.",
+                  "visualQuery": "Avengers The Catalyst documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Avengers: The Catalyst",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "CH.1",
+                  "statLabel": "2019 film directed by Anthony and Joe Russo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-1-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash. \"Avengers: Doomsday\" is about half an hour shorter than \"Endgame,\" and while some fans wanted more, the Russo brothers are happy with the film's length.",
+                  "visualQuery": "Avengers archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Avengers",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Plot",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-2",
+              "number": 2,
+              "title": "How It Started",
+              "eraLabel": "ORIGINS",
+              "startSec": 45,
+              "summary": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene (Yahoo).",
+              "beats": [
+                {
+                  "id": "ch-2-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Avengers: Endgame is a 2019 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the direct sequel to Avengers: Infinity War (2018) and the 22nd film in the Marvel Cinematic Universe (MCU).",
+                  "visualQuery": "Avengers archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Avengers",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Cast",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-3",
+              "number": 3,
+              "title": "The Turning Point",
+              "eraLabel": "TURNING POINT",
+              "startSec": 90,
+              "summary": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title. The Russo brothers joined as directors in April 2015, with M",
+              "beats": [
+                {
+                  "id": "ch-3-b1",
+                  "layout": "impact-word",
+                  "narration": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title. The Russo brothers joined as directors in April 2015, with Markus and McFeely signing on to write the script a month later. It is a conclusion to the story of the MCU up to that point, ending several main characters' story arcs...",
+                  "visualQuery": "Avengers The Turning Point documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Avengers: The Turning Point",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "CH.3",
+                  "statLabel": "2019 film directed by Anthony and Joe Russo",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "assetFiles": [
+            "clip-1.mp4",
+            "clip-2.mp4",
+            "clip-3.mp4",
+            "clip-4.mp4",
+            "clip-5.mp4",
+            "clip-6.mp4",
+            "clip-7.mp4",
+            "clip-8.mp4",
+            "clip-9.mp4",
+            "clip-10.mp4",
+            "ai-clip-1.mp4",
+            "still-1.png",
+            "entity-2.jpg",
+            "entity-3.jpg"
+          ],
+          "clipFiles": [
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+              "query": "The Catalyst Avengers: Endgame",
+              "title": "Avengers endgame",
+              "credit": "Footage: Sujat Editz",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-2.mp4",
+              "query": "The Catalyst Avengers: Endgame",
+              "title": "Avengers: Endgame Encore | Endgame Parallels Splitscreen",
+              "credit": "Footage: Cinema Online Singapore",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-3.mp4",
+              "query": "The Catalyst Avengers: Endgame",
+              "title": "Avengers: Endgame Encore | Endgame Parallels Splitscreen",
+              "credit": "Footage: Cinema Online",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-4.mp4",
+              "query": "The Catalyst Avengers: Endgame",
+              "title": "Avengers : Endgame Extended",
+              "credit": "Footage: We tv",
+              "durationFrames": 373
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-5.mp4",
+              "query": "Reasons Why Avengers Avengers: Endgame",
+              "title": "Avengers endgame",
+              "credit": "Footage: Sujat Editz",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-6.mp4",
+              "query": "Reasons Why Avengers Avengers: Endgame",
+              "title": "Did Marvel Add Doctor Doom to Avengers: Endgame? Why Is Avengers: Endgame 4 Minutes Longer? | Endgame Encore",
+              "credit": "Footage: Unseen Patterns",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-7.mp4",
+              "query": "Reasons Why Avengers Avengers: Endgame",
+              "title": "Avengers : Endgame Extended",
+              "credit": "Footage: TeleObs Bandes Annonces",
+              "durationFrames": 373
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-8.mp4",
+              "query": "Reasons Why Avengers Avengers: Endgame",
+              "title": "Avengers endgame encore ?!",
+              "credit": "Footage: EQ_Robyn",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-9.mp4",
+              "query": "Avengers The Catalyst documentary footage",
+              "title": "The Story Of Marjah Uncensored Footage 2010 | Afghanistan War | Documentary (Full Film)",
+              "credit": "Footage: The Insider Archive War",
+              "durationFrames": 260
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/clip-10.mp4",
+              "query": "Avengers The Catalyst documentary footage",
+              "title": "Heaviest single engine aircraft of WWII - the Grumman TBF Avenger [ WWII DOCUMENTARY ]",
+              "credit": "Footage: Look in The Past",
+              "durationFrames": 346
+            },
+            {
+              "relPath": "doc-assets/doc_my4sdhpi_c5cf/ai-clip-1.mp4",
+              "query": "35mm cinema film frame depicting Avengers: The Catalyst",
+              "title": "The Catalyst",
+              "credit": "Wan2.2 AI Cinema",
+              "durationFrames": 107
+            }
+          ],
+          "localImages": [],
+          "beatEntityImages": [
+            [
+              "ch-1-b1",
+              {
+                "relPath": "doc-assets/doc_my4sdhpi_c5cf/still-1.png",
+                "aspectRatio": 1.778,
+                "credit": ""
+              }
+            ],
+            [
+              "ch-1-b2",
+              {
+                "relPath": "doc-assets/doc_my4sdhpi_c5cf/entity-2.jpg",
+                "aspectRatio": 1.736,
+                "credit": ""
+              }
+            ],
+            [
+              "ch-2-b2",
+              {
+                "relPath": "doc-assets/doc_my4sdhpi_c5cf/entity-3.jpg",
+                "aspectRatio": 0.742,
+                "credit": ""
+              }
+            ]
+          ],
+          "beatAiVideos": [
+            [
+              "ch-1-b1",
+              {
+                "relPath": "doc-assets/doc_my4sdhpi_c5cf/ai-clip-1.mp4",
+                "query": "35mm cinema film frame depicting Avengers: The Catalyst",
+                "title": "The Catalyst",
+                "credit": "Wan2.2 AI Cinema",
+                "durationFrames": 107
+              }
+            ]
+          ],
+          "beatMusicSnippets": []
+        },
+        "voiceover": {
+          "renderedBeats": [
+            {
+              "id": "ch-1-b1",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene. Doomsday\" is perhaps the worst we've seen from the MCU, and we're diving into what went wrong with this disastrous sequence.",
+              "durationInFrames": 410,
+              "audioSrc": "doc-assets/doc_my4sdhpi_c5cf/beat-1.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 2900,
+                  "words": [
+                    {
+                      "text": "5",
+                      "startMs": 0,
+                      "endMs": 300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Reasons",
+                      "startMs": 300,
+                      "endMs": 720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Why",
+                      "startMs": 720,
+                      "endMs": 980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Avengers",
+                      "startMs": 980,
+                      "endMs": 1480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Doomsday",
+                      "startMs": 1480,
+                      "endMs": 2440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "has",
+                      "startMs": 2440,
+                      "endMs": 2720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 2720,
+                      "endMs": 2900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2900,
+                  "endMs": 6040,
+                  "words": [
+                    {
+                      "text": "worst",
+                      "startMs": 2900,
+                      "endMs": 3140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Marvel",
+                      "startMs": 3140,
+                      "endMs": 3500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "post-credits",
+                      "startMs": 3500,
+                      "endMs": 4260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "scene",
+                      "startMs": 4260,
+                      "endMs": 4840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Doomsday",
+                      "startMs": 5120,
+                      "endMs": 5660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 5660,
+                      "endMs": 6040,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6040,
+                  "endMs": 7820,
+                  "words": [
+                    {
+                      "text": "perhaps",
+                      "startMs": 6040,
+                      "endMs": 6340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 6340,
+                      "endMs": 6640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "worst",
+                      "startMs": 6640,
+                      "endMs": 6920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "we've",
+                      "startMs": 6920,
+                      "endMs": 7160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "seen",
+                      "startMs": 7160,
+                      "endMs": 7460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 7460,
+                      "endMs": 7680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 7680,
+                      "endMs": 7820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7820,
+                  "endMs": 10120,
+                  "words": [
+                    {
+                      "text": "MCU",
+                      "startMs": 7820,
+                      "endMs": 8640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 8800,
+                      "endMs": 8940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "we're",
+                      "startMs": 8940,
+                      "endMs": 9060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "diving",
+                      "startMs": 9060,
+                      "endMs": 9380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "into",
+                      "startMs": 9380,
+                      "endMs": 9660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "what",
+                      "startMs": 9660,
+                      "endMs": 9900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "went",
+                      "startMs": 9900,
+                      "endMs": 10120,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10120,
+                  "endMs": 11780,
+                  "words": [
+                    {
+                      "text": "wrong",
+                      "startMs": 10120,
+                      "endMs": 10400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 10400,
+                      "endMs": 10620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "this",
+                      "startMs": 10620,
+                      "endMs": 10780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "disastrous",
+                      "startMs": 10780,
+                      "endMs": 11360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "sequence",
+                      "startMs": 11360,
+                      "endMs": 11780,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my4sdhpi_c5cf/ai-clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 107,
+              "bgImageSrc": "doc-assets/doc_my4sdhpi_c5cf/still-1.png",
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Wan2.2 AI Cinema",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/ai-clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 107,
+                  "aspectRatio": 1.778,
+                  "credit": "Wan2.2 AI Cinema"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/still-1.png",
+                  "aspectRatio": 1.778,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Sujat Editz"
+                }
+              ],
+              "mediaCredit": "Wan2.2 AI Cinema",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "5 Reasons Why Avengers: Doomsday Has The Worst Marvel Post-Credit Scene.",
+              "statValue": "CH.1",
+              "statLabel": "2019 film directed by Anthony and Joe Russo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst"
+            },
+            {
+              "id": "ch-1-b2",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash. \"Avengers: Doomsday\" is about half an hour shorter than \"Endgame,\" and while some fans wanted more, the Russo brothers are happy with the film's length.",
+              "durationInFrames": 443,
+              "audioSrc": "doc-assets/doc_my4sdhpi_c5cf/beat-2.mp3",
+              "captions": [
+                {
+                  "startMs": 80,
+                  "endMs": 2620,
+                  "words": [
+                    {
+                      "text": "Avengers",
+                      "startMs": 80,
+                      "endMs": 1040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Doomsday",
+                      "startMs": 1040,
+                      "endMs": 1420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "directors",
+                      "startMs": 1420,
+                      "endMs": 1900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "respond",
+                      "startMs": 1900,
+                      "endMs": 2360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 2360,
+                      "endMs": 2620,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2620,
+                  "endMs": 6180,
+                  "words": [
+                    {
+                      "text": "runtime",
+                      "startMs": 2620,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "rumors",
+                      "startMs": 2960,
+                      "endMs": 3420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "amid",
+                      "startMs": 3420,
+                      "endMs": 3780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fan",
+                      "startMs": 3780,
+                      "endMs": 4200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "backlash",
+                      "startMs": 4200,
+                      "endMs": 5100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Avengers",
+                      "startMs": 5460,
+                      "endMs": 6180,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6180,
+                  "endMs": 8660,
+                  "words": [
+                    {
+                      "text": "Doomsday",
+                      "startMs": 6180,
+                      "endMs": 7140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 7140,
+                      "endMs": 7400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "about",
+                      "startMs": 7400,
+                      "endMs": 7660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "half",
+                      "startMs": 7660,
+                      "endMs": 7920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "an",
+                      "startMs": 7920,
+                      "endMs": 8100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "hour",
+                      "startMs": 8100,
+                      "endMs": 8300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shorter",
+                      "startMs": 8300,
+                      "endMs": 8660,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8660,
+                  "endMs": 11200,
+                  "words": [
+                    {
+                      "text": "than",
+                      "startMs": 8660,
+                      "endMs": 8900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Endgame",
+                      "startMs": 8900,
+                      "endMs": 9680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 9680,
+                      "endMs": 10000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "while",
+                      "startMs": 10000,
+                      "endMs": 10220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "some",
+                      "startMs": 10220,
+                      "endMs": 10480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fans",
+                      "startMs": 10480,
+                      "endMs": 10860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "wanted",
+                      "startMs": 10860,
+                      "endMs": 11200,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11200,
+                  "endMs": 13480,
+                  "words": [
+                    {
+                      "text": "more",
+                      "startMs": 11200,
+                      "endMs": 11760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 11760,
+                      "endMs": 12020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Russo",
+                      "startMs": 12020,
+                      "endMs": 12380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "brothers",
+                      "startMs": 12380,
+                      "endMs": 12700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "are",
+                      "startMs": 12700,
+                      "endMs": 12940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "happy",
+                      "startMs": 12940,
+                      "endMs": 13240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 13240,
+                      "endMs": 13480,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13480,
+                  "endMs": 14780,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 13480,
+                      "endMs": 13600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "film's",
+                      "startMs": 13600,
+                      "endMs": 13960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "length",
+                      "startMs": 13960,
+                      "endMs": 14780,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my4sdhpi_c5cf/entity-2.jpg",
+              "bgImageAspect": 1.736,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Sujat Editz",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Sujat Editz"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/entity-2.jpg",
+                  "aspectRatio": 1.736,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-2.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Cinema Online Singapore"
+                }
+              ],
+              "mediaCredit": "Footage: Sujat Editz",
+              "onScreenTitle": "Plot",
+              "pressHeadline": "Plot",
+              "highlightText": "Avengers: Doomsday Directors Respond To Runtime Rumors Amid Fan Backlash.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "none"
+            },
+            {
+              "id": "ch-2-b2",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "ORIGINS",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "Avengers: Endgame is a 2019 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the direct sequel to Avengers: Infinity War (2018) and the 22nd film in the Marvel Cinematic Universe (MCU).",
+              "durationInFrames": 676,
+              "audioSrc": "doc-assets/doc_my4sdhpi_c5cf/beat-3.mp3",
+              "captions": [
+                {
+                  "startMs": 100,
+                  "endMs": 3040,
+                  "words": [
+                    {
+                      "text": "Avengers",
+                      "startMs": 100,
+                      "endMs": 780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Endgame",
+                      "startMs": 780,
+                      "endMs": 1340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 1340,
+                      "endMs": 1580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 1580,
+                      "endMs": 1680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2019",
+                      "startMs": 1680,
+                      "endMs": 2400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "American",
+                      "startMs": 2400,
+                      "endMs": 3040,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3040,
+                  "endMs": 5500,
+                  "words": [
+                    {
+                      "text": "superhero",
+                      "startMs": 3040,
+                      "endMs": 3580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "film",
+                      "startMs": 3580,
+                      "endMs": 4180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "based",
+                      "startMs": 4180,
+                      "endMs": 4480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 4480,
+                      "endMs": 4700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 4700,
+                      "endMs": 4820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Marvel",
+                      "startMs": 4820,
+                      "endMs": 5040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Comics",
+                      "startMs": 5040,
+                      "endMs": 5500,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5500,
+                  "endMs": 8320,
+                  "words": [
+                    {
+                      "text": "superhero",
+                      "startMs": 5500,
+                      "endMs": 5920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "team",
+                      "startMs": 5920,
+                      "endMs": 6460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 6200,
+                      "endMs": 6680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Avengers",
+                      "startMs": 6680,
+                      "endMs": 7420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Produced",
+                      "startMs": 7420,
+                      "endMs": 8120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "by",
+                      "startMs": 8120,
+                      "endMs": 8320,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8320,
+                  "endMs": 10420,
+                  "words": [
+                    {
+                      "text": "Marvel",
+                      "startMs": 8320,
+                      "endMs": 8680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Studios",
+                      "startMs": 8680,
+                      "endMs": 9100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 9100,
+                      "endMs": 9460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "distributed",
+                      "startMs": 9460,
+                      "endMs": 9780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "by",
+                      "startMs": 9780,
+                      "endMs": 10160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Walt",
+                      "startMs": 10160,
+                      "endMs": 10420,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10420,
+                  "endMs": 13060,
+                  "words": [
+                    {
+                      "text": "Disney",
+                      "startMs": 10420,
+                      "endMs": 10760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Studios",
+                      "startMs": 10760,
+                      "endMs": 11200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Motion",
+                      "startMs": 11200,
+                      "endMs": 11620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Pictures",
+                      "startMs": 11620,
+                      "endMs": 12460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "it",
+                      "startMs": 12720,
+                      "endMs": 12840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 12840,
+                      "endMs": 12940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 12940,
+                      "endMs": 13060,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13060,
+                  "endMs": 16580,
+                  "words": [
+                    {
+                      "text": "direct",
+                      "startMs": 13060,
+                      "endMs": 13380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "sequel",
+                      "startMs": 13380,
+                      "endMs": 13680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 13680,
+                      "endMs": 13980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Avengers",
+                      "startMs": 13980,
+                      "endMs": 14740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Infinity",
+                      "startMs": 14740,
+                      "endMs": 15340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "War",
+                      "startMs": 15340,
+                      "endMs": 15920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2018",
+                      "startMs": 15920,
+                      "endMs": 16580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 17280,
+                  "endMs": 18940,
+                  "words": [
+                    {
+                      "text": "and",
+                      "startMs": 17280,
+                      "endMs": 17400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 17400,
+                      "endMs": 17500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "22nd",
+                      "startMs": 17500,
+                      "endMs": 18120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "film",
+                      "startMs": 18120,
+                      "endMs": 18380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 18380,
+                      "endMs": 18580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 18580,
+                      "endMs": 18670,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Marvel",
+                      "startMs": 18640,
+                      "endMs": 18940,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 18940,
+                  "endMs": 21240,
+                  "words": [
+                    {
+                      "text": "Cinematic",
+                      "startMs": 18940,
+                      "endMs": 19460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Universe",
+                      "startMs": 19460,
+                      "endMs": 20180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "MCU",
+                      "startMs": 20180,
+                      "endMs": 21240,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my4sdhpi_c5cf/clip-6.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my4sdhpi_c5cf/entity-3.jpg",
+              "bgImageAspect": 0.742,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Unseen Patterns",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-6.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Unseen Patterns"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/entity-3.jpg",
+                  "aspectRatio": 0.742,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Sujat Editz"
+                }
+              ],
+              "mediaCredit": "Footage: Unseen Patterns",
+              "onScreenTitle": "Cast",
+              "pressHeadline": "Cast",
+              "highlightText": "Avengers: Endgame is a 2019 American superhero film based on the Marvel Comics superhero team the Avengers.",
+              "statValue": "2019",
+              "statLabel": "Avengers: Endgame is a American superhero",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst"
+            },
+            {
+              "id": "ch-3-b1",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": true,
+              "layout": "impact-word",
+              "narration": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title. The Russo brothers joined as directors in April 2015, with Markus and McFeely signing on to write the script a month later. It is a conclusion to the story of the MCU up to that point, ending several main characters' story arcs...",
+              "durationInFrames": 719,
+              "audioSrc": "doc-assets/doc_my4sdhpi_c5cf/beat-4.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 2120,
+                  "words": [
+                    {
+                      "text": "The",
+                      "startMs": 0,
+                      "endMs": 140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "film",
+                      "startMs": 140,
+                      "endMs": 380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "was",
+                      "startMs": 380,
+                      "endMs": 580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "announced",
+                      "startMs": 580,
+                      "endMs": 920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 920,
+                      "endMs": 1140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "October",
+                      "startMs": 1140,
+                      "endMs": 1440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2014",
+                      "startMs": 1440,
+                      "endMs": 2120,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2120,
+                  "endMs": 5820,
+                  "words": [
+                    {
+                      "text": "as",
+                      "startMs": 2120,
+                      "endMs": 2620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Avengers",
+                      "startMs": 2620,
+                      "endMs": 3320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Infinity",
+                      "startMs": 3320,
+                      "endMs": 3920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "War",
+                      "startMs": 3920,
+                      "endMs": 4560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Part",
+                      "startMs": 4560,
+                      "endMs": 4960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2",
+                      "startMs": 4960,
+                      "endMs": 5540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "but",
+                      "startMs": 5540,
+                      "endMs": 5820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5820,
+                  "endMs": 8700,
+                  "words": [
+                    {
+                      "text": "Marvel",
+                      "startMs": 5820,
+                      "endMs": 6140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Studios",
+                      "startMs": 6140,
+                      "endMs": 6560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "later",
+                      "startMs": 6560,
+                      "endMs": 6980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "removed",
+                      "startMs": 6980,
+                      "endMs": 7460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "this",
+                      "startMs": 7460,
+                      "endMs": 7760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "title",
+                      "startMs": 7760,
+                      "endMs": 8300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 8580,
+                      "endMs": 8700,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8700,
+                  "endMs": 11020,
+                  "words": [
+                    {
+                      "text": "Russo",
+                      "startMs": 8700,
+                      "endMs": 9040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "brothers",
+                      "startMs": 9040,
+                      "endMs": 9420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "joined",
+                      "startMs": 9420,
+                      "endMs": 9860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 9860,
+                      "endMs": 10060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "directors",
+                      "startMs": 10060,
+                      "endMs": 10420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 10420,
+                      "endMs": 10740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "April",
+                      "startMs": 10740,
+                      "endMs": 11020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11020,
+                  "endMs": 14260,
+                  "words": [
+                    {
+                      "text": "2015",
+                      "startMs": 11020,
+                      "endMs": 11680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 11680,
+                      "endMs": 12460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Marcus",
+                      "startMs": 12460,
+                      "endMs": 12820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 12820,
+                      "endMs": 13100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "McFeely",
+                      "startMs": 13100,
+                      "endMs": 13540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "signing",
+                      "startMs": 13540,
+                      "endMs": 13940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 13940,
+                      "endMs": 14260,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14260,
+                  "endMs": 15980,
+                  "words": [
+                    {
+                      "text": "to",
+                      "startMs": 14260,
+                      "endMs": 14420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "write",
+                      "startMs": 14420,
+                      "endMs": 14660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 14660,
+                      "endMs": 14860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "script",
+                      "startMs": 14860,
+                      "endMs": 15080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 15080,
+                      "endMs": 15300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "month",
+                      "startMs": 15300,
+                      "endMs": 15420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "later",
+                      "startMs": 15420,
+                      "endMs": 15980,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 16280,
+                  "endMs": 17780,
+                  "words": [
+                    {
+                      "text": "It",
+                      "startMs": 16280,
+                      "endMs": 16420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 16420,
+                      "endMs": 16540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 16540,
+                      "endMs": 16640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "conclusion",
+                      "startMs": 16640,
+                      "endMs": 17040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 17040,
+                      "endMs": 17320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 17320,
+                      "endMs": 17460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "story",
+                      "startMs": 17460,
+                      "endMs": 17780,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 17780,
+                  "endMs": 19880,
+                  "words": [
+                    {
+                      "text": "of",
+                      "startMs": 17780,
+                      "endMs": 18000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 18000,
+                      "endMs": 18120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "MCU",
+                      "startMs": 18120,
+                      "endMs": 18560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "up",
+                      "startMs": 18560,
+                      "endMs": 18920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 18920,
+                      "endMs": 19040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 19040,
+                      "endMs": 19260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "point",
+                      "startMs": 19260,
+                      "endMs": 19880,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 19880,
+                  "endMs": 22460,
+                  "words": [
+                    {
+                      "text": "ending",
+                      "startMs": 19880,
+                      "endMs": 20200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "several",
+                      "startMs": 20200,
+                      "endMs": 20640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "main",
+                      "startMs": 20640,
+                      "endMs": 20940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "character",
+                      "startMs": 20940,
+                      "endMs": 21420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "story",
+                      "startMs": 21420,
+                      "endMs": 21800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "arcs",
+                      "startMs": 21800,
+                      "endMs": 22460,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my4sdhpi_c5cf/clip-9.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 260,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: The Insider Archive War",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-9.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 260,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: The Insider Archive War"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my4sdhpi_c5cf/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Sujat Editz"
+                }
+              ],
+              "mediaCredit": "Footage: The Insider Archive War",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "The film was announced in October 2014 as Avengers: Infinity War – Part 2, but Marvel Studios later removed this title.",
+              "statValue": "CH.3",
+              "statLabel": "2019 film directed by Anthony and Joe Russo",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst"
+            }
+          ],
+          "chapterTimestamps": [
+            {
+              "title": "The Catalyst",
+              "startSec": 3
+            },
+            {
+              "title": "How It Started",
+              "startSec": 31
+            },
+            {
+              "title": "The Turning Point",
+              "startSec": 53
+            }
+          ],
+          "cursorFrames": 2293,
+          "musicSrc": "audio/music/doc-warm-biography.mp3",
+          "heroImageSrc": "doc-assets/doc_my4sdhpi_c5cf/still-1.png"
+        },
+        "render": {
+          "durationSec": 86
+        }
+      },
+      "createdAt": "2026-12-26T19:04:27.905Z",
+      "updatedAt": "2026-12-26T19:14:38.872Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LkyI3M9qC7Q",
+      "completedAt": "2026-12-26T19:14:38.870Z"
+    },
     "doc_mxoxymw9_fc50": {
       "jobId": "doc_mxoxymw9_fc50",
       "action": "render-documentary",
