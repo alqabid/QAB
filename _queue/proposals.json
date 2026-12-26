@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my4aw4j4_3bcd",
+    "createdAt": "2026-12-26T10:52:49.264Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fe648b4d-1c33-41fe-9397-835e82667bd4/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CallousAntediluvianCheesecakeUWot-f9JAcqnLNOD0R_AJ",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:CallousAntediluvianCheesecakeUWot-f9JAcqnLNOD0R_AJ",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/CallousAntediluvianCheesecakeUWot-f9JAcqnLNOD0R_AJ",
+      "videoId": "2913223522",
+      "vodOffset": 7040,
+      "createdAt": "2026-12-26T05:48:31Z",
+      "gameId": "509672",
+      "titleKey": "ishowspeed::guy-cries-speed-speed-makes-fun-him-hor-his-funny-antics",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "guy cries to speed and speed makes fun of him for hor his funny antics",
+      "viewCount": 14,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/fe648b4d-1c33-41fe-9397-835e82667bd4/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:OddFlirtyRaisinBloodTrail-b98fDlsajyOxaw0h",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/OddFlirtyRaisinBloodTrail-b98fDlsajyOxaw0h",
+        "videoId": "2913223522",
+        "vodOffset": 7382,
+        "createdAt": "2026-12-24T16:20:56Z",
+        "gameId": "509672",
+        "titleKey": "ishowspeed::ishowspeed-was-offered-smash-burger",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "Ishowspeed was offered a smash burger",
+        "viewCount": 37,
+        "durationSec": 37.5,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/873d2d1a-8926-41ac-855e-f08203f8502f/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "When a Guy Broke Down in Front of IShowSpeed... 💀 #shorts",
+      "hookHeadline": "SPEED CONFRONTS BIZARRE BRIDGE STORY",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "MAN CRIES OUT",
+      "thumbPill": "WATCH TILL END",
+      "thumbScenePrompt": "Cinematic dark documentary style photo of IShowSpeed staring in pure disbelief under harsh dramatic rim lighting with dark city street bokeh in the background.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "HE LOST",
+        "bottomLine": "PURE CONFUSION",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed wearing a dark streetwear hoodie leaning forward with wide stunned eyes under moody spotlighting, urban neon reflections behind him."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 13.5,
+          "endSec": 30,
+          "reason": "chaotic rant climax and speed reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 5.3,
+          "endSec": 26.5,
+          "reason": "fan offers speed smash burgers"
+        }
+      ],
+      "introVoText": "A random stranger broke down crying to Speed on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "MAN CRIES OUT"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "MAN CRIES OUT"
+        }
+      ],
+      "hookReason": "The sheer absurdity of the stranger's frantic confession makes viewers stick around to see Speed's authentic reaction.",
+      "youtubeDescription": "IShowSpeed reacts to an unbelievable story on stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#ishowspeed #speed #reaction #streamer #shorts"
+    }
+  },
+  {
     "id": "prop_my3wglne_636f",
     "createdAt": "2026-12-26T04:08:50.330Z",
     "status": "PENDING",
@@ -3910,149 +4058,5 @@
     },
     "publishedAt": "2026-12-21T15:00:13.006Z",
     "youtubeUrl": "https://www.youtube.com/shorts/2l3OYnhVGxU"
-  },
-  {
-    "id": "prop_mxs6o0lp_2726",
-    "createdAt": "2026-12-17T23:21:18.349Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Rakai",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Rakai"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f7157fef-0123-4f46-b0dd-a29ae01f26a8/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/TransparentCrypticDonutSwiftRage-4r2ewHAjqD1sE8Sm",
-      "videoId": "2955270979",
-      "vodOffset": 6359,
-      "createdAt": "2026-12-16T15:55:04Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Rakai",
-      "streamerHandle": "@2XRAKAI",
-      "platform": "TWITCH",
-      "title": "fanum",
-      "viewCount": 8,
-      "durationSec": 26.8,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f7157fef-0123-4f46-b0dd-a29ae01f26a8/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:FrigidBillowingRuffRlyTho-stLORm0pSeegM1Xq",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/FrigidBillowingRuffRlyTho-stLORm0pSeegM1Xq",
-        "videoId": "2955270979",
-        "vodOffset": 3761,
-        "createdAt": "2026-12-17T22:05:29Z",
-        "gameId": "509672",
-        "titleKey": "rakai::motivational",
-        "streamerName": "Rakai",
-        "streamerHandle": "@2XRAKAI",
-        "platform": "TWITCH",
-        "title": "Motivational",
-        "viewCount": 6,
-        "durationSec": 30,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/34d4c7b8-8411-4727-a4f3-12fc9d7709aa/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Rakai Thought He Was Ready Until This Happened 😭 #shorts",
-      "hookHeadline": "RAKAI INSTANTLY REGRETTED DOING THIS",
-      "thumbKicker": "RAKAI",
-      "thumbHeadline": "HE COULDN'T DO IT",
-      "thumbPill": "TWITCH HIGHLIGHT",
-      "thumbScenePrompt": "Dark atmospheric documentary streaming setup with neon spotlighting on streamer Rakai looking bewildered.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "RAKAI",
-        "mainTitle": "IT'S OFF",
-        "bottomLine": "HE FROZE UP",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Rakai sitting in a dimly lit streaming studio with high-contrast dramatic neon spotlighting, leaning back with a shocked face."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 13.5,
-          "endSec": 26.8,
-          "reason": "hilarious disbelief and chaotic reaction"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 7,
-          "endSec": 17.5,
-          "reason": "funny rant demanding respect from chat"
-        }
-      ],
-      "introVoText": "Rakai swore he would do it on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "27s · Balanced",
-          "totalSec": 27,
-          "recommended": true
-        }
-      ],
-      "selectedDurationSec": 27,
-      "viralScore": 68,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "HE COULDN'T DO IT"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "HE COULDN'T DO IT"
-        }
-      ],
-      "hookReason": "The high-energy build-up followed by an instant loss of confidence creates high retention and re-watch value.",
-      "youtubeDescription": "Rakai tried to pull off the unexpected live on stream, but things took an immediate turn.\n\nCredit: @2XRAKAI on TWITCH\n\n#rakai #twitch #streamer #shorts"
-    },
-    "publishedAt": "2026-12-21T14:46:58.477Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/BwCtHCwve_k"
   }
 ]

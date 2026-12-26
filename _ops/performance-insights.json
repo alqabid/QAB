@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-26T03:53:54.605Z",
-  "totalVideos": 208,
-  "totalViews": 42414,
-  "avgViews": 204,
+  "updatedAt": "2026-12-26T10:47:08.545Z",
+  "totalVideos": 209,
+  "totalViews": 42479,
+  "avgViews": 203,
   "topFormats": [
     {
       "name": "ranking",
@@ -23,8 +23,8 @@
     {
       "name": "clip",
       "count": 81,
-      "totalViews": 24655,
-      "avgViews": 304,
+      "totalViews": 24667,
+      "avgViews": 305,
       "avgLikes": 4,
       "likeRatePct": 1.22
     },
@@ -38,9 +38,9 @@
     },
     {
       "name": "news",
-      "count": 112,
-      "totalViews": 12386,
-      "avgViews": 111,
+      "count": 113,
+      "totalViews": 12439,
+      "avgViews": 110,
       "avgLikes": 1,
       "likeRatePct": 1.32
     }
@@ -49,8 +49,8 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9544,
-      "avgViews": 4772,
+      "totalViews": 9551,
+      "avgViews": 4776,
       "avgLikes": 55,
       "likeRatePct": 1.15
     },
@@ -81,8 +81,8 @@
     {
       "name": "Blueface Mom Says",
       "count": 1,
-      "totalViews": 861,
-      "avgViews": 861,
+      "totalViews": 862,
+      "avgViews": 862,
       "avgLikes": 6,
       "likeRatePct": 0.7
     },
@@ -102,7 +102,7 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8489,
+      "views": 8496,
       "likes": 103,
       "comments": 1,
       "likeRatePct": 1.21,
@@ -157,5 +157,5 @@
       "publishedAt": "2026-12-07T08:13:48Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4772 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8489 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4776 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8496 views)."
 }

@@ -1,6 +1,487 @@
 {
-  "updatedAt": "2026-12-26T04:19:00.625Z",
+  "updatedAt": "2026-12-26T11:04:32.836Z",
   "stories": [
+    {
+      "id": "wn_d08e705309",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "10 Eagles things I think I think after Christmas Eve loss to Texans",
+      "hookHeadline": "EAGLES SUFFER LOSS",
+      "viralTitle": "Eagles Drop Christmas Eve Game To Texans #shorts",
+      "summary": "The Philadelphia Eagles lost their Christmas Eve matchup against the Houston Texans.",
+      "sourceName": "Bleeding Green Nation",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdFQ1LXlfcXVwamJKMUgzejRsdUJ3SzQ1a01wc2ZDMVRUYU5NMUNORElKVjV4U29qbmZLSHBTZF91eFdVOUd6NVdiSUQtYnFJdUo2UzNKc3FTREdaN2tIQ3Q0VkxxZzJmU283STg5R2pUSFYyMzlweTlRTE1VZEhqSVo5a2Q4UjU2cnRGNzluZGJfVDBkQVVaYU44S2M3dG5Ka3loeFF2WFpTY3pVWThvMmd4MmtnQQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 10:53:36 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "christmas",
+      "createdAt": "2026-12-26T11:00:01.836Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Christmas Eve",
+          "canonicalTitle": "Christmas Eve",
+          "role": "Evening or day before Christmas Day",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#Eagles",
+        "#Texans",
+        "#NFL",
+        "#Philly",
+        "#Football",
+        "#ChristmasEve",
+        "#SportsNews",
+        "#QAB",
+        "#NFLNews",
+        "#EaglesNation",
+        "#TexansWin",
+        "#GameDay"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Christmas Eve",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "ChristmasEve",
+        "Eagles",
+        "Christmas",
+        "Texans",
+        "NFL",
+        "Philly",
+        "Football"
+      ],
+      "youtubeDescription": "10 Eagles things I think I think after Christmas Eve loss to Texans\nThe Philadelphia Eagles lost their Christmas Eve matchup against the Houston Texans.\nReported via Bleeding Green Nation.\nFollow @qabid1 for fast daily world news.\n#Eagles #Texans #NFL #Philly #Football #ChristmasEve #SportsNews #QAB #NFLNews #EaglesNation #TexansWin #GameDay",
+      "videoQueries": [
+        "Eagles Texans Christmas Eve loss",
+        "Eagles fans reacting to loss",
+        "Eagles locker room after loss",
+        "Philadelphia Eagles vs Houston Texans Christmas Eve game",
+        "Eagles Texans post game reaction",
+        "NFL Christmas Eve 2024 highlights"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Philadelphia Eagles lost their Christmas Eve game to the Houston Texans.",
+          "layout": "full",
+          "videoQuery": "Eagles Texans Christmas Eve loss",
+          "speakerName": "Host",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Eve",
+              "role": "Evening or day before Christmas Day",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Wide shot of stadium at night, Eagles fans looking disappointed, score graphic showing Texans victory.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Fans are analyzing what went wrong after the disappointing defeat.",
+          "layout": "full",
+          "videoQuery": "Eagles fans reacting to loss",
+          "speakerName": "Host",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Eve",
+              "role": "Evening or day before Christmas Day",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close up of confused and upset Eagles fan in stands holding scarf.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "The team faces a tough road ahead after this result.",
+          "layout": "full",
+          "videoQuery": "Eagles locker room after loss",
+          "speakerName": "Host",
+          "speakerRole": "News Anchor",
+          "subjects": [
+            {
+              "name": "Christmas Eve",
+              "role": "Evening or day before Christmas Day",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Slow motion shot of Eagles players walking off field with heads down.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_de8d1f942e",
+      "category": "sports",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Labour MPs fear trail hunting ban won’t happen as Boxing Day hunts return",
+      "hookHeadline": "LABOUR MPS WARN: NO BAN ON BOXING DAY HUNTS",
+      "viralTitle": "Labour MPs Fear Trail Hunting Ban Won't Happen As Boxing Day Hunts Return #shorts",
+      "summary": "Labour MPs express concern that the trail hunting ban will not materialize as Boxing Day hunts are set to return.",
+      "sourceName": "PinkNews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZWDhZYWNKa2U4dGVwMW5lRm1hR01RTDVDN1daY09LVFg4VWp2ZkNaYjBVMWFoZzlRTUJYTXNxVERINk40TUtqcG1SQUc4S0E4RHhZZ21Zc2dkYjdmNERRMVJuU0hJUkdlaXNIbWltejFpazdnT0RKTTZhN2d5UQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 10:53:11 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Boxing Day",
+      "createdAt": "2026-12-26T11:00:03.682Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Boxing Day",
+          "canonicalTitle": "Boxing Day",
+          "role": "British-origin holiday on 26 December",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#BoxingDay",
+        "#HuntingBan",
+        "#LabourParty",
+        "#UKPolitics",
+        "#TrailHunting",
+        "#PinkNews",
+        "#SportsDebate",
+        "#UKNews",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Boxing Day",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "BoxingDay",
+        "Labour",
+        "Boxing",
+        "fyp",
+        "HuntingBan",
+        "LabourParty",
+        "UKPolitics"
+      ],
+      "youtubeDescription": "Labour MPs fear trail hunting ban won’t happen as Boxing Day hunts return\nLabour MPs express concern that the trail hunting ban will not materialize as Boxing Day hunts are set to return.\nReported via PinkNews.\nFollow @qabid1 for fast daily world news.\n#BoxingDay #HuntingBan #LabourParty #UKPolitics #TrailHunting #PinkNews #SportsDebate #UKNews #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Labour MPs trail hunting ban concern",
+        "Boxing Day hunts return UK news",
+        "UK Parliament hunting legislation debate",
+        "Labour MPs debate trail hunting ban",
+        "Boxing Day hunts return UK",
+        "Trail hunting ban legislation status"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Labour MPs fear the trail hunting ban simply won't happen.",
+          "layout": "full",
+          "videoQuery": "Labour MPs trail hunting ban concern",
+          "speakerName": "Labour MPs",
+          "speakerRole": "Politicians",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "News graphic showing Labour Party logo with a red exclamation mark and headline text 'Ban Won't Happen'.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Their warning comes as Boxing Day hunts are set to return.",
+          "layout": "full",
+          "videoQuery": "Boxing Day hunts return UK news",
+          "speakerName": "Narrator",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Split screen: Left side shows a calendar page for December 26th, right side shows archival footage of a horse and rider in a field.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "This clash highlights the urgency over the pending legislation.",
+          "layout": "full",
+          "videoQuery": "UK Parliament hunting legislation debate",
+          "speakerName": "Narrator",
+          "speakerRole": "Anchor",
+          "subjects": [
+            {
+              "name": "Boxing Day",
+              "role": "British-origin holiday on 26 December",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eaton_Centre_Boxing_Day%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Fast-paced montage of parliamentary chambers and news tickers scrolling with 'Hunting Ban' headlines.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_1f443bb5e5",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Kanye West Shares First Look at Bianca Censori’s Seven Veils at Viral Wedding",
+      "hookHeadline": "KANYE SHARES FIRST LOOK AT BIANCA'S SEVEN VEILS",
+      "viralTitle": "Kanye West Drops Viral Wedding Look for Bianca Censori! #shorts",
+      "summary": "Kanye West has shared the first look at Bianca Censori's Seven Veils at a viral wedding.",
+      "sourceName": "That Grape Juice",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQVFHV0NFLVg3aEViSzhMZjhaV3dNTHk0SWdVcFhtcEpBQXJNa3ZRamdFMlNBWDhtaVpPQUxiR0djLU8teXpnRk9oSHczNWZLU3o5UWxuaGJjZTBRQnJyM3p6UmtFUkM1ZWpTMGNKNllWNXJ2NzkyalBSeENHSmxKVk1MSGV6U0xXVVAtMzV6cEwxS2xSdmxEcWY1dDdqVVN2U21mWnZSemRCMVBRaU1mMmJR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Fri, 25 Dec 2026 11:42:27 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-26T11:01:11.599Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bianca_Censori_Dec_20_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Bianca Censori",
+          "canonicalTitle": "Bianca Censori",
+          "role": "Australian architect, model, and artist (born ",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bianca_Censori_Dec_20_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Seven Veils",
+          "canonicalTitle": "Dance of the Seven Veils",
+          "role": "Dance of Inanna, Salome",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/PointArmandDanceOftheSevenVeils.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#KanyeWest",
+        "#BiancaCensori",
+        "#SevenVeils",
+        "#ViralWedding",
+        "#CelebrityNews",
+        "#ThatGrapeJuice",
+        "#PopCulture",
+        "#MusicNews",
+        "#EntertainmentNews",
+        "#Shorts",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Bianca Censori",
+        "Seven Veils",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "BiancaCensori",
+        "SevenVeils",
+        "KanyeWest",
+        "SharesFirst",
+        "ViralWedding",
+        "CelebrityNews",
+        "ThatGrapeJuice"
+      ],
+      "youtubeDescription": "Kanye West Shares First Look at Bianca Censori’s Seven Veils at Viral Wedding\nKanye West has shared the first look at Bianca Censori's Seven Veils at a viral wedding.\nReported via That Grape Juice.\nFollow @qabid1 for fast daily world news.\n#KanyeWest #BiancaCensori #SevenVeils #ViralWedding #CelebrityNews #ThatGrapeJuice #PopCulture #MusicNews #EntertainmentNews #Shorts #shorts #viral",
+      "videoQueries": [
+        "Kanye West Bianca Censori wedding look",
+        "Bianca Censori Seven Veils viral wedding",
+        "Kanye West Bianca Censori wedding",
+        "Bianca Censori Seven Veils look",
+        "Kanye West viral wedding photos",
+        "Bianca Censori interview speech news"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Kanye West has shared the first look at Bianca Censori wearing the Seven Veils.",
+          "layout": "full",
+          "videoQuery": "Kanye West Bianca Censori wedding look",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Bianca Censori",
+              "role": "Australian architect, model, and artist (born ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bianca_Censori_Dec_20_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Bold on-screen text showing Kanye West sharing the first look at Bianca Censori.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "The striking display dropped during their newly unveiled viral wedding appearance.",
+          "layout": "full",
+          "videoQuery": "Bianca Censori Seven Veils viral wedding",
+          "speakerName": "QAB News Anchor",
+          "speakerRole": "Broadcast Producer",
+          "subjects": [
+            {
+              "name": "Bianca Censori",
+              "role": "Australian architect, model, and artist (born ",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bianca_Censori_Dec_20_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Close-up graphic highlighting the Seven Veils wedding debut.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "gemini:gemini-3.5-flash-lite",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_4bb57717a5",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Ken Carson deaf note video with Playboi Carti",
+      "hookHeadline": "KEN CARSON DEAF NOTE VIDEO WITH PLAYBOI CARTI",
+      "viralTitle": "Ken Carson deaf note video with Playboi Carti #shorts",
+      "summary": "Ken Carson deaf note video with Playboi Carti",
+      "sourceName": "Respect My Region",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WT2g0OV85RWVZMTNSbERwejdqUTkwTG9EN2NGMzVMaDVsUzItbDYyYU9BcWltVDlILXpzODZiUXVwNDZUbXlRUnFsR0lidUtvU1QtZERkUW56SXZHbjFvQzRfQXdGZw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sat, 26 Dec 2026 10:50:45 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-26T11:01:51.675Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Ken Carson",
+          "canonicalTitle": "Ken Carson",
+          "role": "American rapper (born 2000)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Playboi Carti",
+          "canonicalTitle": "Playboi Carti",
+          "role": "American rapper (born 1990s)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#KenCarson",
+        "#PlayboiCarti",
+        "#Carson",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Ken Carson",
+        "Playboi Carti",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "KenCarson",
+        "PlayboiCarti",
+        "Carson",
+        "fyp"
+      ],
+      "youtubeDescription": "Ken Carson deaf note video with Playboi Carti\n\nReported via Respect My Region.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #KenCarson #PlayboiCarti #Carson #fyp",
+      "videoQueries": [
+        "Ken Carson interview speech news",
+        "Ken Carson deaf note video news clip",
+        "Playboi Carti news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Ken Carson deaf note video with Playboi Carti.",
+          "layout": "full",
+          "speakerName": "Ken Carson",
+          "speakerRole": "American rapper (born 2000)",
+          "subjects": [
+            {
+              "name": "Ken Carson",
+              "role": "American rapper (born 2000)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Ken Carson news footage",
+          "visualPrompt": "News broadcast footage for Ken Carson deaf note video with Playboi Carti",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_a349eb653b",
       "category": "world",
@@ -125,159 +606,6 @@
             }
           ],
           "visualPrompt": "B-roll of church interior or Talarico speaking at an event",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9c6b71747a",
-      "category": "sports",
-      "region": "us",
-      "newsStyle": "tabloid-brief",
-      "headline": "Seattle Seahawks' defense stonewalls Los Angeles Rams quarterback Matthew Stafford with fourth-down sack",
-      "hookHeadline": "SEAHAWKS DEFENSE LOCKS DOWN STAFFORD",
-      "viralTitle": "Seahawks Crush Stafford With 4th Down Sack #shorts",
-      "summary": "The Seattle Seahawks defense stonewalled Los Angeles Rams quarterback Matthew Stafford, culminating in a fourth-down sack.",
-      "sourceName": "NFL.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeDdVWEJiU0hvNXlZcTBWQW4zSE5kX2paS1U2R1Jnb1owalB3WG51Sy1nQS1MUUJvYV9ka3lMODB3NnF1el9ueGYwQk80blV2MnRScFk2THFqWkh5WFFWaEx3RXdkMy16SE4zenluTzhyVzIxYTlOOXdpZXI2aERnYWlMUmhWQk1vaUU3WW9GOWhRZXJHZk9ULQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 03:48:38 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Stafford",
-      "createdAt": "2026-12-26T04:16:57.074Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Seattle_Seahawks_logo.svg/250px-Seattle_Seahawks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Seattle Seahawks",
-          "canonicalTitle": "Seattle Seahawks",
-          "role": "NFL team in Seattle, Washington",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Seattle_Seahawks_logo.svg/250px-Seattle_Seahawks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Matthew Stafford",
-          "canonicalTitle": "Matthew Stafford",
-          "role": "American football player (born 1988)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/2026_Los_Angeles_Rams_Training_Camp_Hosted_at_Loyola_Marymount_University_-_Matt_Stafford_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#NFL",
-        "#Seahawks",
-        "#Rams",
-        "#MatthewStafford",
-        "#Football",
-        "#Sack",
-        "#Defense",
-        "#SportsNews",
-        "#NFLHighlights",
-        "#Seattle",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Seattle Seahawks",
-        "Matthew Stafford",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "SeattleSeahawks",
-        "MatthewStafford",
-        "AngelesRams",
-        "fyp",
-        "NFL",
-        "Seahawks"
-      ],
-      "youtubeDescription": "Seattle Seahawks' defense stonewalls Los Angeles Rams quarterback Matthew Stafford with fourth-down sack\nThe Seattle Seahawks defense stonewalled Los Angeles Rams quarterback Matthew Stafford, culminating in a fourth-down sack.\nReported via NFL.com.\nFollow @qabid1 for fast daily world news.\n#NFL #Seahawks #Rams #MatthewStafford #Football #Sack #Defense #SportsNews #NFLHighlights #Seattle #shorts #viral",
-      "videoQueries": [
-        "Matthew Stafford Seattle Seahawks defense sack",
-        "Matthew Stafford under pressure Seahawks defense",
-        "Matthew Stafford fourth down sack Seahawks",
-        "Matthew Stafford Seattle Seahawks fourth down sack",
-        "Rams Seahawks game highlight Stafford sack",
-        "Seattle Seahawks defense vs Matthew Stafford"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Seattle Seahawks defense completely stonewalled Rams quarterback Matthew Stafford.",
-          "layout": "full",
-          "videoQuery": "Matthew Stafford Seattle Seahawks defense sack",
-          "speakerName": "Matthew Stafford",
-          "speakerRole": "Los Angeles Rams Quarterback",
-          "subjects": [
-            {
-              "name": "Seattle Seahawks",
-              "role": "NFL team in Seattle, Washington",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Seattle_Seahawks_logo.svg/250px-Seattle_Seahawks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            },
-            {
-              "name": "Matthew Stafford",
-              "role": "American football player (born 1988)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/2026_Los_Angeles_Rams_Training_Camp_Hosted_at_Loyola_Marymount_University_-_Matt_Stafford_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Action shot of Matthew Stafford being tackled by Seattle Seahawks defenders on the field, high contrast, dramatic lighting.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Stafford faced relentless pressure from the Seahawks' defensive line throughout the contest.",
-          "layout": "full",
-          "videoQuery": "Matthew Stafford under pressure Seahawks defense",
-          "speakerName": "Matthew Stafford",
-          "speakerRole": "Los Angeles Rams Quarterback",
-          "subjects": [
-            {
-              "name": "Matthew Stafford",
-              "role": "American football player (born 1988)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/2026_Los_Angeles_Rams_Training_Camp_Hosted_at_Loyola_Marymount_University_-_Matt_Stafford_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Seattle Seahawks",
-              "role": "NFL team in Seattle, Washington",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Seattle_Seahawks_logo.svg/250px-Seattle_Seahawks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split screen showing Stafford scrambling in the pocket while Seahawks linemen rush him, intense close-up.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The pressure peaked when Stafford was sacked on a crucial fourth-down attempt.",
-          "layout": "full",
-          "videoQuery": "Matthew Stafford fourth down sack Seahawks",
-          "speakerName": "Matthew Stafford",
-          "speakerRole": "Los Angeles Rams Quarterback",
-          "subjects": [
-            {
-              "name": "Matthew Stafford",
-              "role": "American football player (born 1988)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/2026_Los_Angeles_Rams_Training_Camp_Hosted_at_Loyola_Marymount_University_-_Matt_Stafford_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            },
-            {
-              "name": "Seattle Seahawks",
-              "role": "NFL team in Seattle, Washington",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Seattle_Seahawks_logo.svg/250px-Seattle_Seahawks_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Slow-motion replay of the specific fourth-down sack, focusing on Stafford hitting the turf, bold '4TH DOWN' graphic overlay.",
           "transition": "none",
           "sfx": "none"
         }
@@ -1300,92 +1628,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_409e9b6333",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Wait Donnell speaks fluent Korean?",
-      "hookHeadline": "WAIT DONNELL SPEAKS FLUENT KOREAN?",
-      "viralTitle": "Wait Donnell speaks fluent Korean? #shorts",
-      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
-      "sourceName": "Complex",
-      "sourceUrl": "https://www.youtube.com/watch?v=z72jattta8Y",
-      "videoRefUrl": "https://www.youtube.com/watch?v=z72jattta8Y",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-24T21:00:33+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T18:32:25.029Z",
-      "heroImageUrl": "https://i3.ytimg.com/vi/z72jattta8Y/hqdefault.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#WaitDonnell",
-        "#Korean",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "WaitDonnell",
-        "Korean",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Wait Donnell speaks fluent Korean?\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #WaitDonnell #Korean #fyp #news",
-      "videoQueries": [
-        "Wait Donnell speaks fluent Korean news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Wait Donnell speaks fluent Korean?.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "wait donnell speaks fluent news footage",
-          "visualPrompt": "News broadcast footage for Wait Donnell speaks fluent Korean?",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "Complex",
-          "subjects": [],
-          "videoQuery": "wait donnell speaks fluent news",
-          "visualPrompt": "Direct news footage showing key figures in Wait Donnell speaks fluent Korean?",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_21c28c0ed2",
       "category": "world",
       "region": "global",
@@ -1694,95 +1936,21 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_5c9e76871f",
-      "category": "genz",
-      "region": "us",
-      "newsStyle": "genz-culture",
-      "headline": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
-      "hookHeadline": "YNW MELLY LAWYER BLASTS STATE FOR TREATING RAPPER LIKE A",
-      "viralTitle": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing' #shorts",
-      "summary": "Melly's attorney goes off in the courtroom. Continue reading&hellip;",
-      "sourceName": "XXL Mag",
-      "sourceUrl": "https://www.xxlmag.com/ynw-melly-attorney-blasts-prosecutors-double-murder-retrial/",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Thu, 24 Dec 2026 21:34:40 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T04:04:48.663Z",
-      "heroImageUrl": "https://townsquare.media/site/812/files/2026/12/attachment-ynw-mell-attorney-blasts-prosecutors.jpg?format=natural",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#MellyLawyer",
-        "#BlastsState",
-        "#TreatingRapper",
-        "#Like"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "MellyLawyer",
-        "BlastsState",
-        "TreatingRapper",
-        "Like"
-      ],
-      "youtubeDescription": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'\n\nReported via XXL Mag.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #MellyLawyer #BlastsState #TreatingRapper #Like",
-      "videoQueries": [
-        "YNW Melly Lawyer Blasts State news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "XXL Mag",
-          "subjects": [],
-          "videoQuery": "melly lawyer blasts state news footage",
-          "visualPrompt": "News broadcast footage for YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Melly's attorney goes off in the courtroom. Continue reading&hellip;",
-          "layout": "split",
-          "speakerName": "",
-          "speakerRole": "XXL Mag",
-          "subjects": [],
-          "videoQuery": "melly lawyer blasts state news",
-          "visualPrompt": "Direct news footage showing key figures in YNW Melly Lawyer Blasts State for Treating Rapper Like a 'Thing'",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_9c6b71747a",
+      "headline": "Seattle Seahawks' defense stonewalls Los Angeles Rams quarterback Matthew Stafford with fourth-down sack",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/3Bc_-WEOhOE",
+      "usedSourceVideoIds": [
+        "dm:xc804ke"
+      ],
+      "finishedAt": "2026-12-26T10:59:56.842Z"
+    },
     {
       "id": "wn_716f07812e",
       "headline": "The Detroit Lions are officially playoff-bound. With the Green Bay Packers’ loss to the Chicago Bears, the Lions clinched a 2026 NFL playoffs spot. See link below ⬇️ 📸 Geoff Stellfox, Getty Images",
