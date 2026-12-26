@@ -60,6 +60,7 @@ import {
   scoreLongFormTrendWorthiness as apiScoreLongFormTrendWorthiness,
 } from "../../docs/api/_trending-topics.js";
 import { countTodayLongFormPublishes } from "../scripts/trending-longform.mjs";
+import { buildFallbackThumbnailBrief, deriveTopicHeadlineLines } from "../scripts/lib/thumb-designer.mjs";
 import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
@@ -1970,7 +1971,9 @@ test("director visual styles, Shotcraft recipes, trending 3-5m factory, and 5-pi
   assert.match(docCompSrc, /const AnimatedExplainerStage/);
   assert.match(docCompSrc, /const ShotcraftMotionOverlay/);
   const docThumbSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentaryThumb.tsx"), "utf8");
-  assert.match(docThumbSrc, /visualStyle/);
+  assert.match(docThumbSrc, /selfDesignedSrc/);
+  assert.match(docThumbSrc, /designSpec/);
+  assert.equal(/DEEP DIVE|MOTION STORY/.test(docThumbSrc), false, "Corner template badges must be removed");
   const smartEditorSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "smart-editor.mjs"), "utf8");
   assert.match(smartEditorSrc, /export async function polishNarrationAudio/);
 
@@ -2006,4 +2009,54 @@ test("director visual styles, Shotcraft recipes, trending 3-5m factory, and 5-pi
   assert.match(appJsSrc, /pageName === "news"/);
   assert.match(appJsSrc, /pageName === "wisdom"/);
   assert.match(appJsSrc, /renderTrendingLongFormList/);
+});
+
+test("autonomous zero-template AI thumbnail designer communicates exact topic & removes template UI", () => {
+  const kobeBrief = buildFallbackThumbnailBrief({
+    title: "WHAT HAPPENED TO KOBE BRYANT?",
+    topic: "Kobe Bryant",
+    subjectType: "person",
+  });
+  const nvidiaBrief = buildFallbackThumbnailBrief({
+    title: "Why Nvidia's $3T Chip Empire Faces a Shift",
+    topic: "Nvidia",
+    subjectType: "topic",
+  });
+
+  // Never generic filler like "STORY" or "UNTOLD"
+  const kobeText = kobeBrief.headlineLines.map((l) => l.text).join(" ");
+  const nvidiaText = nvidiaBrief.headlineLines.map((l) => l.text).join(" ");
+  assert.equal(/\b(STORY|UNTOLD)\b/i.test(kobeText), false);
+  assert.equal(/\b(STORY|UNTOLD)\b/i.test(nvidiaText), false);
+  assert.match(kobeText, /KOBE/i);
+  assert.match(nvidiaText, /NVIDIA|\$3T|CHIP/i);
+
+  // Prompts communicate the exact topic & forbid templates/badges
+  assert.match(kobeBrief.directDesignPrompt, /KOBE BRYANT/i);
+  assert.match(kobeBrief.directDesignPrompt, /NO generic YouTube template/i);
+  assert.match(nvidiaBrief.artworkPrompt, /Nvidia/i);
+  assert.match(nvidiaBrief.artworkPrompt, /NO text/i);
+  assert.equal(kobeBrief.designSpec.includeSubjectCutout, true);
+  assert.equal(nvidiaBrief.designSpec.includeSubjectCutout, false);
+
+  // Headline helper keeps question intent
+  const qLines = deriveTopicHeadlineLines("Why Did FTX Collapse Overnight?", "FTX");
+  assert.ok(qLines.length >= 2);
+  assert.match(qLines.map((l) => l.text).join(" "), /FTX/i);
+  assert.ok(qLines[qLines.length - 1].text.endsWith("?"));
+
+  // Distinct topics get distinct bespoke concept summaries & palette/colors
+  assert.notEqual(kobeBrief.conceptSummary, nvidiaBrief.conceptSummary);
+  assert.notEqual(kobeBrief.designSpec.highlightTextColor, nvidiaBrief.designSpec.highlightTextColor);
+
+  // UI removes rigid template pickers & exposes Auto Self-Designed + concept summary
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.equal(/id="docThumbMoodSelect"/.test(indexHtml), false, "Template dropdown must be removed");
+  assert.equal(/id="scriptThumbMoodSelect"/.test(indexHtml), false, "Script template dropdown must be removed");
+  assert.match(indexHtml, /id="docThumbConceptSummary"/);
+  assert.match(indexHtml, /Auto Self-Designed/);
+
+  const docScriptSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docScriptSrc, /designAutonomousThumbnailBrief/);
+  assert.match(docScriptSrc, /renderSelfDesignedThumbnailWithGemini/);
 });

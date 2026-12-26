@@ -772,15 +772,6 @@
                   <option value="tech-empire">Tech &amp; Empire</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1.1; min-width: 175px;">
-                <label for="docThumbMoodSelect">Thumbnail Style</label>
-                <select id="docThumbMoodSelect" class="field-input">
-                  <option value="empire-noir" selected>Cinema Minimal</option>
-                  <option value="spotlight-stage">Film Poster</option>
-                  <option value="scandal-files">Editorial Contrast</option>
-                  <option value="mugshot-drama">Portrait Feature</option>
-                </select>
-              </div>
             </div>
 
             <div class="field-wrap" style="margin-top: 12px;">
@@ -880,15 +871,6 @@
                   <option value="tech-empire">Tech &amp; Empire</option>
                 </select>
               </div>
-              <div class="field-wrap" style="flex: 1; min-width: 170px;">
-                <label for="scriptThumbMoodSelect">Thumbnail Style</label>
-                <select id="scriptThumbMoodSelect" class="field-input">
-                  <option value="empire-noir" selected>Cinema Minimal</option>
-                  <option value="spotlight-stage">Film Poster</option>
-                  <option value="scandal-files">Editorial Contrast</option>
-                  <option value="mugshot-drama">Portrait Feature</option>
-                </select>
-              </div>
             </div>
 
             <div class="field-wrap" style="margin-top: 12px;">
@@ -930,7 +912,7 @@
                     <h3>16:9 Thumbnail</h3>
                     <div class="doc-thumb-mode-tabs">
                       <button id="docThumbModeGen" type="button" class="doc-thumb-mode-btn active">
-                        Generated
+                        Auto Self-Designed
                       </button>
                       <button id="docThumbModeCustom" type="button" class="doc-thumb-mode-btn">
                         Upload Custom
@@ -938,27 +920,24 @@
                     </div>
                   </div>
 
-                  <!-- Generated High-CTR Preview -->
+                  <!-- Autonomous Self-Designed Thumbnail Preview (zero template) -->
                   <div id="docThumbGenPanel">
                     <div id="docThumbPreview" class="doc-thumb-stage">
                       <div class="doc-thumb-overhead"></div>
-                      <div id="docThumbStageWord" class="doc-thumb-behind-word">STORY</div>
+                      <div id="docThumbStageWord" class="doc-thumb-behind-word"></div>
                       <img id="docThumbStageImg" class="doc-thumb-subject-img hidden" alt="" />
                       <div id="docThumbStageSilhouette" class="doc-thumb-silhouette"></div>
                     </div>
-                    <div class="doc-form-row" style="margin-top: 10px;">
-                      <div class="field-wrap" style="flex: 1;">
-                        <label for="docThumbWordInput">Backdrop Word (2-3 Words)</label>
-                        <input id="docThumbWordInput" type="text" class="field-input" maxlength="20" placeholder="e.g. THE REAL STORY" />
-                      </div>
-                      <div class="field-wrap" style="flex: 1;">
-                        <label for="docThumbPlaqueInput">Subject Nameplate</label>
-                        <input id="docThumbPlaqueInput" type="text" class="field-input" maxlength="28" />
-                      </div>
+                    <p id="docThumbConceptSummary" class="doc-thumb-concept-summary">
+                      AI Art Director will design a unique thumbnail directly from your video&apos;s exact topic and story angle. No fixed template is used.
+                    </p>
+                    <div class="field-wrap" style="margin-top: 8px;">
+                      <label for="docThumbWordInput">Topic / Hook on Thumbnail (Auto-Generated)</label>
+                      <input id="docThumbWordInput" type="text" class="field-input" maxlength="48" placeholder="Auto-derived from your video title &amp; idea" />
                     </div>
                     <div class="field-wrap" style="margin-top: 8px;">
-                      <label for="docThumbPromptInput">Visual Direction</label>
-                      <textarea id="docThumbPromptInput" class="field-input" rows="2"></textarea>
+                      <label for="docThumbPromptInput">Custom Visual Idea (Optional — leave blank to let AI design itself)</label>
+                      <textarea id="docThumbPromptInput" class="field-input" rows="2" placeholder="Leave blank for 100% autonomous AI art direction tailored to this topic"></textarea>
                     </div>
                   </div>
 
@@ -1618,6 +1597,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=36"></script>
+    <script src="app.js?v=37"></script>
   </body>
 </html>

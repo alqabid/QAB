@@ -227,7 +227,7 @@ export async function runTrendingLongFormAutopilot({
     durationMinutes,
     tone: candidate.tone || "prestige",
     visualStyle: chosenStyle,
-    thumbMood: chosenStyle === "noir-chronicle" ? "scandal-files" : chosenStyle === "tech-blueprint" ? "spotlight-stage" : "empire-noir",
+    thumbMood: "auto",
     subjectType: "auto",
     dryRun,
     skipUpload,

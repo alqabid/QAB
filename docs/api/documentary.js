@@ -543,10 +543,11 @@ function buildFallbackBlueprint(research, { topic = "", subjectType = "topic", d
       : research.summary?.slice(0, 220) || `An investigative documentary exploring ${draftedTitle}.`,
     accentColor,
     thumbnail: {
-      displayWord: displayWord || "story",
-      topicLabel: "A DOCUMENTARY",
-      mood: thumbMood || "empire-noir",
-      scenePrompt: `Widescreen 35mm documentary photograph capturing the world of ${titleSubject}, natural light, clean negative space on left for bold minimal white title, zero text`,
+      displayWord: String(titleSubject || displayWord || "").slice(0, 48),
+      conceptSummary: `Bespoke visual metaphor illustrating "${titleSubject}" with topic-communicating headline text.`,
+      topicLabel: "",
+      mood: thumbMood || "auto",
+      scenePrompt: `Original 16:9 visual concept dramatizing "${titleSubject}" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges`,
     },
     chapters: deduplicateDocChaptersApi(chapters),
   };
@@ -585,11 +586,11 @@ export async function POST(request) {
     const tone = ["investigative", "prestige", "rise-and-fall", "tech-empire"].includes(body.tone)
       ? body.tone
       : "investigative";
-    const thumbMood = ["mugshot-drama", "spotlight-stage", "empire-noir", "scandal-files"].includes(
+    const thumbMood = ["auto", "mugshot-drama", "spotlight-stage", "empire-noir", "scandal-files"].includes(
       body.thumbMood
     )
       ? body.thumbMood
-      : "empire-noir";
+      : "auto";
 
     if (actionMode === "script-to-video") {
       const scriptText = String(body.scriptText || "").trim();
@@ -676,8 +677,9 @@ Return JSON:
   "logline": "2-sentence YouTube video description",
   "accentColor": "#EF4444",
   "thumbnail": {
-    "displayWord": "1-2 lowercase words",
-    "scenePrompt": "16:9 35mm visual scene prompt, no text"
+    "displayWord": "2-5 punchy words communicating the exact video idea (NEVER generic filler like 'STORY')",
+    "conceptSummary": "1 sentence describing a completely unique visual concept for this video (no templates)",
+    "scenePrompt": "Original bespoke 16:9 visual metaphor depicting the topic and tension of the video"
   },
   "beatsMeta": [
     {
@@ -760,16 +762,19 @@ Return JSON:
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         thumbnail: {
-          displayWord: String(thumb.displayWord || (coreEntity.split(" ")[0] || "STORY"))
+          displayWord: String(thumb.displayWord || topic)
             .toUpperCase()
-            .slice(0, 14),
-          topicLabel: `${videoFormat.replace(/-/g, " ").toUpperCase()}`,
+            .slice(0, 48),
+          conceptSummary: String(
+            thumb.conceptSummary || `Bespoke visual concept illustrating "${topic}" with topic-driven typography.`
+          ).slice(0, 220),
+          topicLabel: "",
           documentaryTitle: topic.slice(0, 68),
-          plaqueTitle: String(coreEntity || topic).slice(0, 28),
-          plaqueSub: `${runtime.estimatedMinutes} MIN`,
-          mood: thumbMood,
+          plaqueTitle: "",
+          plaqueSub: "",
+          mood: thumbMood || "auto",
           portraitPrompt: "",
-          scenePrompt: String(thumb.scenePrompt || `16:9 35mm cinema still for ${topic}, clean composition, zero text`).slice(0, 500),
+          scenePrompt: String(thumb.scenePrompt || "").slice(0, 500),
         },
         research: {
           qid: research.qid || "",
@@ -871,7 +876,6 @@ MULTI-ENGINE WEB & ENCYCLOPEDIA DOSSIER EXTRACT:
 ${(research.extract || "").slice(0, 9500)}
 
 TONE: ${tone}
-THUMBNAIL STYLE: ${thumbMood}
 TARGET RUNTIME: ${durationMinutes} minutes (${chapterCount} chapters, ~${secsPerChapter}s per chapter)
 ${customNotes ? `CREATOR DIRECTION NOTES: ${customNotes}` : ""}
 
@@ -881,9 +885,10 @@ Return JSON with this exact schema:
   "logline": "2-sentence gripping description",
   "accentColor": "#EF4444",
   "thumbnail": {
-    "displayWord": "1-2 short lowercase words (e.g. bitcoin, startups)",
-    "topicLabel": "A DOCUMENTARY",
-    "scenePrompt": "Widescreen 35mm documentary photograph matching subject & ${thumbMood}, clean open negative space on left for white minimal typography, NO text"
+    "displayWord": "2-5 punchy words communicating the exact topic/question on the thumbnail (NEVER generic words like 'STORY' or 'UNTOLD')",
+    "conceptSummary": "1 sentence describing a unique, non-templated visual metaphor designed specifically for this video",
+    "topicLabel": "",
+    "scenePrompt": "Original bespoke 16:9 visual concept dramatizing this exact video idea, dramatic lighting, zero template borders or badges"
   },
   "chapters": [
     {
@@ -988,18 +993,19 @@ Return JSON with this exact schema:
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       thumbnail: {
-        displayWord: String(thumb.displayWord || research.canonicalTitle.split(" ")[0] || "STORY")
+        displayWord: String(thumb.displayWord || lockedTitle || blueprint.youtubeTitle || research.canonicalTitle || topic)
           .toUpperCase()
-          .slice(0, 14),
-        topicLabel: String(thumb.topicLabel || `${research.canonicalTitle} · Documentary`).slice(0, 36),
+          .slice(0, 48),
+        conceptSummary: String(
+          thumb.conceptSummary || `Bespoke visual concept illustrating "${lockedTitle || blueprint.youtubeTitle || research.canonicalTitle}".`
+        ).slice(0, 220),
+        topicLabel: "",
         documentaryTitle: String(
           lockedTitle || blueprint.youtubeTitle || thumb.documentaryTitle || fallbackBp.youtubeTitle
         ).slice(0, 68),
-        plaqueTitle: String(thumb.plaqueTitle || research.canonicalTitle).slice(0, 28),
-        plaqueSub: String(
-          thumb.plaqueSub || research.bioFacts?.born || research.bioFacts?.founded || "DOCUMENTARY"
-        ).slice(0, 22),
-        mood: thumbMood,
+        plaqueTitle: "",
+        plaqueSub: "",
+        mood: thumbMood || "auto",
         portraitPrompt: String(thumb.portraitPrompt || "").slice(0, 500),
         scenePrompt: String(thumb.scenePrompt || "").slice(0, 500),
       },

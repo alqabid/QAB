@@ -45,6 +45,10 @@ import {
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
 import { detectSmartEditorialStartSec, polishNarrationAudio } from "./lib/smart-editor.mjs";
 import { assignShotcraftRecipesToBeats, getDirectorStylePreset, pickBestDirectorStyle } from "./lib/director-styles.mjs";
+import {
+  designAutonomousThumbnailBrief,
+  renderSelfDesignedThumbnailWithGemini,
+} from "./lib/thumb-designer.mjs";
 import { buildDocumentaryScorePrompt, generateAceStepScore } from "./lib/open-audio.mjs";
 import { deduplicateDocumentaryChapters, sanitizeDocumentaryNarration } from "./lib/speech-normalizer.mjs";
 import { synthesizeSpeechToMp3 } from "./lib/tts.mjs";
@@ -102,8 +106,8 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     visualStyle:
       String(cfg.visual_style || cfg.visualStyle || env.DOC_VISUAL_STYLE || "auto").trim() || "auto",
     thumbMood:
-      String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "mugshot-drama").trim() ||
-      "mugshot-drama",
+      String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "auto").trim() ||
+      "auto",
   };
   for (const arg of argv) {
     if (arg === "--demo") out.demo = true;
@@ -309,7 +313,7 @@ async function buildCartoonThumbnailAssets({
   cutoutModel = "",
 }) {
   const thumbCfg = doc.thumbnail || {};
-  const mood = thumbCfg.mood || doc.thumbMood || "empire-noir";
+  const mood = thumbCfg.mood || doc.thumbMood || "auto";
   const pkg = craftSmartDocumentaryPackaging({
     topic: doc.topic,
     canonicalTitle: doc.canonicalTitle,
@@ -318,11 +322,43 @@ async function buildCartoonThumbnailAssets({
     tone: doc.tone,
   });
   const subjectName = pkg.coreSubject || doc.canonicalTitle || doc.topic;
+  const customDirection = String(thumbCfg.scenePrompt || thumbCfg.portraitPrompt || "").trim();
+
+  // Let the AI Art Director invent a unique, topic-communicating thumbnail brief (zero templates)
+  const brief = await designAutonomousThumbnailBrief({
+    title: doc.youtubeTitle || pkg.youtubeTitle || doc.topic,
+    topic: subjectName,
+    logline: doc.logline || research?.summary || "",
+    subjectType: doc.subjectType || "topic",
+    chapters: doc.chapters || [],
+    research,
+    customDirection,
+  });
+
+  // Override headline lines only when the user explicitly edited a non-generic hook phrase
+  const userHook = String(thumbCfg.displayWord || "").trim();
+  if (
+    userHook &&
+    userHook.split(/\s+/).length >= 2 &&
+    !/^(?:story|untold|documentary|the real story|unknown)$/i.test(userHook)
+  ) {
+    const uWords = userHook.toUpperCase().split(/\s+/).slice(0, 7);
+    const mid = Math.ceil(uWords.length / 2);
+    brief.designSpec.headlineLines =
+      uWords.length > 2
+        ? [
+            { text: uWords.slice(0, mid).join(" "), highlight: false },
+            { text: uWords.slice(mid).join(" "), highlight: true },
+          ]
+        : [{ text: uWords.join(" "), highlight: true }];
+  }
+
   let bgRel = "";
   let cutoutRel = "";
   let fallbackRel = "";
+  let selfDesignedRel = "";
 
-  // 1. Download verified landscape photo if available (never stretch narrow portrait thumbnails)
+  // 1. Download verified subject photo when available (used as visual reference or cutout)
   const leadPhotoPath = path.join(workDir, "lead-photo.jpg");
   let hasLeadPhoto = false;
   if (!demoMode && research.leadImageUrl) {
@@ -336,57 +372,74 @@ async function buildCartoonThumbnailAssets({
   }
 
   if (!demoMode) {
-    // 2. Full-bleed 16:9 35mm cinema still backdrop framed with open space for minimal Inter hook word
-    const bgRaw = path.join(workDir, "thumb-bg.png");
-    const scenePrompt =
-      thumbCfg.scenePrompt ||
-      `Widescreen 35mm documentary photograph capturing the world of ${subjectName}, atmospheric twilight natural lighting, clear clean negative space on the left third for bold minimal white title typography, cinematic depth of field, zero text, no words`;
-    const bgRes = await generateFreeAiImage({
-      prompt: scenePrompt,
-      outPath: bgRaw,
-      width: 1280,
-      height: 720,
-      seed: 101,
+    // 2. Primary path: ask Gemini Image to design & render the COMPLETE 1280x720 thumbnail itself
+    const selfOut = path.join(workDir, "thumb-self-designed.jpg");
+    const selfRes = await renderSelfDesignedThumbnailWithGemini({
+      directDesignPrompt: brief.directDesignPrompt,
+      referencePhotoPath: hasLeadPhoto && doc.subjectType === "person" ? leadPhotoPath : "",
+      outPath: selfOut,
     });
-    if (bgRes?.path && fs.existsSync(bgRes.path)) {
-      const bgName = "thumb-bg.png";
-      fs.copyFileSync(bgRes.path, path.join(publicStageDir, bgName));
-      bgRel = `doc-assets/${doc.projectId}/${bgName}`;
-    }
-
-    // 3. Only extract a portrait cutout when using mugshot-drama portrait mode
-    if (mood === "mugshot-drama" && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
-      const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
-      const paintedPath = await stylizePortraitWithGemini(
-        leadPhotoPath,
-        thumbCfg.portraitPrompt || `dramatic 35mm editorial portrait photograph of ${subjectName}, chiaroscuro studio light, zero text`,
-        rawPortrait
-      );
-      const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
-      const cutPng = path.join(workDir, "thumb-cutout.png");
-      const cutRes = await removeBackgroundToPng(cutSource, cutPng, {
-        model: cutoutModel || process.env.CUTOUT_MODEL || "",
+    if (selfRes?.ok && selfRes.path && fs.existsSync(selfRes.path)) {
+      const stagedSelf = "thumb-self-designed.jpg";
+      fs.copyFileSync(selfRes.path, path.join(publicStageDir, stagedSelf));
+      selfDesignedRel = `doc-assets/${doc.projectId}/${stagedSelf}`;
+      console.log(`[DOC:THUMB] AI self-designed 1280x720 thumbnail (${selfRes.provider}).`);
+    } else {
+      // 3. Fallback path: generate bespoke story-driven artwork (FLUX) + freeform AI-directed typography
+      const bgRaw = path.join(workDir, "thumb-bg.png");
+      const seed = Math.abs(
+        String(doc.youtubeTitle || doc.topic || "qab")
+          .split("")
+          .reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 17)
+      ) % 99999;
+      const bgRes = await generateFreeAiImage({
+        prompt: brief.artworkPrompt,
+        outPath: bgRaw,
+        width: 1280,
+        height: 720,
+        seed,
       });
-      if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
-        fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, "thumb-cutout.png"));
-        cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
+      if (bgRes?.path && fs.existsSync(bgRes.path)) {
+        const bgName = "thumb-bg.png";
+        fs.copyFileSync(bgRes.path, path.join(publicStageDir, bgName));
+        bgRel = `doc-assets/${doc.projectId}/${bgName}`;
+      }
+
+      if (brief.designSpec.includeSubjectCutout && hasLeadPhoto && fs.existsSync(leadPhotoPath)) {
+        const rawPortrait = path.join(workDir, "thumb-portrait-raw.png");
+        const paintedPath = await stylizePortraitWithGemini(
+          leadPhotoPath,
+          `dramatic editorial portrait photograph of ${subjectName}, cohesive cinematic lighting, zero text`,
+          rawPortrait
+        );
+        const cutSource = paintedPath && fs.existsSync(paintedPath) ? paintedPath : leadPhotoPath;
+        const cutPng = path.join(workDir, "thumb-cutout.png");
+        const cutRes = await removeBackgroundToPng(cutSource, cutPng, {
+          model: cutoutModel || process.env.CUTOUT_MODEL || "",
+        });
+        if (cutRes?.ok && cutRes.pngPath && fs.existsSync(cutRes.pngPath)) {
+          fs.copyFileSync(cutRes.pngPath, path.join(publicStageDir, "thumb-cutout.png"));
+          cutoutRel = `doc-assets/${doc.projectId}/thumb-cutout.png`;
+        }
       }
     }
   }
 
   return {
-    displayWord: String(thumbCfg.displayWord || pkg.displayWord || "story").slice(0, 18),
-    topicLabel: String(thumbCfg.topicLabel || "A DOCUMENTARY").slice(0, 34),
-    documentaryTitle: String(doc.youtubeTitle || pkg.youtubeTitle).slice(0, 72),
-    plaqueTitle: String(thumbCfg.plaqueTitle || subjectName),
-    plaqueSub: String(thumbCfg.plaqueSub || research.bioFacts?.born || ""),
-    mood,
+    displayWord: brief.headlineLines.map((l) => l.text).join(" ").slice(0, 48),
+    topicLabel: "",
+    documentaryTitle: String(doc.youtubeTitle || pkg.youtubeTitle).slice(0, 84),
+    plaqueTitle: "",
+    plaqueSub: "",
+    mood: mood === "auto" || !selfDesignedRel ? "auto" : mood,
     visualStyle: doc.visualStyle || "cinematic-hybrid",
-    accentColor: doc.accentColor || "#EF4444",
+    accentColor: brief.designSpec.accentColor || doc.accentColor || "#FACC15",
     bgImageSrc: bgRel || undefined,
     subjectCutoutSrc: cutoutRel || undefined,
     subjectPhotoFallbackSrc: fallbackRel || undefined,
-    showPlaque: mood === "mugshot-drama",
+    selfDesignedSrc: selfDesignedRel || undefined,
+    designSpec: brief.designSpec,
+    showPlaque: false,
     mode: "generated",
   };
 }
@@ -1202,7 +1255,7 @@ export async function produceDocumentary(opts = {}) {
         subjectType: research.subjectType || "topic",
         tone: queuedDoc?.tone || opts.tone || "investigative",
         visualStyle: resolvedVisualStyle,
-        thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "mugshot-drama",
+        thumbMood: queuedDoc?.thumbMood || blueprint.thumbnail?.mood || opts.thumbMood || "auto",
         accentColor: blueprint.accentColor || stylePreset.accentHex || "#EF4444",
         youtubeTitle:
           isScriptToVideo && queuedDoc?.youtubeTitle

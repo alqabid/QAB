@@ -473,7 +473,26 @@ export type ShotcraftRecipe =
   | "timeline-chronicle"
   | "split-evidence-desk"
   | "spotlight-quote-card";
-export type DocumentaryThumbMood = "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
+export type DocumentaryThumbMood = "auto" | "mugshot-drama" | "spotlight-stage" | "empire-noir" | "scandal-files";
+
+export type DocumentaryThumbHeadlineLine = {
+  text: string;
+  highlight?: boolean;
+};
+
+export type DocumentaryThumbDesignSpec = {
+  placement: "top-left" | "bottom-left" | "center-bottom" | "top-center" | "right-stack" | "split-top-bottom";
+  typography: "editorial-serif" | "bold-condensed" | "clean-geometric" | "brutalist-impact";
+  headlineLines: DocumentaryThumbHeadlineLine[];
+  subHook?: string;
+  primaryTextColor: string;
+  highlightTextColor: string;
+  accentColor: string;
+  scrimStyle: "left-fade" | "right-fade" | "bottom-fade" | "top-fade" | "radial-vignette";
+  includeSubjectCutout?: boolean;
+  cutoutSide?: "left" | "right" | "center";
+  conceptSummary?: string;
+};
 export type DocumentaryBeatLayout =
   | "narrative-flow"
   | "cinema-broll"
@@ -610,6 +629,8 @@ export type DocumentaryThumbProps = {
   showPlaque?: boolean;
   mode?: "generated" | "custom";
   customThumbSrc?: string;
+  selfDesignedSrc?: string;
+  designSpec?: DocumentaryThumbDesignSpec;
 };
 
 export type WisdomSegment = {

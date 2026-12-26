@@ -5200,16 +5200,29 @@ function handleCustomThumbFile(file) {
 
 function updateDocThumbPreview() {
   const doc = state.activeDoc;
+  const fallbackHook = String(doc?.youtubeTitle || doc?.topic || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 5)
+    .join(" ")
+    .toUpperCase();
   const word =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() ||
     doc?.thumbnail?.displayWord ||
-    "UNTOLD";
+    fallbackHook ||
+    "TOPIC";
 
   const wordEl = document.getElementById("docThumbStageWord");
   const imgEl = document.getElementById("docThumbStageImg");
   const silEl = document.getElementById("docThumbStageSilhouette");
+  const summaryEl = document.getElementById("docThumbConceptSummary");
 
   if (wordEl) wordEl.textContent = word;
+  if (summaryEl) {
+    summaryEl.textContent =
+      doc?.thumbnail?.conceptSummary ||
+      "AI Art Director will design a unique thumbnail directly from your video's exact topic and story angle. No fixed template is used.";
+  }
 
   const portraitUrl = doc?.research?.leadImageUrl || doc?.research?.images?.[0]?.url || "";
   if (imgEl && silEl) {
@@ -5239,16 +5252,24 @@ function renderDocumentaryDossier() {
   const logEl = document.getElementById("docLoglineInput");
   const provEl = document.getElementById("docProviderBadge");
   const wordIn = document.getElementById("docThumbWordInput");
-  const plaqueIn = document.getElementById("docThumbPlaqueInput");
   const promptIn = document.getElementById("docThumbPromptInput");
+  const summaryEl = document.getElementById("docThumbConceptSummary");
   const metaEl = document.getElementById("docChapterMeta");
 
   if (titleEl) titleEl.value = doc.youtubeTitle || "";
   if (logEl) logEl.value = doc.logline || "";
   if (provEl) provEl.textContent = `${doc.durationMinutes || 5}m · ${doc.llmProvider || "Verified"}`;
-  if (wordIn) wordIn.value = doc.thumbnail?.displayWord || "";
-  if (plaqueIn) plaqueIn.value = doc.thumbnail?.plaqueTitle || doc.canonicalTitle || "";
-  if (promptIn) promptIn.value = doc.thumbnail?.portraitPrompt || "";
+  if (wordIn) {
+    wordIn.value =
+      doc.thumbnail?.displayWord ||
+      String(doc.youtubeTitle || doc.topic || "").split(/\s+/).slice(0, 5).join(" ").toUpperCase();
+  }
+  if (promptIn) promptIn.value = doc.thumbnail?.scenePrompt || doc.thumbnail?.portraitPrompt || "";
+  if (summaryEl) {
+    summaryEl.textContent =
+      doc.thumbnail?.conceptSummary ||
+      "AI Art Director will design a unique thumbnail directly from your video's exact topic and story angle. No fixed template is used.";
+  }
   if (metaEl) {
     const chCount = (doc.chapters || []).length;
     metaEl.textContent = `${chCount} chapters · max ${doc.durationMinutes || 5} min`;
@@ -5401,15 +5422,13 @@ function syncActiveDocEditsFromDom() {
   d.thumbnail.documentaryTitle = d.youtubeTitle || d.thumbnail.documentaryTitle;
   d.thumbnail.displayWord =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() || d.thumbnail.displayWord;
-  d.thumbnail.plaqueTitle =
-    document.getElementById("docThumbPlaqueInput")?.value?.trim() || d.thumbnail.plaqueTitle;
-  d.thumbnail.portraitPrompt =
-    document.getElementById("docThumbPromptInput")?.value?.trim() || d.thumbnail.portraitPrompt;
-  d.thumbMood =
-    d.creationMode === "script-to-video"
-      ? document.getElementById("scriptThumbMoodSelect")?.value || d.thumbMood || "empire-noir"
-      : document.getElementById("docThumbMoodSelect")?.value || d.thumbMood || "empire-noir";
-  d.thumbnail.mood = d.thumbMood;
+  const customIdeaVal = document.getElementById("docThumbPromptInput")?.value?.trim() || "";
+  if (customIdeaVal) {
+    d.thumbnail.scenePrompt = customIdeaVal;
+    d.thumbnail.portraitPrompt = customIdeaVal;
+  }
+  d.thumbMood = "auto";
+  d.thumbnail.mood = "auto";
   d.tone =
     d.creationMode === "script-to-video"
       ? document.getElementById("scriptToneSelect")?.value || d.tone
@@ -5599,7 +5618,7 @@ async function handleResearchDocumentary(opts = {}) {
         videoFormat: document.getElementById("docFormatSelect")?.value || "documentary",
         durationMinutes: state.docDurationMinutes || 5,
         tone: document.getElementById("docToneSelect")?.value || "investigative",
-        thumbMood: document.getElementById("docThumbMoodSelect")?.value || "empire-noir",
+        thumbMood: "auto",
         customNotes: document.getElementById("docNotesInput")?.value?.trim() || "",
       }),
     });
@@ -5656,7 +5675,7 @@ async function handlePublishDocumentary() {
         duration: saved.durationMinutes || 5,
         tone: saved.tone || "investigative",
         visual_style: saved.visualStyle || "auto",
-        thumb_mood: saved.thumbMood || "empire-noir",
+        thumb_mood: saved.thumbMood || "auto",
       }),
       privacy_status: privacy,
     });
@@ -5892,7 +5911,7 @@ async function handlePublishTrendingItem(trendId) {
       duration,
       tone: item.tone || "prestige",
       visual_style: visualStyle,
-      thumb_mood: visualStyle === "noir-chronicle" ? "scandal-files" : "empire-noir",
+      thumb_mood: "auto",
     }),
     privacy_status: privacy,
   });
@@ -5989,7 +6008,7 @@ async function handleBuildScriptToVideo() {
         customMediaUrls,
         videoFormat: document.getElementById("scriptFormatSelect")?.value || "video-essay",
         tone: document.getElementById("scriptToneSelect")?.value || "investigative",
-        thumbMood: document.getElementById("scriptThumbMoodSelect")?.value || "empire-noir",
+        thumbMood: "auto",
       }),
     });
     const data = await res.json();
@@ -6057,7 +6076,7 @@ async function handleResumeDocumentary(docId) {
         topic: doc.topic,
         duration: doc.durationMinutes || 5,
         tone: doc.tone || "investigative",
-        thumb_mood: doc.thumbMood || "empire-noir",
+        thumb_mood: doc.thumbMood || "auto",
         resume: true,
       }),
       privacy_status: privacy,
