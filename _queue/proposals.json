@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my3wglne_636f",
+    "createdAt": "2026-12-26T04:08:50.330Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Kai Cenat",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Kai Cenat"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/840c7a88-a162-49be-9429-bef951bf00e7/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/kaicenat/clip/AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/kaicenat/clip/AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb",
+      "videoId": "2967878539",
+      "vodOffset": 656,
+      "createdAt": "2026-12-24T19:18:13Z",
+      "gameId": "509658",
+      "titleKey": "kai-cenat::kai-got-scared",
+      "streamerName": "Kai Cenat",
+      "streamerHandle": "@KAICENAT",
+      "platform": "TWITCH",
+      "title": "kai got scared",
+      "viewCount": 3721,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/840c7a88-a162-49be-9429-bef951bf00e7/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/kaicenat/clip/FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d",
+        "videoId": "2967878539",
+        "vodOffset": 2414,
+        "createdAt": "2026-12-24T19:48:24Z",
+        "gameId": "509658",
+        "titleKey": "kai-cenat::kai-play-gta-much-lol",
+        "streamerName": "Kai Cenat",
+        "streamerHandle": "@KAICENAT",
+        "platform": "TWITCH",
+        "title": "kai play gta to much lol",
+        "viewCount": 1236,
+        "durationSec": 29.9,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a3664e02-1940-4aaa-ba63-0797ad218767/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf6a04cf-3f44-4986-8eed-5c36bfad542b-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Kai Cenat Got Genuinely Scared On Stream 💀 #shorts",
+      "hookHeadline": "KAI CENAT TERRIFIED BY CAR",
+      "thumbKicker": "KAI CENAT",
+      "thumbHeadline": "HE GOT SCARED",
+      "thumbPill": "STREET ENCOUNTER",
+      "thumbScenePrompt": "Dramatic cinematic dark documentary lighting spotlighting Kai Cenat looking alarmed on a dark city street next to an aggressive sports car exhaust.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050608",
+        "accentColor": "#EF1A1A",
+        "topLine": "KAI CENAT",
+        "mainTitle": "HE FROZE",
+        "bottomLine": "PURE SHOCK",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Kai Cenat wearing an oversized black streetwear hoodie stepping backward in shock under high-contrast moody street lamps, staring at an engine exhaust"
+      },
+      "highlightWindows": [
+        {
+          "startSec": 13.5,
+          "endSec": 29,
+          "reason": "startled reaction and confusion over missing driver"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 9.5,
+          "endSec": 29.5,
+          "reason": "intrusive gta thoughts in jewelry store punchline"
+        }
+      ],
+      "introVoText": "Kai Cenat never expected this visitor during his stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "irl",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "HE GOT SCARED"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "HE GOT SCARED"
+        }
+      ],
+      "hookReason": "Kai's genuine shock and comedic confusion over the loud car keeps viewers hooked to see who the driver actually is.",
+      "youtubeDescription": "Kai Cenat gets caught off guard by an insanely loud car encounter on stream. Credit to @KAICENAT on TWITCH. #kaicenat #twitch #streamer #funny #shorts"
+    }
+  },
+  {
     "id": "prop_my3mvcqe_7fc6",
     "createdAt": "2026-12-25T23:40:22.454Z",
     "status": "PENDING",
@@ -3906,130 +4054,5 @@
     },
     "publishedAt": "2026-12-21T14:46:58.477Z",
     "youtubeUrl": "https://www.youtube.com/shorts/BwCtHCwve_k"
-  },
-  {
-    "id": "prop_mxruc1ce_1b15",
-    "createdAt": "2026-12-17T17:36:04.046Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/49c913f7-96c6-4cef-894f-ed1b27201a3a/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/CulturedBenevolentHamsterPlanking-wrqsILWgWLTpGQna",
-      "videoId": "",
-      "vodOffset": null,
-      "createdAt": "2026-12-10T22:47:49Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "tota",
-      "viewCount": 232,
-      "durationSec": 60,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/49c913f7-96c6-4cef-894f-ed1b27201a3a/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "When Tota tried this on stream... 🤯 #shorts",
-      "hookHeadline": "TOTA TRIES STREET FOOD ON STREAM",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "CAUGHT ON CAMERA",
-      "thumbPill": "RAW STREAM",
-      "thumbScenePrompt": "Cinematic dark documentary portrait of Tota holding steaming street food under dramatic neon rim lighting with deep shadowy textures.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "TOTA",
-        "mainTitle": "SMELL THIS",
-        "bottomLine": "PURE REACTION",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota standing in an atmospheric dark night street market, holding a decadent warm dessert crepe, dramatic lime rim lighting cutting through heavy shadow."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 28,
-          "endSec": 36.5,
-          "reason": "streamer hyped over how good the food smells"
-        },
-        {
-          "startSec": 43,
-          "endSec": 53,
-          "reason": "thanking the food vendor and greeting friends"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "Tota tasted something unexpected while exploring on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "CAUGHT ON CAMERA"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "CAUGHT ON CAMERA"
-        }
-      ],
-      "hookReason": "The sensory reaction and surprise interaction creates quick intrigue that keeps viewers watching until the sudden encounter at the end.",
-      "youtubeDescription": "Tota experiences an unforgettable food moment on stream! Credit: @TOTAAMC on TWITCH. #tota #irlstream #twitchmoments #shorts"
-    },
-    "publishedAt": "2026-12-21T14:46:40.231Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/NxKSCzfdD4k"
   }
 ]
