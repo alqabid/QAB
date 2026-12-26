@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my51i7nz_25f6",
+    "createdAt": "2026-12-26T23:17:49.775Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Rakai",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Rakai"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/595eabc4-c411-413c-912b-096f803c58bd/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/2xrakai/clip/EnergeticViscousHumanArsonNoSexy-k8-QHm13_XIqoDCQ",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:EnergeticViscousHumanArsonNoSexy-k8-QHm13_XIqoDCQ",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/2xrakai/clip/EnergeticViscousHumanArsonNoSexy-k8-QHm13_XIqoDCQ",
+      "videoId": "2967279101",
+      "vodOffset": 2949,
+      "createdAt": "2026-12-25T01:00:45Z",
+      "gameId": "509658",
+      "titleKey": "rakai::fan-meets-rakai-at-supermarket",
+      "streamerName": "Rakai",
+      "streamerHandle": "@2XRAKAI",
+      "platform": "TWITCH",
+      "title": "fan meets Rakai at the supermarket",
+      "viewCount": 5,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/595eabc4-c411-413c-912b-096f803c58bd/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "Just Chatting",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:ResilientGiantFrogKappaRoss-FsnVbAKuamUMIK9W",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/2xrakai/clip/ResilientGiantFrogKappaRoss-FsnVbAKuamUMIK9W",
+        "videoId": "2967279101",
+        "vodOffset": 6589,
+        "createdAt": "2026-12-24T23:20:45Z",
+        "gameId": "509658",
+        "titleKey": "rakai::no-gifts",
+        "streamerName": "Rakai",
+        "streamerHandle": "@2XRAKAI",
+        "platform": "TWITCH",
+        "title": "no gifts",
+        "viewCount": 78,
+        "durationSec": 30,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/91a8b5c8-eacf-4d8c-abd4-21f458c464e8/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/b5d43658-37ed-4481-907d-3b6939bd0825-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "Just Chatting",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509658-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Fan Unexpectedly Recognizes Rakai At The Supermarket 😳 #shorts",
+      "hookHeadline": "FAN RECOGNIZES RAKAI AT STORE",
+      "thumbKicker": "RAKAI",
+      "thumbHeadline": "FAN SPOTTED RAKAI",
+      "thumbPill": "SUPERMARKET ENCOUNTER",
+      "thumbScenePrompt": "Dark documentary studio scene of streamer Rakai wearing a black streetwear hoodie in a moody neon-lit store aisle, looking back surprised.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "RAKAI",
+        "mainTitle": "FAN APPROACH",
+        "bottomLine": "MID SHOPPING",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Rakai wearing an oversized black hoodie holding a shopping basket in a dark atmospheric grocery store aisle as a fan comes up behind him."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 19.5,
+          "endSec": 29.8,
+          "reason": "fan approaches rakai while shopping"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 15.5,
+          "endSec": 29,
+          "reason": "funny shocked reaction and outburst"
+        }
+      ],
+      "introVoText": "A fan caught Rakai off guard while shopping on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "FAN SPOTTED RAKAI"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "FAN SPOTTED RAKAI"
+        }
+      ],
+      "hookReason": "Viewers love seeing authentic IRL fan encounters when streamers get recognized in random public settings.",
+      "youtubeDescription": "Rakai gets pulled up on by a fan while grabbing supplies at the supermarket.\n\nCredit: @2XRAKAI on TWITCH\n\n#rakai #twitch #irl #supermarket #shorts"
+    }
+  },
+  {
     "id": "prop_my4ojr5p_55d9",
     "createdAt": "2026-12-26T17:15:06.685Z",
     "status": "PENDING",
@@ -3866,148 +4014,5 @@
     },
     "publishedAt": "2026-12-21T15:23:23.753Z",
     "youtubeUrl": "https://www.youtube.com/shorts/f8QSBwqDWUM"
-  },
-  {
-    "id": "prop_mxsu6l9y_16e2",
-    "createdAt": "2026-12-18T10:19:36.119Z",
-    "status": "REJECTED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f6cbb632-d280-4692-a984-a089362d4921/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/CreativeMuddyLeopardPrimeMe-HnqSZA1ZTy6gFEdD",
-      "videoId": "2940111158",
-      "vodOffset": 5741,
-      "createdAt": "2026-11-25T07:07:34Z",
-      "gameId": "509672",
-      "titleKey": "tota::w-vini",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "W Vini",
-      "viewCount": 6827,
-      "durationSec": 28.1,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f6cbb632-d280-4692-a984-a089362d4921/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:MildNimbleChickenDoubleRainbow-z8GlFkcMuUyaWWmc",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/totaamc/clip/MildNimbleChickenDoubleRainbow-z8GlFkcMuUyaWWmc",
-        "videoId": "2940111158",
-        "vodOffset": 1328,
-        "createdAt": "2026-11-25T05:54:46Z",
-        "gameId": "509672",
-        "titleKey": "tota::kkkkkkkkkkkkk",
-        "streamerName": "Tota",
-        "streamerHandle": "@TOTAAMC",
-        "platform": "TWITCH",
-        "title": "kkkkkkkkkkkkk",
-        "viewCount": 4758,
-        "durationSec": 24.8,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/c995b82b-9cc4-4c38-b91d-1c209f5cf592/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "When A Random Fan Drops Streamer Gossip On Tota #shorts",
-      "hookHeadline": "RANDOM FAN DROPS STREAMER GOSSIP",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "HE DROPPED GOSSIP",
-      "thumbPill": "W VINI",
-      "thumbScenePrompt": "Moody dark documentary city street scene with dramatic rim lighting, featuring a streamer holding an IRL streaming rig in shock.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "TOTA",
-        "mainTitle": "HE BROKE",
-        "bottomLine": "ZERO WARNING",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota standing under dark cinematic night city lights wearing a streetwear hoodie, looking surprised with eyes wide open while holding an IRL camera rig."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 2.5,
-          "endSec": 19.8,
-          "reason": "recognizing streamer and revealing breakup gossip"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 4.5,
-          "endSec": 18.5,
-          "reason": "chaotic reaction shouting god damn"
-        }
-      ],
-      "introVoText": "A random fan dropped unexpected gossip on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "HE DROPPED GOSSIP"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "HE DROPPED GOSSIP"
-        }
-      ],
-      "hookReason": "Viewers stay hooked to see the stranger reveal unexpected breakup gossip live in public.",
-      "youtubeDescription": "A random fan recognizes Tota on Twitch and instantly reveals unexpected news about Vini XT. Credit to @TOTAAMC on TWITCH. #tota #twitch #irl #streamer #shorts"
-    },
-    "rejectedAt": "2026-12-21T17:53:02.327Z"
   }
 ]

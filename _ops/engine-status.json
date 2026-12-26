@@ -1,9 +1,9 @@
 {
   "state": "healthy",
-  "action": "render-documentary",
-  "proposalId": "doc_my4sdhpi_c5cf",
-  "runNumber": 356,
-  "runId": 51980294061,
+  "action": "publish-news",
+  "proposalId": "",
+  "runNumber": 358,
+  "runId": 52023348302,
   "attempt": 0,
   "maxAttempts": 2,
   "category": "published",
@@ -13,5 +13,5 @@
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-26T19:14:38.882Z"
+  "updatedAt": "2026-12-26T23:22:17.680Z"
 }
