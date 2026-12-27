@@ -26,7 +26,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=26" />
+    <link rel="stylesheet" href="styles.css?v=27" />
   </head>
   <body>
     <div class="outer-wrap">
@@ -1354,259 +1354,351 @@
           <div id="wisdomFeedContainer"></div>
         </section>
 
-        <!-- PAGE 2G: CAPCUT-STYLE INTERACTIVE VIDEO EDITOR -->
+        <!-- PAGE 2G: MATTE STUDIO VIDEO EDITOR (Reference-Matched Pro NLE) -->
         <section id="page-editor" class="page">
           <div class="nle-shell" aria-label="Interactive Video Editor">
-            <div class="nle-topbar">
-              <div class="nle-topbar-left">
-                <span class="nle-brand-dot"></span>
-                <strong class="nle-brand-label">Video Editor</strong>
-                <select id="nleProjectSelect" class="nle-select" title="Load any Studio project into the editor">
-                  <option value="blank">+ New Blank Project</option>
-                </select>
-                <input id="nleTitleInput" type="text" class="nle-title-input" placeholder="Untitled video project" />
-              </div>
-              <div class="nle-topbar-right">
-                <div class="nle-aspect-group">
-                  <button id="nleAspect169" type="button" class="nle-chip-btn active">16:9</button>
-                  <button id="nleAspect916" type="button" class="nle-chip-btn">9:16</button>
+            <!-- Row 1: Browser-Style Project Tabs Bar -->
+            <div class="nle-tabbar">
+              <div class="nle-tabbar-left">
+                <span class="nle-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <button id="nleHomeBtn" type="button" class="nle-icon-ghost" title="Back to Studio Home" data-nav="home">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+                </button>
+                <div class="nle-tab-strip" id="nleTabsList">
+                  <div class="nle-tab active">
+                    <span class="nle-tab-draft">Drafts</span>
+                    <input id="nleTitleInput" type="text" class="nle-title-input" value="Untitled Video" placeholder="Project title" />
+                  </div>
                 </div>
-                <select id="nleStyleSelect" class="nle-select" title="Global editing style">
-                  <option value="animated-story">Full 3D Animated</option>
-                  <option value="vintage-dossier">Vintage Dossier</option>
-                  <option value="editorial-explainer">Editorial Explainer</option>
-                  <option value="motion-graphics">3D Motion HUD</option>
-                  <option value="kinetic-minimal">Kinetic Minimal</option>
-                  <option value="original">Original Video</option>
+                <select id="nleProjectSelect" class="nle-select-minimal" title="Open any project from QAB Studio">
+                  <option value="blank">+ New Project</option>
                 </select>
-                <select id="nleThumbModeSelect" class="nle-select" title="Thumbnail source">
-                  <option value="video-frame" selected>Thumb: Video Frame</option>
-                  <option value="generated">Thumb: Generate AI</option>
-                  <option value="custom">Thumb: Custom</option>
-                </select>
-                <button id="nleUndoBtn" type="button" class="nle-icon-btn" title="Undo (Ctrl+Z)">↶</button>
-                <button id="nleRedoBtn" type="button" class="nle-icon-btn" title="Redo (Ctrl+Y)">↷</button>
-                <button id="nleSaveBtn" type="button" class="nle-btn-ghost">Save</button>
-                <button id="nlePublishBtn" type="button" class="nle-btn-primary">Render &amp; Publish</button>
+                <button id="nleNewProjectBtn" type="button" class="nle-new-tab-btn" title="Create New Project">
+                  + New Project
+                </button>
+              </div>
+              <div class="nle-tabbar-right">
+                <button id="nleUndoBtn" type="button" class="nle-icon-ghost" title="Undo (Ctrl+Z)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                </button>
+                <button id="nleTopPlayBtn" type="button" class="nle-circle-icon" title="Play / Pause (Space)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button id="nlePublishBtn" type="button" class="nle-export-btn" title="Render &amp; Publish to YouTube">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Publish</span>
+                </button>
+                <div class="nle-more-wrap">
+                  <button id="nleMoreBtn" type="button" class="nle-icon-ghost" title="More actions">•••</button>
+                  <div id="nleMoreMenu" class="nle-popover hidden">
+                    <button id="nleSaveBtn" type="button">Save Draft to Studio</button>
+                    <button id="nleExportWebmBtn" type="button">Export Local Preview (.webm)</button>
+                    <button id="nleExportEdlBtn" type="button">Download Timeline (.edl)</button>
+                    <button id="nleOpenLiveFromMenuBtn" type="button">Live Cloud Renders</button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="nle-workbench">
-              <aside class="nle-left-rail">
-                <div class="nle-rail-tabs" role="tablist">
-                  <button type="button" class="nle-rail-tab active" data-nle-tab="media">Media</button>
-                  <button type="button" class="nle-rail-tab" data-nle-tab="fx">Motion</button>
-                  <button type="button" class="nle-rail-tab" data-nle-tab="text">Text</button>
-                  <button type="button" class="nle-rail-tab" data-nle-tab="audio">Audio</button>
-                  <button type="button" class="nle-rail-tab" data-nle-tab="live">Live</button>
+            <!-- Row 2: Minimalist Icon Tool Ribbon -->
+            <div class="nle-tool-ribbon">
+              <div class="nle-ribbon-left">
+                <button id="nleOpenAssetsBtn" type="button" class="nle-ribbon-label-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  <span>Add Assets</span>
+                </button>
+                <button id="nleOpenLayersBtn" type="button" class="nle-ribbon-label-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                  <span>Layers</span>
+                </button>
+              </div>
+
+              <div class="nle-ribbon-center" role="toolbar" aria-label="Editor tools">
+                <button id="nleToolSelect" type="button" class="nle-tool-pill active-coral" title="Select tool">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-6 2-3 7-5-18z"/></svg>
+                </button>
+                <button id="nleGridToggleBtn" type="button" class="nle-tool-icon active" title="Toggle Rule-of-Thirds Composition Grid">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </button>
+                <button id="nleToolMotion" type="button" class="nle-tool-icon" title="Motion FX &amp; Layouts">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button id="nleToolText" type="button" class="nle-tool-icon" title="Text &amp; Captions">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                </button>
+                <button id="nleToolColor" type="button" class="nle-tool-icon" title="Color Grade &amp; Accent">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" opacity="0.25"/></svg>
+                </button>
+                <button id="nleSplitBtn" type="button" class="nle-tool-icon" title="Split clip at playhead (S)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                </button>
+                <button id="nleAutoEditBtn" type="button" class="nle-autoedit-btn" title="Auto-edit beats, transitions &amp; real web B-roll via Backend Editor Hub">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10.5l-6.1 1.7L12 18l-1.9-5.8L4 10.5l6.1-1.7z"/></svg>
+                  <span>Auto-Edit</span>
+                </button>
+              </div>
+
+              <div class="nle-ribbon-right">
+                <select id="nleStyleSelect" class="nle-select-minimal" title="Editing Style">
+                  <option value="animated-story">3D Animated</option>
+                  <option value="vintage-dossier">Vintage Dossier</option>
+                  <option value="editorial-explainer">Editorial</option>
+                  <option value="motion-graphics">Motion HUD</option>
+                  <option value="kinetic-minimal">Minimal</option>
+                  <option value="original">Original</option>
+                </select>
+                <select id="nleThumbModeSelect" class="nle-select-minimal" title="Thumbnail source">
+                  <option value="video-frame" selected>Thumb: Frame</option>
+                  <option value="generated">Thumb: AI</option>
+                  <option value="custom">Thumb: Custom</option>
+                </select>
+                <button id="nleToggleInspectorBtn" type="button" class="nle-icon-ghost" title="Toggle Inspector Drawer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 3: Full-Bleed Cinema Monitor + Right Tick Dial + Floating Drawers -->
+            <div class="nle-stage-area">
+              <!-- Floating Left Assets & Web Hub Drawer -->
+              <aside id="nleAssetsDrawer" class="nle-drawer nle-drawer-left hidden">
+                <div class="nle-drawer-head">
+                  <strong>Assets &amp; Web Hub</strong>
+                  <button id="nleCloseAssetsBtn" type="button" class="nle-icon-ghost">×</button>
                 </div>
-
-                <div class="nle-rail-body">
-                  <div id="nlePanelMedia" class="nle-panel">
-                    <div class="nle-panel-title">Scenes &amp; Media</div>
-                    <button id="nleQuickAddSceneBtn" type="button" class="nle-block-btn">+ Add Scene Block</button>
-                    <label class="nle-field-label" for="nleQuickMediaUrl">Attach Image / Video URL to Selected</label>
+                <div class="nle-drawer-tabs">
+                  <button type="button" class="nle-dtab active" data-nle-assettab="web">Web</button>
+                  <button type="button" class="nle-dtab" data-nle-assettab="url">URL</button>
+                  <button type="button" class="nle-dtab" data-nle-assettab="upload">Local</button>
+                  <button type="button" class="nle-dtab" data-nle-assettab="studio">QAB</button>
+                  <button type="button" class="nle-dtab" data-nle-assettab="live">Live</button>
+                </div>
+                <div class="nle-drawer-body">
+                  <div id="nleAtabWeb" class="nle-atab">
                     <div class="nle-inline-row">
-                      <input id="nleQuickMediaUrl" type="url" class="nle-input" placeholder="https://...jpg or .mp4" />
-                      <button id="nleApplyMediaUrlBtn" type="button" class="nle-mini-btn">Set</button>
+                      <input id="nleWebSearchInput" type="text" class="nle-input" placeholder="Search photos, clips, or topics..." />
+                      <button id="nleWebSearchBtn" type="button" class="nle-mini-solid">Go</button>
                     </div>
-                    <div class="nle-panel-title" style="margin-top:12px">Project Assets</div>
+                    <div id="nleWebSearchResults" class="nle-asset-grid" style="margin-top:10px">
+                      <div class="nle-muted">Search Wikimedia, Bing, YouTube, Dailymotion, Pinterest &amp; social clips straight from here.</div>
+                    </div>
+                    <div class="nle-mini-heading" style="margin-top:12px">Project Assets</div>
                     <div id="nleAssetGrid" class="nle-asset-grid">
-                      <div class="nle-muted">Load a Documentary, Wisdom clip, or News story to drag/apply its photos here.</div>
+                      <div class="nle-muted">Imported media appears here.</div>
                     </div>
                   </div>
+                  <div id="nleAtabUrl" class="nle-atab hidden">
+                    <label class="nle-field-label" for="nleQuickMediaUrl">Import ANY Web URL (Video, Image, Social, Article)</label>
+                    <input id="nleQuickMediaUrl" type="url" class="nle-input" placeholder="https://..." />
+                    <div style="display:flex; gap:6px; margin-top:8px">
+                      <button id="nleApplyMediaUrlBtn" type="button" class="nle-mini-solid" style="flex:1">Import &amp; Apply</button>
+                      <button id="nleImportNewSceneBtn" type="button" class="nle-mini-ghost" style="flex:1">+ New Scene</button>
+                    </div>
+                    <div id="nleImportStatus" class="nle-muted" style="margin-top:8px"></div>
+                  </div>
+                  <div id="nleAtabUpload" class="nle-atab hidden">
+                    <label class="nle-dropzone" for="nleLocalFileInput">
+                      <input id="nleLocalFileInput" type="file" accept="video/*,image/*,audio/*" multiple hidden />
+                      <strong>Drop or browse local files</strong>
+                      <span class="nle-muted">MP4, WebM, JPG, PNG, MP3 (instant local playback)</span>
+                    </label>
+                    <button id="nleQuickAddSceneBtn" type="button" class="nle-block-btn" style="margin-top:10px">+ Blank Scene Block</button>
+                  </div>
+                  <div id="nleAtabStudio" class="nle-atab hidden">
+                    <div class="nle-mini-heading">All QAB Studio Projects</div>
+                    <div id="nleStudioProjectsList" class="nle-live-list">
+                      <div class="nle-muted">Load any Documentary, Wisdom clip, News story, Trending topic, or Storyboard.</div>
+                    </div>
+                  </div>
+                  <div id="nleAtabLive" class="nle-atab hidden">
+                    <div class="nle-mini-heading">Live Cloud Renders</div>
+                    <div id="nleLiveRenderList" class="nle-live-list">
+                      <div class="nle-muted">No active cloud renders.</div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
 
-                  <div id="nlePanelFx" class="nle-panel hidden">
-                    <div class="nle-panel-title">Swap Scene Motion Preset</div>
+              <!-- Centered Uncluttered Canvas Monitor -->
+              <div class="nle-canvas-stage" id="nleCanvasWrap">
+                <canvas id="nlePreviewCanvas" width="960" height="540"></canvas>
+                <div class="nle-stage-overlay-top">
+                  <span id="nleStageSceneBadge" class="nle-stage-pill">SCENE 01</span>
+                  <span id="nleStageAspectBadge" class="nle-stage-pill mono">16:9</span>
+                </div>
+                <span id="nleStageTimePill" class="nle-stage-time-pill mono">00:00</span>
+              </div>
+
+              <!-- Right Vertical Zoom / Tilt Tick Dial (matches reference) -->
+              <div id="nleZoomDial" class="nle-zoom-dial" title="Drag or scroll to zoom frame (100%)">
+                <span>45</span><span>30</span><span>15</span><span class="zero">0</span><span>-15</span><span>-30</span>
+              </div>
+
+              <!-- Floating Right Inspector Drawer -->
+              <aside id="nleInspectorDrawer" class="nle-drawer nle-drawer-right hidden">
+                <div class="nle-drawer-head">
+                  <span id="nleInspClipBadge" class="nle-stage-pill">Clip 01</span>
+                  <div style="display:flex; gap:4px; align-items:center">
+                    <button id="nleInspSplitBtn" type="button" class="nle-mini-ghost" title="Split (S)">Split</button>
+                    <button id="nleInspDupBtn" type="button" class="nle-mini-ghost" title="Duplicate">Dup</button>
+                    <button id="nleInspDelBtn" type="button" class="nle-mini-ghost danger" title="Delete">Del</button>
+                    <button id="nleCloseInspectorBtn" type="button" class="nle-icon-ghost">×</button>
+                  </div>
+                </div>
+                <div class="nle-drawer-tabs">
+                  <button type="button" class="nle-itab active" data-nle-itab="clip">Clip</button>
+                  <button type="button" class="nle-itab" data-nle-itab="fx">Motion</button>
+                  <button type="button" class="nle-itab" data-nle-itab="text">Text</button>
+                  <button type="button" class="nle-itab" data-nle-itab="audio">Auto/Audio</button>
+                </div>
+                <div class="nle-drawer-body">
+                  <div id="nleItabClip" class="nle-itab-panel">
+                    <label class="nle-field-label" for="nleInspHeadline">Headline</label>
+                    <input id="nleInspHeadline" type="text" class="nle-input" />
+                    <label class="nle-field-label" for="nleInspNarration">Spoken Line / Caption</label>
+                    <textarea id="nleInspNarration" rows="3" class="nle-input nle-textarea"></textarea>
+                    <label class="nle-field-label" for="nleInspHighlight">Highlight / Stamp Word</label>
+                    <input id="nleInspHighlight" type="text" class="nle-input" />
+                    <label class="nle-field-label" for="nleInspDuration">Duration: <span id="nleInspDurLabel" class="mono">4.0s</span></label>
+                    <input id="nleInspDuration" type="range" min="2" max="25" step="0.5" value="4" class="nle-range" />
+                    <label class="nle-field-label" for="nleInspTransition">Transition In</label>
+                    <select id="nleInspTransition" class="nle-input">
+                      <option value="whip-pan">Whip Pan</option>
+                      <option value="crash-zoom-burn">Crash Zoom Burn</option>
+                      <option value="rack-focus">Rack Focus</option>
+                      <option value="shutter-snap">Shutter Snap</option>
+                      <option value="fade">Cross Fade</option>
+                    </select>
+                    <label class="nle-field-label" for="nleInspGrade">Color Grade</label>
+                    <select id="nleInspGrade" class="nle-input">
+                      <option value="original">Natural Color</option>
+                      <option value="teal-amber">Teal &amp; Amber</option>
+                      <option value="midnight">Midnight Navy</option>
+                      <option value="dossier">Warm Dossier</option>
+                      <option value="editorial-light">Editorial Light</option>
+                    </select>
+                    <label class="nle-field-label" for="nleInspAccent">Accent</label>
+                    <div class="nle-swatch-row">
+                      <input id="nleInspAccent" type="color" value="#e3ec58" class="nle-color-picker" />
+                      <button type="button" class="nle-swatch" style="background:#e3ec58" data-nle-swatch="#e3ec58"></button>
+                      <button type="button" class="nle-swatch" style="background:#f05454" data-nle-swatch="#f05454"></button>
+                      <button type="button" class="nle-swatch" style="background:#f59e0b" data-nle-swatch="#f59e0b"></button>
+                      <button type="button" class="nle-swatch" style="background:#52c48c" data-nle-swatch="#52c48c"></button>
+                      <button type="button" class="nle-swatch" style="background:#e5e0db" data-nle-swatch="#e5e0db"></button>
+                    </div>
+                    <label class="nle-field-label" for="nleInspMedia">Footage Query / Media URL</label>
+                    <input id="nleInspMedia" type="text" class="nle-input" />
+                  </div>
+
+                  <div id="nleItabFx" class="nle-itab-panel hidden">
+                    <label class="nle-field-label" for="nleInspLayout">Scene Motion Preset</label>
+                    <select id="nleInspLayout" class="nle-input" style="margin-bottom:8px">
+                      <option value="speaker-spotlight">Speaker Hero</option>
+                      <option value="number-impact">Odometer KPI</option>
+                      <option value="contrast-shift">Contrast Split</option>
+                      <option value="step-loop">3-Step Loop</option>
+                      <option value="quote-thread">Chat Thread</option>
+                      <option value="kinetic-statement">Kinetic Ring</option>
+                      <option value="vintage-dossier">Desk Dossier</option>
+                      <option value="cinematic-video">Cinema B-Roll</option>
+                    </select>
                     <div class="nle-fx-grid" id="nleFxGrid">
-                      <button type="button" class="nle-fx-card" data-nle-fx="speaker-spotlight"><strong>Speaker Hero</strong><span>Framed clip + glow</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="number-impact"><strong>Odometer KPI</strong><span>Rolling big stat</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="contrast-shift"><strong>Contrast Split</strong><span>Strikethrough shift</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="step-loop"><strong>3-Step Loop</strong><span>Connected process</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="quote-thread"><strong>Chat Thread</strong><span>Typing bubbles</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="kinetic-statement"><strong>Kinetic Ring</strong><span>3D ring + blur-in</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="vintage-dossier"><strong>Desk Dossier</strong><span>Paper memo + stamp</span></button>
-                      <button type="button" class="nle-fx-card" data-nle-fx="cinematic-video"><strong>Cinema B-Roll</strong><span>Full-bleed motion</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="speaker-spotlight"><strong>Speaker Hero</strong><span>Framed clip</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="number-impact"><strong>Odometer KPI</strong><span>Rolling stat</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="contrast-shift"><strong>Contrast Split</strong><span>Strikethrough</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="step-loop"><strong>3-Step Loop</strong><span>Process flow</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="quote-thread"><strong>Chat Thread</strong><span>Dialogue card</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="kinetic-statement"><strong>Kinetic Ring</strong><span>Minimal ring</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="vintage-dossier"><strong>Desk Dossier</strong><span>Paper + stamp</span></button>
+                      <button type="button" class="nle-fx-card" data-nle-fx="cinematic-video"><strong>Cinema B-Roll</strong><span>Full-bleed</span></button>
                     </div>
                   </div>
 
-                  <div id="nlePanelText" class="nle-panel hidden">
-                    <div class="nle-panel-title">Captions &amp; Titles</div>
+                  <div id="nleItabText" class="nle-itab-panel hidden">
                     <label class="nle-toggle-row">
                       <input id="nleShowCaptionsChk" type="checkbox" checked />
-                      <span>Show synced captions</span>
+                      <span>Show synced word captions</span>
                     </label>
                     <label class="nle-field-label" for="nleCaptionStyleSelect">Caption Look</label>
                     <select id="nleCaptionStyleSelect" class="nle-input">
-                      <option value="editorial">Editorial Glow</option>
+                      <option value="editorial">Editorial Warm</option>
                       <option value="cinema">Bold Cinema White</option>
                       <option value="dossier">Dossier Tape Stamp</option>
                       <option value="minimal">Clean Minimal</option>
                     </select>
-                    <p class="nle-muted" style="margin-top:10px">
-                      Edit any clip's exact on-screen headline, spoken line, and stamp/highlight word inside the right Inspector and watch the monitor update instantly.
-                    </p>
                   </div>
 
-                  <div id="nlePanelAudio" class="nle-panel hidden">
-                    <div class="nle-panel-title">Score &amp; Voice Preview</div>
-                    <label class="nle-field-label" for="nleMusicTrackSelect">Background Music</label>
+                  <div id="nleItabAudio" class="nle-itab-panel hidden">
+                    <label class="nle-field-label" for="nleMusicTrackSelect">Background Score</label>
                     <select id="nleMusicTrackSelect" class="nle-input">
-                      <option value="doc-noir-piano.mp3">Noir Piano (Calm)</option>
-                      <option value="doc-soul-lofi.mp3">Soul Lo-Fi (Warm)</option>
+                      <option value="doc-noir-piano.mp3">Noir Piano</option>
+                      <option value="doc-soul-lofi.mp3">Soul Lo-Fi</option>
                       <option value="doc-warm-biography.mp3">Warm Biography</option>
                       <option value="doc-tech-ambient.mp3">Tech Ambient</option>
                       <option value="none">None (Pure Speech)</option>
                     </select>
-                    <label class="nle-field-label" for="nleMusicVolRange">
-                      Music Volume: <span id="nleMusicVolLabel" class="mono">6%</span>
-                    </label>
+                    <label class="nle-field-label" for="nleMusicVolRange">Score Volume: <span id="nleMusicVolLabel" class="mono">6%</span></label>
                     <input id="nleMusicVolRange" type="range" min="0" max="25" step="1" value="6" class="nle-range" />
-                    <label class="nle-toggle-row" style="margin-top:12px">
+                    <label class="nle-toggle-row" style="margin-top:10px">
                       <input id="nleVoicePreviewChk" type="checkbox" />
                       <span>Browser voice preview on Play</span>
                     </label>
+                    <div class="nle-mini-heading" style="margin-top:14px">Open-Source Auto-Edit ($0)</div>
+                    <label class="nle-toggle-row">
+                      <input id="nleAutoTrimSilenceChk" type="checkbox" checked />
+                      <span>Auto-trim silence (auto-editor / FFmpeg)</span>
+                    </label>
+                    <label class="nle-toggle-row" style="margin-top:6px">
+                      <input id="nleSmartShotCutsChk" type="checkbox" checked />
+                      <span>Smart shot cuts (PySceneDetect)</span>
+                    </label>
+                    <button id="nleExportEdlQuickBtn" type="button" class="nle-block-btn" style="margin-top:12px">Download CMX3600 .EDL</button>
                   </div>
-
-                  <div id="nlePanelLive" class="nle-panel hidden">
-                    <div class="nle-panel-title">Live Cloud Renders</div>
-                    <div id="nleLiveRenderList" class="nle-live-list">
-                      <div class="nle-muted">No active renders right now. Make your edits and click Render &amp; Publish to watch progress live here.</div>
-                    </div>
-                  </div>
-                </div>
-              </aside>
-
-              <div class="nle-monitor-col">
-                <div class="nle-canvas-stage" id="nleCanvasWrap">
-                  <canvas id="nlePreviewCanvas" width="960" height="540"></canvas>
-                  <div class="nle-stage-overlay-top">
-                    <span id="nleStageSceneBadge" class="nle-stage-pill">SCENE 01</span>
-                    <span id="nleStageAspectBadge" class="nle-stage-pill mono">16:9 · 60fps</span>
-                  </div>
-                </div>
-                <div class="nle-transport">
-                  <div class="nle-transport-left">
-                    <button id="nleJumpStartBtn" type="button" class="nle-icon-btn" title="Jump to Start">|◀</button>
-                    <button id="nleStepBackBtn" type="button" class="nle-icon-btn" title="Step back 1s">−1s</button>
-                    <button id="nlePlayBtn" type="button" class="nle-play-btn" title="Play / Pause (Space)">▶</button>
-                    <button id="nleStepFwdBtn" type="button" class="nle-icon-btn" title="Step forward 1s">+1s</button>
-                    <button id="nleLoopBtn" type="button" class="nle-icon-btn active" title="Loop playback">↻</button>
-                  </div>
-                  <div id="nleTimecode" class="nle-timecode mono">00:00.0 / 00:16.0</div>
-                  <div class="nle-transport-right">
-                    <span class="nle-muted" style="font-size:11px">Zoom</span>
-                    <input id="nleZoomRange" type="range" min="18" max="68" step="2" value="34" class="nle-range" style="width:88px" />
-                  </div>
-                </div>
-              </div>
-
-              <aside class="nle-inspector">
-                <div class="nle-insp-head">
-                  <span id="nleInspClipBadge" class="nle-stage-pill">Clip 01</span>
-                  <div class="nle-insp-actions">
-                    <button id="nleInspSplitBtn" type="button" class="nle-mini-btn" title="Split at playhead (S)">✂</button>
-                    <button id="nleInspDupBtn" type="button" class="nle-mini-btn" title="Duplicate">⧉</button>
-                    <button id="nleInspDelBtn" type="button" class="nle-mini-btn danger" title="Delete">🗑</button>
-                  </div>
-                </div>
-
-                <div class="nle-insp-body">
-                  <label class="nle-field-label" for="nleInspHeadline">On-Screen Headline</label>
-                  <input id="nleInspHeadline" type="text" class="nle-input" placeholder="Punchy headline for this beat" />
-
-                  <label class="nle-field-label" for="nleInspNarration">Spoken Narration / Caption</label>
-                  <textarea id="nleInspNarration" rows="3" class="nle-input nle-textarea" placeholder="What the narrator/speaker says during this clip"></textarea>
-
-                  <label class="nle-field-label" for="nleInspHighlight">Highlight / Stamp Word</label>
-                  <input id="nleInspHighlight" type="text" class="nle-input" placeholder="DISCIPLINE" />
-
-                  <div class="nle-two-col">
-                    <div>
-                      <label class="nle-field-label" for="nleInspLayout">Scene Motion</label>
-                      <select id="nleInspLayout" class="nle-input">
-                        <option value="speaker-spotlight">Speaker Hero</option>
-                        <option value="number-impact">Odometer KPI</option>
-                        <option value="contrast-shift">Contrast Split</option>
-                        <option value="step-loop">3-Step Loop</option>
-                        <option value="quote-thread">Chat Thread</option>
-                        <option value="kinetic-statement">Kinetic Ring</option>
-                        <option value="vintage-dossier">Desk Dossier</option>
-                        <option value="cinematic-video">Cinema B-Roll</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="nle-field-label" for="nleInspTransition">Transition In</label>
-                      <select id="nleInspTransition" class="nle-input">
-                        <option value="whip-pan">Whip Pan</option>
-                        <option value="crash-zoom-burn">Crash Zoom Burn</option>
-                        <option value="rack-focus">Rack Focus</option>
-                        <option value="shutter-snap">Shutter Snap</option>
-                        <option value="fade">Cross Fade</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <label class="nle-field-label" for="nleInspDuration">
-                    Duration: <span id="nleInspDurLabel" class="mono">4.0s</span>
-                  </label>
-                  <input id="nleInspDuration" type="range" min="2" max="25" step="0.5" value="4" class="nle-range" />
-
-                  <label class="nle-field-label" for="nleInspGrade">Color Grade</label>
-                  <select id="nleInspGrade" class="nle-input">
-                    <option value="original">Natural Color</option>
-                    <option value="teal-amber">Teal &amp; Amber Cinema</option>
-                    <option value="midnight">Midnight Navy Studio</option>
-                    <option value="dossier">Warm Vintage Dossier</option>
-                    <option value="editorial-light">Editorial Light Paper</option>
-                  </select>
-
-                  <label class="nle-field-label" for="nleInspAccent">Accent Color</label>
-                  <div class="nle-swatch-row">
-                    <input id="nleInspAccent" type="color" value="#f59e0b" class="nle-color-picker" />
-                    <button type="button" class="nle-swatch" style="background:#f59e0b" data-nle-swatch="#f59e0b"></button>
-                    <button type="button" class="nle-swatch" style="background:#00d2d3" data-nle-swatch="#00d2d3"></button>
-                    <button type="button" class="nle-swatch" style="background:#6e6bf5" data-nle-swatch="#6e6bf5"></button>
-                    <button type="button" class="nle-swatch" style="background:#e11d48" data-nle-swatch="#e11d48"></button>
-                    <button type="button" class="nle-swatch" style="background:#10b981" data-nle-swatch="#10b981"></button>
-                  </div>
-
-                  <label class="nle-field-label" for="nleInspMedia">Footage Query or Direct Media URL</label>
-                  <input id="nleInspMedia" type="text" class="nle-input" placeholder="Search footage or paste https://..." />
                 </div>
               </aside>
             </div>
 
-            <div class="nle-timeline-dock">
-              <div class="nle-tl-toolbar">
-                <div class="nle-tl-tools">
-                  <button id="nleSplitBtn" type="button" class="nle-tool-btn">✂ Split</button>
-                  <button id="nleAddSceneBtn" type="button" class="nle-tool-btn">+ Scene</button>
-                  <button id="nleDupBtn" type="button" class="nle-tool-btn">⧉ Duplicate</button>
-                  <button id="nleMoveLeftBtn" type="button" class="nle-tool-btn">← Move</button>
-                  <button id="nleMoveRightBtn" type="button" class="nle-tool-btn">Move →</button>
-                  <button id="nleDeleteBtn" type="button" class="nle-tool-btn danger">🗑 Delete</button>
-                </div>
-                <div id="nleTimelineMeta" class="nle-muted mono">4 scenes · 16.0s</div>
+            <!-- Row 4: Minimalist Transport Bar -->
+            <div class="nle-transport-bar">
+              <div class="nle-tbar-left">
+                <button id="nleRedoBtn" type="button" class="nle-icon-ghost" title="Redo (Ctrl+Y)">↷</button>
+                <button id="nleDeleteBtn" type="button" class="nle-icon-ghost" title="Delete selected clip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </button>
+                <button id="nleDupBtn" type="button" class="nle-icon-ghost" title="Duplicate clip">⧉</button>
+                <button id="nleAddSceneBtn" type="button" class="nle-icon-ghost" title="Add scene">+ Scene</button>
+                <button id="nleMoveLeftBtn" type="button" class="nle-icon-ghost" title="Move clip left">←</button>
+                <button id="nleMoveRightBtn" type="button" class="nle-icon-ghost" title="Move clip right">→</button>
               </div>
+              <div class="nle-tbar-center">
+                <button id="nleJumpStartBtn" type="button" class="nle-icon-ghost" title="Start">«</button>
+                <button id="nleStepBackBtn" type="button" class="nle-icon-ghost" title="Back 1s">‹</button>
+                <button id="nlePlayBtn" type="button" class="nle-play-btn" title="Play / Pause (Space)">❚❚</button>
+                <button id="nleStepFwdBtn" type="button" class="nle-icon-ghost" title="Forward 1s">›</button>
+                <button id="nleLoopBtn" type="button" class="nle-icon-ghost active" title="Loop">»</button>
+                <span id="nleTimecode" class="nle-timecode mono">00:00.0 / 00:16.0</span>
+              </div>
+              <div class="nle-tbar-right">
+                <button id="nleAspect169" type="button" class="nle-chip-btn active">16:9</button>
+                <button id="nleAspect916" type="button" class="nle-chip-btn">9:16</button>
+                <input id="nleZoomRange" type="range" min="18" max="68" step="2" value="38" class="nle-range" style="width:74px" title="Timeline zoom" />
+                <span id="nleTimelineMeta" class="nle-muted mono">4 · 16.0s</span>
+              </div>
+            </div>
 
-              <div class="nle-tl-body">
-                <div class="nle-track-labels">
-                  <div class="nle-tl-corner">TRACKS</div>
-                  <div class="nle-tl-label">V1 Video</div>
-                  <div class="nle-tl-label">FX Motion</div>
-                  <div class="nle-tl-label">T Captions</div>
-                  <div class="nle-tl-label">A1 Audio</div>
-                </div>
-                <div class="nle-timeline-scroll" id="nleTimelineScroll">
-                  <div class="nle-timeline-inner" id="nleTimelineInner">
-                    <div id="nleTimeRuler" class="nle-ruler"></div>
-                    <div id="nlePlayhead" class="nle-playhead"><div class="nle-playhead-cap"></div></div>
-                    <div id="nleTrackVideo" class="nle-track nle-track-v1"></div>
-                    <div id="nleTrackFx" class="nle-track nle-track-fx"></div>
-                    <div id="nleTrackCaptions" class="nle-track nle-track-t"></div>
-                    <div id="nleTrackAudio" class="nle-track nle-track-a1"></div>
+            <!-- Row 5: Minimalist Filmstrip Timeline with Acid-Yellow Playhead -->
+            <div class="nle-timeline-dock">
+              <div class="nle-timeline-scroll" id="nleTimelineScroll">
+                <div class="nle-timeline-inner" id="nleTimelineInner">
+                  <div id="nleTimeRuler" class="nle-ruler"></div>
+                  <div id="nlePlayhead" class="nle-playhead">
+                    <div id="nlePlayheadPill" class="nle-playhead-pill mono">00:00</div>
+                    <div class="nle-playhead-dot"></div>
                   </div>
+                  <div id="nleTrackFx" class="nle-track nle-track-fx"></div>
+                  <div id="nleTrackVideo" class="nle-track nle-track-v1"></div>
+                  <div id="nleTrackCaptions" class="nle-track nle-track-t"></div>
+                  <div id="nleTrackAudio" class="nle-track nle-track-a1"></div>
                 </div>
               </div>
             </div>
@@ -2041,7 +2133,7 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="editor.js?v=1"></script>
-    <script src="app.js?v=43"></script>
+    <script src="editor.js?v=2"></script>
+    <script src="app.js?v=44"></script>
   </body>
 </html>

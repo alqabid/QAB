@@ -91,6 +91,12 @@ import {
   normalizeShortEditStyle,
 } from "../scripts/wisdom.mjs";
 import { applyDocumentaryEditorTimeline } from "../scripts/documentary.mjs";
+import {
+  buildEditorEdl,
+  buildEditorGradeFilter,
+  parseSceneCutTimestamps,
+  parseSilenceDetectLog,
+} from "../scripts/lib/editor-hub.mjs";
 import { planWisdomVisualBeats } from "../scripts/lib/wisdom-director.mjs";
 import {
   normalizeThumbnailMode,
@@ -2808,4 +2814,69 @@ test("CapCut-style interactive multi-track video editor binds all studios and ba
   const inputsSection = wfSrc.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
   const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
   assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
+});
+
+test("Matte Studio Video Editor UI, Backend Editor Hub API, and open-source auto-editing engines", () => {
+  const silenceLog = [
+    "[silencedetect @ 0x1] silence_start: 2.50",
+    "[silencedetect @ 0x1] silence_end: 4.10 | silence_duration: 1.60",
+    "[silencedetect @ 0x1] silence_start: 8.00",
+    "[silencedetect @ 0x1] silence_end: 9.20 | silence_duration: 1.20",
+  ].join("\n");
+  const keeps = parseSilenceDetectLog(silenceLog, 12.0, { minSilenceSec: 0.65, padSec: 0.12 });
+  assert.equal(keeps.length, 3);
+  assert.deepEqual(keeps[0], { startSec: 0, endSec: 2.62 });
+  assert.deepEqual(keeps[1], { startSec: 3.98, endSec: 8.12 });
+  assert.deepEqual(keeps[2], { startSec: 9.08, endSec: 12 });
+
+  const sceneLog = [
+    "[Parsed_showinfo_1] n:0 pts_time:0.20",
+    "[Parsed_showinfo_1] n:1 pts_time:2.40",
+    "[Parsed_showinfo_1] n:2 pts_time:3.10",
+    "[Parsed_showinfo_1] n:3 pts_time:5.80",
+  ].join("\n");
+  const cuts = parseSceneCutTimestamps(sceneLog, { minGapSec: 1.5 });
+  assert.deepEqual(cuts, [2.4, 5.8]);
+
+  assert.equal(buildEditorGradeFilter("original"), "");
+  assert.match(buildEditorGradeFilter("teal-amber"), /colorbalance/);
+  assert.match(buildEditorGradeFilter("midnight"), /eq=contrast/);
+
+  const edl = buildEditorEdl({
+    title: "Discipline Cut",
+    clips: [
+      { headline: "Hook", durationSec: 4, narration: "Stay focused." },
+      { headline: "Shift", durationSec: 5, narration: "Build daily." },
+    ],
+  });
+  assert.match(edl, /TITLE: DISCIPLINE CUT/);
+  assert.match(edl, /001\s+AX\s+V\s+C\s+00:00:00:00 00:00:04:00 00:00:00:00 00:00:04:00/);
+  assert.match(edl, /002\s+AX\s+V\s+C\s+00:00:00:00 00:00:05:00 00:00:04:00 00:00:09:00/);
+
+  const hubSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "api", "editor-hub.js"), "utf8");
+  for (const act of ['"search-web"', '"import-url"', '"auto-edit"', '"status"']) {
+    assert.ok(hubSrc.includes(act), `Missing action ${act} in docs/api/editor-hub.js`);
+  }
+
+  const cssSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "styles.css"), "utf8");
+  assert.match(cssSrc, /#211f20/i);
+  assert.match(cssSrc, /#f05454/i);
+  assert.match(cssSrc, /#e3ec58/i);
+
+  const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  for (const id of [
+    "nleGridToggleBtn",
+    "nleAutoEditBtn",
+    "nleAssetsDrawer",
+    "nleInspectorDrawer",
+    "nleZoomDial",
+    "nlePlayheadPill",
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing matte studio element id="${id}"`);
+  }
+
+  const editorSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "editor.js"), "utf8");
+  for (const fn of ["searchWebAssets", "importAnyWebUrl", "runAutoEditEngine", "exportLocalPreviewWebM"]) {
+    assert.ok(editorSrc.includes(fn), `Missing editor function ${fn}`);
+  }
 });

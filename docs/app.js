@@ -6432,6 +6432,7 @@ function renderSavedDocumentaries() {
               : ""
           }
           <button type="button" class="pill-btn pill-soft doc-load-btn" data-docid="${escapeHtml(d.id)}" style="padding:6px 12px; font-size:12px">Load</button>
+          <button type="button" class="pill-btn pill-soft doc-edit-btn" data-docedit="${escapeHtml(d.id)}" style="padding:6px 12px; font-size:12px">Edit</button>
           ${
             d.youtubeUrl
               ? `<a href="${escapeHtml(d.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-dark" style="padding:6px 12px; font-size:12px">Watch ↗</a>`
@@ -6445,6 +6446,13 @@ function renderSavedDocumentaries() {
 
   container.querySelectorAll(".doc-resume-btn").forEach((btn) => {
     btn.addEventListener("click", () => handleResumeDocumentary(btn.dataset.docid));
+  });
+
+  container.querySelectorAll(".doc-edit-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = (state.documentaries || []).find((x) => x.id === btn.dataset.docedit);
+      if (found) window.QabVideoEditor?.openDocumentaryInEditor?.(JSON.parse(JSON.stringify(found)));
+    });
   });
 
   container.querySelectorAll(".doc-load-btn").forEach((btn) => {
@@ -7644,7 +7652,18 @@ window.__qabStudioBridge = {
     renderDocumentaryDossier();
     await handlePublishDocumentary();
   },
-  async publishWisdomFromEditor({ items, title, aspect, editStyle, thumbMode, musicTrack, musicVolume, editorBeats }) {
+  async publishWisdomFromEditor({
+    items,
+    title,
+    aspect,
+    editStyle,
+    thumbMode,
+    musicTrack,
+    musicVolume,
+    autoTrimSilence,
+    colorGrade,
+    editorBeats,
+  }) {
     if (!requireAuth()) return;
     const list = Array.isArray(items) ? items : items ? [items] : [];
     const ids = list.map((x) => x.id).filter(Boolean);
@@ -7666,6 +7685,8 @@ window.__qabStudioBridge = {
         thumbMode,
         musicTrack,
         musicVolume,
+        autoTrimSilence,
+        colorGrade,
         editorBeats,
       }),
       privacy_status: privacy,

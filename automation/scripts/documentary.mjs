@@ -39,6 +39,7 @@ import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { generateFreeAiImage, relightSubjectWithIcLight } from "./lib/free-image.mjs";
 import { searchTopicVisualReferences, stripWikiDisambiguation } from "./lib/visual-search.mjs";
 import { extractBestVideoFrameThumbnail, normalizeThumbnailMode } from "./lib/video-frame-thumb.mjs";
+import { buildEditorGradeFilter } from "./lib/editor-hub.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getGeminiImageModels } from "./lib/gemini.mjs";
 import {
@@ -198,8 +199,23 @@ export function applyDocumentaryEditorTimeline({
 
   const showCaptions =
     typeof timeline.showCaptions === "boolean" ? timeline.showCaptions : true;
+  const colorGrade = String(timeline.colorGrade || "original").trim().toLowerCase();
+  const colorGradeFilter = buildEditorGradeFilter(colorGrade);
+  const autoTrimSilence = Boolean(timeline.autoTrimSilence);
+  const smartSceneCuts = Boolean(timeline.smartSceneCuts);
+  const zoomScale = Math.max(0.8, Math.min(1.5, Number(timeline.zoomScale) || 1));
 
-  return { beats, musicSrc, musicBaseVolume, showCaptions };
+  return {
+    beats,
+    musicSrc,
+    musicBaseVolume,
+    showCaptions,
+    colorGrade,
+    colorGradeFilter,
+    autoTrimSilence,
+    smartSceneCuts,
+    zoomScale,
+  };
 }
 
 function loadDocsQueue() {

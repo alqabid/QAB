@@ -34,6 +34,7 @@ import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mj
 import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
 import { extractBestVideoFrameThumbnail, normalizeThumbnailMode } from "./lib/video-frame-thumb.mjs";
 import { planWisdomVisualBeats } from "./lib/wisdom-director.mjs";
+import { buildEditorGradeFilter, detectAndTrimSilence } from "./lib/editor-hub.mjs";
 
 const FPS = 30;
 const SHORT_MAX_SEC = 58.5;
@@ -733,16 +734,35 @@ async function prepareWisdomSegmentMedia({
   const hdPath = path.join(publicStageDir, hdName);
 
   await downloadWisdomClipAsset(cand, rawPath, { maxDurSec: perClipMaxSec });
-  const probe = await probeMedia(rawPath);
+  let sourceForRender = rawPath;
+  if (cand?._autoTrimSilence) {
+    try {
+      const trimmedPath = path.join(workDir, `trim-${segIndex + 1}-${attemptTag}.mp4`);
+      const trimRes = await detectAndTrimSilence(rawPath, trimmedPath, { minSilenceSec: 0.7, padSec: 0.14 });
+      if (trimRes?.trimmed && fs.existsSync(trimmedPath)) {
+        sourceForRender = trimmedPath;
+        console.log(`[WISDOM:AUTO-EDIT] Trimmed ${trimRes.savedSec}s dead air (${trimRes.segments.length} cuts).`);
+      }
+    } catch (trimErr) {
+      console.warn(`[WISDOM:AUTO-EDIT] Silence trim skipped: ${String(trimErr?.message || trimErr).slice(0, 90)}`);
+    }
+  }
+  const probe = await probeMedia(sourceForRender);
   const clipSec = Math.max(6, Math.min(perClipMaxSec, probe?.durationSec || perClipMaxSec));
 
-  const filter = buildWisdomClarityFilterSpec(requestedAspect);
+  const gradeFx = buildEditorGradeFilter(cand?._colorGrade || "original");
+  const filter = gradeFx
+    ? buildWisdomClarityFilterSpec(requestedAspect).replace(
+        "format=yuv420p",
+        `${gradeFx},format=yuv420p`
+      )
+    : buildWisdomClarityFilterSpec(requestedAspect);
   await runCommand(
     ffmpegPath,
     [
       "-y",
       "-i",
-      rawPath,
+      sourceForRender,
       "-t",
       String(clipSec),
       "-filter_complex",
@@ -903,7 +923,11 @@ export async function produceWisdomVideo(opts = {}) {
 
     try {
       prepared = await prepareWisdomSegmentMedia({
-        cand: { ...item },
+        cand: {
+          ...item,
+          _autoTrimSilence: Boolean(opts.autoTrimSilence),
+          _colorGrade: String(opts.colorGrade || "original"),
+        },
         segIndex: i,
         attemptTag: "p",
         workDir,
