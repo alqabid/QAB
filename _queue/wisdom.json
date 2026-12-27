@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:04:42.749Z",
+  "updatedAt": "2026-12-27T00:04:51.483Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -272,10 +272,11 @@
         "badge": "Fits Short (24s)",
         "detail": "24s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "READY",
+      "status": "QUEUED",
       "createdAt": "2026-12-15T22:27:59.451Z",
       "vibe": "real-talk",
-      "wisdomScore": 79
+      "wisdomScore": 79,
+      "queuedAt": "2026-12-27T00:04:51.099Z"
     },
     {
       "id": "wis_dm_xa60yyy_vqze",
