@@ -552,7 +552,7 @@
   {
     "id": "prop_my3mvcqe_7fc6",
     "createdAt": "2026-12-25T23:40:22.454Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "vibeCategory": "comedy",
     "streamerName": "Duke Dennis",
@@ -700,7 +700,9 @@
       ],
       "hookReason": "Viewers will stay to find out just how much money Duke Dennis is talking about.",
       "youtubeDescription": "Duke Dennis reacts to the crazy cost on stream. Original stream by @DUKE on Twitch. #dukedennis #twitch #shorts"
-    }
+    },
+    "publishedAt": "2026-12-27T01:18:11.085Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/EIM4D6IXO4w"
   },
   {
     "id": "prop_my3bbr19_6fca",
