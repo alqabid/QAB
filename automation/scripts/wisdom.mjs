@@ -128,6 +128,51 @@ export function normalizeShortEditStyle(raw = "original") {
   return VALID_SHORT_EDIT_STYLES.has(s) ? s : "original";
 }
 
+const VALID_WISDOM_SCENE_KINDS = new Set([
+  "speaker-spotlight",
+  "number-impact",
+  "contrast-shift",
+  "quote-thread",
+  "step-loop",
+  "kinetic-statement",
+]);
+
+/**
+ * Merges CapCut-style editor beat edits onto Whisper-timed visualBeats by index
+ * without breaking exact spoken frame boundaries.
+ */
+export function applyWisdomEditorOverrides(visualBeats = [], editorBeats = []) {
+  const base = Array.isArray(visualBeats) ? visualBeats : [];
+  const edits = Array.isArray(editorBeats) ? editorBeats : [];
+  if (edits.length === 0) return base;
+  return base.map((beat, idx) => {
+    const patch = edits[idx];
+    if (!patch || typeof patch !== "object") return beat;
+    const next = { ...beat };
+    const candKind = String(patch.sceneKind || "").trim();
+    if (VALID_WISDOM_SCENE_KINDS.has(candKind)) next.sceneKind = candKind;
+    if (typeof patch.eyebrow === "string" && patch.eyebrow.trim()) {
+      next.eyebrow = patch.eyebrow.trim().toUpperCase().slice(0, 26);
+    }
+    if (typeof patch.headline === "string" && patch.headline.trim()) {
+      next.headline = patch.headline.trim().slice(0, 72);
+    }
+    if (typeof patch.highlightWord === "string" && patch.highlightWord.trim()) {
+      next.highlightWord = patch.highlightWord.trim().split(/\s+/)[0].slice(0, 20);
+    }
+    if (typeof patch.contrastLeft === "string" && patch.contrastLeft.trim()) {
+      next.contrastLeft = patch.contrastLeft.trim().slice(0, 36);
+    }
+    if (typeof patch.contrastRight === "string" && patch.contrastRight.trim()) {
+      next.contrastRight = patch.contrastRight.trim().slice(0, 42);
+    }
+    if (typeof patch.accentColor === "string" && /^#[0-9a-f]{6}$/i.test(patch.accentColor.trim())) {
+      next.accentColor = patch.accentColor.trim();
+    }
+    return next;
+  });
+}
+
 export const buildMonochromeFilterSpec = buildWisdomClarityFilterSpec;
 
 const WISDOM_LESSON_RE =
@@ -1020,7 +1065,7 @@ export async function produceWisdomVideo(opts = {}) {
       ? stripEmojisAndNoise(item.title).slice(0, 68)
       : segDerived.thumbQuote.slice(0, 68);
 
-    const visualBeats = await planWisdomVisualBeats({
+    const plannedVisualBeats = await planWisdomVisualBeats({
       captions: prepared.captionPages,
       transcript: prepared.segTranscript,
       durationSec: prepared.exactDurSec,
@@ -1028,6 +1073,10 @@ export async function produceWisdomVideo(opts = {}) {
       title: cleanSegTitle || "Life Wisdom",
       fps: FPS,
     });
+    const visualBeats =
+      i === 0 && Array.isArray(opts.editorBeats) && opts.editorBeats.length > 0
+        ? applyWisdomEditorOverrides(plannedVisualBeats, opts.editorBeats)
+        : plannedVisualBeats;
 
     segments.push({
       id: item.id || `seg-${i + 1}`,
@@ -1093,8 +1142,22 @@ export async function produceWisdomVideo(opts = {}) {
     "doc-warm-biography.mp3",
     "doc-tech-ambient.mp3",
   ];
-  const foundMusic = musicOrder.find((name) => fs.existsSync(path.join(musicDir, name)));
-  const musicSrc = foundMusic ? `audio/music/${foundMusic}` : undefined;
+  const reqTrack = String(opts.musicTrack || "").trim();
+  let musicSrc;
+  let musicBaseVolume = 0.018;
+  if (reqTrack === "none" || reqTrack === "off") {
+    musicSrc = undefined;
+    musicBaseVolume = 0;
+  } else if (reqTrack && /^[a-z0-9_.-]+\.mp3$/i.test(reqTrack) && fs.existsSync(path.join(musicDir, reqTrack))) {
+    musicSrc = `audio/music/${reqTrack}`;
+  } else {
+    const foundMusic = musicOrder.find((name) => fs.existsSync(path.join(musicDir, name)));
+    musicSrc = foundMusic ? `audio/music/${foundMusic}` : undefined;
+  }
+  if (reqTrack !== "none" && reqTrack !== "off" && opts.musicVolume !== undefined && opts.musicVolume !== null && opts.musicVolume !== "") {
+    const v = Number(opts.musicVolume);
+    if (Number.isFinite(v)) musicBaseVolume = Math.max(0, Math.min(0.2, v));
+  }
 
   const resolvedEditStyle = normalizeShortEditStyle(opts.editStyle || opts.edit_style || "original");
   const jobProps = {
@@ -1109,7 +1172,7 @@ export async function produceWisdomVideo(opts = {}) {
     durationInFrames: segments.reduce((a, s) => a + s.durationInFrames + (isCountdown ? 42 : 0), 0) + (isCountdown || requestedAspect === "16:9" ? 60 : 0),
     segments,
     musicSrc,
-    musicBaseVolume: 0.018,
+    musicBaseVolume,
   };
 
   const compId = requestedAspect === "16:9" ? "QabWisdomLong" : "QabWisdomShort";

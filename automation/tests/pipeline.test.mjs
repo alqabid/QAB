@@ -83,12 +83,14 @@ import {
   planMotionGraphicsForBeats,
 } from "../scripts/lib/motion-planner.mjs";
 import {
+  applyWisdomEditorOverrides,
   buildWisdomFallbackQueries,
   extractTopicSearchQuery,
   hasTopicOverlap,
   loadWisdomDb,
   normalizeShortEditStyle,
 } from "../scripts/wisdom.mjs";
+import { applyDocumentaryEditorTimeline } from "../scripts/documentary.mjs";
 import { planWisdomVisualBeats } from "../scripts/lib/wisdom-director.mjs";
 import {
   normalizeThumbnailMode,
@@ -2714,7 +2716,7 @@ test("Wisdom speech-only gate purges songs/diss/gossip and visual director drive
   const wisdomSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
   assert.match(wisdomSrc, /detectMusicOrFiller/);
   assert.match(wisdomSrc, /planWisdomVisualBeats/);
-  assert.match(wisdomSrc, /musicBaseVolume:\s*0\.018/);
+  assert.match(wisdomSrc, /musicBaseVolume\s*=\s*0\.018/);
 
   // Zero forbidden SVG turbulence or non-deterministic frame hook across src
   for (const rel of [
@@ -2727,4 +2729,83 @@ test("Wisdom speech-only gate purges songs/diss/gossip and visual director drive
     assert.equal(/<feTurbulence/.test(src), false, `Found feTurbulence in ${rel}`);
     assert.equal(/\buseFrame\(/.test(src), false, `Found forbidden frame hook in ${rel}`);
   }
+});
+
+test("CapCut-style interactive multi-track video editor binds all studios and backend timeline overrides", () => {
+  const editorSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "editor.js"), "utf8");
+  for (const sym of [
+    "window.QabVideoEditor",
+    "splitSelectedClipAtPlayhead",
+    "trimClipDuration",
+    "renderNleFrame",
+    "openDocumentaryInEditor",
+    "openWisdomInEditor",
+    "openShortInEditor",
+    "openNewsInEditor",
+    "renderLiveRenderPanel",
+  ]) {
+    assert.ok(editorSrc.includes(sym), `Missing symbol in docs/editor.js: ${sym}`);
+  }
+
+  const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  for (const marker of [
+    'data-nav="editor"',
+    'id="page-editor"',
+    'id="nlePreviewCanvas"',
+    'id="nleTrackVideo"',
+    'id="nleTrackFx"',
+    'id="nleTrackCaptions"',
+    'id="nleTrackAudio"',
+    'id="nlePlayhead"',
+    'id="nleSplitBtn"',
+    'id="nlePublishBtn"',
+    'src="editor.js',
+  ]) {
+    assert.ok(html.includes(marker), `Missing editor markup in docs/index.html: ${marker}`);
+  }
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJs, /"editor"/);
+  assert.match(appJs, /window\.__qabStudioBridge/);
+  assert.match(appJs, /d\.thumbnail\.mode === "custom"[\s\S]{0,120}"video-frame"/);
+
+  // Documentary backend honors editorTimeline overrides & manual transitions
+  const musicDir = path.resolve(AUTOMATION_ROOT, "public", "audio", "music");
+  const applied = applyDocumentaryEditorTimeline({
+    doc: { editorTimeline: { musicTrack: "none", showCaptions: false } },
+    renderedBeats: [
+      { id: "b1", transitionIn: "fade" },
+      { id: "b2", transitionIn: "fade" },
+    ],
+    userTransitionsByIndex: new Map([[1, "whip-pan"]]),
+    musicDir,
+    defaultMusicSrc: "audio/music/doc-noir-piano.mp3",
+    defaultMusicVolume: 0.085,
+  });
+  assert.equal(applied.beats[0].transitionIn, "fade");
+  assert.equal(applied.beats[1].transitionIn, "whip-pan");
+  assert.equal(applied.musicSrc, undefined);
+  assert.equal(applied.musicBaseVolume, 0);
+  assert.equal(applied.showCaptions, false);
+
+  // Wisdom backend merges editor beat overrides without altering Whisper frame bounds
+  const merged = applyWisdomEditorOverrides(
+    [
+      { id: "wb-1", startFrame: 0, endFrame: 120, sceneKind: "speaker-spotlight", headline: "Old", highlightWord: "OLD", accentColor: "#f59e0b" },
+    ],
+    [
+      { sceneKind: "contrast-shift", headline: "Discipline Beats Talent", highlightWord: "DISCIPLINE", accentColor: "#e11d48" },
+    ]
+  );
+  assert.equal(merged[0].startFrame, 0);
+  assert.equal(merged[0].endFrame, 120);
+  assert.equal(merged[0].sceneKind, "contrast-shift");
+  assert.equal(merged[0].headline, "Discipline Beats Talent");
+  assert.equal(merged[0].highlightWord, "DISCIPLINE");
+  assert.equal(merged[0].accentColor, "#e11d48");
+
+  const wfSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  const inputsSection = wfSrc.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+  const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
+  assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
 });

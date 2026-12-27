@@ -142,6 +142,66 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
   return out;
 }
 
+const VALID_EDITOR_TRANSITIONS = new Set([
+  "whip-pan",
+  "crash-zoom-burn",
+  "rack-focus",
+  "shutter-snap",
+  "fade",
+]);
+
+/**
+ * Pure helper applying CapCut-style editor timeline overrides (manual transitions,
+ * background music track/volume, caption visibility) without overwriting untouched beats.
+ */
+export function applyDocumentaryEditorTimeline({
+  doc = {},
+  renderedBeats = [],
+  userTransitionsByIndex = new Map(),
+  musicDir = "",
+  defaultMusicSrc = "",
+  defaultMusicVolume = 0.085,
+} = {}) {
+  const timeline = doc?.editorTimeline || {};
+  const beats = (Array.isArray(renderedBeats) ? renderedBeats : []).map((rb, idx) => {
+    const manualT = userTransitionsByIndex.get(idx);
+    if (manualT && VALID_EDITOR_TRANSITIONS.has(manualT)) {
+      return { ...rb, transitionIn: manualT };
+    }
+    return rb;
+  });
+
+  let musicSrc = defaultMusicSrc || undefined;
+  let musicBaseVolume = defaultMusicVolume;
+  const reqTrack = String(timeline.musicTrack || "").trim();
+  if (reqTrack === "none" || reqTrack === "off") {
+    musicSrc = undefined;
+    musicBaseVolume = 0;
+  } else if (reqTrack && /^[a-z0-9_.-]+\.mp3$/i.test(reqTrack) && musicDir) {
+    const candidateAbs = path.join(musicDir, reqTrack);
+    if (fs.existsSync(candidateAbs)) {
+      musicSrc = `audio/music/${reqTrack}`;
+    }
+  }
+  if (
+    reqTrack !== "none" &&
+    reqTrack !== "off" &&
+    timeline.musicVolume !== undefined &&
+    timeline.musicVolume !== null &&
+    timeline.musicVolume !== ""
+  ) {
+    const vol = Number(timeline.musicVolume);
+    if (Number.isFinite(vol)) {
+      musicBaseVolume = Math.max(0, Math.min(0.25, vol));
+    }
+  }
+
+  const showCaptions =
+    typeof timeline.showCaptions === "boolean" ? timeline.showCaptions : true;
+
+  return { beats, musicSrc, musicBaseVolume, showCaptions };
+}
+
 function loadDocsQueue() {
   if (!fs.existsSync(DOCS_QUEUE_PATH)) return { updatedAt: "", items: [] };
   try {
@@ -1492,10 +1552,23 @@ export async function produceDocumentary(opts = {}) {
           socialVideoUrls = socFallback.socialVideoUrls || [];
         }
         // Add user-pasted non-video reference URLs (e.g. sec.gov, ftc.gov, official blogs) into bibliography citations
-        if (Array.isArray(queuedDoc?.customMediaUrls) && queuedDoc.customMediaUrls.length > 0) {
+        const beatCustomMedia = flatBeats
+          .map((b) => String(b?.customMediaUrl || "").trim())
+          .filter((u) => /^https?:\/\//i.test(u))
+          .map((url) => ({
+            url,
+            platform: "editor",
+            credit: "Editor Media",
+            isVideoCandidate: /\.(mp4|webm|mov)(\?|$)/i.test(url) || /youtube\.com|youtu\.be|dailymotion\.com|tiktok\.com/i.test(url),
+          }));
+        const combinedCustomMedia = [
+          ...(Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : []),
+          ...beatCustomMedia,
+        ];
+        if (combinedCustomMedia.length > 0) {
           const existingBib = Array.isArray(research.bibliography) ? [...research.bibliography] : [];
           const seenBib = new Set(existingBib.map((b) => String(b?.url || "").toLowerCase()));
-          for (const ref of queuedDoc.customMediaUrls) {
+          for (const ref of combinedCustomMedia) {
             const u = String(ref?.url || "").trim();
             if (!u || ref?.isVideoCandidate || seenBib.has(u.toLowerCase())) continue;
             seenBib.add(u.toLowerCase());
@@ -1519,7 +1592,7 @@ export async function produceDocumentary(opts = {}) {
           projectId,
           {
             socialVideoUrls,
-            customMediaUrls: Array.isArray(queuedDoc?.customMediaUrls) ? queuedDoc.customMediaUrls : [],
+            customMediaUrls: combinedCustomMedia,
             maxClips: 10,
             smartEditing: engineConfig.smartEditing !== false,
           }
@@ -1771,7 +1844,14 @@ export async function produceDocumentary(opts = {}) {
           const isChapterOpener = bIdx === 0;
           const openerPad = isChapterOpener ? (opts.demo ? 1.2 : 1.45) : 0.45;
           console.log(`[DOC:VO] Beat ${globalBeatIdx} (${audioDurSec.toFixed(1)}s, ${captions.length} caption pages) ready.`);
-          const beatFrames = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
+          const requestedDurSec = Number(b.durationSec);
+          const minFramesFromVo = Math.max(60, Math.round((audioDurSec + openerPad) * FPS));
+          const beatFrames =
+            Number.isFinite(requestedDurSec) && requestedDurSec >= 2
+              ? voRel
+                ? Math.max(minFramesFromVo, Math.round(requestedDurSec * FPS))
+                : Math.max(60, Math.round(requestedDurSec * FPS))
+              : minFramesFromVo;
 
           if (cursorFrames + beatFrames + 300 > docMaxFrames) {
             console.warn(`[DOC] Reached ${Math.round(docMaxFrames / FPS)}s runtime ceiling; closing chapters cleanly.`);
@@ -1903,6 +1983,7 @@ export async function produceDocumentary(opts = {}) {
             timelineNodes: resolvedLayout === "timeline-arc" && timelineSummary.length ? timelineSummary : undefined,
             musicSnippet: snippetPick,
             citationLabel,
+            transitionIn: VALID_EDITOR_TRANSITIONS.has(String(b.transitionIn || "")) ? b.transitionIn : undefined,
             sfx: isChapterOpener ? "whoosh" : "none",
           });
 
@@ -1912,6 +1993,12 @@ export async function produceDocumentary(opts = {}) {
       }
 
       const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+      const userTransitionsByIndex = new Map();
+      renderedBeats.forEach((rb, idx) => {
+        if (rb.transitionIn && VALID_EDITOR_TRANSITIONS.has(rb.transitionIn)) {
+          userTransitionsByIndex.set(idx, rb.transitionIn);
+        }
+      });
       renderedBeats = assignShotcraftRecipesToBeats(renderedBeats, {
         visualStyle: doc.visualStyle || "cinematic-hybrid",
       });
@@ -1920,6 +2007,12 @@ export async function produceDocumentary(opts = {}) {
         localImages,
         research,
         topic: doc.canonicalTitle || topic,
+      });
+      renderedBeats.forEach((rb, idx) => {
+        const manualT = userTransitionsByIndex.get(idx);
+        if (manualT && VALID_EDITOR_TRANSITIONS.has(manualT)) {
+          rb.transitionIn = manualT;
+        }
       });
       if (!opts.demo && engineConfig.musicEngine === "ace-step") {
         const aceOut = path.join(publicStageDir, "acestep-score.mp3");
@@ -1987,6 +2080,21 @@ export async function produceDocumentary(opts = {}) {
       }
       console.log(`[DOC:CKPT] Resumed: restored final rendered MP4 (${renderedDurationSec}s) -> ${finalVideoPath}`);
     } else {
+      const musicDirForEditor = path.join(PATHS.automation, "public", "audio", "music");
+      const userTMap = new Map();
+      flatBeats.forEach((fb, idx) => {
+        const tr = String(fb?.transitionIn || "").trim();
+        if (VALID_EDITOR_TRANSITIONS.has(tr)) userTMap.set(idx, tr);
+      });
+      const editorApplied = applyDocumentaryEditorTimeline({
+        doc,
+        renderedBeats,
+        userTransitionsByIndex: userTMap,
+        musicDir: musicDirForEditor,
+        defaultMusicSrc: musicSrc,
+        defaultMusicVolume: 0.085,
+      });
+
       const jobProps = {
         projectId,
         topic,
@@ -2000,12 +2108,12 @@ export async function produceDocumentary(opts = {}) {
         brandHandle: "@qabid1",
         fps: FPS,
         durationInFrames: Math.min(docMaxFrames, Math.max(90, cursorFrames + 300)),
-        showCaptions: true,
-        beats: renderedBeats,
+        showCaptions: editorApplied.showCaptions,
+        beats: editorApplied.beats,
         verifiedSocials: research.verifiedSocials || [],
         bibliography: research.bibliography || [],
-        musicSrc,
-        musicBaseVolume: 0.085,
+        musicSrc: editorApplied.musicSrc,
+        musicBaseVolume: editorApplied.musicBaseVolume,
         heroImageSrc,
       };
 

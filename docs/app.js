@@ -7,7 +7,7 @@ const CONFIG = {
   themeStorageKey: "qab_theme_v1",
 };
 
-const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "documentary", "news", "wisdom", "approvals", "tracker", "published"]);
+const VALID_PAGES = new Set(["home", "create", "cartoon", "storyboard", "documentary", "news", "wisdom", "editor", "approvals", "tracker", "published"]);
 
 const DEFAULT_STREAMERS = [
   "Kai Cenat",
@@ -334,6 +334,9 @@ function navigateTo(pageName) {
   });
   if (window.location.hash !== `#${target}`) {
     history.replaceState(null, "", `#${target}`);
+  }
+  if (target === "editor") {
+    window.QabVideoEditor?.onEnterEditor?.();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1913,6 +1916,7 @@ function renderTracker() {
       }
     })
   );
+  window.QabVideoEditor?.renderLiveRenderPanel?.();
 }
 
 function renderPublishedHistory() {
@@ -5676,7 +5680,12 @@ function syncActiveDocEditsFromDom() {
   d.youtubeTitle = document.getElementById("docTitleInput")?.value?.trim() || d.youtubeTitle;
   d.logline = document.getElementById("docLoglineInput")?.value?.trim() || d.logline;
   d.thumbnail = d.thumbnail || {};
-  d.thumbnail.mode = d.thumbnail.mode === "custom" ? "custom" : "generated";
+  d.thumbnail.mode =
+    d.thumbnail.mode === "custom"
+      ? "custom"
+      : d.thumbnail.mode === "generated"
+        ? "generated"
+        : "video-frame";
   d.thumbnail.documentaryTitle = d.youtubeTitle || d.thumbnail.documentaryTitle;
   d.thumbnail.displayWord =
     document.getElementById("docThumbWordInput")?.value?.trim().toUpperCase() || d.thumbnail.displayWord;
@@ -6791,6 +6800,7 @@ function renderWisdomFeed() {
             <button type="button" class="pill-btn pill-dark wisdom-pub-short" data-widpub="${escapeHtml(item.id)}" style="padding:7px 13px; font-size:12px">
               ${showLongBtn ? "Short Cut" : "Post HD Short"}
             </button>
+            <button type="button" class="pill-btn pill-soft wisdom-edit-btn" data-widedit="${escapeHtml(item.id)}" style="padding:7px 11px; font-size:12px">Edit</button>
             ${
               showLongBtn
                 ? `<button type="button" class="pill-btn pill-outline wisdom-pub-long" data-widlong="${escapeHtml(item.id)}" style="padding:7px 12px; font-size:12px">Long 16:9</button>`
@@ -6809,6 +6819,12 @@ function renderWisdomFeed() {
     })
     .join("")}</div>`;
 
+  container.querySelectorAll("[data-widedit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = (state.wisdomItems || []).find((x) => x.id === btn.dataset.widedit);
+      if (found) window.QabVideoEditor?.openWisdomInEditor?.(found, Number(found.durationSec || 0) > 62 ? "long" : "short");
+    });
+  });
   container.querySelectorAll("[data-widselect]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.widselect;
@@ -7579,7 +7595,130 @@ function bindWisdomEvents() {
     renderWisdomFeed();
   });
   document.getElementById("wisdomCompileBtn")?.addEventListener("click", handleCompileWisdomCountdown);
+  document.getElementById("wisdomOpenEditorBtn")?.addEventListener("click", () => {
+    const ids = state.wisdomSelectedIds || [];
+    const picked = (state.wisdomItems || []).filter((x) => ids.includes(x.id));
+    const mode = document.getElementById("wisdomCompileFormatSelect")?.value || "short";
+    if (picked.length > 0) window.QabVideoEditor?.openWisdomInEditor?.(picked, mode);
+    else navigateTo("editor");
+  });
+  document.getElementById("docOpenEditorBtn")?.addEventListener("click", () => {
+    if (state.activeDoc) {
+      syncActiveDocEditsFromDom();
+      window.QabVideoEditor?.openDocumentaryInEditor?.(state.activeDoc);
+    } else {
+      navigateTo("editor");
+    }
+  });
+  document.getElementById("createOpenEditorBtn")?.addEventListener("click", () => {
+    const streamer = document.getElementById("streamerInput")?.value?.trim() || state.selectedStreamer || "";
+    const youtubeUrl = document.getElementById("youtubeUrlInput")?.value?.trim() || "";
+    const editStyle = document.getElementById("createEditStyleSelect")?.value || "motion-graphics";
+    const thumbMode = document.getElementById("createThumbModeSelect")?.value || "video-frame";
+    window.QabVideoEditor?.openShortInEditor?.({
+      title: youtubeUrl ? "YouTube Link Short" : streamer || "Live Short",
+      streamer,
+      youtubeUrl,
+      format: state.selectedFormat || "clip",
+      editStyle,
+      thumbMode,
+    });
+  });
 }
+
+window.__qabStudioBridge = {
+  getState: () => state,
+  navigateTo,
+  showToast,
+  requireAuth,
+  async saveDocumentaryFromEditor(doc) {
+    if (!requireAuth()) return;
+    state.activeDoc = doc;
+    renderDocumentaryDossier();
+    await saveDocumentaryToRepo("DRAFT");
+    showToast("Saved Video Editor timeline edits!", "success");
+  },
+  async publishDocumentaryFromEditor(doc) {
+    if (!requireAuth()) return;
+    state.activeDoc = doc;
+    renderDocumentaryDossier();
+    await handlePublishDocumentary();
+  },
+  async publishWisdomFromEditor({ items, title, aspect, editStyle, thumbMode, musicTrack, musicVolume, editorBeats }) {
+    if (!requireAuth()) return;
+    const list = Array.isArray(items) ? items : items ? [items] : [];
+    const ids = list.map((x) => x.id).filter(Boolean);
+    if (ids.length === 0) {
+      showToast("Load a Wisdom clip into the editor first to publish.", "error");
+      return;
+    }
+    const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
+    const ok = await triggerWorkflow({
+      action: "publish-wisdom",
+      wisdom_config: JSON.stringify({
+        ids,
+        id: ids.length === 1 ? ids[0] : undefined,
+        isCountdown: ids.length > 1,
+        mode: aspect === "16:9" ? "long" : "short",
+        aspect,
+        customTitle: title,
+        editStyle,
+        thumbMode,
+        musicTrack,
+        musicVolume,
+        editorBeats,
+      }),
+      privacy_status: privacy,
+    });
+    if (ok) {
+      showToast("Queued edited Wisdom video for YouTube!", "success", {
+        actionLabel: "Open Queue",
+        onAction: () => navigateTo("tracker"),
+      });
+      setTimeout(refreshAll, 2500);
+    }
+  },
+  async publishShortFromEditor(cfg = {}) {
+    if (!requireAuth()) return;
+    const ok = await triggerWorkflow({
+      action: "live",
+      format: cfg.format || "clip",
+      max_posts: "1",
+      streamer: cfg.streamer || "",
+      youtube_url: cfg.youtubeUrl || "",
+      override_thumb_style: cfg.thumbMode === "generated" ? "generated" : "video-frame",
+      cartoon_config: JSON.stringify({ editStyle: cfg.editStyle || "motion-graphics" }),
+    });
+    if (ok) {
+      showToast("Queued edited Short for rendering & upload!", "success", {
+        actionLabel: "Open Queue",
+        onAction: () => navigateTo("tracker"),
+      });
+      setTimeout(refreshAll, 2500);
+    }
+  },
+  async publishNewsFromEditor({ story, headline, editStyle }) {
+    if (!requireAuth()) return;
+    if (!story?.id) {
+      showToast("Load a News story into the editor first to publish.", "error");
+      return;
+    }
+    const ok = await triggerWorkflow({
+      action: "publish-news",
+      news_id: story.id,
+      news_category: story.category || "world",
+      news_region: story.region || state.newsRegion || "global",
+      news_style: editStyle || state.newsStyle || "editorial-explainer",
+    });
+    if (ok) {
+      showToast("Queued edited News Short!", "success", {
+        actionLabel: "Open Queue",
+        onAction: () => navigateTo("tracker"),
+      });
+      setTimeout(refreshAll, 2500);
+    }
+  },
+};
 
 async function init() {
   try {
