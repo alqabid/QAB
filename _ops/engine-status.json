@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-proposal",
-  "proposalId": "prop_my3mvcqe_7fc6",
-  "runNumber": 365,
-  "runId": 52036104356,
+  "action": "publish-wisdom",
+  "proposalId": "doc_my52ixju_bbb1",
+  "runNumber": 358,
+  "runId": 52023348302,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "",
+  "category": "completed",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T01:18:11.086Z"
+  "updatedAt": "2026-12-27T01:18:17.833Z"
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T01:18:13.948Z",
+  "updatedAt": "2026-12-27T01:18:20.412Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -690,11 +690,14 @@
         "badge": "Long Clip (>7m)",
         "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T18:57:11.474Z",
       "vibe": "all",
       "wisdomScore": 65,
-      "queuedAt": "2026-12-27T01:10:28.666Z"
+      "queuedAt": "2026-12-27T01:10:28.666Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/mq5sg0jBRJ8",
+      "renderedTitle": "Keanu Reeves' Humble Success Story",
+      "publishedAt": "2026-12-27T01:18:17.831Z"
     },
     {
       "id": "wis_dm_x8fp5yy_cnqq",
@@ -905,6 +908,7 @@
     "https://www.youtube.com/watch?v=9igsh9iwmac",
     "https://www.pinterest.com/pin/867435578262049734",
     "https://www.youtube.com/watch?v=mmcnymlrude",
-    "https://dailymotion.com/video/x8wiyx8"
+    "https://dailymotion.com/video/x8wiyx8",
+    "https://dailymotion.com/video/x7u7lc8"
   ]
 }
