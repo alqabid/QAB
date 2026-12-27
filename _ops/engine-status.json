@@ -1,17 +1,17 @@
 {
-  "state": "healed_retrying",
+  "state": "healing",
   "action": "publish-wisdom",
   "proposalId": "",
   "runNumber": 372,
   "runId": 52103153849,
-  "attempt": 1,
+  "attempt": 2,
   "maxAttempts": 2,
-  "category": "ytdlp_cookie_recovery",
+  "category": "diagnosing",
   "errorSummary": "[WISDOM] Failed: Error: Could not download matching English clip for \"Put God First - Denzel Washington Motivational \\u0026 Inspiring Commencement Speech\". Refusing to substitute an unrelated video. (yt-dlp exited with code 1: ERROR: [youtu",
-  "diagnosis": "YouTube download hit stale session cookies or an outdated yt-dlp extractor.",
-  "fixSummary": "Flushed yt-dlp cache, upgraded yt-dlp, and enabled cookieless multi-client retry.",
+  "diagnosis": "Attempt 2/2: Inspecting stack trace and preparing an automatic fix…",
+  "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T11:43:09.542Z"
+  "updatedAt": "2026-12-27T11:43:20.919Z"
 }
