@@ -8,6 +8,7 @@
 *.mp3
 !automation/public/audio/*.mp3
 !automation/public/audio/music/*.mp3
+!automation/public/audio/dossier/*.mp3
 *.m4a
 *.flac
 *.aac
