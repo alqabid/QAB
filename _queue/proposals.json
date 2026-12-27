@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_my6h9fx6_b3d8",
+    "createdAt": "2026-12-27T23:26:40.602Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "comedy",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/33a9c71f-c28c-49d0-9e8c-1f2f64ba5163/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/EphemeralCuteHamsterArsonNoSexy-u88KKrCxdvGH0tky",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:EphemeralCuteHamsterArsonNoSexy-u88KKrCxdvGH0tky",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/EphemeralCuteHamsterArsonNoSexy-u88KKrCxdvGH0tky",
+      "videoId": "2916135200",
+      "vodOffset": 796,
+      "createdAt": "2026-12-26T16:47:19Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "sp",
+      "viewCount": 19,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/33a9c71f-c28c-49d0-9e8c-1f2f64ba5163/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed: I don't know who 🤯 #shorts",
+      "hookHeadline": "ISHOWSPEED: I DON'T KNOW WHO",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "I DON'T KNOW",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer IShowSpeed reacting intensely to \"IShowSpeed: I don't know who\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "I DON'T",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed in a bespoke editorial portrait pose with warm rim lighting matching \"I don't know who\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 25.18,
+          "reason": "opening highlight"
+        },
+        {
+          "startSec": 29.96,
+          "endSec": 46.78,
+          "reason": "reaction punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what IShowSpeed just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "I DON'T KNOW"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "I DON'T KNOW"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "IShowSpeed caught everyone off guard — watch until the end!\nCredit: @ISHOWSPEED on TWITCH\nSource: https://www.twitch.tv/ishowspeed/clip/EphemeralCuteHamsterArsonNoSexy-u88KKrCxdvGH0tky\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IShowSpeed #fyp #news"
+    }
+  },
+  {
     "id": "prop_my64x5x3_7378",
     "createdAt": "2026-12-27T17:41:12.376Z",
     "status": "PENDING",
@@ -3835,143 +3958,5 @@
     },
     "publishedAt": "2026-12-21T14:46:33.926Z",
     "youtubeUrl": "https://www.youtube.com/shorts/oSIS6CTyRqw"
-  },
-  {
-    "id": "prop_mxu8vv92_c81d",
-    "createdAt": "2026-12-19T09:58:56.246Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d7459def-7198-4e02-a5a4-067df1f67a0f/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/LitigiousSpineyPastaEagleEye-tE6mtjIsxvczZQbE",
-      "videoId": "2940111158",
-      "vodOffset": 13485,
-      "createdAt": "2026-11-25T09:16:16Z",
-      "gameId": "509672",
-      "titleKey": "tota::nois-cria-kkkkkkkk",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "ÉNOIS CRIA KKKKKKKK",
-      "viewCount": 1593,
-      "durationSec": 16.4,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/d7459def-7198-4e02-a5a4-067df1f67a0f/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:SmoothUnusualLyrebirdHumbleLife-DyWhZ0vHyX62irKc",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/totaamc/clip/SmoothUnusualLyrebirdHumbleLife-DyWhZ0vHyX62irKc",
-        "videoId": "2940111158",
-        "vodOffset": 2188,
-        "createdAt": "2026-11-25T06:08:59Z",
-        "gameId": "509672",
-        "titleKey": "tota::covardia-com-eliza-kkkkkkkk",
-        "streamerName": "Tota",
-        "streamerHandle": "@TOTAAMC",
-        "platform": "TWITCH",
-        "title": "COVARDIA COM A ELIZA KKKKKKKK",
-        "viewCount": 1175,
-        "durationSec": 16.1,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0cecf20b-23ee-43c9-b1eb-0d59ad7c333b/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota Completely Snapped Over This 💀 #shorts",
-      "hookHeadline": "TOTA SNAPS OVER SNEAKERS",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "TAKE THEM OFF",
-      "thumbPill": "PURE CHAOS",
-      "thumbScenePrompt": "Cinematic dark documentary lighting illuminating a distressed streamer screaming at sandy footwear on a tropical island set with sharp rim lights and heavy shadows.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "TOTA",
-        "mainTitle": "NO SNEAKERS",
-        "bottomLine": "ON THE ISLAND",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota pointing aggressively downward in disbelief, wearing an oversized dark streetwear hoodie under harsh top-down studio spotlights against an ominous dim island backdrop."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 3,
-          "endSec": 15.6,
-          "reason": "chaotic rant about taking off shoes on an island"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 0.5,
-          "endSec": 11.5,
-          "reason": "playful banter and chaotic laughter reaction"
-        }
-      ],
-      "introVoText": "Tota could not believe what someone wore on stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 18,
-      "viralScore": 80,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "TAKE THEM OFF"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "TAKE THEM OFF"
-        }
-      ],
-      "hookReason": "The sheer confusion and explosive vocal outburst immediately compel viewers to find out who wore shoes where they shouldn't.",
-      "youtubeDescription": "Tota loses his mind over someone's footwear choice. Watch Tota live on TWITCH: https://twitch.tv/TOTAAMC\n\n#tota #twitch #streamer #clips #shorts"
-    },
-    "publishedAt": "2026-12-21T14:44:30.465Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/spkyruSI9_I"
   }
 ]

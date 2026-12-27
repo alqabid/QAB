@@ -1,6 +1,922 @@
 {
-  "updatedAt": "2026-12-27T17:47:40.647Z",
+  "updatedAt": "2026-12-27T23:32:08.686Z",
   "stories": [
+    {
+      "id": "wn_e59a1704eb",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "The Baltimore Ravens narrowly avoided a historic blown lead to the Browns",
+      "hookHeadline": "THE BALTIMORE RAVENS NARROWLY AVOIDED A HISTORIC BLOWN L",
+      "viralTitle": "The Baltimore Ravens narrowly avoided a historic blown lead to the Browns #shorts",
+      "summary": "The Baltimore Ravens narrowly avoided a historic blown lead to the Browns",
+      "sourceName": "NBC Sports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNM2huUXpmQzdaRDhHUVd0bGM4dlQtQ0JmS2REdUx0RHQxV1M4TFVnMHQtbG5GX09fbWZUcWJZeUxVczM3cjRVRl9iemd1ODBHTFlGeFdRb2lDRjdmSVZCR191Smxob3Y5dDlqVTBadk05aWwxMkxTaXNtU2hJVTFkWWVxbTZtbng0d0FxUjBLLU8yRFNHRC0tbzdoclFVdEEyUTREejZwaU5hc0VidDBLc0I3SUd0azhRZzluYkp2cTdlQTB6RFRoOW5ESks?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 23:26:59 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Ravens",
+      "createdAt": "2026-12-27T23:32:01.505Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Baltimore Ravens",
+          "canonicalTitle": "Baltimore Ravens",
+          "role": "NFL team in Baltimore, Maryland",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#worldnews",
+        "#breakingnews",
+        "#globalnews",
+        "#newsupdate",
+        "#dailynews",
+        "#BaltimoreRavens",
+        "#Browns",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Baltimore Ravens",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BaltimoreRavens",
+        "Browns",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "The Baltimore Ravens narrowly avoided a historic blown lead to the Browns\n\nReported via NBC Sports.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #worldnews #breakingnews #globalnews #newsupdate #dailynews #BaltimoreRavens #Browns #fyp #news",
+      "videoQueries": [
+        "Baltimore Ravens interview speech news",
+        "The Baltimore Ravens narrowly avoided news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "The Baltimore Ravens narrowly avoided a historic blown lead to the Browns.",
+          "layout": "full",
+          "speakerName": "Baltimore Ravens",
+          "speakerRole": "NFL team in Baltimore, Maryland",
+          "subjects": [
+            {
+              "name": "Baltimore Ravens",
+              "role": "NFL team in Baltimore, Maryland",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Baltimore Ravens news footage",
+          "visualPrompt": "News broadcast footage for The Baltimore Ravens narrowly avoided a historic blown lead to the Browns",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_84f8e4141c",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
+      "hookHeadline": "NFL WEEK 16 RECAP: CLEVELAND BROWNS 20, BALTIMORE RAVENS",
+      "viralTitle": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23 #shorts",
+      "summary": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
+      "sourceName": "PFF",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMTU1emJfZUdnTWc4WUQ1Wk11WkwtMWhLQmxYMWNOekU5LVFQekxBNG9lS3piS1ozdUZ4Z3lTSE1JM0NqUWZWem1TVXF1Qml3MFF2MDZ1dUdCY085QVhoLVZyVWV3NDNuWUxaUXB5aXNYLVpWaHluZmdBVHJFNTcyRzNMNU1VaWU2MWc?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 23:09:26 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Ravens",
+      "createdAt": "2026-12-27T23:32:02.114Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Cleveland Browns",
+          "canonicalTitle": "Cleveland Browns",
+          "role": "NFL team in Cleveland, Ohio",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "name": "Baltimore Ravens",
+          "canonicalTitle": "Baltimore Ravens",
+          "role": "NFL team in Baltimore, Maryland",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews",
+        "#highlights",
+        "#sportsshorts",
+        "#athlete",
+        "#breaking",
+        "#ClevelandBrowns",
+        "#BaltimoreRavens",
+        "#Week",
+        "#Recap"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "Cleveland Browns",
+        "Baltimore Ravens",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "ClevelandBrowns",
+        "BaltimoreRavens",
+        "Week",
+        "Recap"
+      ],
+      "youtubeDescription": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23\n\nReported via PFF.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #ClevelandBrowns #BaltimoreRavens #Week #Recap",
+      "videoQueries": [
+        "Cleveland Browns interview speech news",
+        "NFL Week Recap Cleveland Browns news clip",
+        "Baltimore Ravens news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23.",
+          "layout": "full",
+          "speakerName": "Cleveland Browns",
+          "speakerRole": "NFL team in Cleveland, Ohio",
+          "subjects": [
+            {
+              "name": "Cleveland Browns",
+              "role": "NFL team in Cleveland, Ohio",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Cleveland_Browns_logo.svg/500px-Cleveland_Browns_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Cleveland Browns news footage",
+          "visualPrompt": "News broadcast footage for NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_c45b3e3a1e",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)",
+      "hookHeadline": "WHY GILMORE GIRLS’ SCOTT PATTERSON KNEW MELISSA MCCARTHY",
+      "viralTitle": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie #shorts",
+      "summary": "Scott Patterson, aka Luke on 'Gilmore Girls,' chats with ET's Denny Directo at the taping of the 'Golden Eve' special in LA, which honored his fellow Stars Hollow resident, Melissa McCarthy, with the Carol Burnett Award. The ceremony airs on CBS and Paramount+ on Tuesday, Jan. 5, More from Entertainment Tonight: https:",
+      "sourceName": "Entertainment Tonight",
+      "sourceUrl": "https://www.youtube.com/watch?v=3QolsuhYoyQ",
+      "videoRefUrl": "https://www.youtube.com/watch?v=3QolsuhYoyQ",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-27T20:00:17+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:32:03.169Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/3QolsuhYoyQ/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Gilmore Girls",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Gilmore_Girls_Studio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#celebritynews",
+        "#popculture",
+        "#entertainment",
+        "#musicnews",
+        "#celeb",
+        "#GilmoreGirls",
+        "#ScottPatterson",
+        "#KnewMelissa",
+        "#Would"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Gilmore Girls",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "GilmoreGirls",
+        "ScottPatterson",
+        "KnewMelissa",
+        "Would"
+      ],
+      "youtubeDescription": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)\n\nReported via Entertainment Tonight.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GilmoreGirls #ScottPatterson #KnewMelissa #Would",
+      "videoQueries": [
+        "Gilmore Girls interview speech news",
+        "Why Gilmore Girls Scott Patterson news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive).",
+          "layout": "full",
+          "speakerName": "Gilmore Girls",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Gilmore Girls",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Gilmore_Girls_Studio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Gilmore Girls news footage",
+          "visualPrompt": "News broadcast footage for Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_fedcd564fe",
+      "category": "politics",
+      "region": "africa",
+      "newsStyle": "tabloid-brief",
+      "headline": "At G20 Summit, Tinubu urges global financial reforms",
+      "hookHeadline": "AT G20 SUMMIT, TINUBU URGES GLOBAL FINANCIAL REFORMS",
+      "viralTitle": "At G20 Summit, Tinubu urges global financial reforms #shorts",
+      "summary": "At G20 Summit, Tinubu urges global financial reforms",
+      "sourceName": "Premium Times Nigeria",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPckhZN0xqUTNISVpGS2ltTTZyVmZBSzYzcDRUODZGTlRPNC14dl9GSlNUT1JrQTl6QkRkbUFQakpna2Q4c3U0MW8ybWthRVlzNUxfX3ZZOGNwUW1QbTdzeWlER0JmVndKVVFNd2Vld3lyT3dDckttc1NtaGs3eWk5LVExd1doN2w2Y2Jua1FFUDR1SVNFVGpDTlh5Z0VIRmVzTXlLTw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 19:31:27 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:32:04.092Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg/1280px-G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "G20 Summit",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg/1280px-G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#G20Summit",
+        "#Summit",
+        "#Tinubu",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "G20 Summit",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "G20Summit",
+        "Summit",
+        "Tinubu",
+        "fyp"
+      ],
+      "youtubeDescription": "At G20 Summit, Tinubu urges global financial reforms\n\nReported via Premium Times Nigeria.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #G20Summit #Summit #Tinubu #fyp",
+      "videoQueries": [
+        "G20 Summit interview speech news",
+        "G20 Summit Tinubu urges global news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "At G20 Summit, Tinubu urges global financial reforms.",
+          "layout": "full",
+          "speakerName": "G20 Summit",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "G20 Summit",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg/1280px-G20_Summit_Monument_at_RK_Beach_Visakhapatnam_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "G20 Summit news footage",
+          "visualPrompt": "News broadcast footage for At G20 Summit, Tinubu urges global financial reforms",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_23ed5fe1f6",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’",
+      "hookHeadline": "OFFSET PRAISES DRAKE’S ‘ICEMAN’: ‘HE STEPPED ON SH*T’",
+      "viralTitle": "Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’ #shorts",
+      "summary": "Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQUkwLVNTT05hQTlmX3ZuVWR2ZHRMNF9fQ2twRHNaWmx1V3pvT1ZDb1ZpR01kdW5HS2VNdjFFaDJSTE5BNVFNTVd1a25wdmxxUGtWYjJDYnRCLW1lQi1CSEthUVBqRktPWFRqT1B1cUdJeE9xYXFIb1EtbnJGV0tuUjM1Qm1Ob2VsSERTbHlpbmxiNXQtU0hTMlhUTDN0S09pUjFmM05wZE5uM2VJRVhoUjdR?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 21:04:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:32:05.045Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#OffsetPraises",
+        "#Drake",
+        "#Stepped",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "OffsetPraises",
+        "Drake",
+        "Stepped",
+        "fyp"
+      ],
+      "youtubeDescription": "Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’\n\nReported via Yahoo.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #OffsetPraises #Drake #Stepped #fyp",
+      "videoQueries": [
+        "Offset Praises Drake ICEMAN Stepped news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Yahoo",
+          "subjects": [],
+          "videoQuery": "offset praises drake iceman news footage",
+          "visualPrompt": "News broadcast footage for Offset Praises Drake’s ‘ICEMAN’: ‘He Stepped on Sh*t’",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_98cb3f0c02",
+      "category": "world",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Browns QB Shedeur Sanders on his problems against Baltimore Ravens",
+      "hookHeadline": "SHEDEUR SANDERS FACES BALTIMORE RAVENS PRESSURE",
+      "viralTitle": "Shedeur Sanders Baltimore Ravens problems #shorts",
+      "summary": "Shedeur Sanders discusses his struggles against the Baltimore Ravens defense.",
+      "sourceName": "Akron Beacon Journal",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOa1o5QWhzNTA3QmdrZFVOdEFDOUdkb1hrU0RHeUhQNlJCRUZfSy1KUHFjVkh4ZGVlNUdNQWQtR1BOZHNvMkJrazBFS25CNm9kVm51dVctTWdTU2hYb0UtbUx5Q1N6Tl9OcWVEVW9OOEE3MHhYN19TeWR0Y3QxcnZfR3NBejE0NTlJU0lmWklBdVVjZ2xqMnJMUVBfSnVYTGoyaS1qcEV4aVNidVdEVTlvNVg3c3ZyOTY1UXJnQUdGMm0zVzhXMTkwbDhjUzYxNExNLXlVZ0RvYmh3WWVFSkFfTV9zYTE?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 23:22:03 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Browns",
+      "createdAt": "2026-12-27T23:26:51.367Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Baltimore Ravens",
+          "canonicalTitle": "Baltimore Ravens",
+          "role": "NFL team in Baltimore, Maryland",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#NFL",
+        "#Browns",
+        "#ShedeurSanders",
+        "#Ravens",
+        "#Football",
+        "#Shedeur",
+        "#NFLPlayoffs",
+        "#Sports",
+        "#ClevelandBrowns",
+        "#BaltimoreRavens",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "world news",
+        "daily news",
+        "qab",
+        "Baltimore Ravens",
+        "worldnews",
+        "breakingnews",
+        "globalnews",
+        "newsupdate",
+        "dailynews",
+        "BaltimoreRavens",
+        "Browns",
+        "ShedeurSanders",
+        "fyp",
+        "NFL",
+        "Ravens",
+        "Football"
+      ],
+      "youtubeDescription": "Browns QB Shedeur Sanders on his problems against Baltimore Ravens\nShedeur Sanders discusses his struggles against the Baltimore Ravens defense.\nReported via Akron Beacon Journal.\nFollow @qabid1 for fast daily world news.\n#NFL #Browns #ShedeurSanders #Ravens #Football #Shedeur #NFLPlayoffs #Sports #ClevelandBrowns #BaltimoreRavens #shorts #viral",
+      "videoQueries": [
+        "Shedeur Sanders postgame interview",
+        "Shedeur Sanders Baltimore Ravens game",
+        "Cleveland Browns QB press conference",
+        "NFL quarterback interview",
+        "Baltimore Ravens interview speech news",
+        "Browns Shedeur Sanders his problems news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Shedeur Sanders struggles against Ravens defense",
+          "layout": "full",
+          "videoQuery": "Shedeur Sanders postgame interview",
+          "speakerName": "Shedeur Sanders",
+          "speakerRole": "Cleveland Browns QB",
+          "subjects": [
+            {
+              "name": "Baltimore Ravens",
+              "role": "NFL team in Baltimore, Maryland",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Browns QB Shedeur Sanders on his problems against Baltimore Ravens",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Ravens defense dominated Browns offense",
+          "layout": "full",
+          "videoQuery": "Shedeur Sanders Baltimore Ravens game",
+          "speakerName": "Shedeur Sanders",
+          "speakerRole": "Cleveland Browns QB",
+          "subjects": [
+            {
+              "name": "Baltimore Ravens",
+              "role": "NFL team in Baltimore, Maryland",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Browns QB Shedeur Sanders on his problems against Baltimore Ravens",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Sanders seeks answers after rough outing",
+          "layout": "full",
+          "videoQuery": "Cleveland Browns QB press conference",
+          "speakerName": "Shedeur Sanders",
+          "speakerRole": "Cleveland Browns QB",
+          "subjects": [
+            {
+              "name": "Baltimore Ravens",
+              "role": "NFL team in Baltimore, Maryland",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Baltimore_Ravens_logo.svg/330px-Baltimore_Ravens_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Browns QB Shedeur Sanders on his problems against Baltimore Ravens",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_103c833fb4",
+      "category": "politics",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewed in 1 Week",
+      "hookHeadline": "PARAMOUNT'S 24-PART MILITARY THRILLER HIT SCORES OVER HA",
+      "viralTitle": "Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewe #shorts",
+      "summary": "Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewed in 1 Week",
+      "sourceName": "MovieWeb",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VQ1dZVDBxMl9vRHZnNXdtNTZGbm9obEN3NzJHdmlPdl9CUENKY1RJWTNySnp2MTVIa0J2SXVVUy14bHZNV2lfZ1hwZEI5LWVlTktyck1HLVUxUVJTclhPVVZTYXRkeXR6eWFDN21tdWdnT1JF?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 19:49:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:26:54.627Z",
+      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg/1280px-Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subjects": [
+        {
+          "name": "Part Military Thriller",
+          "role": "Public Figure",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg/1280px-Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#PartMilitaryThriller",
+        "#Paramount",
+        "#PartMilitary",
+        "#Thriller"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "Part Military Thriller",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "PartMilitaryThriller",
+        "Paramount",
+        "PartMilitary",
+        "Thriller"
+      ],
+      "youtubeDescription": "Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewed in 1 Week\n\nReported via MovieWeb.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #PartMilitaryThriller #Paramount #PartMilitary #Thriller",
+      "videoQueries": [
+        "Part Military Thriller interview speech news",
+        "Paramount 24-Part Military Thriller Hit news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewed in 1 Week.",
+          "layout": "full",
+          "speakerName": "Part Military Thriller",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Part Military Thriller",
+              "role": "Public Figure",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg/1280px-Douglas_A-26C_Invader_%E2%80%9CMillion_Airess%E2%80%9D_visits_Pathfinders_%288502559%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Part Military Thriller news footage",
+          "visualPrompt": "News broadcast footage for Paramount's 24-Part Military Thriller Hit Scores Over Half a Billion Minutes Viewed in 1 Week",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_8e659ad0e1",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship",
+      "hookHeadline": "A FATHER, A SON AND THE STICK SHIFT THAT THAWED THEIR IC",
+      "viralTitle": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship #shorts",
+      "summary": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVnJ3UTU3QTNJX19tQm1DNnJNM3RseFFLYTc0LTd2N0dMSHBQZjVyNjh6Z0tFWm40SXlHNl9iRjFSQm04Z0ZDMHdjN21XbUFCOTlrSWRjNjc2Zmw0WDZPbFlzcnc4ZnBTcWpfN2pJeURpQlZrajFiaFBnWG9QSGE4dFVXVzY?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Sun, 27 Dec 2026 22:59:07 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:26:55.697Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#Father",
+        "#StickShift",
+        "#ThatThawed",
+        "#Their"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "Father",
+        "StickShift",
+        "ThatThawed",
+        "Their"
+      ],
+      "youtubeDescription": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #Father #StickShift #ThatThawed #Their",
+      "videoQueries": [
+        "Father Son and the Stick news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "A Father, a Son and the Stick Shift That Thawed Their Icy Relationship.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "The New York Times",
+          "subjects": [],
+          "videoQuery": "father stick shift thawed news footage",
+          "visualPrompt": "News broadcast footage for A Father, a Son and the Stick Shift That Thawed Their Icy Relationship",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_faebeed328",
+      "category": "genz",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣",
+      "hookHeadline": "WE ASKED KIM WHAT THE BIGGEST THING PEOPLE STILL GET WRO",
+      "viralTitle": "We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣ #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=W9PhPbduBtM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=W9PhPbduBtM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-27T21:35:16+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:26:55.697Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/W9PhPbduBtM/hqdefault.jpg",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#fyp",
+        "#news"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "fyp",
+        "news"
+      ],
+      "youtubeDescription": "We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #fyp #news",
+      "videoQueries": [
+        "asked Kim what the biggest news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "asked what biggest thing news footage",
+          "visualPrompt": "News broadcast footage for We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "",
+          "speakerRole": "Complex",
+          "subjects": [],
+          "videoQuery": "asked what biggest thing news",
+          "visualPrompt": "Direct news footage showing key figures in We asked Kim what the biggest thing people still get wrong about her is. ⁣⁣",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_bf67ac13c3",
+      "category": "campus",
+      "region": "global",
+      "newsStyle": "genz-culture",
+      "headline": "What would the US gain from attacking Cuba?",
+      "hookHeadline": "WHAT WOULD THE US GAIN FROM ATTACKING CUBA?",
+      "viralTitle": "What would the US gain from attacking Cuba? #shorts",
+      "summary": "Cuba's president Miguel Díaz-Canel says his country will not surrender, as speculation grows that the US is preparing to attack the island. Professor William LeoGrande says the chance of a US strike is rising daily, but argues an air war alone could not change Cuba's government. Read more: https://news.sky.com/story/th",
+      "sourceName": "Sky News",
+      "sourceUrl": "https://www.youtube.com/watch?v=cuI8F0-DgOM",
+      "videoRefUrl": "https://www.youtube.com/watch?v=cuI8F0-DgOM",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-27T20:07:09+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-27T23:26:56.075Z",
+      "heroImageUrl": "https://i4.ytimg.com/vi/cuI8F0-DgOM/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Professor William LeoGrande",
+          "canonicalTitle": "William M. LeoGrande",
+          "role": "American academic",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Deanleogrande.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#campusnews",
+        "#schoolnews",
+        "#collegelife",
+        "#studentnews",
+        "#genz",
+        "#ProfessorWilliamLeoGrande",
+        "#What",
+        "#Cuba",
+        "#fyp"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "schools & campus",
+        "daily news",
+        "qab",
+        "Professor William LeoGrande",
+        "campusnews",
+        "schoolnews",
+        "collegelife",
+        "studentnews",
+        "genz",
+        "ProfessorWilliamLeoGrande",
+        "What",
+        "Cuba",
+        "fyp"
+      ],
+      "youtubeDescription": "What would the US gain from attacking Cuba?\n\nReported via Sky News.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #ProfessorWilliamLeoGrande #What #Cuba #fyp",
+      "videoQueries": [
+        "Professor William LeoGrande interview speech news",
+        "What would the gain from news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "What would the US gain from attacking Cuba?.",
+          "layout": "full",
+          "speakerName": "Professor William LeoGrande",
+          "speakerRole": "American academic",
+          "subjects": [
+            {
+              "name": "Professor William LeoGrande",
+              "role": "American academic",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Deanleogrande.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Professor William LeoGrande news footage",
+          "visualPrompt": "News broadcast footage for What would the US gain from attacking Cuba?",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Cuba's president Miguel Díaz-Canel says his country will not surrender, as speculation grows that the US is preparing to attack the island. Professor William LeoGrande says the chance o",
+          "layout": "split",
+          "speakerName": "Professor William LeoGrande",
+          "speakerRole": "American academic",
+          "subjects": [
+            {
+              "name": "Professor William LeoGrande",
+              "role": "American academic",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Deanleogrande.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "what gain attacking cuba news",
+          "visualPrompt": "Direct news footage showing key figures in What would the US gain from attacking Cuba?",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_640d07c783",
       "category": "world",
@@ -1083,141 +1999,29 @@
       "llmProvider": "gemini:gemini-3.5-flash-lite",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_d08e705309",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "10 Eagles things I think I think after Christmas Eve loss to Texans",
-      "hookHeadline": "EAGLES SUFFER LOSS",
-      "viralTitle": "Eagles Drop Christmas Eve Game To Texans #shorts",
-      "summary": "The Philadelphia Eagles lost their Christmas Eve matchup against the Houston Texans.",
-      "sourceName": "Bleeding Green Nation",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdFQ1LXlfcXVwamJKMUgzejRsdUJ3SzQ1a01wc2ZDMVRUYU5NMUNORElKVjV4U29qbmZLSHBTZF91eFdVOUd6NVdiSUQtYnFJdUo2UzNKc3FTREdaN2tIQ3Q0VkxxZzJmU283STg5R2pUSFYyMzlweTlRTE1VZEhqSVo5a2Q4UjU2cnRGNzluZGJfVDBkQVVaYU44S2M3dG5Ka3loeFF2WFpTY3pVWThvMmd4MmtnQQ?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 10:53:36 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "christmas",
-      "createdAt": "2026-12-26T11:00:01.836Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Christmas Eve",
-          "canonicalTitle": "Christmas Eve",
-          "role": "Evening or day before Christmas Day",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#Eagles",
-        "#Texans",
-        "#NFL",
-        "#Philly",
-        "#Football",
-        "#ChristmasEve",
-        "#SportsNews",
-        "#QAB",
-        "#NFLNews",
-        "#EaglesNation",
-        "#TexansWin",
-        "#GameDay"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "Christmas Eve",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "ChristmasEve",
-        "Eagles",
-        "Christmas",
-        "Texans",
-        "NFL",
-        "Philly",
-        "Football"
-      ],
-      "youtubeDescription": "10 Eagles things I think I think after Christmas Eve loss to Texans\nThe Philadelphia Eagles lost their Christmas Eve matchup against the Houston Texans.\nReported via Bleeding Green Nation.\nFollow @qabid1 for fast daily world news.\n#Eagles #Texans #NFL #Philly #Football #ChristmasEve #SportsNews #QAB #NFLNews #EaglesNation #TexansWin #GameDay",
-      "videoQueries": [
-        "Eagles Texans Christmas Eve loss",
-        "Eagles fans reacting to loss",
-        "Eagles locker room after loss",
-        "Philadelphia Eagles vs Houston Texans Christmas Eve game",
-        "Eagles Texans post game reaction",
-        "NFL Christmas Eve 2024 highlights"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Philadelphia Eagles lost their Christmas Eve game to the Houston Texans.",
-          "layout": "full",
-          "videoQuery": "Eagles Texans Christmas Eve loss",
-          "speakerName": "Host",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Christmas Eve",
-              "role": "Evening or day before Christmas Day",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Wide shot of stadium at night, Eagles fans looking disappointed, score graphic showing Texans victory.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Fans are analyzing what went wrong after the disappointing defeat.",
-          "layout": "full",
-          "videoQuery": "Eagles fans reacting to loss",
-          "speakerName": "Host",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Christmas Eve",
-              "role": "Evening or day before Christmas Day",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Close up of confused and upset Eagles fan in stands holding scarf.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "The team faces a tough road ahead after this result.",
-          "layout": "full",
-          "videoQuery": "Eagles locker room after loss",
-          "speakerName": "Host",
-          "speakerRole": "News Anchor",
-          "subjects": [
-            {
-              "name": "Christmas Eve",
-              "role": "Evening or day before Christmas Day",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Slow motion shot of Eagles players walking off field with heads down.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_5873ee6793",
+      "headline": "Harry Potter and the Philosopher’s Stone Creators Break Down How Show DIFFERS From Films (Exclusive)",
+      "category": "entertainment",
+      "newsStyle": "deep-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/2lRbAoFhW-c",
+      "usedSourceVideoIds": [
+        "dm:xc7nkue"
+      ],
+      "finishedAt": "2026-12-27T23:31:57.849Z"
+    },
+    {
+      "id": "wn_3c22655b0b",
+      "headline": "Browns’ Biggest Problem Is Keeping Them Out of the NFL Playoffs",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-27T23:27:35.327Z"
+    },
     {
       "id": "wn_536184c7dc",
       "headline": "Cardi B Responds to Autistic Fan Who Named Her His Celebrity Crush: 'Tell Him to Call Me'",
