@@ -1,5 +1,128 @@
 [
   {
+    "id": "prop_my64x5x3_7378",
+    "createdAt": "2026-12-27T17:41:12.376Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f5dd0f10-5e7b-47e9-bbd5-5e0eb5d8a52d/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/SmilingEnticingRatDxCat-yahpqRnM4te3FCKk",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:SmilingEnticingRatDxCat-yahpqRnM4te3FCKk",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/SmilingEnticingRatDxCat-yahpqRnM4te3FCKk",
+      "videoId": "2940111158",
+      "vodOffset": 4320,
+      "createdAt": "2026-12-02T15:57:26Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "tota",
+      "viewCount": 180,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/f5dd0f10-5e7b-47e9-bbd5-5e0eb5d8a52d/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota: Tchau irm o tamo 🤯 #shorts",
+      "hookHeadline": "TOTA: TCHAU IRM O TAMO",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "TCHAU IRM O",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer Tota reacting intensely to \"Tota: Tchau irm o tamo\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-bottom",
+        "primaryColor": "#FACC15",
+        "secondaryColor": "#050507",
+        "accentColor": "#EF1A1A",
+        "topLine": "TOTA",
+        "mainTitle": "TCHAU IRM",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Tota in a bespoke editorial portrait pose with warm rim lighting matching \"Tchau irm o tamo\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 0.5,
+          "endSec": 14.64,
+          "reason": "opening highlight"
+        },
+        {
+          "startSec": 29.6,
+          "endSec": 57.46,
+          "reason": "reaction punchline"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait till you see what Tota just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 90,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-bottom",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-bottom",
+          "headline": "TCHAU IRM O"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "TCHAU IRM O"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "Tota caught everyone off guard — watch until the end!\nCredit: @TOTAAMC on TWITCH\nSource: https://www.twitch.tv/totaamc/clip/SmilingEnticingRatDxCat-yahpqRnM4te3FCKk\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #Tota #Tchau #fyp #news"
+    }
+  },
+  {
     "id": "prop_my5qq6jj_a476",
     "createdAt": "2026-12-27T11:03:51.967Z",
     "status": "PUBLISHED",
@@ -3850,149 +3973,5 @@
     },
     "publishedAt": "2026-12-21T14:44:30.465Z",
     "youtubeUrl": "https://www.youtube.com/shorts/spkyruSI9_I"
-  },
-  {
-    "id": "prop_mxtunerd_c89b",
-    "createdAt": "2026-12-19T03:20:27.001Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "comedy",
-    "streamerName": "Duke Dennis",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Duke Dennis"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/75b3d7c8-01d4-4edf-bac5-48dcdec5fc82/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/duke/clip/TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/duke/clip/TrustworthyArborealMomGingerPower-nXyf-Na338jjL2N0",
-      "videoId": "",
-      "vodOffset": null,
-      "createdAt": "2026-12-19T00:02:50Z",
-      "gameId": "509672",
-      "titleKey": "duke-dennis::fanum-lowkey-tuff-dat",
-      "streamerName": "Duke Dennis",
-      "streamerHandle": "@DUKE",
-      "platform": "TWITCH",
-      "title": "fanum lowkey tuff for dat 👀",
-      "viewCount": 2,
-      "durationSec": 20.2,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/75b3d7c8-01d4-4edf-bac5-48dcdec5fc82/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:CreativeCourageousCiderNerfBlueBlaster-IAs_J31OZRN8IHjs",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/duke/clip/CreativeCourageousCiderNerfBlueBlaster-IAs_J31OZRN8IHjs",
-        "videoId": "",
-        "vodOffset": null,
-        "createdAt": "2026-12-18T22:23:52Z",
-        "gameId": "509672",
-        "titleKey": "duke-dennis::duke-amp",
-        "streamerName": "Duke Dennis",
-        "streamerHandle": "@DUKE",
-        "platform": "TWITCH",
-        "title": "duke and amp",
-        "viewCount": 268,
-        "durationSec": 60,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/71f2cb74-8e79-458b-8157-80c9be7d140c/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/18255aea-40af-4381-9054-47b6c358e1a7-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Duke Dennis Admits He Felt Like A Total Poser #shorts",
-      "hookHeadline": "DUKE ADMITS HE FELT FAKE",
-      "thumbKicker": "DUKE DENNIS",
-      "thumbHeadline": "FELT LIKE A POSER",
-      "thumbPill": "RAW CONFESSION",
-      "thumbScenePrompt": "Duke Dennis looking down in stunned realization under dramatic cinematic studio rim lighting in a moody dark room.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "DUKE DENNIS",
-        "mainTitle": "TOTAL POSER",
-        "bottomLine": "PURE CONFESSION",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Duke Dennis wearing a dark streetwear hoodie leaning forward with a candid reflective expression under moody high-contrast dark documentary studio spotlighting with subtle golden rim light."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 6.5,
-          "endSec": 17.5,
-          "reason": "duke self deprecating confession"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 47,
-          "endSec": 60,
-          "reason": "funny confusion over screws looking like pretzels"
-        }
-      ],
-      "introVoText": "Duke Dennis had an unexpected confession on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "20s · Balanced",
-          "totalSec": 20,
-          "recommended": true
-        }
-      ],
-      "selectedDurationSec": 20,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "FELT LIKE A POSER"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "FELT LIKE A POSER"
-        }
-      ],
-      "hookReason": "Duke Dennis's sudden vulnerable admission creates an unexpected shift in tone that viewers stay to understand.",
-      "youtubeDescription": "Duke Dennis gets surprisingly candid during his stream. Credit: @DUKE on TWITCH. #dukedennis #twitch #shorts #streamer"
-    },
-    "publishedAt": "2026-12-21T14:46:57.240Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/mZu_GpQyZEs"
   }
 ]
