@@ -1,6 +1,2512 @@
 {
-  "updatedAt": "2026-12-27T08:24:06.190Z",
+  "updatedAt": "2026-12-27T10:49:14.757Z",
   "jobs": {
+    "doc_my5ozxmd_1a18": {
+      "jobId": "doc_my5ozxmd_1a18",
+      "action": "render-documentary",
+      "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+      "status": "COMPLETED",
+      "completedStages": [
+        "research",
+        "thumbnail",
+        "media",
+        "voiceover",
+        "render",
+        "upload"
+      ],
+      "pausedStage": "",
+      "pauseReason": "",
+      "data": {
+        "action": "render-documentary",
+        "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+        "research": {
+          "topic": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+          "canonicalTitle": "NASA",
+          "subjectType": "topic",
+          "bioFacts": {
+            "founded": "Jul 29, 1958",
+            "country": [
+              "United States"
+            ],
+            "industry": [
+              "public sector",
+              "space exploration"
+            ],
+            "awards": [
+              "Doublespeak Award",
+              "Gold medal of the Spanish National Research Council"
+            ],
+            "founders": [
+              "Dwight D. Eisenhower",
+              "United States Congress"
+            ]
+          },
+          "verifiedSocials": [
+            {
+              "platform": "x",
+              "label": "X (Twitter)",
+              "handle": "@NASA",
+              "url": "https://x.com/NASA",
+              "verifiedSource": "Verified via Wikidata (Q23548) · X Verified",
+              "followers": "92M",
+              "bio": "Making the seemingly impossible, possible. ✨",
+              "avatarUrl": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_normal.jpg"
+            },
+            {
+              "platform": "x",
+              "label": "X (Twitter)",
+              "handle": "@WomenNASA",
+              "url": "https://x.com/WomenNASA",
+              "verifiedSource": "Verified via Wikidata (Q23548) · X Verified",
+              "followers": "134.4K",
+              "bio": "Sharing the perspectives, stories, & accomplishments of the incredible women who are making history at NASA every day. Verification: http://nasa.gov/socialmedia",
+              "avatarUrl": "https://pbs.twimg.com/profile_images/1298407059315216385/M9qG2DbD_normal.jpg"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "handle": "@nasa",
+              "url": "https://www.instagram.com/nasa/",
+              "verifiedSource": "Verified via Wikidata (Q23548)"
+            },
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "handle": "Channel UC_aP7p621AT…",
+              "url": "https://www.youtube.com/channel/UC_aP7p621ATY_yAa8jMqUVA",
+              "verifiedSource": "Verified via Wikidata (Q23548)"
+            },
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "handle": "Channel UCLA_DiR1FfK…",
+              "url": "https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ",
+              "verifiedSource": "Verified via Wikidata (Q23548)"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "handle": "NASA",
+              "url": "https://www.facebook.com/NASA",
+              "verifiedSource": "Verified via Wikidata (Q23548)"
+            },
+            {
+              "platform": "website",
+              "label": "Official Website",
+              "handle": "nasa.gov",
+              "url": "https://www.nasa.gov/",
+              "verifiedSource": "Verified via Wikidata (Q23548)"
+            }
+          ],
+          "socialVideoUrls": [
+            {
+              "url": "https://www.youtube.com/watch?v=HE0nFO2cyGs",
+              "sourceUrl": "https://www.youtube.com/watch?v=HE0nFO2cyGs",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Neil Nails the Final Interview | First Man 4K"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=MdvoA-sjs0A",
+              "sourceUrl": "https://www.youtube.com/watch?v=MdvoA-sjs0A",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Apollo 13: ‘Houston, We’ve Had a Problem’"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=TV6hPAifB98",
+              "sourceUrl": "https://www.youtube.com/watch?v=TV6hPAifB98",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "04-14-2023 Various - Interview and sprite clips for NASA documentary"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=zET3kWOqE0c",
+              "sourceUrl": "https://www.youtube.com/watch?v=zET3kWOqE0c",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "NASA's 'Hidden Figures' awarded Congressional Gold Medal for groundbreaking work"
+            }
+          ],
+          "images": [],
+          "bibliography": [
+            {
+              "id": 1,
+              "title": "NASA — Wikipedia",
+              "publisher": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/NASA",
+              "date": "",
+              "type": "encyclopedia"
+            },
+            {
+              "id": 2,
+              "title": "NASA (Q23548) Structured Record",
+              "publisher": "Wikidata",
+              "url": "https://www.wikidata.org/wiki/Q23548",
+              "date": "",
+              "type": "wikidata"
+            },
+            {
+              "id": 3,
+              "title": "NASA — Official X (Twitter) (@NASA)",
+              "publisher": "X (Twitter)",
+              "url": "https://x.com/NASA",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 4,
+              "title": "NASA — Official X (Twitter) (@WomenNASA)",
+              "publisher": "X (Twitter)",
+              "url": "https://x.com/WomenNASA",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 5,
+              "title": "NASA — Official Instagram (@nasa)",
+              "publisher": "Instagram",
+              "url": "https://www.instagram.com/nasa/",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 6,
+              "title": "NASA — Official YouTube (Channel UC_aP7p621AT…)",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/channel/UC_aP7p621ATY_yAa8jMqUVA",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 7,
+              "title": "NASA — Official YouTube (Channel UCLA_DiR1FfK…)",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/channel/UCLA_DiR1FfKNvjuUpBHmylQ",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 8,
+              "title": "NASA — Official Official Website (nasa.gov)",
+              "publisher": "Official Website",
+              "url": "https://www.nasa.gov/",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 9,
+              "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+              "publisher": "BBC",
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1DNzB0dnk0cWV3Tldncm9ZSmI2UURvd0hiOGNpZHFkRjFTZEZiRlRfcUpMRklfdENiMDBfZWoyaWJSUTBwWllGb1VmM2JOXzVmWER1Q0JpSXhFTVk?oc=5",
+              "date": "2026-12-24",
+              "type": "news"
+            },
+            {
+              "id": 10,
+              "title": "NASA Shares Photo Of Christmas Tree In Space, And Its Ornaments Are Millions Of Years Old",
+              "publisher": "KFBK News Radio",
+              "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRF9wMkF0Zy1ObDNmN1h3MlFPYkVYc0FFX2xoeVdtT0hYNjAwNnRDU1ZWN2ppTWQyYTl6Z2dQVXFGS290WlA0WmxUbUptcGNRcVVJbGJ1dHZZQ013YXhYUVZ3STNkNEgxeTB0bk1SRjRBalNGT00tVDZRSnotM2dzbzVZLUhGVUt3aEhIZEJZc3UxTkE0Vkg3aWlmZktiTTJtNXFwY0Rza0dyR21UeEhwV3NqQ3NGTFZuYWdzUDJ2NzA4djlkR0NpMExlNG4?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 11,
+              "title": "‘Christmas Tree’: NASA shares image of stunning star cluster on christmas eve",
+              "publisher": "The News International",
+              "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQ0VBSHVfdFJpODlqLXlaTTJaUU1vY2dZWHNoSktaN0EwSnNTU0RwaV9JOWNDYmY3cmFWOUt6bHdOTlE1ZDN4LTVXMlhLNGpZYUJWd1ZRdnNqdlM1YkttVVlwWEtyM3lfQmlXZ0hnWmNDMnppSGFLMWpKQmxTTnIyS0VUN3YwX25hQmQ5UUJxaEU5RGZ0MUVUNzJya2x1M3lDNDRqeTJ2R0VvQVFXNTRfOXRzcDJZZFXSAbMBQVVfeXFMTmdVaHdzWFJucnlvRUVKMEZTbXVXUUJYLUdtTUFOR3ZzNWpLU0JQdzBnblByb0hIRlprMUlITDNoT0RhMDRqR1ZoVkpsN0JjUkdwS1VBQy1qQzgzazlFaTZsMEgwMXJ6M20telBCU2c5ajE5TTZRSzhUekxFUUJDRWVNTjQxTk94NFlXUWZsOXpWOGRqRTRGdEt3Z0tXWmVtdlhCVHJ5cVR6bjNMc21leEhmZlk?oc=5",
+              "date": "2026-12-24",
+              "type": "news"
+            },
+            {
+              "id": 12,
+              "title": "NASA Shares Image Of Christmas Tree Star Cluster 2,500 Light-Years Away: 13 outlets compared",
+              "publisher": "NewsCord",
+              "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNR0JzeHJfWHF1Tl9yQnZVWW1CWkNPRTZ4aEZXMkNLT091S0trUzZ0M3lIeWJiSlIxMl9GV3UtaTVlcXpTQklCdnFoTVVUSFJNcVBMTVgyS0NJZzNnRHZFcDYtTVgtTnlWZ093ZU4xdk1GQXdfQ09ZLUxQMk5MaG5fTGJxV0ttc3RwcGpqSThMSTdIZWlXN3FEd0szNDk1ZF9DWWdzT2Y0bUxwaXowQUtlaGh1cUhlSmFHVm05cTVVOVpOWUNpcEtkczFnNjBzVGtLd1BXYTFVbl9wd194?oc=5",
+              "date": "2026-12-24",
+              "type": "news"
+            },
+            {
+              "id": 13,
+              "title": "NASA revisits Christmas Tree Cluster with new X-ray image of young stars",
+              "publisher": "The Manila Times on MSN",
+              "url": "https://www.msn.com/en-ph/science/astronomy/nasa-revisits-christmas-tree-cluster-with-new-x-ray-image-of-young-stars/ar-AA2kk54d",
+              "date": "2026-12-25",
+              "type": "news"
+            },
+            {
+              "id": 14,
+              "title": "NASA shares image of 'Christmas Tree' star cluster on holiday eve",
+              "publisher": "BBC on MSN",
+              "url": "https://www.msn.com/en-us/science/astronomy/nasa-shares-image-of-christmas-tree-star-cluster-on-holiday-eve/ar-AA2khpma",
+              "date": "2026-12-24",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 6
+            },
+            {
+              "id": 15,
+              "title": "NASA shares image of blue dunes on Mars",
+              "publisher": "independent.co.uk",
+              "url": "https://www.independent.co.uk/life-style/gadgets-and-tech/space/nasa-mars-blue-dunes-image-b1829763.html",
+              "date": "2021-04-12",
+              "type": "news",
+              "legitimacyTier": "tier-2-reputable",
+              "corroborationCount": 1
+            }
+          ],
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/NASA"
+        },
+        "docMeta": {
+          "projectId": "doc_my5ozxmd_1a18",
+          "creationMode": "ai-research",
+          "videoFormat": "documentary",
+          "topic": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+          "canonicalTitle": "NASA",
+          "subjectType": "topic",
+          "tone": "tech-empire",
+          "visualStyle": "vintage-dossier",
+          "thumbMood": "auto",
+          "accentColor": "#38BDF8",
+          "youtubeTitle": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+          "logline": "=== VERIFIED OPEN-WEB CONSENSUS (2 verified sources across Bing News, Google News, Hacker News Press) ===\n2 verified sources (1 Tier-1) across 3 engines.\n[tier-1-verified | 6x | BBC on MSN] NASA shares image of 'Christma",
+          "thumbnail": {
+            "displayWord": "NASA SHARES IMAGE OF",
+            "conceptSummary": "Real searched topic visual paired with clean geometric typography highlighting \"NASA\".",
+            "topicLabel": "",
+            "documentaryTitle": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+            "plaqueTitle": "",
+            "plaqueSub": "",
+            "mood": "auto",
+            "portraitPrompt": "Original 16:9 visual concept dramatizing \"Nasa shares image of\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "scenePrompt": "Original 16:9 visual concept dramatizing \"Nasa shares image of\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "mode": "custom",
+            "provider": "real-photo-search",
+            "referenceImages": [
+              {
+                "url": "https://cdn.wallpapersafari.com/19/48/t94SDM.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cdn.wallpapersafari.com/29/23/FOu3BH.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "http://getwallpapers.com/wallpaper/full/7/e/8/717185-widescreen-nasa-desktop-wallpaper-3840x2160-for-mac.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cdn.wallpapersafari.com/81/58/Jy4ZXi.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cdn.wallpapersafari.com/92/71/Kx6T4N.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://images.hdqwalls.com/download/nasa-logo-blue-5k-p0-1280x1024.jpg",
+                "source": "bing-images",
+                "title": ""
+              }
+            ],
+            "selectedReferenceUrl": "http://getwallpapers.com/wallpaper/full/7/e/8/717185-widescreen-nasa-desktop-wallpaper-3840x2160-for-mac.jpg",
+            "customThumbRepoPath": "_queue/doc-thumbs/doc_my5ozxmd_1a18.jpg"
+          },
+          "chapters": [
+            {
+              "id": "ch-1",
+              "number": 1,
+              "title": "The Catalyst",
+              "eraLabel": "PROLOGUE",
+              "startSec": 0,
+              "summary": "NASA shares image of 'Christmas Tree' star cluster on holiday eve. The stars, resembling coloured, twinkling ornaments, were detected shining through a gas and dust cloud by the Ch",
+              "beats": [
+                {
+                  "id": "ch-1-b1",
+                  "layout": "narrative-flow",
+                  "narration": "NASA shares image of 'Christmas Tree' star cluster on holiday eve. The stars, resembling coloured, twinkling ornaments, were detected shining through a gas and dust cloud by the Chandra Observatory.",
+                  "visualQuery": "Nasa shares image of The Catalyst documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Nasa shares image of: The Catalyst",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "Jul 29, 1958",
+                  "statLabel": "American space and aeronautics agency",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-2",
+              "number": 2,
+              "title": "How It Started",
+              "eraLabel": "Jul 29, 1958",
+              "startSec": 45,
+              "summary": "NASA shares spectacular cosmic Christmas tree on Christmas Eve. NASA has celebrated Christmas Eve by sharing an image of a star cluster resembling a Christmas tree, complete with c",
+              "beats": [
+                {
+                  "id": "ch-2-b1",
+                  "layout": "cinema-broll",
+                  "narration": "NASA shares spectacular cosmic Christmas tree on Christmas Eve. NASA has celebrated Christmas Eve by sharing an image of a star cluster resembling a Christmas tree, complete with colorful stellar ornaments.",
+                  "visualQuery": "Nasa shares image of How It Started documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Nasa shares image of: How It Started",
+                  "emphasisWords": [],
+                  "onScreenTitle": "How It Started",
+                  "statValue": "Jul 29, 1958",
+                  "statLabel": "American space and aeronautics agency",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-2-b2",
+                  "layout": "narrative-flow",
+                  "narration": "NASA unveiled space Christmas tree decorated with young stars. The U. S. space agency NASA has released an image of the star cluster NGC 2264, which resembles a Christmas tree in shape. Instead of holiday decorations, it is...",
+                  "visualQuery": "Nasa shares image of archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Nasa shares image of",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Active programs",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-3",
+              "number": 3,
+              "title": "The Turning Point",
+              "eraLabel": "TURNING POINT",
+              "startSec": 90,
+              "summary": "NASA Shares Image Of Christmas Tree Star Cluster 2,500 Light-Years Away: 13 outlets compared.",
+              "beats": [
+                {
+                  "id": "ch-3-b1",
+                  "layout": "impact-word",
+                  "narration": "NASA Shares Image Of Christmas Tree Star Cluster 2,500 Light-Years Away: 13 outlets compared.",
+                  "visualQuery": "Nasa shares image of The Turning Point documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Nasa shares image of: The Turning Point",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "Jul 29, 1958",
+                  "statLabel": "American space and aeronautics agency",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-3-b2",
+                  "layout": "cinema-broll",
+                  "narration": "‘Christmas Tree’: NASA shares image of stunning star cluster on christmas eve (The News International).",
+                  "visualQuery": "Nasa shares image of archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Nasa shares image of",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Collaboration",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-4",
+              "number": 4,
+              "title": "Global Impact",
+              "eraLabel": "SCALE",
+              "startSec": 135,
+              "summary": "NASA revisits Christmas Tree Cluster with new X-ray image of young stars. NASA marked Christmas Eve with a new image of NGC 2264, a star-forming region in the Milky Way whose arran",
+              "beats": [
+                {
+                  "id": "ch-4-b1",
+                  "layout": "narrative-flow",
+                  "narration": "NASA revisits Christmas Tree Cluster with new X-ray image of young stars. NASA marked Christmas Eve with a new image of NGC 2264, a star-forming region in the Milky Way whose arrangement of gas, dust and young stars resembles a decorated Christmas tree. Released on Dec. 24.",
+                  "visualQuery": "Nasa shares image of Global Impact documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Nasa shares image of: Global Impact",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Global Impact",
+                  "statValue": "Jul 29, 1958",
+                  "statLabel": "American space and aeronautics agency",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-4-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Christmas Tree: NGC 2264 image from 2,500 light-years away. NASA shared a Christmas tree image of NGC 2264, 2,500 light-years from Earth, using false colour and X-ray data from Chandra.",
+                  "visualQuery": "Nasa shares image of archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Nasa shares image of",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Management",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "assetFiles": [
+            "clip-1.mp4",
+            "clip-2.mp4",
+            "clip-3.mp4",
+            "clip-4.mp4",
+            "clip-5.mp4",
+            "ai-clip-1.mp4",
+            "entity-3.jpg",
+            "entity-5.jpg",
+            "entity-6.jpg"
+          ],
+          "clipFiles": [
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+              "query": "The Catalyst. NASA NASA",
+              "title": "NASA left the group chat. 😌",
+              "credit": "Footage: nutsreader",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/clip-2.mp4",
+              "query": "Christmas Tree NASA",
+              "title": "Charcuterie Christmas Trees 🎄",
+              "credit": "Footage: Foxicooks",
+              "durationFrames": 90
+            },
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/clip-3.mp4",
+              "query": "Christmas Tree NASA",
+              "title": "Christmas Tree Chipmunks",
+              "credit": "Footage: Larry",
+              "durationFrames": 290
+            },
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/clip-4.mp4",
+              "query": "Nasa shares image of The Catalyst documentary footage",
+              "title": "Nasa astronaut shares striking footage of rare ISS ‘cartwheel’ around Earth",
+              "credit": "Footage: The Independent",
+              "durationFrames": 371
+            },
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/clip-5.mp4",
+              "query": "Nasa shares image of The Catalyst documentary footage",
+              "title": "Roman Space Telescope Held Steady for 8 Hours for the Hunt for Hidden Planets",
+              "credit": "Footage: The Far Record",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5ozxmd_1a18/ai-clip-1.mp4",
+              "query": "Atmospheric documentary b-roll of Nasa shares image of",
+              "title": "Active programs",
+              "credit": "Wan2.2 AI Cinema",
+              "durationFrames": 107
+            }
+          ],
+          "localImages": [],
+          "beatEntityImages": [
+            [
+              "ch-2-b2",
+              {
+                "relPath": "doc-assets/doc_my5ozxmd_1a18/entity-3.jpg",
+                "aspectRatio": 1.25,
+                "credit": ""
+              }
+            ],
+            [
+              "ch-3-b2",
+              {
+                "relPath": "doc-assets/doc_my5ozxmd_1a18/entity-5.jpg",
+                "aspectRatio": 1.51,
+                "credit": ""
+              }
+            ],
+            [
+              "ch-4-b1",
+              {
+                "relPath": "doc-assets/doc_my5ozxmd_1a18/entity-6.jpg",
+                "aspectRatio": 1.778,
+                "credit": ""
+              }
+            ]
+          ],
+          "beatAiVideos": [
+            [
+              "ch-2-b2",
+              {
+                "relPath": "doc-assets/doc_my5ozxmd_1a18/ai-clip-1.mp4",
+                "query": "Atmospheric documentary b-roll of Nasa shares image of",
+                "title": "Active programs",
+                "credit": "Wan2.2 AI Cinema",
+                "durationFrames": 107
+              }
+            ]
+          ],
+          "beatMusicSnippets": []
+        },
+        "voiceover": {
+          "renderedBeats": [
+            {
+              "id": "ch-1-b1",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": true,
+              "layout": "motion-chart",
+              "narration": "NASA shares image of 'Christmas Tree' star cluster on holiday eve. The stars, resembling coloured, twinkling ornaments, were detected shining through a gas and dust cloud by the Chandra Observatory.",
+              "durationInFrames": 486,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-1.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 3160,
+                  "words": [
+                    {
+                      "text": "NAS",
+                      "startMs": 20,
+                      "endMs": 1040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 1040,
+                      "endMs": 1180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "share's",
+                      "startMs": 1180,
+                      "endMs": 1560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 1560,
+                      "endMs": 1900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 1900,
+                      "endMs": 2100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 2100,
+                      "endMs": 2480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 2480,
+                      "endMs": 3160,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3160,
+                  "endMs": 6900,
+                  "words": [
+                    {
+                      "text": "star",
+                      "startMs": 3160,
+                      "endMs": 3620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 3620,
+                      "endMs": 4140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 4140,
+                      "endMs": 4700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "holiday",
+                      "startMs": 4700,
+                      "endMs": 5040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eve",
+                      "startMs": 5040,
+                      "endMs": 5660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 6080,
+                      "endMs": 6200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stars",
+                      "startMs": 6200,
+                      "endMs": 6900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6900,
+                  "endMs": 10180,
+                  "words": [
+                    {
+                      "text": "resembling",
+                      "startMs": 6900,
+                      "endMs": 7620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "colored",
+                      "startMs": 7620,
+                      "endMs": 8300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "twinkling",
+                      "startMs": 8300,
+                      "endMs": 8960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "ornaments",
+                      "startMs": 8960,
+                      "endMs": 9640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "were",
+                      "startMs": 9640,
+                      "endMs": 10180,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10180,
+                  "endMs": 12700,
+                  "words": [
+                    {
+                      "text": "detected",
+                      "startMs": 10180,
+                      "endMs": 10560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shining",
+                      "startMs": 10560,
+                      "endMs": 11120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "through",
+                      "startMs": 11120,
+                      "endMs": 11440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 11440,
+                      "endMs": 11580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "gas",
+                      "startMs": 11580,
+                      "endMs": 12040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 12040,
+                      "endMs": 12360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "dust",
+                      "startMs": 12360,
+                      "endMs": 12700,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12700,
+                  "endMs": 15080,
+                  "words": [
+                    {
+                      "text": "cloud",
+                      "startMs": 12700,
+                      "endMs": 13100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "by",
+                      "startMs": 13100,
+                      "endMs": 13360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 13360,
+                      "endMs": 13500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Chandra",
+                      "startMs": 13500,
+                      "endMs": 13800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Observatory",
+                      "startMs": 13800,
+                      "endMs": 15080,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-4.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 371,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: The Independent",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-4.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 371,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: The Independent"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: The Independent",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "NASA shares image of 'Christmas Tree' star cluster on holiday eve.",
+              "statValue": "Jul 29, 1958",
+              "statLabel": "American space and aeronautics agency",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "PROLOGUE",
+                    "value": 6,
+                    "display": "6"
+                  },
+                  {
+                    "label": "RISE",
+                    "value": 14,
+                    "display": "14"
+                  },
+                  {
+                    "label": "SHIFT",
+                    "value": 21,
+                    "display": "21"
+                  },
+                  {
+                    "label": "PEAK",
+                    "value": 29,
+                    "display": "29,"
+                  }
+                ],
+                "chartUnit": "American space and aeronautics agency"
+              },
+              "transitionIn": "whip-pan"
+            },
+            {
+              "id": "ch-2-b1",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "Jul 29, 1958",
+              "isChapterOpener": true,
+              "layout": "motion-collage",
+              "narration": "NASA shares spectacular cosmic Christmas tree on Christmas Eve. NASA has celebrated Christmas Eve by sharing an image of a star cluster resembling a Christmas tree, complete with colorful stellar ornaments.",
+              "durationInFrames": 457,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-2.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2960,
+                  "words": [
+                    {
+                      "text": "NASA",
+                      "startMs": 20,
+                      "endMs": 540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shares",
+                      "startMs": 540,
+                      "endMs": 1300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "spectacular",
+                      "startMs": 1300,
+                      "endMs": 1980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cosmic",
+                      "startMs": 1980,
+                      "endMs": 2540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 2540,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2960,
+                  "endMs": 6660,
+                  "words": [
+                    {
+                      "text": "tree",
+                      "startMs": 2960,
+                      "endMs": 3320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 3320,
+                      "endMs": 3580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 3580,
+                      "endMs": 3920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eve",
+                      "startMs": 3920,
+                      "endMs": 4540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NASA",
+                      "startMs": 4920,
+                      "endMs": 5340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "has",
+                      "startMs": 5340,
+                      "endMs": 6160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "celebrated",
+                      "startMs": 6160,
+                      "endMs": 6660,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6660,
+                  "endMs": 8820,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 6660,
+                      "endMs": 7100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eve",
+                      "startMs": 7100,
+                      "endMs": 7520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "by",
+                      "startMs": 7520,
+                      "endMs": 7760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "sharing",
+                      "startMs": 7760,
+                      "endMs": 8100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "an",
+                      "startMs": 8100,
+                      "endMs": 8320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 8320,
+                      "endMs": 8600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 8600,
+                      "endMs": 8820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8820,
+                  "endMs": 11360,
+                  "words": [
+                    {
+                      "text": "a",
+                      "startMs": 8820,
+                      "endMs": 8940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "star",
+                      "startMs": 8940,
+                      "endMs": 9240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 9240,
+                      "endMs": 9640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "resembling",
+                      "startMs": 9640,
+                      "endMs": 10220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 10220,
+                      "endMs": 10420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 10420,
+                      "endMs": 10720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 10720,
+                      "endMs": 11360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11560,
+                  "endMs": 13760,
+                  "words": [
+                    {
+                      "text": "complete",
+                      "startMs": 11560,
+                      "endMs": 11860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 11860,
+                      "endMs": 12180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "colorful",
+                      "startMs": 12180,
+                      "endMs": 12560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stellar",
+                      "startMs": 12560,
+                      "endMs": 12980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "ornaments",
+                      "startMs": 12980,
+                      "endMs": 13760,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-2.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 90,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Foxicooks",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-2.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 90,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Foxicooks"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: Foxicooks",
+              "onScreenTitle": "How It Started",
+              "pressHeadline": "How It Started",
+              "highlightText": "NASA shares spectacular cosmic Christmas tree on Christmas Eve.",
+              "statValue": "Jul 29, 1958",
+              "statLabel": "American space and aeronautics agency",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "collagePhotos": []
+              },
+              "transitionIn": "shutter-snap"
+            },
+            {
+              "id": "ch-2-b2",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "Jul 29, 1958",
+              "isChapterOpener": false,
+              "layout": "motion-process-flow",
+              "narration": "NASA unveiled space Christmas tree decorated with young stars. The U. S. space agency NASA has released an image of the star cluster NGC 2264, which resembles a Christmas tree in shape. Instead of holiday decorations, it is...",
+              "durationInFrames": 548,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-3.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 3360,
+                  "words": [
+                    {
+                      "text": "NASA",
+                      "startMs": 20,
+                      "endMs": 580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "unveiled",
+                      "startMs": 580,
+                      "endMs": 1620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "space",
+                      "startMs": 1620,
+                      "endMs": 2080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 2080,
+                      "endMs": 2480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 2480,
+                      "endMs": 2860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "decorated",
+                      "startMs": 2860,
+                      "endMs": 3360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3360,
+                  "endMs": 6860,
+                  "words": [
+                    {
+                      "text": "with",
+                      "startMs": 3360,
+                      "endMs": 3680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "young",
+                      "startMs": 3680,
+                      "endMs": 3900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stars",
+                      "startMs": 3900,
+                      "endMs": 4700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 5020,
+                      "endMs": 5180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "U.S",
+                      "startMs": 5180,
+                      "endMs": 5900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "space",
+                      "startMs": 5900,
+                      "endMs": 6360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "agency",
+                      "startMs": 6360,
+                      "endMs": 6860,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6860,
+                  "endMs": 9380,
+                  "words": [
+                    {
+                      "text": "NASA",
+                      "startMs": 6860,
+                      "endMs": 7360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "has",
+                      "startMs": 7360,
+                      "endMs": 8180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "released",
+                      "startMs": 8180,
+                      "endMs": 8520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "an",
+                      "startMs": 8520,
+                      "endMs": 8740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 8740,
+                      "endMs": 9020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 9020,
+                      "endMs": 9260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 9260,
+                      "endMs": 9380,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9380,
+                  "endMs": 13360,
+                  "words": [
+                    {
+                      "text": "star",
+                      "startMs": 9380,
+                      "endMs": 9660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 9660,
+                      "endMs": 10100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NGC",
+                      "startMs": 10100,
+                      "endMs": 10780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2264",
+                      "startMs": 10780,
+                      "endMs": 12380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "which",
+                      "startMs": 12560,
+                      "endMs": 12720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "resembles",
+                      "startMs": 12720,
+                      "endMs": 13140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 13140,
+                      "endMs": 13360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13360,
+                  "endMs": 15800,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 13360,
+                      "endMs": 13640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 13640,
+                      "endMs": 14000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 14000,
+                      "endMs": 14240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shape",
+                      "startMs": 14240,
+                      "endMs": 14800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Instead",
+                      "startMs": 14800,
+                      "endMs": 15260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 15260,
+                      "endMs": 15500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "holiday",
+                      "startMs": 15500,
+                      "endMs": 15800,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 15800,
+                  "endMs": 17640,
+                  "words": [
+                    {
+                      "text": "decorations",
+                      "startMs": 15800,
+                      "endMs": 16960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "it",
+                      "startMs": 16960,
+                      "endMs": 17260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "is",
+                      "startMs": 17260,
+                      "endMs": 17640,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/ai-clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 107,
+              "bgImageSrc": "doc-assets/doc_my5ozxmd_1a18/entity-3.jpg",
+              "bgImageAspect": 1.25,
+              "emphasisWords": [],
+              "sourceCredit": "Wan2.2 AI Cinema",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/ai-clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 107,
+                  "aspectRatio": 1.778,
+                  "credit": "Wan2.2 AI Cinema"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/entity-3.jpg",
+                  "aspectRatio": 1.25,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Wan2.2 AI Cinema",
+              "onScreenTitle": "Active programs",
+              "pressHeadline": "Active programs",
+              "highlightText": "NASA unveiled space Christmas tree decorated with young stars.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "flowSteps": [
+                  {
+                    "step": "01",
+                    "title": "NASA unveiled space Christmas",
+                    "detail": "tree decorated with young stars"
+                  },
+                  {
+                    "step": "02",
+                    "title": "space agency NASA has",
+                    "detail": "released an image of the star cluster NGC 2264, which"
+                  },
+                  {
+                    "step": "03",
+                    "title": "Instead of holiday decorations,",
+                    "detail": "it is"
+                  }
+                ]
+              },
+              "transitionIn": "rack-focus"
+            },
+            {
+              "id": "ch-3-b1",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": true,
+              "layout": "impact-word",
+              "narration": "NASA Shares Image Of Christmas Tree Star Cluster 2,500 Light-Years Away: 13 outlets compared.",
+              "durationInFrames": 296,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-4.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2820,
+                  "words": [
+                    {
+                      "text": "NAS",
+                      "startMs": 20,
+                      "endMs": 1100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 1100,
+                      "endMs": 1190,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shares",
+                      "startMs": 1180,
+                      "endMs": 1540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 1540,
+                      "endMs": 1880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 1880,
+                      "endMs": 2080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 2080,
+                      "endMs": 2440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 2440,
+                      "endMs": 2820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2820,
+                  "endMs": 7260,
+                  "words": [
+                    {
+                      "text": "star",
+                      "startMs": 2820,
+                      "endMs": 3180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 3180,
+                      "endMs": 4140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2,500",
+                      "startMs": 4140,
+                      "endMs": 5240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "light",
+                      "startMs": 5240,
+                      "endMs": 5860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "years",
+                      "startMs": 5860,
+                      "endMs": 6060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "away",
+                      "startMs": 6060,
+                      "endMs": 6440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "13",
+                      "startMs": 6960,
+                      "endMs": 7260,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7260,
+                  "endMs": 8400,
+                  "words": [
+                    {
+                      "text": "outlets",
+                      "startMs": 7260,
+                      "endMs": 7720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "compared",
+                      "startMs": 7720,
+                      "endMs": 8400,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-5.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: The Far Record",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-5.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: The Far Record"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: The Far Record",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "NASA Shares Image Of Christmas Tree Star Cluster 2,500 Light-Years Away: 13 outlets compared.",
+              "statValue": "Jul 29, 1958",
+              "statLabel": "American space and aeronautics agency",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "transitionIn": "crash-zoom-burn"
+            },
+            {
+              "id": "ch-3-b2",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": false,
+              "layout": "motion-collage",
+              "narration": "‘Christmas Tree’: NASA shares image of stunning star cluster on christmas eve (The News International).",
+              "durationInFrames": 244,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-5.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 3400,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 20,
+                      "endMs": 360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 360,
+                      "endMs": 1440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "an",
+                      "startMs": 1440,
+                      "endMs": 1530,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "A.S",
+                      "startMs": 1480,
+                      "endMs": 2240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "A",
+                      "startMs": 2240,
+                      "endMs": 2820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shares",
+                      "startMs": 2820,
+                      "endMs": 2980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 2980,
+                      "endMs": 3400,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3400,
+                  "endMs": 6020,
+                  "words": [
+                    {
+                      "text": "of",
+                      "startMs": 3400,
+                      "endMs": 3560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stunning",
+                      "startMs": 3560,
+                      "endMs": 3880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "star",
+                      "startMs": 3880,
+                      "endMs": 4240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 4240,
+                      "endMs": 4700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 4700,
+                      "endMs": 5060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 5060,
+                      "endMs": 5500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eve",
+                      "startMs": 5500,
+                      "endMs": 6020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6460,
+                  "endMs": 7900,
+                  "words": [
+                    {
+                      "text": "The",
+                      "startMs": 6460,
+                      "endMs": 6640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "News",
+                      "startMs": 6640,
+                      "endMs": 6860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "International",
+                      "startMs": 6860,
+                      "endMs": 7900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-3.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 290,
+              "bgImageSrc": "doc-assets/doc_my5ozxmd_1a18/entity-5.jpg",
+              "bgImageAspect": 1.51,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Larry",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-3.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 290,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Larry"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/entity-5.jpg",
+                  "aspectRatio": 1.51,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: Larry",
+              "onScreenTitle": "Collaboration",
+              "pressHeadline": "Collaboration",
+              "highlightText": "‘Christmas Tree’: NASA shares image of stunning star cluster on christmas eve (The News International).",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "collagePhotos": [
+                  "doc-assets/doc_my5ozxmd_1a18/entity-5.jpg"
+                ]
+              },
+              "transitionIn": "whip-pan"
+            },
+            {
+              "id": "ch-4-b1",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": true,
+              "layout": "motion-chart",
+              "narration": "NASA revisits Christmas Tree Cluster with new X-ray image of young stars. NASA marked Christmas Eve with a new image of NGC 2264, a star-forming region in the Milky Way whose arrangement of gas, dust and young stars resembles a decorated Christmas tree. Released on Dec. 24.",
+              "durationInFrames": 658,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-6.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 3100,
+                  "words": [
+                    {
+                      "text": "NASA",
+                      "startMs": 0,
+                      "endMs": 560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "revisits",
+                      "startMs": 560,
+                      "endMs": 1620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 1620,
+                      "endMs": 1960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 1960,
+                      "endMs": 2340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cluster",
+                      "startMs": 2340,
+                      "endMs": 2820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 2820,
+                      "endMs": 3100,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3100,
+                  "endMs": 6220,
+                  "words": [
+                    {
+                      "text": "new",
+                      "startMs": 3100,
+                      "endMs": 3340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "X-ray",
+                      "startMs": 3340,
+                      "endMs": 3820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 3820,
+                      "endMs": 4220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 4220,
+                      "endMs": 4440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "young",
+                      "startMs": 4440,
+                      "endMs": 4620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stars",
+                      "startMs": 4620,
+                      "endMs": 5400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NASA",
+                      "startMs": 5800,
+                      "endMs": 6220,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6220,
+                  "endMs": 8580,
+                  "words": [
+                    {
+                      "text": "marked",
+                      "startMs": 6220,
+                      "endMs": 6920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 6920,
+                      "endMs": 7280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eve",
+                      "startMs": 7280,
+                      "endMs": 7700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "with",
+                      "startMs": 7700,
+                      "endMs": 7880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 7880,
+                      "endMs": 8040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "new",
+                      "startMs": 8040,
+                      "endMs": 8180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 8180,
+                      "endMs": 8580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8580,
+                  "endMs": 12480,
+                  "words": [
+                    {
+                      "text": "of",
+                      "startMs": 8580,
+                      "endMs": 8780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NGC",
+                      "startMs": 8780,
+                      "endMs": 9360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2264",
+                      "startMs": 9360,
+                      "endMs": 11020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 11020,
+                      "endMs": 11260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "star-forming",
+                      "startMs": 11260,
+                      "endMs": 11800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "region",
+                      "startMs": 11800,
+                      "endMs": 12260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 12260,
+                      "endMs": 12480,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12480,
+                  "endMs": 14820,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 12480,
+                      "endMs": 12580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Milky",
+                      "startMs": 12140,
+                      "endMs": 12840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Way",
+                      "startMs": 12840,
+                      "endMs": 13180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "whose",
+                      "startMs": 13180,
+                      "endMs": 13460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "arrangement",
+                      "startMs": 13460,
+                      "endMs": 13900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 13900,
+                      "endMs": 14140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "gas",
+                      "startMs": 14140,
+                      "endMs": 14820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14820,
+                  "endMs": 17260,
+                  "words": [
+                    {
+                      "text": "dust",
+                      "startMs": 14820,
+                      "endMs": 15180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 15180,
+                      "endMs": 15500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "young",
+                      "startMs": 15500,
+                      "endMs": 15760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "stars",
+                      "startMs": 15760,
+                      "endMs": 16180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "resembles",
+                      "startMs": 16180,
+                      "endMs": 16640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 16640,
+                      "endMs": 16880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "decorated",
+                      "startMs": 16880,
+                      "endMs": 17260,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 17260,
+                  "endMs": 20940,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 17260,
+                      "endMs": 17720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 17260,
+                      "endMs": 18380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Released",
+                      "startMs": 18640,
+                      "endMs": 19000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 19000,
+                      "endMs": 19220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "December",
+                      "startMs": 19220,
+                      "endMs": 19520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "24th",
+                      "startMs": 19520,
+                      "endMs": 20940,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-2.mp4",
+              "bgVideoStartFrame": 15,
+              "bgVideoDurationFrames": 90,
+              "bgImageSrc": "doc-assets/doc_my5ozxmd_1a18/entity-6.jpg",
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Foxicooks",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-2.mp4",
+                  "videoStartFrame": 15,
+                  "videoDurationFrames": 90,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Foxicooks"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/entity-6.jpg",
+                  "aspectRatio": 1.778,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: Foxicooks",
+              "onScreenTitle": "Global Impact",
+              "pressHeadline": "Global Impact",
+              "highlightText": "NASA revisits Christmas Tree Cluster with new X-ray image of young stars.",
+              "statValue": "Jul 29, 1958",
+              "statLabel": "American space and aeronautics agency",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "SCALE",
+                    "value": 2264,
+                    "display": "2264,"
+                  },
+                  {
+                    "label": "STEP 2",
+                    "value": 24,
+                    "display": "24"
+                  },
+                  {
+                    "label": "NOW",
+                    "value": 29,
+                    "display": "29,"
+                  }
+                ],
+                "chartUnit": "American space and aeronautics agency"
+              },
+              "transitionIn": "shutter-snap"
+            },
+            {
+              "id": "ch-4-b2",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": false,
+              "layout": "motion-process-flow",
+              "narration": "Christmas Tree: NGC 2264 image from 2,500 light-years away. NASA shared a Christmas tree image of NGC 2264, 2,500 light-years from Earth, using false colour and X-ray data from Chandra.",
+              "durationInFrames": 515,
+              "audioSrc": "doc-assets/doc_my5ozxmd_1a18/beat-7.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 4500,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 20,
+                      "endMs": 340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "tree",
+                      "startMs": 340,
+                      "endMs": 900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NGC",
+                      "startMs": 900,
+                      "endMs": 1600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2264",
+                      "startMs": 1600,
+                      "endMs": 2700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 2700,
+                      "endMs": 3360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 3360,
+                      "endMs": 3640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2500",
+                      "startMs": 3640,
+                      "endMs": 4500,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 4500,
+                  "endMs": 7920,
+                  "words": [
+                    {
+                      "text": "light",
+                      "startMs": 4500,
+                      "endMs": 5160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "years",
+                      "startMs": 5160,
+                      "endMs": 5300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "away",
+                      "startMs": 5300,
+                      "endMs": 5960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NASA",
+                      "startMs": 6300,
+                      "endMs": 6720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "shared",
+                      "startMs": 6720,
+                      "endMs": 7480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 7480,
+                      "endMs": 7640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 7640,
+                      "endMs": 7920,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7920,
+                  "endMs": 12660,
+                  "words": [
+                    {
+                      "text": "tree",
+                      "startMs": 7920,
+                      "endMs": 8300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "image",
+                      "startMs": 8300,
+                      "endMs": 8680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 8680,
+                      "endMs": 8900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "NGC",
+                      "startMs": 8900,
+                      "endMs": 9480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2264",
+                      "startMs": 9480,
+                      "endMs": 11140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2500",
+                      "startMs": 11140,
+                      "endMs": 11960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "light",
+                      "startMs": 11960,
+                      "endMs": 12660,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12660,
+                  "endMs": 15120,
+                  "words": [
+                    {
+                      "text": "years",
+                      "startMs": 12660,
+                      "endMs": 12920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 12920,
+                      "endMs": 13180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Earth",
+                      "startMs": 13180,
+                      "endMs": 13700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "using",
+                      "startMs": 13700,
+                      "endMs": 14100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "false",
+                      "startMs": 14100,
+                      "endMs": 14480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "color",
+                      "startMs": 14480,
+                      "endMs": 14820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 14820,
+                      "endMs": 15120,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 15120,
+                  "endMs": 16980,
+                  "words": [
+                    {
+                      "text": "x-ray",
+                      "startMs": 15120,
+                      "endMs": 15500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "data",
+                      "startMs": 15500,
+                      "endMs": 15800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 15800,
+                      "endMs": 16100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Chandra",
+                      "startMs": 16100,
+                      "endMs": 16980,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5ozxmd_1a18/clip-3.mp4",
+              "bgVideoStartFrame": 150,
+              "bgVideoDurationFrames": 290,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Larry",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-3.mp4",
+                  "videoStartFrame": 150,
+                  "videoDurationFrames": 290,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Larry"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5ozxmd_1a18/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: nutsreader"
+                }
+              ],
+              "mediaCredit": "Footage: Larry",
+              "onScreenTitle": "Management",
+              "pressHeadline": "Management",
+              "highlightText": "Christmas Tree: NGC 2264 image from 2,500 light-years away.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "flowSteps": [
+                  {
+                    "step": "01",
+                    "title": "Context",
+                    "detail": "Christmas Tree: NGC 2264 image from 2,500 light-years away. NASA"
+                  },
+                  {
+                    "step": "02",
+                    "title": "Turning Point",
+                    "detail": "shared a Christmas tree image of NGC 2264, 2,500 light-years"
+                  },
+                  {
+                    "step": "03",
+                    "title": "Outcome",
+                    "detail": "from Earth, using false colour and X-ray data from Chandra."
+                  }
+                ]
+              },
+              "transitionIn": "rack-focus"
+            }
+          ],
+          "chapterTimestamps": [
+            {
+              "title": "The Catalyst",
+              "startSec": 3
+            },
+            {
+              "title": "How It Started",
+              "startSec": 19
+            },
+            {
+              "title": "The Turning Point",
+              "startSec": 52
+            },
+            {
+              "title": "Global Impact",
+              "startSec": 69
+            }
+          ],
+          "cursorFrames": 3213,
+          "musicSrc": "audio/music/doc-noir-piano.mp3"
+        },
+        "render": {
+          "durationSec": 117
+        }
+      },
+      "createdAt": "2026-12-27T10:17:49.680Z",
+      "updatedAt": "2026-12-27T10:49:09.906Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qUcw8jFaOII",
+      "completedAt": "2026-12-27T10:49:09.903Z"
+    },
     "doc_my5kfajg_9441": {
       "jobId": "doc_my5kfajg_9441",
       "action": "render-documentary",

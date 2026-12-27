@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T08:24:06.173Z",
+  "updatedAt": "2026-12-27T10:49:14.739Z",
   "stories": [
     {
       "id": "wn_9558043740",
@@ -1060,80 +1060,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_ebe6e7e81f",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video",
-      "hookHeadline": "TRAVIS SCOTT TEAMS UP WITH GTA VI STAR MANNI L. PEREZ FO",
-      "viralTitle": "Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video #shorts",
-      "summary": "Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video",
-      "sourceName": "Effingham Radio",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNWo5a2ExZzNjTVh5U2JkR0YxV0lNTGF5Y080dUlEdlhWcjlVUktRWExFYi0tWGpzOV9BWENQaWE5V0dPdFluaWFEZnJ4RVdWYk5HYlNQdFNCSkgyaU1EYWhvZ2d2bUltcGJ6MDJfN0c0N29NQmRTVUpwWnRORDJyYjBESFZvRUhfU1RQWmllNGJiZ1J1b3NEaldfb1ZBTURaUHBmZGlnYmNrSWJ2NmZUZE56azY2Zw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 21:56:01 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T04:17:28.736Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#TravisScott",
-        "#Teams",
-        "#With",
-        "#StarManni"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "TravisScott",
-        "Teams",
-        "With",
-        "StarManni"
-      ],
-      "youtubeDescription": "Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video\n\nReported via Effingham Radio.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #TravisScott #Teams #With #StarManni",
-      "videoQueries": [
-        "Travis Scott Teams With GTA news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Effingham Radio",
-          "subjects": [],
-          "videoQuery": "travis scott teams star news footage",
-          "visualPrompt": "News broadcast footage for Travis Scott Teams Up With GTA VI Star Manni L. Perez for New Music Video",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_462103f399",
       "category": "politics",
       "region": "global",
@@ -1268,95 +1194,6 @@
         }
       ],
       "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_3420322574",
-      "category": "campus",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Fenway Bowl Notebook: Merry Christmas from the Dukes",
-      "hookHeadline": "FENWAY BOWL NOTEBOOK: MERRY CHRISTMAS FROM THE DUKES",
-      "viralTitle": "Fenway Bowl Notebook: Merry Christmas from the Dukes #shorts",
-      "summary": "Fenway Bowl Notebook: Merry Christmas from the Dukes",
-      "sourceName": "James Madison University Athletics",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY3FqczlTWTllR0VQWXZGOHBrZ2VTcURCU0kzRURVZTZReUpmajEyVTk0NkJ2YUlaRzE3a2pwaFU2SWtCajZDVXhqcG96LWtjazZVOGIwSGhqQk5nUnFsRHNPcEp4ZHMtSlRWejZ1dzU0MDVXMk1wOHdHakpIYmtPVXhWdFdZbGhHLW1UZkJ6N2RQQWtZb2RrUDFDeEZidlE?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 21:24:20 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Merry Christmas",
-      "createdAt": "2026-12-25T23:46:44.433Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Merry Christmas",
-          "canonicalTitle": "Merry Christmas Everyone",
-          "role": "1985 single by Shakin' Stevens",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#campusnews",
-        "#schoolnews",
-        "#collegelife",
-        "#studentnews",
-        "#genz",
-        "#MerryChristmas",
-        "#FenwayBowl",
-        "#Notebook",
-        "#Dukes"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "schools & campus",
-        "daily news",
-        "qab",
-        "Merry Christmas",
-        "campusnews",
-        "schoolnews",
-        "collegelife",
-        "studentnews",
-        "genz",
-        "MerryChristmas",
-        "FenwayBowl",
-        "Notebook",
-        "Dukes"
-      ],
-      "youtubeDescription": "Fenway Bowl Notebook: Merry Christmas from the Dukes\n\nReported via James Madison University Athletics.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #campusnews #schoolnews #collegelife #studentnews #genz #MerryChristmas #FenwayBowl #Notebook #Dukes",
-      "videoQueries": [
-        "Merry Christmas interview speech news",
-        "Fenway Bowl Notebook Merry Christmas news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Fenway Bowl Notebook: Merry Christmas from the Dukes.",
-          "layout": "full",
-          "speakerName": "Merry Christmas",
-          "speakerRole": "1985 single by Shakin' Stevens",
-          "subjects": [
-            {
-              "name": "Merry Christmas",
-              "role": "1985 single by Shakin' Stevens",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Shakin%27_Stevens_Merry_Christmas_Everyone_single_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Merry Christmas news footage",
-          "visualPrompt": "News broadcast footage for Fenway Bowl Notebook: Merry Christmas from the Dukes",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     }
