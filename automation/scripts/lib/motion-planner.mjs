@@ -255,8 +255,59 @@ function buildMotionDataForLayout(layout, beat, localImages = [], research = {})
   };
 }
 
+export const CINEMA_TRANSITIONS = [
+  "whip-pan",
+  "crash-zoom-burn",
+  "rack-focus",
+  "shutter-snap",
+  "fade",
+];
+
 /**
- * Enriches beats with motion-graphics scenes & data payloads.
+ * Picks a cinema film transition based on narrative intent between two beats.
+ * Avoids repetitive consecutive transitions so pacing feels intentionally directed.
+ */
+export function chooseBeatTransition(prevBeat = null, nextBeat = null, beatIndex = 0, lastTransition = "") {
+  const nextText = `${nextBeat?.onScreenTitle || ""} ${nextBeat?.chapterTitle || ""} ${nextBeat?.narration || ""}`;
+  const prevText = `${prevBeat?.narration || ""}`;
+  const nextLayout = String(nextBeat?.layout || "");
+  const prevLayout = String(prevBeat?.layout || "");
+
+  let picked = "";
+  if (nextLayout === "black-breath" || prevLayout === "black-breath" || /\b(silence|quiet|reflect|remember|legacy|passed away|peace|calm)\b/i.test(nextText)) {
+    picked = "rack-focus";
+  } else if (/\b(but|however|sudden(?:ly)?|crash(?:ed)?|explod(?:ed|es)|shock(?:ed|ing)|collapse(?:d)?|betray(?:ed|al)?|twist|overnight|turned out)\b/i.test(nextText)) {
+    picked = "crash-zoom-burn";
+  } else if (
+    nextLayout === "motion-kinetic-headlines" ||
+    nextLayout === "paper-dossier" ||
+    nextLayout === "quote-spotlight" ||
+    /\b(quote|headline|press|report|memo|court|document|letter|newspaper|filed|testified|archive)\b/i.test(nextText)
+  ) {
+    picked = "shutter-snap";
+  } else if (
+    nextLayout === "motion-map-network" ||
+    nextLayout === "timeline-arc" ||
+    prevLayout === "motion-map-network" ||
+    /\b(journey|flight|route|across|border|ocean|globe|timeline|century|decade|miles|moved from)\b/i.test(`${prevText} ${nextText}`)
+  ) {
+    picked = "whip-pan";
+  } else if (/\b(reveal(?:ed|s)?|secret)\b/i.test(nextText)) {
+    picked = "crash-zoom-burn";
+  } else {
+    const cycle = ["whip-pan", "shutter-snap", "rack-focus", "crash-zoom-burn"];
+    picked = cycle[Math.abs(Number(beatIndex) || 0) % cycle.length];
+  }
+
+  if (picked === lastTransition) {
+    const fallbacks = ["whip-pan", "shutter-snap", "crash-zoom-burn", "rack-focus"];
+    picked = fallbacks.find((t) => t !== lastTransition) || "whip-pan";
+  }
+  return picked;
+}
+
+/**
+ * Enriches beats with motion-graphics scenes, data payloads, and narrative-intent film transitions.
  * - `motion-graphics` & animated styles upgrade ~60% of eligible beats.
  * - `cinematic-hybrid` upgrades ~30% of eligible beats.
  * - `noir-chronicle` stays selective (~18%).
@@ -277,8 +328,9 @@ export function planMotionGraphicsForBeats(
     style === "stylized-cartoon";
 
   let lastMotionLayout = "";
+  let lastTransition = "";
 
-  return beats.map((beat, idx) => {
+  const enriched = beats.map((beat, idx) => {
     const curLayout = String(beat?.layout || "narrative-flow");
     if (curLayout === "music-moment" || curLayout === "black-breath") {
       return beat;
@@ -312,6 +364,19 @@ export function planMotionGraphicsForBeats(
       ...beat,
       layout: chosen,
       motionData: buildMotionDataForLayout(chosen, beat, localImages, research),
+    };
+  });
+
+  return enriched.map((beat, idx) => {
+    if (beat?.transitionIn && CINEMA_TRANSITIONS.includes(beat.transitionIn)) {
+      lastTransition = beat.transitionIn;
+      return beat;
+    }
+    const chosenTransition = chooseBeatTransition(idx > 0 ? enriched[idx - 1] : null, beat, idx, lastTransition);
+    lastTransition = chosenTransition;
+    return {
+      ...beat,
+      transitionIn: chosenTransition,
     };
   });
 }

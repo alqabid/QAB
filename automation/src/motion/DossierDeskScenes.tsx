@@ -50,8 +50,11 @@ import {
   wobblyEllipse,
   clamp,
   DOSSIER_EZ,
+  type CK,
   type P2,
+  type Shake,
 } from "./dossier/primitives";
+import { BurnFlashOverlay } from "./CinemaTransitions";
 import type { CaptionPage, DocumentaryBeat, DocumentaryMotionData } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -1009,6 +1012,659 @@ export const DossierVerticalShortStage: React.FC<{
       <FilmLayer grainOpacity={0.14} />
       {deskHeader}
       {captionBar}
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Spatial 3x2 investigation desk layout coordinates for `ContinuousDossierWorld`.
+ * All artifacts coexist physically on ONE 6800x4400 walnut desk so whip-pans,
+ * crash-zoom light burns, and the signature `z = 0.34` whole-desk reveal feel
+ * like a single uncut documentary camera take.
+ */
+const WORLD_ZONES: Array<{ x: number; y: number; rot: number; z: number; tilt: number; roll: number }> = [
+  { x: -1180, y: -640, rot: -1.5, z: 0.96, tilt: 15, roll: -1.2 }, // Zone 0: Split-Flap Calendar & Coffee
+  { x: 80, y: -680, rot: 0, z: 0.94, tilt: 10, roll: 0.4 },       // Zone 1: Brass d3-geo Globe
+  { x: 1360, y: -600, rot: 2.0, z: 0.94, tilt: 11, roll: 1.0 },   // Zone 2: Evidence Photos & Red String
+  { x: -1100, y: 640, rot: -1.8, z: 0.95, tilt: 10, roll: -0.9 }, // Zone 3: Icon-Array Tally Sheet
+  { x: 140, y: 660, rot: 1.2, z: 0.95, tilt: 9, roll: 0.6 },      // Zone 4: Living Engraved Diorama & Compare
+  { x: 1380, y: 620, rot: -2.0, z: 0.96, tilt: 12, roll: -0.8 },  // Zone 5: Verdict Dossier & Stamp
+];
+
+export const ContinuousDossierWorld: React.FC<{
+  beats: DocumentaryBeat[];
+  topic: string;
+  showCaptions?: boolean;
+  revealWholeDesk?: boolean;
+  chapterAudioDelayFrames?: number;
+}> = ({
+  beats,
+  topic,
+  showCaptions = true,
+  revealWholeDesk = true,
+  chapterAudioDelayFrames = 0,
+}) => {
+  const { f, s, fps } = useSec();
+  const compDurationFrames = useVideoConfig().durationInFrames;
+  const safeBeats = beats.length > 0 ? beats : [];
+  const theme = pickDossierTheme(topic, safeBeats[0]?.chapterTitle || "");
+
+  // Compute non-overlapping beat windows inside the continuous single-take desk world,
+  // smoothly scaled to match the host Sequence duration so Zone 5 is never clipped.
+  const rawTotalFrames = Math.max(
+    90,
+    safeBeats.reduce((acc, b) => acc + Math.max(45, Number(b.durationInFrames) || 120), 0)
+  );
+  const scaleFactor =
+    compDurationFrames > 0 && compDurationFrames < rawTotalFrames
+      ? compDurationFrames / rawTotalFrames
+      : 1;
+  const totalDurFrames = Math.max(90, Math.round(rawTotalFrames * scaleFactor));
+  let cursorFrame = 0;
+  const spans = safeBeats.map((b, idx) => {
+    const durFrames = Math.max(45, Math.round((Number(b.durationInFrames) || 120) * scaleFactor));
+    const startFrame = cursorFrame;
+    const endFrame = startFrame + durFrames;
+    cursorFrame = endFrame;
+    const zoneIdx = idx % WORLD_ZONES.length;
+    const zBase = WORLD_ZONES[zoneIdx];
+    const lapOffset = Math.floor(idx / WORLD_ZONES.length) * 80;
+    return {
+      beat: b,
+      idx,
+      zoneIdx,
+      startFrame,
+      endFrame,
+      durFrames,
+      startSec: startFrame / fps,
+      endSec: endFrame / fps,
+      x: zBase.x + lapOffset,
+      y: zBase.y + lapOffset * 0.4,
+      z: zBase.z,
+      tilt: zBase.tilt,
+      roll: zBase.roll,
+    };
+  });
+
+  // Build one continuous CK[] camera track with whip-pans, crash-zoom light burns, and mid-film z=0.34 whole-desk reveal
+  const keys: CK[] = [];
+  const burnPeaks: number[] = [];
+  const shakes: Shake[] = [];
+  const midRevealAfterIdx = revealWholeDesk && spans.length >= 4 ? Math.floor(spans.length / 2) - 1 : -1;
+
+  spans.forEach((sp, i) => {
+    const dur = Math.max(1.2, sp.endSec - sp.startSec);
+    if (i === 0) {
+      keys.push({ t: 0, x: sp.x - 18, y: sp.y + 38, z: sp.z * 0.94, tilt: 25, roll: sp.roll - 1.4 });
+      keys.push({ t: Math.min(dur * 0.35, 1.15), x: sp.x, y: sp.y, z: sp.z, tilt: 15, roll: sp.roll, e: "out" });
+      keys.push({ t: Math.max(sp.startSec + 0.6, sp.endSec - 0.35), x: sp.x + 18, y: sp.y - 10, z: sp.z * 1.06, tilt: 13, roll: sp.roll * 0.5, e: "soft" });
+      shakes.push({ t: sp.startSec + 1.55, amp: 5, dur: 0.24 });
+      return;
+    }
+
+    const prev = spans[i - 1];
+    const transitionStart = Math.max(prev.startSec + 0.5, sp.startSec - 0.22);
+
+    if (i - 1 === midRevealAfterIdx) {
+      // Signature whole-desk pull-back reveal (z = 0.34) showing all cards, globe & red strings together
+      const revealPeak = sp.startSec + 0.55;
+      const revealHold = Math.min(sp.endSec - 0.55, sp.startSec + 1.55);
+      keys.push({ t: transitionStart, x: 120, y: 0, z: 0.34, tilt: 4, roll: 1.5, e: "io" });
+      keys.push({ t: Math.max(revealPeak, revealHold - 0.1), x: 120, y: 0, z: 0.35, tilt: 4.5, roll: 1.1, e: "soft" });
+      keys.push({ t: Math.min(sp.endSec - 0.2, revealHold + 0.65), x: sp.x, y: sp.y, z: sp.z, tilt: sp.tilt, roll: sp.roll, e: "crash" });
+      keys.push({ t: sp.endSec - 0.15, x: sp.x + 12, y: sp.y - 8, z: sp.z * 1.05, tilt: sp.tilt - 2, roll: 0, e: "soft" });
+      return;
+    }
+
+    const useCrashBurn = sp.beat.transitionIn === "crash-zoom-burn" || (!sp.beat.transitionIn && i % 2 === 0);
+    if (useCrashBurn) {
+      // Crash-zoom into warm amber screen-blend light burn -> crane reveal down onto next artifact
+      const burnT = sp.startSec + 0.04;
+      burnPeaks.push(burnT);
+      shakes.push({ t: burnT + 0.12, amp: 10, dur: 0.32 });
+      keys.push({ t: burnT - 0.02, x: prev.x + 28, y: prev.y - 16, z: prev.z * 1.62, tilt: 28, roll: -2.0, e: "crash" });
+      keys.push({ t: burnT + 0.06, x: sp.x, y: sp.y + 42, z: sp.z * 1.24, tilt: 28, roll: 1.2, e: "lin" });
+      keys.push({ t: Math.min(sp.endSec - 0.35, burnT + 0.78), x: sp.x, y: sp.y, z: sp.z, tilt: 11, roll: sp.roll, e: "out" });
+      keys.push({ t: Math.max(sp.startSec + 0.8, sp.endSec - 0.28), x: sp.x + 14, y: sp.y - 8, z: sp.z * 1.05, tilt: 10, roll: 0, e: "soft" });
+    } else {
+      // Fast physical whip-pan across the walnut desk with z pullback & roll lean
+      const midT = (transitionStart + sp.startSec + 0.16) * 0.5;
+      const rollDir = sp.x >= prev.x ? 1.8 : -1.8;
+      keys.push({ t: transitionStart, x: prev.x, y: prev.y, z: prev.z * 1.02, tilt: prev.tilt, roll: 0, e: "soft" });
+      keys.push({ t: midT, x: (prev.x + sp.x) * 0.5, y: (prev.y + sp.y) * 0.5, z: 0.72, tilt: 12, roll: rollDir, e: "io" });
+      keys.push({ t: sp.startSec + 0.18, x: sp.x, y: sp.y, z: sp.z, tilt: sp.tilt, roll: 0, e: "out" });
+      keys.push({ t: Math.max(sp.startSec + 0.65, sp.endSec - 0.26), x: sp.x + 16, y: sp.y - 8, z: sp.z * 1.05, tilt: Math.max(6, sp.tilt - 2), roll: 0, e: "soft" });
+    }
+  });
+
+  // Rack-focus open blur (9 -> 0 over first 0.55s)
+  const openBlur = interpolate(s, [0, 0.55], [9, 0], { ...clamp, easing: DOSSIER_EZ.out });
+
+  // Active beat lookup for narration captions & subtle chapter badge
+  const activeSpan = spans.find((sp) => f >= sp.startFrame && f < sp.endFrame) || spans[0];
+  const activeLocalFrame = activeSpan ? Math.max(0, f - activeSpan.startFrame) : 0;
+  const { page, ms } = activeSpan
+    ? getActiveCaptionPage(activeSpan.beat.captions || [], activeLocalFrame, fps)
+    : { page: null, ms: 0 };
+
+  // Extract data for each physical station from the beat assigned to that zone (with graceful fallback)
+  const beatForZone = (zIdx: number): DocumentaryBeat => {
+    const match = spans.find((sp) => sp.zoneIdx === zIdx)?.beat;
+    return (
+      match ||
+      safeBeats[zIdx % Math.max(1, safeBeats.length)] || {
+        id: `fallback-${zIdx}`,
+        chapterIndex: zIdx,
+        chapterTitle: topic || "Investigation",
+        layout: "motion-collage",
+        narration: "",
+        durationInFrames: 120,
+      }
+    );
+  };
+
+  const b0 = beatForZone(0);
+  const b1 = beatForZone(1);
+  const b2 = beatForZone(2);
+  const b3 = beatForZone(3);
+  const b4 = beatForZone(4);
+  const b5 = beatForZone(5);
+
+  const z0Start = spans.find((sp) => sp.zoneIdx === 0)?.startSec ?? 0;
+  const z1Start = spans.find((sp) => sp.zoneIdx === 1)?.startSec ?? 3.5;
+  const z2Start = spans.find((sp) => sp.zoneIdx === 2)?.startSec ?? 7.0;
+  const z3Start = spans.find((sp) => sp.zoneIdx === 3)?.startSec ?? 10.5;
+  const z4Start = spans.find((sp) => sp.zoneIdx === 4)?.startSec ?? 14.0;
+  const z5Start = spans.find((sp) => sp.zoneIdx === 5)?.startSec ?? 17.5;
+
+  // Zone 0: Split-Flap Calendar
+  const dt0 = parseDossierDate(b0.chapterEra || "", `${b0.onScreenTitle || ""} ${b0.narration || ""}`);
+  const monthSeq = flipSeq("JAN", dt0.month, z0Start + 0.65, 5, 0.08, MONTHS, "wm");
+  const daySeq = flipSeq("01", dt0.day, z0Start + 0.8, 6, 0.07, DAYS, "wd");
+  const yearSeqs = dt0.year.split("").map((ch, idx) =>
+    flipSeq(String((Number(ch) + 7) % 10), ch, z0Start + 0.9 + idx * 0.12, 5 + idx, 0.07, DIG, `wy${idx}`)
+  );
+  const redDot = interpolate(s, [z0Start + 1.35, z0Start + 1.55], [0, 1], clamp);
+  const memoHeadline = String(b0.motionData?.highlightPhrase || b0.onScreenTitle || b0.chapterTitle || topic).slice(0, 82);
+
+  // Zone 1: Brass d3-geo Globe
+  const mapNodes = (Array.isArray(b1.motionData?.mapNodes) ? b1.motionData?.mapNodes : []).filter(
+    (n) => typeof n.lon === "number" && typeof n.lat === "number"
+  );
+  const hubs: Array<{ name: string; ll: P2 }> =
+    mapNodes.length >= 2
+      ? mapNodes.slice(0, 3).map((n) => ({ name: n.name.toUpperCase(), ll: [n.lon as number, n.lat as number] }))
+      : [
+          { name: "LONDON", ll: [-0.1, 51.5] },
+          { name: "NEW YORK", ll: [-74.0, 40.7] },
+        ];
+  const gA = hubs[0].ll;
+  const gB = hubs[1].ll;
+  const midLon = (gA[0] + gB[0]) / 2;
+  const midLat = (gA[1] + gB[1]) / 2;
+  const routeMiles = computeGreatCircleMiles(gA, gB);
+  const routeGeo = geoDense([gA, gB], 0.03);
+  const routeU = interpolate(s, [z1Start + 0.25, z1Start + 2.0], [0, 1], { ...clamp, easing: DOSSIER_EZ.io });
+  const rotLon = interpolate(s, [0, totalDurFrames / fps], [midLon - 18, midLon + 14], clamp);
+  const rotLat = Math.max(-35, Math.min(45, midLat * 0.55 + 10));
+
+  // Zone 2: Evidence Photos + Red String
+  const cPhotos = (b2.motionData?.collagePhotos || []).filter(Boolean);
+  const p1 = cPhotos[0] || b2.bgImageSrc || b0.bgImageSrc || "";
+  const p2 = cPhotos[1] || p1;
+
+  // Zone 3: Icon-Array Tally Sheet
+  const chartPts =
+    Array.isArray(b3.motionData?.chartPoints) && b3.motionData.chartPoints.length >= 2
+      ? b3.motionData.chartPoints.slice(0, 4)
+      : [
+          { label: "EARLY", value: 25, display: "25%" },
+          { label: "PEAK", value: 78, display: "78%" },
+        ];
+  const heroVal = String(b3.statValue || chartPts[chartPts.length - 1]?.display || "78%");
+  const totalDots = 160; // 20x8 fast crisp tally grid
+  const maxVal = Math.max(1, ...chartPts.map((pt) => Number(pt.value) || 0));
+  const tallyProg = interpolate(s, [0.2, Math.max(1.2, z3Start + 1.2)], [0.68, 1], { ...clamp, easing: DOSSIER_EZ.io });
+  const redCut = Math.round(totalDots * (Number(chartPts[chartPts.length - 1]?.value || 1) / (maxVal * 1.25)));
+  const visibleDots = Math.round(totalDots * tallyProg);
+
+  // Zone 4: Living Engraved Diorama Compare
+  const leftCmp = b4.motionData?.compareLeft || { label: "BEFORE", value: "28%", percent: 0.28 };
+  const rightCmp = b4.motionData?.compareRight || { label: "AFTER", value: "72%", percent: 0.72 };
+  const isNaval = /\b(sea|ocean|ship|navy|naval|fleet|island|port|boat|water|falklands?|malvinas|atlantic|maritime|canal)\b/i.test(`${topic} ${b4.narration || ""}`);
+
+  // Zone 5: Verdict Dossier Card
+  const verdictText = String(b5.onScreenTitle || b5.quoteText || b5.chapterTitle || topic).slice(0, 92);
+  const verdictStamp = String(b5.chapterEra || "CLOSED").toUpperCase().slice(0, 12);
+
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0c0a08" }}>
+      {/* Synced narration, music snippets & J-cut foley SFX (-6 frames lead) */}
+      {spans.map((sp) => {
+        const audioDelay = sp.beat.isChapterOpener ? chapterAudioDelayFrames : 0;
+        const jCutStart = Math.max(0, sp.startFrame - 6);
+        const foleyFile =
+          sp.idx % 4 === 0
+            ? "audio/dossier/flap.mp3"
+            : sp.idx % 4 === 1
+              ? "audio/whoosh.mp3"
+              : sp.idx % 4 === 2
+                ? "audio/paper-flip.mp3"
+                : "audio/dossier/stamp.mp3";
+        return (
+          <React.Fragment key={`aud-${sp.beat.id || sp.idx}`}>
+            {sp.beat.audioSrc && (
+              <Sequence from={sp.startFrame + audioDelay} durationInFrames={Math.max(30, sp.durFrames - audioDelay)}>
+                <Audio src={resolveAsset(sp.beat.audioSrc)} volume={1.0} />
+              </Sequence>
+            )}
+            {sp.beat.musicSnippet?.audioSrc && (
+              <Sequence from={sp.startFrame + audioDelay} durationInFrames={Math.max(30, sp.durFrames - audioDelay)}>
+                <Audio src={resolveAsset(sp.beat.musicSnippet.audioSrc)} volume={0.34} />
+              </Sequence>
+            )}
+            <Sequence from={jCutStart} durationInFrames={42}>
+              <Audio src={staticFile(foleyFile)} volume={0.26} />
+            </Sequence>
+            {sp.idx === 0 && (
+              <Sequence from={28} durationInFrames={45}>
+                <Audio src={staticFile("audio/dossier/typewriter.mp3")} volume={0.18} />
+              </Sequence>
+            )}
+          </React.Fragment>
+        );
+      })}
+
+      <AbsoluteFill style={{ filter: openBlur > 0.35 ? `blur(${openBlur.toFixed(1)}px)` : undefined }}>
+        <Cam3D keys={keys} shakes={shakes} maxBlur={0} hand={0.6}>
+          {/* ONE giant continuous mahogany walnut desk */}
+          <ProDesk x0={-3400} y0={-2200} w={6800} h={4400} />
+          <LampPools
+            pools={[
+              { x: -1180, y: -640, r: 980, a: 0.28 },
+              { x: 80, y: -680, r: 960, a: 0.26 },
+              { x: 1360, y: -600, r: 920, a: 0.24 },
+              { x: -1100, y: 640, r: 920, a: 0.22 },
+              { x: 140, y: 660, r: 920, a: 0.24 },
+              { x: 1380, y: 620, r: 920, a: 0.24 },
+            ]}
+          />
+
+          {/* Red investigative strings linking EVERY station edge-to-edge on the physical desk */}
+          <svg
+            width={5600}
+            height={3200}
+            viewBox="-2800 -1600 5600 3200"
+            style={{ position: "absolute", left: -2800, top: -1600, pointerEvents: "none", zIndex: 2 }}
+          >
+            <StringLine a={[-740, -640]} b={[-310, -680]} t={0.2} dur={0.6} sag={56} />
+            <StringLine a={[490, -680]} b={[980, -640]} t={0.5} dur={0.6} sag={64} />
+            <StringLine a={[-1180, -222]} b={[-1100, 342]} t={0.8} dur={0.6} sag={46} />
+            <StringLine a={[-540, 640]} b={[-420, 660]} t={1.1} dur={0.6} sag={34} />
+            <StringLine a={[700, 660]} b={[892, 620]} t={1.4} dur={0.6} sag={38} />
+            <StringLine a={[80, -268]} b={[140, 354]} t={1.7} dur={0.7} sag={44} />
+            <StringLine a={[1360, -390]} b={[1380, 356]} t={2.0} dur={0.7} sag={46} />
+          </svg>
+
+          {/* ZONE 0: Split-Flap Mechanical Calendar + Coffee Cup + Press Memo */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[0].x, top: WORLD_ZONES[0].y }}>
+            <CoffeeCup x={-620} y={-230} r={74} />
+            <svg width={960} height={74} style={{ position: "absolute", left: -455, top: -392, overflow: "visible" }}>
+              <SvgTape x={0} y={32} text={`FILE ${dt0.year} · ${String(topic || "DOSSIER").toUpperCase().slice(0, 28)}`} t={0.12} size={22} cps={38} />
+            </svg>
+            <div style={{ position: "absolute", left: -460, top: -315, width: 920, height: 590 }}>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: 32,
+                  background: "linear-gradient(160deg,#3a3129 0%,#1c1712 55%,#120e0b 100%)",
+                  boxShadow: "36px 56px 66px rgba(0,0,0,0.75), inset 0 2px 0 rgba(255,235,200,0.18)",
+                }}
+              />
+              <div style={{ position: "absolute", left: 22, top: 22, right: 22, bottom: 22, borderRadius: 20, background: "#0e0b09" }} />
+              <div style={{ position: "absolute", left: 48, top: 46, display: "flex", gap: 22 }}>
+                <FlapCell seq={monthSeq} w={460} h={235} size={156} />
+                <FlapCell seq={daySeq} w={310} h={235} size={156} />
+              </div>
+              <div style={{ position: "absolute", left: 48, top: 312, display: "flex", gap: 14 }}>
+                {yearSeqs.map((seq, idx) => (
+                  <FlapCell key={idx} seq={seq} w={182} h={232} size={156} />
+                ))}
+                <div style={{ width: 56, height: 232, position: "relative" }}>
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: 10,
+                      bottom: 24,
+                      width: 32,
+                      height: 32,
+                      borderRadius: "50%",
+                      background: DOSSIER_T.color.red,
+                      transform: `scale(${redDot.toFixed(3)})`,
+                      boxShadow: "0 0 18px rgba(184,38,43,0.7)",
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+            <PaperCard x={165} y={350} w={1040} h={138} rot={-1.8} t0={0.35} from={[60, 100, 3]}>
+              <div
+                style={{
+                  padding: "22px 34px",
+                  fontFamily: DOSSIER_T.font.serif,
+                  fontWeight: 700,
+                  fontSize: memoHeadline.length > 52 ? 26 : 32,
+                  lineHeight: 1.24,
+                  color: INK,
+                }}
+              >
+                {memoHeadline}
+              </div>
+            </PaperCard>
+          </div>
+
+          {/* ZONE 1: Real d3-geo Brass-Ringed Globe */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[1].x, top: WORLD_ZONES[1].y }}>
+            <DossierGlobe cx={0} cy={12} R={388} lon={rotLon} lat={rotLat} id="wldglb">
+              {(g) => {
+                const projPts = routeGeo.filter((ll) => g.vis(ll)).map((ll) => g.P(ll)).filter((p): p is P2 => Boolean(p));
+                const pa = g.vis(gA) ? g.P(gA) : null;
+                const pb = g.vis(gB) ? g.P(gB) : null;
+                const midPt = projPts[Math.floor(projPts.length / 2)] || null;
+                return (
+                  <g>
+                    <RoutePro pts={projPts} u={routeU} width={5.5} dash="14 8" />
+                    {pa && (
+                      <>
+                        <PulsePro x={pa[0]} y={pa[1]} t={z1Start} r={10} />
+                        <Leader a={pa} b={[pa[0] - 84, pa[1] - 54]} t={z1Start + 0.15} text={hubs[0].name} size={20} anchor="end" />
+                      </>
+                    )}
+                    {pb && (
+                      <>
+                        <PulsePro x={pb[0]} y={pb[1]} t={z1Start + 0.7} r={10} />
+                        <Leader a={pb} b={[pb[0] + 64, pb[1] - 32]} t={z1Start + 0.85} text={hubs[1].name} size={20} red anchor="start" />
+                      </>
+                    )}
+                    {midPt && routeU > 0.35 && (
+                      <SvgTape x={midPt[0] + 20} y={midPt[1] - 10} text={`${routeMiles.toLocaleString()} MI`} t={z1Start + 0.9} size={22} />
+                    )}
+                  </g>
+                );
+              }}
+            </DossierGlobe>
+            <svg width={560} height={80} style={{ position: "absolute", left: -450, top: -435, overflow: "visible" }}>
+              <SvgTape x={0} y={32} text={(b1.chapterTitle || "GLOBAL ROUTE").toUpperCase().slice(0, 24)} t={0.3} size={22} />
+            </svg>
+          </div>
+
+          {/* ZONE 2: Pinned Archival Evidence Photos & Stamp */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[2].x, top: WORLD_ZONES[2].y }}>
+            <PaperCard x={-230} y={-20} w={490} h={390} rot={-5} t0={0.1} pin tape={false}>
+              {p1 ? (
+                <Img
+                  src={resolveAsset(p1)}
+                  style={{
+                    width: "calc(100% - 36px)",
+                    height: "calc(100% - 76px)",
+                    margin: "18px 18px 0",
+                    objectFit: "cover",
+                    filter: "sepia(0.28) contrast(1.08) saturate(0.84)",
+                  }}
+                />
+              ) : (
+                <div style={{ height: "calc(100% - 76px)", margin: "18px 18px 0", background: "#231c15" }} />
+              )}
+              <div style={{ padding: "10px 22px", fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 16, color: INK }}>
+                EXHIBIT A · {(b2.chapterTitle || "EVIDENCE").toUpperCase().slice(0, 18)}
+              </div>
+            </PaperCard>
+            <PaperCard x={240} y={40} w={460} h={370} rot={4.5} t0={0.25} pin tape={false}>
+              {p2 ? (
+                <Img
+                  src={resolveAsset(p2)}
+                  style={{
+                    width: "calc(100% - 36px)",
+                    height: "calc(100% - 76px)",
+                    margin: "18px 18px 0",
+                    objectFit: "cover",
+                    filter: "sepia(0.32) contrast(1.06) saturate(0.8)",
+                  }}
+                />
+              ) : (
+                <div style={{ height: "calc(100% - 76px)", margin: "18px 18px 0", background: "#2b2118" }} />
+              )}
+              <div style={{ padding: "10px 22px", fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 16, color: INK }}>
+                EXHIBIT B · {(b2.chapterEra || "ARCHIVE").toUpperCase().slice(0, 18)}
+              </div>
+            </PaperCard>
+            <svg width={1200} height={800} viewBox="-600 -400 1200 800" style={{ position: "absolute", left: -600, top: -400, pointerEvents: "none" }}>
+              <StringLine a={[-220, -195]} b={[248, -125]} t={z2Start} dur={0.5} sag={52} />
+              <PenPath d={wobblyEllipse(-230, -24, 175, 130, 3)} t={z2Start + 0.5} dur={0.55} width={5} />
+            </svg>
+            <Stamp text={String(b2.chapterEra || "VERIFIED").toUpperCase().slice(0, 10)} t={z2Start + 0.9} x={305} y={135} rot={-11} size={34} />
+          </div>
+
+          {/* ZONE 3: Archival Icon-Array Tally Sheet */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[3].x, top: WORLD_ZONES[3].y }}>
+            <PaperCard x={0} y={0} w={1120} h={620} rot={-1.8} t0={0.15}>
+              <svg width={1120} height={620} style={{ position: "absolute", inset: 0 }}>
+                <SvgTape x={48} y={54} text={`${(b3.chapterTitle || "REPORT").toUpperCase().slice(0, 22)} · DATA`} t={0.1} size={20} />
+                <PenPath d="M52,290 Q220,282 370,288" t={z3Start + 0.4} dur={0.45} width={5} />
+              </svg>
+              <div style={{ position: "absolute", left: 52, top: 120, width: 350 }}>
+                <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: heroVal.length > 5 ? 78 : 108, lineHeight: 0.95, color: INK }}>
+                  {heroVal}
+                </div>
+                <div style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 16, letterSpacing: "0.2em", color: INK, marginTop: 14 }}>
+                  {String(b3.motionData?.chartUnit || b3.onScreenTitle || "KEY METRIC").toUpperCase().slice(0, 26)}
+                </div>
+                <div style={{ marginTop: 42, display: "flex", flexDirection: "column", gap: 12 }}>
+                  {chartPts.map((pt, idx) => (
+                    <div key={`${pt.label}-${idx}`} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <div style={{ width: 18, height: 18, backgroundColor: idx === chartPts.length - 1 ? DOSSIER_T.color.red : "#355d94" }} />
+                      <div style={{ backgroundColor: DOSSIER_T.color.tape, color: DOSSIER_T.color.tapeText, fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 15, padding: "3px 10px" }}>
+                        {pt.label}: {pt.display || pt.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div
+                style={{
+                  position: "absolute",
+                  left: 440,
+                  top: 112,
+                  width: 620,
+                  height: 410,
+                  display: "grid",
+                  gridTemplateColumns: "repeat(20, 1fr)",
+                  gap: 8,
+                  alignContent: "start",
+                }}
+              >
+                {Array.from({ length: totalDots }, (_, i) => {
+                  const filled = i < visibleDots;
+                  const isRed = i < redCut;
+                  return (
+                    <div
+                      key={i}
+                      style={{
+                        width: 20,
+                        height: 36,
+                        borderRadius: 2,
+                        backgroundColor: filled ? (isRed ? DOSSIER_T.color.red : "#355d94") : "rgba(42,33,24,0.12)",
+                        opacity: filled ? 0.92 : 0.6,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            </PaperCard>
+          </div>
+
+          {/* ZONE 4: Living Engraved Diorama & Strikethrough Compare */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[4].x, top: WORLD_ZONES[4].y }}>
+            <PaperCard x={0} y={0} w={1120} h={620} rot={1.2} t0={0.2}>
+              <div style={{ position: "absolute", left: 42, top: 72, width: 540, height: 480, border: `2px solid ${INK}`, overflow: "hidden" }}>
+                <svg width={540} height={480} viewBox="0 0 650 560">
+                  {isNaval ? (
+                    <>
+                      <SkyEngraved w={650} hz={340} />
+                      <WaveRow y={365} x0={0} x1={650} amp={10} wl={90} speed={42} op={0.55} />
+                      <ShipPro x={315 + Math.sin(s * 0.45) * 26} y={385} size={230} />
+                      <WaveRow y={415} x0={0} x1={650} amp={14} wl={110} speed={68} width={2.4} op={0.7} />
+                    </>
+                  ) : (
+                    <>
+                      <SkyEngraved w={650} hz={390} night />
+                      <Skyline w={650} hz={430} s={s} speed={14} scale={0.95} />
+                      <rect x={0} y={430} width={650} height={130} fill="#251d16" />
+                      <StreetLamp x={140} y={445} s={s} h={210} />
+                      <VintageCar x={260 + ((s * 95) % 480) - 180} y={462} s={s} sc={0.78} speed={160} />
+                      <Rain w={650} h={560} s={s} n={56} op={0.48} />
+                    </>
+                  )}
+                </svg>
+              </div>
+              <svg width={1120} height={620} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+                <SvgTape x={42} y={42} text={`PLATE 02 · ${(b4.onScreenTitle || b4.chapterTitle).toUpperCase().slice(0, 22)}`} t={0.15} size={18} />
+                <PenPath d="M645,270 L895,195" t={z4Start + 0.45} dur={0.45} width={6} />
+                <PenPath d={wobblyEllipse(835, 428, 165, 64, 5)} t={z4Start + 0.85} dur={0.55} width={5} />
+              </svg>
+              <div style={{ position: "absolute", left: 625, top: 120, width: 450 }}>
+                <div style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 16, letterSpacing: "0.2em", color: DOSSIER_T.color.inkSoft }}>
+                  {leftCmp.label}
+                </div>
+                <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: 84, color: "rgba(29,25,20,0.48)", marginTop: 4 }}>
+                  {leftCmp.value}
+                </div>
+                <div style={{ height: 2, background: "rgba(29,25,20,0.2)", margin: "22px 0" }} />
+                <div style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 16, letterSpacing: "0.2em", color: DOSSIER_T.color.red }}>
+                  {rightCmp.label}
+                </div>
+                <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: 96, color: INK, marginTop: 4 }}>
+                  {rightCmp.value}
+                </div>
+              </div>
+            </PaperCard>
+          </div>
+
+          {/* ZONE 5: Final Verdict Dossier & Red Stamp */}
+          <div style={{ position: "absolute", left: WORLD_ZONES[5].x, top: WORLD_ZONES[5].y }}>
+            <PaperCard x={0} y={0} w={980} h={560} rot={-2.0} t0={0.25} pin tape={false}>
+              <div style={{ padding: "88px 66px 40px" }}>
+                <div style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 18, letterSpacing: "0.24em", color: DOSSIER_T.color.red, marginBottom: 22 }}>
+                  CONCLUSION · CASE FILE
+                </div>
+                <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: 50, lineHeight: 1.2, color: INK }}>
+                  {verdictText}
+                </div>
+                <div style={{ fontFamily: DOSSIER_T.font.mono, fontSize: 20, lineHeight: 1.5, color: DOSSIER_T.color.inkSoft, marginTop: 26 }}>
+                  {String(b5.narration || "").slice(0, 128)}
+                </div>
+              </div>
+              <Stamp text={verdictStamp} t={z5Start + 0.55} x={755} y={448} rot={-11} size={48} />
+            </PaperCard>
+          </div>
+
+          {/* Lightweight viewport-sized Venetian blinds shadow rendered over desk */}
+        </Cam3D>
+      </AbsoluteFill>
+
+      {/* Crisp lightweight Venetian blind light bands in viewport space (40x faster than 13600px multiply layer) */}
+      <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none", opacity: 0.2 }}>
+        <div
+          style={{
+            position: "absolute",
+            left: "-50%",
+            top: "-50%",
+            width: "200%",
+            height: "200%",
+            transform: `rotate(-24deg) translateY(${(s * 6).toFixed(1)}px)`,
+            background:
+              "repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 72px, rgba(10,6,3,0.68) 104px, rgba(10,6,3,0.72) 124px, rgba(0,0,0,0) 152px)",
+          }}
+        />
+      </AbsoluteFill>
+
+      {/* Warm light-burn flashes synced to crash-zoom timestamps */}
+      <BurnFlashOverlay peaks={burnPeaks} dur={0.52} intensity={0.82} />
+
+      <DustBeam n={14} op={0.78} />
+      <LightGrade v={0.76} />
+      <ThemeGrade theme={theme} />
+      <FilmLayer grainOpacity={0.14} />
+
+      {/* Minimal chapter header tag */}
+      {activeSpan && (
+        <div
+          style={{
+            position: "absolute",
+            top: 38,
+            left: 56,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            zIndex: 42,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: DOSSIER_T.color.tape,
+              color: DOSSIER_T.color.tapeText,
+              padding: "6px 14px",
+              fontFamily: DOSSIER_T.font.mono,
+              fontWeight: 700,
+              fontSize: 13,
+              letterSpacing: "0.14em",
+            }}
+          >
+            {`CH 0${activeSpan.idx + 1} · ${(activeSpan.beat.chapterTitle || topic).toUpperCase().slice(0, 26)}`}
+          </div>
+        </div>
+      )}
+
+      {/* Subtle archival captions strip */}
+      {showCaptions && page && (
+        <div
+          style={{
+            position: "absolute",
+            left: 160,
+            right: 160,
+            bottom: 48,
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: "6px 10px",
+            zIndex: 42,
+            pointerEvents: "none",
+          }}
+        >
+          {page.words.map((w, idx) => {
+            const active = ms >= w.startMs && ms <= w.endMs + 110;
+            return (
+              <span
+                key={`${w.startMs}-${idx}`}
+                style={{
+                  backgroundColor: active ? DOSSIER_T.color.red : DOSSIER_T.color.tape,
+                  color: "#efe6d2",
+                  fontFamily: DOSSIER_T.font.mono,
+                  fontWeight: 700,
+                  fontSize: 28,
+                  letterSpacing: "0.05em",
+                  padding: "3px 10px",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.6)",
+                }}
+              >
+                {w.text.toUpperCase()}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

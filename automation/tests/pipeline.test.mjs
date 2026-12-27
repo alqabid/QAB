@@ -73,7 +73,9 @@ import {
   stripWikiDisambiguation as apiStripWikiDisambiguation,
 } from "../../docs/api/_visual-search.js";
 import {
+  CINEMA_TRANSITIONS,
   MOTION_GRAPHICS_LAYOUTS,
+  chooseBeatTransition,
   extractChartDataFromText,
   extractComparisonFromText,
   extractFlowStepsFromText,
@@ -1338,7 +1340,7 @@ test("Documentary cinema editing upgrade includes Cold Open, color LUTs, 6 camer
   assert.match(qabDocSrc, /cues\[activeIdx - 1\]/);
   assert.match(qabDocSrc, /if \(active\.hasMusicSnippet\) return 0/);
   assert.match(qabDocSrc, /fade\(\)/, "Cinema cuts should preserve fade dissolves");
-  assert.match(qabDocSrc, /isMotionGraphicsLayout\(beat\.layout\)/, "Slide/wipe transitions should be scoped to motion-graphics scenes");
+  assert.match(qabDocSrc, /pickCinemaTransitionPresentation/, "Cinema transitions should route through narrative-intent CinemaTransitions");
 
   const docScriptSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
   assert.match(docScriptSrc, /const COLD_OPEN_FRAMES = 105/);
@@ -2371,4 +2373,59 @@ test("Vintage Dossier PRO integration: d3-geo globe, offline assets, zero feTurb
   assert.match(indexHtml, /value="vintage-dossier"/);
   assert.match(indexHtml, /data-pick-edit-style="vintage-dossier"/);
   assert.match(indexHtml, /Vintage Dossier PRO \+ d3-geo/);
+});
+
+test("CinemaTransitions, ContinuousDossierWorld one-desk camera, and narrative-intent transition planner", () => {
+  assert.equal(chooseBeatTransition(null, { layout: "black-breath", narration: "Silence." }, 0), "rack-focus");
+  assert.equal(chooseBeatTransition(null, { narration: "But suddenly the entire market crashed overnight." }, 1), "crash-zoom-burn");
+  assert.equal(chooseBeatTransition(null, { layout: "motion-map-network", narration: "The flight crossed the ocean." }, 2), "whip-pan");
+  assert.equal(chooseBeatTransition(null, { layout: "paper-dossier", narration: "A secret court memo filed in London." }, 3, "crash-zoom-burn"), "shutter-snap");
+  // Prevent consecutive duplicates
+  assert.notEqual(
+    chooseBeatTransition(null, { narration: "But suddenly everything collapsed." }, 1, "crash-zoom-burn"),
+    "crash-zoom-burn"
+  );
+
+  // Planner populates transitionIn without repeating back-to-back
+  const planned = planMotionGraphicsForBeats(
+    [
+      { id: "t1", layout: "motion-kinetic-headlines", narration: "Declassified memo released in Washington." },
+      { id: "t2", layout: "motion-map-network", narration: "Across the ocean from London to the Falklands." },
+      { id: "t3", layout: "narrative-flow", narration: "But suddenly the fleet turned back overnight." },
+      { id: "t4", layout: "black-breath", narration: "Silence." },
+      { id: "t5", layout: "motion-chart", narration: "Spending reached $4.2 billion in two months." },
+    ],
+    { visualStyle: "vintage-dossier" }
+  );
+  for (let i = 0; i < planned.length; i++) {
+    assert.ok(CINEMA_TRANSITIONS.includes(planned[i].transitionIn), `Invalid transitionIn at index ${i}: ${planned[i].transitionIn}`);
+    if (i > 0) {
+      assert.notEqual(planned[i].transitionIn, planned[i - 1].transitionIn, `Duplicate consecutive transition at ${i}`);
+    }
+  }
+
+  // CinemaTransitions exports & zero slow CPU <feTurbulence>
+  const transSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "CinemaTransitions.tsx"), "utf8");
+  assert.match(transSrc, /export function whipPanTransition/);
+  assert.match(transSrc, /export function crashZoomBurnTransition/);
+  assert.match(transSrc, /export function rackFocusTransition/);
+  assert.match(transSrc, /export function shutterSnapTransition/);
+  assert.match(transSrc, /export function pickCinemaTransitionPresentation/);
+  assert.match(transSrc, /export const BurnFlashOverlay/);
+  assert.match(transSrc, /export const KenBurnsSnapImage/);
+  assert.equal(/<feTurbulence/.test(transSrc), false);
+
+  // ContinuousDossierWorld one-desk world + z=0.34 whole-desk pull-back + BurnFlashOverlay
+  const deskSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DossierDeskScenes.tsx"), "utf8");
+  assert.match(deskSrc, /export const ContinuousDossierWorld/);
+  assert.match(deskSrc, /z:\s*0\.34/);
+  assert.match(deskSrc, /<BurnFlashOverlay/);
+  assert.match(deskSrc, /<Cam3D/);
+  assert.equal(/<feTurbulence/.test(deskSrc), false);
+
+  // QabDocumentary wires ContinuousDossierWorld + custom cinema transitions
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.match(docSrc, /ContinuousDossierWorld/);
+  assert.match(docSrc, /pickCinemaTransitionPresentation/);
+  assert.match(docSrc, /rackFocusTransition/);
 });

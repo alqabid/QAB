@@ -619,6 +619,7 @@ export type DocumentaryBeat = {
   highlightText?: string;
   pressHeadline?: string;
   musicSnippet?: DocumentaryMusicSnippet;
+  transitionIn?: "whip-pan" | "crash-zoom-burn" | "rack-focus" | "shutter-snap" | "fade";
   sfx?: "whoosh" | "boom" | "pop" | "paper" | "shutter" | "none";
 };
 

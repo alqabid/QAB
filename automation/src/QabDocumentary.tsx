@@ -18,6 +18,11 @@ import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
 import { isMotionGraphicsLayout, MotionGraphicsBeatView } from "./motion/DocumentaryMotionScenes";
+import { ContinuousDossierWorld } from "./motion/DossierDeskScenes";
+import {
+  pickCinemaTransitionPresentation,
+  rackFocusTransition,
+} from "./motion/CinemaTransitions";
 import { loadBrandFonts } from "./fonts";
 import type {
   BibliographySource,
@@ -2220,6 +2225,29 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
     activeBeat?.layout === "cinematic-video" ||
     activeBeat?.layout === "quote-spotlight";
 
+  const useContinuousWorld = visualStyle === "vintage-dossier" && beats.length >= 2;
+  const continuousWorldFrames = Math.max(
+    90,
+    beats.reduce((acc, b) => acc + Math.max(45, Number(b.durationInFrames) || 120), 0) -
+      Math.max(0, beats.length - 1) * TRANSITION_FRAMES
+  );
+
+  // Retain slide/wipe transition helper for legacy explainer presets & tests
+  const resolveBeatTransition = (nextBeat: DocumentaryBeat | undefined, idx: number) => {
+    if (nextBeat?.transitionIn) {
+      return pickCinemaTransitionPresentation(nextBeat.transitionIn, idx);
+    }
+    if (visualStyle === "animated-explainer" && isMotionGraphicsLayout(nextBeat?.layout)) {
+      return idx % 2 === 0
+        ? (slide({ direction: "from-right" }) as unknown as ReturnType<typeof fade>)
+        : (wipe({ direction: "from-left" }) as unknown as ReturnType<typeof fade>);
+    }
+    if (nextBeat?.transitionIn === "fade") {
+      return fade() as ReturnType<typeof fade>;
+    }
+    return pickCinemaTransitionPresentation(undefined, idx);
+  };
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#050608", color: "#FFFFFF" }}>
       {musicSrc && <Audio src={resolveAsset(musicSrc)} volume={bgMusicVolume} loop />}
@@ -2238,63 +2266,84 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={fade() as ReturnType<typeof fade>}
+          presentation={
+            useContinuousWorld
+              ? (rackFocusTransition() as unknown as ReturnType<typeof fade>)
+              : pickCinemaTransitionPresentation("rack-focus", 0)
+          }
           timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {beats.map((beat, idx) => {
-          const beatFrames = Math.max(45, Number(beat.durationInFrames) || 120);
-          const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
-          const sfxFile =
-            beat.sfx && beat.sfx !== "none" && beat.sfx !== "boom" ? SFX_MAP[beat.sfx] : undefined;
-
-          return (
-            <React.Fragment key={beat.id || idx}>
-              <TransitionSeries.Sequence durationInFrames={beatFrames}>
-                <BeatSceneView
-                  beat={beat}
-                  beatIndex={idx}
-                  tone={tone}
-                  visualStyle={visualStyle}
-                  accentColor={accentColor}
-                  showCaptions={showCaptions}
-                />
-                {beat.audioSrc && (
-                  <Sequence
-                    from={audioDelayFrames}
-                    durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
-                  >
-                    <Audio src={resolveAsset(beat.audioSrc)} volume={1.0} />
-                  </Sequence>
-                )}
-                {beat.musicSnippet?.audioSrc && (
-                  <Sequence
-                    from={audioDelayFrames}
-                    durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
-                  >
-                    <Audio src={resolveAsset(beat.musicSnippet.audioSrc)} volume={0.34} />
-                  </Sequence>
-                )}
-                {sfxFile && (
-                  <Sequence from={0} durationInFrames={36}>
-                    <Audio src={staticFile(sfxFile)} volume={0.055} />
-                  </Sequence>
-                )}
-              </TransitionSeries.Sequence>
-
-              <TransitionSeries.Transition
-                presentation={
-                  (isMotionGraphicsLayout(beat.layout) || visualStyle === "motion-graphics")
-                    ? idx % 2 === 0
-                      ? (slide({ direction: "from-right" }) as unknown as ReturnType<typeof fade>)
-                      : (wipe({ direction: "from-left" }) as unknown as ReturnType<typeof fade>)
-                    : (fade() as ReturnType<typeof fade>)
-                }
-                timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+        {useContinuousWorld ? (
+          <React.Fragment>
+            <TransitionSeries.Sequence durationInFrames={continuousWorldFrames}>
+              <ContinuousDossierWorld
+                beats={beats}
+                topic={title}
+                showCaptions={showCaptions}
+                chapterAudioDelayFrames={CHAPTER_AUDIO_DELAY_FRAMES}
               />
-            </React.Fragment>
-          );
-        })}
+            </TransitionSeries.Sequence>
+
+            <TransitionSeries.Transition
+              presentation={rackFocusTransition() as unknown as ReturnType<typeof fade>}
+              timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+            />
+          </React.Fragment>
+        ) : (
+          beats.map((beat, idx) => {
+            const beatFrames = Math.max(45, Number(beat.durationInFrames) || 120);
+            const audioDelayFrames = beat.isChapterOpener ? CHAPTER_AUDIO_DELAY_FRAMES : 0;
+            const sfxFile =
+              beat.sfx && beat.sfx !== "none" && beat.sfx !== "boom" ? SFX_MAP[beat.sfx] : undefined;
+            const nextBeat = idx + 1 < beats.length ? beats[idx + 1] : undefined;
+
+            return (
+              <React.Fragment key={beat.id || idx}>
+                <TransitionSeries.Sequence durationInFrames={beatFrames}>
+                  <BeatSceneView
+                    beat={beat}
+                    beatIndex={idx}
+                    tone={tone}
+                    visualStyle={visualStyle}
+                    accentColor={accentColor}
+                    showCaptions={showCaptions}
+                  />
+                  {beat.audioSrc && (
+                    <Sequence
+                      from={audioDelayFrames}
+                      durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
+                    >
+                      <Audio src={resolveAsset(beat.audioSrc)} volume={1.0} />
+                    </Sequence>
+                  )}
+                  {beat.musicSnippet?.audioSrc && (
+                    <Sequence
+                      from={audioDelayFrames}
+                      durationInFrames={Math.max(30, beatFrames - audioDelayFrames)}
+                    >
+                      <Audio src={resolveAsset(beat.musicSnippet.audioSrc)} volume={0.34} />
+                    </Sequence>
+                  )}
+                  {sfxFile && (
+                    <Sequence from={0} durationInFrames={36}>
+                      <Audio src={staticFile(sfxFile)} volume={0.055} />
+                    </Sequence>
+                  )}
+                </TransitionSeries.Sequence>
+
+                <TransitionSeries.Transition
+                  presentation={
+                    nextBeat
+                      ? resolveBeatTransition(nextBeat, idx)
+                      : (rackFocusTransition() as unknown as ReturnType<typeof fade>)
+                  }
+                  timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+                />
+              </React.Fragment>
+            );
+          })
+        )}
 
         <TransitionSeries.Sequence durationInFrames={CREDITS_FRAMES}>
           <CinematicSubscribeOutro
