@@ -32,6 +32,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/libre-baskerville": "^6.0.1",
     "@google/genai": "^1.0.0",
     "@imgly/background-removal-node": "^1.4.5",
     "@react-three/fiber": "^9.8.2",
@@ -47,6 +49,7 @@
     "@remotion/three": "4.0.548",
     "@remotion/transitions": "^4.0.548",
     "csv-parse": "^5.6.0",
+    "d3-geo": "^3.1.2",
     "dotenv": "^16.4.7",
     "ffmpeg-static": "^5.2.0",
     "ffprobe-static": "^3.1.0",
@@ -57,6 +60,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/three": "^0.188.0",

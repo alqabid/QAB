@@ -1260,6 +1260,7 @@ const BeatSceneView: React.FC<{
           beatIndex={beatIndex}
           accentColor={accentColor}
           visualStyle={visualStyle}
+          topic={beat.chapterTitle}
         />
         {showCaptions && (
           <SubtleCinemaSubtitles captions={beat.captions} audioDelayFrames={audioDelayFrames} />

@@ -403,6 +403,7 @@
                   <option value="original">Keep Original Video (HD)</option>
                   <option value="motion-graphics">3D Motion Graphics Overlay</option>
                   <option value="animated-story">Full 3D Animated Set</option>
+                  <option value="vintage-dossier">Vintage Dossier PRO (Desk + Globe)</option>
                   <option value="kinetic-minimal">3D Kinetic Minimal</option>
                 </select>
               </div>
@@ -766,6 +767,7 @@
                 <select id="docVisualStyleSelect" class="field-input">
                   <option value="auto" selected>Auto-Rotate (Best Fit)</option>
                   <option value="motion-graphics">3D Motion Graphics Pro (Three.js / Fern)</option>
+                  <option value="vintage-dossier">Vintage Dossier PRO (Brass Globe + Split-Flap Desk)</option>
                   <option value="cinematic-hybrid">Cinematic Hybrid (Clips + Motion)</option>
                   <option value="animated-explainer">Animated Explainer (Vectors + Data)</option>
                   <option value="kinetic-editorial">Kinetic Editorial (Vox Style)</option>
@@ -1226,6 +1228,7 @@
                 <option value="original">Style: Keep Original Video</option>
                 <option value="motion-graphics">Style: 3D Motion Graphics Overlay</option>
                 <option value="animated-story">Style: Full 3D Animated Set</option>
+                <option value="vintage-dossier">Style: Vintage Dossier PRO</option>
                 <option value="kinetic-minimal">Style: 3D Kinetic Minimal</option>
               </select>
               <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
@@ -1529,9 +1532,13 @@
         <section id="homeOpenStackCard" class="open-stack-card" aria-label="Active Production Engines">
           <div class="open-stack-head">
             <h3 class="open-stack-title">Active Production Engines</h3>
-            <span class="doc-mini-badge">16 Open-Source Modules</span>
+            <span class="doc-mini-badge">17 Open-Source Modules</span>
           </div>
           <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>Vintage Dossier PRO + d3-geo</strong><span class="open-stack-role">Brass Earth globe, split-flap desk &amp; red-string board</span></div>
+              <span class="open-stack-lic">OSS</span>
+            </div>
             <div class="open-stack-row">
               <div><strong>Three.js + @remotion/three</strong><span class="open-stack-role">Real 3D WebGL PBR towers, globe &amp; sculptures</span></div>
               <span class="open-stack-lic">MIT</span>
@@ -1680,6 +1687,11 @@
             <strong class="edit-style-title">3D Kinetic Minimal</strong>
             <span class="edit-style-desc">Gold/chrome interlocking 3D rings + faceted crystal behind bold serif quote reveals.</span>
           </button>
+          <button type="button" class="edit-style-card" data-pick-edit-style="vintage-dossier">
+            <span class="edit-style-badge accent">DOSSIER</span>
+            <strong class="edit-style-title">Vintage Dossier PRO</strong>
+            <span class="edit-style-desc">Mahogany desk, brass d3-geo globe, split-flap calendar &amp; red rubber stamp cards.</span>
+          </button>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
           <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); cursor:pointer;">
@@ -1693,6 +1705,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=41"></script>
+    <script src="app.js?v=42"></script>
   </body>
 </html>

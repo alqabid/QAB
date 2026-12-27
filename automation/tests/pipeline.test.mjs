@@ -2319,3 +2319,56 @@ test("English-only discovery, Dailymotion languages=en filter, transcript langua
   assert.match(wisdomSrc, /Refusing to substitute an unrelated video/);
   assert.match(wisdomSrc, /Non-English clip rejected/);
 });
+
+test("Vintage Dossier PRO integration: d3-geo globe, offline assets, zero feTurbulence, real lon/lat, and UI wiring", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(AUTOMATION_ROOT, "package.json"), "utf8"));
+  assert.ok(pkg.dependencies?.["d3-geo"], "Expected d3-geo in dependencies");
+  assert.ok(pkg.dependencies?.["@fontsource/courier-prime"], "Expected @fontsource/courier-prime");
+  assert.ok(pkg.dependencies?.["@fontsource/libre-baskerville"], "Expected @fontsource/libre-baskerville");
+
+  // Bundled offline textures, map geo, and warm studio foley SFX
+  for (const rel of [
+    "src/motion/dossier/world-land.json",
+    "public/dossier/desk_big.jpg",
+    "public/dossier/paper_fiber.jpg",
+    "public/dossier/grain0.png",
+    "public/dossier/grain1.png",
+    "public/dossier/grain2.png",
+    "public/dossier/grain3.png",
+    "public/audio/dossier/flap.mp3",
+    "public/audio/dossier/stamp.mp3",
+    "public/audio/dossier/typewriter.mp3",
+    "public/audio/dossier/sub-hit.mp3",
+  ]) {
+    const abs = path.resolve(AUTOMATION_ROOT, rel);
+    assert.ok(fs.existsSync(abs) && fs.statSync(abs).size > 2000, `Missing or empty dossier asset: ${rel}`);
+  }
+
+  // Zero slow CPU <feTurbulence> filters across ported dossier modules
+  for (const rel of [
+    "src/motion/dossier/tokens.ts",
+    "src/motion/dossier/primitives.tsx",
+    "src/motion/DossierDeskScenes.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
+    assert.equal(/<feTurbulence/.test(src), false, `Unexpected <feTurbulence> in ${rel}`);
+  }
+
+  // Director style, planner lon/lat coords, and Short/News validators
+  assert.ok(DIRECTOR_VISUAL_STYLES["vintage-dossier"]);
+  assert.equal(pickBestDirectorStyle({ topic: "The 1982 Falklands War Explained", category: "history" }), "vintage-dossier");
+  assert.equal(normalizeShortEditStyle("vintage-dossier"), "vintage-dossier");
+  assert.equal(normalizeNewsStyle("vintage-dossier"), "vintage-dossier");
+
+  const locs = extractLocationsFromText("Between London and the Falklands across the Atlantic to New York");
+  assert.ok(locs.length >= 2);
+  for (const loc of locs) {
+    assert.equal(typeof loc.lon, "number", `Missing lon on ${loc.name}`);
+    assert.equal(typeof loc.lat, "number", `Missing lat on ${loc.name}`);
+  }
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /value="vintage-dossier"/);
+  assert.match(indexHtml, /data-pick-edit-style="vintage-dossier"/);
+  assert.match(indexHtml, /Vintage Dossier PRO \+ d3-geo/);
+});

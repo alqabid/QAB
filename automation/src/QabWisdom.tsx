@@ -212,8 +212,8 @@ const WisdomClipScene: React.FC<{
   const src = resolveAssetUrl(seg.videoSrc);
   const startFrom = Math.max(0, Number(seg.startFromFrame) || 0);
 
-  // Full Animated Graphics Set or Luxury Kinetic Minimal Stage (original audio always preserved!)
-  if (editStyle === "animated-story" || editStyle === "kinetic-minimal") {
+  // Full Animated Graphics Set, Vintage Dossier PRO, or Luxury Kinetic Minimal Stage (original audio always preserved!)
+  if (editStyle === "animated-story" || editStyle === "kinetic-minimal" || editStyle === "vintage-dossier") {
     return (
       <AbsoluteFill style={{ backgroundColor: "#050506", opacity: fade }}>
         {src ? <Audio src={src} startFrom={startFrom} volume={1.0} /> : null}

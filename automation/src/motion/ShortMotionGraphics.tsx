@@ -13,6 +13,7 @@ import {
 } from "remotion";
 import { evolvePath } from "@remotion/paths";
 import { ImanStudioBackdrop3D, MagnatesParallaxBackdrop3D } from "./ThreeDStage";
+import { DossierVerticalShortStage } from "./DossierDeskScenes";
 import type { CaptionPage } from "../types";
 
 const INTER_FONT = "'Plus Jakarta Sans', Inter, -apple-system, sans-serif";
@@ -473,7 +474,7 @@ export const ShortMotionHudOverlay: React.FC<{
  * Note: Parent owns the main speech `<Audio>` element so narration is NEVER dropped or doubled!
  */
 export const ShortAnimatedGraphicsStage: React.FC<{
-  mode: "animated-story" | "kinetic-minimal";
+  mode: "animated-story" | "kinetic-minimal" | "vintage-dossier";
   aspect: "9:16" | "16:9";
   videoSrc: string;
   faceImageSrc?: string;
@@ -508,6 +509,23 @@ export const ShortAnimatedGraphicsStage: React.FC<{
   const topLine = words.slice(0, splitIdx).join(" ");
   const bottomLine = words.slice(splitIdx).join(" ") || words[0];
   const metric = extractLeadingMetric(title);
+
+  // VINTAGE DOSSIER PRO: Physical mahogany desk, split-flap calendar, brass d3-geo globe & red-stamp quote cards
+  if (mode === "vintage-dossier") {
+    return (
+      <DossierVerticalShortStage
+        aspect={aspect}
+        videoSrc={videoSrc}
+        faceImageSrc={faceImageSrc}
+        speakerCutoutSrc={speakerCutoutSrc}
+        startFromFrame={safeStart}
+        captions={captions}
+        title={title}
+        speaker={speaker}
+        brandHandle={brandHandle}
+      />
+    );
+  }
 
   // KINETIC MINIMAL: Clean Iman Gadzhi midnight-navy dot-matrix + glowing editorial Serif/Sans
   if (mode === "kinetic-minimal") {

@@ -22,6 +22,7 @@ import {
   MixedWeightBloomText,
   RollingNumberCounter,
 } from "./ShortMotionGraphics";
+import { DossierMotionBeatView } from "./DossierDeskScenes";
 import type {
   DocumentaryBeat,
   DocumentaryBeatLayout,
@@ -810,7 +811,11 @@ export const MotionGraphicsBeatView: React.FC<{
   accentColor: string;
   beatIndex: number;
   visualStyle?: DocumentaryVisualStyle;
-}> = ({ beat, accentColor, beatIndex }) => {
+  topic?: string;
+}> = ({ beat, accentColor, beatIndex, visualStyle, topic = "" }) => {
+  if (visualStyle === "vintage-dossier") {
+    return <DossierMotionBeatView beat={beat} topic={topic} />;
+  }
   const layout = String(beat.layout || "motion-chart");
   const sfxSrc =
     layout === "motion-split-compare"

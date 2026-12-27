@@ -259,7 +259,8 @@ export type ShortEditStyle =
   | "original"
   | "motion-graphics"
   | "animated-story"
-  | "kinetic-minimal";
+  | "kinetic-minimal"
+  | "vintage-dossier";
 
 export type ShortJobProps = {
   projectId: string;
@@ -471,6 +472,7 @@ export type WorldNewsJobProps = {
 export type DocumentaryTone = "investigative" | "prestige" | "rise-and-fall" | "tech-empire";
 export type DocumentaryVisualStyle =
   | "motion-graphics"
+  | "vintage-dossier"
   | "cinematic-hybrid"
   | "animated-explainer"
   | "kinetic-editorial"
@@ -527,7 +529,7 @@ export type DocumentaryBeatLayout =
 export type DocumentaryMotionData = {
   chartPoints?: Array<{ label: string; value: number; display?: string }>;
   chartUnit?: string;
-  mapNodes?: Array<{ name: string; x: number; y: number; active?: boolean }>;
+  mapNodes?: Array<{ name: string; x: number; y: number; lon?: number; lat?: number; active?: boolean }>;
   compareLeft?: { label: string; value: string; percent: number };
   compareRight?: { label: string; value: string; percent: number };
   flowSteps?: Array<{ step: string; title: string; detail?: string }>;

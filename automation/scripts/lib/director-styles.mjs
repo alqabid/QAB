@@ -22,6 +22,21 @@ export const DIRECTOR_VISUAL_STYLES = {
     recommendedCategories: ["explainer", "business", "finance", "tech", "world", "history", "science"],
     recipeCycle: ["kinetic-stat-burst", "timeline-chronicle", "split-evidence-desk", "spotlight-quote-card"],
   },
+  "vintage-dossier": {
+    id: "vintage-dossier",
+    label: "Vintage Dossier PRO (Brass Globe + Split-Flap Desk)",
+    shortLabel: "Dossier PRO",
+    description: "Physical mahogany desk, brass d3-geo globe, split-flap calendar, red-string evidence cards, and engraved dioramas.",
+    animatedFocus: true,
+    accentHex: "#B8262B",
+    secondaryHex: "#C9A35A",
+    surfaceHex: "#15120F",
+    gridOpacity: 0.08,
+    prefersAiVideo: false,
+    stageVariant: "vintage-dossier",
+    recommendedCategories: ["history", "war", "mystery", "crime", "investigation", "biography", "empire"],
+    recipeCycle: ["timeline-chronicle", "split-evidence-desk", "spotlight-quote-card", "kinetic-stat-burst"],
+  },
   "cinematic-hybrid": {
     id: "cinematic-hybrid",
     label: "Cinematic Hybrid",
@@ -134,10 +149,12 @@ export function pickBestDirectorStyle({ topic = "", category = "", lastUsedStyle
 
   if (/\b(ai|artificial intelligence|chip|gpu|nvidia|apple|openai|google|robot|quantum|space|nasa|spacex|rocket|crypto|bitcoin|software|cyber|hack|tech)\b/.test(hay)) {
     candidates.push("tech-blueprint", "motion-graphics", "animated-explainer", "cinematic-hybrid");
+  } else if (/\b(history|historical|war|falklands|battle|revolution|empire|cold war|assassination|soviet|spy|espionage|colonial|treaty|dynasty|archive|classified|expedition|18\d{2}|19\d{2})\b/.test(hay)) {
+    candidates.push("vintage-dossier", "noir-chronicle", "motion-graphics", "kinetic-editorial", "cinematic-hybrid");
   } else if (/\b(economy|inflation|bank|market|stock|billion|tariff|crash|money|finance|how .+ works|explained|science|climate|energy|health)\b/.test(hay)) {
     candidates.push("motion-graphics", "animated-explainer", "kinetic-editorial", "tech-blueprint");
-  } else if (/\b(murder|mystery|scandal|fraud|heist|arrest|lawsuit|trial|secret|history|empire|downfall|collapse|investigation|missing|mafia|war)\b/.test(hay)) {
-    candidates.push("noir-chronicle", "motion-graphics", "kinetic-editorial", "cinematic-hybrid");
+  } else if (/\b(murder|mystery|scandal|fraud|heist|arrest|lawsuit|trial|secret|downfall|collapse|investigation|missing|mafia|conspiracy|biography)\b/.test(hay)) {
+    candidates.push("noir-chronicle", "vintage-dossier", "motion-graphics", "kinetic-editorial", "cinematic-hybrid");
   } else if (/\b(music|rapper|album|streamer|tiktok|youtube|viral|meme|movie|gaming|esports|anime|celebrity|drama|pop|tour)\b/.test(hay)) {
     candidates.push("stylized-cartoon", "motion-graphics", "cinematic-hybrid", "kinetic-editorial");
   } else if (/\b(election|senate|president|policy|media|news|sport|nba|nfl|fifa|ufc|olympic|world cup|championship)\b/.test(hay)) {
