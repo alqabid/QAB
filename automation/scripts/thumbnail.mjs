@@ -22,6 +22,7 @@ import {
   normalizeThumbDesign,
   resolvePosterTheme,
 } from "./thumb-styles.mjs";
+import { extractBestVideoFrameThumbnail } from "./lib/video-frame-thumb.mjs";
 
 async function pickCandidateTimestamps(videoPath, zoomPulses) {
   const media = await probeMedia(videoPath);
@@ -755,6 +756,22 @@ export async function renderShortThumbnail({
 }) {
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
+
+  if (String(explicitVariant || "").trim().toLowerCase() === "video-frame") {
+    const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
+    const frameThumb = await extractBestVideoFrameThumbnail({
+      videoPath,
+      outPath: finalThumbPath,
+      aspect: "9:16",
+      workDir: exportsDir,
+      skipStartSec: 0.6,
+      skipEndSec: 0.6,
+    });
+    console.log(
+      `[THUMB] Video Frame mode: extracted sharpest Short frame (t=${frameThumb.timestampSec}s, yAvg=${frameThumb.yAvg}, score=${frameThumb.score}) -> ${finalThumbPath}`
+    );
+    return finalThumbPath;
+  }
 
   let design = resolveThumbnailDesign({
     direction,

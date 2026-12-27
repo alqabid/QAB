@@ -30,6 +30,7 @@ import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
 import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
+import { extractBestVideoFrameThumbnail, normalizeThumbnailMode } from "./lib/video-frame-thumb.mjs";
 
 const FPS = 30;
 const SHORT_MAX_SEC = 58.5;
@@ -1026,31 +1027,36 @@ export async function produceWisdomVideo(opts = {}) {
 
   const resolvedCustomTitle = opts.customTitle ? stripEmojisAndNoise(opts.customTitle) : "";
   const finalTitle = String(resolvedCustomTitle || pkg.youtubeTitle).trim().slice(0, 96);
+  const thumbMode = normalizeThumbnailMode(opts.thumbMode || opts.thumb_mode || "generated");
   const thumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
   const videoPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
 
-  const thumbComp = await selectComposition({
-    serveUrl,
-    id: "QabWisdomThumb",
-    inputProps: {
-      faceImageSrc: leadFaceRel || pickedItems[0]?.thumbnailUrl || undefined,
-      speakerCutoutSrc: leadCutoutRel || undefined,
-      fullTitle: finalTitle.replace(/\s*#shorts\b/gi, "").trim(),
-      quoteText: pkg.thumbQuote,
-      speakerName: pickedItems[0]?.speaker || "",
-      topicTag: pkg.topicTag || "LIFE WISDOM",
-      brandHandle: "@qabid1",
-    },
-  });
-  await renderStill({
-    composition: thumbComp,
-    serveUrl,
-    output: thumbPath,
-    imageFormat: "jpeg",
-    jpegQuality: 92,
-    inputProps: thumbComp.props,
-  });
-  console.log(`[WISDOM:THUMB] Rendered full-color portrait quote thumbnail -> ${thumbPath}`);
+  if (thumbMode === "video-frame") {
+    console.log("[WISDOM:THUMB] Video Frame mode enabled; will extract sharpest frame from finished MP4.");
+  } else {
+    const thumbComp = await selectComposition({
+      serveUrl,
+      id: "QabWisdomThumb",
+      inputProps: {
+        faceImageSrc: leadFaceRel || pickedItems[0]?.thumbnailUrl || undefined,
+        speakerCutoutSrc: leadCutoutRel || undefined,
+        fullTitle: finalTitle.replace(/\s*#shorts\b/gi, "").trim(),
+        quoteText: pkg.thumbQuote,
+        speakerName: pickedItems[0]?.speaker || "",
+        topicTag: pkg.topicTag || "LIFE WISDOM",
+        brandHandle: "@qabid1",
+      },
+    });
+    await renderStill({
+      composition: thumbComp,
+      serveUrl,
+      output: thumbPath,
+      imageFormat: "jpeg",
+      jpegQuality: 92,
+      inputProps: thumbComp.props,
+    });
+    console.log(`[WISDOM:THUMB] Rendered full-color portrait quote thumbnail -> ${thumbPath}`);
+  }
 
   const musicDir = path.join(PATHS.automation, "public", "audio", "music");
   const musicOrder = [
@@ -1107,6 +1113,20 @@ export async function produceWisdomVideo(opts = {}) {
   if (!outVol.hasAudio || Number(outVol.meanVolumeDb) <= -62) {
     throw new Error(
       `Final rendered Wisdom MP4 has no audible audio (hasAudio=${outVol.hasAudio}, meanDb=${outVol.meanVolumeDb})`
+    );
+  }
+
+  if (thumbMode === "video-frame") {
+    const frameThumb = await extractBestVideoFrameThumbnail({
+      videoPath,
+      outPath: thumbPath,
+      aspect: requestedAspect,
+      workDir,
+      skipStartSec: 0.8,
+      skipEndSec: 0.8,
+    });
+    console.log(
+      `[WISDOM:THUMB] Extracted sharpest video frame (t=${frameThumb.timestampSec}s, yAvg=${frameThumb.yAvg}, score=${frameThumb.score}) -> ${thumbPath}`
     );
   }
 
@@ -1228,6 +1248,7 @@ if (isMain) {
     else if (a.startsWith("--mode=")) cfg.mode = a.slice(7);
     else if (a.startsWith("--aspect=")) cfg.aspect = a.slice(9);
     else if (a.startsWith("--edit-style=")) cfg.editStyle = a.slice(13);
+    else if (a.startsWith("--thumb-mode=")) cfg.thumbMode = normalizeThumbnailMode(a.slice(13));
   }
 
   const run = cfg.scout ? scoutWisdomQueue(cfg) : produceWisdomVideo(cfg);

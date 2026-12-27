@@ -31,6 +31,7 @@ import { buildXNewsFeedSpecs } from "./lib/x-trends.mjs";
 import { downloadDirectXVideo, fetchFreeXPost, parseXPostUrl } from "./lib/x-media.mjs";
 import { detectBestSceneStartSec, verifyClipWithQwenVision } from "./lib/vision-verify.mjs";
 import { generateWan22Video } from "./lib/wan-video.mjs";
+import { extractBestVideoFrameThumbnail } from "./lib/video-frame-thumb.mjs";
 import {
   CATEGORY_META,
   buildViralHashtagsAndTags,
@@ -3614,20 +3615,34 @@ export async function publishWorldNews({
   ]);
   if (fs.existsSync(rawMp4)) fs.unlinkSync(rawMp4);
 
-  await runCommand(ffmpegPath, [
-    "-y",
-    "-ss",
-    "1.2",
-    "-i",
-    finalMp4,
-    "-frames:v",
-    "1",
-    "-update",
-    "1",
-    "-q:v",
-    "3",
-    thumbJpg,
-  ]);
+  try {
+    const frameThumb = await extractBestVideoFrameThumbnail({
+      videoPath: finalMp4,
+      outPath: thumbJpg,
+      aspect: "9:16",
+      workDir: publicStageDir,
+      skipStartSec: 0.6,
+      skipEndSec: 0.6,
+    });
+    console.log(
+      `[WORLD-NEWS] Auto-picked sharpest video frame thumbnail (t=${frameThumb.timestampSec}s, yAvg=${frameThumb.yAvg}, score=${frameThumb.score})`
+    );
+  } catch {
+    await runCommand(ffmpegPath, [
+      "-y",
+      "-ss",
+      "1.2",
+      "-i",
+      finalMp4,
+      "-frames:v",
+      "1",
+      "-update",
+      "1",
+      "-q:v",
+      "3",
+      thumbJpg,
+    ]);
+  }
 
   fs.rmSync(publicStageDir, { recursive: true, force: true });
   console.log(`[WORLD-NEWS] Final MP4 ready: ${finalMp4}`);

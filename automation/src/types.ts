@@ -659,7 +659,7 @@ export type DocumentaryThumbProps = {
   subjectCutoutSrc?: string;
   subjectPhotoFallbackSrc?: string;
   showPlaque?: boolean;
-  mode?: "generated" | "custom";
+  mode?: "generated" | "custom" | "video-frame";
   customThumbSrc?: string;
   selfDesignedSrc?: string;
   designSpec?: DocumentaryThumbDesignSpec;

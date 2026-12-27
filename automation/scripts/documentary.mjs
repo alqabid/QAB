@@ -38,6 +38,7 @@ import {
 import { generateFreeLlmJson } from "./lib/free-llm.mjs";
 import { generateFreeAiImage, relightSubjectWithIcLight } from "./lib/free-image.mjs";
 import { searchTopicVisualReferences, stripWikiDisambiguation } from "./lib/visual-search.mjs";
+import { extractBestVideoFrameThumbnail, normalizeThumbnailMode } from "./lib/video-frame-thumb.mjs";
 import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import { getGeminiImageModels } from "./lib/gemini.mjs";
 import {
@@ -112,6 +113,7 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     thumbMood:
       String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "auto").trim() ||
       "auto",
+    thumbMode: normalizeThumbnailMode(cfg.thumb_mode || cfg.thumbMode || env.DOC_THUMB_MODE || "generated"),
   };
   for (const arg of argv) {
     if (arg === "--demo") out.demo = true;
@@ -130,6 +132,7 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     else if (arg.startsWith("--tone=")) out.tone = arg.slice("--tone=".length).trim();
     else if (arg.startsWith("--visual-style=")) out.visualStyle = arg.slice("--visual-style=".length).trim();
     else if (arg.startsWith("--thumb-mood=")) out.thumbMood = arg.slice("--thumb-mood=".length).trim();
+    else if (arg.startsWith("--thumb-mode=")) out.thumbMode = normalizeThumbnailMode(arg.slice("--thumb-mode=".length));
   }
   out.durationMinutes =
     out.durationMinutes <= 3 ? 3 : out.durationMinutes === 4 ? 4 : out.durationMinutes >= 8 ? 8 : 5;
@@ -1353,8 +1356,15 @@ export async function produceDocumentary(opts = {}) {
 
     // 4. THUMBNAIL STAGE
     activeStage = "thumbnail";
+    const resolvedThumbMode = normalizeThumbnailMode(
+      opts.thumbMode && opts.thumbMode !== "generated"
+        ? opts.thumbMode
+        : doc?.thumbnail?.mode || doc?.thumbMode || "generated"
+    );
     const thumbOutPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
-    if (
+    if (resolvedThumbMode === "video-frame") {
+      console.log("[DOC:THUMB] Video Frame mode enabled; skipping designed thumbnail and grabbing sharpest frame after render.");
+    } else if (
       useCheckpoint &&
       completedSet.has("thumbnail") &&
       restoreCheckpointArtifact(projectId, "thumbnail", "thumb.jpg", thumbOutPath)
@@ -2038,6 +2048,25 @@ export async function produceDocumentary(opts = {}) {
         markStageCompleted(projectId, "render", {
           render: { durationSec: renderedDurationSec },
         });
+      }
+    }
+
+    if (resolvedThumbMode === "video-frame" && fs.existsSync(finalVideoPath)) {
+      const frameThumb = await extractBestVideoFrameThumbnail({
+        videoPath: finalVideoPath,
+        outPath: thumbOutPath,
+        aspect: "16:9",
+        workDir,
+        durationSec: renderedDurationSec,
+        skipStartSec: renderedDurationSec > 25 ? 4.2 : 0.8,
+        skipEndSec: renderedDurationSec > 25 ? 11 : 0.8,
+      });
+      console.log(
+        `[DOC:THUMB] Extracted sharpest video frame (t=${frameThumb.timestampSec}s, yAvg=${frameThumb.yAvg}, score=${frameThumb.score}) -> ${thumbOutPath}`
+      );
+      if (!opts.demo && fs.existsSync(thumbOutPath)) {
+        saveCheckpointArtifact(projectId, "thumbnail", thumbOutPath, "thumb.jpg");
+        markStageCompleted(projectId, "thumbnail");
       }
     }
 

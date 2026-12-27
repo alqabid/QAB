@@ -88,6 +88,11 @@ import {
   hasTopicOverlap,
   normalizeShortEditStyle,
 } from "../scripts/wisdom.mjs";
+import {
+  normalizeThumbnailMode,
+  pickVideoThumbTimestamps,
+  scoreVideoThumbFrame,
+} from "../scripts/lib/video-frame-thumb.mjs";
 import { isLikelyEnglishText } from "../scripts/lib/wisdom-scout.mjs";
 import { isLikelyEnglishText as apiIsLikelyEnglishText } from "../../docs/api/_wisdom-scout.js";
 import { isEnglishTranscript } from "../scripts/transcribe.mjs";
@@ -2470,4 +2475,54 @@ test("Run #372 regression: wisdom explicit query parity, multi-mirror failover, 
 
   const freeLlmSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "free-llm.mjs"), "utf8");
   assert.equal(freeLlmSrc.includes("llama-3.1-8b-instant"), false, "Retired Groq model must be removed from free-llm.mjs");
+});
+
+test("video-frame thumbnail mode extracts sharp interior frames across Documentary, Wisdom, Shorts, and News", () => {
+  assert.equal(normalizeThumbnailMode("video-frame"), "video-frame");
+  assert.equal(normalizeThumbnailMode("video_frame"), "video-frame");
+  assert.equal(normalizeThumbnailMode("frame"), "video-frame");
+  assert.equal(normalizeThumbnailMode("custom"), "custom");
+  assert.equal(normalizeThumbnailMode("unknown"), "generated");
+
+  // Exposure & sharpness scoring rejects dark/blank frames and rewards well-lit detailed frames
+  assert.equal(scoreVideoThumbFrame({ yAvg: 120, fileBytes: 5_000 }), 0);
+  assert.ok(scoreVideoThumbFrame({ yAvg: 14, fileBytes: 90_000 }) < 48);
+  assert.ok(scoreVideoThumbFrame({ yAvg: 248, fileBytes: 90_000 }) < 48);
+  assert.ok(scoreVideoThumbFrame({ yAvg: 128, fileBytes: 120_000 }) >= 95);
+
+  // Timestamps skip cold opens and end credits on longer videos
+  const ts = pickVideoThumbTimestamps(120, { skipStartSec: 4.2, skipEndSec: 11, count: 7 });
+  assert.equal(ts.length, 7);
+  assert.ok(ts[0] > 4.2, `Expected first timestamp after cold open, got ${ts[0]}`);
+  assert.ok(ts[ts.length - 1] < 109, `Expected last timestamp before credits, got ${ts[ts.length - 1]}`);
+
+  // All 4 backend pipelines integrate shared video-frame extractor
+  for (const rel of [
+    "scripts/documentary.mjs",
+    "scripts/wisdom.mjs",
+    "scripts/thumbnail.mjs",
+    "scripts/world-news.mjs",
+  ]) {
+    const src = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
+    assert.match(src, /extractBestVideoFrameThumbnail/, `Missing video-frame extractor in ${rel}`);
+  }
+  const apSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "autopilot.mjs"), "utf8");
+  assert.match(apSrc, /overrideThumbStyle === "video-frame"/);
+
+  // Studio UI controls and workflow dispatch cap
+  const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(html, /id="docThumbModeFrame"/);
+  assert.match(html, /id="docThumbFramePanel"/);
+  assert.match(html, /id="wisdomThumbModeSelect"/);
+  assert.match(html, /id="createThumbModeSelect"/);
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJs, /thumb_mode:\s*saved\.thumbnail\?\.mode/);
+  assert.match(appJs, /override_thumb_style:\s*"video-frame"/);
+  assert.match(appJs, /editStyle,\s*thumbMode/);
+
+  const wfSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");
+  const inputsSection = wfSrc.split("workflow_dispatch:")[1]?.split("\npermissions:")[0] || "";
+  const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
+  assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
 });

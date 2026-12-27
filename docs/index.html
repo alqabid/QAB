@@ -406,6 +406,10 @@
                   <option value="vintage-dossier">Vintage Dossier PRO (Desk + Globe)</option>
                   <option value="kinetic-minimal">3D Kinetic Minimal</option>
                 </select>
+                <select id="createThumbModeSelect" class="sb-pill-select" title="Choose thumbnail style for Shorts">
+                  <option value="generated" selected>Thumb: Designed Poster</option>
+                  <option value="video-frame">Thumb: Auto Video Frame</option>
+                </select>
               </div>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
                 <input id="createSeamlessLoopChk" type="checkbox" />
@@ -930,6 +934,9 @@
                       <button id="docThumbModeCustom" type="button" class="doc-thumb-mode-btn">
                         Upload Custom
                       </button>
+                      <button id="docThumbModeFrame" type="button" class="doc-thumb-mode-btn">
+                        Use Video Frame
+                      </button>
                     </div>
                   </div>
 
@@ -991,6 +998,16 @@
                           Remove
                         </button>
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Auto Video Frame Thumbnail Mode -->
+                  <div id="docThumbFramePanel" class="hidden">
+                    <div class="doc-thumb-stage" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:8px;">
+                      <strong style="font-size:14px;">Auto-Pick Best Frame From Video</strong>
+                      <span class="doc-social-meta" style="max-width:340px; line-height:1.45;">
+                        Skips AI thumbnail design and automatically extracts the sharpest, best-lit 1280x720 moment from the finished video (skipping cold open &amp; credits). Zero extra API quota.
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -1230,6 +1247,10 @@
                 <option value="animated-story">Style: Full 3D Animated Set</option>
                 <option value="vintage-dossier">Style: Vintage Dossier PRO</option>
                 <option value="kinetic-minimal">Style: 3D Kinetic Minimal</option>
+              </select>
+              <select id="wisdomThumbModeSelect" class="sb-pill-select" title="Choose thumbnail style for Wisdom clips">
+                <option value="generated" selected>Thumb: Designed</option>
+                <option value="video-frame">Thumb: Auto Video Frame</option>
               </select>
               <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
                 Scan Clips

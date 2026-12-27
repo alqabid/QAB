@@ -1833,7 +1833,8 @@ async function main() {
         projectId: job.projectId,
         projectDir,
         format: job.format,
-        videoPath: job.videoPathForThumb,
+        videoPath:
+          overrideThumbStyle === "video-frame" ? rendered.finalExportPath : job.videoPathForThumb,
         zoomPulses: job.zoomPulsesForThumb,
         secondaryVideoPath: job.secondaryVideoPath,
         secondaryZoomPulses: job.secondaryZoomPulses,
