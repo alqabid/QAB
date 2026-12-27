@@ -1,6 +1,2589 @@
 {
-  "updatedAt": "2026-12-26T23:22:40.756Z",
+  "updatedAt": "2026-12-27T00:00:16.386Z",
   "jobs": {
+    "doc_my52ixju_bbb1": {
+      "jobId": "doc_my52ixju_bbb1",
+      "action": "render-documentary",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "status": "COMPLETED",
+      "completedStages": [
+        "research",
+        "thumbnail",
+        "media",
+        "voiceover",
+        "render",
+        "upload"
+      ],
+      "pausedStage": "",
+      "pauseReason": "",
+      "data": {
+        "action": "render-documentary",
+        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+        "research": {
+          "topic": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "canonicalTitle": "Coinbase confirms Christmas Day",
+          "subjectType": "topic",
+          "bioFacts": {},
+          "verifiedSocials": [],
+          "socialVideoUrls": [
+            {
+              "url": "https://www.youtube.com/watch?v=uYfGu_6Feh8",
+              "sourceUrl": "https://www.youtube.com/watch?v=uYfGu_6Feh8",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Coinbase Confirms Christmas Day Exploit, Customer Funds Safe | GhostTerminal Recap, Dec 25, 2026"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=5jWXnbQo1AU",
+              "sourceUrl": "https://www.youtube.com/watch?v=5jWXnbQo1AU",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Coinbase Confirmed a Christmas Day Bug — Then $80M Left Its Wallets"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=I0DY9rq101Q",
+              "sourceUrl": "https://www.youtube.com/watch?v=I0DY9rq101Q",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Coinbase CEO Just CONFIRMED It | XRP Holders We WERE Right!"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=IAgjYOzgXqQ",
+              "sourceUrl": "https://www.youtube.com/watch?v=IAgjYOzgXqQ",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Coinbase Exploited on Christmas: Is Your Money Safe?"
+            }
+          ],
+          "images": [],
+          "bibliography": [
+            {
+              "id": 1,
+              "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+              "publisher": "BleepingComputer",
+              "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTXpTZDhZT3VRWldScWlMYlVMMG1ic0VPbk1lb00ta0J1OHcxWVdMb0N4Z190TXlVN3VoU1NLbGNycEhYQk4zVVB5OTQ3YkZoUG8wQUI1NHQ0eThWWFk2QXlTMFZfeE95T1NTX2Vyc1BBand1QXZHRm45ZUJja3VKdlJteGlrMzAyZnV5Nk93cHRPYmVkSi1pS1VqUW9MZUN5SF9iMVRpcU8zRVRaV1c3VnJlWnpJbEdCZk9yVDkwbDVCd0k0?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 2,
+              "title": "Coinbase Global (COIN) Lost $80 Million In Corporate Cash To A Software Bug",
+              "publisher": "Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVXZkaFZ2aE5UeGRDV3Q0ZzFSMndFOGFRelI4SkZ6Vjl1NEVYOV9hMC1rVm0zellLajl4ZElzYVN4UVBiaXZ0eXAxSEY5NnV5M1R0LUtJVVFmZ3luUEpwSmlFSGRvYkh4b1FDd2tCc2pZNzVCVnNvckhTdjU1TEd6a3NmUVVqZlh1aVJ0NEtaQ2N0UXlSeTEyVw?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 3,
+              "title": "Coinbase Deposit Bug: Small Loss, $80-86M Unconfirmed",
+              "publisher": "shattered.io",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQnNHQ1RwZnJGaUdTYkRRQ0I4ZjRIZlpoUk9BQTc3MFR0UGhhQnZPZkNaVXFwdkpHZ1FqMUN2M0FpLUs5SlZ3LTZrUlUyYmtJTlVGdUlJd1ZoWTJDLUtwcnMxM0N5eGFrUHR3bzJMQjM4ZHVoVWFZb08xTzdQa0xMTlRibGhlOW1INUVxQTRQSmF3UUlGb1pDRw?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 4,
+              "title": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange",
+              "publisher": "NDTV Profit",
+              "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaFNrMUdiVzVIQl9yeVlNRC1qQS10VzJGTjNIU0piZE9TV283SUtlcXhtYkhOXzFNbHNndjh3QWpZNVBBN0VtZzVMQ3h0eXB2Vkg4ckRyWFc2V0pkaEVIdGk0RHRsZWI5TGJXcDk2UVNnSGtLN01hU0k0STNnTy1wbmpWZG0zaXN6UktGMzJtMC00R1hmdlYyNGVrMF9FZHYzTW1CbnVLekJsbUNhekxraGhyREg1YTZyME5IZ2FWcVZVeXNiWlk5eVZkVE1uWVhnb2ctdDUwQdIB3wFBVV95cUxQWDdmRUo3RmRYbG9Bbm9nZUJON2FIR2dKTmdvVWMyMVhaQ2hROUxqZFJzd3VkRFRrcU5CWkZxaElsN0x2VWlndnBEamtWZFAtaFlkNVpSQkp1NjZSZnBpVm1NNDAzcVdCT29vN1ZTQkM0cHVCQ2o0YVA5U2pMX0REdzJoUnRyX2tFQnVsNDd2cmRnQmxSTzRidkg0UWRTUnN0NjUwZTVyeTlFNk1mSE5CZm5PWG9yYUFmQmRRaXlOd29lN3BSY0ZkYnpzeHhreEpkOVlGTmkybldVemwyOFpv?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 5,
+              "title": "REALITY CHECK | Coinbase Loses Over $80 Million in a 2026 Christmas Day Hack",
+              "publisher": "BitKE",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9fQXRUbTRhMDhrNXYxaExRY2JFenpQbDBMMkRDSXVueDQyN0VUb2NIcmZwZ2pHejZPNEdmOHdnR2ZKS1otNHV1elRJeDRLVVY2V194dGl5TVVld3pJWjZ5VUlVR3Rjdw?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 6,
+              "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+              "publisher": "Bleeping Computer",
+              "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+              "date": "2026-12-26",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 3
+            },
+            {
+              "id": 7,
+              "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+              "publisher": "Cointelegraph",
+              "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
+              "date": "2026-12-25",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 2
+            },
+            {
+              "id": 8,
+              "title": "Coinbase Confirms Theft of Corporate Funds After Analysts Flag $80 Million in Withdrawals",
+              "publisher": "Finance Magnates",
+              "url": "https://www.financemagnates.com/cryptocurrency/exchange/coinbase-confirms-theft-of-corporate-funds-after-analysts-flag-80-million-in-withdrawals/",
+              "date": "2026-12-25",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 2
+            },
+            {
+              "id": 9,
+              "title": "Coinbase confirms Christmas Day exploit took corporate cash",
+              "publisher": "ShiftDelete.Net",
+              "url": "https://shiftdelete.net/en/coinbase-christmas-day-exploit-deposit-bug-corporate-funds",
+              "date": "2026-12-26",
+              "type": "news",
+              "legitimacyTier": "tier-3-general",
+              "corroborationCount": 1
+            },
+            {
+              "id": 10,
+              "title": "Coinbase Confirms Christmas Day Exploit, Customer Funds Safe | GhostTerminal Recap, Dec 25, 2026",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=uYfGu_6Feh8",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 11,
+              "title": "Coinbase Confirmed a Christmas Day Bug — Then $80M Left Its Wallets",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=5jWXnbQo1AU",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 12,
+              "title": "Coinbase CEO Just CONFIRMED It | XRP Holders We WERE Right!",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=I0DY9rq101Q",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            },
+            {
+              "id": 13,
+              "title": "Coinbase Exploited on Christmas: Is Your Money Safe?",
+              "publisher": "YouTube",
+              "url": "https://www.youtube.com/watch?v=IAgjYOzgXqQ",
+              "date": "",
+              "type": "social",
+              "legitimacyTier": "social-verified"
+            }
+          ],
+          "wikipediaUrl": ""
+        },
+        "docMeta": {
+          "projectId": "doc_my52ixju_bbb1",
+          "creationMode": "ai-research",
+          "videoFormat": "documentary",
+          "topic": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "canonicalTitle": "Coinbase confirms Christmas Day",
+          "subjectType": "topic",
+          "tone": "prestige",
+          "visualStyle": "tech-blueprint",
+          "thumbMood": "auto",
+          "accentColor": "#F59E0B",
+          "youtubeTitle": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "logline": "=== VERIFIED OPEN-WEB CONSENSUS (1 verified sources across Bing News, Google News, Hacker News Press) ===\n1 verified sources (0 Tier-1) across 3 engines.\n[tier-3-general | 3x | Bleeping Computer] Coinbase confirms Christ",
+          "thumbnail": {
+            "displayWord": "COINBASE CONFIRMS CHRISTMAS DAY",
+            "conceptSummary": "Real searched topic visual paired with bold condensed typography highlighting \"Coinbase confirms Christmas Day\".",
+            "topicLabel": "",
+            "documentaryTitle": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+            "plaqueTitle": "",
+            "plaqueSub": "",
+            "mood": "auto",
+            "portraitPrompt": "Original 16:9 visual concept dramatizing \"Coinbase confirms Christmas Day\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "scenePrompt": "Original 16:9 visual concept dramatizing \"Coinbase confirms Christmas Day\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "mode": "custom",
+            "provider": "real-photo-search",
+            "referenceImages": [
+              {
+                "url": "https://cryptoslate.com/wp-content/uploads/2026/12/coinbase-christmas-ornament.webp",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MAPMW810E87ATTZJXF30J2Y0/afa89c28-d78f-4b02-a8bd-21a62952a294.png",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://content-media.investing.com/news/moved_LYNXMPEH87078_L.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cryptodnes.bg/en/wp-content/uploads/sites/2/2026/12/coinbase-theft-dec25-cover-300x200.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cnews24.ru/uploads/9f7/9f7c6674317e952951ddb175d778b4e599e7c41b.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/1704c9a802adc848ed3a8845c81823b5be6610bb880440c0f6b2f7c7f692f2f6/lightyear_networkapi/resizefit_w1200%3Bquality_80%3Bformat_webp/https://media.zenfs.com/en/beincrypto_us_662/b5e7181dcec44ef88dc99546825a6084.jpg",
+                "source": "bing-images",
+                "title": ""
+              }
+            ],
+            "selectedReferenceUrl": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MAPMW810E87ATTZJXF30J2Y0/afa89c28-d78f-4b02-a8bd-21a62952a294.png",
+            "customThumbRepoPath": "_queue/doc-thumbs/doc_my52ixju_bbb1.jpg"
+          },
+          "chapters": [
+            {
+              "id": "ch-1",
+              "number": 1,
+              "title": "The Catalyst",
+              "eraLabel": "PROLOGUE",
+              "startSec": 0,
+              "summary": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals. On Friday, December 25, Coinbase (NASDAQ: COIN) said that attackers took advantage of a deposit pro",
+              "beats": [
+                {
+                  "id": "ch-1-b1",
+                  "layout": "narrative-flow",
+                  "narration": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals. On Friday, December 25, Coinbase (NASDAQ: COIN) said that attackers took advantage of a deposit processing bug to steal corporate cash. Blockchain analytics firm Lookonchain spotted about $85. 6...",
+                  "visualQuery": "Coinbase confirms Christmas Day The Catalyst documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Coinbase confirms Christmas Day: The Catalyst",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "CH.1",
+                  "statLabel": "Coinbase confirms Christmas Day",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-1-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Coinbase confirms Christmas Day exploit as analysts flag $85. 6 million in withdrawals (Cryptopolitan on MSN).",
+                  "visualQuery": "Coinbase confirms Christmas Day archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Coinbase confirms Christmas Day",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-2",
+              "number": 2,
+              "title": "How It Started",
+              "eraLabel": "ORIGINS",
+              "startSec": 60,
+              "summary": "Coinbase confirms exploit on Christmas, says user funds safe. Coinbase said it fixed a deposit processing bug that led to the theft of corporate funds, as while an onchain analyst",
+              "beats": [
+                {
+                  "id": "ch-2-b1",
+                  "layout": "cinema-broll",
+                  "narration": "Coinbase confirms exploit on Christmas, says user funds safe. Coinbase said it fixed a deposit processing bug that led to the theft of corporate funds, as while an onchain analyst flagged $80 million in withdrawals from the exchange.",
+                  "visualQuery": "Coinbase confirms Christmas Day How It Started documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Coinbase confirms Christmas Day: How It Started",
+                  "emphasisWords": [],
+                  "onScreenTitle": "How It Started",
+                  "statValue": "CH.2",
+                  "statLabel": "Coinbase confirms Christmas Day",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-2-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Coinbase Confirms Theft of Corporate Funds After Analysts Flag $80 Million in Withdrawals. Coinbase confirmed, that a bug in its platform allowed attackers to take what it described as “a small amount of Coinbase corporate cash” on Christmas Day, December 25.",
+                  "visualQuery": "Coinbase confirms Christmas Day archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Coinbase confirms Christmas Day",
+                  "emphasisWords": [],
+                  "onScreenTitle": "How It Started",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-3",
+              "number": 3,
+              "title": "The Turning Point",
+              "eraLabel": "TURNING POINT",
+              "startSec": 120,
+              "summary": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange.",
+              "beats": [
+                {
+                  "id": "ch-3-b1",
+                  "layout": "impact-word",
+                  "narration": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange.",
+                  "visualQuery": "Coinbase confirms Christmas Day The Turning Point documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Coinbase confirms Christmas Day: The Turning Point",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "CH.3",
+                  "statLabel": "Coinbase confirms Christmas Day",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-3-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Coinbase confirms Christmas Day exploit took corporate cash. Coinbase confirmed that a deposit processing bug was exploited on Christmas Day to take some of its corporate cash. The exchange says customer funds...",
+                  "visualQuery": "Coinbase confirms Christmas Day archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Coinbase confirms Christmas Day",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-4",
+              "number": 4,
+              "title": "Global Impact",
+              "eraLabel": "SCALE",
+              "startSec": 180,
+              "summary": "Coinbase confirms exploit on Christmas, says user funds safe (Cointelegraph).",
+              "beats": [
+                {
+                  "id": "ch-4-b2",
+                  "layout": "narrative-flow",
+                  "narration": "REALITY CHECK Coinbase Loses Over $80 Million in a 2026 Christmas Day Hack.",
+                  "visualQuery": "Coinbase confirms Christmas Day archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Coinbase confirms Christmas Day",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Global Impact",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-5",
+              "number": 5,
+              "title": "Defining Moments",
+              "eraLabel": "SHIFT",
+              "startSec": 240,
+              "summary": "Coinbase Global (COIN) Lost $80 Million In Corporate Cash To A Software Bug.",
+              "beats": [
+                {
+                  "id": "ch-5-b1",
+                  "layout": "cinema-broll",
+                  "narration": "Coinbase Global (COIN) Lost $80 Million In Corporate Cash To A Software Bug.",
+                  "visualQuery": "Coinbase confirms Christmas Day Defining Moments documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Coinbase confirms Christmas Day: Defining Moments",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Defining Moments",
+                  "statValue": "CH.5",
+                  "statLabel": "Coinbase confirms Christmas Day",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-5-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Coinbase Deposit Bug: Small Loss, $80-86M Unconfirmed.",
+                  "visualQuery": "Coinbase confirms Christmas Day archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Coinbase confirms Christmas Day",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Defining Moments",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "assetFiles": [
+            "clip-1.mp4",
+            "clip-2.mp4",
+            "clip-3.mp4",
+            "clip-4.mp4",
+            "clip-5.mp4",
+            "clip-6.mp4",
+            "clip-7.mp4",
+            "clip-8.mp4",
+            "clip-9.mp4",
+            "clip-10.mp4",
+            "ai-clip-1.mp4",
+            "still-1.png"
+          ],
+          "clipFiles": [
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+              "query": "The Catalyst. Coinbase Coinbase confirms Christmas Day",
+              "title": "Does Coinbase allow immediate withdrawal ?",
+              "credit": "Footage: FinanceandBusinessHub",
+              "durationFrames": 326
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-2.mp4",
+              "query": "The Catalyst. Coinbase Coinbase confirms Christmas Day",
+              "title": "Christmas Day to bring humid, stormy weather to Top End, BOM says",
+              "credit": "Footage: ABC NEWS (Australia)",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-3.mp4",
+              "query": "On Friday Coinbase confirms Christmas Day",
+              "title": "Kicked Out on Christmas Day",
+              "credit": "Footage: Tulip Beach Shows",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-4.mp4",
+              "query": "On Friday Coinbase confirms Christmas Day",
+              "title": "Kicked Out on Christmas Day",
+              "credit": "Footage: TamarindFilmHarbor",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-5.mp4",
+              "query": "On Friday Coinbase confirms Christmas Day",
+              "title": "Kicked Out on Christmas Day",
+              "credit": "Footage: TamarindFilmHarbor",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-6.mp4",
+              "query": "On Friday Coinbase confirms Christmas Day",
+              "title": "Launched On Christmas Day 2021 🚀",
+              "credit": "Footage: dailyfact365",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-7.mp4",
+              "query": "Cryptopolitan Coinbase confirms Christmas Day",
+              "title": "Christmas Day to bring humid, stormy weather to Top End, BOM says",
+              "credit": "Footage: ABC NEWS (Australia)",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-8.mp4",
+              "query": "Coinbase confirms Christmas Day archival video",
+              "title": "Playmobil Holiday Christmas Advent Calendar Day 10 Cookie Swirl C Toy Surprise Video",
+              "credit": "Footage: Maryam Mohad",
+              "durationFrames": 301
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-9.mp4",
+              "query": "Coinbase confirms Christmas Day archival video",
+              "title": "Tennessee Cop Stops Woman from Leaping off Bridge the Day After Christmas in Dramatic Video",
+              "credit": "Footage: People",
+              "durationFrames": 435
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/clip-10.mp4",
+              "query": "Coinbase confirms Christmas Day archival video",
+              "title": "Tennessee Cop Stops Woman from Leaping off Bridge the Day After Christmas in Dramatic Video",
+              "credit": "Footage: People",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my52ixju_bbb1/ai-clip-1.mp4",
+              "query": "35mm cinema film frame depicting Coinbase confirms Christmas Day: The Catalyst",
+              "title": "The Catalyst",
+              "credit": "Wan2.2 AI Cinema",
+              "durationFrames": 107
+            }
+          ],
+          "localImages": [],
+          "beatEntityImages": [
+            [
+              "ch-1-b1",
+              {
+                "relPath": "doc-assets/doc_my52ixju_bbb1/still-1.png",
+                "aspectRatio": 1.778,
+                "credit": ""
+              }
+            ]
+          ],
+          "beatAiVideos": [
+            [
+              "ch-1-b1",
+              {
+                "relPath": "doc-assets/doc_my52ixju_bbb1/ai-clip-1.mp4",
+                "query": "35mm cinema film frame depicting Coinbase confirms Christmas Day: The Catalyst",
+                "title": "The Catalyst",
+                "credit": "Wan2.2 AI Cinema",
+                "durationFrames": 107
+              }
+            ]
+          ],
+          "beatMusicSnippets": []
+        },
+        "voiceover": {
+          "renderedBeats": [
+            {
+              "id": "ch-1-b1",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": true,
+              "layout": "motion-chart",
+              "narration": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals. On Friday, December 25, Coinbase (NASDAQ: COIN) said that attackers took advantage of a deposit processing bug to steal corporate cash. Blockchain analytics firm Lookonchain spotted about $85. 6...",
+              "durationInFrames": 679,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-1.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2400,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 520,
+                      "endMs": 1100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 1100,
+                      "endMs": 1500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 1500,
+                      "endMs": 1820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploit",
+                      "startMs": 1820,
+                      "endMs": 2400,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2400,
+                  "endMs": 5960,
+                  "words": [
+                    {
+                      "text": "after $80",
+                      "startMs": 2400,
+                      "endMs": 3280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 3280,
+                      "endMs": 3880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 3880,
+                      "endMs": 4140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "crypto",
+                      "startMs": 4140,
+                      "endMs": 4440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "withdrawals",
+                      "startMs": 4440,
+                      "endMs": 5480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "On",
+                      "startMs": 5800,
+                      "endMs": 5960,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5960,
+                  "endMs": 11040,
+                  "words": [
+                    {
+                      "text": "Friday",
+                      "startMs": 5960,
+                      "endMs": 6600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "December",
+                      "startMs": 6600,
+                      "endMs": 6940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "25",
+                      "startMs": 6940,
+                      "endMs": 7900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coinbase",
+                      "startMs": 7900,
+                      "endMs": 8600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "said",
+                      "startMs": 8600,
+                      "endMs": 10120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 10120,
+                      "endMs": 11040,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11040,
+                  "endMs": 12900,
+                  "words": [
+                    {
+                      "text": "attackers",
+                      "startMs": 11040,
+                      "endMs": 11480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "took",
+                      "startMs": 11480,
+                      "endMs": 11840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "advantage",
+                      "startMs": 11840,
+                      "endMs": 12220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 12220,
+                      "endMs": 12440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 12440,
+                      "endMs": 12540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "deposit",
+                      "startMs": 12540,
+                      "endMs": 12900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12480,
+                  "endMs": 15580,
+                  "words": [
+                    {
+                      "text": "processing",
+                      "startMs": 12480,
+                      "endMs": 13580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bug",
+                      "startMs": 13580,
+                      "endMs": 13980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 13980,
+                      "endMs": 14160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "steal",
+                      "startMs": 14160,
+                      "endMs": 14440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "corporate",
+                      "startMs": 14440,
+                      "endMs": 14840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cash",
+                      "startMs": 14840,
+                      "endMs": 15580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 15580,
+                  "endMs": 18320,
+                  "words": [
+                    {
+                      "text": "Blockchain",
+                      "startMs": 15580,
+                      "endMs": 16200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "analytics",
+                      "startMs": 16200,
+                      "endMs": 16900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "firm",
+                      "startMs": 16900,
+                      "endMs": 17320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lucanchain",
+                      "startMs": 17320,
+                      "endMs": 17920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "spotted",
+                      "startMs": 17920,
+                      "endMs": 18320,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 18320,
+                  "endMs": 21380,
+                  "words": [
+                    {
+                      "text": "about $85",
+                      "startMs": 18320,
+                      "endMs": 19840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "6",
+                      "startMs": 20360,
+                      "endMs": 21380,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/ai-clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 107,
+              "bgImageSrc": "doc-assets/doc_my52ixju_bbb1/still-1.png",
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Wan2.2 AI Cinema",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/ai-clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 107,
+                  "aspectRatio": 1.778,
+                  "credit": "Wan2.2 AI Cinema"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my52ixju_bbb1/still-1.png",
+                  "aspectRatio": 1.778,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Wan2.2 AI Cinema",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals.",
+              "statValue": "CH.1",
+              "statLabel": "Coinbase confirms Christmas Day",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "PROLOGUE",
+                    "value": 800,
+                    "display": "80M"
+                  },
+                  {
+                    "label": "STEP 2",
+                    "value": 25,
+                    "display": "25,"
+                  },
+                  {
+                    "label": "STEP 3",
+                    "value": 85,
+                    "display": "85"
+                  },
+                  {
+                    "label": "NOW",
+                    "value": 6,
+                    "display": "6"
+                  }
+                ],
+                "chartUnit": "Coinbase confirms Christmas Day"
+              }
+            },
+            {
+              "id": "ch-1-b2",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "Coinbase confirms Christmas Day exploit as analysts flag $85. 6 million in withdrawals (Cryptopolitan on MSN).",
+              "durationInFrames": 311,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-2.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 3360,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 0,
+                      "endMs": 480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 480,
+                      "endMs": 940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 940,
+                      "endMs": 1420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 1420,
+                      "endMs": 1840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploit",
+                      "startMs": 1840,
+                      "endMs": 2560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 2560,
+                      "endMs": 3360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3360,
+                  "endMs": 8000,
+                  "words": [
+                    {
+                      "text": "analysts",
+                      "startMs": 3360,
+                      "endMs": 3820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "flag $85",
+                      "startMs": 3820,
+                      "endMs": 5080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "$6",
+                      "startMs": 6260,
+                      "endMs": 6520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 6520,
+                      "endMs": 6860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 6860,
+                      "endMs": 7080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "withdrawals",
+                      "startMs": 7080,
+                      "endMs": 8000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8240,
+                  "endMs": 9900,
+                  "words": [
+                    {
+                      "text": "Cryptopolitan",
+                      "startMs": 8240,
+                      "endMs": 8900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 8900,
+                      "endMs": 9260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "MSN",
+                      "startMs": 9260,
+                      "endMs": 9900,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-7.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: ABC NEWS (Australia)",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-7.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: ABC NEWS (Australia)"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: ABC NEWS (Australia)",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "Coinbase confirms Christmas Day exploit as analysts flag $85.",
+              "statValue": "6M",
+              "statLabel": "IN",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card"
+            },
+            {
+              "id": "ch-2-b1",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "ORIGINS",
+              "isChapterOpener": true,
+              "layout": "motion-collage",
+              "narration": "Coinbase confirms exploit on Christmas, says user funds safe. Coinbase said it fixed a deposit processing bug that led to the theft of corporate funds, as while an onchain analyst flagged $80 million in withdrawals from the exchange.",
+              "durationInFrames": 475,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-3.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2880,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 520,
+                      "endMs": 1080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploit",
+                      "startMs": 1080,
+                      "endMs": 1620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 1620,
+                      "endMs": 1840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 1840,
+                      "endMs": 2520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "says",
+                      "startMs": 2520,
+                      "endMs": 2880,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2880,
+                  "endMs": 5700,
+                  "words": [
+                    {
+                      "text": "User",
+                      "startMs": 2880,
+                      "endMs": 3200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Fund",
+                      "startMs": 3200,
+                      "endMs": 3540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Safe",
+                      "startMs": 3540,
+                      "endMs": 4220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coinbase",
+                      "startMs": 4540,
+                      "endMs": 5020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "said",
+                      "startMs": 5020,
+                      "endMs": 5280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "it",
+                      "startMs": 5280,
+                      "endMs": 5380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "fixed",
+                      "startMs": 5380,
+                      "endMs": 5700,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5700,
+                  "endMs": 7820,
+                  "words": [
+                    {
+                      "text": "a",
+                      "startMs": 5700,
+                      "endMs": 5840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "deposit",
+                      "startMs": 5840,
+                      "endMs": 6240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "processing",
+                      "startMs": 6240,
+                      "endMs": 6780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bug",
+                      "startMs": 6780,
+                      "endMs": 7240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 7240,
+                      "endMs": 7480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "led",
+                      "startMs": 7480,
+                      "endMs": 7640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 7640,
+                      "endMs": 7820,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7820,
+                  "endMs": 10000,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 7820,
+                      "endMs": 7960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "theft",
+                      "startMs": 7960,
+                      "endMs": 8180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 8180,
+                      "endMs": 8380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "corporate",
+                      "startMs": 8380,
+                      "endMs": 8700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "funds",
+                      "startMs": 8700,
+                      "endMs": 9420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 9620,
+                      "endMs": 9800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "while",
+                      "startMs": 9800,
+                      "endMs": 10000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 12780,
+                  "words": [
+                    {
+                      "text": "an",
+                      "startMs": 10000,
+                      "endMs": 10140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on-chain",
+                      "startMs": 10140,
+                      "endMs": 10500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "analyst",
+                      "startMs": 10500,
+                      "endMs": 11000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "flagged $80",
+                      "startMs": 11000,
+                      "endMs": 11960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 11960,
+                      "endMs": 12500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 12500,
+                      "endMs": 12780,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12780,
+                  "endMs": 14500,
+                  "words": [
+                    {
+                      "text": "withdrawals",
+                      "startMs": 12780,
+                      "endMs": 13320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 13320,
+                      "endMs": 13480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 13480,
+                      "endMs": 13600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exchange",
+                      "startMs": 13600,
+                      "endMs": 14500,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-2.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: ABC NEWS (Australia)",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-2.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: ABC NEWS (Australia)"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: ABC NEWS (Australia)",
+              "onScreenTitle": "How It Started",
+              "pressHeadline": "How It Started",
+              "highlightText": "Coinbase confirms exploit on Christmas, says user funds safe.",
+              "statValue": "CH.2",
+              "statLabel": "Coinbase confirms Christmas Day",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "motionData": {
+                "collagePhotos": []
+              }
+            },
+            {
+              "id": "ch-2-b2",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "ORIGINS",
+              "isChapterOpener": false,
+              "layout": "motion-chart",
+              "narration": "Coinbase Confirms Theft of Corporate Funds After Analysts Flag $80 Million in Withdrawals. Coinbase confirmed, that a bug in its platform allowed attackers to take what it described as “a small amount of Coinbase corporate cash” on Christmas Day, December 25.",
+              "durationInFrames": 551,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-4.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2520,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 500,
+                      "endMs": 1020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "theft",
+                      "startMs": 1020,
+                      "endMs": 1420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 1420,
+                      "endMs": 1640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "corporate",
+                      "startMs": 1640,
+                      "endMs": 2020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "funds",
+                      "startMs": 2020,
+                      "endMs": 2520,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2520,
+                  "endMs": 6020,
+                  "words": [
+                    {
+                      "text": "after",
+                      "startMs": 2520,
+                      "endMs": 3040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "analysts",
+                      "startMs": 3040,
+                      "endMs": 3520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "flag $80",
+                      "startMs": 3520,
+                      "endMs": 4740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 4740,
+                      "endMs": 5460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 5460,
+                      "endMs": 6020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6020,
+                  "endMs": 9220,
+                  "words": [
+                    {
+                      "text": "withdrawals",
+                      "startMs": 6020,
+                      "endMs": 6860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coinbase",
+                      "startMs": 7260,
+                      "endMs": 7700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirmed",
+                      "startMs": 7700,
+                      "endMs": 8220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 8220,
+                      "endMs": 8700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 8700,
+                      "endMs": 8880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bug",
+                      "startMs": 8880,
+                      "endMs": 9060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 9060,
+                      "endMs": 9220,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9220,
+                  "endMs": 11280,
+                  "words": [
+                    {
+                      "text": "its",
+                      "startMs": 9220,
+                      "endMs": 9310,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "platform",
+                      "startMs": 9260,
+                      "endMs": 9660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "allowed",
+                      "startMs": 9660,
+                      "endMs": 10160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "attackers",
+                      "startMs": 10160,
+                      "endMs": 10640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 10640,
+                      "endMs": 10940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "take",
+                      "startMs": 10940,
+                      "endMs": 11120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "what",
+                      "startMs": 11120,
+                      "endMs": 11280,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11280,
+                  "endMs": 13640,
+                  "words": [
+                    {
+                      "text": "it",
+                      "startMs": 11280,
+                      "endMs": 11370,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "described",
+                      "startMs": 11360,
+                      "endMs": 11740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 11500,
+                      "endMs": 12560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 12560,
+                      "endMs": 12700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "small",
+                      "startMs": 12700,
+                      "endMs": 13100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "amount",
+                      "startMs": 13100,
+                      "endMs": 13460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 13460,
+                      "endMs": 13640,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13640,
+                  "endMs": 16580,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 13640,
+                      "endMs": 14140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "corporate",
+                      "startMs": 14140,
+                      "endMs": 14520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cash",
+                      "startMs": 14520,
+                      "endMs": 15140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 15140,
+                      "endMs": 15580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 15580,
+                      "endMs": 16000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 16000,
+                      "endMs": 16580,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 16580,
+                  "endMs": 18280,
+                  "words": [
+                    {
+                      "text": "December",
+                      "startMs": 16580,
+                      "endMs": 17100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "25th",
+                      "startMs": 17100,
+                      "endMs": 18280,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-9.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 435,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: People",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-9.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 435,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: People"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: People",
+              "onScreenTitle": "How It Started",
+              "pressHeadline": "How It Started",
+              "highlightText": "Coinbase Confirms Theft of Corporate Funds After Analysts Flag $80 Million in Withdrawals.",
+              "statValue": "$80M",
+              "statLabel": "Coinbase Confirms Theft of Corporate Funds",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "ORIGINS",
+                    "value": 800,
+                    "display": "80M"
+                  },
+                  {
+                    "label": "STEP 2",
+                    "value": 25,
+                    "display": "25"
+                  },
+                  {
+                    "label": "NOW",
+                    "value": 800,
+                    "display": "80M"
+                  }
+                ],
+                "chartUnit": "Coinbase Confirms Theft of Corporate Funds"
+              }
+            },
+            {
+              "id": "ch-3-b1",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": true,
+              "layout": "impact-word",
+              "narration": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange.",
+              "durationInFrames": 280,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-5.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2680,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 540,
+                      "endMs": 1120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 1120,
+                      "endMs": 1620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 1620,
+                      "endMs": 2040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploit",
+                      "startMs": 2040,
+                      "endMs": 2680,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3260,
+                  "endMs": 6740,
+                  "words": [
+                    {
+                      "text": "Over $80",
+                      "startMs": 3260,
+                      "endMs": 4040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 4040,
+                      "endMs": 4600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 4600,
+                      "endMs": 4740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "drained",
+                      "startMs": 4740,
+                      "endMs": 5260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "from",
+                      "startMs": 5260,
+                      "endMs": 5540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "largest",
+                      "startMs": 5540,
+                      "endMs": 6060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "U.S",
+                      "startMs": 6060,
+                      "endMs": 6740,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6740,
+                  "endMs": 8160,
+                  "words": [
+                    {
+                      "text": "crypto",
+                      "startMs": 6740,
+                      "endMs": 6940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exchange",
+                      "startMs": 6940,
+                      "endMs": 8160,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-10.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: People",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-10.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: People"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: People",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "Coinbase Confirms Christmas Day Exploit; Over $80 Million Drained From Largest US Crypto Exchange.",
+              "statValue": "CH.3",
+              "statLabel": "Coinbase confirms Christmas Day",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst"
+            },
+            {
+              "id": "ch-3-b2",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": false,
+              "layout": "motion-process-flow",
+              "narration": "Coinbase confirms Christmas Day exploit took corporate cash. Coinbase confirmed that a deposit processing bug was exploited on Christmas Day to take some of its corporate cash. The exchange says customer funds...",
+              "durationInFrames": 440,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-6.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 3060,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirms",
+                      "startMs": 480,
+                      "endMs": 960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 960,
+                      "endMs": 1400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 1400,
+                      "endMs": 1800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploit",
+                      "startMs": 1800,
+                      "endMs": 2540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "took",
+                      "startMs": 2540,
+                      "endMs": 3060,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3060,
+                  "endMs": 5830,
+                  "words": [
+                    {
+                      "text": "corporate",
+                      "startMs": 3060,
+                      "endMs": 3380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cash",
+                      "startMs": 3380,
+                      "endMs": 3920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coinbase",
+                      "startMs": 4420,
+                      "endMs": 4860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "confirmed",
+                      "startMs": 4860,
+                      "endMs": 5260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "that",
+                      "startMs": 5260,
+                      "endMs": 5740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 5740,
+                      "endMs": 5830,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5800,
+                  "endMs": 8380,
+                  "words": [
+                    {
+                      "text": "deposit",
+                      "startMs": 5800,
+                      "endMs": 6280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "processing",
+                      "startMs": 6280,
+                      "endMs": 6860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bug",
+                      "startMs": 6860,
+                      "endMs": 7320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "was",
+                      "startMs": 7320,
+                      "endMs": 7560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exploited",
+                      "startMs": 7560,
+                      "endMs": 8060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 8060,
+                      "endMs": 8380,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8380,
+                  "endMs": 10490,
+                  "words": [
+                    {
+                      "text": "Christmas",
+                      "startMs": 8380,
+                      "endMs": 8840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 8840,
+                      "endMs": 9220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 9220,
+                      "endMs": 9660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "take",
+                      "startMs": 9660,
+                      "endMs": 9880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "some",
+                      "startMs": 9880,
+                      "endMs": 10200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 10200,
+                      "endMs": 10400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "its",
+                      "startMs": 10400,
+                      "endMs": 10490,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10480,
+                  "endMs": 13360,
+                  "words": [
+                    {
+                      "text": "corporate",
+                      "startMs": 10480,
+                      "endMs": 10760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cash",
+                      "startMs": 10760,
+                      "endMs": 11320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 11820,
+                      "endMs": 12080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "exchange",
+                      "startMs": 12080,
+                      "endMs": 12460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "says",
+                      "startMs": 12460,
+                      "endMs": 12920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "customer",
+                      "startMs": 12920,
+                      "endMs": 13360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13360,
+                  "endMs": 14400,
+                  "words": [
+                    {
+                      "text": "funds",
+                      "startMs": 13360,
+                      "endMs": 14400,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-9.mp4",
+              "bgVideoStartFrame": 150,
+              "bgVideoDurationFrames": 435,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: People",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-9.mp4",
+                  "videoStartFrame": 150,
+                  "videoDurationFrames": 435,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: People"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: People",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "Coinbase confirms Christmas Day exploit took corporate cash.",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "flowSteps": [
+                  {
+                    "step": "01",
+                    "title": "Coinbase confirms Christmas Day",
+                    "detail": "exploit took corporate cash"
+                  },
+                  {
+                    "step": "02",
+                    "title": "Coinbase confirmed that a",
+                    "detail": "deposit processing bug was exploited on Christmas Day to take"
+                  },
+                  {
+                    "step": "03",
+                    "title": "The exchange says customer",
+                    "detail": "funds"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ch-4-b2",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "REALITY CHECK Coinbase Loses Over $80 Million in a 2026 Christmas Day Hack.",
+              "durationInFrames": 228,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-7.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 2960,
+                  "words": [
+                    {
+                      "text": "Reality",
+                      "startMs": 0,
+                      "endMs": 420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "check",
+                      "startMs": 420,
+                      "endMs": 820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coinbase",
+                      "startMs": 820,
+                      "endMs": 1380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "loses",
+                      "startMs": 1380,
+                      "endMs": 1900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "over $80",
+                      "startMs": 1900,
+                      "endMs": 2960,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2960,
+                  "endMs": 6480,
+                  "words": [
+                    {
+                      "text": "million",
+                      "startMs": 2960,
+                      "endMs": 3680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 3680,
+                      "endMs": 4080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 4080,
+                      "endMs": 4200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2026",
+                      "startMs": 4200,
+                      "endMs": 4920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Christmas",
+                      "startMs": 4920,
+                      "endMs": 5320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Day",
+                      "startMs": 5320,
+                      "endMs": 5600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "hack",
+                      "startMs": 5600,
+                      "endMs": 6480,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-8.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 301,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Maryam Mohad",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-8.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 301,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Maryam Mohad"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: Maryam Mohad",
+              "onScreenTitle": "Global Impact",
+              "pressHeadline": "Global Impact",
+              "highlightText": "REALITY CHECK Coinbase Loses Over $80 Million in a 2026 Christmas Day Hack.",
+              "statValue": "$80M",
+              "statLabel": "REALITY CHECK Coinbase Loses Over in",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst"
+            },
+            {
+              "id": "ch-5-b1",
+              "chapterIndex": 5,
+              "chapterTitle": "Defining Moments",
+              "chapterEra": "SHIFT",
+              "isChapterOpener": true,
+              "layout": "motion-chart",
+              "narration": "Coinbase Global (COIN) Lost $80 Million In Corporate Cash To A Software Bug.",
+              "durationInFrames": 222,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-8.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 3960,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 0,
+                      "endMs": 540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Global",
+                      "startMs": 540,
+                      "endMs": 1020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Coin",
+                      "startMs": 1020,
+                      "endMs": 1520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "lost $80",
+                      "startMs": 1520,
+                      "endMs": 3020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 3020,
+                      "endMs": 3660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 3660,
+                      "endMs": 3960,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3960,
+                  "endMs": 6280,
+                  "words": [
+                    {
+                      "text": "corporate",
+                      "startMs": 3960,
+                      "endMs": 4300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "cash",
+                      "startMs": 4300,
+                      "endMs": 4740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 4740,
+                      "endMs": 4960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 4960,
+                      "endMs": 5060,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "software",
+                      "startMs": 5060,
+                      "endMs": 5460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "book",
+                      "startMs": 5460,
+                      "endMs": 6280,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 326,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: FinanceandBusinessHub",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-2.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: ABC NEWS (Australia)"
+                }
+              ],
+              "mediaCredit": "Footage: FinanceandBusinessHub",
+              "onScreenTitle": "Defining Moments",
+              "pressHeadline": "Defining Moments",
+              "highlightText": "Coinbase Global (COIN) Lost $80 Million In Corporate Cash To A Software Bug.",
+              "statValue": "CH.5",
+              "statLabel": "Coinbase confirms Christmas Day",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "whoosh",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "SHIFT",
+                    "value": 176,
+                    "display": "176"
+                  },
+                  {
+                    "label": "RISE",
+                    "value": 384,
+                    "display": "384"
+                  },
+                  {
+                    "label": "SHIFT",
+                    "value": 592,
+                    "display": "592"
+                  },
+                  {
+                    "label": "PEAK",
+                    "value": 800,
+                    "display": "80M"
+                  }
+                ],
+                "chartUnit": "Coinbase confirms Christmas Day"
+              }
+            },
+            {
+              "id": "ch-5-b2",
+              "chapterIndex": 5,
+              "chapterTitle": "Defining Moments",
+              "chapterEra": "SHIFT",
+              "isChapterOpener": false,
+              "layout": "motion-collage",
+              "narration": "Coinbase Deposit Bug: Small Loss, $80-86M Unconfirmed.",
+              "durationInFrames": 210,
+              "audioSrc": "doc-assets/doc_my52ixju_bbb1/beat-9.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 3780,
+                  "words": [
+                    {
+                      "text": "Coinbase",
+                      "startMs": 20,
+                      "endMs": 480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "deposit",
+                      "startMs": 480,
+                      "endMs": 820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "bug",
+                      "startMs": 820,
+                      "endMs": 1800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "small",
+                      "startMs": 1800,
+                      "endMs": 2180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "loss",
+                      "startMs": 2180,
+                      "endMs": 3240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "80",
+                      "startMs": 3240,
+                      "endMs": 3480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "negative",
+                      "startMs": 3480,
+                      "endMs": 3780,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3780,
+                  "endMs": 7000,
+                  "words": [
+                    {
+                      "text": "86",
+                      "startMs": 3780,
+                      "endMs": 4520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "million",
+                      "startMs": 4520,
+                      "endMs": 5180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "dollars",
+                      "startMs": 5180,
+                      "endMs": 5640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "unconfirmed",
+                      "startMs": 5640,
+                      "endMs": 7000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my52ixju_bbb1/clip-8.mp4",
+              "bgVideoStartFrame": 150,
+              "bgVideoDurationFrames": 301,
+              "bgImageAspect": 1.778,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Maryam Mohad",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-8.mp4",
+                  "videoStartFrame": 150,
+                  "videoDurationFrames": 301,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Maryam Mohad"
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my52ixju_bbb1/clip-1.mp4",
+                  "videoDurationFrames": 326,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: FinanceandBusinessHub"
+                }
+              ],
+              "mediaCredit": "Footage: Maryam Mohad",
+              "onScreenTitle": "Defining Moments",
+              "pressHeadline": "Defining Moments",
+              "highlightText": "Coinbase Deposit Bug: Small Loss, $80-86M Unconfirmed.",
+              "citationLabel": "[1] BleepingComputer",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "collagePhotos": []
+              }
+            }
+          ],
+          "chapterTimestamps": [
+            {
+              "title": "The Catalyst",
+              "startSec": 3
+            },
+            {
+              "title": "How It Started",
+              "startSec": 35
+            },
+            {
+              "title": "The Turning Point",
+              "startSec": 69
+            },
+            {
+              "title": "Global Impact",
+              "startSec": 92
+            },
+            {
+              "title": "Defining Moments",
+              "startSec": 99
+            }
+          ],
+          "cursorFrames": 3381,
+          "musicSrc": "audio/music/doc-noir-piano.mp3",
+          "heroImageSrc": "doc-assets/doc_my52ixju_bbb1/still-1.png"
+        },
+        "render": {
+          "durationSec": 123
+        }
+      },
+      "createdAt": "2026-12-26T23:49:00.890Z",
+      "updatedAt": "2026-12-27T00:00:12.621Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1iE1i9rfdn8",
+      "completedAt": "2026-12-27T00:00:12.617Z"
+    },
     "doc_my4sdhpi_c5cf": {
       "jobId": "doc_my4sdhpi_c5cf",
       "action": "render-documentary",
