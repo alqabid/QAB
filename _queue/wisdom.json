@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:39:56.458Z",
+  "updatedAt": "2026-12-27T12:40:09.751Z",
   "items": [
     {
       "id": "wis_yt_e0s8ubiufu_5h80",
@@ -197,10 +197,11 @@
         "badge": "Choose: Short or 4m Long",
         "detail": "228s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (4m max 7m)."
       },
-      "status": "READY",
+      "status": "QUEUED",
       "createdAt": "2026-12-27T12:39:29.197Z",
       "vibe": "all",
-      "wisdomScore": 71
+      "wisdomScore": 71,
+      "queuedAt": "2026-12-27T12:40:08.720Z"
     },
     {
       "id": "wis_yt_yrhbgvjmau_55ih",
