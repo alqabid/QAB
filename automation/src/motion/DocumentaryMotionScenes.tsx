@@ -23,6 +23,13 @@ import {
   RollingNumberCounter,
 } from "./ShortMotionGraphics";
 import { DossierMotionBeatView } from "./DossierDeskScenes";
+import {
+  BlurInKineticText,
+  DimensionalRingCanvas,
+  FlashCutBloom,
+  OdometerDigitRoll,
+  Vertical3DTickerWall,
+} from "./ShotcraftPrimitives";
 import type {
   DocumentaryBeat,
   DocumentaryBeatLayout,
@@ -153,15 +160,17 @@ const MotionChartScene: React.FC<{
             >
               {data.chartUnit || "Peak Figure:"}
             </div>
-            <RollingNumberCounter
-              valueText={String(highlightStat)}
-              progress={countProg}
-              fontSize={72}
-              accentColor={accentColor || "#FFAA4C"}
+            <OdometerDigitRoll
+              value={String(highlightStat)}
+              delay={4}
+              fontSize={70}
+              color="#FFFFFF"
+              glowColor={`${accentColor || "#FFAA4C"}66`}
             />
           </ImanGlassCard3D>
         )}
       </div>
+      <FlashCutBloom duration={9} peakOpacity={0.58} />
 
       {/* Bottom minimalist data pills */}
       <div
@@ -684,9 +693,57 @@ const MotionKineticHeadlinesScene: React.FC<{
     extrapolateRight: "clamp",
   });
 
+  const tickerCard = (text: string, idx: number) => (
+    <div
+      key={idx}
+      style={{
+        height: "100%",
+        borderRadius: 16,
+        padding: "20px 24px",
+        background: "linear-gradient(145deg, rgba(16,28,62,0.78), rgba(6,10,24,0.84))",
+        border: "1px solid rgba(148,163,206,0.2)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+      }}
+    >
+      <span style={{ fontFamily: MONO_FONT, fontSize: 12, letterSpacing: "0.14em", color: accentColor || "#6E6BF5" }}>
+        {`RECORD 0${(idx % 6) + 1}`}
+      </span>
+      <span style={{ fontFamily: INTER_FONT, fontWeight: 700, fontSize: 20, color: "#CBD5E1" }}>
+        {text}
+      </span>
+    </div>
+  );
+  const tickerItems = [
+    source.slice(0, 26),
+    String(beat.chapterTitle || "ANALYSIS").slice(0, 26),
+    String(beat.chapterEra || "ARCHIVE").slice(0, 26),
+    headline.split(/\s+/).slice(0, 4).join(" "),
+  ];
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
       <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={accentColor || "#38BDF8"} />
+      <Vertical3DTickerWall
+        opacity={0.22}
+        columnWidth={360}
+        itemHeight={132}
+        gap={24}
+        columns={[
+          { durationInSeconds: 20, direction: -1, items: tickerItems.map((t, i) => tickerCard(t, i)) },
+          { durationInSeconds: 24, direction: 1, items: [...tickerItems].reverse().map((t, i) => tickerCard(t, i + 2)) },
+          { durationInSeconds: 22, direction: -1, items: tickerItems.map((t, i) => tickerCard(t, i + 4)) },
+        ]}
+      />
+      <DimensionalRingCanvas
+        accentHex={accentColor || "#6E6BF5"}
+        surfaceHex="#141F3E"
+        opacity={0.55}
+        scale={1.08}
+        offsetX={460}
+        offsetY={-20}
+      />
 
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 160px", zIndex: 20, opacity: enter }}>
         <ImanGlassCard3D
@@ -700,19 +757,15 @@ const MotionKineticHeadlinesScene: React.FC<{
           <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: 30, color: "#94A3CE", marginBottom: 18 }}>
             {source}
           </div>
-          <div
-            style={{
-              fontFamily: INTER_FONT,
-              fontWeight: 800,
-              fontSize: 64,
-              lineHeight: 1.08,
-              letterSpacing: "-0.035em",
-              color: "#FFFFFF",
-              textShadow: "0 0 32px rgba(255,255,255,0.28)",
-            }}
-          >
-            {headline}
-          </div>
+          <BlurInKineticText
+            text={headline}
+            delay={4}
+            staggerFrames={3}
+            fontSize={62}
+            fontWeight={800}
+            accentColor={accentColor || "#FFAA4C"}
+            heroWord={headline.split(/\s+/).find((w) => w.length >= 6) || ""}
+          />
           <div style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid rgba(148,163,206,0.18)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.2em", color: "#94A3CE", textTransform: "uppercase" }}>
               {beat.chapterTitle}

@@ -410,6 +410,9 @@
                   <option value="generated" selected>Thumb: Designed Poster</option>
                   <option value="video-frame">Thumb: Auto Video Frame</option>
                 </select>
+                <button id="createPreviewStylesBtn" type="button" class="pill-btn pill-soft" style="padding:7px 12px; font-size:12px;">
+                  Preview Styles
+                </button>
               </div>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
                 <input id="createSeamlessLoopChk" type="checkbox" />
@@ -767,7 +770,12 @@
                 </div>
               </div>
               <div class="field-wrap" style="flex: 1.2; min-width: 185px;">
-                <label for="docVisualStyleSelect">Animation &amp; Edit Style</label>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <label for="docVisualStyleSelect">Animation &amp; Edit Style</label>
+                  <button id="docPreviewStylesBtn" type="button" class="pill-btn pill-soft" style="padding:2px 9px; font-size:11px;">
+                    Preview
+                  </button>
+                </div>
                 <select id="docVisualStyleSelect" class="field-input">
                   <option value="auto" selected>Auto-Rotate (Best Fit)</option>
                   <option value="motion-graphics">3D Motion Graphics Pro (Three.js / Fern)</option>
@@ -1252,6 +1260,9 @@
                 <option value="generated" selected>Thumb: Designed</option>
                 <option value="video-frame">Thumb: Auto Video Frame</option>
               </select>
+              <button id="wisdomPreviewStylesBtn" type="button" class="pill-btn pill-soft" style="padding:8px 12px; font-size:12px;">
+                Preview Styles
+              </button>
               <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
                 Scan Clips
               </button>
@@ -1675,38 +1686,55 @@
       </aside>
     </div>
 
-    <!-- Universal Choose Editing Style Modal -->
+    <!-- Universal Choose Editing Style Modal with Live 60fps Animated Motion Preview -->
     <div id="editStyleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editStyleModalTitle">
-      <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-card" style="max-width: 780px;">
         <div class="preview-modal-head">
           <div>
             <strong id="editStyleModalTitle">Choose Editing Style</strong>
             <div id="editStyleModalSub" class="mono" style="font-size: 11px; color: var(--muted); margin-top: 2px;">
-              Pick how this video should be edited before publishing
+              Hover or click any card to preview live motion graphics before publishing
             </div>
           </div>
           <button id="closeEditStyleModalBtn" type="button" class="pill-btn pill-soft" style="padding:5px 12px; font-size:12px">Cancel</button>
         </div>
+
+        <div class="motion-preview-shell">
+          <div class="motion-preview-toolbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="motionPreviewBadge" class="edit-style-badge accent">3D HUD</span>
+              <span id="motionPreviewCaption" class="motion-preview-caption">Shotcraft + Remocn live 60fps preview</span>
+            </div>
+            <div class="motion-preview-aspects">
+              <button id="motionPreviewAspect916" type="button" class="motion-aspect-btn active">9:16 Shorts</button>
+              <button id="motionPreviewAspect169" type="button" class="motion-aspect-btn">16:9 Doc</button>
+            </div>
+          </div>
+          <div id="motionPreviewStage" class="motion-preview-stage is-vertical">
+            <canvas id="motionPreviewCanvas" width="360" height="640"></canvas>
+          </div>
+        </div>
+
         <div class="edit-style-grid">
           <button type="button" class="edit-style-card" data-pick-edit-style="original">
             <span class="edit-style-badge">HD</span>
             <strong class="edit-style-title">Keep Original Video</strong>
             <span class="edit-style-desc">Clean vivid full-color original footage with synced captions.</span>
           </button>
-          <button type="button" class="edit-style-card" data-pick-edit-style="motion-graphics">
+          <button type="button" class="edit-style-card selected" data-pick-edit-style="motion-graphics">
             <span class="edit-style-badge accent">3D HUD</span>
             <strong class="edit-style-title">3D Motion Graphics Overlay</strong>
-            <span class="edit-style-desc">Original video + glassmorphic progress ring, live spectrum &amp; kinetic keyword pills.</span>
+            <span class="edit-style-desc">Tilted 3D ticker wall, rotating dimensional ring, odometer KPIs &amp; blur-in words.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="animated-story">
             <span class="edit-style-badge glow">3D PRO</span>
             <strong class="edit-style-title">Full 3D Animated Set</strong>
-            <span class="edit-style-desc">Real Three.js 3D lit WebGL sculpture, reflective grid, PiP speaker portal &amp; kinetic words.</span>
+            <span class="edit-style-desc">Volumetric amber light pillars, lagged ClipHeroCard bezel, bokeh &amp; flash-cut blooms.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="kinetic-minimal">
             <span class="edit-style-badge gold">3D STOIC</span>
             <strong class="edit-style-title">3D Kinetic Minimal</strong>
-            <span class="edit-style-desc">Gold/chrome interlocking 3D rings + faceted crystal behind bold serif quote reveals.</span>
+            <span class="edit-style-desc">Faceted rotating 3D ring behind crisp blur-in serif &amp; sans quote reveals.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="vintage-dossier">
             <span class="edit-style-badge accent">DOSSIER</span>
@@ -1714,12 +1742,18 @@
             <span class="edit-style-desc">Mahogany desk, brass d3-geo globe, split-flap calendar &amp; red rubber stamp cards.</span>
           </button>
         </div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
           <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); cursor:pointer;">
             <input id="editStyleRememberChk" type="checkbox" />
             Remember this choice for this studio
           </label>
-          <span class="doc-social-meta">Zero cost · Remotion Motion Suite</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="doc-social-meta">Remotion + Three.js + Shotcraft + Remocn + d3-geo ($0)</span>
+            <button id="confirmEditStyleBtn" type="button" class="pill-btn pill-dark" style="padding:8px 18px; font-size:12.5px;">
+              Use This Style
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -2526,3 +2526,49 @@ test("video-frame thumbnail mode extracts sharp interior frames across Documenta
   const inputKeys = inputsSection.match(/^\s{6}[a-z][a-z0-9_]*:/gm) || [];
   assert.ok(inputKeys.length <= 25, `Expected <= 25 workflow_dispatch inputs, got ${inputKeys.length}`);
 });
+
+test("Shotcraft + Remocn primitives integration and live 60fps Studio motion preview workbench", () => {
+  const primSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShotcraftPrimitives.tsx"), "utf8");
+  for (const sym of [
+    "export const SHOTCRAFT_EASE",
+    "export function velocityAt",
+    "export function lagged",
+    "export function dampedSettle",
+    "export const OdometerDigitRoll",
+    "export const Vertical3DTickerWall",
+    "export const BlurInKineticText",
+    "export const FlashCutBloom",
+    "export const ClipHeroCard",
+    "export const DimensionalRingCanvas",
+  ]) {
+    assert.ok(primSrc.includes(sym), `Missing export in ShotcraftPrimitives.tsx: ${sym}`);
+  }
+  assert.equal(/<feTurbulence/.test(primSrc), false);
+  assert.equal(/\buseFrame\(/.test(primSrc), false);
+
+  const shortSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
+  assert.match(shortSrc, /OdometerDigitRoll/);
+  assert.match(shortSrc, /Vertical3DTickerWall/);
+  assert.match(shortSrc, /BlurInKineticText/);
+  assert.match(shortSrc, /FlashCutBloom/);
+  assert.match(shortSrc, /ClipHeroCard/);
+  assert.match(shortSrc, /DimensionalRingCanvas/);
+
+  const docMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
+  assert.match(docMotionSrc, /OdometerDigitRoll/);
+  assert.match(docMotionSrc, /Vertical3DTickerWall/);
+  assert.match(docMotionSrc, /BlurInKineticText/);
+  assert.match(docMotionSrc, /FlashCutBloom/);
+  assert.match(docMotionSrc, /DimensionalRingCanvas/);
+
+  const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(html, /id="motionPreviewCanvas"/);
+  assert.match(html, /id="confirmEditStyleBtn"/);
+  assert.match(html, /id="createPreviewStylesBtn"/);
+  assert.match(html, /id="wisdomPreviewStylesBtn"/);
+  assert.match(html, /id="docPreviewStylesBtn"/);
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJs, /function startMotionStylePreview/);
+  assert.match(appJs, /function stopMotionStylePreview/);
+});

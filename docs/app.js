@@ -6925,28 +6925,343 @@ async function handleRemoveWisdomItem(id) {
   }
 }
 
-function promptEditStyleModal({ title = "", selectId = "" } = {}) {
+const MOTION_PREVIEW_META = {
+  "original": { badge: "HD", caption: "Clean full-color footage with synced word-by-word captions" },
+  "motion-graphics": { badge: "3D HUD", caption: "Shotcraft ticker wall + rotating 3D ring + odometer KPI + blur-in text" },
+  "animated-story": { badge: "3D PRO", caption: "Amber volumetric light pillars + lagged ClipHeroCard + flash-cut bloom" },
+  "kinetic-minimal": { badge: "3D STOIC", caption: "Faceted rotating dimensional ring + crisp editorial blur-in quotes" },
+  "vintage-dossier": { badge: "DOSSIER", caption: "Walnut desk + split-flap calendar + brass d3-geo globe + red string" },
+};
+
+let motionPreviewRafId = 0;
+let motionPreviewState = { style: "motion-graphics", aspect: "9:16", startedAt: 0 };
+
+function stopMotionStylePreview() {
+  if (motionPreviewRafId) {
+    cancelAnimationFrame(motionPreviewRafId);
+    motionPreviewRafId = 0;
+  }
+}
+
+function drawMotionPreviewFrame(ctx, w, h, styleId, tSec) {
+  ctx.clearRect(0, 0, w, h);
+
+  if (styleId === "vintage-dossier") {
+    // Mahogany desk + split-flap calendar + brass globe + red detective string
+    const g = ctx.createRadialGradient(w * 0.42, h * 0.4, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    g.addColorStop(0, "#3a281c");
+    g.addColorStop(1, "#120c08");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Split-flap card
+    const cx = w * 0.34, cy = h * 0.48;
+    const cw = Math.min(w * 0.42, 165), ch = cw * 0.64;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.04 + Math.sin(tSec * 1.1) * 0.015);
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.fillRect(-cw / 2 + 6, -ch / 2 + 8, cw, ch);
+    ctx.fillStyle = "#1b1612";
+    ctx.strokeStyle = "rgba(239,230,210,0.22)";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+    ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+    const months = ["JAN", "FEB", "MAR", "APR"];
+    const mIdx = Math.floor(tSec * 0.9) % months.length;
+    ctx.fillStyle = "#efe6d2";
+    ctx.font = `700 ${Math.round(ch * 0.34)}px Georgia, serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(months[mIdx] + " 02", 0, -ch * 0.14);
+    ctx.fillText("1982", 0, ch * 0.24);
+    ctx.fillStyle = "#0e0b09";
+    ctx.fillRect(-cw / 2 + 6, -1, cw - 12, 2);
+    ctx.restore();
+
+    // Brass wireframe globe
+    const gx = w * 0.72, gy = h * 0.46, gr = Math.min(w, h) * 0.19;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+    ctx.fillStyle = "#d9cfba";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#b8903e";
+    ctx.stroke();
+    ctx.clip();
+    ctx.strokeStyle = "rgba(42,33,24,0.28)";
+    ctx.lineWidth = 1;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      const offset = ((tSec * 0.4 + i * 0.22) % 1 - 0.5) * gr * 2.2;
+      ctx.ellipse(gx + offset * 0.45, gy, Math.abs(gr * 0.36) + 4, gr, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(gx - gr * 0.25, gy - gr * 0.55);
+    ctx.quadraticCurveTo(gx + gr * 0.18, gy, gx - gr * 0.15, gy + gr * 0.65);
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "#b8262b";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Red sagging string connecting calendar to globe
+    ctx.beginPath();
+    ctx.moveTo(cx + cw * 0.48, cy);
+    ctx.quadraticCurveTo((cx + gx) * 0.5, Math.max(cy, gy) + 28, gx - gr, gy);
+    ctx.strokeStyle = "#c1292e";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    return;
+  }
+
+  if (styleId === "original") {
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#10203a");
+    bg.addColorStop(0.5, "#1f3a5c");
+    bg.addColorStop(1, "#0b1424");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    // Clean focal portrait silhouette + vivid rim
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.38, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.62, Math.min(w, h) * 0.22, Math.min(w, h) * 0.18, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    // Active word highlight caption bar
+    const capWords = ["STAY", "FOCUSED", "EVERY", "DAY"];
+    const active = Math.floor(tSec * 2.2) % capWords.length;
+    ctx.font = `900 ${Math.max(14, Math.round(w * 0.068))}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    const gap = w * 0.025;
+    const totalY = h * 0.78;
+    const wordStr = capWords[active];
+    ctx.fillStyle = "#040814";
+    ctx.fillRect(w * 0.16, totalY - 22, w * 0.68, 42);
+    ctx.fillStyle = "#facc15";
+    ctx.fillText(wordStr, w * 0.5, totalY + 6 + Math.sin(tSec * 8) * gap * 0.08);
+    return;
+  }
+
+  // Dark cinema background for motion-graphics / animated-story / kinetic-minimal
+  const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+  if (styleId === "animated-story") {
+    bg.addColorStop(0, "#2b1c0b");
+    bg.addColorStop(1, "#07060a");
+  } else {
+    bg.addColorStop(0, "#0f1c45");
+    bg.addColorStop(1, "#040814");
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle 3D tilted ticker strips for motion-graphics
+  if (styleId === "motion-graphics") {
+    ctx.save();
+    ctx.globalAlpha = 0.24;
+    const cols = 3;
+    const colW = w / 3.4;
+    for (let c = 0; c < cols; c++) {
+      const dir = c % 2 === 0 ? -1 : 1;
+      const x = w * 0.5 + (c - 1) * (colW + 10) - colW * 0.5;
+      for (let r = -1; r < 6; r++) {
+        const y = ((r * 68 + dir * tSec * 38) % (h + 140)) - 70;
+        ctx.fillStyle = "#172554";
+        ctx.strokeStyle = "rgba(110,107,245,0.4)";
+        ctx.fillRect(x, y, colW, 48);
+        ctx.strokeRect(x, y, colW, 48);
+      }
+    }
+    ctx.restore();
+  }
+
+  // Volumetric amber pillars for animated-story
+  if (styleId === "animated-story") {
+    for (let i = 0; i < 4; i++) {
+      const px = w * (0.18 + i * 0.21) + Math.sin(tSec * 0.9 + i) * 14;
+      const pg = ctx.createLinearGradient(px - 22, 0, px + 22, 0);
+      pg.addColorStop(0, "rgba(245,158,11,0)");
+      pg.addColorStop(0.5, "rgba(245,158,11,0.34)");
+      pg.addColorStop(1, "rgba(245,158,11,0)");
+      ctx.fillStyle = pg;
+      ctx.fillRect(px - 26, 0, 52, h);
+    }
+  }
+
+  // Rotating faceted dimensional torus ring (Remocn-inspired Cinema 4D look)
+  if (styleId === "motion-graphics" || styleId === "kinetic-minimal") {
+    const cx = w * (styleId === "motion-graphics" && w > h ? 0.72 : 0.5);
+    const cy = h * (styleId === "kinetic-minimal" ? 0.43 : 0.48);
+    const R = Math.min(w, h) * 0.24;
+    const r = R * 0.29;
+    const accent = styleId === "kinetic-minimal" ? [245, 158, 11] : [110, 107, 245];
+    const segU = 22;
+    const rx = 0.65 + Math.sin(tSec * 0.9) * 0.25;
+    const ry = tSec * 1.1;
+    const faces = [];
+    for (let i = 0; i < segU; i++) {
+      const u = (i / segU) * Math.PI * 2;
+      const x = (R + r * Math.cos(u * 2)) * Math.cos(u);
+      const y = (R + r * Math.cos(u * 2)) * Math.sin(u);
+      const z = r * Math.sin(u * 2);
+      const y1 = y * Math.cos(rx) - z * Math.sin(rx);
+      const z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      const x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+      const z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+      faces.push({ x: cx + x2, y: cy + y1, z: z2, u });
+    }
+    faces.sort((a, b) => a.z - b.z);
+    for (const f of faces) {
+      const shade = Math.max(0.25, Math.min(1, (f.z + R) / (R * 2)));
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r * (0.72 + shade * 0.4), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${Math.round(accent[0] * shade + 30)},${Math.round(accent[1] * shade + 24)},${Math.round(accent[2] * shade + 50)},0.88)`;
+      ctx.fill();
+    }
+  }
+
+  // Lagged hero card bezel for animated-story
+  if (styleId === "animated-story") {
+    const bob = Math.sin(tSec * 2.2) * 5;
+    const cw = Math.min(w * 0.68, 260);
+    const ch = cw * 0.6;
+    const x0 = w * 0.5 - cw * 0.5;
+    const y0 = h * 0.45 - ch * 0.5 + bob;
+    ctx.strokeStyle = "rgba(245,158,11,0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x0 - 8, y0 + 8, cw, ch);
+    ctx.fillStyle = "rgba(10,12,24,0.86)";
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.fillRect(x0, y0, cw, ch);
+    ctx.strokeRect(x0, y0, cw, ch);
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = `700 ${Math.max(11, Math.round(cw * 0.065))}px JetBrains Mono, monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText("CLIP HERO CARD", w * 0.5, y0 + ch * 0.5 + 4);
+  }
+
+  // Odometer rolling counter or blur-in kinetic word
+  ctx.textAlign = "center";
+  const textY = styleId === "kinetic-minimal" ? h * 0.72 : h * 0.78;
+  if (styleId === "motion-graphics") {
+    const numVal = 100 + (Math.floor(tSec * 12) % 21);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.max(22, Math.round(Math.min(w, h) * 0.14))}px Inter, sans-serif`;
+    ctx.shadowColor = "rgba(110,107,245,0.7)";
+    ctx.shadowBlur = 16;
+    ctx.fillText(`$${numVal}B`, w * 0.5, textY);
+    ctx.shadowBlur = 0;
+  } else {
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 ${Math.max(16, Math.round(Math.min(w, h) * 0.095))}px Georgia, serif`;
+    ctx.fillText("DISCIPLINE", w * 0.5, textY);
+  }
+
+  // Subtle flash-cut bloom pulse every 2.8s
+  const beatPos = tSec % 2.8;
+  if (beatPos < 0.35) {
+    const a = (1 - beatPos / 0.35) * 0.38;
+    const fg = ctx.createRadialGradient(w * 0.5, h * 0.45, 0, w * 0.5, h * 0.45, Math.max(w, h) * 0.65);
+    fg.addColorStop(0, `rgba(255,248,230,${a.toFixed(3)})`);
+    fg.addColorStop(1, "rgba(255,210,140,0)");
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // Crisp hairline progress bar
+  const prog = (tSec % 4.0) / 4.0;
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  ctx.fillRect(20, h - 18, w - 40, 3);
+  ctx.fillStyle = styleId === "kinetic-minimal" || styleId === "animated-story" ? "#f59e0b" : "#6e6bf5";
+  ctx.fillRect(20, h - 18, (w - 40) * prog, 3);
+}
+
+function startMotionStylePreview(styleId = "motion-graphics", aspect = "9:16") {
+  const canvas = document.getElementById("motionPreviewCanvas");
+  const stage = document.getElementById("motionPreviewStage");
+  const badge = document.getElementById("motionPreviewBadge");
+  const caption = document.getElementById("motionPreviewCaption");
+  const btn916 = document.getElementById("motionPreviewAspect916");
+  const btn169 = document.getElementById("motionPreviewAspect169");
+  if (!canvas) return;
+
+  motionPreviewState.style = styleId || "motion-graphics";
+  motionPreviewState.aspect = aspect === "16:9" ? "16:9" : "9:16";
+  if (!motionPreviewState.startedAt) motionPreviewState.startedAt = performance.now();
+
+  const isVert = motionPreviewState.aspect === "9:16";
+  canvas.width = isVert ? 360 : 640;
+  canvas.height = isVert ? 640 : 360;
+  stage?.classList.toggle("is-vertical", isVert);
+  btn916?.classList.toggle("active", isVert);
+  btn169?.classList.toggle("active", !isVert);
+
+  const meta = MOTION_PREVIEW_META[motionPreviewState.style] || MOTION_PREVIEW_META["motion-graphics"];
+  if (badge) badge.textContent = meta.badge;
+  if (caption) caption.textContent = meta.caption;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  if (motionPreviewRafId) cancelAnimationFrame(motionPreviewRafId);
+  const tick = (now) => {
+    const tSec = Math.max(0, (now - motionPreviewState.startedAt) / 1000);
+    drawMotionPreviewFrame(ctx, canvas.width, canvas.height, motionPreviewState.style, tSec);
+    motionPreviewRafId = requestAnimationFrame(tick);
+  };
+  motionPreviewRafId = requestAnimationFrame(tick);
+}
+
+function promptEditStyleModal({ title = "", selectId = "", aspect = "9:16", initialStyle = "" } = {}) {
   const modal = document.getElementById("editStyleModal");
   const sub = document.getElementById("editStyleModalSub");
   const rememberChk = document.getElementById("editStyleRememberChk");
   const closeBtn = document.getElementById("closeEditStyleModalBtn");
+  const confirmBtn = document.getElementById("confirmEditStyleBtn");
+  const btn916 = document.getElementById("motionPreviewAspect916");
+  const btn169 = document.getElementById("motionPreviewAspect169");
   if (!modal) return Promise.resolve("original");
 
   if (sub) {
     sub.textContent = title
-      ? `Choose how to edit "${String(title).slice(0, 62)}"`
-      : "Pick how this video should be edited before publishing";
+      ? `Preview live & pick editing style for "${String(title).slice(0, 56)}"`
+      : "Hover or click any style to preview live motion graphics before publishing";
   }
   if (rememberChk) rememberChk.checked = false;
+
+  let activeStyle = initialStyle || "motion-graphics";
+  if (activeStyle === "ask" || activeStyle === "auto") activeStyle = "motion-graphics";
+  let activeAspect = aspect === "16:9" ? "16:9" : "9:16";
+
+  const cards = modal.querySelectorAll("[data-pick-edit-style]");
+  const highlightCard = (val) => {
+    activeStyle = val;
+    cards.forEach((c) => c.classList.toggle("selected", c.dataset.pickEditStyle === val));
+    startMotionStylePreview(activeStyle, activeAspect);
+  };
+
   modal.classList.remove("hidden");
+  highlightCard(activeStyle);
 
   return new Promise((resolve) => {
-    const cards = modal.querySelectorAll("[data-pick-edit-style]");
     const cleanup = (value) => {
+      stopMotionStylePreview();
       modal.classList.add("hidden");
       closeBtn?.removeEventListener("click", onCancel);
+      confirmBtn?.removeEventListener("click", onConfirm);
+      btn916?.removeEventListener("click", on916);
+      btn169?.removeEventListener("click", on169);
       modal.removeEventListener("click", onBackdrop);
-      cards.forEach((c) => c.removeEventListener("click", onPick));
+      cards.forEach((c) => {
+        c.removeEventListener("click", onCardClick);
+        c.removeEventListener("dblclick", onCardDblClick);
+        c.removeEventListener("mouseenter", onCardHover);
+      });
       if (value && rememberChk?.checked && selectId) {
         const sel = document.getElementById(selectId);
         if (sel) sel.value = value;
@@ -6954,16 +7269,40 @@ function promptEditStyleModal({ title = "", selectId = "" } = {}) {
       resolve(value);
     };
     const onCancel = () => cleanup(null);
+    const onConfirm = () => cleanup(activeStyle);
+    const on916 = () => {
+      activeAspect = "9:16";
+      startMotionStylePreview(activeStyle, activeAspect);
+    };
+    const on169 = () => {
+      activeAspect = "16:9";
+      startMotionStylePreview(activeStyle, activeAspect);
+    };
     const onBackdrop = (e) => {
       if (e.target === modal) cleanup(null);
     };
-    const onPick = (e) => {
+    const onCardClick = (e) => {
+      const val = e.currentTarget?.dataset?.pickEditStyle || "original";
+      highlightCard(val);
+    };
+    const onCardDblClick = (e) => {
       const val = e.currentTarget?.dataset?.pickEditStyle || "original";
       cleanup(val);
     };
+    const onCardHover = (e) => {
+      const val = e.currentTarget?.dataset?.pickEditStyle;
+      if (val) startMotionStylePreview(val, activeAspect);
+    };
     closeBtn?.addEventListener("click", onCancel);
+    confirmBtn?.addEventListener("click", onConfirm);
+    btn916?.addEventListener("click", on916);
+    btn169?.addEventListener("click", on169);
     modal.addEventListener("click", onBackdrop);
-    cards.forEach((c) => c.addEventListener("click", onPick));
+    cards.forEach((c) => {
+      c.addEventListener("click", onCardClick);
+      c.addEventListener("dblclick", onCardDblClick);
+      c.addEventListener("mouseenter", onCardHover);
+    });
   });
 }
 
@@ -7093,6 +7432,30 @@ async function handleCloudScoutWisdom() {
 
 function bindWisdomEvents() {
   document.getElementById("wisdomScanBtn")?.addEventListener("click", handleScanWisdom);
+  document.getElementById("createPreviewStylesBtn")?.addEventListener("click", async () => {
+    const cur = document.getElementById("createEditStyleSelect")?.value || "motion-graphics";
+    const picked = await promptEditStyleModal({ title: "Shorts Style Preview", selectId: "createEditStyleSelect", aspect: "9:16", initialStyle: cur });
+    if (picked) {
+      const sel = document.getElementById("createEditStyleSelect");
+      if (sel) sel.value = picked;
+    }
+  });
+  document.getElementById("wisdomPreviewStylesBtn")?.addEventListener("click", async () => {
+    const cur = document.getElementById("wisdomEditStyleSelect")?.value || "motion-graphics";
+    const picked = await promptEditStyleModal({ title: "Wisdom Style Preview", selectId: "wisdomEditStyleSelect", aspect: "9:16", initialStyle: cur });
+    if (picked) {
+      const sel = document.getElementById("wisdomEditStyleSelect");
+      if (sel) sel.value = picked;
+    }
+  });
+  document.getElementById("docPreviewStylesBtn")?.addEventListener("click", async () => {
+    const cur = document.getElementById("docVisualStyleSelect")?.value || "vintage-dossier";
+    const picked = await promptEditStyleModal({ title: "Documentary Style Preview", selectId: "docVisualStyleSelect", aspect: "16:9", initialStyle: cur });
+    if (picked) {
+      const sel = document.getElementById("docVisualStyleSelect");
+      if (sel) sel.value = picked;
+    }
+  });
   document.getElementById("wisdomCloudScoutBtn")?.addEventListener("click", handleCloudScoutWisdom);
   document.getElementById("wisdomImportBtn")?.addEventListener("click", handleImportWisdomUrl);
   document.getElementById("wisdomUrlInput")?.addEventListener("keydown", (e) => {

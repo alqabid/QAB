@@ -14,6 +14,14 @@ import {
 import { evolvePath } from "@remotion/paths";
 import { ImanStudioBackdrop3D, MagnatesParallaxBackdrop3D } from "./ThreeDStage";
 import { DossierVerticalShortStage } from "./DossierDeskScenes";
+import {
+  BlurInKineticText,
+  ClipHeroCard,
+  DimensionalRingCanvas,
+  FlashCutBloom,
+  OdometerDigitRoll,
+  Vertical3DTickerWall,
+} from "./ShotcraftPrimitives";
 import type { CaptionPage } from "../types";
 
 const INTER_FONT = "'Plus Jakarta Sans', Inter, -apple-system, sans-serif";
@@ -420,24 +428,19 @@ export const ShortMotionHudOverlay: React.FC<{
                 fontStyle: "italic",
                 fontSize: isVertical ? 16 : 14,
                 color: "#94A3CE",
-                marginBottom: 2,
+                marginBottom: 4,
               }}
             >
               {speakerLabel || "Key Insight"}
             </div>
-            <div
-              style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 800,
-                fontSize: isVertical ? 26 : 22,
-                letterSpacing: "-0.02em",
-                color: "#FFFFFF",
-                textTransform: "uppercase",
-                textShadow: "0 0 18px rgba(255,255,255,0.3)",
-              }}
-            >
-              {keyword}
-            </div>
+            <BlurInKineticText
+              text={keyword.toUpperCase()}
+              startFrame={frame % 90}
+              staggerFrames={2}
+              fontSize={isVertical ? 26 : 22}
+              accentColor={accentColor}
+              heroWord={keyword}
+            />
           </ImanGlassCard3D>
         </div>
       )}
@@ -540,6 +543,13 @@ export const ShortAnimatedGraphicsStage: React.FC<{
     return (
       <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
         <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
+        <DimensionalRingCanvas
+          accentHex="#F59E0B"
+          surfaceHex="#1A1E36"
+          opacity={0.58}
+          scale={isVertical ? 1.05 : 1.15}
+          offsetY={isVertical ? -190 : 0}
+        />
 
         <div
           style={{
@@ -572,11 +582,13 @@ export const ShortAnimatedGraphicsStage: React.FC<{
             <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 30 : 26, color: "#94A3CE", marginBottom: 14, textAlign: "center" }}>
               Core Perspective
             </div>
-            <MixedWeightBloomText
-              topLine={topLine}
-              bottomLine={bottomLine}
-              size={isVertical ? 68 : 74}
+            <BlurInKineticText
+              text={title || "Quiet Discipline Builds Empires"}
+              fontSize={isVertical ? 64 : 70}
+              fontWeight={800}
               align="center"
+              heroWord={bottomLine.split(/\s+/)[0]}
+              accentColor="#F59E0B"
             />
             <div style={{ display: "flex", justifyContent: "center", marginTop: 26 }}>
               <svg width="280" height="14" viewBox="0 0 280 14">
@@ -705,17 +717,27 @@ export const ShortAnimatedGraphicsStage: React.FC<{
             </div>
             {metric ? (
               <div style={{ display: "flex", alignItems: "baseline", gap: 18, flexWrap: "nowrap" }}>
-                <RollingNumberCounter
-                  valueText={`${metric.prefix}${metric.num}`}
-                  progress={interpolate(localFrame, [0, 32], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-                  fontSize={isVertical ? 116 : 122}
+                <OdometerDigitRoll
+                  value={`${metric.prefix}${metric.num}`}
+                  startFrame={localFrame}
+                  delay={4}
+                  fontSize={isVertical ? 112 : 118}
+                  color="#FFFFFF"
+                  glowColor="rgba(110, 107, 245, 0.45)"
                 />
                 <span style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: isVertical ? 54 : 58, color: "#FFFFFF", textShadow: "0 0 26px rgba(255,255,255,0.35)", whiteSpace: "nowrap" }}>
                   {metric.suffix ? metric.suffix.trim() : bottomLine}
                 </span>
               </div>
             ) : (
-              <MixedWeightBloomText topLine={topLine} bottomLine={bottomLine} size={isVertical ? 74 : 82} />
+              <BlurInKineticText
+                text={title}
+                startFrame={localFrame}
+                staggerFrames={3}
+                fontSize={isVertical ? 66 : 74}
+                heroWord={bottomLine.split(/\s+/)[0]}
+                accentColor={accentColor}
+              />
             )}
             <div
               style={{
@@ -972,59 +994,92 @@ export const ShortAnimatedGraphicsStage: React.FC<{
       </AbsoluteFill>
     );
   } else {
-    // BEAT 3: Full-Bleed Cinema + Floating Iman Gadzhi 3D Takeaway Card
-    const zPush = interpolate(localFrame, [0, BEAT_LEN], [1.02, 1.09], { extrapolateRight: "clamp" });
+    // BEAT 3: Tilted 3D Ticker Background + Lagged ClipHeroCard + Floating Takeaway
+    const tickerPill = (label: string, idx: number) => (
+      <div
+        key={idx}
+        style={{
+          height: "100%",
+          borderRadius: 16,
+          padding: "20px 24px",
+          background: "linear-gradient(145deg, rgba(22,34,74,0.85), rgba(8,14,32,0.88))",
+          border: "1px solid rgba(148,163,206,0.22)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.14em", color: accentColor }}>
+          {`NOTE 0${(idx % 6) + 1}`}
+        </span>
+        <span style={{ fontFamily: INTER_FONT, fontWeight: 700, fontSize: 24, color: "#E2E8F0" }}>
+          {label}
+        </span>
+      </div>
+    );
+    const noteLabels = [
+      speaker || "PERSPECTIVE",
+      topLine.toUpperCase(),
+      bottomLine.toUpperCase(),
+      "REAL INSIGHT",
+    ];
 
     sceneBody = (
       <AbsoluteFill style={{ backgroundColor: "#040814", opacity: beatFade }}>
-        {videoSrc ? (
-          <OffthreadVideo
-            src={videoSrc}
-            startFrom={safeStart}
-            muted
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              transform: `scale(${zPush.toFixed(4)})`,
-              filter: "contrast(1.06) brightness(0.68) saturate(0.95)",
-            }}
-          />
-        ) : (
-          <ImanStudioBackdrop3D accentColor={accentColor} secondaryColor="#6E6BF5" />
-        )}
+        <Vertical3DTickerWall
+          opacity={0.3}
+          columnWidth={isVertical ? 310 : 380}
+          itemHeight={136}
+          gap={22}
+          columns={[
+            { durationInSeconds: 18, direction: -1, items: noteLabels.map((l, i) => tickerPill(l, i)) },
+            { durationInSeconds: 22, direction: 1, items: [...noteLabels].reverse().map((l, i) => tickerPill(l, i + 2)) },
+            { durationInSeconds: 20, direction: -1, items: noteLabels.map((l, i) => tickerPill(l, i + 4)) },
+          ]}
+        />
 
         <AbsoluteFill
           style={{
-            background: "linear-gradient(180deg, rgba(4,8,20,0.52) 0%, rgba(4,8,20,0.18) 45%, rgba(4,8,20,0.88) 100%)",
-            pointerEvents: "none",
-          }}
-        />
-
-        <div
-          style={{
-            position: "absolute",
-            top: isVertical ? 210 : "50%",
-            left: isVertical ? "50%" : 96,
-            transform: isVertical ? "translateX(-50%)" : "translateY(-50%)",
-            width: isVertical ? "86%" : 620,
-            zIndex: 25,
+            justifyContent: "center",
+            alignItems: "center",
+            padding: isVertical ? "0 64px" : "0 120px",
+            gap: isVertical ? 40 : 62,
+            flexDirection: isVertical ? "column" : "row",
+            zIndex: 24,
           }}
         >
+          <ClipHeroCard
+            videoSrc={videoSrc || undefined}
+            imageSrc={!videoSrc ? portraitSrc || undefined : undefined}
+            startFromFrame={safeStart}
+            width={isVertical ? 820 : 680}
+            height={isVertical ? 540 : 420}
+            caption={speaker || "FEATURED"}
+            accentColor={accentColor}
+            rotateY={isVertical ? -4 : 8}
+            rotateX={3}
+            localFrame={localFrame}
+          />
+
           <ImanGlassCard3D
-            rotateY={isVertical ? -6 : 9}
+            rotateY={isVertical ? -5 : -9}
             rotateX={3}
             translateY={interpolate(beatEnter, [0, 1], [32, 0])}
             padding={isVertical ? "32px 34px" : "34px 42px"}
+            style={{ width: isVertical ? 820 : 560 }}
           >
-            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 26 : 24, color: "#94A3CE", marginBottom: 8 }}>
+            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 26 : 24, color: "#94A3CE", marginBottom: 10 }}>
               Remember This:
             </div>
-            <div style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: isVertical ? 44 : 46, lineHeight: 1.08, letterSpacing: "-0.03em", color: "#FFFFFF", textShadow: "0 0 26px rgba(255,255,255,0.34)" }}>
-              {title}
-            </div>
+            <BlurInKineticText
+              text={title}
+              startFrame={localFrame}
+              staggerFrames={2}
+              fontSize={isVertical ? 44 : 46}
+              accentColor={accentColor}
+            />
           </ImanGlassCard3D>
-        </div>
+        </AbsoluteFill>
 
         <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
       </AbsoluteFill>
@@ -1035,6 +1090,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {sfxAudio}
       {sceneBody}
+      {localFrame < 12 && <FlashCutBloom duration={10} localFrame={localFrame} peakOpacity={0.68} />}
       {topHeader}
     </AbsoluteFill>
   );
