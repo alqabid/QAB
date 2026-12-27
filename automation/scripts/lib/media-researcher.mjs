@@ -431,7 +431,7 @@ export async function searchDailymotionPersonAppearances(query, { limit = 6, max
   const createdAfter = Math.floor(Date.now() / 1000) - Math.max(7, Number(maxDays) || 365) * 86400;
   const dmUrl =
     `https://api.dailymotion.com/videos?search=${encodeURIComponent(cleanQ)}` +
-    `&created_after=${createdAfter}&fields=id,title,duration,owner.screenname,url&limit=${limit}&sort=relevance`;
+    `&languages=en&created_after=${createdAfter}&fields=id,title,language,duration,owner.screenname,url&limit=${limit}&sort=relevance`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
@@ -441,7 +441,9 @@ export async function searchDailymotionPersonAppearances(query, { limit = 6, max
     });
     if (!res.ok) return [];
     const json = await res.json();
-    return Array.isArray(json?.list) ? json.list : [];
+    return Array.isArray(json?.list)
+      ? json.list.filter((v) => !v?.language || /^en/i.test(String(v.language)))
+      : [];
   } catch {
     return [];
   } finally {

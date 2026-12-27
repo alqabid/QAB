@@ -2411,7 +2411,7 @@ export async function fetchBeatMatchedVideoClips({
           try {
             const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(
               q
-            )}&created_after=${createdAfter}&fields=id,title,duration,owner.screenname,url&limit=6&sort=relevance`;
+            )}&languages=en&created_after=${createdAfter}&fields=id,title,language,duration,owner.screenname,url&limit=6&sort=relevance`;
             const dmRes = await fetch(dmUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
             if (!dmRes.ok) continue;
             const dmJson = await dmRes.json();
@@ -2419,6 +2419,7 @@ export async function fetchBeatMatchedVideoClips({
               .filter(
                 (v) =>
                   v?.id &&
+                  (!v.language || /^en/i.test(String(v.language))) &&
                   !usedVideoIds.has(`dm:${v.id}`) &&
                   isModernIncidentTitle(v.title, story.headline, { allowOlderReference }) &&
                   Number(v.duration || 0) >= 12 &&

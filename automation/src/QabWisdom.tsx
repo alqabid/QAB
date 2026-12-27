@@ -221,12 +221,14 @@ const WisdomClipScene: React.FC<{
           mode={editStyle}
           aspect={aspect}
           videoSrc={src}
+          faceImageSrc={seg.faceImageSrc ? resolveAssetUrl(seg.faceImageSrc) : undefined}
+          speakerCutoutSrc={seg.speakerCutoutSrc ? resolveAssetUrl(seg.speakerCutoutSrc) : undefined}
           startFromFrame={startFrom}
           captions={seg.captions || []}
           title={seg.title || "Life Wisdom"}
           speaker={seg.speaker || "Reflection"}
           brandHandle={brandHandle || "@qabid1"}
-          accentColor="#FACC15"
+          accentColor="#FFAA4C"
         />
       </AbsoluteFill>
     );

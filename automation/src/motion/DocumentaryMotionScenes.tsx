@@ -1,22 +1,27 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Easing,
+  Audio,
   Img,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { evolvePath } from "@remotion/paths";
-import { Pie } from "@remotion/shapes";
-import { noise2D } from "@remotion/noise";
 import {
+  ImanStudioBackdrop3D,
+  MagnatesParallaxBackdrop3D,
   ThreeDDataTowersBackdrop,
   ThreeDGlobeBackdrop,
-  ThreeDStudioMonolithBackdrop,
 } from "./ThreeDStage";
+import {
+  FLOW_EASE,
+  FernBlueprintCanvas,
+  ImanGlassCard3D,
+  MixedWeightBloomText,
+  RollingNumberCounter,
+} from "./ShortMotionGraphics";
 import type {
   DocumentaryBeat,
   DocumentaryBeatLayout,
@@ -24,7 +29,7 @@ import type {
   DocumentaryVisualStyle,
 } from "../types";
 
-const INTER_FONT = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+const INTER_FONT = "'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, sans-serif";
 const SERIF_FONT = "'DM Serif Display', Georgia, serif";
 const MONO_FONT = "'JetBrains Mono', monospace";
 
@@ -48,7 +53,7 @@ function resolveAsset(src?: string): string {
 }
 
 /**
- * 1. Real 3D Data Towers + Glowing 3D Spline Tube Scene (Three.js PBR + glassmorphic HUD)
+ * 1. Iman Gadzhi / Apple Keynote 3D Glass Data Towers + Rolling Number Counter (`motion-chart`)
  */
 const MotionChartScene: React.FC<{
   beat: DocumentaryBeat;
@@ -56,37 +61,45 @@ const MotionChartScene: React.FC<{
   beatIndex: number;
 }> = ({ beat, accentColor }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const data: DocumentaryMotionData = beat.motionData || {};
   const points =
     Array.isArray(data.chartPoints) && data.chartPoints.length >= 3
       ? data.chartPoints
       : [
-          { label: "2020", value: 18, display: "18" },
-          { label: "2022", value: 42, display: "42" },
-          { label: "2024", value: 68, display: "68" },
-          { label: "2026", value: 96, display: "96" },
+          { label: "2022", value: 18, display: "$18B" },
+          { label: "2024", value: 46, display: "$46B" },
+          { label: "2025", value: 78, display: "$78B" },
+          { label: "2026", value: 120, display: "$120B" },
         ];
 
-  const titleEnter = spring({ frame, fps, config: { damping: 20, stiffness: 110 } });
+  const enter = interpolate(frame, [0, 26], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
+  const countProg = interpolate(frame, [6, 56], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const highlightStat = beat.statValue || points[points.length - 1]?.display || "";
+  const titleWords = String(beat.onScreenTitle || beat.chapterTitle || "Growth Surge").split(/\s+/);
+  const split = Math.max(1, Math.ceil(titleWords.length / 2));
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#040812", overflow: "hidden" }}>
-      {/* Real PBR-Lit Three.js 3D Skyscraper Data Towers & Glowing Spline Tube */}
-      <ThreeDDataTowersBackdrop points={points} accentColor={accentColor} />
+    <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
+      <ThreeDDataTowersBackdrop points={points} accentColor={accentColor || "#FFAA4C"} />
 
-      {/* Subtle directional vignette for crystal-clear typography */}
+      {/* Subtle top & bottom gradient scrim for razor-sharp typography */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(4,8,18,0.74) 0%, rgba(4,8,18,0.06) 36%, rgba(4,8,18,0.06) 66%, rgba(4,8,18,0.82) 100%)",
+            "linear-gradient(180deg, rgba(4,8,20,0.68) 0%, rgba(4,8,20,0.04) 36%, rgba(4,8,20,0.04) 70%, rgba(4,8,20,0.82) 100%)",
           pointerEvents: "none",
           zIndex: 12,
         }}
       />
 
-      {/* Top Glassmorphic Header & Live Hero Stat */}
+      {/* Top Row: Clean Mixed-Weight Editorial Title + Iman Gadzhi 3D Tilted Glass Rolling Stat Card */}
       <div
         style={{
           position: "absolute",
@@ -94,149 +107,95 @@ const MotionChartScene: React.FC<{
           left: 88,
           right: 88,
           display: "flex",
-          alignItems: "flex-start",
           justifyContent: "space-between",
+          alignItems: "flex-start",
           gap: 36,
-          opacity: titleEnter,
-          transform: `translateY(${interpolate(titleEnter, [0, 1], [16, 0])}px)`,
+          opacity: enter,
           zIndex: 20,
         }}
       >
-        <div
-          style={{
-            padding: "20px 28px",
-            borderRadius: 16,
-            backgroundColor: "rgba(6, 12, 24, 0.52)",
-            backdropFilter: "blur(14px)",
-            border: "1px solid rgba(255,255,255,0.14)",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.45)",
-            maxWidth: 980,
-          }}
-        >
-          <div
-            style={{
-              fontFamily: MONO_FONT,
-              fontWeight: 700,
-              fontSize: 13,
-              letterSpacing: "0.24em",
-              color: accentColor,
-              marginBottom: 8,
-              textTransform: "uppercase",
-            }}
-          >
-            {beat.chapterEra || "3D DATA VIEW"} · {beat.chapterTitle}
-          </div>
+        <div style={{ maxWidth: 920 }}>
           <div
             style={{
               fontFamily: SERIF_FONT,
-              fontSize: 56,
-              lineHeight: 1.04,
-              letterSpacing: "-0.02em",
-              color: "#FFFFFF",
-              textShadow: "0 6px 24px rgba(0,0,0,0.65)",
+              fontStyle: "italic",
+              fontSize: 24,
+              color: "#94A3CE",
+              marginBottom: 8,
             }}
           >
-            {beat.onScreenTitle || beat.chapterTitle}
+            {beat.chapterEra ? `${beat.chapterEra} · ${beat.chapterTitle}` : beat.chapterTitle}
           </div>
+          <MixedWeightBloomText
+            topLine={titleWords.slice(0, split).join(" ")}
+            bottomLine={titleWords.slice(split).join(" ") || titleWords[0]}
+            size={62}
+          />
         </div>
 
         {highlightStat && (
-          <div
-            style={{
-              padding: "20px 30px",
-              borderRadius: 16,
-              backgroundColor: "rgba(6, 12, 24, 0.58)",
-              backdropFilter: "blur(14px)",
-              border: `1px solid ${accentColor}66`,
-              boxShadow: `0 20px 54px rgba(0,0,0,0.5), 0 0 36px ${accentColor}22`,
-              textAlign: "right",
-            }}
+          <ImanGlassCard3D
+            rotateY={-12}
+            rotateX={4}
+            translateY={interpolate(enter, [0, 1], [24, 0])}
+            padding="22px 34px"
+            accentGlow={`${accentColor}38`}
           >
             <div
               style={{
-                fontFamily: INTER_FONT,
-                fontWeight: 900,
-                fontSize: 78,
-                lineHeight: 0.92,
-                letterSpacing: "-0.05em",
-                color: accentColor,
-                textShadow: `0 0 34px ${accentColor}66`,
+                fontFamily: SERIF_FONT,
+                fontStyle: "italic",
+                fontSize: 20,
+                color: "#94A3CE",
+                marginBottom: 4,
               }}
             >
-              {highlightStat}
+              {data.chartUnit || "Peak Figure:"}
             </div>
-            <div
-              style={{
-                marginTop: 8,
-                fontFamily: MONO_FONT,
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                color: "rgba(255,255,255,0.78)",
-                textTransform: "uppercase",
-              }}
-            >
-              {beat.statLabel || data.chartUnit || "KEY METRIC"}
-            </div>
-          </div>
+            <RollingNumberCounter
+              valueText={String(highlightStat)}
+              progress={countProg}
+              fontSize={72}
+              accentColor={accentColor || "#FFAA4C"}
+            />
+          </ImanGlassCard3D>
         )}
       </div>
 
-      {/* Bottom Data Legend Pills */}
+      {/* Bottom minimalist data pills */}
       <div
         style={{
           position: "absolute",
-          bottom: 122,
-          left: 88,
-          right: 88,
+          bottom: 72,
+          left: 0,
+          right: 0,
           display: "flex",
           justifyContent: "center",
-          gap: 18,
+          gap: 16,
           zIndex: 20,
+          opacity: enter,
         }}
       >
-        {points.slice(0, 5).map((pt, i) => {
-          const pop = spring({
-            frame: Math.max(0, frame - (10 + i * 7)),
-            fps,
-            config: { damping: 16, stiffness: 130 },
-          });
-          const isLast = i === points.slice(0, 5).length - 1;
+        {points.slice(0, 6).map((pt, idx) => {
+          const isLast = idx === Math.min(points.length, 6) - 1;
           return (
             <div
-              key={i}
+              key={`${pt.label}-${idx}`}
               style={{
                 padding: "10px 22px",
                 borderRadius: 999,
-                backgroundColor: isLast ? `${accentColor}24` : "rgba(6, 12, 24, 0.62)",
-                backdropFilter: "blur(10px)",
-                border: `1px solid ${isLast ? accentColor : "rgba(255,255,255,0.16)"}`,
+                backgroundColor: isLast ? "rgba(19, 34, 99, 0.72)" : "rgba(6, 12, 28, 0.56)",
+                backdropFilter: "blur(12px)",
+                border: isLast ? `1px solid ${accentColor}99` : "1px solid rgba(148,163,206,0.22)",
                 display: "flex",
-                alignItems: "center",
-                gap: 12,
-                opacity: pop,
-                transform: `translateY(${interpolate(pop, [0, 1], [14, 0])}px)`,
+                alignItems: "baseline",
+                gap: 10,
               }}
             >
-              <span
-                style={{
-                  fontFamily: MONO_FONT,
-                  fontWeight: 700,
-                  fontSize: 13,
-                  letterSpacing: "0.12em",
-                  color: isLast ? accentColor : "rgba(255,255,255,0.68)",
-                }}
-              >
-                {String(pt.label || "").toUpperCase()}
+              <span style={{ fontFamily: MONO_FONT, fontSize: 13, color: "#94A3CE", letterSpacing: "0.1em" }}>
+                {pt.label}
               </span>
-              <span
-                style={{
-                  fontFamily: INTER_FONT,
-                  fontWeight: 800,
-                  fontSize: 20,
-                  color: "#FFFFFF",
-                }}
-              >
+              <span style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: 18, color: "#FFFFFF" }}>
                 {pt.display || pt.value}
               </span>
             </div>
@@ -248,628 +207,599 @@ const MotionChartScene: React.FC<{
 };
 
 /**
- * 2. Real 3D Spinning Holographic Globe + Curved 3D Network Arcs (`motion-map-network`)
- */
-const MotionMapNetworkScene: React.FC<{
-  beat: DocumentaryBeat;
-  accentColor: string;
-}> = ({ beat, accentColor }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const rawNodes = beat.motionData?.mapNodes;
-  const nodes =
-    Array.isArray(rawNodes) && rawNodes.length >= 2
-      ? rawNodes.slice(0, 5)
-      : [
-          { name: "NEW YORK", x: 0, y: 0, active: true },
-          { name: "LONDON", x: 0, y: 0, active: true },
-          { name: "TOKYO", x: 0, y: 0, active: false },
-        ];
-  const enter = spring({ frame, fps, config: { damping: 18, stiffness: 105 } });
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#03060E", overflow: "hidden" }}>
-      {/* Genuine Three.js 3D Holographic Earth with 3D Tubes & Orbiting Telemetry Rings */}
-      <ThreeDGlobeBackdrop accentColor={accentColor} nodeCount={nodes.length} />
-
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(3,6,14,0.86) 0%, rgba(3,6,14,0.34) 44%, rgba(3,6,14,0.02) 78%)",
-          pointerEvents: "none",
-          zIndex: 12,
-        }}
-      />
-
-      {/* Left Floating Glassmorphic Atlas Panel */}
-      <div
-        style={{
-          position: "absolute",
-          left: 88,
-          top: "50%",
-          transform: `translateY(-52%) translateX(${interpolate(enter, [0, 1], [-28, 0])}px)`,
-          opacity: enter,
-          maxWidth: 620,
-          zIndex: 22,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: MONO_FONT,
-            fontWeight: 700,
-            fontSize: 13,
-            letterSpacing: "0.26em",
-            color: accentColor,
-            marginBottom: 12,
-            textTransform: "uppercase",
-          }}
-        >
-          {beat.chapterEra || "GLOBAL NETWORK"} · 3D ATLAS
-        </div>
-        <div
-          style={{
-            fontFamily: SERIF_FONT,
-            fontSize: 64,
-            lineHeight: 1.05,
-            color: "#FFFFFF",
-            marginBottom: 28,
-            textShadow: "0 10px 36px rgba(0,0,0,0.88)",
-          }}
-        >
-          {beat.onScreenTitle || beat.chapterTitle}
-        </div>
-
-        {/* Connected Route Legend Chips */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {nodes.map((node, i) => {
-            const p = spring({
-              frame: Math.max(0, frame - (8 + i * 9)),
-              fps,
-              config: { damping: 16, stiffness: 125 },
-            });
-            return (
-              <div
-                key={i}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 14,
-                  alignSelf: "flex-start",
-                  padding: "10px 20px",
-                  borderRadius: 12,
-                  backgroundColor: "rgba(6, 12, 24, 0.62)",
-                  backdropFilter: "blur(12px)",
-                  border: `1px solid ${i === 0 ? accentColor : "rgba(56,189,248,0.42)"}`,
-                  opacity: p,
-                  transform: `translateX(${interpolate(p, [0, 1], [-18, 0])}px)`,
-                }}
-              >
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    borderRadius: "50%",
-                    backgroundColor: i === 0 ? accentColor : "#38BDF8",
-                    boxShadow: `0 0 12px ${i === 0 ? accentColor : "#38BDF8"}`,
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: MONO_FONT,
-                    fontWeight: 700,
-                    fontSize: 16,
-                    letterSpacing: "0.14em",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  {node.name}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/**
- * 3. Modern 3D Collage Desk over Three.js Glass & Chrome Studio Monolith
+ * 2. MagnatesMedia 4-Layer Volumetric Amber Light-Pillar 3D Parallax (`motion-collage`)
  */
 const MotionCollageScene: React.FC<{
   beat: DocumentaryBeat;
   accentColor: string;
   beatIndex: number;
-}> = ({ beat, accentColor, beatIndex }) => {
+}> = ({ beat }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const photos = (beat.motionData?.collagePhotos || []).filter(Boolean).slice(0, 3);
-  if (photos.length === 0 && beat.bgImageSrc) photos.push(beat.bgImageSrc);
+  const { durationInFrames } = useVideoConfig();
+  const data: DocumentaryMotionData = beat.motionData || {};
+  const photos = (data.collagePhotos || []).filter(Boolean);
+  const heroPhoto = photos[0] || beat.bgImageSrc || "";
+  const secondaryPhoto = photos[1] || "";
 
-  const camX = noise2D(`col3d-x-${beatIndex}`, frame * 0.014, 0.1) * 9;
-  const camY = noise2D(`col3d-y-${beatIndex}`, 0.3, frame * 0.014) * 6;
-  const highlightW = interpolate(frame, [14, 42], [0, 100], {
+  const pushScale = interpolate(frame, [0, Math.max(60, durationInFrames)], [1.0, 1.09], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
   });
-  const placements = [
-    { left: 108, top: 140, rot: -5, w: 500, h: 350 },
-    { left: 685, top: 200, rot: 4, w: 480, h: 330 },
-    { left: 1210, top: 126, rot: -3, w: 520, h: 360 },
-  ];
+  const enter = interpolate(frame, [0, 26], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#05070E", overflow: "hidden" }}>
-      <ThreeDStudioMonolithBackdrop accentColor={accentColor} secondaryColor="#38BDF8" beatIndex={beatIndex} />
+    <AbsoluteFill style={{ backgroundColor: "#081416", overflow: "hidden" }}>
+      <MagnatesParallaxBackdrop3D />
 
-      <AbsoluteFill
-        style={{
-          perspective: 1400,
-          transform: `translate(${camX.toFixed(2)}px, ${camY.toFixed(2)}px)`,
-          zIndex: 20,
-        }}
-      >
-        {photos.map((src, i) => {
-          const p = placements[i % placements.length];
-          const slam = spring({
-            frame: Math.max(0, frame - i * 8),
-            fps,
-            config: { damping: 14, stiffness: 130 },
-          });
-          const sc = interpolate(slam, [0, 1], [1.22, 1]);
-          const rx = interpolate(slam, [0, 1], [20, 3]);
-          const ry = interpolate(slam, [0, 1], [i % 2 === 0 ? -16 : 16, i % 2 === 0 ? 5 : -5]);
-          return (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: p.left,
-                top: p.top,
-                width: p.w,
-                height: p.h,
-                padding: 10,
-                backgroundColor: "rgba(255, 255, 255, 0.92)",
-                borderRadius: 10,
-                boxShadow: `0 38px 90px rgba(0,0,0,0.82), 0 0 28px ${accentColor}22`,
-                opacity: slam,
-                transform: `scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${p.rot}deg)`,
-                zIndex: 20 + i,
-              }}
-            >
-              <Img
-                src={resolveAsset(src)}
-                style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 6 }}
-              />
-            </div>
-          );
-        })}
-
+      {/* Background blurred depth archival layer (layer 2 parallax) */}
+      {secondaryPhoto && (
         <div
           style={{
             position: "absolute",
-            left: 100,
-            bottom: 136,
-            maxWidth: 1340,
-            zIndex: 30,
+            right: -60,
+            top: 80,
+            width: 720,
+            height: 520,
+            opacity: 0.24,
+            filter: "blur(10px) saturate(0.7)",
+            transform: `scale(${(pushScale * 0.96).toFixed(4)}) rotate(2deg)`,
+            zIndex: 8,
+            overflow: "hidden",
+            borderRadius: 12,
+          }}
+        >
+          <Img src={resolveAsset(secondaryPhoto)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+      )}
+
+      {/* Hero foreground archival subject pushed smoothly forward in Z-space (no cheesy white borders) */}
+      {heroPhoto && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            paddingRight: 110,
+            zIndex: 16,
+            transform: `scale(${pushScale.toFixed(4)})`,
           }}
         >
           <div
             style={{
-              fontFamily: MONO_FONT,
-              fontWeight: 700,
-              fontSize: 13,
-              letterSpacing: "0.26em",
-              color: accentColor,
-              marginBottom: 10,
-              textTransform: "uppercase",
+              width: 760,
+              height: 620,
+              borderRadius: 18,
+              overflow: "hidden",
+              boxShadow: "0 48px 110px rgba(0,0,0,0.85), 0 0 80px rgba(255,170,76,0.22)",
+              border: "1px solid rgba(255,216,138,0.34)",
+              position: "relative",
             }}
           >
-            {beat.chapterEra || "ARCHIVE"} · {beat.chapterTitle}
-          </div>
-          <div style={{ position: "relative", display: "inline-block" }}>
-            <div
+            <Img
+              src={resolveAsset(heroPhoto)}
               style={{
-                position: "absolute",
-                left: -8,
-                bottom: 4,
-                height: 24,
-                width: `${highlightW.toFixed(1)}%`,
-                backgroundColor: accentColor,
-                opacity: 0.42,
-                borderRadius: 4,
-                zIndex: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "contrast(1.1) saturate(0.92)",
               }}
             />
-            <span
+            <AbsoluteFill
               style={{
-                position: "relative",
-                fontFamily: SERIF_FONT,
-                fontSize: 64,
-                lineHeight: 1.08,
-                color: "#FFFFFF",
-                textShadow: "0 10px 36px rgba(0,0,0,0.92)",
-                zIndex: 1,
+                background:
+                  "linear-gradient(125deg, rgba(255,170,76,0.16) 0%, rgba(8,20,22,0) 45%, rgba(8,20,22,0.48) 100%)",
+                pointerEvents: "none",
               }}
-            >
-              {beat.onScreenTitle || beat.chapterTitle}
-            </span>
+            />
           </div>
         </div>
-      </AbsoluteFill>
+      )}
+
+      {/* Atmospheric teal-to-transparent left scrim for editorial title */}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(8,20,22,0.92) 0%, rgba(8,20,22,0.68) 42%, rgba(8,20,22,0.1) 100%)",
+          pointerEvents: "none",
+          zIndex: 18,
+        }}
+      />
+
+      {/* Dramatic MagnatesMedia Editorial Title */}
+      <div
+        style={{
+          position: "absolute",
+          left: 96,
+          top: "50%",
+          transform: `translateY(calc(-50% + ${interpolate(enter, [0, 1], [28, 0]).toFixed(1)}px))`,
+          maxWidth: 780,
+          opacity: enter,
+          zIndex: 24,
+        }}
+      >
+        <div
+          style={{
+            display: "inline-block",
+            padding: "6px 14px",
+            borderRadius: 4,
+            backgroundColor: "rgba(255,170,76,0.16)",
+            border: "1px solid rgba(255,216,138,0.48)",
+            fontFamily: MONO_FONT,
+            fontWeight: 700,
+            fontSize: 13,
+            letterSpacing: "0.22em",
+            color: "#FFD88A",
+            textTransform: "uppercase",
+            marginBottom: 18,
+          }}
+        >
+          {beat.chapterEra || "ARCHIVE FILE"}
+        </div>
+        <div
+          style={{
+            fontFamily: SERIF_FONT,
+            fontSize: 76,
+            lineHeight: 1.0,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
+            textShadow: "0 16px 48px rgba(0,0,0,0.85)",
+          }}
+        >
+          {beat.onScreenTitle || beat.chapterTitle}
+        </div>
+        {beat.narration && (
+          <div
+            style={{
+              marginTop: 22,
+              fontFamily: INTER_FONT,
+              fontWeight: 400,
+              fontSize: 22,
+              lineHeight: 1.48,
+              color: "rgba(232,238,240,0.84)",
+              maxWidth: 640,
+            }}
+          >
+            {String(beat.narration).slice(0, 145)}
+            {String(beat.narration).length > 145 ? "..." : ""}
+          </div>
+        )}
+      </div>
     </AbsoluteFill>
   );
 };
 
 /**
- * 4. Glassmorphic 3D Split-Screen Comparison over Three.js Studio Monolith
+ * 3. LEMMiNO / Fern 3D Spinning Geodesic Globe Network (`motion-map-network`)
+ */
+const MotionMapNetworkScene: React.FC<{
+  beat: DocumentaryBeat;
+  accentColor: string;
+  beatIndex: number;
+}> = ({ beat, accentColor }) => {
+  const frame = useCurrentFrame();
+  const data: DocumentaryMotionData = beat.motionData || {};
+  const nodes =
+    Array.isArray(data.mapNodes) && data.mapNodes.length >= 2
+      ? data.mapNodes.slice(0, 5)
+      : [
+          { name: "NEW YORK", x: 510, y: 405, active: true },
+          { name: "LONDON", x: 905, y: 325, active: false },
+          { name: "TOKYO", x: 1555, y: 420, active: false },
+        ];
+  const enter = interpolate(frame, [0, 26], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
+      <ThreeDGlobeBackdrop accentColor={accentColor || "#FFAA4C"} nodeCount={nodes.length} />
+
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(4,8,20,0.82) 0%, rgba(4,8,20,0.22) 48%, rgba(4,8,20,0.06) 100%)",
+          pointerEvents: "none",
+          zIndex: 12,
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 88,
+          top: "50%",
+          transform: `translateY(calc(-50% + ${interpolate(enter, [0, 1], [22, 0]).toFixed(1)}px))`,
+          maxWidth: 620,
+          opacity: enter,
+          zIndex: 22,
+        }}
+      >
+        {beat.chapterEra && (
+          <div
+            style={{
+              display: "inline-block",
+              padding: "4px 12px",
+              backgroundColor: "rgba(255,255,255,0.92)",
+              color: "#090D16",
+              fontFamily: MONO_FONT,
+              fontWeight: 800,
+              fontSize: 13,
+              letterSpacing: "0.18em",
+              marginBottom: 18,
+            }}
+          >
+            {beat.chapterEra}
+          </div>
+        )}
+        <div
+          style={{
+            fontFamily: SERIF_FONT,
+            fontSize: 64,
+            lineHeight: 1.02,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
+            marginBottom: 24,
+            textShadow: "0 12px 36px rgba(0,0,0,0.8)",
+          }}
+        >
+          {beat.onScreenTitle || beat.chapterTitle}
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {nodes.map((node, i) => (
+            <div
+              key={`${node.name}-${i}`}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                padding: "10px 18px",
+                width: "fit-content",
+                borderRadius: 10,
+                backgroundColor: "rgba(6, 12, 28, 0.58)",
+                backdropFilter: "blur(12px)",
+                border: i === 0 ? `1px solid ${accentColor}88` : "1px solid rgba(148,163,206,0.2)",
+              }}
+            >
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  backgroundColor: i === 0 ? accentColor : "#38BDF8",
+                  boxShadow: `0 0 12px ${i === 0 ? accentColor : "#38BDF8"}`,
+                }}
+              />
+              <span style={{ fontFamily: MONO_FONT, fontWeight: 700, fontSize: 14, letterSpacing: "0.16em", color: "#FFFFFF" }}>
+                {node.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * 4. Fern Architectural Off-White Drafting Blueprint Comparison (`motion-split-compare`)
+ * Crisp warm paper canvas, 1px hairline jet-black callout frames, top label tabs,
+ * animated hand-drawn diagonal strikethrough -> clean swap arrow -> new figure!
  */
 const MotionSplitCompareScene: React.FC<{
   beat: DocumentaryBeat;
   accentColor: string;
   beatIndex: number;
-}> = ({ beat, accentColor, beatIndex }) => {
+}> = ({ beat }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const left = beat.motionData?.compareLeft || { label: "BEFORE", value: "24%", percent: 0.24 };
-  const right = beat.motionData?.compareRight || { label: "AFTER", value: "76%", percent: 0.76 };
-  const enterL = spring({ frame, fps, config: { damping: 18, stiffness: 110 } });
-  const enterR = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 18, stiffness: 110 } });
+  const data: DocumentaryMotionData = beat.motionData || {};
+  const left = data.compareLeft || { label: "BEFORE", value: "28%", percent: 0.28 };
+  const right = data.compareRight || { label: "AFTER", value: "72%", percent: 0.72 };
+
+  const enter = interpolate(frame, [0, 22], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
+  const strikeProg = interpolate(frame, [18, 48], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
+  const strikePath = "M 10 92 L 290 12";
+  const evolvedStrike = evolvePath(strikeProg, strikePath);
+  const heroPhoto = beat.bgImageSrc || "";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#05070E", overflow: "hidden" }}>
-      <ThreeDStudioMonolithBackdrop accentColor={accentColor} secondaryColor="#818CF8" beatIndex={beatIndex} />
-
+    <FernBlueprintCanvas isVertical={false}>
+      {/* Top drafting header */}
       <div
         style={{
           position: "absolute",
-          top: 66,
-          left: 0,
-          right: 0,
-          textAlign: "center",
-          fontFamily: MONO_FONT,
-          fontWeight: 700,
-          fontSize: 15,
-          letterSpacing: "0.28em",
-          color: "rgba(255,255,255,0.78)",
-          textTransform: "uppercase",
-          zIndex: 28,
+          top: 84,
+          left: 112,
+          right: 112,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          borderBottom: "1px solid rgba(17,17,17,0.18)",
+          paddingBottom: 22,
+          opacity: enter,
         }}
       >
-        {beat.onScreenTitle || beat.chapterTitle}
+        <div>
+          <div style={{ fontFamily: MONO_FONT, fontWeight: 700, fontSize: 13, letterSpacing: "0.24em", color: "#575A54", marginBottom: 8 }}>
+            {beat.chapterEra || "COMPARISON BLUEPRINT"} · {beat.chapterTitle.toUpperCase()}
+          </div>
+          <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: 56, letterSpacing: "-0.04em", color: "#111111", lineHeight: 1 }}>
+            {beat.onScreenTitle || beat.chapterTitle}
+          </div>
+        </div>
+        <div style={{ fontFamily: MONO_FONT, fontSize: 13, color: "#686B65", letterSpacing: "0.14em" }}>
+          FIG. 02
+        </div>
       </div>
 
-      <AbsoluteFill style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 68, padding: "80px 120px 130px", zIndex: 24 }}>
-        {[
-          { item: left, enter: enterL, color: "#38BDF8", tilt: 5 },
-          { item: right, enter: enterR, color: accentColor, tilt: -5 },
-        ].map(({ item, enter, color, tilt }, idx) => (
-          <div
-            key={idx}
-            style={{
-              flex: 1,
-              maxWidth: 620,
-              padding: "46px 40px",
-              borderRadius: 24,
-              backgroundColor: "rgba(8, 13, 25, 0.62)",
-              backdropFilter: "blur(18px)",
-              border: `1.5px solid ${idx === 1 ? accentColor + "88" : "rgba(255,255,255,0.16)"}`,
-              boxShadow: "0 30px 76px rgba(0,0,0,0.62)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              opacity: enter,
-              transform: `perspective(1200px) rotateY(${tilt}deg) translateY(${interpolate(enter, [0, 1], [34, 0])}px)`,
-            }}
-          >
-            <div style={{ position: "relative", width: 250, height: 250, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Pie radius={120} progress={1} fill="rgba(255,255,255,0.08)" />
-              <div style={{ position: "absolute" }}>
-                <Pie radius={120} progress={Math.max(0.05, Math.min(1, item.percent * enter))} fill={color} />
-              </div>
-              <div
-                style={{
-                  position: "absolute",
-                  width: 176,
-                  height: 176,
-                  borderRadius: "50%",
-                  backgroundColor: "#080D19",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: INTER_FONT,
-                  fontWeight: 900,
-                  fontSize: item.value.length > 5 ? 38 : 52,
-                  color,
-                }}
-              >
-                {item.value}
-              </div>
-            </div>
+      {/* Center Fern drafting comparison frames */}
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 54,
+          flexDirection: "row",
+          paddingTop: 90,
+          opacity: enter,
+        }}
+      >
+        {/* Optional physical archival photo cutout framed like Fern's iPhone battery */}
+        {heroPhoto && (
+          <div style={{ position: "relative", paddingTop: 22 }}>
             <div
               style={{
-                marginTop: 28,
-                fontFamily: INTER_FONT,
-                fontWeight: 800,
-                fontSize: 32,
-                letterSpacing: "-0.02em",
-                color: "#FFFFFF",
+                position: "absolute",
+                top: 0,
+                left: "50%",
+                transform: "translateX(-50%)",
+                padding: "5px 16px",
+                border: "1.5px solid #111111",
+                backgroundColor: "#EAEBE8",
+                fontFamily: MONO_FONT,
+                fontWeight: 700,
+                fontSize: 13,
+                letterSpacing: "0.16em",
+                color: "#111111",
               }}
             >
-              {item.label}
+              REFERENCE
+            </div>
+            <div style={{ border: "1.5px solid #111111", padding: 14, backgroundColor: "rgba(255,255,255,0.5)", boxShadow: "0 24px 48px rgba(0,0,0,0.16)" }}>
+              <Img src={resolveAsset(heroPhoto)} style={{ width: 280, height: 340, objectFit: "cover" }} />
             </div>
           </div>
-        ))}
+        )}
+
+        {/* Old figure with animated hand-drawn strikethrough */}
+        <div style={{ position: "relative", paddingTop: 24 }}>
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: "50%",
+              transform: "translateX(-50%)",
+              padding: "5px 18px",
+              border: "1.5px solid #111111",
+              backgroundColor: "#EAEBE8",
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: 14,
+              letterSpacing: "0.18em",
+              color: "#111111",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {left.label}
+          </div>
+          <div style={{ border: "1.5px solid #111111", padding: "54px 66px", backgroundColor: "rgba(255,255,255,0.4)", position: "relative" }}>
+            <div style={{ fontFamily: INTER_FONT, fontWeight: 700, fontSize: 112, letterSpacing: "-0.05em", color: "#555852", lineHeight: 1 }}>
+              {left.value}
+            </div>
+            <svg width="300" height="104" viewBox="0 0 300 104" style={{ position: "absolute", inset: "50% auto auto 50%", transform: "translate(-50%, -50%)", pointerEvents: "none" }}>
+              <path
+                d={strikePath}
+                stroke="#111111"
+                strokeWidth={7}
+                fill="none"
+                strokeLinecap="round"
+                strokeDasharray={evolvedStrike.strokeDasharray}
+                strokeDashoffset={evolvedStrike.strokeDashoffset}
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Crisp Swap Arrow */}
+        <div style={{ fontFamily: INTER_FONT, fontWeight: 300, fontSize: 72, color: "#111111" }}>→</div>
+
+        {/* New Figure in bold solid ink */}
+        <div style={{ position: "relative", paddingTop: 24 }}>
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: "50%",
+              transform: "translateX(-50%)",
+              padding: "5px 18px",
+              border: "1.5px solid #111111",
+              backgroundColor: "#111111",
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: 14,
+              letterSpacing: "0.18em",
+              color: "#FFFFFF",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {right.label}
+          </div>
+          <div style={{ border: "2px solid #111111", padding: "54px 66px", backgroundColor: "#FFFFFF", boxShadow: "0 24px 48px rgba(0,0,0,0.14)" }}>
+            <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: 112, letterSpacing: "-0.05em", color: "#111111", lineHeight: 1 }}>
+              {right.value}
+            </div>
+          </div>
+        </div>
       </AbsoluteFill>
-    </AbsoluteFill>
+    </FernBlueprintCanvas>
   );
 };
 
 /**
- * 5. Floating Glassmorphic 3D Editorial Headline Card over Three.js Studio Monolith
+ * 5. Iman Gadzhi 3D Perspective-Tilted Press & Quote Stage (`motion-kinetic-headlines`)
  */
 const MotionKineticHeadlinesScene: React.FC<{
   beat: DocumentaryBeat;
   accentColor: string;
   beatIndex: number;
-}> = ({ beat, accentColor, beatIndex }) => {
+}> = ({ beat, accentColor }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const cardEnter = spring({ frame, fps, config: { damping: 16, stiffness: 110 } });
-  const highlightPct = interpolate(frame, [16, 48], [0, 100], {
+  const { durationInFrames } = useVideoConfig();
+  const data: DocumentaryMotionData = beat.motionData || {};
+  const headline = String(data.highlightPhrase || beat.onScreenTitle || beat.chapterTitle || "");
+  const source = String(data.pressSource || beat.citationLabel || "Verified Record");
+
+  const enter = interpolate(frame, [0, 26], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.bezier(0.22, 1, 0.36, 1),
+    easing: FLOW_EASE,
   });
-  const underlinePath = "M 0 18 Q 340 4 720 16";
-  const evolvedLine = evolvePath(
-    interpolate(frame, [20, 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    underlinePath
-  );
-  const headline =
-    beat.motionData?.highlightPhrase || beat.highlightText || beat.onScreenTitle || beat.chapterTitle;
-  const pressSource = beat.motionData?.pressSource || beat.citationLabel || "ARCHIVE REPORT";
+  const tiltY = interpolate(frame, [0, Math.max(60, durationInFrames)], [-11, -4], {
+    extrapolateRight: "clamp",
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#05070E", overflow: "hidden" }}>
-      <ThreeDStudioMonolithBackdrop accentColor={accentColor} secondaryColor="#FACC15" beatIndex={beatIndex} />
+    <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
+      <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={accentColor || "#38BDF8"} />
 
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: "60px 140px 130px", zIndex: 25 }}>
-        <div
-          style={{
-            width: "100%",
-            maxWidth: 1300,
-            padding: "56px 72px",
-            borderRadius: 22,
-            backgroundColor: "rgba(9, 13, 24, 0.68)",
-            backdropFilter: "blur(20px)",
-            border: "1.5px solid rgba(255,255,255,0.18)",
-            boxShadow: `0 40px 100px rgba(0,0,0,0.78), 0 0 48px ${accentColor}1E`,
-            opacity: cardEnter,
-            transform: `perspective(1200px) rotateX(${interpolate(cardEnter, [0, 1], [14, 1.5])}deg) rotateY(${beatIndex % 2 === 0 ? -3 : 3}deg) scale(${interpolate(cardEnter, [0, 1], [0.92, 1])})`,
-          }}
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 160px", zIndex: 20, opacity: enter }}>
+        <ImanGlassCard3D
+          rotateY={tiltY}
+          rotateX={4}
+          translateY={interpolate(enter, [0, 1], [40, 0])}
+          scale={interpolate(enter, [0, 1], [0.94, 1])}
+          padding="58px 72px"
+          style={{ maxWidth: 1320, width: "100%" }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              borderBottom: `1px solid ${accentColor}66`,
-              paddingBottom: 14,
-              marginBottom: 28,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: MONO_FONT,
-                fontWeight: 800,
-                fontSize: 15,
-                letterSpacing: "0.22em",
-                color: accentColor,
-                textTransform: "uppercase",
-              }}
-            >
-              {pressSource}
-            </span>
-            <span
-              style={{
-                fontFamily: MONO_FONT,
-                fontWeight: 700,
-                fontSize: 14,
-                letterSpacing: "0.14em",
-                color: "rgba(255,255,255,0.62)",
-              }}
-            >
-              {beat.chapterEra || "KEY RECORD"}
-            </span>
+          <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: 30, color: "#94A3CE", marginBottom: 18 }}>
+            {source}
           </div>
-
           <div
             style={{
-              fontFamily: SERIF_FONT,
-              fontSize: headline.length > 72 ? 50 : 64,
-              lineHeight: 1.15,
+              fontFamily: INTER_FONT,
+              fontWeight: 800,
+              fontSize: 64,
+              lineHeight: 1.08,
+              letterSpacing: "-0.035em",
               color: "#FFFFFF",
+              textShadow: "0 0 32px rgba(255,255,255,0.28)",
             }}
           >
-            <span
-              style={{
-                backgroundImage: `linear-gradient(120deg, ${accentColor}44 0%, ${accentColor}66 100%)`,
-                backgroundRepeat: "no-repeat",
-                backgroundSize: `${highlightPct.toFixed(1)}% 78%`,
-                backgroundPosition: "0 86%",
-                padding: "2px 8px",
-                borderRadius: 6,
-              }}
-            >
-              {headline}
+            {headline}
+          </div>
+          <div style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid rgba(148,163,206,0.18)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.2em", color: "#94A3CE", textTransform: "uppercase" }}>
+              {beat.chapterTitle}
+            </span>
+            <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.18em", color: "#6E6BF5", textTransform: "uppercase" }}>
+              {beat.chapterEra || "KEY FINDING"}
             </span>
           </div>
-
-          <svg width="720" height="28" viewBox="0 0 720 28" style={{ marginTop: 22 }}>
-            <path
-              d={underlinePath}
-              fill="none"
-              stroke={accentColor}
-              strokeWidth={5}
-              strokeLinecap="round"
-              strokeDasharray={evolvedLine.strokeDasharray}
-              strokeDashoffset={evolvedLine.strokeDashoffset}
-            />
-          </svg>
-        </div>
+        </ImanGlassCard3D>
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 /**
- * 6. Floating 3D Glassmorphic Process Flow over Three.js Studio Monolith
+ * 6. Iman Gadzhi 3D Z-Staggered Timeline Fly-Through (`motion-process-flow`)
  */
 const MotionProcessFlowScene: React.FC<{
   beat: DocumentaryBeat;
   accentColor: string;
   beatIndex: number;
-}> = ({ beat, accentColor, beatIndex }) => {
+}> = ({ beat, accentColor }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const rawSteps = beat.motionData?.flowSteps;
+  const data: DocumentaryMotionData = beat.motionData || {};
   const steps =
-    Array.isArray(rawSteps) && rawSteps.length >= 2
-      ? rawSteps.slice(0, 4)
+    Array.isArray(data.flowSteps) && data.flowSteps.length >= 2
+      ? data.flowSteps.slice(0, 3)
       : [
-          { step: "01", title: "The Trigger", detail: "Initial turning point." },
-          { step: "02", title: "The Escalation", detail: "Momentum builds rapidly." },
-          { step: "03", title: "The Impact", detail: "Reshapes the outcome." },
+          { step: "01", title: "Origin", detail: "The catalyst that shifted the industry." },
+          { step: "02", title: "Momentum", detail: "Scale accelerated beyond expectations." },
+          { step: "03", title: "Outcome", detail: "A permanent shift in how power operates." },
         ];
 
+  const enter = interpolate(frame, [0, 26], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: FLOW_EASE,
+  });
+
   return (
-    <AbsoluteFill style={{ backgroundColor: "#05070E", overflow: "hidden" }}>
-      <ThreeDStudioMonolithBackdrop accentColor={accentColor} secondaryColor="#38BDF8" beatIndex={beatIndex} />
+    <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
+      <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
 
-      <AbsoluteFill style={{ padding: "88px 110px 140px", justifyContent: "center", gap: 56, zIndex: 24 }}>
-        <div>
-          <div
-            style={{
-              fontFamily: MONO_FONT,
-              fontWeight: 700,
-              fontSize: 14,
-              letterSpacing: "0.26em",
-              color: accentColor,
-              marginBottom: 10,
-              textTransform: "uppercase",
-            }}
-          >
-            HOW IT WORKED · {beat.chapterTitle}
-          </div>
-          <div
-            style={{
-              fontFamily: SERIF_FONT,
-              fontSize: 60,
-              lineHeight: 1.06,
-              color: "#FFFFFF",
-              textShadow: "0 6px 26px rgba(0,0,0,0.7)",
-            }}
-          >
-            {beat.onScreenTitle || beat.chapterTitle}
-          </div>
+      <div style={{ position: "absolute", top: 76, left: 96, right: 96, zIndex: 20, opacity: enter }}>
+        <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: 26, color: "#94A3CE", marginBottom: 6 }}>
+          How It Unfolded
         </div>
+        <MixedWeightBloomText topLine="" bottomLine={beat.onScreenTitle || beat.chapterTitle} size={58} />
+      </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 22 }}>
-          {steps.map((s, idx) => {
-            const cardPop = spring({
-              frame: Math.max(0, frame - idx * 14),
-              fps,
-              config: { damping: 16, stiffness: 130 },
-            });
-            const arrowProg = interpolate(frame, [idx * 14 + 8, idx * 14 + 28], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: Easing.out(Easing.cubic),
-            });
-            const arrowPath = "M 0 24 C 24 8, 48 40, 76 24";
-            const evolvedArrow = evolvePath(arrowProg, arrowPath);
-
-            return (
-              <React.Fragment key={idx}>
-                <div
-                  style={{
-                    flex: 1,
-                    minHeight: 280,
-                    padding: "32px 28px",
-                    borderRadius: 20,
-                    backgroundColor: "rgba(8, 13, 25, 0.62)",
-                    backdropFilter: "blur(16px)",
-                    border: `1.5px solid ${idx === steps.length - 1 ? accentColor : "rgba(255,255,255,0.16)"}`,
-                    boxShadow: "0 28px 70px rgba(0,0,0,0.62)",
-                    opacity: cardPop,
-                    transform: `perspective(1000px) translateY(${interpolate(cardPop, [0, 1], [36, 0])}px) rotateX(${interpolate(cardPop, [0, 1], [12, 0])}deg)`,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: MONO_FONT,
-                      fontWeight: 800,
-                      fontSize: 42,
-                      color: accentColor,
-                      lineHeight: 1,
-                    }}
-                  >
-                    {s.step || String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: INTER_FONT,
-                        fontWeight: 800,
-                        fontSize: 28,
-                        lineHeight: 1.18,
-                        color: "#FFFFFF",
-                        marginBottom: 10,
-                      }}
-                    >
-                      {s.title}
-                    </div>
-                    {s.detail && (
-                      <div
-                        style={{
-                          fontFamily: INTER_FONT,
-                          fontWeight: 500,
-                          fontSize: 19,
-                          lineHeight: 1.38,
-                          color: "rgba(255,255,255,0.78)",
-                        }}
-                      >
-                        {s.detail}
-                      </div>
-                    )}
-                  </div>
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          flexDirection: "row",
+          gap: 38,
+          padding: "110px 92px 0",
+          zIndex: 22,
+        }}
+      >
+        {steps.map((s, idx) => {
+          const cardT = interpolate(frame - idx * 8, [0, 24], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: FLOW_EASE,
+          });
+          return (
+            <div key={`${s.step}-${idx}`} style={{ flex: 1, opacity: cardT }}>
+              <ImanGlassCard3D
+                rotateY={idx === 0 ? 10 : idx === 2 ? -10 : 0}
+                rotateX={4}
+                translateY={interpolate(cardT, [0, 1], [38, idx === 1 ? -18 : 6])}
+                padding="38px 34px"
+                accentGlow={idx === 1 ? `${accentColor}44` : "rgba(110,107,245,0.24)"}
+              >
+                <div style={{ fontFamily: MONO_FONT, fontWeight: 700, fontSize: 15, letterSpacing: "0.24em", color: idx === 1 ? (accentColor || "#FFAA4C") : "#6E6BF5", marginBottom: 14 }}>
+                  STEP {s.step}
                 </div>
-
-                {idx < steps.length - 1 && (
-                  <svg width="78" height="48" viewBox="0 0 78 48" style={{ flexShrink: 0 }}>
-                    <path
-                      d={arrowPath}
-                      fill="none"
-                      stroke={accentColor}
-                      strokeWidth={4}
-                      strokeLinecap="round"
-                      strokeDasharray={evolvedArrow.strokeDasharray}
-                      strokeDashoffset={evolvedArrow.strokeDashoffset}
-                    />
-                    {arrowProg > 0.8 && (
-                      <polygon points="66,14 78,24 66,34" fill={accentColor} />
-                    )}
-                  </svg>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
+                <div style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1.1, letterSpacing: "-0.03em", color: "#FFFFFF", marginBottom: 14 }}>
+                  {s.title}
+                </div>
+                <div style={{ fontFamily: INTER_FONT, fontWeight: 400, fontSize: 20, lineHeight: 1.48, color: "rgba(218,226,245,0.82)" }}>
+                  {s.detail}
+                </div>
+              </ImanGlassCard3D>
+            </div>
+          );
+        })}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -877,24 +807,45 @@ const MotionProcessFlowScene: React.FC<{
 
 export const MotionGraphicsBeatView: React.FC<{
   beat: DocumentaryBeat;
-  beatIndex: number;
   accentColor: string;
+  beatIndex: number;
   visualStyle?: DocumentaryVisualStyle;
-}> = ({ beat, beatIndex, accentColor }) => {
-  const safeAccent = accentColor || "#FACC15";
-  switch (beat.layout) {
+}> = ({ beat, accentColor, beatIndex }) => {
+  const layout = String(beat.layout || "motion-chart");
+  const sfxSrc =
+    layout === "motion-split-compare"
+      ? "audio/paper-flip.mp3"
+      : layout === "motion-collage"
+        ? "audio/camera-shutter.mp3"
+        : "audio/whoosh.mp3";
+
+  let scene: React.ReactNode;
+  switch (layout) {
     case "motion-chart":
-      return <MotionChartScene beat={beat} accentColor={safeAccent} beatIndex={beatIndex} />;
+      scene = <MotionChartScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
     case "motion-collage":
-      return <MotionCollageScene beat={beat} accentColor={safeAccent} beatIndex={beatIndex} />;
+      scene = <MotionCollageScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
     case "motion-map-network":
-      return <MotionMapNetworkScene beat={beat} accentColor={safeAccent} />;
+      scene = <MotionMapNetworkScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
     case "motion-split-compare":
-      return <MotionSplitCompareScene beat={beat} accentColor={safeAccent} beatIndex={beatIndex} />;
+      scene = <MotionSplitCompareScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
     case "motion-kinetic-headlines":
-      return <MotionKineticHeadlinesScene beat={beat} accentColor={safeAccent} beatIndex={beatIndex} />;
+      scene = <MotionKineticHeadlinesScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
     case "motion-process-flow":
     default:
-      return <MotionProcessFlowScene beat={beat} accentColor={safeAccent} beatIndex={beatIndex} />;
+      scene = <MotionProcessFlowScene beat={beat} accentColor={accentColor} beatIndex={beatIndex} />;
+      break;
   }
+
+  return (
+    <AbsoluteFill>
+      <Audio src={staticFile(sfxSrc)} volume={0.14} />
+      {scene}
+    </AbsoluteFill>
+  );
 };

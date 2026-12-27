@@ -213,12 +213,14 @@ export async function transcribeWithGroqWhisper(wavPath) {
       console.warn("[TRANSCRIBE] Groq Whisper returned 0 word timestamps.");
       return null;
     }
+    const detectedLanguage = String(data?.language || "").trim().toLowerCase();
     return {
       words,
       fullTranscript: words.map((w) => w.text).join(" "),
       rawCaptionCount: words.length,
       musicTagCount: 0,
       engine: "groq:whisper-large-v3-turbo",
+      detectedLanguage,
     };
   } catch (err) {
     console.warn(`[TRANSCRIBE] Groq Whisper fallback triggered (${err?.message || "error"}).`);
@@ -255,11 +257,38 @@ export async function transcribeWithFasterWhisper(
       rawCaptionCount: parsed.words.length,
       musicTagCount: 0,
       engine: "faster-whisper",
+      detectedLanguage: String(parsed.language || "").trim().toLowerCase(),
     };
   } catch (err) {
     console.warn(`[TRANSCRIBE] Faster-Whisper skipped (${String(err?.message || err).slice(0, 120)}).`);
     return null;
   }
+}
+
+const TR_NON_LATIN_RE = /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+const TR_FOREIGN_STOP_RE =
+  /\b(avec|dans|pour|sont|mais|cette|chez|nous|vous|tr[eè]s|[eê]tre|pas|les|des|une|sur|aux|qui|est|c['’]est|tout|plus|aussi|comme|faire|dire|parce|pourquoi|comment|nicht|oder|durch|eine|ein|und|mit|für|sobre|entre|cuando|porque|pero|para|como|estas|esta|todo)\b/gi;
+const TR_EN_STOP_RE =
+  /\b(the|and|you|your|that|with|this|for|from|have|will|are|not|but|what|when|who|how|about|into|they|them|their|just|life|time|people|never|always|make|know|think|because|through|every|should|would|could)\b/gi;
+
+/**
+ * Verifies a Whisper transcript is English (by reported language tag + lexical ratio).
+ */
+export function isEnglishTranscript({ transcript = "", detectedLanguage = "" } = {}) {
+  const lang = String(detectedLanguage || "").trim().toLowerCase();
+  if (lang && lang !== "en" && lang !== "english" && !lang.startsWith("en-")) {
+    return false;
+  }
+  const clean = String(transcript || "").replace(/\[[^\]]*\]/g, " ").trim();
+  if (!clean) return true;
+  if (TR_NON_LATIN_RE.test(clean)) return false;
+  const wordCount = clean.split(/\s+/).filter(Boolean).length;
+  if (wordCount >= 6) {
+    const foreignHits = (clean.match(TR_FOREIGN_STOP_RE) || []).length;
+    const enHits = (clean.match(TR_EN_STOP_RE) || []).length;
+    if (foreignHits >= 3 && foreignHits >= enHits) return false;
+  }
+  return true;
 }
 
 export async function transcribeClip(videoPath, workDir) {

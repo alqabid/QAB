@@ -669,6 +669,8 @@ export type WisdomSegment = {
   speaker: string;
   sourceCredit?: string;
   videoSrc: string;
+  faceImageSrc?: string;
+  speakerCutoutSrc?: string;
   videoDurationFrames: number;
   startFromFrame?: number;
   durationInFrames: number;

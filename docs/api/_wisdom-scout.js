@@ -59,6 +59,28 @@ const SHALLOW_TERM_RE =
   /\b(funny|memes?|pranks?|skit|comedy|dance|wallpaper|aesthetic\s+loop|reaction|lyrics|official\s+music\s+video|remix|trailer|pictures?|pics)\b/i;
 const DEEP_WISDOM_RE =
   /\b(speech|lessons?|advice|story|stories|graduation|interview|mindset|discipline|failure|fail|purpose|truth|wisdom|regret|perspective|overcom(?:e|ing)|patience|respect|struggle|inspire|inspirational|life|meaning|change)\b/gi;
+const NON_LATIN_RE = /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+const NON_ENGLISH_PHRASE_RE =
+  /\b(lebensberatung|pourquoi|comment|dans\s+la|les\s+secrets|c['’]est|aujourd['’]hui|avec\s+des|tout\s+le|allo\s+trends|conseils|motivation\s+fr|vid[eé]o\s+de|como\s+hacer|para\s+tu\s+vida|porque\s+no|das\s+leben|wie\s+man|d[eé]veloppement\s+personnel|succ[eè]s|bonheur|citation\s+du|la\s+vie\s+est|apprendre|parler|ecouter|[eé]couter)\b/i;
+const NON_ENGLISH_FUNC_RE =
+  /\b(avec|dans|pour|sont|mais|cette|chez|nous|vous|tr[eè]s|[eê]tre|nicht|oder|durch|sobre|entre|cuando|una|del|las|los|les|des|une|que|est|sur|aux|qui|ein|eine|der|die|das|und|mit|für|ist|von|nicht|el\s+exito|la\s+vida)\b/gi;
+const ENGLISH_FUNC_RE =
+  /\b(the|and|you|your|that|with|this|for|from|have|will|are|not|but|what|when|who|how|about|into|they|them|their|just|life|time|people|never|always|make|know|think|because|through|every|should|would|could)\b/gi;
+
+/**
+ * Rejects non-Latin, French, German, Spanish, or Portuguese titles/transcripts
+ * so English channels never silently ingest foreign-language clips.
+ */
+export function isLikelyEnglishText(text = "") {
+  const clean = String(text || "").trim();
+  if (!clean) return true;
+  if (NON_LATIN_RE.test(clean)) return false;
+  if (NON_ENGLISH_PHRASE_RE.test(clean)) return false;
+  const nonEnMatches = clean.match(NON_ENGLISH_FUNC_RE) || [];
+  const enMatches = clean.match(ENGLISH_FUNC_RE) || [];
+  if (nonEnMatches.length >= 2 && nonEnMatches.length >= enMatches.length) return false;
+  return true;
+}
 
 /**
  * Canonical URL key for permanent posted-video deduplication across Wisdom Studio & CI.
@@ -390,7 +412,6 @@ export async function inspectWisdomUrl(rawUrl = "", vibeHint = "all") {
 
 const PINTEREST_WISDOM_SEEDS = [
   "https://www.pinterest.com/pin/1142084786799251085/",
-  "https://www.pinterest.com/pin/867435578262049734/",
   "https://www.pinterest.com/pin/485403666110786504/",
   "https://www.pinterest.com/pin/753438212697804310/",
 ];
@@ -459,7 +480,7 @@ async function searchPinterestWisdomPins(query, limit = 4) {
     urls.slice(0, Math.min(10, limit * 2 + 2)).map((u) => resolvePinterestPinVideo(u, { timeoutMs: 8000 }))
   );
   for (const pin of checks) {
-    if (pin && pin.hasVideo) {
+    if (pin && pin.hasVideo && isLikelyEnglishText(pin.title)) {
       out.push({
         id: buildWisdomId("wis_pin", pin.pinId || pin.title),
         platform: "pinterest",
@@ -482,7 +503,7 @@ async function searchPinterestWisdomPins(query, limit = 4) {
 
 async function searchDailymotionWisdom(query, limit = 4) {
   const res = await fetchTextSafe(
-    `https://api.dailymotion.com/videos?search=${encodeURIComponent(query)}&limit=${Math.max(4, limit * 2)}&sort=relevance&fields=id,title,duration,thumbnail_480_url,url,owner.screenname`,
+    `https://api.dailymotion.com/videos?search=${encodeURIComponent(query)}&languages=en&limit=${Math.max(4, limit * 2)}&sort=relevance&fields=id,title,language,duration,thumbnail_480_url,url,owner.screenname`,
     { timeoutMs: 7500 }
   );
   try {
@@ -491,8 +512,10 @@ async function searchDailymotionWisdom(query, limit = 4) {
     for (const row of data?.list || []) {
       const dur = Number(row?.duration || 0);
       if (dur < 22 || dur > 600) continue;
+      if (row?.language && !/^en/i.test(String(row.language))) continue;
       const title = cleanWisdomTitle(row?.title || "");
-      if (SHALLOW_TERM_RE.test(title)) continue;
+      if (SHALLOW_TERM_RE.test(title) || !isLikelyEnglishText(title)) continue;
+      if (!isLikelyEnglishText(row?.["owner.screenname"] || "")) continue;
       out.push({
         id: buildWisdomId("wis_dm", row.id || title),
         platform: "dailymotion",
@@ -529,7 +552,7 @@ async function searchYouTubeWisdom(query, limit = 4) {
     if (seen.has(id)) continue;
     seen.add(id);
     const title = cleanWisdomTitle(m[2]);
-    if (/reaction|full movie|official music video|lyrics|remix|vlog/i.test(title)) continue;
+    if (/reaction|full movie|official music video|lyrics|remix|vlog/i.test(title) || !isLikelyEnglishText(title)) continue;
     const chunk = res.text.slice(m.index, Math.min(res.text.length, m.index + 1400));
     const lenM = chunk.match(/"lengthText":\{[^}]*"simpleText":"(\d+):(\d+)"/);
     const durationSec = lenM ? Number(lenM[1]) * 60 + Number(lenM[2]) : 0;
@@ -566,6 +589,7 @@ async function searchSocialReelsWisdom(query, limit = 3) {
     seen.add(link);
     const plat = /instagram\.com/i.test(link) ? "instagram" : "facebook";
     const title = cleanWisdomTitle(itemM[1], `${plat.toUpperCase()} Wisdom Reel`);
+    if (!isLikelyEnglishText(title)) continue;
     out.push({
       id: buildWisdomId(`wis_${plat.slice(0, 2)}`, link),
       platform: plat,
@@ -605,7 +629,7 @@ export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 1
   const seenUrls = new Set();
   for (const item of combined) {
     const key = String(item.sourceUrl || "").toLowerCase().replace(/\/$/, "");
-    if (!key || seenUrls.has(key)) continue;
+    if (!key || seenUrls.has(key) || !isLikelyEnglishText(item.title)) continue;
     seenUrls.add(key);
     deduped.push({
       ...item,

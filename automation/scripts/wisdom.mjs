@@ -19,12 +19,13 @@ import { removeBackgroundToPng } from "./lib/cutout.mjs";
 import {
   discoverWisdomVideos,
   inspectWisdomUrl,
+  isLikelyEnglishText,
   normalizeWisdomUrlKey,
   resolvePinterestPinVideo,
 } from "./lib/wisdom-scout.mjs";
 export { normalizeWisdomUrlKey };
 import { buildDocumentaryCaptionPages } from "./documentary.mjs";
-import { measureAudioVolume, transcribeClip } from "./transcribe.mjs";
+import { isEnglishTranscript, measureAudioVolume, transcribeClip } from "./transcribe.mjs";
 import { downloadNewsVideoClip } from "./scout.mjs";
 import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
@@ -52,7 +53,11 @@ export function loadWisdomDb(filePath = PATHS.wisdomJson) {
       }
       return {
         updatedAt: String(parsed?.updatedAt || ""),
-        items,
+        items: items.filter((row) => {
+          const st = String(row?.status || "").toUpperCase();
+          if (st === "READY" && !isLikelyEnglishText(row?.title || "")) return false;
+          return true;
+        }),
         publishedUrls: Array.from(pubSet).slice(0, 500),
       };
     }
@@ -401,6 +406,46 @@ function formatWordsToCaptionPages(words = []) {
   return buildDocumentaryCaptionPages(words);
 }
 
+const TOPIC_STOPWORDS = new Set([
+  "the", "and", "for", "with", "that", "this", "from", "your", "you", "about", "what", "when", "who",
+  "how", "why", "into", "over", "will", "just", "life", "powerful", "advice", "speech", "video",
+  "clip", "shorts", "short", "best", "full", "motivational", "inspirational", "speaker", "wisdom",
+  "mindset", "lessons", "lesson", "truth", "words", "have", "change", "story", "million", "lives",
+]);
+
+export function extractTopicSearchQuery(title = "", speaker = "") {
+  const cleanSpeaker = String(speaker || "").trim();
+  const realSpeaker =
+    cleanSpeaker && !/^(speaker|unknown|reflection|clip|wisdom)$/i.test(cleanSpeaker)
+      ? cleanSpeaker
+      : "";
+  const titleWords = String(title || "")
+    .replace(/['’]s\b/gi, "")
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 3 && !TOPIC_STOPWORDS.has(w.toLowerCase()));
+  const joined = [realSpeaker, ...titleWords.slice(0, 5)].filter(Boolean).join(" ").trim();
+  return joined.replace(/\s+/g, " ").slice(0, 72);
+}
+
+export function hasTopicOverlap(originalTitle = "", candidateTitle = "") {
+  const origWords = new Set(
+    String(originalTitle || "")
+      .replace(/[^a-zA-Z0-9\s]/g, " ")
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !TOPIC_STOPWORDS.has(w))
+  );
+  if (origWords.size === 0) return true;
+  const candWords = String(candidateTitle || "")
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length > 3 && !TOPIC_STOPWORDS.has(w));
+  return candWords.some((w) => origWords.has(w));
+}
+
 async function craftWisdomPackaging({ speaker, transcript, sourceTitle, isCountdown, itemCount }) {
   const derived = deriveTitleAndQuoteFromTranscript({
     transcript,
@@ -423,6 +468,7 @@ async function craftWisdomPackaging({ speaker, transcript, sourceTitle, isCountd
   try {
     const llm = await generateFreeLlmJson({
       systemPrompt: `You title full-color inspirational wisdom YouTube Shorts & Videos based STRICTLY on the speaker's real transcript.
+Strictly write ALL fields in natural, clear English. Never output French or any other language.
 Use ONLY the real Transcript Excerpt to write a deeply relatable title, thumbnail quote, and practical life takeaway viewers can apply today.
 Completely ignore misleading, noisy, or generic Source Titles (such as "Funny rappers pictures", "videos aesthetic", or "Lebensberatung").
 Keep the tone calm, grounded, genuine, and human. Never use emojis or clickbait clichés.
@@ -664,14 +710,22 @@ async function prepareWisdomSegmentMedia({
       .replace(/\s+/g, " ")
       .trim();
     console.log(
-      `[WISDOM:STT] seg=${segIndex + 1} engine=${tr?.engine || "whisper.cpp"} words=${spokenWords.length} sample="${segTranscript.slice(0, 140)}"`
+      `[WISDOM:STT] seg=${segIndex + 1} engine=${tr?.engine || "whisper.cpp"} lang=${tr?.detectedLanguage || "en"} words=${spokenWords.length} sample="${segTranscript.slice(0, 140)}"`
     );
+    if (!isEnglishTranscript({ transcript: segTranscript, detectedLanguage: tr?.detectedLanguage })) {
+      throw new Error(
+        `Non-English clip rejected (detected="${tr?.detectedLanguage || "non-en"}", sample="${segTranscript.slice(0, 60)}")`
+      );
+    }
     if (spokenWords.length >= 3) {
       captionPages = formatWordsToCaptionPages(spokenWords);
     } else {
       console.warn("[WISDOM:STT] No spoken words detected; leaving captions empty instead of guessing from page title.");
     }
   } catch (sttErr) {
+    if (/Non-English clip rejected/i.test(String(sttErr?.message || ""))) {
+      throw sttErr;
+    }
     console.warn(`[WISDOM:STT] seg=${segIndex + 1} transcription failed: ${String(sttErr?.message || sttErr)}`);
   }
 
@@ -759,20 +813,29 @@ export async function produceWisdomVideo(opts = {}) {
         requestedAspect,
       });
     } catch (dlErr) {
+      const topicQuery = extractTopicSearchQuery(item.title, item.speaker);
+      const isSpecificUserPick = Boolean(wasExplicitUrl || (topicQuery && topicQuery.split(/\s+/).length >= 2));
       console.warn(
-        `[WISDOM:FAILOVER] Primary clip failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 80)}); switching to bot-wall-free Pinterest/Dailymotion fallback...`
+        `[WISDOM:FAILOVER] Primary clip failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 100)}); searching English fallback for "${topicQuery}"...`
       );
       const fbSearch = await discoverWisdomVideos({
         vibe: item.vibe || opts.vibe || "all",
-        query: item.speaker && item.speaker !== "Speaker" ? item.speaker : "",
-        limit: 8,
+        query: topicQuery,
+        limit: 10,
       }).catch(() => ({ items: [] }));
-      const fbCand = (fbSearch.items || []).find(
+      const englishCands = (fbSearch.items || []).filter(
         (c) =>
           (c.platform === "pinterest" || c.platform === "dailymotion") &&
+          isLikelyEnglishText(c.title) &&
           !triedUrls.has(normalizeWisdomUrlKey(c.sourceUrl))
       );
-      if (!fbCand) throw dlErr;
+      const matchedCand = englishCands.find((c) => hasTopicOverlap(item.title, c.title));
+      const fbCand = isSpecificUserPick ? matchedCand : matchedCand || englishCands[0];
+      if (!fbCand) {
+        throw new Error(
+          `Could not download matching English clip for "${item.title || item.id}". Refusing to substitute an unrelated video. (${String(dlErr?.message || dlErr).slice(0, 120)})`
+        );
+      }
       triedUrls.add(normalizeWisdomUrlKey(fbCand.sourceUrl));
       prepared = await prepareWisdomSegmentMedia({
         cand: { ...fbCand },
@@ -872,6 +935,8 @@ export async function produceWisdomVideo(opts = {}) {
       speaker: String(item.speaker || "Wisdom").slice(0, 40),
       sourceCredit: String(item.sourceUrl || ""),
       videoSrc: prepared.videoRel,
+      faceImageSrc: i === 0 && leadFaceRel ? leadFaceRel : undefined,
+      speakerCutoutSrc: i === 0 && leadCutoutRel ? leadCutoutRel : undefined,
       videoDurationFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
       durationInFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
       captions: prepared.captionPages,
@@ -914,8 +979,15 @@ export async function produceWisdomVideo(opts = {}) {
   });
   console.log(`[WISDOM:THUMB] Rendered full-color portrait quote thumbnail -> ${thumbPath}`);
 
-  const musicCandidate = path.join(PATHS.automation, "public", "audio", "music", "doc-dark-ambient.mp3");
-  const musicSrc = fs.existsSync(musicCandidate) ? "audio/music/doc-dark-ambient.mp3" : undefined;
+  const musicDir = path.join(PATHS.automation, "public", "audio", "music");
+  const musicOrder = [
+    "doc-noir-piano.mp3",
+    "doc-soul-lofi.mp3",
+    "doc-warm-biography.mp3",
+    "doc-tech-ambient.mp3",
+  ];
+  const foundMusic = musicOrder.find((name) => fs.existsSync(path.join(musicDir, name)));
+  const musicSrc = foundMusic ? `audio/music/${foundMusic}` : undefined;
 
   const resolvedEditStyle = normalizeShortEditStyle(opts.editStyle || opts.edit_style || "original");
   const jobProps = {

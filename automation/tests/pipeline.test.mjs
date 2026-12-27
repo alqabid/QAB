@@ -80,7 +80,14 @@ import {
   extractLocationsFromText,
   planMotionGraphicsForBeats,
 } from "../scripts/lib/motion-planner.mjs";
-import { normalizeShortEditStyle } from "../scripts/wisdom.mjs";
+import {
+  extractTopicSearchQuery,
+  hasTopicOverlap,
+  normalizeShortEditStyle,
+} from "../scripts/wisdom.mjs";
+import { isLikelyEnglishText } from "../scripts/lib/wisdom-scout.mjs";
+import { isLikelyEnglishText as apiIsLikelyEnglishText } from "../../docs/api/_wisdom-scout.js";
+import { isEnglishTranscript } from "../scripts/transcribe.mjs";
 import {
   PIPELINE_STAGES,
   completeJobCheckpoint,
@@ -2157,11 +2164,12 @@ test("Remotion 4.0.548 motion graphics suite, planner, transitions, and UI integ
   assert.ok(planned[2].motionData.mapNodes.length >= 2);
   assert.notEqual(planned[4].layout, planned[5].layout);
 
-  // Source assertions
+  // Source assertions (upgraded Pro 3D: MagnatesMedia + Iman Gadzhi + Fern + LEMMiNO)
   const scenesSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
   assert.match(scenesSrc, /@remotion\/paths/);
-  assert.match(scenesSrc, /@remotion\/shapes/);
-  assert.match(scenesSrc, /@remotion\/noise/);
+  assert.match(scenesSrc, /ImanGlassCard3D/);
+  assert.match(scenesSrc, /FernBlueprintCanvas/);
+  assert.match(scenesSrc, /RollingNumberCounter/);
   assert.equal(/<feTurbulence/.test(scenesSrc), false, "Avoid slow CPU feTurbulence filters");
 
   const docCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
@@ -2189,8 +2197,10 @@ test("universal Choose Editing Style system works across Wisdom, News, and Short
 
   const shortMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
   assert.match(shortMotionSrc, /@remotion\/paths/);
-  assert.match(shortMotionSrc, /@remotion\/shapes/);
-  assert.match(shortMotionSrc, /@remotion\/noise/);
+  assert.match(shortMotionSrc, /ImanStudioBackdrop3D/);
+  assert.match(shortMotionSrc, /MagnatesParallaxBackdrop3D/);
+  assert.match(shortMotionSrc, /FernBlueprintCanvas/);
+  assert.match(shortMotionSrc, /RollingNumberCounter/);
   assert.equal(/<feTurbulence/.test(shortMotionSrc), false);
 
   const wisdomCompSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdom.tsx"), "utf8");
@@ -2242,10 +2252,12 @@ test("Three.js + @remotion/three real 3D WebGL motion graphics stack and swangle
   const docMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
   assert.match(docMotionSrc, /ThreeDDataTowersBackdrop/);
   assert.match(docMotionSrc, /ThreeDGlobeBackdrop/);
-  assert.match(docMotionSrc, /ThreeDStudioMonolithBackdrop/);
+  assert.match(docMotionSrc, /ImanStudioBackdrop3D/);
+  assert.match(docMotionSrc, /MagnatesParallaxBackdrop3D/);
 
   const shortMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
-  assert.match(shortMotionSrc, /ThreeDShortStudioBackdrop/);
+  assert.match(shortMotionSrc, /ImanStudioBackdrop3D/);
+  assert.match(shortMotionSrc, /MagnatesParallaxBackdrop3D/);
 
   const remotionCfgSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "remotion.config.ts"), "utf8");
   assert.match(remotionCfgSrc, /setChromiumOpenGlRenderer/);
@@ -2258,4 +2270,52 @@ test("Three.js + @remotion/three real 3D WebGL motion graphics stack and swangle
   const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
   assert.match(indexHtml, /Three\.js \+ @remotion\/three/);
   assert.match(indexHtml, /Full 3D Animated Set/);
+});
+
+test("English-only discovery, Dailymotion languages=en filter, transcript language gate, topic-matched failover, and valid music bed", () => {
+  // Parity check for English title/text filter
+  const cases = [
+    ["Steve Harvey's Powerful Advice on Consistency", true],
+    ["Denzel Washington Graduation Speech Life Lessons", true],
+    ["Lebensberatung", false],
+    ["Pourquoi J. Cole s'est excusé dans la chanson avec Kendrick", false],
+    ["Allo Trends Xtra: les secrets de la motivation", false],
+    ["Como hacer tu vida mejor para el exito", false],
+  ];
+  for (const [sample, expected] of cases) {
+    assert.equal(isLikelyEnglishText(sample), expected, `engine mismatch for "${sample}"`);
+    assert.equal(apiIsLikelyEnglishText(sample), expected, `api mismatch for "${sample}"`);
+  }
+
+  assert.equal(isEnglishTranscript({ transcript: "Today we are talking about staying focused every single day", detectedLanguage: "en" }), true);
+  assert.equal(isEnglishTranscript({ transcript: "Today we are talking about staying focused", detectedLanguage: "french" }), false);
+  assert.equal(isEnglishTranscript({ transcript: "Dans la vie il faut apprendre avec patience et courage pour nous tous", detectedLanguage: "" }), false);
+
+  const q = extractTopicSearchQuery("Steve Harvey's POWERFUL Advice: Believe in Your Journey", "Speaker");
+  assert.match(q, /Steve/i);
+  assert.match(q, /Harvey/i);
+  assert.equal(hasTopicOverlap("Steve Harvey Believe in Your Journey", "Steve Harvey Jump Speech"), true);
+  assert.equal(hasTopicOverlap("Steve Harvey Believe in Your Journey", "J Cole Apology Kendrick Lamar"), false);
+
+  // All 4 Dailymotion query sites enforce &languages=en
+  for (const rel of [
+    "scripts/lib/wisdom-scout.mjs",
+    "../docs/api/_wisdom-scout.js",
+    "scripts/world-news.mjs",
+    "scripts/lib/media-researcher.mjs",
+  ]) {
+    const src = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
+    assert.match(src, /api\.dailymotion\.com\/videos\?[\s\S]{0,160}&languages=en/, `Missing &languages=en in ${rel}`);
+  }
+
+  // German seed pin removed
+  const wsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "wisdom-scout.mjs"), "utf8");
+  assert.equal(wsSrc.includes("867435578262049734"), false);
+
+  // Wisdom music bed points to an actual bundled mp3 file (not missing doc-dark-ambient.mp3)
+  const wisdomSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
+  assert.equal(wisdomSrc.includes("doc-dark-ambient.mp3"), false);
+  assert.match(wisdomSrc, /doc-noir-piano\.mp3/);
+  assert.match(wisdomSrc, /Refusing to substitute an unrelated video/);
+  assert.match(wisdomSrc, /Non-English clip rejected/);
 });
