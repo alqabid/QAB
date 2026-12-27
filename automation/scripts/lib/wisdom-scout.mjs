@@ -501,40 +501,52 @@ async function searchPinterestWisdomPins(query, limit = 4) {
   return out;
 }
 
-async function searchDailymotionWisdom(query, limit = 4) {
-  const res = await fetchTextSafe(
-    `https://api.dailymotion.com/videos?search=${encodeURIComponent(query)}&languages=en&limit=${Math.max(4, limit * 2)}&sort=relevance&fields=id,title,language,duration,thumbnail_480_url,url,owner.screenname`,
-    { timeoutMs: 7500 }
-  );
-  try {
-    const data = JSON.parse(res.text || "{}");
-    const out = [];
-    for (const row of data?.list || []) {
-      const dur = Number(row?.duration || 0);
-      if (dur < 22 || dur > 600) continue;
-      if (row?.language && !/^en/i.test(String(row.language))) continue;
-      const title = cleanWisdomTitle(row?.title || "");
-      if (SHALLOW_TERM_RE.test(title) || !isLikelyEnglishText(title)) continue;
-      if (!isLikelyEnglishText(row?.["owner.screenname"] || "")) continue;
-      out.push({
-        id: buildWisdomId("wis_dm", row.id || title),
-        platform: "dailymotion",
-        title,
-        speaker: row?.["owner.screenname"] || guessSpeakerFromTitle(title),
-        sourceUrl: row.url || `https://www.dailymotion.com/video/${row.id}`,
-        directVideoUrl: "",
-        thumbnailUrl: row.thumbnail_480_url || "",
-        durationSec: dur,
-        formatAdvice: adviseWisdomFormat(dur),
-        status: "READY",
-        createdAt: new Date().toISOString(),
-      });
-      if (out.length >= limit) break;
-    }
-    return out;
-  } catch {
-    return [];
+export async function searchDailymotionWisdom(query, limit = 4) {
+  const cleanQuery = String(query || "").trim();
+  const words = cleanQuery.split(/\s+/).filter(Boolean);
+  const queryAttempts = [cleanQuery];
+  if (words.length > 3) {
+    queryAttempts.push(words.slice(0, 3).join(" "));
   }
+  const seenIds = new Set();
+  const out = [];
+
+  for (const q of queryAttempts) {
+    if (!q) continue;
+    const res = await fetchTextSafe(
+      `https://api.dailymotion.com/videos?search=${encodeURIComponent(q)}&languages=en&limit=${Math.max(4, limit * 2)}&sort=relevance&fields=id,title,language,duration,thumbnail_480_url,url,owner.screenname`,
+      { timeoutMs: 7500 }
+    );
+    try {
+      const data = JSON.parse(res.text || "{}");
+      for (const row of data?.list || []) {
+        if (!row?.id || seenIds.has(row.id)) continue;
+        const dur = Number(row?.duration || 0);
+        if (dur < 22 || dur > 600) continue;
+        if (row?.language && !/^en/i.test(String(row.language))) continue;
+        const title = cleanWisdomTitle(row?.title || "");
+        if (SHALLOW_TERM_RE.test(title) || !isLikelyEnglishText(title)) continue;
+        if (!isLikelyEnglishText(row?.["owner.screenname"] || "")) continue;
+        seenIds.add(row.id);
+        out.push({
+          id: buildWisdomId("wis_dm", row.id || title),
+          platform: "dailymotion",
+          title,
+          speaker: row?.["owner.screenname"] || guessSpeakerFromTitle(title),
+          sourceUrl: row.url || `https://www.dailymotion.com/video/${row.id}`,
+          directVideoUrl: "",
+          thumbnailUrl: row.thumbnail_480_url || "",
+          durationSec: dur,
+          formatAdvice: adviseWisdomFormat(dur),
+          status: "READY",
+          createdAt: new Date().toISOString(),
+        });
+        if (out.length >= limit) break;
+      }
+      if (out.length > 0) break;
+    } catch {}
+  }
+  return out;
 }
 
 async function searchYouTubeWisdom(query, limit = 4) {
@@ -614,12 +626,13 @@ async function searchSocialReelsWisdom(query, limit = 3) {
  */
 export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 10 } = {}) {
   const pool = VIBE_QUERY_POOLS[vibe] || VIBE_QUERY_POOLS.all;
-  const pickA = String(query || "").trim() || pool[Math.floor(Math.random() * pool.length)];
-  const pickB = pool[(pool.indexOf(pickA) + 1) % pool.length] || pool[0];
+  const explicitQuery = String(query || "").trim();
+  const pickA = explicitQuery || pool[Math.floor(Math.random() * pool.length)];
+  const pickB = explicitQuery || pool[(pool.indexOf(pickA) + 1) % pool.length] || pool[0];
 
   const [pinHits, dmHits, ytHits, socHits] = await Promise.all([
     searchPinterestWisdomPins(pickA, 4).catch(() => []),
-    searchDailymotionWisdom(pickB, 4).catch(() => []),
+    searchDailymotionWisdom(pickB, explicitQuery ? 6 : 4).catch(() => []),
     searchYouTubeWisdom(pickA, 3).catch(() => []),
     searchSocialReelsWisdom(pickA, 2).catch(() => []),
   ]);

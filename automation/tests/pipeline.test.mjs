@@ -83,6 +83,7 @@ import {
   planMotionGraphicsForBeats,
 } from "../scripts/lib/motion-planner.mjs";
 import {
+  buildWisdomFallbackQueries,
   extractTopicSearchQuery,
   hasTopicOverlap,
   normalizeShortEditStyle,
@@ -2428,4 +2429,45 @@ test("CinemaTransitions, ContinuousDossierWorld one-desk camera, and narrative-i
   assert.match(docSrc, /ContinuousDossierWorld/);
   assert.match(docSrc, /pickCinemaTransitionPresentation/);
   assert.match(docSrc, /rackFocusTransition/);
+});
+
+test("Run #372 regression: wisdom explicit query parity, multi-mirror failover, and self-heal Groq dynamic models", () => {
+  // Fallback query builder keeps specific topic query + concise speaker-speech mirror query
+  const queries = buildWisdomFallbackQueries(
+    "Put God First - Denzel Washington Motivational & Inspiring Commencement Speech",
+    "Denzel Washington"
+  );
+  assert.ok(queries.length >= 2, `Expected >= 2 fallback queries, got ${JSON.stringify(queries)}`);
+  assert.match(queries[0], /Denzel Washington/i);
+  assert.equal(
+    queries.some((q) => /^Denzel Washington speech$/i.test(q)),
+    true,
+    `Expected concise "Denzel Washington speech" fallback in ${JSON.stringify(queries)}`
+  );
+
+  // Engine & Vercel API wisdom-scout parity: explicit query reaches Dailymotion + short-query fallback
+  for (const rel of ["scripts/lib/wisdom-scout.mjs", "../docs/api/_wisdom-scout.js"]) {
+    const wsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
+    assert.match(wsSrc, /const pickB = explicitQuery \|\|/, `Missing explicitQuery routing to Dailymotion in ${rel}`);
+    assert.match(wsSrc, /queryAttempts\.push\(words\.slice\(0, 3\)\.join\(" "\)\)/, `Missing short-query fallback in ${rel}`);
+    assert.match(wsSrc, /searchDailymotionWisdom\(pickB, explicitQuery \? 6 : 4\)/, `Missing explicit limit bump in ${rel}`);
+  }
+
+  // Wisdom downloader tries 5 profiles, loops across matching mirrors, and preserves >= 300 chars of dlErr
+  const wisdomSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
+  assert.match(wisdomSrc, /maxProfiles:\s*5/);
+  assert.match(wisdomSrc, /buildWisdomFallbackQueries/);
+  assert.match(wisdomSrc, /mirrorPool\.slice\(0, 3\)/);
+  assert.match(wisdomSrc, /slice\(0, 360\)/);
+
+  // Self-heal & free-llm eliminate retired llama-3.1-8b-instant and map [WISDOM] errors cleanly
+  const selfHealSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "self-heal.mjs"), "utf8");
+  assert.match(selfHealSrc, /getGroqChatModels/);
+  assert.equal(selfHealSrc.includes("llama-3.1-8b-instant"), false, "Retired Groq model must be removed from self-heal.mjs");
+  assert.match(selfHealSrc, /automation\/scripts\/wisdom\.mjs/);
+  assert.match(selfHealSrc, /\[WISDOM/);
+  assert.match(selfHealSrc, /action === "publish-wisdom"/);
+
+  const freeLlmSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "free-llm.mjs"), "utf8");
+  assert.equal(freeLlmSrc.includes("llama-3.1-8b-instant"), false, "Retired Groq model must be removed from free-llm.mjs");
 });

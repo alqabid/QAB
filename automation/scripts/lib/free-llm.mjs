@@ -7,7 +7,12 @@ let hfCreditsExhausted = false;
 let hfSkipLogged = false;
 const providerCooldowns = new Map();
 const DEFAULT_COOLDOWN_MS = 10 * 60 * 1000;
-const GROQ_FALLBACK_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-120b", "qwen/qwen3-32b"];
+const GROQ_FALLBACK_MODELS = [
+  "llama-3.3-70b-versatile",
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "openai/gpt-oss-120b",
+  "qwen/qwen3-32b",
+];
 let cachedGroqModels = null;
 
 export async function getGroqChatModels(groqKey = process.env.GROQ_API_KEY?.trim()) {

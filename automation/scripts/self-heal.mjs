@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { GoogleGenAI } from "@google/genai";
 import { WORKSPACE_ROOT, AUTOMATION_ROOT, PATHS } from "./lib/env.mjs";
 import { getGeminiTextModels } from "./lib/gemini.mjs";
+import { getGroqChatModels } from "./lib/free-llm.mjs";
 import {
   readEngineStatus,
   writeEngineStatus,
@@ -52,6 +53,8 @@ const KNOWN_USER_ISSUES = [
 
 const LOG_TAG_FILE_MAP = [
   { tag: /\[DOC\]|produceDocumentary|researchDocumentaryTopic/i, file: "automation/scripts/documentary.mjs" },
+  { tag: /\[WISDOM(?::[A-Z]+)?\]|produceWisdomVideo|downloadWisdomClipAsset/i, file: "automation/scripts/wisdom.mjs" },
+  { tag: /wisdom-scout|discoverWisdomVideos/i, file: "automation/scripts/lib/wisdom-scout.mjs" },
   { tag: /doc-researcher|searchDocumentaryCandidates|multiEngineWebSearch/i, file: "automation/scripts/lib/doc-researcher.mjs" },
   { tag: /\[WORLD-NEWS\]|publishWorldNews|scoutWorldwideNews|fetchBeatMatchedVideoClips/i, file: "automation/scripts/world-news.mjs" },
   { tag: /\[AUTH\]|Authenticity gate|assertJobAuthentic|normalizeStreamerKey|isSameStreamer/i, file: "automation/scripts/authenticity.mjs" },
@@ -266,7 +269,7 @@ export function extractErrorContext(logText) {
 
   const isNoiseLine = (l) => /^\s*(?:error|cause|status|headers|config|data):\s*(?:undefined|null|false|true|\{\}|\[Object\]),?$/i.test(l);
   let fatalIdx = lines.findLastIndex(
-    (l) => !isNoiseLine(l) && /\[(?:WORLD-NEWS|AUTOPILOT|PROPOSE|DOC|UPLOAD|STORYBOARD|RENDER)\]\s*(?:Fatal error|Google API Error|YouTube .*failed):/i.test(l)
+    (l) => !isNoiseLine(l) && /\[(?:WORLD-NEWS|AUTOPILOT|PROPOSE|DOC|UPLOAD|STORYBOARD|RENDER|WISDOM)\]\s*(?:Fatal error|Google API Error|YouTube .*failed|Failed):/i.test(l)
   );
   if (fatalIdx < 0) {
     fatalIdx = lines.findLastIndex(
@@ -286,7 +289,7 @@ export function extractErrorContext(logText) {
 
   const fallbackLine = [...lines].reverse().find((l) => l.trim() && !isNoiseLine(l)) || "Workflow step failed";
   let rawSummary = (fatalIdx >= 0 && !isNoiseLine(lines[fatalIdx]) ? lines[fatalIdx] : fallbackLine)
-    .replace(/^\[(?:AUTOPILOT|PROPOSE|WORLD-NEWS|DOC|UPLOAD|STORYBOARD)\]\s*(?:Fatal error|Error):\s*/i, "")
+    .replace(/^\[(?:AUTOPILOT|PROPOSE|WORLD-NEWS|DOC|UPLOAD|STORYBOARD|WISDOM)\]\s*(?:Fatal error|Failed|Error):\s*/i, "")
     .trim();
 
   // Enrich terse Gaxios / OAuth errors with embedded error_description or Google API reason
@@ -336,6 +339,8 @@ export function extractErrorContext(logText) {
       addRef("automation/scripts/storyboard.mjs");
     } else if (action === "render-documentary") {
       addRef("automation/scripts/documentary.mjs");
+    } else if (action === "publish-wisdom" || action === "scout-wisdom") {
+      addRef("automation/scripts/wisdom.mjs");
     } else if (action === "propose") {
       addRef("automation/scripts/propose.mjs");
     } else {
@@ -1367,18 +1372,21 @@ async function callDoctorModel(prompt) {
     }
   }
 
-  // 4. Groq (Llama 3.3 70B)
+  // 4. Groq (live model discovery avoids retired/404 model IDs)
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (groqKey) {
-    const hit = await callOpenAiCompatibleDoctor({
-      url: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: groqKey,
-      model: "llama-3.3-70b-versatile",
-      prompt,
-      providerLabel: "groq",
-      errors,
-    });
-    if (hit) return hit;
+    const groqModels = await getGroqChatModels(groqKey);
+    for (const model of groqModels.slice(0, 4)) {
+      const hit = await callOpenAiCompatibleDoctor({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        apiKey: groqKey,
+        model,
+        prompt,
+        providerLabel: "groq",
+        errors,
+      });
+      if (hit) return hit;
+    }
   }
 
   // 5. Hugging Face Router (Qwen 4 + Qwen 3.8 + Llama 3.3)
@@ -1413,19 +1421,7 @@ async function callDoctorModel(prompt) {
     }
   }
 
-  // 7. Groq instant model + Cloudflare Workers AI + Cerebras + Pollinations zero-key doctor failover
-  if (groqKey) {
-    const hit = await callOpenAiCompatibleDoctor({
-      url: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: groqKey,
-      model: "llama-3.1-8b-instant",
-      prompt,
-      providerLabel: "groq",
-      errors,
-    });
-    if (hit) return hit;
-  }
-
+  // 7. Cloudflare Workers AI + Cerebras + Pollinations zero-key doctor failover
   const cfAcc = process.env.CF_ACCOUNT_ID?.trim();
   const cfTok = process.env.CF_API_TOKEN?.trim();
   if (cfAcc && cfTok) {
@@ -1454,30 +1450,37 @@ async function callDoctorModel(prompt) {
   }
 
   if (process.env.POLLINATIONS_LLM !== "false") {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 22_000);
-      const res = await fetch("https://text.pollinations.ai/openai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "openai", temperature: 0.2, messages: [{ role: "user", content: prompt }] }),
-        signal: ctrl.signal,
-      });
-      clearTimeout(timer);
-      if (res.ok) {
+    for (const model of ["openai-fast", "mistral", "deepseek"]) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 22_000);
+        const res = await fetch("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model, temperature: 0.2, messages: [{ role: "user", content: prompt }] }),
+          signal: ctrl.signal,
+        });
+        clearTimeout(timer);
+        if (!res.ok) {
+          errors.push(`pollinations:${model}: HTTP ${res.status}`);
+          continue;
+        }
         const data = await res.json();
         const rawText = data?.choices?.[0]?.message?.content || "";
-        if (rawText) {
-          console.log("[SELF-HEAL] Doctor model responded via pollinations:openai-free.");
-          return parseAiJsonResponse(rawText);
+        if (!rawText) {
+          errors.push(`pollinations:${model}: empty response`);
+          continue;
         }
+        console.log(`[SELF-HEAL] Doctor model responded via pollinations:${model}.`);
+        return parseAiJsonResponse(rawText);
+      } catch (err) {
+        errors.push(`pollinations:${model}: ${summarizeError(err)}`);
       }
-    } catch (err) {
-      errors.push(`pollinations:openai: ${summarizeError(err)}`);
     }
   }
 
-  throw new Error(errors[errors.length - 1] || errors[0] || "No AI API key configured for self-heal.");
+  const uniqueErrors = Array.from(new Set(errors.filter(Boolean)));
+  throw new Error(uniqueErrors.slice(0, 4).join(" | ") || "No AI API key configured for self-heal.");
 }
 
 function buildDoctorPrompt({

@@ -271,8 +271,8 @@ async function downloadWisdomClipAsset(item, rawOut, { maxDurSec = 58 } = {}) {
     startSec: 0,
     endSec: Math.max(15, trimSec),
     totalDurationSec: Number(item?.durationSec || 60),
-    maxProfiles: 2,
-    timeoutMs: 55_000,
+    maxProfiles: 5,
+    timeoutMs: 65_000,
     includeAudio: true,
   };
 
@@ -428,6 +428,42 @@ export function extractTopicSearchQuery(title = "", speaker = "") {
     .filter((w) => w.length >= 3 && !TOPIC_STOPWORDS.has(w.toLowerCase()));
   const joined = [realSpeaker, ...titleWords.slice(0, 5)].filter(Boolean).join(" ").trim();
   return joined.replace(/\s+/g, " ").slice(0, 72);
+}
+
+export function buildWisdomFallbackQueries(title = "", speaker = "") {
+  const out = [];
+  const seen = new Set();
+  const push = (q) => {
+    const clean = String(q || "").replace(/\s+/g, " ").trim().slice(0, 72);
+    if (!clean || clean.length < 4) return;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(clean);
+    }
+  };
+
+  push(extractTopicSearchQuery(title, speaker));
+
+  const cleanSpeaker = String(speaker || "").trim();
+  const realSpeaker =
+    cleanSpeaker && !/^(speaker|unknown|reflection|clip|wisdom)$/i.test(cleanSpeaker)
+      ? cleanSpeaker
+      : "";
+  if (realSpeaker) {
+    push(`${realSpeaker} speech`);
+  }
+
+  const titleWords = String(title || "")
+    .replace(/['’]s\b/gi, "")
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 3 && !TOPIC_STOPWORDS.has(w.toLowerCase()));
+  if (titleWords.length >= 2) {
+    push(`${titleWords.slice(0, 3).join(" ")} speech`);
+  }
+  return out;
 }
 
 export function hasTopicOverlap(originalTitle = "", candidateTitle = "") {
@@ -814,40 +850,76 @@ export async function produceWisdomVideo(opts = {}) {
         requestedAspect,
       });
     } catch (dlErr) {
-      const topicQuery = extractTopicSearchQuery(item.title, item.speaker);
+      const fallbackQueries = buildWisdomFallbackQueries(item.title, item.speaker);
+      const topicQuery = fallbackQueries[0] || extractTopicSearchQuery(item.title, item.speaker);
       const isSpecificUserPick = Boolean(wasExplicitUrl || (topicQuery && topicQuery.split(/\s+/).length >= 2));
       console.warn(
-        `[WISDOM:FAILOVER] Primary clip failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 100)}); searching English fallback for "${topicQuery}"...`
+        `[WISDOM:FAILOVER] Primary clip failed for "${item.title || item.id}" (${String(dlErr?.message || dlErr).slice(0, 220)}); searching English mirrors across [${fallbackQueries.join(" | ")}]...`
       );
-      const fbSearch = await discoverWisdomVideos({
-        vibe: item.vibe || opts.vibe || "all",
-        query: topicQuery,
-        limit: 10,
-      }).catch(() => ({ items: [] }));
-      const englishCands = (fbSearch.items || []).filter(
-        (c) =>
-          (c.platform === "pinterest" || c.platform === "dailymotion") &&
-          isLikelyEnglishText(c.title) &&
-          !triedUrls.has(normalizeWisdomUrlKey(c.sourceUrl))
-      );
-      const matchedCand = englishCands.find((c) => hasTopicOverlap(item.title, c.title));
-      const fbCand = isSpecificUserPick ? matchedCand : matchedCand || englishCands[0];
-      if (!fbCand) {
+
+      const mirrorRank = { dailymotion: 3, pinterest: 2, youtube: 1 };
+      const mirrorPool = [];
+      const seenMirrorKeys = new Set();
+
+      for (const fq of fallbackQueries) {
+        const fbSearch = await discoverWisdomVideos({
+          vibe: item.vibe || opts.vibe || "all",
+          query: fq,
+          limit: 12,
+        }).catch(() => ({ items: [] }));
+        for (const c of fbSearch.items || []) {
+          const urlKey = normalizeWisdomUrlKey(c.sourceUrl);
+          if (!urlKey || triedUrls.has(urlKey) || seenMirrorKeys.has(urlKey)) continue;
+          if (!mirrorRank[c.platform]) continue;
+          if (!isLikelyEnglishText(c.title)) continue;
+          const overlaps = hasTopicOverlap(item.title, c.title);
+          if (isSpecificUserPick && !overlaps) continue;
+          seenMirrorKeys.add(urlKey);
+          mirrorPool.push({ ...c, _overlaps: overlaps });
+        }
+        if (mirrorPool.filter((m) => m._overlaps).length >= 2) break;
+      }
+
+      mirrorPool.sort((a, b) => {
+        if (a._overlaps !== b._overlaps) return a._overlaps ? -1 : 1;
+        return (mirrorRank[b.platform] || 0) - (mirrorRank[a.platform] || 0);
+      });
+
+      const candidatesToTry = mirrorPool.slice(0, 3);
+      let mirrorErr = null;
+      for (let mIdx = 0; mIdx < candidatesToTry.length; mIdx++) {
+        const fbCand = candidatesToTry[mIdx];
+        triedUrls.add(normalizeWisdomUrlKey(fbCand.sourceUrl));
+        try {
+          console.log(
+            `[WISDOM:FAILOVER] Trying mirror ${mIdx + 1}/${candidatesToTry.length} [${fbCand.platform}]: "${fbCand.title}"`
+          );
+          prepared = await prepareWisdomSegmentMedia({
+            cand: { ...fbCand },
+            segIndex: i,
+            attemptTag: `f${mIdx + 1}`,
+            workDir,
+            publicStageDir,
+            projectId,
+            perClipMaxSec,
+            requestedAspect,
+          });
+          break;
+        } catch (err) {
+          mirrorErr = err;
+          console.warn(
+            `[WISDOM:FAILOVER] Mirror ${mIdx + 1} failed (${String(err?.message || err).slice(0, 140)})`
+          );
+        }
+      }
+
+      if (!prepared) {
+        const errDetail = String(dlErr?.message || dlErr).slice(0, 360);
+        const mirrorDetail = mirrorErr ? `; mirror error: ${String(mirrorErr?.message || mirrorErr).slice(0, 180)}` : "";
         throw new Error(
-          `Could not download matching English clip for "${item.title || item.id}". Refusing to substitute an unrelated video. (${String(dlErr?.message || dlErr).slice(0, 120)})`
+          `Could not download matching English clip for "${item.title || item.id}". Refusing to substitute an unrelated video. (${errDetail}${mirrorDetail})`
         );
       }
-      triedUrls.add(normalizeWisdomUrlKey(fbCand.sourceUrl));
-      prepared = await prepareWisdomSegmentMedia({
-        cand: { ...fbCand },
-        segIndex: i,
-        attemptTag: "f1",
-        workDir,
-        publicStageDir,
-        projectId,
-        perClipMaxSec,
-        requestedAspect,
-      });
     }
 
     // For auto-scout / queue picks, upgrade shallow/short clips (<28 spoken words or low life-lesson depth)
