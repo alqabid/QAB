@@ -1003,7 +1003,7 @@
   {
     "id": "prop_my2gpzci_2a0d",
     "createdAt": "2026-12-25T04:00:27.954Z",
-    "status": "PENDING",
+    "status": "PUBLISHED",
     "format": "clip",
     "vibeCategory": "comedy",
     "streamerName": "IShowSpeed",
@@ -1116,7 +1116,9 @@
       ],
       "hookReason": "Viewers stay to watch Speed's funny realization after attempting to retrieve his dog from the wrong daycare.",
       "youtubeDescription": "IShowSpeed calls the wrong dog daycare while trying to pick up his dog Tony live on stream.\n\nCredit: @ISHOWSPEED on TWITCH\n\n#ishowspeed #speed #twitch #fails #shorts"
-    }
+    },
+    "publishedAt": "2026-12-27T01:28:49.590Z",
+    "youtubeUrl": "https://www.youtube.com/shorts/Oi_bJX2rspo"
   },
   {
     "id": "prop_my21og4u_2767",
