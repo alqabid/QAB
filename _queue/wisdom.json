@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:09:14.383Z",
+  "updatedAt": "2026-12-27T00:11:17.339Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -275,11 +275,14 @@
         "badge": "Fits Short (24s)",
         "detail": "24s fits natively as a 9:16 Full-Color Wisdom Short without trimming, or combine multiple clips into a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-15T22:27:59.451Z",
       "vibe": "real-talk",
       "wisdomScore": 79,
-      "queuedAt": "2026-12-27T00:04:51.099Z"
+      "queuedAt": "2026-12-27T00:04:51.099Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/bTCJZFKDP1M",
+      "renderedTitle": "7 Small Morning Habits That Will Transform Your Life in 6 Months",
+      "publishedAt": "2026-12-27T00:11:13.752Z"
     },
     {
       "id": "wis_dm_xa60yyy_vqze",
@@ -888,6 +891,8 @@
     "https://dailymotion.com/video/x8qbba2",
     "https://dailymotion.com/video/x2p8qb9",
     "https://dailymotion.com/video/x5vn0dz",
+    "https://dailymotion.com/video/x8qpwc5",
+    "https://dailymotion.com/video/x90te7k",
     "https://www.youtube.com/watch?v=9igsh9iwmac",
     "https://www.pinterest.com/pin/867435578262049734"
   ]
