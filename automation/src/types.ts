@@ -666,6 +666,34 @@ export type DocumentaryThumbProps = {
   designSpec?: DocumentaryThumbDesignSpec;
 };
 
+export type WisdomVisualBeatKind =
+  | "speaker-spotlight"
+  | "number-impact"
+  | "contrast-shift"
+  | "quote-thread"
+  | "step-loop"
+  | "kinetic-statement";
+
+export type WisdomVisualBeat = {
+  id: string;
+  startFrame: number;
+  endFrame: number;
+  sceneKind: WisdomVisualBeatKind;
+  eyebrow: string;
+  headline: string;
+  spokenExcerpt: string;
+  highlightWord: string;
+  metricValue?: string;
+  metricLabel?: string;
+  contrastLeft?: string;
+  contrastRight?: string;
+  threadLines?: Array<{ from: "them" | "me"; text: string; reaction?: string }>;
+  loopSteps?: Array<{ step: string; title: string; detail: string }>;
+  mentionedYear?: string;
+  mentionedLocation?: { label: string; lon: number; lat: number };
+  accentColor?: string;
+};
+
 export type WisdomSegment = {
   id: string;
   countdownNumber?: number;
@@ -679,6 +707,7 @@ export type WisdomSegment = {
   startFromFrame?: number;
   durationInFrames: number;
   captions: CaptionPage[];
+  visualBeats?: WisdomVisualBeat[];
 };
 
 export type WisdomJobProps = {

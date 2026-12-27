@@ -12,14 +12,14 @@ export const WISDOM_VIBES = [
 
 const VIBE_QUERY_POOLS = {
   all: [
-    "Denzel Washington life lessons graduation speech inspirational",
-    "Steve Harvey powerful life advice speech overcoming struggle",
-    "Kobe Bryant mindset hard work interview story",
-    "Morgan Freeman life lessons perspective wisdom speech",
-    "Nipsey Hussle marathon life lessons interview speech",
-    "J Cole Kendrick Lamar meaningful life advice interview",
-    "Keanu Reeves humble perspective life wisdom interview",
-    "meaningful life story motivational speech lessons to apply",
+    "Denzel Washington graduation speech life lessons inspirational",
+    "Steve Harvey motivational speech jump faith advice",
+    "Jim Rohn discipline personal development speech",
+    "Les Brown motivational speech greatness life lessons",
+    "Eric Thomas motivational speech success mindset",
+    "Morgan Freeman life lessons wisdom interview",
+    "Kobe Bryant mamba mentality failure interview speech",
+    "David Goggins discipline mental toughness speech",
   ],
   stoic: [
     "stoic wisdom full speech life lessons how to handle failure",
@@ -28,11 +28,11 @@ const VIBE_QUERY_POOLS = {
     "Stoic mindset overcoming hard times practical advice",
   ],
   musicians: [
-    "Kendrick Lamar deep interview life lessons wisdom",
-    "J Cole humble life lessons advice interview",
-    "Nipsey Hussle patience work ethic speech interview",
-    "Tyler the Creator real creative advice overcoming doubt",
-    "50 Cent Pharrell Williams life lessons interview wisdom",
+    "Pharrell Williams creative advice wisdom interview",
+    "Tyler the Creator inspiring speech overcoming self doubt",
+    "Andre 3000 life lessons wisdom interview",
+    "Kendrick Lamar mindset creative discipline interview",
+    "Kobe Bryant mindset discipline interview speech",
   ],
   celebrities: [
     "Denzel Washington powerful graduation life advice speech",
@@ -56,7 +56,9 @@ const VIBE_QUERY_POOLS = {
 };
 
 const SHALLOW_TERM_RE =
-  /\b(funny|memes?|pranks?|skit|comedy|dance|wallpaper|aesthetic\s+loop|reaction|lyrics|official\s+music\s+video|remix|trailer|pictures?|pics)\b/i;
+  /\b(funny|memes?|pranks?|skit|comedy|dance|wallpaper|aesthetic\s+loop|reaction|lyrics?|lyric\s+video|official\s+music\s+video|official\s+video|official\s+audio|music\s+video|full\s+song|song|track|remix|diss|beef|cancel(?:led|ed|ing)?|drama|gossip|freestyle|type\s+beat|instrumental|album|single|vevo|feat\.?|ft\.?|prod\.?|concert|tour\s+vlog|playlist|lo-?fi|mixtape|trailer|pictures?|pics|unboxing|mukbang)\b/i;
+const SPEECH_WISDOM_SIGNAL_RE =
+  /\b(speech|speeches|motivational|motivation|wisdom|life\s+lessons?|lessons?|advice|mindset|stoic(?:ism)?|discipline|graduation|commencement|interview|podcast|talk|tedx?|sermon|inspiring|inspirational|mentality|purpose|overcom(?:e|ing)|failure|success|habits?|perspective|truth|philosophy|principles?|character|faith|resilience|growth)\b/i;
 const DEEP_WISDOM_RE =
   /\b(speech|lessons?|advice|story|stories|graduation|interview|mindset|discipline|failure|fail|purpose|truth|wisdom|regret|perspective|overcom(?:e|ing)|patience|respect|struggle|inspire|inspirational|life|meaning|change)\b/gi;
 const NON_LATIN_RE = /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
@@ -79,6 +81,23 @@ export function isLikelyEnglishText(text = "") {
   const nonEnMatches = clean.match(NON_ENGLISH_FUNC_RE) || [];
   const enMatches = clean.match(ENGLISH_FUNC_RE) || [];
   if (nonEnMatches.length >= 2 && nonEnMatches.length >= enMatches.length) return false;
+  return true;
+}
+
+/**
+ * Strict gate ensuring Wisdom Studio only ingests genuine English motivational speeches,
+ * interviews, and wisdom lessons (never bare artist names, songs, diss tracks, or gossip).
+ */
+export function isSpeechWisdomCandidate(title = "", durationSec = 0) {
+  const clean = String(title || "").replace(/\s+/g, " ").trim();
+  if (!clean) return false;
+  if (!isLikelyEnglishText(clean)) return false;
+  if (SHALLOW_TERM_RE.test(clean)) return false;
+  const words = clean.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w));
+  if (words.length < 3) return false;
+  if (!SPEECH_WISDOM_SIGNAL_RE.test(clean)) return false;
+  const dur = Number(durationSec || 0);
+  if (dur > 0 && dur < 18) return false;
   return true;
 }
 
@@ -169,24 +188,31 @@ function cleanWisdomTitle(raw = "", fallback = "Monochrome Wisdom Clip") {
 
 function guessSpeakerFromTitle(title = "") {
   const known = [
-    "The Weeknd",
+    "Denzel Washington",
+    "Steve Harvey",
+    "Jim Rohn",
+    "Les Brown",
+    "Eric Thomas",
+    "Morgan Freeman",
+    "Kobe Bryant",
+    "David Goggins",
+    "Jocko Willink",
+    "Matthew McConaughey",
+    "Marcus Aurelius",
+    "Seneca",
+    "Epictetus",
+    "Simon Sinek",
+    "Mel Robbins",
+    "Jordan Peterson",
+    "Keanu Reeves",
+    "Cillian Murphy",
+    "Pharrell Williams",
     "Tyler, the Creator",
     "Tyler the Creator",
-    "Kobe Bryant",
-    "Denzel Washington",
     "Kendrick Lamar",
     "J. Cole",
     "J Cole",
     "Nipsey Hussle",
-    "BruceDropEmOff",
-    "Morgan Freeman",
-    "Keanu Reeves",
-    "Cillian Murphy",
-    "David Goggins",
-    "Matthew McConaughey",
-    "A$AP Rocky",
-    "Asap Rocky",
-    "Marcus Aurelius",
   ];
   const low = String(title || "").toLowerCase();
   for (const name of known) {
@@ -480,7 +506,7 @@ async function searchPinterestWisdomPins(query, limit = 4) {
     urls.slice(0, Math.min(10, limit * 2 + 2)).map((u) => resolvePinterestPinVideo(u, { timeoutMs: 8000 }))
   );
   for (const pin of checks) {
-    if (pin && pin.hasVideo && isLikelyEnglishText(pin.title)) {
+    if (pin && pin.hasVideo && isSpeechWisdomCandidate(pin.title, 0)) {
       out.push({
         id: buildWisdomId("wis_pin", pin.pinId || pin.title),
         platform: "pinterest",
@@ -525,7 +551,7 @@ export async function searchDailymotionWisdom(query, limit = 4) {
         if (dur < 22 || dur > 600) continue;
         if (row?.language && !/^en/i.test(String(row.language))) continue;
         const title = cleanWisdomTitle(row?.title || "");
-        if (SHALLOW_TERM_RE.test(title) || !isLikelyEnglishText(title)) continue;
+        if (!isSpeechWisdomCandidate(title, dur)) continue;
         if (!isLikelyEnglishText(row?.["owner.screenname"] || "")) continue;
         seenIds.add(row.id);
         out.push({
@@ -564,11 +590,12 @@ async function searchYouTubeWisdom(query, limit = 4) {
     if (seen.has(id)) continue;
     seen.add(id);
     const title = cleanWisdomTitle(m[2]);
-    if (/reaction|full movie|official music video|lyrics|remix|vlog/i.test(title) || !isLikelyEnglishText(title)) continue;
+    if (/full movie|vlog/i.test(title)) continue;
     const chunk = res.text.slice(m.index, Math.min(res.text.length, m.index + 1400));
     const lenM = chunk.match(/"lengthText":\{[^}]*"simpleText":"(\d+):(\d+)"/);
     const durationSec = lenM ? Number(lenM[1]) * 60 + Number(lenM[2]) : 0;
     if (durationSec > 900) continue;
+    if (!isSpeechWisdomCandidate(title, durationSec)) continue;
     out.push({
       id: buildWisdomId("wis_yt", id),
       platform: "youtube",
@@ -601,7 +628,7 @@ async function searchSocialReelsWisdom(query, limit = 3) {
     seen.add(link);
     const plat = /instagram\.com/i.test(link) ? "instagram" : "facebook";
     const title = cleanWisdomTitle(itemM[1], `${plat.toUpperCase()} Wisdom Reel`);
-    if (!isLikelyEnglishText(title)) continue;
+    if (!isSpeechWisdomCandidate(title, 0)) continue;
     out.push({
       id: buildWisdomId(`wis_${plat.slice(0, 2)}`, link),
       platform: plat,
@@ -642,7 +669,7 @@ export async function discoverWisdomVideos({ vibe = "all", query = "", limit = 1
   const seenUrls = new Set();
   for (const item of combined) {
     const key = String(item.sourceUrl || "").toLowerCase().replace(/\/$/, "");
-    if (!key || seenUrls.has(key) || !isLikelyEnglishText(item.title)) continue;
+    if (!key || seenUrls.has(key) || !isSpeechWisdomCandidate(item.title, item.durationSec)) continue;
     seenUrls.add(key);
     deduped.push({
       ...item,

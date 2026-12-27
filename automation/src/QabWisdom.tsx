@@ -230,6 +230,7 @@ const WisdomClipScene: React.FC<{
           speakerCutoutSrc={seg.speakerCutoutSrc ? resolveAssetUrl(seg.speakerCutoutSrc) : undefined}
           startFromFrame={startFrom}
           captions={seg.captions || []}
+          visualBeats={seg.visualBeats}
           title={seg.title || "Life Wisdom"}
           speaker={seg.speaker || "Reflection"}
           brandHandle={brandHandle || "@qabid1"}

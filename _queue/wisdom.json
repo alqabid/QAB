@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:13:28.272Z",
+  "updatedAt": "2026-12-27T12:27:54.137Z",
   "items": [
     {
       "id": "wis_yt_y2nbbocplm_md5p",
@@ -26,26 +26,6 @@
       "publishedAt": "2026-12-27T12:13:24.278Z"
     },
     {
-      "id": "wis_yt_jgpwz6is1a_md5p",
-      "platform": "youtube",
-      "title": "Nipsey Hussle",
-      "speaker": "Nipsey Hussle",
-      "sourceUrl": "https://www.youtube.com/watch?v=JGPwZ6iS1AU",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/JGPwZ6iS1AU/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:56:53.149Z",
-      "vibe": "all",
-      "wisdomScore": 51
-    },
-    {
       "id": "wis_yt_z2qecwtdrc_md5p",
       "platform": "youtube",
       "title": "Nipsey Hussle Motivational Interview “That’s Why I Call My Thing The marathon,” Inspirational TM",
@@ -64,147 +44,6 @@
       "createdAt": "2026-12-27T11:56:53.149Z",
       "vibe": "all",
       "wisdomScore": 65
-    },
-    {
-      "id": "wis_dm_x8wd9ry_md5b",
-      "platform": "dailymotion",
-      "title": "J. Cole-7 Minute Drill (Kendrick Lamar Diss)",
-      "speaker": "Dj Delz",
-      "sourceUrl": "https://www.dailymotion.com/video/x8wd9ry",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/W4hA-1eoLR4lRe9Ji/x480",
-      "durationSec": 522,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:56:53.135Z",
-      "vibe": "all",
-      "wisdomScore": 51
-    },
-    {
-      "id": "wis_dm_x9z6dsg_md5b",
-      "platform": "dailymotion",
-      "title": "Rapsody Talks Hip Hop, Working with Kendrick Lamar & J. Cole",
-      "speaker": "Essence Content",
-      "sourceUrl": "https://www.dailymotion.com/video/x9z6dsg",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/ZzL9G1fWdMyMmKEQS/x480",
-      "durationSec": 250,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 5m Long",
-        "detail": "250s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (5m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:56:53.135Z",
-      "vibe": "all",
-      "wisdomScore": 71
-    },
-    {
-      "id": "wis_dm_x7ujmfm_md5b",
-      "platform": "dailymotion",
-      "title": "Twitter Is Trying To Cancel Kendrick Lamar & J. Cole",
-      "speaker": "HipHopDX",
-      "sourceUrl": "https://www.dailymotion.com/video/x7ujmfm",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/SIL9I1gwiWuUr-Nac/x480",
-      "durationSec": 159,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 3m Long",
-        "detail": "159s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:56:53.135Z",
-      "vibe": "all",
-      "wisdomScore": 71
-    },
-    {
-      "id": "wis_pin_4854036661_291r",
-      "platform": "pinterest",
-      "title": "Funny rappers pictures",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/485403666110786504/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/expMp4/63/17/c3/6317c3bc8c179609b8b3af1743977de7_720w.mp4",
-      "hlsVideoUrl": "https://v1.pinimg.com/videos/iht/hls/63/17/c3/6317c3bc8c179609b8b3af1743977de7.m3u8",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:41:14.704Z",
-      "vibe": "all",
-      "wisdomScore": 5
-    },
-    {
-      "id": "wis_dm_x8e0nx4_28hb",
-      "platform": "dailymotion",
-      "title": "Find Your Way Back",
-      "speaker": "Goalcast",
-      "sourceUrl": "https://www.dailymotion.com/video/x8e0nx4",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/UF6SO1e0syBGLYDoy/x480",
-      "durationSec": 470,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "8m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:41:13.967Z",
-      "vibe": "all",
-      "wisdomScore": 51
-    },
-    {
-      "id": "wis_dm_x8ei9on_28ha",
-      "platform": "dailymotion",
-      "title": "Famous quotes by Steve Harvey only for youths that are worth sharing",
-      "speaker": "MotivQ Thought",
-      "sourceUrl": "https://www.dailymotion.com/video/x8ei9on",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/UIE-71epJZmo9bynx/x480",
-      "durationSec": 82,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 2m Long",
-        "detail": "82s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:41:13.966Z",
-      "vibe": "all",
-      "wisdomScore": 71
-    },
-    {
-      "id": "wis_yt_tly0pkwxcw_28gl",
-      "platform": "youtube",
-      "title": "Don't Be Afraid to Fail Big, To Dream Big - Denzel Washington",
-      "speaker": "Denzel Washington",
-      "sourceUrl": "https://www.youtube.com/watch?v=tlY0PkWxCW8",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/tlY0PkWxCW8/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-27T11:41:13.941Z",
-      "vibe": "all",
-      "wisdomScore": 58
     },
     {
       "id": "wis_yt_bxyejlbflk_28gk",
@@ -244,27 +83,6 @@
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
       "status": "PUBLISHED",
-      "createdAt": "2026-12-17T01:46:52.182Z",
-      "vibe": "all",
-      "wisdomScore": 45
-    },
-    {
-      "id": "wis_pin_1142084786_fd06",
-      "platform": "pinterest",
-      "title": "The weekendnd videos aesthetic",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.pinterest.com/pin/1142084786799251085/",
-      "directVideoUrl": "https://v1.pinimg.com/videos/iht/expMp4/75/62/2e/75622e2170f9ed15dd25d9fc2bcc7a75_540w.mp4",
-      "hlsVideoUrl": "https://v1.pinimg.com/videos/iht/hls/75/62/2e/75622e2170f9ed15dd25d9fc2bcc7a75.m3u8",
-      "thumbnailUrl": "https://i.pinimg.com/originals/d5/3b/01/d53b014d86a6b6761bf649a0ed813c2b.png",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
       "createdAt": "2026-12-17T01:46:52.182Z",
       "vibe": "all",
       "wisdomScore": 45
@@ -366,26 +184,6 @@
       "publishedAt": "2026-12-17T01:52:57.303Z"
     },
     {
-      "id": "wis_dm_x8kph6w_fc74",
-      "platform": "dailymotion",
-      "title": "How Kobe Bryant Inspired Me to Work Harder",
-      "speaker": "Goalcast",
-      "sourceUrl": "https://www.dailymotion.com/video/x8kph6w",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/UvzT81epTwZz5Pvvb/x480",
-      "durationSec": 154,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 3m Long",
-        "detail": "154s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (3m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-17T01:46:51.136Z",
-      "vibe": "all",
-      "wisdomScore": 71
-    },
-    {
       "id": "wis_dm_x5voqst_fc74",
       "platform": "dailymotion",
       "title": "Kobe bryant interview and teammates",
@@ -474,26 +272,6 @@
       "publishedAt": "2026-12-15T22:36:15.905Z"
     },
     {
-      "id": "wis_dm_x97cjd0_vqzf",
-      "platform": "dailymotion",
-      "title": "You Should Never Break Anyone's Trust",
-      "speaker": "Funreels",
-      "sourceUrl": "https://www.dailymotion.com/video/x97cjd0",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/XB1W41gsXJl1Dpnyw/x480",
-      "durationSec": 316,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 6m Long",
-        "detail": "316s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (6m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:27:59.451Z",
-      "vibe": "real-talk",
-      "wisdomScore": 71
-    },
-    {
       "id": "wis_dm_x8qpwc5_vqzf",
       "platform": "dailymotion",
       "title": "Respect Best Motivational Speech. Life Lesson",
@@ -578,26 +356,6 @@
       "wisdomScore": 58
     },
     {
-      "id": "wis_dm_x6hblzm_v8cr",
-      "platform": "dailymotion",
-      "title": "10 LAZY BEAUTY HACKS THAT WORK TRIED AND TESTED",
-      "speaker": "5-Minute Crafts",
-      "sourceUrl": "https://www.dailymotion.com/video/x6hblzm",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/NMyqI1gCCrUHrFgGr/x480",
-      "durationSec": 516,
-      "formatAdvice": {
-        "recommendedMode": "long",
-        "maxLongSec": 420,
-        "badge": "Long Clip (>7m)",
-        "detail": "9m exceeds the 7m ceiling. Extract the strongest 55s as a Short OR cap Long edit at 7 minutes."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:27:35.307Z",
-      "vibe": "musicians",
-      "wisdomScore": 51
-    },
-    {
       "id": "wis_dm_x8m7zo_v8cr",
       "platform": "dailymotion",
       "title": "2pac medley rien a perdre et mon public tupac",
@@ -620,46 +378,6 @@
       "youtubeUrl": "https://www.youtube.com/shorts/B8MlJyToUHI",
       "renderedTitle": "Keep Your Sense of Humor Through the Pain and Rain",
       "publishedAt": "2026-12-16T10:18:54.798Z"
-    },
-    {
-      "id": "wis_dm_x8o0jq_v8cr",
-      "platform": "dailymotion",
-      "title": "2pac hommage son triste exclus tupac",
-      "speaker": "2pac_resurrection",
-      "sourceUrl": "https://www.dailymotion.com/video/x8o0jq",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s2.dmcdn.net/v/tY361gsQ3gzw8W1q/x480",
-      "durationSec": 267,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 5m Long",
-        "detail": "267s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (5m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:27:35.307Z",
-      "vibe": "musicians",
-      "wisdomScore": 71
-    },
-    {
-      "id": "wis_dm_x4vi58g_v8cr",
-      "platform": "dailymotion",
-      "title": "Audio Push - Pharrell Taught Us To Work On Music With No Fears (247HH Exclusive) (247HH Exclusiv",
-      "speaker": "247HH.com",
-      "sourceUrl": "https://www.dailymotion.com/video/x4vi58g",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://s1.dmcdn.net/v/HaVe01gy31DzUO3Qf/x480",
-      "durationSec": 210,
-      "formatAdvice": {
-        "recommendedMode": "choice",
-        "maxLongSec": 420,
-        "badge": "Choose: Short or 4m Long",
-        "detail": "210s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (4m max 7m)."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:27:35.307Z",
-      "vibe": "musicians",
-      "wisdomScore": 71
     },
     {
       "id": "wis_yt_dlmaiyd7j4_ub7y",
@@ -693,26 +411,6 @@
       "sourceUrl": "https://www.youtube.com/watch?v=osyMna3cbjM",
       "directVideoUrl": "",
       "thumbnailUrl": "https://i.ytimg.com/vi/osyMna3cbjM/hqdefault.jpg",
-      "durationSec": 0,
-      "formatAdvice": {
-        "recommendedMode": "short",
-        "maxLongSec": 420,
-        "badge": "Native Short Size",
-        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
-      },
-      "status": "READY",
-      "createdAt": "2026-12-15T22:26:52.366Z",
-      "vibe": "celebrities",
-      "wisdomScore": 45
-    },
-    {
-      "id": "wis_yt_8updyzea1w_ub7y",
-      "platform": "youtube",
-      "title": "Steve Harvey",
-      "speaker": "Speaker",
-      "sourceUrl": "https://www.youtube.com/watch?v=8uPDyzeA1_w",
-      "directVideoUrl": "",
-      "thumbnailUrl": "https://i.ytimg.com/vi/8uPDyzeA1_w/hqdefault.jpg",
       "durationSec": 0,
       "formatAdvice": {
         "recommendedMode": "short",

@@ -20,9 +20,11 @@ import {
   discoverWisdomVideos,
   inspectWisdomUrl,
   isLikelyEnglishText,
+  isSpeechWisdomCandidate,
   normalizeWisdomUrlKey,
   resolvePinterestPinVideo,
 } from "./lib/wisdom-scout.mjs";
+import { detectMusicOrFiller } from "./lib/curation.mjs";
 export { normalizeWisdomUrlKey };
 import { buildDocumentaryCaptionPages } from "./documentary.mjs";
 import { isEnglishTranscript, measureAudioVolume, transcribeClip } from "./transcribe.mjs";
@@ -31,6 +33,7 @@ import { getBundleUrl } from "./render-short.mjs";
 import { checkYouTubeAuthFiles, uploadShortToYouTube } from "./upload-youtube.mjs";
 import { summarizeError, writeEngineStatus } from "./lib/engine-status.mjs";
 import { extractBestVideoFrameThumbnail, normalizeThumbnailMode } from "./lib/video-frame-thumb.mjs";
+import { planWisdomVisualBeats } from "./lib/wisdom-director.mjs";
 
 const FPS = 30;
 const SHORT_MAX_SEC = 58.5;
@@ -56,7 +59,10 @@ export function loadWisdomDb(filePath = PATHS.wisdomJson) {
         updatedAt: String(parsed?.updatedAt || ""),
         items: items.filter((row) => {
           const st = String(row?.status || "").toUpperCase();
-          if (st === "READY" && !isLikelyEnglishText(row?.title || "")) return false;
+          if (st === "READY") {
+            if (!isLikelyEnglishText(row?.title || "")) return false;
+            if (!isSpeechWisdomCandidate(row?.title || "", row?.durationSec || 0)) return false;
+          }
           return true;
         }),
         publishedUrls: Array.from(pubSet).slice(0, 500),
@@ -756,13 +762,23 @@ async function prepareWisdomSegmentMedia({
         `Non-English clip rejected (detected="${tr?.detectedLanguage || "non-en"}", sample="${segTranscript.slice(0, 60)}")`
       );
     }
+    const musicCheck = detectMusicOrFiller({ title: cand?.title || "" }, tr, exactDurSec);
+    if (!musicCheck.ok) {
+      throw new Error(`Music/non-speech clip rejected: ${musicCheck.reason}`);
+    }
+    const wps = spokenWords.length / Math.max(1, exactDurSec);
+    if ((exactDurSec >= 14 && spokenWords.length < 14) || (exactDurSec >= 18 && wps < 0.72)) {
+      throw new Error(
+        `Music/low-speech clip rejected (${spokenWords.length} words in ${exactDurSec.toFixed(1)}s, ${wps.toFixed(2)} wps)`
+      );
+    }
     if (spokenWords.length >= 3) {
       captionPages = formatWordsToCaptionPages(spokenWords);
     } else {
       console.warn("[WISDOM:STT] No spoken words detected; leaving captions empty instead of guessing from page title.");
     }
   } catch (sttErr) {
-    if (/Non-English clip rejected/i.test(String(sttErr?.message || ""))) {
+    if (/Non-English clip rejected|Music\/non-speech clip rejected|Music\/low-speech clip rejected/i.test(String(sttErr?.message || ""))) {
       throw sttErr;
     }
     console.warn(`[WISDOM:STT] seg=${segIndex + 1} transcription failed: ${String(sttErr?.message || sttErr)}`);
@@ -874,6 +890,7 @@ export async function produceWisdomVideo(opts = {}) {
           if (!urlKey || triedUrls.has(urlKey) || seenMirrorKeys.has(urlKey)) continue;
           if (!mirrorRank[c.platform]) continue;
           if (!isLikelyEnglishText(c.title)) continue;
+          if (!isSpeechWisdomCandidate(c.title, c.durationSec)) continue;
           const overlaps = hasTopicOverlap(item.title, c.title);
           if (isSpecificUserPick && !overlaps) continue;
           seenMirrorKeys.add(urlKey);
@@ -1003,6 +1020,15 @@ export async function produceWisdomVideo(opts = {}) {
       ? stripEmojisAndNoise(item.title).slice(0, 68)
       : segDerived.thumbQuote.slice(0, 68);
 
+    const visualBeats = await planWisdomVisualBeats({
+      captions: prepared.captionPages,
+      transcript: prepared.segTranscript,
+      durationSec: prepared.exactDurSec,
+      speaker: String(item.speaker || "Speaker"),
+      title: cleanSegTitle || "Life Wisdom",
+      fps: FPS,
+    });
+
     segments.push({
       id: item.id || `seg-${i + 1}`,
       countdownNumber: isCountdown ? i + 1 : undefined,
@@ -1015,6 +1041,7 @@ export async function produceWisdomVideo(opts = {}) {
       videoDurationFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
       durationInFrames: Math.max(60, Math.round(prepared.exactDurSec * FPS)),
       captions: prepared.captionPages,
+      visualBeats,
     });
   }
 
@@ -1082,7 +1109,7 @@ export async function produceWisdomVideo(opts = {}) {
     durationInFrames: segments.reduce((a, s) => a + s.durationInFrames + (isCountdown ? 42 : 0), 0) + (isCountdown || requestedAspect === "16:9" ? 60 : 0),
     segments,
     musicSrc,
-    musicBaseVolume: 0.055,
+    musicBaseVolume: 0.018,
   };
 
   const compId = requestedAspect === "16:9" ? "QabWisdomLong" : "QabWisdomShort";

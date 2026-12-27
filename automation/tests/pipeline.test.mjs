@@ -86,15 +86,20 @@ import {
   buildWisdomFallbackQueries,
   extractTopicSearchQuery,
   hasTopicOverlap,
+  loadWisdomDb,
   normalizeShortEditStyle,
 } from "../scripts/wisdom.mjs";
+import { planWisdomVisualBeats } from "../scripts/lib/wisdom-director.mjs";
 import {
   normalizeThumbnailMode,
   pickVideoThumbTimestamps,
   scoreVideoThumbFrame,
 } from "../scripts/lib/video-frame-thumb.mjs";
-import { isLikelyEnglishText } from "../scripts/lib/wisdom-scout.mjs";
-import { isLikelyEnglishText as apiIsLikelyEnglishText } from "../../docs/api/_wisdom-scout.js";
+import { isLikelyEnglishText, isSpeechWisdomCandidate } from "../scripts/lib/wisdom-scout.mjs";
+import {
+  isLikelyEnglishText as apiIsLikelyEnglishText,
+  isSpeechWisdomCandidate as apiIsSpeechWisdomCandidate,
+} from "../../docs/api/_wisdom-scout.js";
 import { isEnglishTranscript } from "../scripts/transcribe.mjs";
 import {
   PIPELINE_STAGES,
@@ -2614,4 +2619,102 @@ test("Batch 2 Shotcraft + Remocn + anything2explainer modules and editorial-expl
 
   const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
   assert.match(appJs, /"editorial-explainer":/);
+});
+
+test("Wisdom speech-only gate purges songs/diss/gossip and visual director drives zero-fake-date beats", async () => {
+  const rejectTitles = [
+    "Nipsey Hussle",
+    "J. Cole-7 Minute Drill (Kendrick Lamar Diss)",
+    "Twitter Is Trying To Cancel Kendrick Lamar & J. Cole",
+    "Drake - God's Plan (Official Music Video)",
+    "21 Savage ft. Metro Boomin - Freestyle Type Beat",
+  ];
+  for (const t of rejectTitles) {
+    assert.equal(isSpeechWisdomCandidate(t, 120), false, `Engine should reject "${t}"`);
+    assert.equal(apiIsSpeechWisdomCandidate(t, 120), false, `API should reject "${t}"`);
+  }
+
+  const acceptTitles = [
+    "Denzel Washington Powerful Graduation Speech Life Lessons",
+    "Steve Harvey Motivational Advice on Faith and Overcoming Failure",
+    "Marcus Aurelius Stoic Wisdom on Emotional Discipline",
+  ];
+  for (const t of acceptTitles) {
+    assert.equal(isSpeechWisdomCandidate(t, 120), true, `Engine should accept "${t}"`);
+    assert.equal(apiIsSpeechWisdomCandidate(t, 120), true, `API should accept "${t}"`);
+  }
+
+  // loadWisdomDb purges non-speech READY rows while preserving PUBLISHED history
+  const tmpFile = path.join(os.tmpdir(), `wisdom-gate-${Date.now()}.json`);
+  fs.writeFileSync(
+    tmpFile,
+    JSON.stringify({
+      updatedAt: "",
+      items: [
+        { id: "bad-ready", status: "READY", title: "Nipsey Hussle", sourceUrl: "https://youtube.com/watch?v=abc" },
+        { id: "bad-diss", status: "READY", title: "J. Cole-7 Minute Drill (Kendrick Lamar Diss)", sourceUrl: "https://dailymotion.com/video/x1" },
+        { id: "good-ready", status: "READY", title: "Denzel Washington Life Lessons Graduation Speech", sourceUrl: "https://youtube.com/watch?v=def" },
+        { id: "old-pub", status: "PUBLISHED", title: "Nipsey Hussle", sourceUrl: "https://youtube.com/watch?v=pub1" },
+      ],
+      publishedUrls: [],
+    }),
+    "utf8"
+  );
+  try {
+    const cleaned = loadWisdomDb(tmpFile);
+    assert.deepEqual(cleaned.items.map((x) => x.id), ["good-ready", "old-pub"]);
+  } finally {
+    fs.unlinkSync(tmpFile);
+  }
+
+  // planWisdomVisualBeats produces distinct, transcript-grounded beats with NO fake dates/locations
+  const beats = await planWisdomVisualBeats({
+    transcript:
+      "Never confuse motion with progress. Give 100% effort every single morning. It is not talent, it is discipline that changes everything. First protect your peace, second stay patient, and third keep building.",
+    durationSec: 18,
+    speaker: "Denzel Washington",
+    title: "Put Discipline First",
+    fps: 30,
+    useLlm: false,
+  });
+  assert.ok(beats.length >= 3, `Expected >= 3 speech beats, got ${beats.length}`);
+  assert.equal(beats[0].startFrame, 0);
+  assert.equal(beats[beats.length - 1].endFrame, 540);
+  for (let i = 0; i < beats.length; i++) {
+    assert.equal(beats[i].mentionedYear, undefined, `Beat ${i} invented a fake year: ${beats[i].mentionedYear}`);
+    assert.equal(beats[i].mentionedLocation, undefined, `Beat ${i} invented a fake location`);
+    if (i > 0) {
+      assert.notEqual(beats[i].sceneKind, beats[i - 1].sceneKind, `Repeated sceneKind at beat ${i}`);
+      assert.equal(beats[i].startFrame, beats[i - 1].endFrame, `Expected contiguous frames between beat ${i - 1} and ${i}`);
+    }
+  }
+  assert.equal(beats.some((b) => b.sceneKind === "number-impact" && /100%/.test(b.metricValue || "")), true);
+  assert.equal(beats.some((b) => b.sceneKind === "contrast-shift"), true);
+
+  // DossierVerticalShortStage no longer renders unconditional fallback date/globe
+  const deskSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DossierDeskScenes.tsx"), "utf8");
+  const verticalStage = deskSrc.split("export const DossierVerticalShortStage")[1]?.split("const WORLD_ZONES")[0] || "";
+  assert.ok(verticalStage.length > 200);
+  assert.equal(verticalStage.includes('parseDossierDate("", title)'), false);
+  assert.equal(verticalStage.includes("[-74, 40.7]"), false);
+  assert.match(verticalStage, /activeBeat\?\.mentionedYear/);
+  assert.match(verticalStage, /activeBeat\?\.mentionedLocation/);
+
+  // wisdom.mjs wires detectMusicOrFiller + planWisdomVisualBeats + quiet music bed
+  const wisdomSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
+  assert.match(wisdomSrc, /detectMusicOrFiller/);
+  assert.match(wisdomSrc, /planWisdomVisualBeats/);
+  assert.match(wisdomSrc, /musicBaseVolume:\s*0\.018/);
+
+  // Zero forbidden SVG turbulence or non-deterministic frame hook across src
+  for (const rel of [
+    "src/motion/wisdomBeats.ts",
+    "src/motion/ShortMotionGraphics.tsx",
+    "src/motion/DossierDeskScenes.tsx",
+    "src/QabWisdom.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
+    assert.equal(/<feTurbulence/.test(src), false, `Found feTurbulence in ${rel}`);
+    assert.equal(/\buseFrame\(/.test(src), false, `Found forbidden frame hook in ${rel}`);
+  }
 });

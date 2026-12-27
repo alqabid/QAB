@@ -14,6 +14,7 @@ import {
 import { evolvePath } from "@remotion/paths";
 import { ImanStudioBackdrop3D, MagnatesParallaxBackdrop3D } from "./ThreeDStage";
 import { DossierVerticalShortStage } from "./DossierDeskScenes";
+import { deriveSpeechVisualBeats } from "./wisdomBeats";
 import {
   BlurInKineticText,
   ChatMessageThread,
@@ -26,7 +27,7 @@ import {
   RadialSignalGrid,
   Vertical3DTickerWall,
 } from "./ShotcraftPrimitives";
-import type { CaptionPage } from "../types";
+import type { CaptionPage, WisdomVisualBeat } from "../types";
 
 const INTER_FONT = "'Plus Jakarta Sans', Inter, -apple-system, sans-serif";
 const SERIF_FONT = "'DM Serif Display', Georgia, serif";
@@ -472,12 +473,10 @@ export const ShortMotionHudOverlay: React.FC<{
 };
 
 /**
- * Multi-Scene Pro 3D Motion Graphics Director for Shorts, Wisdom & Story Videos.
- * Cycles smoothly across 4 distinct elite YouTube aesthetics every ~3.5s (105 frames):
- *  - Beat 0: Iman Gadzhi 3D Perspective-Tilted Glass Card + Rolling Counter / Mixed-Weight Bloom
- *  - Beat 1: MagnatesMedia 4-Layer Volumetric Amber Light-Pillar 3D Parallax
- *  - Beat 2: Fern Architectural Off-White Drafting Blueprint Break w/ Hand-Drawn Callout Frame
- *  - Beat 3: Iman Gadzhi Cinema + Floating Tilted Takeaway Card
+ * Speech-Driven Pro 3D Motion Graphics Director for Shorts, Wisdom & Story Videos.
+ * Reads Whisper-timed `visualBeats` (or auto-derives them directly from `captions` via
+ * `deriveSpeechVisualBeats`) so every single scene visually illustrates what the speaker
+ * is ACTUALLY saying right now — never repeating static title cards or fake dates!
  * Note: Parent owns the main speech `<Audio>` element so narration is NEVER dropped or doubled!
  */
 export const ShortAnimatedGraphicsStage: React.FC<{
@@ -488,6 +487,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
   speakerCutoutSrc?: string;
   startFromFrame?: number;
   captions: CaptionPage[];
+  visualBeats?: WisdomVisualBeat[];
   title: string;
   speaker: string;
   brandHandle: string;
@@ -500,6 +500,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
   speakerCutoutSrc,
   startFromFrame = 0,
   captions,
+  visualBeats,
   title,
   speaker,
   brandHandle,
@@ -511,13 +512,34 @@ export const ShortAnimatedGraphicsStage: React.FC<{
   const safeStart = Math.max(0, Number(startFromFrame) || 0);
   const portraitSrc = speakerCutoutSrc || faceImageSrc || "";
 
-  const words = String(title || "Quiet Discipline Builds Empires").trim().split(/\s+/);
-  const splitIdx = Math.max(1, Math.min(words.length - 1, Math.ceil(words.length / 2)));
-  const topLine = words.slice(0, splitIdx).join(" ");
-  const bottomLine = words.slice(splitIdx).join(" ") || words[0];
-  const metric = extractLeadingMetric(title);
+  const beats =
+    Array.isArray(visualBeats) && visualBeats.length > 0
+      ? visualBeats
+      : deriveSpeechVisualBeats(captions, durationInFrames, fps, speaker, title);
+  let activeIdx = beats.findIndex((b) => frame >= b.startFrame && frame < b.endFrame);
+  if (activeIdx < 0) {
+    for (let i = beats.length - 1; i >= 0; i--) {
+      if (frame >= beats[i].startFrame) {
+        activeIdx = i;
+        break;
+      }
+    }
+    if (activeIdx < 0) activeIdx = 0;
+  }
+  const activeBeat = beats[activeIdx] || beats[beats.length - 1];
+  const localFrame = Math.max(0, frame - (activeBeat?.startFrame || 0));
+  const beatDur = Math.max(30, (activeBeat?.endFrame || durationInFrames) - (activeBeat?.startFrame || 0));
+  const beatAccent = activeBeat?.accentColor || accentColor;
 
-  // VINTAGE DOSSIER PRO: Physical mahogany desk, split-flap calendar, brass d3-geo globe & red-stamp quote cards
+  const beatWords = String(activeBeat?.headline || title || "Stay Disciplined").trim().split(/\s+/);
+  const splitIdx = Math.max(1, Math.min(beatWords.length - 1, Math.ceil(beatWords.length / 2)));
+  const topLine = beatWords.slice(0, splitIdx).join(" ");
+  const bottomLine = beatWords.slice(splitIdx).join(" ") || beatWords[0];
+  const metric = activeBeat?.metricValue
+    ? { prefix: "", num: activeBeat.metricValue, suffix: activeBeat.metricLabel || "" }
+    : extractLeadingMetric(activeBeat?.spokenExcerpt || "");
+
+  // VINTAGE DOSSIER PRO: Speech-driven archival walnut desk (ZERO fake dates or fake globes)
   if (mode === "vintage-dossier") {
     return (
       <DossierVerticalShortStage
@@ -527,6 +549,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
         speakerCutoutSrc={speakerCutoutSrc}
         startFromFrame={safeStart}
         captions={captions}
+        visualBeats={beats}
         title={title}
         speaker={speaker}
         brandHandle={brandHandle}
@@ -534,85 +557,119 @@ export const ShortAnimatedGraphicsStage: React.FC<{
     );
   }
 
-  // EDITORIAL EXPLAINER: 3-beat rotating Vox/Shotcraft/Remocn explainer stage (Grid -> Chat -> Causal Loop)
+  // EDITORIAL EXPLAINER: Speech-driven Vox/Shotcraft/Remocn explainer scenes
   if (mode === "editorial-explainer") {
-    const EXP_BEAT = 105;
-    const expIdx = Math.floor(frame / EXP_BEAT) % 3;
-    const expLocal = frame % EXP_BEAT;
-    const firstCaptionText =
-      captions?.[0]?.words?.map((w) => w.text).join(" ") ||
-      `${title}`;
-    const chatMessages = [
-      { from: "them" as const, text: `Why does ${speaker || "this"} stand out?`, reaction: "★" },
-      { from: "me" as const, text: firstCaptionText.slice(0, 58), reaction: "✓" },
-      { from: "them" as const, text: bottomLine.length > 6 ? bottomLine : "Consistency compounds every day.", reaction: "🔥" },
-    ];
-    const loopSteps = [
-      { step: "01", title: topLine.slice(0, 20) || "Notice", detail: "Spot the quiet shift early." },
-      { step: "02", title: bottomLine.slice(0, 20) || "Commit", detail: "Repeat the right habit daily." },
-      { step: "03", title: "Compound", detail: "Small edges turn into outcomes." },
-    ];
+    const expKind = activeBeat?.sceneKind || "kinetic-statement";
+    const isLight = expKind === "contrast-shift" || expKind === "number-impact";
+    const chatMessages =
+      activeBeat?.threadLines && activeBeat.threadLines.length > 0
+        ? activeBeat.threadLines
+        : [
+            { from: "them" as const, text: activeBeat?.eyebrow || `${speaker || "Speaker"}`, reaction: "★" },
+            { from: "me" as const, text: (activeBeat?.spokenExcerpt || activeBeat?.headline || title).slice(0, 68), reaction: "✓" },
+          ];
+    const loopSteps =
+      activeBeat?.loopSteps && activeBeat.loopSteps.length > 0
+        ? activeBeat.loopSteps
+        : [
+            { step: "01", title: topLine.slice(0, 20) || "Listen", detail: (activeBeat?.spokenExcerpt || title).slice(0, 38) },
+            { step: "02", title: activeBeat?.highlightWord || "Apply", detail: "Turn spoken wisdom into daily action." },
+            { step: "03", title: "Grow", detail: "Repeat until discipline becomes habit." },
+          ];
 
     return (
-      <AbsoluteFill style={{ overflow: "hidden", backgroundColor: expIdx === 0 ? "#F3F2EE" : "#040814" }}>
-        {expIdx === 0 && (
+      <AbsoluteFill style={{ overflow: "hidden", backgroundColor: isLight ? "#F3F2EE" : "#040814" }}>
+        {isLight && (
           <RadialSignalGrid
-            title={metric ? `${metric.prefix}${metric.num}${metric.suffix ? " " + metric.suffix.trim() : ""}` : topLine}
-            subtitle={bottomLine}
-            flagRatio={0.32}
+            title={
+              activeBeat?.metricValue
+                ? `${activeBeat.metricValue} ${activeBeat.metricLabel || ""}`.trim()
+                : activeBeat?.contrastRight || activeBeat?.headline || topLine
+            }
+            subtitle={activeBeat?.contrastLeft ? `Not ${activeBeat.contrastLeft}` : activeBeat?.spokenExcerpt?.slice(0, 68) || bottomLine}
+            flagRatio={0.34}
             dark={false}
             accentColor="#E11D48"
-            localFrame={expLocal}
+            localFrame={localFrame}
           />
         )}
-        {expIdx === 1 && (
+        {!isLight && expKind === "quote-thread" && (
           <AbsoluteFill style={{ backgroundColor: "#040814", justifyContent: "center", alignItems: "center", padding: isVertical ? "0 44px" : "0 120px" }}>
             <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
             <div style={{ zIndex: 20, width: "100%", display: "flex", justifyContent: "center" }}>
               <ChatMessageThread
                 messages={chatMessages}
-                senderLabel={speaker || "FIELD NOTES"}
-                accentColor="#6E6BF5"
-                localFrame={expLocal}
+                senderLabel={activeBeat?.eyebrow || speaker || "REAL TALK"}
+                accentColor={beatAccent}
+                localFrame={localFrame}
                 width={isVertical ? 900 : 940}
               />
             </div>
           </AbsoluteFill>
         )}
-        {expIdx === 2 && (
+        {!isLight && expKind === "step-loop" && (
           <AbsoluteFill style={{ backgroundColor: "#040814", justifyContent: "center", alignItems: "center", padding: isVertical ? "0 40px" : "0 80px" }}>
-            <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#F59E0B" />
+            <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={beatAccent} />
             <div style={{ position: "absolute", top: isVertical ? 120 : 54, left: 60, right: 60, zIndex: 22, display: "flex", justifyContent: "center" }}>
               <BlurInKineticText
-                text={title}
-                startFrame={expLocal}
+                text={activeBeat?.headline || title}
+                startFrame={localFrame}
                 fontSize={isVertical ? 52 : 54}
                 align="center"
-                accentColor={accentColor}
-                heroWord={bottomLine.split(/\s+/)[0]}
+                accentColor={beatAccent}
+                heroWord={activeBeat?.highlightWord}
               />
             </div>
             <div style={{ zIndex: 22, marginTop: isVertical ? 120 : 100 }}>
-              <CycleProcessNodes steps={loopSteps} accentColor={accentColor} localFrame={expLocal} compact={isVertical} />
+              <CycleProcessNodes steps={loopSteps} accentColor={beatAccent} localFrame={localFrame} compact={isVertical} />
             </div>
           </AbsoluteFill>
         )}
-        {expLocal < 12 && <FlashCutBloom duration={10} localFrame={expLocal} peakOpacity={0.62} />}
+        {!isLight && expKind !== "quote-thread" && expKind !== "step-loop" && (
+          <AbsoluteFill style={{ backgroundColor: "#040814", justifyContent: "center", alignItems: "center", padding: isVertical ? "0 54px" : "0 110px", gap: isVertical ? 36 : 56, flexDirection: isVertical ? "column" : "row" }}>
+            <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={beatAccent} />
+            <div style={{ zIndex: 22 }}>
+              <ClipHeroCard
+                videoSrc={videoSrc || undefined}
+                imageSrc={!videoSrc ? portraitSrc || undefined : undefined}
+                startFromFrame={safeStart}
+                width={isVertical ? 820 : 660}
+                height={isVertical ? 520 : 410}
+                caption={activeBeat?.eyebrow || speaker || "FEATURED"}
+                accentColor={beatAccent}
+                rotateY={isVertical ? -4 : 7}
+                rotateX={3}
+                localFrame={localFrame}
+              />
+            </div>
+            <div style={{ zIndex: 22, maxWidth: isVertical ? 820 : 540 }}>
+              <BlurInKineticText
+                text={activeBeat?.headline || title}
+                startFrame={localFrame}
+                fontSize={isVertical ? 54 : 52}
+                align={isVertical ? "center" : "left"}
+                accentColor={beatAccent}
+                heroWord={activeBeat?.highlightWord}
+              />
+            </div>
+          </AbsoluteFill>
+        )}
+        {localFrame < 12 && <FlashCutBloom duration={10} localFrame={localFrame} peakOpacity={0.62} />}
         <ProKineticCaptions
           captions={captions}
           frame={frame}
           fps={fps}
           isVertical={isVertical}
-          darkText={expIdx === 0}
+          darkText={isLight}
           bottomPx={isVertical ? 185 : 68}
         />
       </AbsoluteFill>
     );
   }
 
-  // KINETIC MINIMAL: Clean Iman Gadzhi midnight-navy dot-matrix + glowing editorial Serif/Sans
+  // KINETIC MINIMAL: Speech-synced Iman Gadzhi midnight-navy dot-matrix + active spoken headline
   if (mode === "kinetic-minimal") {
-    const enter = interpolate(frame, [0, 32], [0, 1], {
+    const enter = interpolate(localFrame, [0, 26], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: FLOW_EASE,
@@ -622,9 +679,9 @@ export const ShortAnimatedGraphicsStage: React.FC<{
 
     return (
       <AbsoluteFill style={{ backgroundColor: "#040814", overflow: "hidden" }}>
-        <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
+        <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={beatAccent} />
         <DimensionalRingCanvas
-          accentHex="#F59E0B"
+          accentHex={beatAccent}
           surfaceHex="#1A1E36"
           opacity={0.58}
           scale={isVertical ? 1.05 : 1.15}
@@ -644,7 +701,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
           }}
         >
           <span style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 28 : 22, color: "#94A3CE" }}>
-            {speaker || "Reflection"}
+            {activeBeat?.eyebrow || speaker || "Reflection"}
           </span>
           <span style={{ fontFamily: MONO_FONT, fontSize: isVertical ? 18 : 14, color: "rgba(255,255,255,0.5)" }}>
             {brandHandle || "@qabid1"}
@@ -655,26 +712,27 @@ export const ShortAnimatedGraphicsStage: React.FC<{
           <ImanGlassCard3D
             rotateY={-8 + Math.sin(frame * 0.015) * 4}
             rotateX={3}
-            translateY={interpolate(enter, [0, 1], [36, 0])}
-            scale={interpolate(enter, [0, 1], [0.92, 1])}
+            translateY={interpolate(enter, [0, 1], [32, 0])}
+            scale={interpolate(enter, [0, 1], [0.93, 1])}
             padding={isVertical ? "48px 46px" : "44px 62px"}
           >
             <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 30 : 26, color: "#94A3CE", marginBottom: 14, textAlign: "center" }}>
-              Core Perspective
+              {activeBeat?.eyebrow || "Spoken Wisdom"}
             </div>
             <BlurInKineticText
-              text={title || "Quiet Discipline Builds Empires"}
-              fontSize={isVertical ? 64 : 70}
+              text={activeBeat?.headline || title}
+              startFrame={localFrame}
+              fontSize={isVertical ? 62 : 68}
               fontWeight={800}
               align="center"
-              heroWord={bottomLine.split(/\s+/)[0]}
-              accentColor="#F59E0B"
+              heroWord={activeBeat?.highlightWord}
+              accentColor={beatAccent}
             />
             <div style={{ display: "flex", justifyContent: "center", marginTop: 26 }}>
               <svg width="280" height="14" viewBox="0 0 280 14">
                 <path
                   d={underlinePath}
-                  stroke="#6E6BF5"
+                  stroke={beatAccent}
                   strokeWidth={3}
                   fill="none"
                   strokeLinecap="round"
@@ -691,34 +749,38 @@ export const ShortAnimatedGraphicsStage: React.FC<{
     );
   }
 
-  // FULL PRO 3D MULTI-SCENE DIRECTOR (`animated-story`)
-  const BEAT_LEN = 105; // 3.5s per visual world switch
-  const beatIndex = Math.floor(frame / BEAT_LEN) % 4;
-  const localFrame = frame % BEAT_LEN;
-  const beatEnter = interpolate(localFrame, [0, 26], [0, 1], {
+  // FULL PRO 3D SPEECH-DRIVEN MULTI-SCENE DIRECTOR (`animated-story`)
+  const beatEnter = interpolate(localFrame, [0, 24], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: FLOW_EASE,
   });
-  const beatFade = interpolate(localFrame, [0, 8, BEAT_LEN - 8, BEAT_LEN], [0.15, 1, 1, 0.25], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const beatFade = interpolate(
+    localFrame,
+    [0, 8, Math.max(12, beatDur - 8), beatDur],
+    [0.2, 1, 1, 0.3],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
 
-  // Synced micro-SFX transitions across the clip duration
-  const totalBeats = Math.max(1, Math.ceil(durationInFrames / BEAT_LEN));
-  const sfxAudio = Array.from({ length: Math.min(8, totalBeats) }).map((_, bi) => {
-    const atFrame = bi * BEAT_LEN;
-    const sfxFile = bi % 3 === 1 ? "audio/whoosh.mp3" : bi % 3 === 2 ? "audio/camera-shutter.mp3" : "audio/pop-ding.mp3";
+  // Synced micro-SFX at REAL spoken beat boundaries (never a blind 105-frame timer!)
+  const sfxAudio = beats.slice(0, 8).map((b, bi) => {
+    const sfxFile =
+      b.sceneKind === "number-impact"
+        ? "audio/pop-ding.mp3"
+        : b.sceneKind === "contrast-shift"
+          ? "audio/camera-shutter.mp3"
+          : bi % 2 === 1
+            ? "audio/whoosh.mp3"
+            : "audio/pop-ding.mp3";
     return (
-      <Sequence key={`sfx-${bi}`} from={atFrame} durationInFrames={36}>
+      <Sequence key={`sfx-${b.id || bi}`} from={Math.max(0, b.startFrame)} durationInFrames={36}>
         <Audio src={staticFile(sfxFile)} volume={0.14} />
       </Sequence>
     );
   });
 
-  // Shared top header chrome (adapts dark/light for Fern blueprint beat)
-  const isLightBeat = beatIndex === 2;
+  const sceneKind = activeBeat?.sceneKind || "speaker-spotlight";
+  const isLightBeat = sceneKind === "contrast-shift";
   const topHeader = (
     <div
       style={{
@@ -738,7 +800,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
             width: 8,
             height: 8,
             borderRadius: "50%",
-            backgroundColor: isLightBeat ? "#111111" : "#6E6BF5",
+            backgroundColor: isLightBeat ? "#111111" : beatAccent,
           }}
         />
         <span
@@ -751,7 +813,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
             textTransform: "uppercase",
           }}
         >
-          {speaker || "PERSPECTIVE"}
+          {activeBeat?.eyebrow || speaker || "WISDOM"}
         </span>
       </div>
       <span
@@ -768,206 +830,66 @@ export const ShortAnimatedGraphicsStage: React.FC<{
 
   let sceneBody: React.ReactNode = null;
 
-  if (beatIndex === 0) {
-    // BEAT 0: Iman Gadzhi 3D Perspective-Tilted Frosted Glass Card + Rolling Counter / Mixed-Weight Bloom
-    const tiltY = interpolate(localFrame, [0, BEAT_LEN], [-13, -5], { extrapolateRight: "clamp" });
-    const pushScale = interpolate(localFrame, [0, BEAT_LEN], [0.95, 1.03], { extrapolateRight: "clamp" });
+  if (sceneKind === "number-impact" && metric) {
+    const tiltY = interpolate(localFrame, [0, beatDur], [-12, -4], { extrapolateRight: "clamp" });
+    const pushScale = interpolate(localFrame, [0, beatDur], [0.95, 1.03], { extrapolateRight: "clamp" });
+    const numericDisplay = `${metric.prefix}${metric.num}`.trim();
+    const hasNumericDigits = /\d/.test(numericDisplay);
 
     sceneBody = (
       <AbsoluteFill style={{ backgroundColor: "#040814", opacity: beatFade }}>
-        <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 70px" : "0 140px", zIndex: 20 }}>
+        <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={beatAccent} />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 68px" : "0 140px", zIndex: 20 }}>
           <ImanGlassCard3D
             rotateY={tiltY}
             rotateX={4}
-            translateY={interpolate(beatEnter, [0, 1], [42, -30])}
+            translateY={interpolate(beatEnter, [0, 1], [40, -20])}
             scale={pushScale}
-            padding={isVertical ? "52px 48px" : "48px 66px"}
+            padding={isVertical ? "56px 48px" : "48px 66px"}
+            accentGlow={`${beatAccent}44`}
           >
-            <div
-              style={{
-                fontFamily: SERIF_FONT,
-                fontStyle: "italic",
-                fontSize: isVertical ? 34 : 30,
-                color: "#94A3CE",
-                marginBottom: 14,
-              }}
-            >
-              {metric ? "The Shift That Matters:" : `${speaker || "Core"} Principle:`}
+            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 32 : 28, color: "#94A3CE", marginBottom: 14 }}>
+              {activeBeat.eyebrow}
             </div>
-            {metric ? (
-              <div style={{ position: "relative", display: "flex", alignItems: "baseline", gap: 18, flexWrap: "nowrap" }}>
-                <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", display: "flex", flexDirection: isVertical ? "column" : "row", alignItems: isVertical ? "flex-start" : "baseline", gap: isVertical ? 10 : 22 }}>
+              <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                {hasNumericDigits ? (
                   <OdometerDigitRoll
-                    value={`${metric.prefix}${metric.num}`}
+                    value={numericDisplay}
                     startFrame={localFrame}
-                    delay={4}
-                    fontSize={isVertical ? 112 : 118}
+                    delay={3}
+                    fontSize={isVertical ? 128 : 124}
                     color="#FFFFFF"
-                    glowColor="rgba(110, 107, 245, 0.45)"
+                    glowColor={`${beatAccent}66`}
                   />
-                  <CounterTickSparks
-                    burstFrame={28}
-                    localFrame={localFrame}
-                    color={accentColor}
-                    radius={74}
-                    count={12}
-                  />
-                </div>
-                <span style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: isVertical ? 54 : 58, color: "#FFFFFF", textShadow: "0 0 26px rgba(255,255,255,0.35)", whiteSpace: "nowrap" }}>
-                  {metric.suffix ? metric.suffix.trim() : bottomLine}
-                </span>
+                ) : (
+                  <span style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: isVertical ? 96 : 98, color: "#FFFFFF" }}>
+                    {numericDisplay}
+                  </span>
+                )}
+                <CounterTickSparks burstFrame={24} localFrame={localFrame} color={beatAccent} radius={78} count={12} />
               </div>
-            ) : (
-              <BlurInKineticText
-                text={title}
-                startFrame={localFrame}
-                staggerFrames={3}
-                fontSize={isVertical ? 66 : 74}
-                heroWord={bottomLine.split(/\s+/)[0]}
-                accentColor={accentColor}
-              />
-            )}
-            <div
-              style={{
-                marginTop: 28,
-                paddingTop: 18,
-                borderTop: "1px solid rgba(255,255,255,0.12)",
-                fontFamily: MONO_FONT,
-                fontSize: isVertical ? 17 : 15,
-                letterSpacing: "0.14em",
-                color: "#94A3CE",
-                textTransform: "uppercase",
-              }}
-            >
-              {title.slice(0, 48)}
+              <span style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: isVertical ? 48 : 50, color: beatAccent, lineHeight: 1.08 }}>
+                {metric.suffix || activeBeat.highlightWord}
+              </span>
+            </div>
+            <div style={{ marginTop: 28, paddingTop: 18, borderTop: "1px solid rgba(255,255,255,0.14)", fontFamily: INTER_FONT, fontWeight: 500, fontSize: isVertical ? 26 : 24, color: "rgba(255,255,255,0.82)", lineHeight: 1.35 }}>
+              “{activeBeat.spokenExcerpt}”
             </div>
           </ImanGlassCard3D>
         </AbsoluteFill>
         <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
       </AbsoluteFill>
     );
-  } else if (beatIndex === 1) {
-    // BEAT 1: MagnatesMedia 4-Layer Volumetric Amber Light-Pillar 3D Parallax
-    const zPush = interpolate(localFrame, [0, BEAT_LEN], [1.0, 1.09], { extrapolateRight: "clamp" });
-
-    sceneBody = (
-      <AbsoluteFill style={{ backgroundColor: "#081416", opacity: beatFade }}>
-        <MagnatesParallaxBackdrop3D />
-
-        {/* Real Subject Cutout (feathered) or Framed Portrait / Video pushed forward in Z-space */}
-        {speakerCutoutSrc ? (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "flex-end",
-              zIndex: 18,
-              transform: `scale(${zPush.toFixed(4)})`,
-            }}
-          >
-            <Img
-              src={speakerCutoutSrc}
-              style={{
-                maxHeight: isVertical ? "74%" : "90%",
-                maxWidth: isVertical ? "94%" : "60%",
-                objectFit: "contain",
-                filter: "contrast(1.12) saturate(0.92) drop-shadow(0 0 42px rgba(255,170,76,0.45))",
-              }}
-            />
-          </div>
-        ) : faceImageSrc ? (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              zIndex: 16,
-            }}
-          >
-            <div
-              style={{
-                width: isVertical ? "78%" : "52%",
-                height: isVertical ? "52%" : "68%",
-                borderRadius: 18,
-                overflow: "hidden",
-                boxShadow: "0 44px 100px rgba(0,0,0,0.86), 0 0 70px rgba(255,170,76,0.28)",
-                transform: `perspective(1200px) rotateY(-5deg) scale(${zPush.toFixed(4)})`,
-                border: "1.5px solid rgba(255,216,138,0.48)",
-              }}
-            >
-              <Img
-                src={faceImageSrc}
-                style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.12) brightness(1.08) saturate(0.95)" }}
-              />
-            </div>
-          </div>
-        ) : videoSrc ? (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              zIndex: 16,
-            }}
-          >
-            <div
-              style={{
-                width: isVertical ? "82%" : "62%",
-                height: isVertical ? "56%" : "70%",
-                borderRadius: 18,
-                overflow: "hidden",
-                boxShadow: "0 40px 100px rgba(0,0,0,0.82), 0 0 60px rgba(255,170,76,0.22)",
-                transform: `perspective(1200px) rotateY(4deg) scale(${zPush.toFixed(4)})`,
-                border: "1px solid rgba(255,216,138,0.38)",
-              }}
-            >
-              <OffthreadVideo
-                src={videoSrc}
-                startFrom={safeStart}
-                muted
-                style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.08) saturate(0.92)" }}
-              />
-            </div>
-          </div>
-        ) : (
-          <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 80px" : "0 180px", zIndex: 20, transform: `scale(${zPush.toFixed(4)})` }}>
-            <div style={{ textAlign: "center" }}>
-              <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 34 : 30, color: "#FFD88A", marginBottom: 14, textShadow: "0 4px 20px rgba(0,0,0,0.85)" }}>
-                Chapter 01
-              </div>
-              <div style={{ fontFamily: SERIF_FONT, fontSize: isVertical ? 96 : 108, lineHeight: 0.96, color: "#FFFFFF", textShadow: "0 16px 48px rgba(0,0,0,0.9), 0 0 32px rgba(255,170,76,0.35)" }}>
-                {bottomLine}
-              </div>
-            </div>
-          </AbsoluteFill>
-        )}
-
-        {/* Cinematic amber-teal lower scrim for razor-sharp caption contrast */}
-        <AbsoluteFill
-          style={{
-            background: "linear-gradient(180deg, rgba(8,20,22,0.52) 0%, rgba(8,20,22,0) 35%, rgba(8,20,22,0.82) 100%)",
-            pointerEvents: "none",
-            zIndex: 24,
-          }}
-        />
-        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 225 : 80} />
-      </AbsoluteFill>
-    );
-  } else if (beatIndex === 2) {
-    // BEAT 2: Fern Architectural Off-White Drafting Blueprint Break
-    const strikeProg = interpolate(localFrame, [16, 42], [0, 1], {
+  } else if (sceneKind === "contrast-shift") {
+    const leftIdea = activeBeat?.contrastLeft || "Doubt & Excuses";
+    const rightIdea = activeBeat?.contrastRight || activeBeat?.headline || bottomLine;
+    const strikeProg = interpolate(localFrame, [12, 34], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: FLOW_EASE,
     });
-    const strikePath = "M 2 38 L 246 8";
+    const strikePath = "M 2 34 L 268 10";
     const evolvedStrike = evolvePath(strikeProg, strikePath);
 
     sceneBody = (
@@ -977,13 +899,12 @@ export const ShortAnimatedGraphicsStage: React.FC<{
             style={{
               justifyContent: "center",
               alignItems: "center",
-              padding: isVertical ? "0 76px" : "0 140px",
+              padding: isVertical ? "0 72px" : "0 130px",
               gap: 38,
               flexDirection: isVertical ? "column" : "row",
               zIndex: 20,
             }}
           >
-            {/* Hairline 1px black blueprint callout frame with top label tab */}
             <div style={{ position: "relative", paddingTop: 22 }}>
               <div
                 style={{
@@ -1003,58 +924,33 @@ export const ShortAnimatedGraphicsStage: React.FC<{
                   zIndex: 4,
                 }}
               >
-                {String(speaker || "CASE STUDY").toUpperCase().slice(0, 18)}
+                {String(speaker || "THE SHIFT").toUpperCase().slice(0, 18)}
               </div>
-              <div
-                style={{
-                  border: "1.5px solid #111111",
-                  padding: 18,
-                  backgroundColor: "rgba(255,255,255,0.45)",
-                  boxShadow: "0 26px 52px rgba(0,0,0,0.18)",
-                }}
-              >
+              <div style={{ border: "1.5px solid #111111", padding: 16, backgroundColor: "rgba(255,255,255,0.52)", boxShadow: "0 26px 52px rgba(0,0,0,0.18)" }}>
                 {videoSrc ? (
-                  <div style={{ width: isVertical ? 460 : 420, height: isVertical ? 320 : 300, overflow: "hidden", backgroundColor: "#111" }}>
-                    <OffthreadVideo
-                      src={videoSrc}
-                      startFrom={safeStart}
-                      muted
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    />
+                  <div style={{ width: isVertical ? 480 : 420, height: isVertical ? 320 : 300, overflow: "hidden", backgroundColor: "#111" }}>
+                    <OffthreadVideo src={videoSrc} startFrom={safeStart} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 ) : portraitSrc ? (
-                  <Img src={portraitSrc} style={{ width: isVertical ? 420 : 360, height: isVertical ? 360 : 320, objectFit: "cover" }} />
+                  <Img src={portraitSrc} style={{ width: isVertical ? 440 : 380, height: isVertical ? 320 : 300, objectFit: "cover" }} />
                 ) : (
-                  <div
-                    style={{
-                      width: isVertical ? 460 : 380,
-                      padding: "46px 32px",
-                      backgroundColor: "#111111",
-                      color: "#FFFFFF",
-                      fontFamily: INTER_FONT,
-                      fontWeight: 800,
-                      fontSize: isVertical ? 44 : 42,
-                      textAlign: "center",
-                      letterSpacing: "-0.03em",
-                    }}
-                  >
-                    {bottomLine.toUpperCase()}
+                  <div style={{ width: isVertical ? 460 : 380, padding: "48px 30px", backgroundColor: "#111111", color: "#FFFFFF", fontFamily: INTER_FONT, fontWeight: 900, fontSize: 42, textAlign: "center" }}>
+                    {activeBeat?.highlightWord?.toUpperCase() || "SHIFT"}
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Right / Lower Fern strikethrough comparison readout */}
-            <div style={{ textAlign: isVertical ? "center" : "left", maxWidth: isVertical ? 760 : 540 }}>
-              <div style={{ display: "inline-block", position: "relative", marginBottom: 14 }}>
-                <span style={{ fontFamily: INTER_FONT, fontWeight: 500, fontSize: isVertical ? 40 : 38, color: "#4A4D48", letterSpacing: "-0.02em" }}>
-                  OLD HABITS
+            <div style={{ textAlign: isVertical ? "center" : "left", maxWidth: isVertical ? 820 : 580 }}>
+              <div style={{ display: "inline-block", position: "relative", marginBottom: 18 }}>
+                <span style={{ fontFamily: INTER_FONT, fontWeight: 600, fontSize: isVertical ? 44 : 40, color: "#4A4D48", letterSpacing: "-0.02em" }}>
+                  {leftIdea.toUpperCase()}
                 </span>
-                <svg width="252" height="44" viewBox="0 0 252 44" style={{ position: "absolute", inset: "0 -10px", width: "calc(100% + 20px)", height: "100%", pointerEvents: "none" }}>
+                <svg width="272" height="44" viewBox="0 0 272 44" style={{ position: "absolute", inset: "0 -10px", width: "calc(100% + 20px)", height: "100%", pointerEvents: "none" }}>
                   <path
                     d={strikePath}
-                    stroke="#111111"
-                    strokeWidth={4.5}
+                    stroke="#E11D48"
+                    strokeWidth={5}
                     fill="none"
                     strokeLinecap="round"
                     strokeDasharray={evolvedStrike.strokeDasharray}
@@ -1062,31 +958,26 @@ export const ShortAnimatedGraphicsStage: React.FC<{
                   />
                 </svg>
               </div>
-              <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: isVertical ? 68 : 66, lineHeight: 0.98, color: "#111111", letterSpacing: "-0.04em" }}>
-                {topLine}
+              <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: isVertical ? 70 : 66, lineHeight: 1.0, color: "#111111", letterSpacing: "-0.04em" }}>
+                {rightIdea}
               </div>
-              <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 38 : 34, color: "#2D302C", marginTop: 10 }}>
-                {bottomLine}
+              <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 32 : 28, color: "#343732", marginTop: 14, lineHeight: 1.25 }}>
+                “{activeBeat?.spokenExcerpt.slice(0, 82)}”
               </div>
             </div>
           </AbsoluteFill>
-
-          <ProKineticCaptions
-            captions={captions}
-            frame={frame}
-            fps={fps}
-            isVertical={isVertical}
-            darkText
-            bottomPx={isVertical ? 200 : 72}
-          />
+          <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} darkText bottomPx={isVertical ? 200 : 72} />
         </FernBlueprintCanvas>
       </AbsoluteFill>
     );
-  } else {
-    // BEAT 3: Tilted 3D Ticker Background + Lagged ClipHeroCard + Floating Takeaway
+  } else if (sceneKind === "quote-thread") {
+    const keywordLabels = beats
+      .map((b) => String(b.highlightWord || "").toUpperCase())
+      .filter((w) => w.length >= 3);
+    const wallTerms = keywordLabels.length >= 3 ? keywordLabels : [speaker.toUpperCase(), "DISCIPLINE", "FOCUS", "TRUTH"];
     const tickerPill = (label: string, idx: number) => (
       <div
-        key={idx}
+        key={`${label}-${idx}`}
         style={{
           height: "100%",
           borderRadius: 16,
@@ -1098,79 +989,173 @@ export const ShortAnimatedGraphicsStage: React.FC<{
           justifyContent: "space-between",
         }}
       >
-        <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.14em", color: accentColor }}>
-          {`NOTE 0${(idx % 6) + 1}`}
+        <span style={{ fontFamily: MONO_FONT, fontSize: 13, letterSpacing: "0.14em", color: beatAccent }}>
+          {`BEAT 0${(idx % 6) + 1}`}
         </span>
         <span style={{ fontFamily: INTER_FONT, fontWeight: 700, fontSize: 24, color: "#E2E8F0" }}>
           {label}
         </span>
       </div>
     );
-    const noteLabels = [
-      speaker || "PERSPECTIVE",
-      topLine.toUpperCase(),
-      bottomLine.toUpperCase(),
-      "REAL INSIGHT",
-    ];
+    const messages =
+      activeBeat?.threadLines && activeBeat.threadLines.length > 0
+        ? activeBeat.threadLines
+        : [
+            { from: "them" as const, text: activeBeat?.headline || title, reaction: "★" },
+            { from: "me" as const, text: (activeBeat?.spokenExcerpt || "").slice(0, 68), reaction: "✓" },
+          ];
 
     sceneBody = (
       <AbsoluteFill style={{ backgroundColor: "#040814", opacity: beatFade }}>
         <Vertical3DTickerWall
-          opacity={0.3}
+          opacity={0.28}
           columnWidth={isVertical ? 310 : 380}
           itemHeight={136}
           gap={22}
           columns={[
-            { durationInSeconds: 18, direction: -1, items: noteLabels.map((l, i) => tickerPill(l, i)) },
-            { durationInSeconds: 22, direction: 1, items: [...noteLabels].reverse().map((l, i) => tickerPill(l, i + 2)) },
-            { durationInSeconds: 20, direction: -1, items: noteLabels.map((l, i) => tickerPill(l, i + 4)) },
+            { durationInSeconds: 18, direction: -1, items: wallTerms.map((l, i) => tickerPill(l, i)) },
+            { durationInSeconds: 22, direction: 1, items: [...wallTerms].reverse().map((l, i) => tickerPill(l, i + 2)) },
+            { durationInSeconds: 20, direction: -1, items: wallTerms.map((l, i) => tickerPill(l, i + 4)) },
           ]}
         />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 48px" : "0 120px", zIndex: 24 }}>
+          <ChatMessageThread
+            messages={messages}
+            senderLabel={activeBeat?.eyebrow || speaker || "REAL TALK"}
+            accentColor={beatAccent}
+            localFrame={localFrame}
+            width={isVertical ? 900 : 920}
+          />
+        </AbsoluteFill>
+        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
+      </AbsoluteFill>
+    );
+  } else if (sceneKind === "step-loop") {
+    const loopSteps =
+      activeBeat?.loopSteps && activeBeat.loopSteps.length > 0
+        ? activeBeat.loopSteps
+        : [
+            { step: "01", title: topLine.slice(0, 20) || "Notice", detail: (activeBeat?.spokenExcerpt || "").slice(0, 38) },
+            { step: "02", title: activeBeat?.highlightWord || "Practice", detail: "Stay consistent under pressure." },
+            { step: "03", title: "Compound", detail: "Small daily choices shape your life." },
+          ];
 
+    sceneBody = (
+      <AbsoluteFill style={{ backgroundColor: "#040814", opacity: beatFade }}>
+        <ImanStudioBackdrop3D accentColor="#10B981" secondaryColor="#6E6BF5" />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 46px" : "0 90px", gap: isVertical ? 48 : 44, flexDirection: "column", zIndex: 22 }}>
+          <BlurInKineticText
+            text={activeBeat?.headline || title}
+            startFrame={localFrame}
+            staggerFrames={2}
+            fontSize={isVertical ? 56 : 56}
+            align="center"
+            accentColor={beatAccent}
+            heroWord={activeBeat?.highlightWord}
+          />
+          <CycleProcessNodes steps={loopSteps} accentColor={beatAccent} localFrame={localFrame} compact={isVertical} />
+        </AbsoluteFill>
+        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
+      </AbsoluteFill>
+    );
+  } else if (sceneKind === "kinetic-statement") {
+    sceneBody = (
+      <AbsoluteFill style={{ backgroundColor: "#040814", opacity: beatFade }}>
+        <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor={beatAccent} />
+        <DimensionalRingCanvas
+          accentHex={beatAccent}
+          surfaceHex="#1A1E36"
+          opacity={0.55}
+          scale={isVertical ? 1.04 : 1.15}
+          offsetY={isVertical ? -190 : 0}
+        />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: isVertical ? "0 68px" : "0 140px", zIndex: 24 }}>
+          <ImanGlassCard3D
+            rotateY={-7 + Math.sin(localFrame * 0.03) * 3}
+            rotateX={3}
+            translateY={interpolate(beatEnter, [0, 1], [32, 0])}
+            padding={isVertical ? "50px 44px" : "48px 60px"}
+            accentGlow={`${beatAccent}44`}
+          >
+            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 30 : 26, color: "#94A3CE", marginBottom: 14, textAlign: "center" }}>
+              {activeBeat?.eyebrow}
+            </div>
+            <BlurInKineticText
+              text={activeBeat?.headline || title}
+              startFrame={localFrame}
+              staggerFrames={2}
+              fontSize={isVertical ? 64 : 68}
+              align="center"
+              accentColor={beatAccent}
+              heroWord={activeBeat?.highlightWord}
+            />
+            <div style={{ marginTop: 26, textAlign: "center", fontFamily: INTER_FONT, fontSize: isVertical ? 26 : 24, color: "rgba(255,255,255,0.78)", lineHeight: 1.38 }}>
+              “{activeBeat?.spokenExcerpt.slice(0, 96)}”
+            </div>
+          </ImanGlassCard3D>
+        </AbsoluteFill>
+        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
+      </AbsoluteFill>
+    );
+  } else {
+    // `speaker-spotlight`: Magnates volumetric amber 3D stage featuring the REAL speaker video/portrait + active spoken headline
+    const zPush = interpolate(localFrame, [0, beatDur], [1.0, 1.05], { extrapolateRight: "clamp" });
+    sceneBody = (
+      <AbsoluteFill style={{ backgroundColor: "#081416", opacity: beatFade }}>
+        <MagnatesParallaxBackdrop3D />
         <AbsoluteFill
           style={{
             justifyContent: "center",
             alignItems: "center",
-            padding: isVertical ? "0 64px" : "0 120px",
-            gap: isVertical ? 40 : 62,
+            padding: isVertical ? "0 60px" : "0 110px",
+            gap: isVertical ? 38 : 64,
             flexDirection: isVertical ? "column" : "row",
-            zIndex: 24,
+            zIndex: 22,
           }}
         >
-          <ClipHeroCard
-            videoSrc={videoSrc || undefined}
-            imageSrc={!videoSrc ? portraitSrc || undefined : undefined}
-            startFromFrame={safeStart}
-            width={isVertical ? 820 : 680}
-            height={isVertical ? 540 : 420}
-            caption={speaker || "FEATURED"}
-            accentColor={accentColor}
-            rotateY={isVertical ? -4 : 8}
-            rotateX={3}
-            localFrame={localFrame}
-          />
-
-          <ImanGlassCard3D
-            rotateY={isVertical ? -5 : -9}
-            rotateX={3}
-            translateY={interpolate(beatEnter, [0, 1], [32, 0])}
-            padding={isVertical ? "32px 34px" : "34px 42px"}
-            style={{ width: isVertical ? 820 : 560 }}
-          >
-            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 26 : 24, color: "#94A3CE", marginBottom: 10 }}>
-              Remember This:
+          <div style={{ transform: `scale(${zPush.toFixed(4)})` }}>
+            {videoSrc || portraitSrc ? (
+              <ClipHeroCard
+                videoSrc={videoSrc || undefined}
+                imageSrc={!videoSrc ? portraitSrc || undefined : undefined}
+                startFromFrame={safeStart}
+                width={isVertical ? 820 : 660}
+                height={isVertical ? 540 : 420}
+                caption={speaker || activeBeat?.eyebrow || "SPEAKER"}
+                accentColor={beatAccent}
+                rotateY={isVertical ? -3 : 8}
+                rotateX={2}
+                localFrame={localFrame}
+              />
+            ) : (
+              <div style={{ width: isVertical ? 800 : 540, textAlign: "center", fontFamily: SERIF_FONT, fontSize: 92, color: "#FFFFFF" }}>
+                {activeBeat?.highlightWord}
+              </div>
+            )}
+          </div>
+          <div style={{ maxWidth: isVertical ? 840 : 560, textAlign: isVertical ? "center" : "left" }}>
+            <div style={{ fontFamily: SERIF_FONT, fontStyle: "italic", fontSize: isVertical ? 30 : 26, color: "#FFD88A", marginBottom: 12 }}>
+              {activeBeat?.eyebrow || speaker}
             </div>
             <BlurInKineticText
-              text={title}
+              text={activeBeat?.headline || title}
               startFrame={localFrame}
-              staggerFrames={2}
-              fontSize={isVertical ? 44 : 46}
-              accentColor={accentColor}
+              staggerFrames={3}
+              fontSize={isVertical ? 60 : 58}
+              align={isVertical ? "center" : "left"}
+              accentColor={beatAccent}
+              heroWord={activeBeat?.highlightWord}
             />
-          </ImanGlassCard3D>
+          </div>
         </AbsoluteFill>
-
-        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 235 : 80} />
+        <AbsoluteFill
+          style={{
+            background: "linear-gradient(180deg, rgba(8,20,22,0.5) 0%, rgba(8,20,22,0) 35%, rgba(8,20,22,0.82) 100%)",
+            pointerEvents: "none",
+            zIndex: 24,
+          }}
+        />
+        <ProKineticCaptions captions={captions} frame={frame} fps={fps} isVertical={isVertical} bottomPx={isVertical ? 225 : 80} />
       </AbsoluteFill>
     );
   }
@@ -1179,7 +1164,7 @@ export const ShortAnimatedGraphicsStage: React.FC<{
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {sfxAudio}
       {sceneBody}
-      {localFrame < 12 && <FlashCutBloom duration={10} localFrame={localFrame} peakOpacity={0.68} />}
+      {localFrame < 12 && <FlashCutBloom duration={10} localFrame={localFrame} peakOpacity={0.62} />}
       {topHeader}
     </AbsoluteFill>
   );

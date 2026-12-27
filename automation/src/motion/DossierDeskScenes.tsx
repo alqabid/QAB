@@ -55,7 +55,8 @@ import {
   type Shake,
 } from "./dossier/primitives";
 import { BurnFlashOverlay } from "./CinemaTransitions";
-import type { CaptionPage, DocumentaryBeat, DocumentaryMotionData } from "../types";
+import { deriveSpeechVisualBeats } from "./wisdomBeats";
+import type { CaptionPage, DocumentaryBeat, DocumentaryMotionData, WisdomVisualBeat } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const DIG = "0123456789".split("");
@@ -738,8 +739,12 @@ export const DossierMotionBeatView: React.FC<{
 };
 
 /**
- * Vertical 9:16 & 16:9 Vintage Dossier PRO Stage for Shorts / Wisdom (`editStyle === "vintage-dossier"`).
- * Cycles across 4 tactile archival desk beats every 3.5s (105 frames) with synced studio foley!
+ * Speech-driven Vertical 9:16 & 16:9 Vintage Dossier PRO Stage for Shorts / Wisdom.
+ * Reacts strictly to what the speaker is ACTUALLY saying:
+ *  - Shows Split-Flap Calendar ONLY when the speaker genuinely mentions a real year
+ *  - Shows Brass d3-geo Globe ONLY when the speaker genuinely mentions a real city/country
+ *  - Otherwise rotates archival speaker video, ledger metrics, red-pen contrast memos,
+ *    typewritten field notes, and quote cards matched to the active spoken beat!
  */
 export const DossierVerticalShortStage: React.FC<{
   aspect: "9:16" | "16:9";
@@ -748,6 +753,7 @@ export const DossierVerticalShortStage: React.FC<{
   speakerCutoutSrc?: string;
   startFromFrame?: number;
   captions: CaptionPage[];
+  visualBeats?: WisdomVisualBeat[];
   title: string;
   speaker: string;
   brandHandle: string;
@@ -758,6 +764,7 @@ export const DossierVerticalShortStage: React.FC<{
   speakerCutoutSrc,
   startFromFrame = 0,
   captions,
+  visualBeats,
   title,
   speaker,
   brandHandle,
@@ -767,35 +774,42 @@ export const DossierVerticalShortStage: React.FC<{
     durationInFrames: useVideoConfig().durationInFrames,
   };
   const isVertical = aspect === "9:16";
-  const BEAT_LEN = 105;
-  const beatIndex = Math.floor(f / BEAT_LEN) % 4;
-  const localFrame = f % BEAT_LEN;
-  const ls = localFrame / fps;
   const safeStart = Math.max(0, Number(startFromFrame) || 0);
   const portraitSrc = speakerCutoutSrc || faceImageSrc || "";
-  const dt = parseDossierDate("", title);
   const theme = pickDossierTheme(title, speaker);
 
-  const monthSeq = flipSeq("JAN", dt.month, 0.72, 4, 0.08, MONTHS, "sm");
-  const daySeq = flipSeq("01", dt.day, 0.86, 5, 0.07, DAYS, "sd");
-  const yearSeqs = dt.year.split("").map((ch, idx) =>
-    flipSeq(String((Number(ch) + 6) % 10), ch, 0.92 + idx * 0.1, 4, 0.07, DIG, `sy${idx}`)
-  );
+  const beats =
+    Array.isArray(visualBeats) && visualBeats.length > 0
+      ? visualBeats
+      : deriveSpeechVisualBeats(captions, durationInFrames, fps, speaker, title);
+  let activeIdx = beats.findIndex((b) => f >= b.startFrame && f < b.endFrame);
+  if (activeIdx < 0) {
+    for (let i = beats.length - 1; i >= 0; i--) {
+      if (f >= beats[i].startFrame) {
+        activeIdx = i;
+        break;
+      }
+    }
+    if (activeIdx < 0) activeIdx = 0;
+  }
+  const activeBeat = beats[activeIdx] || beats[beats.length - 1];
+  const localFrame = Math.max(0, f - (activeBeat?.startFrame || 0));
+  const ls = localFrame / Math.max(1, fps);
 
   const { page, ms } = getActiveCaptionPage(captions, f, fps);
-  const totalBeats = Math.max(1, Math.ceil(durationInFrames / BEAT_LEN));
-  const sfxAudio = Array.from({ length: Math.min(8, totalBeats) }).map((_, bi) => {
-    const file =
-      bi % 4 === 0
-        ? "audio/dossier/flap.mp3"
-        : bi % 4 === 1
-          ? "audio/paper-flip.mp3"
-          : bi % 4 === 2
+  const sfxAudio = beats.slice(0, 8).map((b, bi) => {
+    const file = b.mentionedYear
+      ? "audio/dossier/flap.mp3"
+      : b.sceneKind === "contrast-shift" || b.sceneKind === "step-loop"
+        ? "audio/paper-flip.mp3"
+        : b.sceneKind === "number-impact"
+          ? "audio/dossier/stamp.mp3"
+          : bi % 2 === 0
             ? "audio/whoosh.mp3"
             : "audio/dossier/stamp.mp3";
     return (
-      <Sequence key={bi} from={bi * BEAT_LEN} durationInFrames={42}>
-        <Audio src={staticFile(file)} volume={0.28} />
+      <Sequence key={b.id || bi} from={Math.max(0, b.startFrame)} durationInFrames={42}>
+        <Audio src={staticFile(file)} volume={0.26} />
       </Sequence>
     );
   });
@@ -824,7 +838,7 @@ export const DossierVerticalShortStage: React.FC<{
           letterSpacing: "0.14em",
         }}
       >
-        {(speaker || "CASE FILE").toUpperCase().slice(0, 22)}
+        {(activeBeat?.eyebrow || speaker || "WISDOM FILE").toUpperCase().slice(0, 24)}
       </div>
       <div
         style={{
@@ -876,13 +890,26 @@ export const DossierVerticalShortStage: React.FC<{
     </div>
   ) : null;
 
+  const beatStamp = (activeBeat?.highlightWord || "TRUTH").toUpperCase().slice(0, 12);
   let body: React.ReactNode;
-  if (beatIndex === 0) {
+
+  if (activeBeat?.mentionedYear) {
+    // REAL spoken year only! Never render a hardcoded fallback date.
+    const spokenDt = parseDossierDate(activeBeat.mentionedYear, activeBeat.spokenExcerpt);
+    const monthSeq = flipSeq("JAN", spokenDt.month, 0.45, 4, 0.08, MONTHS, `sm-${activeIdx}`);
+    const daySeq = flipSeq("01", spokenDt.day, 0.58, 4, 0.07, DAYS, `sd-${activeIdx}`);
+    const yearSeqs = activeBeat.mentionedYear
+      .slice(0, 4)
+      .split("")
+      .map((ch, idx) =>
+        flipSeq(String((Number(ch) + 6) % 10), ch, 0.65 + idx * 0.09, 4, 0.07, DIG, `sy-${activeIdx}-${idx}`)
+      );
+
     body = (
       <Cam3D
         keys={[
-          { t: 0, x: 0, y: 20, z: isVertical ? 0.92 : 0.98, tilt: 18, roll: -1.8 },
-          { t: 10, x: 10, y: -12, z: isVertical ? 0.98 : 1.04, tilt: 12, roll: 0, e: "soft" },
+          { t: 0, x: 0, y: 20, z: isVertical ? 0.92 : 0.98, tilt: 16, roll: -1.5 },
+          { t: 10, x: 10, y: -12, z: isVertical ? 0.98 : 1.04, tilt: 10, roll: 0, e: "soft" },
         ]}
       >
         <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
@@ -911,52 +938,10 @@ export const DossierVerticalShortStage: React.FC<{
         <Blinds op={0.2} />
       </Cam3D>
     );
-  } else if (beatIndex === 1) {
-    body = (
-      <Cam3D
-        keys={[
-          { t: 0, x: 0, y: 12, z: isVertical ? 0.96 : 0.98, tilt: 12, roll: -1.5 },
-          { t: 10, x: 10, y: -12, z: isVertical ? 1.04 : 1.05, tilt: 7, roll: 0, e: "soft" },
-        ]}
-      >
-        <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
-        <LampPools pools={[{ x: -120, y: -160, r: 900, a: 0.28 }]} />
-        <PaperCard x={0} y={-20} w={isVertical ? 820 : 980} h={isVertical ? 860 : 620} rot={-2.5} t0={0} pin tape={false}>
-          {videoSrc ? (
-            <OffthreadVideo
-              src={videoSrc}
-              startFrom={safeStart}
-              muted
-              style={{
-                width: "calc(100% - 56px)",
-                height: "calc(100% - 140px)",
-                margin: "34px 28px 0",
-                objectFit: "cover",
-                filter: "sepia(0.24) contrast(1.06) saturate(0.9)",
-              }}
-            />
-          ) : portraitSrc ? (
-            <Img
-              src={portraitSrc}
-              style={{
-                width: "calc(100% - 56px)",
-                height: "calc(100% - 140px)",
-                margin: "34px 28px 0",
-                objectFit: "cover",
-                filter: "sepia(0.24) contrast(1.08) saturate(0.9)",
-              }}
-            />
-          ) : null}
-          <div style={{ padding: "20px 32px", fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: 32, color: INK, textAlign: "center" }}>
-            {title.slice(0, 48)}
-          </div>
-          <Pin x={isVertical ? 410 : 490} y={20} />
-        </PaperCard>
-        <Blinds op={0.2} />
-      </Cam3D>
-    );
-  } else if (beatIndex === 2) {
-    const rotLon = -25 + ls * 10;
+  } else if (activeBeat?.mentionedLocation) {
+    // REAL spoken city/country only! Centered directly on that location's coordinates.
+    const loc = activeBeat.mentionedLocation;
+    const rotLon = loc.lon + (ls * 6 - 10);
     body = (
       <Cam3D
         keys={[
@@ -966,18 +951,181 @@ export const DossierVerticalShortStage: React.FC<{
       >
         <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
         <LampPools pools={[{ x: -120, y: -120, r: 900, a: 0.28 }]} />
-        <DossierGlobe cx={0} cy={-30} R={isVertical ? 365 : 390} lon={rotLon} lat={18} id="shglb">
+        <DossierGlobe cx={0} cy={-30} R={isVertical ? 365 : 390} lon={rotLon} lat={Math.max(-35, Math.min(45, loc.lat))} id={`shglb-${activeIdx}`}>
           {(g) => {
-            const pA = g.vis([-74, 40.7]) ? g.P([-74, 40.7]) : null;
-            const pB = g.vis([-0.1, 51.5]) ? g.P([-0.1, 51.5]) : null;
-            return (
-              <g>
-                {pA && <PulsePro x={pA[0]} y={pA[1]} t={0.1} r={10} />}
-                {pB && <PulsePro x={pB[0]} y={pB[1]} t={0.4} r={10} />}
-              </g>
-            );
+            const pLoc = g.vis([loc.lon, loc.lat]) ? g.P([loc.lon, loc.lat]) : null;
+            return <g>{pLoc && <PulsePro x={pLoc[0]} y={pLoc[1]} t={0.1} r={12} />}</g>;
           }}
         </DossierGlobe>
+        <div
+          style={{
+            position: "absolute",
+            left: isVertical ? -360 : -460,
+            top: isVertical ? 380 : 310,
+            width: isVertical ? 720 : 920,
+            textAlign: "center",
+            fontFamily: DOSSIER_T.font.mono,
+            fontWeight: 700,
+            fontSize: 28,
+            letterSpacing: "0.14em",
+            color: "#efe6d2",
+            textShadow: "0 4px 16px rgba(0,0,0,0.8)",
+          }}
+        >
+          {loc.label.toUpperCase()} · {activeBeat.headline.toUpperCase()}
+        </div>
+        <Blinds op={0.18} />
+      </Cam3D>
+    );
+  } else if (activeBeat?.sceneKind === "speaker-spotlight") {
+    body = (
+      <Cam3D
+        keys={[
+          { t: 0, x: 0, y: 12, z: isVertical ? 0.96 : 0.98, tilt: 12, roll: -1.5 },
+          { t: 10, x: 10, y: -12, z: isVertical ? 1.04 : 1.05, tilt: 7, roll: 0, e: "soft" },
+        ]}
+      >
+        <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
+        <LampPools pools={[{ x: -120, y: -160, r: 900, a: 0.28 }]} />
+        <CoffeeCup x={isVertical ? -310 : -640} y={isVertical ? -520 : -240} r={62} />
+        <PaperCard x={0} y={-20} w={isVertical ? 820 : 980} h={isVertical ? 880 : 620} rot={-2.2} t0={0} pin tape={false}>
+          {videoSrc ? (
+            <OffthreadVideo
+              src={videoSrc}
+              startFrom={safeStart}
+              muted
+              style={{
+                width: "calc(100% - 56px)",
+                height: "calc(100% - 160px)",
+                margin: "34px 28px 0",
+                objectFit: "cover",
+                filter: "sepia(0.18) contrast(1.06) saturate(0.94)",
+              }}
+            />
+          ) : portraitSrc ? (
+            <Img
+              src={portraitSrc}
+              style={{
+                width: "calc(100% - 56px)",
+                height: "calc(100% - 160px)",
+                margin: "34px 28px 0",
+                objectFit: "cover",
+                filter: "sepia(0.18) contrast(1.08) saturate(0.94)",
+              }}
+            />
+          ) : null}
+          <div style={{ padding: "22px 32px", fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: 34, color: INK, textAlign: "center" }}>
+            {activeBeat.headline}
+          </div>
+          <Pin x={isVertical ? 410 : 490} y={20} />
+        </PaperCard>
+        <Blinds op={0.2} />
+      </Cam3D>
+    );
+  } else if (activeBeat?.sceneKind === "number-impact" && activeBeat.metricValue) {
+    body = (
+      <Cam3D
+        keys={[
+          { t: 0, x: 0, y: 14, z: isVertical ? 0.94 : 0.98, tilt: 12, roll: 1.2 },
+          { t: 10, x: -6, y: -8, z: isVertical ? 1.02 : 1.04, tilt: 8, roll: 0, e: "soft" },
+        ]}
+      >
+        <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
+        <LampPools pools={[{ x: -120, y: -140, r: 900, a: 0.28 }]} />
+        <PaperCard x={0} y={-20} w={isVertical ? 840 : 1060} h={isVertical ? 680 : 500} rot={1.8} t0={0} pin>
+          <div style={{ padding: "64px 52px", textAlign: "center" }}>
+            <div style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 22, letterSpacing: "0.2em", color: DOSSIER_T.color.red, marginBottom: 16 }}>
+              {activeBeat.eyebrow}
+            </div>
+            <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: isVertical ? 148 : 132, lineHeight: 0.95, color: INK, marginBottom: 20 }}>
+              {activeBeat.metricValue}
+            </div>
+            <div style={{ fontFamily: DOSSIER_T.font.serif, fontStyle: "italic", fontSize: 40, color: "#3b3228", lineHeight: 1.2 }}>
+              {activeBeat.metricLabel || activeBeat.headline}
+            </div>
+          </div>
+          <Stamp text={beatStamp} t={0} x={isVertical ? 610 : 810} y={isVertical ? 550 : 390} rot={-10} size={46} />
+          <Pin x={isVertical ? 420 : 530} y={18} />
+        </PaperCard>
+        <Blinds op={0.18} />
+      </Cam3D>
+    );
+  } else if (activeBeat?.sceneKind === "contrast-shift") {
+    const leftTxt = activeBeat.contrastLeft || "Old Mindset";
+    const rightTxt = activeBeat.contrastRight || activeBeat.headline;
+    body = (
+      <Cam3D
+        keys={[
+          { t: 0, x: 0, y: 12, z: isVertical ? 0.95 : 0.98, tilt: 12, roll: -1.2 },
+          { t: 10, x: 6, y: -8, z: isVertical ? 1.02 : 1.04, tilt: 7, roll: 0, e: "soft" },
+        ]}
+      >
+        <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
+        <LampPools pools={[{ x: -120, y: -120, r: 900, a: 0.28 }]} />
+        <PaperCard x={0} y={-20} w={isVertical ? 840 : 1080} h={isVertical ? 720 : 500} rot={-1.8} t0={0} pin>
+          <div style={{ padding: "70px 56px", textAlign: "left" }}>
+            <div style={{ fontFamily: DOSSIER_T.font.mono, fontSize: 20, letterSpacing: "0.2em", color: "#5e5042", marginBottom: 22 }}>
+              MINDSET SHIFT // MEMO
+            </div>
+            <div style={{ position: "relative", display: "inline-block", fontFamily: DOSSIER_T.font.serif, fontSize: isVertical ? 48 : 44, color: "#6b5d4e", marginBottom: 28, textDecoration: "line-through", textDecorationColor: DOSSIER_T.color.red, textDecorationThickness: "5px" }}>
+              {leftTxt}
+            </div>
+            <div style={{ borderTop: `2px solid rgba(35,28,22,0.2)`, paddingTop: 26 }}>
+              <div style={{ fontFamily: DOSSIER_T.font.mono, fontSize: 18, letterSpacing: "0.16em", color: DOSSIER_T.color.red, marginBottom: 10 }}>
+                INSTEAD:
+              </div>
+              <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: isVertical ? 60 : 56, lineHeight: 1.12, color: INK }}>
+                {rightTxt}
+              </div>
+            </div>
+            <div style={{ marginTop: 28, fontFamily: DOSSIER_T.font.mono, fontSize: 22, color: "#4a3f34", lineHeight: 1.38 }}>
+              “{activeBeat.spokenExcerpt.slice(0, 92)}”
+            </div>
+          </div>
+          <Pin x={isVertical ? 420 : 540} y={18} />
+        </PaperCard>
+        <Blinds op={0.18} />
+      </Cam3D>
+    );
+  } else if (activeBeat?.sceneKind === "step-loop" || activeBeat?.sceneKind === "quote-thread") {
+    const noteItems =
+      activeBeat.loopSteps && activeBeat.loopSteps.length > 0
+        ? activeBeat.loopSteps.map((st) => ({ k: st.step, t: st.detail || st.title }))
+        : (activeBeat.threadLines || []).map((ln, idx) => ({ k: `0${idx + 1}`, t: ln.text }));
+    const safeNotes =
+      noteItems.length > 0 ? noteItems : [{ k: "01", t: activeBeat.spokenExcerpt || activeBeat.headline }];
+    body = (
+      <Cam3D
+        keys={[
+          { t: 0, x: 0, y: 12, z: isVertical ? 0.95 : 0.98, tilt: 12, roll: 1.1 },
+          { t: 10, x: 0, y: -6, z: isVertical ? 1.02 : 1.04, tilt: 8, roll: 0, e: "soft" },
+        ]}
+      >
+        <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
+        <LampPools pools={[{ x: -120, y: -120, r: 900, a: 0.28 }]} />
+        <PaperCard x={0} y={-20} w={isVertical ? 840 : 1080} h={isVertical ? 760 : 520} rot={1.4} t0={0} pin>
+          <div style={{ padding: "64px 54px" }}>
+            <div style={{ fontFamily: DOSSIER_T.font.mono, fontSize: 20, letterSpacing: "0.2em", color: DOSSIER_T.color.red, marginBottom: 14 }}>
+              {activeBeat.eyebrow}
+            </div>
+            <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: isVertical ? 46 : 44, lineHeight: 1.15, color: INK, marginBottom: 28 }}>
+              {activeBeat.headline}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+              {safeNotes.slice(0, 3).map((item, idx) => (
+                <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: 18, borderBottom: "1px dashed rgba(35,28,22,0.22)", paddingBottom: 16 }}>
+                  <span style={{ fontFamily: DOSSIER_T.font.mono, fontWeight: 700, fontSize: 26, color: DOSSIER_T.color.red }}>
+                    {item.k}
+                  </span>
+                  <span style={{ fontFamily: DOSSIER_T.font.serif, fontSize: isVertical ? 32 : 28, lineHeight: 1.25, color: INK }}>
+                    {item.t}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Pin x={isVertical ? 420 : 540} y={18} />
+        </PaperCard>
         <Blinds op={0.18} />
       </Cam3D>
     );
@@ -991,11 +1139,21 @@ export const DossierVerticalShortStage: React.FC<{
       >
         <ProDesk x0={-1600} y0={-1600} w={3200} h={3200} />
         <LampPools pools={[{ x: -120, y: -120, r: 900, a: 0.28 }]} />
-        <PaperCard x={0} y={-20} w={isVertical ? 840 : 1080} h={isVertical ? 560 : 460} rot={-2} t0={0}>
-          <div style={{ padding: "80px 56px", fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: isVertical ? 50 : 48, lineHeight: 1.24, color: INK, textAlign: "center" }}>
-            “{title}”
+        <PaperCard x={0} y={-20} w={isVertical ? 840 : 1080} h={isVertical ? 600 : 480} rot={-2} t0={0}>
+          <div style={{ padding: "78px 56px", textAlign: "center" }}>
+            <div style={{ fontFamily: DOSSIER_T.font.mono, fontSize: 20, letterSpacing: "0.2em", color: DOSSIER_T.color.red, marginBottom: 18 }}>
+              {activeBeat?.eyebrow || "SPOKEN TRUTH"}
+            </div>
+            <div style={{ fontFamily: DOSSIER_T.font.serif, fontWeight: 700, fontSize: isVertical ? 54 : 50, lineHeight: 1.22, color: INK }}>
+              “{activeBeat?.headline || title}”
+            </div>
+            {activeBeat?.spokenExcerpt ? (
+              <div style={{ marginTop: 22, fontFamily: DOSSIER_T.font.mono, fontSize: 22, color: "#4b4036", lineHeight: 1.38 }}>
+                {activeBeat.spokenExcerpt.slice(0, 88)}
+              </div>
+            ) : null}
           </div>
-          <Stamp text="VERIFIED" t={0} x={isVertical ? 600 : 820} y={isVertical ? 450 : 350} rot={-12} size={50} />
+          <Stamp text={beatStamp} t={0} x={isVertical ? 600 : 820} y={isVertical ? 485 : 375} rot={-12} size={46} />
         </PaperCard>
         <Blinds op={0.18} />
       </Cam3D>
