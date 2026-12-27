@@ -113,7 +113,10 @@ export function parseCliArgs(argv = process.argv.slice(2), env = process.env) {
     thumbMood:
       String(cfg.thumb_mood || cfg.thumbMood || env.DOC_THUMB_MOOD || "auto").trim() ||
       "auto",
-    thumbMode: normalizeThumbnailMode(cfg.thumb_mode || cfg.thumbMode || env.DOC_THUMB_MODE || "generated"),
+    thumbMode: (() => {
+      const rawThumbMode = cfg.thumb_mode || cfg.thumbMode || env.DOC_THUMB_MODE || "";
+      return rawThumbMode ? normalizeThumbnailMode(rawThumbMode) : "";
+    })(),
   };
   for (const arg of argv) {
     if (arg === "--demo") out.demo = true;
@@ -1357,9 +1360,7 @@ export async function produceDocumentary(opts = {}) {
     // 4. THUMBNAIL STAGE
     activeStage = "thumbnail";
     const resolvedThumbMode = normalizeThumbnailMode(
-      opts.thumbMode && opts.thumbMode !== "generated"
-        ? opts.thumbMode
-        : doc?.thumbnail?.mode || doc?.thumbMode || "generated"
+      opts.thumbMode || doc?.thumbnail?.mode || doc?.thumbMode || "video-frame"
     );
     const thumbOutPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
     if (resolvedThumbMode === "video-frame") {

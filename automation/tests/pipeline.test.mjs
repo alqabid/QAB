@@ -2483,11 +2483,14 @@ test("Run #372 regression: wisdom explicit query parity, multi-mirror failover, 
 });
 
 test("video-frame thumbnail mode extracts sharp interior frames across Documentary, Wisdom, Shorts, and News", () => {
+  assert.equal(normalizeThumbnailMode(""), "video-frame");
   assert.equal(normalizeThumbnailMode("video-frame"), "video-frame");
   assert.equal(normalizeThumbnailMode("video_frame"), "video-frame");
   assert.equal(normalizeThumbnailMode("frame"), "video-frame");
+  assert.equal(normalizeThumbnailMode("unknown"), "video-frame");
+  assert.equal(normalizeThumbnailMode("generated"), "generated");
+  assert.equal(normalizeThumbnailMode("generate"), "generated");
   assert.equal(normalizeThumbnailMode("custom"), "custom");
-  assert.equal(normalizeThumbnailMode("unknown"), "generated");
 
   // Exposure & sharpness scoring rejects dark/blank frames and rewards well-lit detailed frames
   assert.equal(scoreVideoThumbFrame({ yAvg: 120, fileBytes: 5_000 }), 0);
@@ -2501,7 +2504,7 @@ test("video-frame thumbnail mode extracts sharp interior frames across Documenta
   assert.ok(ts[0] > 4.2, `Expected first timestamp after cold open, got ${ts[0]}`);
   assert.ok(ts[ts.length - 1] < 109, `Expected last timestamp before credits, got ${ts[ts.length - 1]}`);
 
-  // All 4 backend pipelines integrate shared video-frame extractor
+  // All 4 backend pipelines integrate shared video-frame extractor and default to video-frame
   for (const rel of [
     "scripts/documentary.mjs",
     "scripts/wisdom.mjs",
@@ -2511,19 +2514,26 @@ test("video-frame thumbnail mode extracts sharp interior frames across Documenta
     const src = fs.readFileSync(path.resolve(AUTOMATION_ROOT, rel), "utf8");
     assert.match(src, /extractBestVideoFrameThumbnail/, `Missing video-frame extractor in ${rel}`);
   }
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "documentary.mjs"), "utf8");
+  assert.match(docSrc, /doc\?\.thumbMode \|\| "video-frame"/);
+  const wisSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "wisdom.mjs"), "utf8");
+  assert.match(wisSrc, /opts\.thumb_mode \|\| "video-frame"/);
+  const thumbSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "thumbnail.mjs"), "utf8");
+  assert.match(thumbSrc, /if \(!normVariant \|\| normVariant === "video-frame"\)/);
   const apSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "autopilot.mjs"), "utf8");
-  assert.match(apSrc, /overrideThumbStyle === "video-frame"/);
+  assert.match(apSrc, /!overrideThumbStyle \|\| overrideThumbStyle === "video-frame"/);
 
-  // Studio UI controls and workflow dispatch cap
+  // Studio UI defaults to video-frame unless user selects Generate AI / Custom
   const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
-  assert.match(html, /id="docThumbModeFrame"/);
-  assert.match(html, /id="docThumbFramePanel"/);
-  assert.match(html, /id="wisdomThumbModeSelect"/);
-  assert.match(html, /id="createThumbModeSelect"/);
+  assert.match(html, /id="docThumbModeFrame" type="button" class="doc-thumb-mode-btn active"/);
+  assert.match(html, /id="docThumbGenPanel" class="hidden"/);
+  assert.match(html, /id="docThumbFramePanel">/);
+  assert.match(html, /id="wisdomThumbModeSelect"[\s\S]{0,160}<option value="video-frame" selected>/);
+  assert.match(html, /id="createThumbModeSelect"[\s\S]{0,160}<option value="video-frame" selected>/);
 
   const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
-  assert.match(appJs, /thumb_mode:\s*saved\.thumbnail\?\.mode/);
-  assert.match(appJs, /override_thumb_style:\s*"video-frame"/);
+  assert.match(appJs, /thumb_mode:\s*saved\.thumbnail\?\.mode \|\| "video-frame"/);
+  assert.match(appJs, /override_thumb_style:\s*thumbMode === "generated" \? "generated" : "video-frame"/);
   assert.match(appJs, /editStyle,\s*thumbMode/);
 
   const wfSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", ".github", "workflows", "qab-autopilot.yml"), "utf8");

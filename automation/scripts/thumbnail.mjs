@@ -757,7 +757,8 @@ export async function renderShortThumbnail({
   const exportsDir = path.join(projectDir, "04_exports");
   fs.mkdirSync(exportsDir, { recursive: true });
 
-  if (String(explicitVariant || "").trim().toLowerCase() === "video-frame") {
+  const normVariant = String(explicitVariant || "").trim().toLowerCase();
+  if (!normVariant || normVariant === "video-frame") {
     const finalThumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
     const frameThumb = await extractBestVideoFrameThumbnail({
       videoPath,
@@ -779,7 +780,7 @@ export async function renderShortThumbnail({
     projectId,
     candidate,
     secondaryCandidate,
-    explicitVariant,
+    explicitVariant: normVariant === "generated" ? null : explicitVariant,
   });
 
   if (format === "cartoon" && cartoonScene && cartoonScene.renderMode !== "ai-sprites") {

@@ -408,8 +408,8 @@
                   <option value="editorial-explainer">Editorial Explainer (Vox Grid + Chat + Loop)</option>
                 </select>
                 <select id="createThumbModeSelect" class="sb-pill-select" title="Choose thumbnail style for Shorts">
-                  <option value="generated" selected>Thumb: Designed Poster</option>
-                  <option value="video-frame">Thumb: Auto Video Frame</option>
+                  <option value="video-frame" selected>Thumb: Auto Video Frame (Default)</option>
+                  <option value="generated">Thumb: Generate Poster</option>
                 </select>
                 <button id="createPreviewStylesBtn" type="button" class="pill-btn pill-soft" style="padding:7px 12px; font-size:12px;">
                   Preview Styles
@@ -937,20 +937,20 @@
                   <div class="doc-panel-head">
                     <h3>16:9 Thumbnail</h3>
                     <div class="doc-thumb-mode-tabs">
-                      <button id="docThumbModeGen" type="button" class="doc-thumb-mode-btn active">
-                        Auto Self-Designed
+                      <button id="docThumbModeFrame" type="button" class="doc-thumb-mode-btn active">
+                        Use Video Frame (Default)
+                      </button>
+                      <button id="docThumbModeGen" type="button" class="doc-thumb-mode-btn">
+                        Generate AI (Auto Self-Designed)
                       </button>
                       <button id="docThumbModeCustom" type="button" class="doc-thumb-mode-btn">
                         Upload Custom
-                      </button>
-                      <button id="docThumbModeFrame" type="button" class="doc-thumb-mode-btn">
-                        Use Video Frame
                       </button>
                     </div>
                   </div>
 
                   <!-- Autonomous Self-Designed Thumbnail Preview (zero template, real searched photos) -->
-                  <div id="docThumbGenPanel">
+                  <div id="docThumbGenPanel" class="hidden">
                     <div id="docThumbPreview" class="doc-thumb-stage">
                       <img id="docThumbLiveImg" class="doc-thumb-live-img hidden" alt="AI Designed 16:9 Thumbnail" />
                       <div id="docThumbPlaceholder" class="doc-thumb-placeholder">
@@ -1011,7 +1011,7 @@
                   </div>
 
                   <!-- Auto Video Frame Thumbnail Mode -->
-                  <div id="docThumbFramePanel" class="hidden">
+                  <div id="docThumbFramePanel">
                     <div class="doc-thumb-stage" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:8px;">
                       <strong style="font-size:14px;">Auto-Pick Best Frame From Video</strong>
                       <span class="doc-social-meta" style="max-width:340px; line-height:1.45;">
@@ -1259,8 +1259,8 @@
                 <option value="editorial-explainer">Style: Editorial Explainer (Grid + Chat + Loop)</option>
               </select>
               <select id="wisdomThumbModeSelect" class="sb-pill-select" title="Choose thumbnail style for Wisdom clips">
-                <option value="generated" selected>Thumb: Designed</option>
-                <option value="video-frame">Thumb: Auto Video Frame</option>
+                <option value="video-frame" selected>Thumb: Auto Video Frame (Default)</option>
+                <option value="generated">Thumb: Generate AI</option>
               </select>
               <button id="wisdomPreviewStylesBtn" type="button" class="pill-btn pill-soft" style="padding:8px 12px; font-size:12px;">
                 Preview Styles

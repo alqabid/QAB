@@ -7,16 +7,23 @@ const YOUTUBE_THUMB_MAX_BYTES = 1_900_000;
 
 /**
  * Normalizes thumbnail mode across Studio UI, workflows, and backend pipelines.
+ * Defaults to "video-frame" unless the user explicitly chooses "generated" or "custom".
  */
-export function normalizeThumbnailMode(raw = "generated") {
+export function normalizeThumbnailMode(raw = "video-frame") {
   const s = String(raw || "").trim().toLowerCase();
-  if (s === "video-frame" || s === "video_frame" || s === "frame" || s === "auto-frame") {
-    return "video-frame";
+  if (
+    s === "generated" ||
+    s === "generate" ||
+    s === "ai" ||
+    s === "designed" ||
+    s === "poster"
+  ) {
+    return "generated";
   }
   if (s === "custom" || s === "upload") {
     return "custom";
   }
-  return "generated";
+  return "video-frame";
 }
 
 /**

@@ -1259,14 +1259,18 @@ function renderProposals() {
         </div>
       `;
 
-      const thumbVariants =
+      const baseThumbVariants =
         Array.isArray(p.plan?.thumbVariants) && p.plan.thumbVariants.length > 0
           ? p.plan.thumbVariants
           : [
               { id: "sunset-3d-gold", label: "Cover A (Poster)" },
               { id: "blockbuster-impact", label: "Cover B (High Contrast)" },
             ];
-      const selectedThumbStyle = state.proposalThumbOverrides[p.id] || thumbVariants[0]?.id || "";
+      const thumbVariants = [
+        { id: "video-frame", label: "Auto Video Frame (Default)" },
+        ...baseThumbVariants.filter((v) => v && v.id !== "video-frame"),
+      ];
+      const selectedThumbStyle = state.proposalThumbOverrides[p.id] || "video-frame";
       const thumbPickerHtml = cCfg.enabled
         ? ""
         : `<div class="field-wrap">
@@ -4669,7 +4673,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
       if (!picked) return;
       editStyle = picked;
     }
-    const thumbMode = document.getElementById("createThumbModeSelect")?.value || "generated";
+    const thumbMode = document.getElementById("createThumbModeSelect")?.value || "video-frame";
     btn.disabled = true;
     try {
       const ok = await triggerWorkflow({
@@ -4680,7 +4684,7 @@ async function loadYouTubeUrlPreview(rawUrl, cardId = "youtubePreviewCard") {
         youtube_url: youtubeUrl,
         ranking_topic: rankingTopic,
         seamless_loop: state.seamlessLoop ? "true" : "false",
-        ...(thumbMode === "video-frame" ? { override_thumb_style: "video-frame" } : {}),
+        override_thumb_style: thumbMode === "generated" ? "generated" : "video-frame",
         ...(resolvedFmt !== "cartoon" && editStyle !== "original"
           ? { cartoon_config: JSON.stringify({ editStyle }) }
           : {}),
@@ -5140,9 +5144,9 @@ async function handleFullReset(triggerBtn) {
   bindWisdomEvents();
 }
 
-function setDocThumbMode(mode) {
+function setDocThumbMode(mode, { triggerDesign = false } = {}) {
   const nextMode =
-    mode === "custom" ? "custom" : mode === "video-frame" ? "video-frame" : "generated";
+    mode === "custom" ? "custom" : mode === "generated" ? "generated" : "video-frame";
   if (state.activeDoc) {
     state.activeDoc.thumbnail = state.activeDoc.thumbnail || {};
     state.activeDoc.thumbnail.mode = nextMode;
@@ -5153,7 +5157,12 @@ function setDocThumbMode(mode) {
   document.getElementById("docThumbGenPanel")?.classList.toggle("hidden", nextMode !== "generated");
   document.getElementById("docThumbCustomPanel")?.classList.toggle("hidden", nextMode !== "custom");
   document.getElementById("docThumbFramePanel")?.classList.toggle("hidden", nextMode !== "video-frame");
-  if (nextMode === "generated") updateDocThumbPreview();
+  if (nextMode === "generated") {
+    updateDocThumbPreview();
+    if (triggerDesign && state.activeDoc && !state.activeDoc.thumbnail?.approvedDataUrl) {
+      handleDesignProThumbnail();
+    }
+  }
 }
 
 function renderCustomThumbPreview() {
@@ -5533,9 +5542,9 @@ function renderDocumentaryDossier() {
   setDocThumbMode(
     doc.thumbnail?.mode === "custom"
       ? "custom"
-      : doc.thumbnail?.mode === "video-frame"
-        ? "video-frame"
-        : "generated"
+      : doc.thumbnail?.mode === "generated"
+        ? "generated"
+        : "video-frame"
   );
 
   const socialsEl = document.getElementById("docSocialsList");
@@ -5900,7 +5909,6 @@ async function handleResearchDocumentary(opts = {}) {
     if (!data?.doc) throw new Error("No documentary draft returned.");
     state.activeDoc = data.doc;
     renderDocumentaryDossier();
-    handleDesignProThumbnail();
     if (statusEl) {
       const sCount = (data.doc.research?.verifiedSocials || []).length;
       const bCount = (data.doc.research?.bibliography || []).length;
@@ -5939,7 +5947,7 @@ async function handlePublishDocumentary() {
         tone: saved.tone || "investigative",
         visual_style: saved.visualStyle || "auto",
         thumb_mood: saved.thumbMood || "auto",
-        thumb_mode: saved.thumbnail?.mode || "generated",
+        thumb_mode: saved.thumbnail?.mode || "video-frame",
       }),
       privacy_status: privacy,
     });
@@ -6512,7 +6520,7 @@ function bindDocumentaryEvents() {
   document.getElementById("docTitleInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docThumbWordInput")?.addEventListener("input", updateDocThumbPreview);
   document.getElementById("docRedesignThumbBtn")?.addEventListener("click", () => handleDesignProThumbnail({ forceNewSeed: true }));
-  document.getElementById("docThumbModeGen")?.addEventListener("click", () => setDocThumbMode("generated"));
+  document.getElementById("docThumbModeGen")?.addEventListener("click", () => setDocThumbMode("generated", { triggerDesign: true }));
   document.getElementById("docThumbModeCustom")?.addEventListener("click", () => setDocThumbMode("custom"));
   document.getElementById("docThumbModeFrame")?.addEventListener("click", () => setDocThumbMode("video-frame"));
   const fileIn = document.getElementById("docCustomThumbFile");
@@ -7414,7 +7422,7 @@ async function handlePublishWisdomSingle(id, mode = "short") {
   }
   const aspect = mode === "long" ? "16:9" : "9:16";
   const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
-  const thumbMode = document.getElementById("wisdomThumbModeSelect")?.value || "generated";
+  const thumbMode = document.getElementById("wisdomThumbModeSelect")?.value || "video-frame";
   const ok = await triggerWorkflow({
     action: "publish-wisdom",
     wisdom_config: JSON.stringify({ id: item.id, mode, aspect, editStyle, thumbMode }),
@@ -7472,7 +7480,7 @@ async function handleCompileWisdomCountdown() {
     editStyle = picked;
   }
   const privacy = document.getElementById("wisdomPrivacySelect")?.value || "public";
-  const thumbMode = document.getElementById("wisdomThumbModeSelect")?.value || "generated";
+  const thumbMode = document.getElementById("wisdomThumbModeSelect")?.value || "video-frame";
   const ok = await triggerWorkflow({
     action: "publish-wisdom",
     wisdom_config: JSON.stringify({ ids, mode, aspect, isCountdown: true, customTitle, editStyle, thumbMode }),

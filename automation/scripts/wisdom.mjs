@@ -1055,7 +1055,7 @@ export async function produceWisdomVideo(opts = {}) {
 
   const resolvedCustomTitle = opts.customTitle ? stripEmojisAndNoise(opts.customTitle) : "";
   const finalTitle = String(resolvedCustomTitle || pkg.youtubeTitle).trim().slice(0, 96);
-  const thumbMode = normalizeThumbnailMode(opts.thumbMode || opts.thumb_mode || "generated");
+  const thumbMode = normalizeThumbnailMode(opts.thumbMode || opts.thumb_mode || "video-frame");
   const thumbPath = path.join(exportsDir, `${projectId}_THUMB.jpg`);
   const videoPath = path.join(exportsDir, `${projectId}_FINAL.mp4`);
 

@@ -1829,19 +1829,20 @@ async function main() {
             }
           : undefined,
       });
+      const useVideoFrameThumb = !overrideThumbStyle || overrideThumbStyle === "video-frame";
       const thumbnailPath = await renderShortThumbnail({
         projectId: job.projectId,
         projectDir,
         format: job.format,
         videoPath:
-          overrideThumbStyle === "video-frame" ? rendered.finalExportPath : job.videoPathForThumb,
+          useVideoFrameThumb ? rendered.finalExportPath : job.videoPathForThumb,
         zoomPulses: job.zoomPulsesForThumb,
         secondaryVideoPath: job.secondaryVideoPath,
         secondaryZoomPulses: job.secondaryZoomPulses,
         candidate: job.candidate,
         secondaryCandidate: job.secondaryCandidate,
         direction: job.direction,
-        styleVariant: overrideThumbStyle || null,
+        styleVariant: useVideoFrameThumb ? "video-frame" : overrideThumbStyle,
         cartoonThumbAssets: job.cartoonThumbAssets || null,
         cartoonScene: effectiveCartoonThumbScene,
       });
