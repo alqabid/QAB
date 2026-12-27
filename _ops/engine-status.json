@@ -1,17 +1,17 @@
 {
-  "state": "needs_user_action",
+  "state": "healthy",
   "action": "publish-wisdom",
   "proposalId": "",
   "runNumber": 372,
   "runId": 52103153849,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "ai_error",
-  "errorSummary": "[WISDOM] Failed: Error: Could not download matching English clip for \"Put God First - Denzel Washington Motivational \\u0026 Inspiring Commencement Speech\". Refusing to substitute an unrelated video. (yt-dlp exited with code 1: ERROR: [youtu",
+  "category": "completed",
+  "errorSummary": "",
   "diagnosis": "Error: groq:llama-3.1-8b-instant: HTTP 404",
   "fixSummary": "",
   "userActionRequired": "Auto-heal AI call failed (Error: groq:llama-3.1-8b-instant: HTTP 404). Check GitHub Actions logs for details.",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T11:43:23.808Z"
+  "updatedAt": "2026-12-27T12:13:24.279Z"
 }
