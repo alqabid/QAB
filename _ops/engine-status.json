@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "render-documentary",
+  "action": "publish-wisdom",
   "proposalId": "doc_my52ixju_bbb1",
   "runNumber": 358,
   "runId": 52023348302,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "completed",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T00:00:12.634Z"
+  "updatedAt": "2026-12-27T00:09:11.714Z"
 }

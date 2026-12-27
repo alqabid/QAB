@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:04:51.483Z",
+  "updatedAt": "2026-12-27T00:09:14.383Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -17,7 +17,7 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "READY",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:52.182Z",
       "vibe": "all",
       "wisdomScore": 45
@@ -82,11 +82,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:51.337Z",
       "vibe": "all",
       "wisdomScore": 52,
-      "queuedAt": "2026-12-27T00:04:00.245Z"
+      "queuedAt": "2026-12-27T00:04:00.245Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/lBVdYq6olHM",
+      "renderedTitle": "The Revolution Will Not Be Televised: Tyler the Creator's Mindset Shift",
+      "publishedAt": "2026-12-27T00:09:11.713Z"
     },
     {
       "id": "wis_yt_mmcnymlrud_fcco",
@@ -884,6 +887,8 @@
     "https://www.youtube.com/watch?v=qrnth_guhiq",
     "https://dailymotion.com/video/x8qbba2",
     "https://dailymotion.com/video/x2p8qb9",
-    "https://dailymotion.com/video/x5vn0dz"
+    "https://dailymotion.com/video/x5vn0dz",
+    "https://www.youtube.com/watch?v=9igsh9iwmac",
+    "https://www.pinterest.com/pin/867435578262049734"
   ]
 }
