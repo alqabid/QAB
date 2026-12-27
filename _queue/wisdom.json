@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:52:35.542Z",
+  "updatedAt": "2026-12-27T12:54:52.226Z",
   "items": [
     {
       "id": "wis_yt_e0s8ubiufu_5h80",
@@ -220,11 +220,14 @@
         "badge": "Choose: Short or 4m Long",
         "detail": "228s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (4m max 7m)."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-27T12:39:29.197Z",
       "vibe": "all",
       "wisdomScore": 71,
-      "queuedAt": "2026-12-27T12:40:08.720Z"
+      "queuedAt": "2026-12-27T12:40:08.720Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/KedZI04TozA",
+      "renderedTitle": "INQUIRER.net: We are here to celebrate greatness Ladies and gentlemen number",
+      "publishedAt": "2026-12-27T12:54:47.500Z"
     },
     {
       "id": "wis_yt_y2nbbocplm_md5p",
@@ -822,6 +825,7 @@
     "https://dailymotion.com/video/x7u7lc8",
     "https://www.youtube.com/watch?v=y2nbbocplmw",
     "https://dailymotion.com/video/xhv94g",
+    "https://dailymotion.com/video/x5y3eaz",
     "https://dailymotion.com/video/x87qfjl"
   ]
 }
