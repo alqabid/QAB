@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "render-documentary",
-  "proposalId": "doc_my5vavfz_213b",
-  "runNumber": 372,
-  "runId": 52103153849,
-  "attempt": 2,
+  "action": "publish-proposal",
+  "proposalId": "prop_my5qq6jj_a476",
+  "runNumber": 379,
+  "runId": 52125938226,
+  "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T13:32:10.160Z"
+  "updatedAt": "2026-12-27T14:59:02.157Z"
 }
