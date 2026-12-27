@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:33:30.231Z",
+  "updatedAt": "2026-12-27T00:42:06.899Z",
   "items": [
     {
       "id": "wis_pin_8674355782_fd06",
@@ -106,11 +106,14 @@
         "badge": "Native Short Size",
         "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
       },
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "createdAt": "2026-12-17T01:46:51.337Z",
       "vibe": "all",
       "wisdomScore": 52,
-      "queuedAt": "2026-12-27T00:33:29.845Z"
+      "queuedAt": "2026-12-27T00:33:29.845Z",
+      "youtubeUrl": "https://www.youtube.com/shorts/J4u-ZkSAU5I",
+      "renderedTitle": "J. Cole's Public Apology to Kendrick Lamar",
+      "publishedAt": "2026-12-27T00:42:02.969Z"
     },
     {
       "id": "wis_dm_x2p8qb9_fc74",
@@ -899,6 +902,8 @@
     "https://dailymotion.com/video/x90te7k",
     "https://dailymotion.com/video/x8qpwc5",
     "https://www.youtube.com/watch?v=9igsh9iwmac",
-    "https://www.pinterest.com/pin/867435578262049734"
+    "https://www.pinterest.com/pin/867435578262049734",
+    "https://www.youtube.com/watch?v=mmcnymlrude",
+    "https://dailymotion.com/video/x8wiyx8"
   ]
 }
