@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "propose",
-  "proposalId": "",
+  "action": "render-documentary",
+  "proposalId": "doc_my5kfajg_9441",
   "runNumber": 368,
   "runId": 52050994012,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "",
+  "category": "published",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T03:39:51.711Z"
+  "updatedAt": "2026-12-27T08:24:02.229Z"
 }
