@@ -114,6 +114,7 @@ export const VALID_SHORT_EDIT_STYLES = new Set([
   "animated-story",
   "kinetic-minimal",
   "vintage-dossier",
+  "editorial-explainer",
 ]);
 
 export function normalizeShortEditStyle(raw = "original") {

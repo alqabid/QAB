@@ -11,10 +11,12 @@ import {
   Img,
   OffthreadVideo,
   interpolate,
+  random,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { evolvePath } from "@remotion/paths";
 
 const INTER_FONT = "'Plus Jakarta Sans', Inter, -apple-system, sans-serif";
 const MONO_FONT = "'JetBrains Mono', monospace";
@@ -710,5 +712,776 @@ export const DimensionalRingCanvas: React.FC<{
         style={{ width: "100%", height: "100%" }}
       />
     </AbsoluteFill>
+  );
+};
+
+// =========================================================================
+// Batch 2: Shotcraft + Remocn + anything2explainer Motion Modules
+// =========================================================================
+
+const INITIALS = ["AI", "FX", "HQ", "Q1", "DB", "RX", "MK", "VL", "S2", "NX", "PL", "GT"];
+const GLYPHS = ["◆", "▲", "●", "■", "✦", "◐", "❖", "▣"];
+
+/**
+ * 1. Radial Signal Anomaly Grid (adapted from Shotcraft AvatarGridRadialBuildColorize).
+ * Cards bloom ring-by-ring from the center around a clean hollow title window, then a seeded
+ * fraction (`flagRatio`) shifts to crimson/accent with a pulsing status indicator.
+ */
+export const RadialSignalGrid: React.FC<{
+  title: string;
+  subtitle?: string;
+  flagRatio?: number;
+  dark?: boolean;
+  accentColor?: string;
+  cols?: number;
+  rows?: number;
+  localFrame?: number;
+}> = ({
+  title,
+  subtitle = "",
+  flagRatio = 0.28,
+  dark = false,
+  accentColor = "#E11D48",
+  cols,
+  rows,
+  localFrame,
+}) => {
+  const rawFrame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const f = typeof localFrame === "number" ? localFrame : rawFrame;
+  const isVert = height > width;
+  const C = cols || (isVert ? 5 : 8);
+  const R = rows || (isVert ? 8 : 6);
+  const padX = isVert ? 54 : 68;
+  const padY = isVert ? 120 : 62;
+  const gap = isVert ? 14 : 18;
+  const cellW = (width - padX * 2 - (C - 1) * gap) / C;
+  const cellH = (height - padY * 2 - (R - 1) * gap) / R;
+
+  const centerR = (R - 1) / 2;
+  const centerC = (C - 1) / 2;
+  const holeR1 = isVert ? 3 : 2;
+  const holeR2 = isVert ? 4 : 3;
+  const holeC1 = isVert ? 1 : 2;
+  const holeC2 = isVert ? 3 : 5;
+
+  const visibleCells: Array<{ r: number; c: number; idx: number; ring: number; seed: number }> = [];
+  for (let r = 0; r < R; r++) {
+    for (let c = 0; c < C; c++) {
+      if (r >= holeR1 && r <= holeR2 && c >= holeC1 && c <= holeC2) continue;
+      const dist = Math.hypot(r - centerR, c - centerC);
+      visibleCells.push({
+        r,
+        c,
+        idx: r * C + c,
+        ring: Math.round(dist),
+        seed: random(`rsg-${r}-${c}`),
+      });
+    }
+  }
+
+  const clampedRatio = Math.max(0.08, Math.min(0.85, flagRatio));
+  const sortedForFlag = [...visibleCells].sort((a, b) => a.seed - b.seed);
+  const flaggedSet = new Set(
+    sortedForFlag.slice(0, Math.round(visibleCells.length * clampedRatio)).map((x) => x.idx)
+  );
+
+  const bg = dark ? "#070B16" : "#F3F2EE";
+  const cardBase = dark ? "#111A30" : "#FFFFFF";
+  const cardBorder = dark ? "rgba(148,163,206,0.2)" : "rgba(17,17,19,0.09)";
+  const ink = dark ? "#F8FAFC" : "#111113";
+  const muted = dark ? "#94A3B8" : "#64676D";
+  const flagBg = dark ? "rgba(225,29,72,0.22)" : "#FDECEC";
+
+  const titleEnter = interpolate(f, [4, 24], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: SHOTCRAFT_EASE.snappy,
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: bg, overflow: "hidden" }}>
+      {/* Subtle architectural dot backdrop */}
+      <AbsoluteFill
+        style={{
+          backgroundImage: dark
+            ? "radial-gradient(rgba(148,163,206,0.16) 1px, transparent 1px)"
+            : "radial-gradient(rgba(17,17,19,0.10) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+          opacity: 0.55,
+        }}
+      />
+
+      {visibleCells.map((cell) => {
+        const delay = cell.ring * 4;
+        const p = interpolate(f - delay, [0, 16], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: SHOTCRAFT_EASE.overshoot,
+        });
+        const isFlagged = flaggedSet.has(cell.idx);
+        const flagStart = 28 + Math.round(cell.seed * 24);
+        const flagT = isFlagged
+          ? interpolate(f - flagStart, [0, 14], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            })
+          : 0;
+        const pulse = isFlagged && flagT > 0.6 ? 0.6 + 0.4 * Math.sin(f * 0.22 + cell.idx) : 1;
+
+        const left = padX + cell.c * (cellW + gap);
+        const top = padY + cell.r * (cellH + gap);
+        const kind = cell.idx % 3;
+
+        return (
+          <div
+            key={cell.idx}
+            style={{
+              position: "absolute",
+              left,
+              top,
+              width: cellW,
+              height: cellH,
+              borderRadius: isVert ? 14 : 16,
+              backgroundColor: flagT > 0.4 ? flagBg : cardBase,
+              border: `1.5px solid ${flagT > 0.4 ? `${accentColor}AA` : cardBorder}`,
+              boxShadow:
+                flagT > 0.4
+                  ? `0 12px 28px ${accentColor}26`
+                  : dark
+                    ? "0 8px 20px rgba(0,0,0,0.45)"
+                    : "0 6px 18px rgba(17,17,19,0.06)",
+              opacity: Math.min(1, p * 1.1),
+              transform: `scale(${interpolate(p, [0, 1], [0.78, 1]).toFixed(3)})`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: isVert ? "0 14px" : "0 18px",
+              boxSizing: "border-box",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              {kind === 0 && (
+                <span
+                  style={{
+                    fontFamily: MONO_FONT,
+                    fontWeight: 800,
+                    fontSize: isVert ? 18 : 16,
+                    color: flagT > 0.4 ? accentColor : ink,
+                  }}
+                >
+                  {INITIALS[cell.idx % INITIALS.length]}
+                </span>
+              )}
+              {kind === 1 && (
+                <span style={{ fontSize: isVert ? 22 : 20, color: flagT > 0.4 ? accentColor : muted }}>
+                  {GLYPHS[cell.idx % GLYPHS.length]}
+                </span>
+              )}
+              {kind === 2 && (
+                <div
+                  style={{
+                    width: isVert ? 42 : 48,
+                    height: 8,
+                    borderRadius: 4,
+                    backgroundColor: flagT > 0.4 ? `${accentColor}88` : dark ? "rgba(148,163,206,0.3)" : "rgba(17,17,19,0.14)",
+                  }}
+                />
+              )}
+            </div>
+            <div
+              style={{
+                width: isVert ? 11 : 10,
+                height: isVert ? 11 : 10,
+                borderRadius: "50%",
+                backgroundColor: flagT > 0.4 ? accentColor : dark ? "#334155" : "#CBD5E1",
+                opacity: pulse,
+                boxShadow: flagT > 0.4 ? `0 0 12px ${accentColor}88` : undefined,
+              }}
+            />
+          </div>
+        );
+      })}
+
+      {/* Hollow Center Editorial Title Window */}
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          pointerEvents: "none",
+          padding: isVert ? "0 110px" : "0 300px",
+          opacity: titleEnter,
+          transform: `translateY(${interpolate(titleEnter, [0, 1], [18, 0]).toFixed(1)}px)`,
+        }}
+      >
+        <div
+          style={{
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 12,
+          }}
+        >
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 16px",
+              borderRadius: 999,
+              backgroundColor: `${accentColor}1A`,
+              border: `1px solid ${accentColor}55`,
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: isVert ? 16 : 14,
+              letterSpacing: "0.18em",
+              color: accentColor,
+              textTransform: "uppercase",
+            }}
+          >
+            <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: accentColor }} />
+            SIGNAL CHECK
+          </div>
+          <div
+            style={{
+              fontFamily: INTER_FONT,
+              fontWeight: 900,
+              fontSize: isVert ? 66 : 82,
+              lineHeight: 0.98,
+              letterSpacing: "-0.04em",
+              color: ink,
+            }}
+          >
+            {title}
+          </div>
+          {subtitle && (
+            <div
+              style={{
+                fontFamily: MONO_FONT,
+                fontWeight: 600,
+                fontSize: isVert ? 22 : 20,
+                letterSpacing: "0.06em",
+                color: muted,
+              }}
+            >
+              {subtitle}
+            </div>
+          )}
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * 2. Kinetic Counter Tick Sparks (adapted from Shotcraft CounterTickSparks).
+ * Fires crisp deterministic radial ticks & micro-diamonds outward right when an odometer number lands.
+ */
+export const CounterTickSparks: React.FC<{
+  burstFrame?: number;
+  localFrame?: number;
+  color?: string;
+  radius?: number;
+  count?: number;
+  style?: React.CSSProperties;
+}> = ({ burstFrame = 28, localFrame, color = "#FFAA4C", radius = 66, count = 12, style }) => {
+  const rawFrame = useCurrentFrame();
+  const f = (typeof localFrame === "number" ? localFrame : rawFrame) - burstFrame;
+  if (f < 0 || f > 22) return null;
+  const u = f / 22;
+  const ease = SHOTCRAFT_EASE.snappy(u);
+  const fade = interpolate(u, [0, 0.2, 1], [0.2, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const size = radius * 2.6;
+  const cx = size / 2;
+  const cy = size / 2;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      style={{
+        position: "absolute",
+        pointerEvents: "none",
+        opacity: fade,
+        ...style,
+      }}
+    >
+      {Array.from({ length: count }, (_, i) => {
+        const ang = (i / count) * Math.PI * 2 + (i % 2) * 0.08;
+        const r0 = radius * (0.28 + ease * 0.62);
+        const r1 = r0 + (i % 2 === 0 ? 16 : 9) * (1 - u * 0.65);
+        const x1 = cx + Math.cos(ang) * r0;
+        const y1 = cy + Math.sin(ang) * r0;
+        const x2 = cx + Math.cos(ang) * r1;
+        const y2 = cy + Math.sin(ang) * r1;
+        return i % 3 === 0 ? (
+          <circle key={i} cx={x2} cy={y2} r={Math.max(1.5, 4.2 * (1 - u))} fill={color} />
+        ) : (
+          <line
+            key={i}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke={color}
+            strokeWidth={Math.max(1.2, 3.2 * (1 - u * 0.6))}
+            strokeLinecap="round"
+          />
+        );
+      })}
+    </svg>
+  );
+};
+
+/**
+ * 3. Animated Chat Message Thread (adapted from Remocn remocn-ui/chat-flow).
+ * Shows an animated 3-dot typing indicator that resolves into spring-popping message bubbles
+ * with floating reaction pills.
+ */
+export const ChatMessageThread: React.FC<{
+  messages: Array<{ from: "me" | "them"; text: string; reaction?: string }>;
+  senderLabel?: string;
+  accentColor?: string;
+  localFrame?: number;
+  dark?: boolean;
+  width?: number;
+}> = ({
+  messages,
+  senderLabel = "FIELD NOTES",
+  accentColor = "#6E6BF5",
+  localFrame,
+  dark = true,
+  width = 860,
+}) => {
+  const rawFrame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const f = typeof localFrame === "number" ? localFrame : rawFrame;
+  const list =
+    messages.length > 0
+      ? messages.slice(0, 4)
+      : [
+          { from: "them" as const, text: "What changed everything?", reaction: "★" },
+          { from: "me" as const, text: "Showing up every single day.", reaction: "✓" },
+        ];
+
+  const surface = dark ? "rgba(10, 16, 36, 0.88)" : "#FFFFFF";
+  const border = dark ? "rgba(148,163,206,0.22)" : "rgba(17,17,19,0.1)";
+  const incomingBg = dark ? "rgba(30, 41, 75, 0.92)" : "#F1F5F9";
+  const incomingText = dark ? "#F1F5F9" : "#0F172A";
+
+  return (
+    <div
+      style={{
+        width,
+        maxWidth: "92%",
+        borderRadius: 28,
+        backgroundColor: surface,
+        border: `1.5px solid ${border}`,
+        boxShadow: dark
+          ? "0 36px 80px rgba(0,0,0,0.68), 0 0 40px rgba(110,107,245,0.18)"
+          : "0 24px 60px rgba(15,23,42,0.14)",
+        overflow: "hidden",
+      }}
+    >
+      {/* Header bar */}
+      <div
+        style={{
+          padding: "20px 28px",
+          borderBottom: `1px solid ${border}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span
+            style={{
+              width: 11,
+              height: 11,
+              borderRadius: "50%",
+              backgroundColor: "#22C55E",
+              boxShadow: "0 0 10px rgba(34,197,94,0.8)",
+            }}
+          />
+          <span
+            style={{
+              fontFamily: MONO_FONT,
+              fontWeight: 700,
+              fontSize: 18,
+              letterSpacing: "0.14em",
+              color: dark ? "#E2E8F0" : "#0F172A",
+            }}
+          >
+            {senderLabel.toUpperCase()}
+          </span>
+        </div>
+        <span style={{ fontFamily: MONO_FONT, fontSize: 14, color: dark ? "#94A3B8" : "#64748B" }}>
+          LIVE THREAD
+        </span>
+      </div>
+
+      {/* Message stream */}
+      <div style={{ padding: "28px 26px 34px", display: "flex", flexDirection: "column", gap: 20 }}>
+        {list.map((msg, idx) => {
+          const typingStart = idx * 24;
+          const revealAt = typingStart + 12;
+          const showTyping = f >= typingStart && f < revealAt;
+          const popP = spring({
+            frame: Math.max(0, f - revealAt),
+            fps,
+            config: { damping: 14, stiffness: 210, mass: 0.7 },
+          });
+          const reactP = msg.reaction
+            ? spring({
+                frame: Math.max(0, f - (revealAt + 12)),
+                fps,
+                config: { damping: 12, stiffness: 260, mass: 0.5 },
+              })
+            : 0;
+          const isMe = msg.from === "me";
+
+          if (f < typingStart) return null;
+
+          if (showTyping) {
+            return (
+              <div
+                key={`typ-${idx}`}
+                style={{
+                  alignSelf: isMe ? "flex-end" : "flex-start",
+                  padding: "16px 22px",
+                  borderRadius: 20,
+                  backgroundColor: isMe ? accentColor : incomingBg,
+                  display: "flex",
+                  gap: 8,
+                  alignItems: "center",
+                }}
+              >
+                {[0, 1, 2].map((d) => {
+                  const bounce = Math.sin((f - typingStart) * 0.55 - d * 0.9) * 4;
+                  return (
+                    <span
+                      key={d}
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: "50%",
+                        backgroundColor: isMe ? "#FFFFFF" : dark ? "#94A3B8" : "#475569",
+                        transform: `translateY(${bounce.toFixed(1)}px)`,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={`msg-${idx}`}
+              style={{
+                alignSelf: isMe ? "flex-end" : "flex-start",
+                maxWidth: "84%",
+                position: "relative",
+                transform: `translateY(${interpolate(popP, [0, 1], [18, 0]).toFixed(1)}px) scale(${interpolate(popP, [0, 1], [0.92, 1]).toFixed(3)})`,
+                opacity: Math.min(1, popP * 1.2),
+              }}
+            >
+              <div
+                style={{
+                  padding: "18px 26px",
+                  borderRadius: isMe ? "22px 22px 6px 22px" : "22px 22px 22px 6px",
+                  backgroundColor: isMe ? accentColor : incomingBg,
+                  color: isMe ? "#FFFFFF" : incomingText,
+                  fontFamily: INTER_FONT,
+                  fontWeight: 600,
+                  fontSize: 30,
+                  lineHeight: 1.28,
+                  boxShadow: isMe
+                    ? `0 10px 26px ${accentColor}44`
+                    : "0 6px 18px rgba(0,0,0,0.22)",
+                }}
+              >
+                {msg.text}
+              </div>
+              {msg.reaction && reactP > 0.05 && (
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: -12,
+                    right: isMe ? 14 : undefined,
+                    left: isMe ? undefined : 14,
+                    padding: "4px 10px",
+                    borderRadius: 999,
+                    backgroundColor: dark ? "#0F172A" : "#FFFFFF",
+                    border: `1.5px solid ${accentColor}`,
+                    color: accentColor,
+                    fontFamily: MONO_FONT,
+                    fontWeight: 800,
+                    fontSize: 16,
+                    transform: `scale(${reactP.toFixed(3)})`,
+                    boxShadow: "0 6px 14px rgba(0,0,0,0.35)",
+                  }}
+                >
+                  {msg.reaction}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 4. Causal 3-Node Glass Cycle Loop (adapted from Shotcraft CycleGlassNodeMorph).
+ * Renders 3 glassmorphic mechanism nodes in a balanced causal triangle/loop connected by
+ * evolving curved SVG arrows and an active-node glow highlight.
+ */
+export const CycleProcessNodes: React.FC<{
+  steps: Array<{ step: string; title: string; detail?: string }>;
+  accentColor?: string;
+  localFrame?: number;
+  compact?: boolean;
+}> = ({ steps, accentColor = "#6E6BF5", localFrame, compact = false }) => {
+  const rawFrame = useCurrentFrame();
+  const f = typeof localFrame === "number" ? localFrame : rawFrame;
+  const list =
+    steps.length >= 3
+      ? steps.slice(0, 3)
+      : [
+          steps[0] || { step: "01", title: "Catalyst", detail: "The spark that triggered the shift." },
+          steps[1] || { step: "02", title: "Escalation", detail: "Momentum builds across systems." },
+          steps[2] || { step: "03", title: "Feedback", detail: "Results reinforce the next cycle." },
+        ];
+
+  const activeIdx = Math.floor(f / 32) % 3;
+  const boxW = compact ? 740 : 1220;
+  const boxH = compact ? 720 : 620;
+  const nodeW = compact ? 520 : 380;
+
+  const coords = compact
+    ? [
+        { x: boxW * 0.5, y: 120 },
+        { x: boxW * 0.5, y: 360 },
+        { x: boxW * 0.5, y: 600 },
+      ]
+    : [
+        { x: boxW * 0.5, y: 128 },
+        { x: 235, y: 470 },
+        { x: boxW - 235, y: 470 },
+      ];
+
+  const arrowPaths = compact
+    ? [
+        `M ${boxW * 0.5} 188 L ${boxW * 0.5} 288`,
+        `M ${boxW * 0.5} 428 L ${boxW * 0.5} 528`,
+        `M ${boxW * 0.5 + 266} 600 C ${boxW - 24} 600, ${boxW - 24} 120, ${boxW * 0.5 + 266} 120`,
+      ]
+    : [
+        `M ${boxW * 0.5 - 196} 145 Q 250 185, 235 378`,
+        `M 432 480 Q ${boxW * 0.5} 532, ${boxW - 432} 480`,
+        `M ${boxW - 235} 378 Q ${boxW - 250} 185, ${boxW * 0.5 + 196} 145`,
+      ];
+
+  return (
+    <div style={{ position: "relative", width: boxW, height: boxH, maxWidth: "96%" }}>
+      <svg
+        width={boxW}
+        height={boxH}
+        viewBox={`0 0 ${boxW} ${boxH}`}
+        style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}
+      >
+        {arrowPaths.map((d, idx) => {
+          const drawP = interpolate(f - (idx * 10 + 12), [0, 26], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: SHOTCRAFT_EASE.snappy,
+          });
+          const evolved = evolvePath(drawP, d);
+          const isLit = idx === activeIdx;
+          return (
+            <path
+              key={idx}
+              d={d}
+              fill="none"
+              stroke={isLit ? accentColor : "rgba(148,163,206,0.45)"}
+              strokeWidth={isLit ? 4 : 2.5}
+              strokeDasharray={evolved.strokeDasharray}
+              strokeDashoffset={evolved.strokeDashoffset}
+              strokeLinecap="round"
+            />
+          );
+        })}
+      </svg>
+
+      {list.map((st, idx) => {
+        const c = coords[idx];
+        const enterP = interpolate(f - idx * 8, [0, 22], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: SHOTCRAFT_EASE.snappy,
+        });
+        const isLit = idx === activeIdx;
+        return (
+          <div
+            key={`${st.step}-${idx}`}
+            style={{
+              position: "absolute",
+              left: c.x - nodeW / 2,
+              top: c.y - (compact ? 68 : 82),
+              width: nodeW,
+              padding: compact ? "22px 28px" : "26px 30px",
+              borderRadius: 22,
+              background: isLit
+                ? "linear-gradient(145deg, rgba(24,36,78,0.94), rgba(10,16,38,0.96))"
+                : "linear-gradient(145deg, rgba(14,22,48,0.88), rgba(6,11,26,0.92))",
+              border: `1.5px solid ${isLit ? accentColor : "rgba(148,163,206,0.24)"}`,
+              boxShadow: isLit
+                ? `0 24px 54px rgba(0,0,0,0.6), 0 0 34px ${accentColor}44`
+                : "0 18px 40px rgba(0,0,0,0.5)",
+              opacity: enterP,
+              transform: `translateY(${interpolate(enterP, [0, 1], [24, 0]).toFixed(1)}px) scale(${isLit ? 1.03 : 1})`,
+              boxSizing: "border-box",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: MONO_FONT,
+                fontWeight: 700,
+                fontSize: 13,
+                letterSpacing: "0.22em",
+                color: isLit ? accentColor : "#94A3CE",
+                marginBottom: 8,
+              }}
+            >
+              {`STEP ${st.step}`}
+            </div>
+            <div
+              style={{
+                fontFamily: INTER_FONT,
+                fontWeight: 800,
+                fontSize: compact ? 30 : 28,
+                lineHeight: 1.12,
+                letterSpacing: "-0.025em",
+                color: "#FFFFFF",
+              }}
+            >
+              {st.title}
+            </div>
+            {st.detail && (
+              <div
+                style={{
+                  fontFamily: INTER_FONT,
+                  fontWeight: 400,
+                  fontSize: compact ? 18 : 17,
+                  lineHeight: 1.4,
+                  color: "rgba(218,226,245,0.78)",
+                  marginTop: 8,
+                }}
+              >
+                {st.detail}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/**
+ * 5. Segmented Editorial Chapter Progress Bar (adapted from anything2explainer).
+ * Clean bottom chapter timeline showing live progress inside each documentary chapter.
+ */
+export const EditorialChapterBar: React.FC<{
+  chapters: Array<{ title: string; startFrame: number; endFrame: number }>;
+  accentColor?: string;
+}> = ({ chapters, accentColor = "#F59E0B" }) => {
+  const frame = useCurrentFrame();
+  if (!Array.isArray(chapters) || chapters.length < 2) return null;
+  const visible = chapters.slice(0, 6);
+
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 52,
+          background: "linear-gradient(0deg, rgba(4,7,16,0.68) 0%, rgba(4,7,16,0) 100%)",
+          zIndex: 45,
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 36,
+          right: 36,
+          bottom: 10,
+          display: "flex",
+          gap: 8,
+          alignItems: "flex-end",
+          zIndex: 46,
+          pointerEvents: "none",
+        }}
+      >
+        {visible.map((ch, idx) => {
+          const len = Math.max(1, ch.endFrame - ch.startFrame);
+          const pct =
+            frame < ch.startFrame
+              ? 0
+              : frame >= ch.endFrame
+                ? 100
+                : Math.min(100, Math.max(0, ((frame - ch.startFrame) / len) * 100));
+          const active = frame >= ch.startFrame && frame < ch.endFrame;
+          return (
+            <div key={`${ch.title}-${idx}`} style={{ flex: Math.max(1, len), minWidth: 0 }}>
+              <div
+                style={{
+                  fontFamily: MONO_FONT,
+                  fontWeight: active ? 700 : 500,
+                  fontSize: 10,
+                  letterSpacing: "0.14em",
+                  color: active ? "#FFFFFF" : "rgba(255,255,255,0.58)",
+                  textTransform: "uppercase",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  marginBottom: 4,
+                  textShadow: "0 1px 4px rgba(0,0,0,0.6)",
+                }}
+              >
+                {`${String(idx + 1).padStart(2, "0")} ${ch.title}`}
+              </div>
+              <div
+                style={{
+                  height: active ? 3.5 : 2.5,
+                  borderRadius: 999,
+                  backgroundColor: "rgba(255,255,255,0.24)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${pct.toFixed(1)}%`,
+                    backgroundColor: active ? accentColor : "rgba(255,255,255,0.78)",
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 };

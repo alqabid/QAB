@@ -16,10 +16,14 @@ import { ImanStudioBackdrop3D, MagnatesParallaxBackdrop3D } from "./ThreeDStage"
 import { DossierVerticalShortStage } from "./DossierDeskScenes";
 import {
   BlurInKineticText,
+  ChatMessageThread,
   ClipHeroCard,
+  CounterTickSparks,
+  CycleProcessNodes,
   DimensionalRingCanvas,
   FlashCutBloom,
   OdometerDigitRoll,
+  RadialSignalGrid,
   Vertical3DTickerWall,
 } from "./ShotcraftPrimitives";
 import type { CaptionPage } from "../types";
@@ -477,7 +481,7 @@ export const ShortMotionHudOverlay: React.FC<{
  * Note: Parent owns the main speech `<Audio>` element so narration is NEVER dropped or doubled!
  */
 export const ShortAnimatedGraphicsStage: React.FC<{
-  mode: "animated-story" | "kinetic-minimal" | "vintage-dossier";
+  mode: "animated-story" | "kinetic-minimal" | "vintage-dossier" | "editorial-explainer";
   aspect: "9:16" | "16:9";
   videoSrc: string;
   faceImageSrc?: string;
@@ -527,6 +531,82 @@ export const ShortAnimatedGraphicsStage: React.FC<{
         speaker={speaker}
         brandHandle={brandHandle}
       />
+    );
+  }
+
+  // EDITORIAL EXPLAINER: 3-beat rotating Vox/Shotcraft/Remocn explainer stage (Grid -> Chat -> Causal Loop)
+  if (mode === "editorial-explainer") {
+    const EXP_BEAT = 105;
+    const expIdx = Math.floor(frame / EXP_BEAT) % 3;
+    const expLocal = frame % EXP_BEAT;
+    const firstCaptionText =
+      captions?.[0]?.words?.map((w) => w.text).join(" ") ||
+      `${title}`;
+    const chatMessages = [
+      { from: "them" as const, text: `Why does ${speaker || "this"} stand out?`, reaction: "★" },
+      { from: "me" as const, text: firstCaptionText.slice(0, 58), reaction: "✓" },
+      { from: "them" as const, text: bottomLine.length > 6 ? bottomLine : "Consistency compounds every day.", reaction: "🔥" },
+    ];
+    const loopSteps = [
+      { step: "01", title: topLine.slice(0, 20) || "Notice", detail: "Spot the quiet shift early." },
+      { step: "02", title: bottomLine.slice(0, 20) || "Commit", detail: "Repeat the right habit daily." },
+      { step: "03", title: "Compound", detail: "Small edges turn into outcomes." },
+    ];
+
+    return (
+      <AbsoluteFill style={{ overflow: "hidden", backgroundColor: expIdx === 0 ? "#F3F2EE" : "#040814" }}>
+        {expIdx === 0 && (
+          <RadialSignalGrid
+            title={metric ? `${metric.prefix}${metric.num}${metric.suffix ? " " + metric.suffix.trim() : ""}` : topLine}
+            subtitle={bottomLine}
+            flagRatio={0.32}
+            dark={false}
+            accentColor="#E11D48"
+            localFrame={expLocal}
+          />
+        )}
+        {expIdx === 1 && (
+          <AbsoluteFill style={{ backgroundColor: "#040814", justifyContent: "center", alignItems: "center", padding: isVertical ? "0 44px" : "0 120px" }}>
+            <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#38BDF8" />
+            <div style={{ zIndex: 20, width: "100%", display: "flex", justifyContent: "center" }}>
+              <ChatMessageThread
+                messages={chatMessages}
+                senderLabel={speaker || "FIELD NOTES"}
+                accentColor="#6E6BF5"
+                localFrame={expLocal}
+                width={isVertical ? 900 : 940}
+              />
+            </div>
+          </AbsoluteFill>
+        )}
+        {expIdx === 2 && (
+          <AbsoluteFill style={{ backgroundColor: "#040814", justifyContent: "center", alignItems: "center", padding: isVertical ? "0 40px" : "0 80px" }}>
+            <ImanStudioBackdrop3D accentColor="#6E6BF5" secondaryColor="#F59E0B" />
+            <div style={{ position: "absolute", top: isVertical ? 120 : 54, left: 60, right: 60, zIndex: 22, display: "flex", justifyContent: "center" }}>
+              <BlurInKineticText
+                text={title}
+                startFrame={expLocal}
+                fontSize={isVertical ? 52 : 54}
+                align="center"
+                accentColor={accentColor}
+                heroWord={bottomLine.split(/\s+/)[0]}
+              />
+            </div>
+            <div style={{ zIndex: 22, marginTop: isVertical ? 120 : 100 }}>
+              <CycleProcessNodes steps={loopSteps} accentColor={accentColor} localFrame={expLocal} compact={isVertical} />
+            </div>
+          </AbsoluteFill>
+        )}
+        {expLocal < 12 && <FlashCutBloom duration={10} localFrame={expLocal} peakOpacity={0.62} />}
+        <ProKineticCaptions
+          captions={captions}
+          frame={frame}
+          fps={fps}
+          isVertical={isVertical}
+          darkText={expIdx === 0}
+          bottomPx={isVertical ? 185 : 68}
+        />
+      </AbsoluteFill>
     );
   }
 
@@ -716,15 +796,24 @@ export const ShortAnimatedGraphicsStage: React.FC<{
               {metric ? "The Shift That Matters:" : `${speaker || "Core"} Principle:`}
             </div>
             {metric ? (
-              <div style={{ display: "flex", alignItems: "baseline", gap: 18, flexWrap: "nowrap" }}>
-                <OdometerDigitRoll
-                  value={`${metric.prefix}${metric.num}`}
-                  startFrame={localFrame}
-                  delay={4}
-                  fontSize={isVertical ? 112 : 118}
-                  color="#FFFFFF"
-                  glowColor="rgba(110, 107, 245, 0.45)"
-                />
+              <div style={{ position: "relative", display: "flex", alignItems: "baseline", gap: 18, flexWrap: "nowrap" }}>
+                <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                  <OdometerDigitRoll
+                    value={`${metric.prefix}${metric.num}`}
+                    startFrame={localFrame}
+                    delay={4}
+                    fontSize={isVertical ? 112 : 118}
+                    color="#FFFFFF"
+                    glowColor="rgba(110, 107, 245, 0.45)"
+                  />
+                  <CounterTickSparks
+                    burstFrame={28}
+                    localFrame={localFrame}
+                    color={accentColor}
+                    radius={74}
+                    count={12}
+                  />
+                </div>
                 <span style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: isVertical ? 54 : 58, color: "#FFFFFF", textShadow: "0 0 26px rgba(255,255,255,0.35)", whiteSpace: "nowrap" }}>
                   {metric.suffix ? metric.suffix.trim() : bottomLine}
                 </span>

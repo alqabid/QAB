@@ -23,6 +23,7 @@ import {
   pickCinemaTransitionPresentation,
   rackFocusTransition,
 } from "./motion/CinemaTransitions";
+import { EditorialChapterBar } from "./motion/ShotcraftPrimitives";
 import { loadBrandFonts } from "./fonts";
 import type {
   BibliographySource,
@@ -2359,26 +2360,45 @@ export const QabDocumentary: React.FC<DocumentaryJobProps> = ({
 
       <CinemaAtmosphereOverlay letterboxHeight={useCinemaMatte ? 40 : 0} />
 
-      {/* Minimal 2px bottom hairline */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 2,
-          background: "rgba(255,255,255,0.06)",
-          zIndex: 45,
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            width: `${Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames)) * 100))}%`,
-            backgroundColor: "rgba(255,255,255,0.65)",
-          }}
-        />
-      </div>
+      {/* Segmented editorial chapter progress bar (anything2explainer style) with minimal 2px fallback */}
+      {(() => {
+        const chapterSegments: Array<{ title: string; startFrame: number; endFrame: number }> = [];
+        for (let i = 0; i < beats.length; i++) {
+          const sp = beatSpans[i];
+          if (!sp) continue;
+          const label = String(beats[i]?.chapterTitle || `Chapter ${i + 1}`).trim();
+          const prev = chapterSegments[chapterSegments.length - 1];
+          if (prev && prev.title.toLowerCase() === label.toLowerCase()) {
+            prev.endFrame = sp.end;
+          } else {
+            chapterSegments.push({ title: label, startFrame: sp.start, endFrame: sp.end });
+          }
+        }
+        if (chapterSegments.length >= 2) {
+          return <EditorialChapterBar chapters={chapterSegments} accentColor={accentColor} />;
+        }
+        return (
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 2,
+              background: "rgba(255,255,255,0.06)",
+              zIndex: 45,
+            }}
+          >
+            <div
+              style={{
+                height: "100%",
+                width: `${Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames)) * 100))}%`,
+                backgroundColor: "rgba(255,255,255,0.65)",
+              }}
+            />
+          </div>
+        );
+      })()}
     </AbsoluteFill>
   );
 };

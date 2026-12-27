@@ -260,7 +260,8 @@ export type ShortEditStyle =
   | "motion-graphics"
   | "animated-story"
   | "kinetic-minimal"
-  | "vintage-dossier";
+  | "vintage-dossier"
+  | "editorial-explainer";
 
 export type ShortJobProps = {
   projectId: string;

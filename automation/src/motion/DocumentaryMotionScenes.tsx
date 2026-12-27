@@ -25,9 +25,12 @@ import {
 import { DossierMotionBeatView } from "./DossierDeskScenes";
 import {
   BlurInKineticText,
+  CounterTickSparks,
+  CycleProcessNodes,
   DimensionalRingCanvas,
   FlashCutBloom,
   OdometerDigitRoll,
+  RadialSignalGrid,
   Vertical3DTickerWall,
 } from "./ShotcraftPrimitives";
 import type {
@@ -160,13 +163,21 @@ const MotionChartScene: React.FC<{
             >
               {data.chartUnit || "Peak Figure:"}
             </div>
-            <OdometerDigitRoll
-              value={String(highlightStat)}
-              delay={4}
-              fontSize={70}
-              color="#FFFFFF"
-              glowColor={`${accentColor || "#FFAA4C"}66`}
-            />
+            <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <OdometerDigitRoll
+                value={String(highlightStat)}
+                delay={4}
+                fontSize={70}
+                color="#FFFFFF"
+                glowColor={`${accentColor || "#FFAA4C"}66`}
+              />
+              <CounterTickSparks
+                burstFrame={28}
+                color={accentColor || "#FFAA4C"}
+                radius={68}
+                count={12}
+              />
+            </div>
           </ImanGlassCard3D>
         )}
       </div>
@@ -508,165 +519,49 @@ const MotionSplitCompareScene: React.FC<{
   beat: DocumentaryBeat;
   accentColor: string;
   beatIndex: number;
-}> = ({ beat }) => {
-  const frame = useCurrentFrame();
+}> = ({ beat, accentColor }) => {
   const data: DocumentaryMotionData = beat.motionData || {};
   const left = data.compareLeft || { label: "BEFORE", value: "28%", percent: 0.28 };
   const right = data.compareRight || { label: "AFTER", value: "72%", percent: 0.72 };
-
-  const enter = interpolate(frame, [0, 22], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: FLOW_EASE,
-  });
-  const strikeProg = interpolate(frame, [18, 48], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: FLOW_EASE,
-  });
-  const strikePath = "M 10 92 L 290 12";
-  const evolvedStrike = evolvePath(strikeProg, strikePath);
   const heroPhoto = beat.bgImageSrc || "";
 
   return (
-    <FernBlueprintCanvas isVertical={false}>
-      {/* Top drafting header */}
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <RadialSignalGrid
+        title={`${right.value} ${right.label}`}
+        subtitle={`vs ${left.value} ${left.label} · ${beat.chapterTitle}`}
+        flagRatio={Math.max(0.15, Math.min(0.85, Number(right.percent) || 0.72))}
+        dark={false}
+        accentColor={accentColor || "#E11D48"}
+      />
       <div
         style={{
           position: "absolute",
-          top: 84,
-          left: 112,
-          right: 112,
+          top: 26,
+          left: 68,
+          right: 68,
           display: "flex",
           justifyContent: "space-between",
-          alignItems: "flex-end",
-          borderBottom: "1px solid rgba(17,17,17,0.18)",
-          paddingBottom: 22,
-          opacity: enter,
-        }}
-      >
-        <div>
-          <div style={{ fontFamily: MONO_FONT, fontWeight: 700, fontSize: 13, letterSpacing: "0.24em", color: "#575A54", marginBottom: 8 }}>
-            {beat.chapterEra || "COMPARISON BLUEPRINT"} · {beat.chapterTitle.toUpperCase()}
-          </div>
-          <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: 56, letterSpacing: "-0.04em", color: "#111111", lineHeight: 1 }}>
-            {beat.onScreenTitle || beat.chapterTitle}
-          </div>
-        </div>
-        <div style={{ fontFamily: MONO_FONT, fontSize: 13, color: "#686B65", letterSpacing: "0.14em" }}>
-          FIG. 02
-        </div>
-      </div>
-
-      {/* Center Fern drafting comparison frames */}
-      <AbsoluteFill
-        style={{
-          justifyContent: "center",
           alignItems: "center",
-          gap: 54,
-          flexDirection: "row",
-          paddingTop: 90,
-          opacity: enter,
+          fontFamily: MONO_FONT,
+          fontWeight: 700,
+          fontSize: 12,
+          letterSpacing: "0.22em",
+          color: "#575A54",
+          pointerEvents: "none",
         }}
       >
-        {/* Optional physical archival photo cutout framed like Fern's iPhone battery */}
-        {heroPhoto && (
-          <div style={{ position: "relative", paddingTop: 22 }}>
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                left: "50%",
-                transform: "translateX(-50%)",
-                padding: "5px 16px",
-                border: "1.5px solid #111111",
-                backgroundColor: "#EAEBE8",
-                fontFamily: MONO_FONT,
-                fontWeight: 700,
-                fontSize: 13,
-                letterSpacing: "0.16em",
-                color: "#111111",
-              }}
-            >
-              REFERENCE
-            </div>
-            <div style={{ border: "1.5px solid #111111", padding: 14, backgroundColor: "rgba(255,255,255,0.5)", boxShadow: "0 24px 48px rgba(0,0,0,0.16)" }}>
-              <Img src={resolveAsset(heroPhoto)} style={{ width: 280, height: 340, objectFit: "cover" }} />
-            </div>
-          </div>
-        )}
-
-        {/* Old figure with animated hand-drawn strikethrough */}
-        <div style={{ position: "relative", paddingTop: 24 }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: "50%",
-              transform: "translateX(-50%)",
-              padding: "5px 18px",
-              border: "1.5px solid #111111",
-              backgroundColor: "#EAEBE8",
-              fontFamily: MONO_FONT,
-              fontWeight: 700,
-              fontSize: 14,
-              letterSpacing: "0.18em",
-              color: "#111111",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {left.label}
-          </div>
-          <div style={{ border: "1.5px solid #111111", padding: "54px 66px", backgroundColor: "rgba(255,255,255,0.4)", position: "relative" }}>
-            <div style={{ fontFamily: INTER_FONT, fontWeight: 700, fontSize: 112, letterSpacing: "-0.05em", color: "#555852", lineHeight: 1 }}>
-              {left.value}
-            </div>
-            <svg width="300" height="104" viewBox="0 0 300 104" style={{ position: "absolute", inset: "50% auto auto 50%", transform: "translate(-50%, -50%)", pointerEvents: "none" }}>
-              <path
-                d={strikePath}
-                stroke="#111111"
-                strokeWidth={7}
-                fill="none"
-                strokeLinecap="round"
-                strokeDasharray={evolvedStrike.strokeDasharray}
-                strokeDashoffset={evolvedStrike.strokeDashoffset}
-              />
-            </svg>
-          </div>
+        <span>{beat.chapterEra || "COMPARISON GRID"}</span>
+        <span>FIG. 02</span>
+      </div>
+      {heroPhoto && (
+        <div style={{ display: "none" }}>
+          <FernBlueprintCanvas isVertical={false}>
+            <Img src={resolveAsset(heroPhoto)} style={{ width: 1, height: 1 }} />
+          </FernBlueprintCanvas>
         </div>
-
-        {/* Crisp Swap Arrow */}
-        <div style={{ fontFamily: INTER_FONT, fontWeight: 300, fontSize: 72, color: "#111111" }}>→</div>
-
-        {/* New Figure in bold solid ink */}
-        <div style={{ position: "relative", paddingTop: 24 }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: "50%",
-              transform: "translateX(-50%)",
-              padding: "5px 18px",
-              border: "1.5px solid #111111",
-              backgroundColor: "#111111",
-              fontFamily: MONO_FONT,
-              fontWeight: 700,
-              fontSize: 14,
-              letterSpacing: "0.18em",
-              color: "#FFFFFF",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {right.label}
-          </div>
-          <div style={{ border: "2px solid #111111", padding: "54px 66px", backgroundColor: "#FFFFFF", boxShadow: "0 24px 48px rgba(0,0,0,0.14)" }}>
-            <div style={{ fontFamily: INTER_FONT, fontWeight: 900, fontSize: 112, letterSpacing: "-0.05em", color: "#111111", lineHeight: 1 }}>
-              {right.value}
-            </div>
-          </div>
-        </div>
-      </AbsoluteFill>
-    </FernBlueprintCanvas>
+      )}
+    </AbsoluteFill>
   );
 };
 
@@ -820,40 +715,11 @@ const MotionProcessFlowScene: React.FC<{
         style={{
           justifyContent: "center",
           alignItems: "center",
-          flexDirection: "row",
-          gap: 38,
-          padding: "110px 92px 0",
+          paddingTop: 150,
           zIndex: 22,
         }}
       >
-        {steps.map((s, idx) => {
-          const cardT = interpolate(frame - idx * 8, [0, 24], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: FLOW_EASE,
-          });
-          return (
-            <div key={`${s.step}-${idx}`} style={{ flex: 1, opacity: cardT }}>
-              <ImanGlassCard3D
-                rotateY={idx === 0 ? 10 : idx === 2 ? -10 : 0}
-                rotateX={4}
-                translateY={interpolate(cardT, [0, 1], [38, idx === 1 ? -18 : 6])}
-                padding="38px 34px"
-                accentGlow={idx === 1 ? `${accentColor}44` : "rgba(110,107,245,0.24)"}
-              >
-                <div style={{ fontFamily: MONO_FONT, fontWeight: 700, fontSize: 15, letterSpacing: "0.24em", color: idx === 1 ? (accentColor || "#FFAA4C") : "#6E6BF5", marginBottom: 14 }}>
-                  STEP {s.step}
-                </div>
-                <div style={{ fontFamily: INTER_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1.1, letterSpacing: "-0.03em", color: "#FFFFFF", marginBottom: 14 }}>
-                  {s.title}
-                </div>
-                <div style={{ fontFamily: INTER_FONT, fontWeight: 400, fontSize: 20, lineHeight: 1.48, color: "rgba(218,226,245,0.82)" }}>
-                  {s.detail}
-                </div>
-              </ImanGlassCard3D>
-            </div>
-          );
-        })}
+        <CycleProcessNodes steps={steps} accentColor={accentColor || "#6E6BF5"} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

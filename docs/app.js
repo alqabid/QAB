@@ -6931,6 +6931,7 @@ const MOTION_PREVIEW_META = {
   "animated-story": { badge: "3D PRO", caption: "Amber volumetric light pillars + lagged ClipHeroCard + flash-cut bloom" },
   "kinetic-minimal": { badge: "3D STOIC", caption: "Faceted rotating dimensional ring + crisp editorial blur-in quotes" },
   "vintage-dossier": { badge: "DOSSIER", caption: "Walnut desk + split-flap calendar + brass d3-geo globe + red string" },
+  "editorial-explainer": { badge: "EXPLAINER", caption: "Radial anomaly grid + typing chat thread + 3-node causal loop + chapter bar" },
 };
 
 let motionPreviewRafId = 0;
@@ -7015,6 +7016,98 @@ function drawMotionPreviewFrame(ctx, w, h, styleId, tSec) {
     ctx.strokeStyle = "#c1292e";
     ctx.lineWidth = 2.2;
     ctx.stroke();
+    return;
+  }
+
+  if (styleId === "editorial-explainer") {
+    const phase = Math.floor(tSec / 2.2) % 3;
+    if (phase === 0) {
+      // Off-white radial expanding grid with crimson anomaly flags
+      ctx.fillStyle = "#f3f2ee";
+      ctx.fillRect(0, 0, w, h);
+      const cols = w > h ? 6 : 4;
+      const rows = w > h ? 4 : 6;
+      const gx = 18, gy = 22, gap = 8;
+      const cw = (w - gx * 2 - (cols - 1) * gap) / cols;
+      const ch = (h - gy * 2 - (rows - 1) * gap) / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const isHole = r >= Math.floor(rows / 2) - 1 && r <= Math.floor(rows / 2) && c >= Math.floor(cols / 2) - 1 && c <= Math.floor(cols / 2);
+          if (isHole) continue;
+          const flagged = (r * 3 + c * 5) % 4 === 0 && (tSec % 2.2) > 0.45;
+          ctx.fillStyle = flagged ? "#fdecec" : "#ffffff";
+          ctx.strokeStyle = flagged ? "#e11d48" : "rgba(17,17,19,0.12)";
+          ctx.lineWidth = 1.4;
+          ctx.fillRect(gx + c * (cw + gap), gy + r * (ch + gap), cw, ch);
+          ctx.strokeRect(gx + c * (cw + gap), gy + r * (ch + gap), cw, ch);
+          ctx.fillStyle = flagged ? "#e11d48" : "#cbd5e1";
+          ctx.beginPath();
+          ctx.arc(gx + c * (cw + gap) + cw - 10, gy + r * (ch + gap) + ch / 2, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = "#111113";
+      ctx.font = `900 ${Math.max(18, Math.round(Math.min(w, h) * 0.11))}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("72%", w * 0.5, h * 0.52);
+      return;
+    }
+    if (phase === 1) {
+      // Dark obsidian typing chat thread
+      ctx.fillStyle = "#060a18";
+      ctx.fillRect(0, 0, w, h);
+      const bw = Math.min(w * 0.72, 260);
+      ctx.fillStyle = "#1e294b";
+      ctx.fillRect(w * 0.12, h * 0.28, bw * 0.78, 42);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `600 12px Inter, sans-serif`;
+      ctx.textAlign = "left";
+      ctx.fillText("Why did it shift?", w * 0.16, h * 0.28 + 25);
+      ctx.fillStyle = "#6e6bf5";
+      ctx.fillRect(w - w * 0.12 - bw * 0.8, h * 0.5, bw * 0.8, 46);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("Daily systems compound.", w - w * 0.12 - bw * 0.74, h * 0.5 + 27);
+      // Typing dots pill
+      ctx.fillStyle = "#1e294b";
+      ctx.fillRect(w * 0.12, h * 0.7, 56, 26);
+      for (let d = 0; d < 3; d++) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.beginPath();
+        ctx.arc(w * 0.12 + 16 + d * 12, h * 0.7 + 13 + Math.sin(tSec * 9 - d) * 3, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+    // 3-node causal cycle loop
+    ctx.fillStyle = "#060a18";
+    ctx.fillRect(0, 0, w, h);
+    const pts = [
+      { x: w * 0.5, y: h * 0.26, lbl: "01" },
+      { x: w * 0.26, y: h * 0.68, lbl: "02" },
+      { x: w * 0.74, y: h * 0.68, lbl: "03" },
+    ];
+    ctx.strokeStyle = "rgba(110,107,245,0.65)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.lineTo(pts[2].x, pts[2].y);
+    ctx.closePath();
+    ctx.stroke();
+    const lit = Math.floor(tSec * 2) % 3;
+    pts.forEach((p, idx) => {
+      ctx.fillStyle = idx === lit ? "#f59e0b" : "#152042";
+      ctx.strokeStyle = idx === lit ? "#fde68a" : "#6e6bf5";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = idx === lit ? "#090a10" : "#ffffff";
+      ctx.font = "800 13px JetBrains Mono, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(p.lbl, p.x, p.y);
+    });
     return;
   }
 

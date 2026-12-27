@@ -1411,6 +1411,7 @@ const VALID_NEWS_STYLES = new Set([
   "motion-graphics",
   "animated-story",
   "vintage-dossier",
+  "editorial-explainer",
 ]);
 
 export function normalizeNewsStyle(raw) {

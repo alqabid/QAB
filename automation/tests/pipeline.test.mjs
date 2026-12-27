@@ -2572,3 +2572,46 @@ test("Shotcraft + Remocn primitives integration and live 60fps Studio motion pre
   assert.match(appJs, /function startMotionStylePreview/);
   assert.match(appJs, /function stopMotionStylePreview/);
 });
+
+test("Batch 2 Shotcraft + Remocn + anything2explainer modules and editorial-explainer style", () => {
+  const primSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShotcraftPrimitives.tsx"), "utf8");
+  for (const sym of [
+    "export const RadialSignalGrid",
+    "export const CounterTickSparks",
+    "export const ChatMessageThread",
+    "export const CycleProcessNodes",
+    "export const EditorialChapterBar",
+  ]) {
+    assert.ok(primSrc.includes(sym), `Missing Batch 2 export: ${sym}`);
+  }
+  assert.equal(/<feTurbulence/.test(primSrc), false);
+  assert.equal(/\buseFrame\(/.test(primSrc), false);
+
+  const docMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
+  assert.match(docMotionSrc, /CounterTickSparks/);
+  assert.match(docMotionSrc, /RadialSignalGrid/);
+  assert.match(docMotionSrc, /CycleProcessNodes/);
+
+  const docSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabDocumentary.tsx"), "utf8");
+  assert.match(docSrc, /EditorialChapterBar/);
+
+  const shortSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
+  assert.match(shortSrc, /ChatMessageThread/);
+  assert.match(shortSrc, /CounterTickSparks/);
+  assert.match(shortSrc, /CycleProcessNodes/);
+  assert.match(shortSrc, /RadialSignalGrid/);
+  assert.match(shortSrc, /mode === "editorial-explainer"/);
+
+  const wisdomComp = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "QabWisdom.tsx"), "utf8");
+  assert.match(wisdomComp, /editorial-explainer/);
+
+  assert.equal(normalizeShortEditStyle("editorial-explainer"), "editorial-explainer");
+  assert.equal(normalizeNewsStyle("editorial-explainer"), "editorial-explainer");
+
+  const html = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(html, /data-pick-edit-style="editorial-explainer"/);
+  assert.match(html, /value="editorial-explainer"/);
+
+  const appJs = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
+  assert.match(appJs, /"editorial-explainer":/);
+});
