@@ -1,6 +1,2445 @@
 {
-  "updatedAt": "2026-12-27T13:25:02.506Z",
+  "updatedAt": "2026-12-27T13:29:42.146Z",
   "jobs": {
+    "doc_my5v9iua_e517": {
+      "jobId": "doc_my5v9iua_e517",
+      "action": "render-documentary",
+      "title": "Clint Eastwood: How It Actually Started",
+      "status": "COMPLETED",
+      "completedStages": [
+        "research",
+        "thumbnail",
+        "media",
+        "voiceover",
+        "render",
+        "upload"
+      ],
+      "pausedStage": "",
+      "pauseReason": "",
+      "data": {
+        "action": "render-documentary",
+        "title": "Clint Eastwood: How It Actually Started",
+        "research": {
+          "topic": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "subjectType": "topic",
+          "bioFacts": {
+            "born": "May 31, 1930",
+            "died": "Dec 22, 2026",
+            "nationality": [
+              "United States"
+            ],
+            "occupations": [
+              "film producer",
+              "film actor",
+              "film director",
+              "restaurateur",
+              "composer"
+            ],
+            "awards": [
+              "Commander of the Legion of Honour",
+              "Commandeur des Arts et des Lettres‎",
+              "National Medal of Arts",
+              "Directors Guild of America Award",
+              "Academy Award for Best Director",
+              "Academy Award for Best Director"
+            ]
+          },
+          "verifiedSocials": [
+            {
+              "platform": "x",
+              "label": "X (Twitter)",
+              "handle": "@RealEastwood",
+              "url": "https://x.com/RealEastwood",
+              "verifiedSource": "Verified via Wikidata (Q43203)"
+            }
+          ],
+          "socialVideoUrls": [
+            {
+              "url": "https://www.youtube.com/watch?v=cWcfdrlzs70",
+              "sourceUrl": "https://www.youtube.com/watch?v=cWcfdrlzs70",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Clint Eastwood's Final Interview: His Thoughts on Filmmaking, Life and His Remarkable Career"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=D6GcG7uQ8mE",
+              "sourceUrl": "https://www.youtube.com/watch?v=D6GcG7uQ8mE",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Actor showed up 3 hours late, Clint said 5 words that ENDED his career: \"Pack your things.'' ...."
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=XZpzwXVmyws",
+              "sourceUrl": "https://www.youtube.com/watch?v=XZpzwXVmyws",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Scott Eastwood Talks About His Dad, Clint Eastwood"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=tCI0oAAKme4",
+              "sourceUrl": "https://www.youtube.com/watch?v=tCI0oAAKme4",
+              "platform": "youtube",
+              "credit": "YouTube",
+              "title": "Clint Eastwood funny story about Richard Harris Unforgiven"
+            }
+          ],
+          "images": [
+            {
+              "title": "Clint Eastwood Portrait",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Clint_Eastwood_visits_MCB_Camp_Pendleton_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+              "fullUrl": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+              "license": "Wikipedia / Wikimedia"
+            }
+          ],
+          "bibliography": [
+            {
+              "id": 1,
+              "title": "Clint Eastwood — Wikipedia",
+              "publisher": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+              "date": "",
+              "type": "encyclopedia"
+            },
+            {
+              "id": 2,
+              "title": "Clint Eastwood (Q43203) Structured Record",
+              "publisher": "Wikidata",
+              "url": "https://www.wikidata.org/wiki/Q43203",
+              "date": "",
+              "type": "wikidata"
+            },
+            {
+              "id": 3,
+              "title": "Clint Eastwood — Official X (Twitter) (@RealEastwood)",
+              "publisher": "X (Twitter)",
+              "url": "https://x.com/RealEastwood",
+              "date": "",
+              "type": "official"
+            },
+            {
+              "id": 4,
+              "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
+              "publisher": "The Hollywood Reporter",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcFRmZ2FSZ1pfczZENU9RSjVJX3hkX0ZzOVRQSG82Qzg1OXYzcldmUUlUU05SbTdnMUlOc3BrNGtmOFY2LWxKSnVYR0lScnRYVGhlcFFzelhmT1B6UXFCTUtVVVd1OThwRzFkWVRWWWlXYTc2UVBid003ZVhMeXUwMGtMV1F5aEJ4REloS3oyVFpZck10UEVRYm5TOFBYMUlvTl91SG1KaFpoVWNzb2pQQ29uLUh1Y2JPc2U0?oc=5",
+              "date": "2026-12-25",
+              "type": "news"
+            },
+            {
+              "id": 5,
+              "title": "Clint Eastwood's co-star in 'Gran Torino' weighs in on film's complex legacy",
+              "publisher": "NPR",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdVZJZGlSM01ZenhBbXQxR1d1V1B5NnVicUdvQmlfM1gzVG8yMDQzeWNJa05SRlZOeXZRM0c2NHQ4Qi10WjYwX3FZSFFXc3ZTeWJEMFBGX1FBLW9PTGZXQUhyTVozTk9FbXlWdW5NSWdDeERtVExkWFk4RDRTOXNEZEd4X1NmNUVHYVB1VDhEdklqNXR3MHh1TzZyUkg4TDYyYy1uZGgwY1otbGxlaU1ycDVQakh2VTVy?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 6,
+              "title": "Snowboarding star’s American dream: Family, the US flag and Clint Eastwood",
+              "publisher": "Fox News",
+              "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OZ0N2MzF4OEY4amtWbDN2Q2lncmY1VE1qTFk5dDdBd0NrQVhhaVFGRzZSbml3WnJvNVhGeTF5MlF4dnF3ajRJQ0tFSVpfY3c3UjNjMWZR?oc=5",
+              "date": "2026-12-27",
+              "type": "news"
+            },
+            {
+              "id": 7,
+              "title": "Clint Eastwood Becomes One of Most Streamed Actors Following His Death Aged 96",
+              "publisher": "IMDb",
+              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3Um55WW1vS3lQX2RXdVE5Z2hnbXppa3B4cGZFQVlxWjdvNVE3OWhCX01HVmxFak90cVdISGhlQldIZ0VSSHBEMFFNbWV2WjZUZVhTU3VkVURwMWVIOF84SVhsYnltdHc?oc=5",
+              "date": "2026-12-27",
+              "type": "news"
+            },
+            {
+              "id": 8,
+              "title": "Clint Eastwood Appreciation, Javier Bardem's Bond Idea & Gemma Chan",
+              "publisher": "Deadline",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOGpHdTlCYTFEVjRiLWtOUGNsQk9yVUdralkxSjhNamg1dV81eWVpek9DWEhFWl9LT2d4Y3JKNDdqeE03VGV6RGNyYzh1RUY3WVBhQWxkNGRkS1k5N1d6TWdpaElNV0R2MUZlemhSZ0FFZGZPZXpfeFBhWlZEUl9PQzR5RQ?oc=5",
+              "date": "2026-12-26",
+              "type": "news"
+            },
+            {
+              "id": 9,
+              "title": "Clint Eastwood has died",
+              "publisher": "nytimes.com",
+              "url": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
+              "date": "2026-12-23",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 2
+            },
+            {
+              "id": 10,
+              "title": "Academy Award Nominees Announced",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/Academy_Award_Nominees_Announced",
+              "date": "2024-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 11,
+              "title": "Clint Eastwood is dead at 96",
+              "publisher": "variety.com",
+              "url": "https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/",
+              "date": "2026-12-23",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 12,
+              "title": "'Aviator,' 'Baby' dominate 2005 Academy Awards",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/'Aviator%2C'_'Baby'_dominate_2005_Academy_Awards",
+              "date": "2024-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 13,
+              "title": "\"Sunshine\", \"Queen\" in the spotlight as 79th Annual Academy Award nominations announced",
+              "publisher": "Wikinews",
+              "url": "https://en.wikinews.org/wiki/%22Sunshine%22%2C_%22Queen%22_in_the_spotlight_as_79th_Annual_Academy_Award_nominations_announced",
+              "date": "2024-12-18",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 1
+            },
+            {
+              "id": 14,
+              "title": "Clint Eastwood, iconic filmmaker and Western star, has died",
+              "publisher": "the-independent.com",
+              "url": "https://www.the-independent.com/arts-entertainment/films/news/clint-eastwood-death-age-cause-b2424645.html",
+              "date": "2026-12-23",
+              "type": "news",
+              "legitimacyTier": "tier-2-reputable",
+              "corroborationCount": 1
+            },
+            {
+              "id": 15,
+              "title": "Kevin Bacon Explains Why Clint Eastwood Asked Him to Purposefully ‘Start Messing Up’ While Making “Mystic River”",
+              "publisher": "People on MSN",
+              "url": "https://www.msn.com/en-us/entertainment/movies/kevin-bacon-explains-why-clint-eastwood-asked-him-to-purposefully-start-messing-up-while-making-mystic-river/ar-AA2knzNG",
+              "date": "2026-12-26",
+              "type": "news",
+              "legitimacyTier": "tier-1-verified",
+              "corroborationCount": 2
+            }
+          ],
+          "wikipediaUrl": "https://en.wikipedia.org/wiki/Clint_Eastwood"
+        },
+        "docMeta": {
+          "projectId": "doc_my5v9iua_e517",
+          "creationMode": "ai-research",
+          "videoFormat": "documentary",
+          "topic": "Clint Eastwood",
+          "canonicalTitle": "Clint Eastwood",
+          "subjectType": "topic",
+          "tone": "prestige",
+          "visualStyle": "kinetic-editorial",
+          "thumbMood": "auto",
+          "accentColor": "#F59E0B",
+          "youtubeTitle": "Clint Eastwood: How It Actually Started",
+          "logline": "Clint Eastwood: How It Actually Started: Clint Eastwood",
+          "thumbnail": {
+            "displayWord": "CLINT EASTWOOD",
+            "conceptSummary": "Real searched topic visual paired with editorial serif typography highlighting \"Clint Eastwood\".",
+            "topicLabel": "",
+            "documentaryTitle": "Clint Eastwood: How It Actually Started",
+            "plaqueTitle": "",
+            "plaqueSub": "",
+            "mood": "auto",
+            "portraitPrompt": "Original 16:9 visual concept dramatizing \"Clint Eastwood\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "scenePrompt": "Original 16:9 visual concept dramatizing \"Clint Eastwood\" so viewers instantly understand the video idea, natural dramatic lighting, zero template badges",
+            "mode": "custom",
+            "provider": "real-photo-search",
+            "referenceImages": [
+              {
+                "url": "https://wallpapercat.com/w/middle-vertical-retina/7/8/0/1187745-1536x2732-mobile-hd-clint-eastwood-wallpaper-photo.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://wallpaperaccess.com/full/1672743.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://wallpaperaccess.com/full/1672772.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://wallpapercat.com/w/middle-vertical-retina/6/b/2/1187717-1284x2778-samsung-hd-clint-eastwood-background-image.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://wallpaperaccess.com/full/1672701.jpg",
+                "source": "bing-images",
+                "title": ""
+              },
+              {
+                "url": "https://cdn.wallpapersafari.com/85/74/YCSlsI.jpg",
+                "source": "bing-images",
+                "title": ""
+              }
+            ],
+            "selectedReferenceUrl": "https://wallpaperaccess.com/full/1672767.jpg",
+            "customThumbRepoPath": "_queue/doc-thumbs/doc_my5v9iua_e517.jpg"
+          },
+          "chapters": [
+            {
+              "id": "ch-1",
+              "number": 1,
+              "title": "The Catalyst",
+              "eraLabel": "PROLOGUE",
+              "startSec": 0,
+              "summary": "Academy Award Nominees Announced. Best Comedy winner Sideways. Competing for best actor are Jamie Foxx, Clint Eastwood, Leonardo DiCaprio and Hotel Rwanda's Don Cheadle. Wednesday,",
+              "beats": [
+                {
+                  "id": "ch-1-b1",
+                  "layout": "narrative-flow",
+                  "narration": "Academy Award Nominees Announced. Best Comedy winner Sideways. Competing for best actor are Jamie Foxx, Clint Eastwood, Leonardo DiCaprio and Hotel Rwanda's Don Cheadle. Wednesday, January.",
+                  "visualQuery": "Clint Eastwood The Catalyst documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Clint Eastwood: The Catalyst",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Catalyst",
+                  "statValue": "May 31, 1930",
+                  "statLabel": "American actor and filmmaker (1930–2026)",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-1-b2",
+                  "layout": "cinema-broll",
+                  "narration": "'Aviator,' 'Baby' dominate 2005 Academy Awards. Dollar Baby Other nominees The Aviator Finding Neverland Ray Sideways Clint Eastwood, Million Dollar Baby Martin Scorsese, The Aviator Taylor Hackford, Ray.",
+                  "visualQuery": "Clint Eastwood archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Clint Eastwood",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Early life",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-2",
+              "number": 2,
+              "title": "How It Started",
+              "eraLabel": "May 31, 1930",
+              "startSec": 45,
+              "summary": "\"Sunshine\", \"Queen\" in the spotlight as 79th Annual Academy Award nominations announced. (Warner Bros.) A DreamWorks Pictures/Warner Bros. Pictures Production Clint Eastwood, Steve",
+              "beats": [
+                {
+                  "id": "ch-2-b1",
+                  "layout": "cinema-broll",
+                  "narration": "\"Sunshine\", \"Queen\" in the spotlight as 79th Annual Academy Award nominations announced. (Warner Bros. ) A DreamWorks Pictures/Warner Bros. Pictures Production Clint Eastwood, Steven Spielberg and Robert Lorenz, Producers Little Miss Sunshine.",
+                  "visualQuery": "Clint Eastwood How It Started documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Clint Eastwood: How It Started",
+                  "emphasisWords": [],
+                  "onScreenTitle": "How It Started",
+                  "statValue": "May 31, 1930",
+                  "statLabel": "American actor and filmmaker (1930–2026)",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-2-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Kevin Bacon Explains Why Clint Eastwood Asked Him to Purposefully ‘Start Messing Up’ While Making “Mystic River”. ‘Mystic River’ first hit theaters in 2003.",
+                  "visualQuery": "Clint Eastwood archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Clint Eastwood",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Career",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-3",
+              "number": 3,
+              "title": "The Turning Point",
+              "eraLabel": "TURNING POINT",
+              "startSec": 90,
+              "summary": "Sarkozy makes Clint Eastwood's day; actor becomes \"Légion d'honneur\" Commander. Yesterday, French President Nicolas Sarkozy appointed the American actor Clint Eastwood Commander of",
+              "beats": [
+                {
+                  "id": "ch-3-b1",
+                  "layout": "impact-word",
+                  "narration": "Sarkozy makes Clint Eastwood's day; actor becomes \"Légion d'honneur\" Commander. Yesterday, French President Nicolas Sarkozy appointed the American actor Clint Eastwood Commander of the Légion d'honneur (Legion of Honour). The country's.",
+                  "visualQuery": "Clint Eastwood The Turning Point documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Clint Eastwood: The Turning Point",
+                  "emphasisWords": [],
+                  "onScreenTitle": "The Turning Point",
+                  "statValue": "May 31, 1930",
+                  "statLabel": "American actor and filmmaker (1930–2026)",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-3-b2",
+                  "layout": "cinema-broll",
+                  "narration": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”.",
+                  "visualQuery": "Clint Eastwood archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Clint Eastwood",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Directorial style",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ch-4",
+              "number": 4,
+              "title": "Global Impact",
+              "eraLabel": "SCALE",
+              "startSec": 135,
+              "summary": "Clint Eastwood Becomes One of Most Streamed Actors Following His Death Aged 96.",
+              "beats": [
+                {
+                  "id": "ch-4-b1",
+                  "layout": "narrative-flow",
+                  "narration": "Clint Eastwood Becomes One of Most Streamed Actors Following His Death Aged 96.",
+                  "visualQuery": "Clint Eastwood Global Impact documentary footage",
+                  "aiVideoPrompt": "35mm cinema film frame depicting Clint Eastwood: Global Impact",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Global Impact",
+                  "statValue": "May 31, 1930",
+                  "statLabel": "American actor and filmmaker (1930–2026)",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "ch-4-b2",
+                  "layout": "narrative-flow",
+                  "narration": "Clint Eastwood's co-star in 'Gran Torino' weighs in on film's complex legacy.",
+                  "visualQuery": "Clint Eastwood archival video",
+                  "aiVideoPrompt": "Atmospheric documentary b-roll of Clint Eastwood",
+                  "emphasisWords": [],
+                  "onScreenTitle": "Politics",
+                  "statValue": "",
+                  "statLabel": "",
+                  "socialPlatform": "",
+                  "socialHandle": "",
+                  "citationIds": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "media": {
+          "assetFiles": [
+            "clip-1.mp4",
+            "clip-2.mp4",
+            "clip-3.mp4",
+            "clip-4.mp4",
+            "clip-5.mp4",
+            "clip-6.mp4",
+            "clip-7.mp4",
+            "clip-8.mp4",
+            "clip-9.mp4",
+            "clip-10.mp4",
+            "ai-clip-1.mp4",
+            "img-1.jpg",
+            "entity-2.jpg",
+            "entity-6.jpg"
+          ],
+          "clipFiles": [
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+              "query": "The Catalyst. Academy Award Clint Eastwood",
+              "title": "Clint Eastwood left behind estimated $400 million fortune and sprawling property empire",
+              "credit": "Footage: Bang Showbiz",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-2.mp4",
+              "query": "The Catalyst. Academy Award Clint Eastwood",
+              "title": "Clint Eastwood’s son reveals Hollywood legend’s softer side and how he spent his final months away from the cameras",
+              "credit": "Footage: Bang Showbiz",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-3.mp4",
+              "query": "The Catalyst. Academy Award Clint Eastwood",
+              "title": "Clint Eastwood called the afterlife the ‘ultimate fantasy’ as he revealed he didn’t fear death",
+              "credit": "Footage: Bang Showbiz",
+              "durationFrames": 427
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-4.mp4",
+              "query": "The Catalyst. Academy Award Clint Eastwood",
+              "title": "Clint Eastwood’s son opens up about his father’s softer side and how the Hollywood legend spent his final months out of the spotlight",
+              "credit": "Footage: Bang Showbiz",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-5.mp4",
+              "query": "Nominees Announced. Best Comedy Clint Eastwood",
+              "title": "Clint Eastwood dead at 96: Look back at the his best interviews reflecting on his life and career",
+              "credit": "Footage: New York Post",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-6.mp4",
+              "query": "Nominees Announced. Best Comedy Clint Eastwood",
+              "title": "Unexpected Movie Recommendations for Spring",
+              "credit": "Footage: WhatCulture",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-7.mp4",
+              "query": "Nominees Announced. Best Comedy Clint Eastwood",
+              "title": "Tate (TV-1960) HOME TOWN (PILOT) JAMES COLBURN/TV WESTERN",
+              "credit": "Footage: Cine Western",
+              "durationFrames": 463
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-8.mp4",
+              "query": "Nominees Announced. Best Comedy Clint Eastwood",
+              "title": "Hopalong Cassidy - Borrowed Trouble ｜ EP01 ｜ COLORIZED ｜ William Boyd",
+              "credit": "Footage: Cine Western",
+              "durationFrames": 266
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-9.mp4",
+              "query": "Clint Eastwood The Catalyst documentary footage",
+              "title": "Why Music Legend Roberta Flack Declined Clint Eastwood's Request to Use Her Classic Ballad in His Movie: 'I Said No'",
+              "credit": "Footage: People",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/clip-10.mp4",
+              "query": "Clint Eastwood The Catalyst documentary footage",
+              "title": "Clint Eastwood at 96: His Final Film Juror No. 2 and a Hollywood Legend's Legacy",
+              "credit": "Footage: TV Show Ending Explained",
+              "durationFrames": 471
+            },
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/ai-clip-1.mp4",
+              "query": "Atmospheric documentary b-roll of Clint Eastwood",
+              "title": "Directorial style",
+              "credit": "Wan2.2 AI Cinema",
+              "durationFrames": 107
+            }
+          ],
+          "localImages": [
+            {
+              "relPath": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "aspectRatio": 0.667,
+              "credit": ""
+            }
+          ],
+          "beatEntityImages": [
+            [
+              "ch-1-b2",
+              {
+                "relPath": "doc-assets/doc_my5v9iua_e517/entity-2.jpg",
+                "aspectRatio": 1.15,
+                "credit": ""
+              }
+            ],
+            [
+              "ch-3-b2",
+              {
+                "relPath": "doc-assets/doc_my5v9iua_e517/entity-6.jpg",
+                "aspectRatio": 1.253,
+                "credit": ""
+              }
+            ]
+          ],
+          "beatAiVideos": [
+            [
+              "ch-3-b2",
+              {
+                "relPath": "doc-assets/doc_my5v9iua_e517/ai-clip-1.mp4",
+                "query": "Atmospheric documentary b-roll of Clint Eastwood",
+                "title": "Directorial style",
+                "credit": "Wan2.2 AI Cinema",
+                "durationFrames": 107
+              }
+            ]
+          ],
+          "beatMusicSnippets": []
+        },
+        "voiceover": {
+          "renderedBeats": [
+            {
+              "id": "ch-1-b1",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": true,
+              "layout": "motion-chart",
+              "narration": "Academy Award Nominees Announced. Best Comedy winner Sideways. Competing for best actor are Jamie Foxx, Clint Eastwood, Leonardo DiCaprio and Hotel Rwanda's Don Cheadle. Wednesday, January.",
+              "durationInFrames": 462,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-1.mp3",
+              "captions": [
+                {
+                  "startMs": 100,
+                  "endMs": 3240,
+                  "words": [
+                    {
+                      "text": "Academy",
+                      "startMs": 100,
+                      "endMs": 460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Award",
+                      "startMs": 460,
+                      "endMs": 880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "nominees",
+                      "startMs": 880,
+                      "endMs": 1400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "announced",
+                      "startMs": 1400,
+                      "endMs": 2340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Best",
+                      "startMs": 2340,
+                      "endMs": 2880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Comedy",
+                      "startMs": 2880,
+                      "endMs": 3240,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3240,
+                  "endMs": 6480,
+                  "words": [
+                    {
+                      "text": "Winner",
+                      "startMs": 3240,
+                      "endMs": 3660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Sideways",
+                      "startMs": 3660,
+                      "endMs": 4640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Competing",
+                      "startMs": 4960,
+                      "endMs": 5340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "for",
+                      "startMs": 5340,
+                      "endMs": 5580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Best",
+                      "startMs": 5580,
+                      "endMs": 5880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Actor",
+                      "startMs": 5880,
+                      "endMs": 6200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "are",
+                      "startMs": 6200,
+                      "endMs": 6480,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6480,
+                  "endMs": 9800,
+                  "words": [
+                    {
+                      "text": "Jamie",
+                      "startMs": 6480,
+                      "endMs": 6740,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Foxx",
+                      "startMs": 6740,
+                      "endMs": 7560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 7560,
+                      "endMs": 7800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood",
+                      "startMs": 7800,
+                      "endMs": 8580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Leonardo",
+                      "startMs": 8420,
+                      "endMs": 9020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "DiCaprio",
+                      "startMs": 9020,
+                      "endMs": 9800,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9800,
+                  "endMs": 13040,
+                  "words": [
+                    {
+                      "text": "and",
+                      "startMs": 9800,
+                      "endMs": 10140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Hotel",
+                      "startMs": 10140,
+                      "endMs": 10540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Rwanda's",
+                      "startMs": 10540,
+                      "endMs": 11180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Don",
+                      "startMs": 11180,
+                      "endMs": 11440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Cheadle",
+                      "startMs": 11440,
+                      "endMs": 12080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Wednesday",
+                      "startMs": 12080,
+                      "endMs": 13040,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 13040,
+                  "endMs": 13940,
+                  "words": [
+                    {
+                      "text": "January",
+                      "startMs": 13040,
+                      "endMs": 13940,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-5.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: New York Post",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-5.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: New York Post"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: New York Post",
+              "onScreenTitle": "The Catalyst",
+              "pressHeadline": "The Catalyst",
+              "highlightText": "Competing for best actor are Jamie Foxx, Clint Eastwood, Leonardo DiCaprio and Hotel Rwanda's Don Cheadle.",
+              "statValue": "May 31, 1930",
+              "statLabel": "American actor and filmmaker (1930–2026)",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "PROLOGUE",
+                    "value": 7,
+                    "display": "7"
+                  },
+                  {
+                    "label": "RISE",
+                    "value": 15,
+                    "display": "15"
+                  },
+                  {
+                    "label": "SHIFT",
+                    "value": 23,
+                    "display": "23"
+                  },
+                  {
+                    "label": "PEAK",
+                    "value": 31,
+                    "display": "31,"
+                  }
+                ],
+                "chartUnit": "American actor and filmmaker (1930–2026)"
+              },
+              "transitionIn": "whip-pan"
+            },
+            {
+              "id": "ch-1-b2",
+              "chapterIndex": 1,
+              "chapterTitle": "The Catalyst",
+              "chapterEra": "PROLOGUE",
+              "isChapterOpener": false,
+              "layout": "cinema-broll",
+              "narration": "'Aviator,' 'Baby' dominate 2005 Academy Awards. Dollar Baby Other nominees The Aviator Finding Neverland Ray Sideways Clint Eastwood, Million Dollar Baby Martin Scorsese, The Aviator Taylor Hackford, Ray.",
+              "durationInFrames": 504,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-2.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 4020,
+                  "words": [
+                    {
+                      "text": "Aviator",
+                      "startMs": 20,
+                      "endMs": 800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Baby",
+                      "startMs": 800,
+                      "endMs": 1180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Dominate",
+                      "startMs": 1180,
+                      "endMs": 1720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2005",
+                      "startMs": 1720,
+                      "endMs": 2380,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Academy",
+                      "startMs": 2380,
+                      "endMs": 3260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Awards",
+                      "startMs": 3260,
+                      "endMs": 4020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 4360,
+                  "endMs": 7040,
+                  "words": [
+                    {
+                      "text": "Dollar",
+                      "startMs": 4360,
+                      "endMs": 4640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Baby",
+                      "startMs": 4640,
+                      "endMs": 5260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "other",
+                      "startMs": 5260,
+                      "endMs": 5420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "nominees",
+                      "startMs": 5420,
+                      "endMs": 6240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "The",
+                      "startMs": 6200,
+                      "endMs": 6340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Aviator",
+                      "startMs": 6340,
+                      "endMs": 7040,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7040,
+                  "endMs": 10260,
+                  "words": [
+                    {
+                      "text": "Finding",
+                      "startMs": 7040,
+                      "endMs": 7720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Neverland",
+                      "startMs": 7720,
+                      "endMs": 8760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ray",
+                      "startMs": 8760,
+                      "endMs": 8860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Sideways",
+                      "startMs": 8860,
+                      "endMs": 10080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 10080,
+                      "endMs": 10260,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10260,
+                  "endMs": 13860,
+                  "words": [
+                    {
+                      "text": "Eastwood",
+                      "startMs": 10260,
+                      "endMs": 11140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Million",
+                      "startMs": 11480,
+                      "endMs": 11700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Dollar",
+                      "startMs": 11700,
+                      "endMs": 12000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Baby",
+                      "startMs": 12000,
+                      "endMs": 12640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Martin",
+                      "startMs": 12640,
+                      "endMs": 12880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Scorsese",
+                      "startMs": 12880,
+                      "endMs": 13860,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14120,
+                  "endMs": 16260,
+                  "words": [
+                    {
+                      "text": "The",
+                      "startMs": 14120,
+                      "endMs": 14240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Aviator",
+                      "startMs": 14240,
+                      "endMs": 14900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Taylor",
+                      "startMs": 14900,
+                      "endMs": 15100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Hackford",
+                      "startMs": 15100,
+                      "endMs": 15920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Ray",
+                      "startMs": 15920,
+                      "endMs": 16260,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/entity-2.jpg",
+              "bgImageAspect": 1.15,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Bang Showbiz",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/entity-2.jpg",
+                  "aspectRatio": 1.15,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-2.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: Bang Showbiz",
+              "onScreenTitle": "Early life",
+              "pressHeadline": "Early life",
+              "highlightText": "'Aviator,' 'Baby' dominate 2005 Academy Awards.",
+              "statValue": "2005",
+              "statLabel": "'Aviator,' 'Baby' dominate Academy Awards. D",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "transitionIn": "shutter-snap"
+            },
+            {
+              "id": "ch-2-b1",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "May 31, 1930",
+              "isChapterOpener": true,
+              "layout": "motion-collage",
+              "narration": "\"Sunshine\", \"Queen\" in the spotlight as 79th Annual Academy Award nominations announced. (Warner Bros. ) A DreamWorks Pictures/Warner Bros. Pictures Production Clint Eastwood, Steven Spielberg and Robert Lorenz, Producers Little Miss Sunshine.",
+              "durationInFrames": 591,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-3.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 4120,
+                  "words": [
+                    {
+                      "text": "Sunshine",
+                      "startMs": 0,
+                      "endMs": 1080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "queen",
+                      "startMs": 1080,
+                      "endMs": 1420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 1420,
+                      "endMs": 2020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 2020,
+                      "endMs": 2110,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "spotlight",
+                      "startMs": 2100,
+                      "endMs": 2560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "as",
+                      "startMs": 2560,
+                      "endMs": 3280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "79th",
+                      "startMs": 3280,
+                      "endMs": 4120,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 4120,
+                  "endMs": 6680,
+                  "words": [
+                    {
+                      "text": "Annual",
+                      "startMs": 4120,
+                      "endMs": 4440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Academy",
+                      "startMs": 4440,
+                      "endMs": 5000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Award",
+                      "startMs": 5000,
+                      "endMs": 5520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "nominations",
+                      "startMs": 5520,
+                      "endMs": 6180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "announced",
+                      "startMs": 6180,
+                      "endMs": 6680,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 7320,
+                  "endMs": 10360,
+                  "words": [
+                    {
+                      "text": "Warner",
+                      "startMs": 7320,
+                      "endMs": 7540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Brothers",
+                      "startMs": 7540,
+                      "endMs": 8620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "a",
+                      "startMs": 8620,
+                      "endMs": 8710,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "DreamWorks",
+                      "startMs": 8700,
+                      "endMs": 9280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Pictures",
+                      "startMs": 9280,
+                      "endMs": 9700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "slash",
+                      "startMs": 9700,
+                      "endMs": 10360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 10360,
+                  "endMs": 12660,
+                  "words": [
+                    {
+                      "text": "Warner",
+                      "startMs": 10360,
+                      "endMs": 10820,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Brothers",
+                      "startMs": 10820,
+                      "endMs": 11200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Pictures",
+                      "startMs": 11200,
+                      "endMs": 11640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "production",
+                      "startMs": 11640,
+                      "endMs": 12400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 11700,
+                      "endMs": 12660,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 12660,
+                  "endMs": 16000,
+                  "words": [
+                    {
+                      "text": "Eastwood",
+                      "startMs": 12660,
+                      "endMs": 13620,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Steven",
+                      "startMs": 13620,
+                      "endMs": 13880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Spielberg",
+                      "startMs": 13880,
+                      "endMs": 14800,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 14800,
+                      "endMs": 14920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Robert",
+                      "startMs": 14920,
+                      "endMs": 15280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Lorenz",
+                      "startMs": 15280,
+                      "endMs": 16000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 16000,
+                  "endMs": 17920,
+                  "words": [
+                    {
+                      "text": "producers",
+                      "startMs": 16000,
+                      "endMs": 16700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Little",
+                      "startMs": 16700,
+                      "endMs": 17120,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Miss",
+                      "startMs": 17120,
+                      "endMs": 17460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Sunshine",
+                      "startMs": 17460,
+                      "endMs": 17920,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-4.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Bang Showbiz",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-4.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: Bang Showbiz",
+              "onScreenTitle": "How It Started",
+              "pressHeadline": "How It Started",
+              "highlightText": "\"Sunshine\", \"Queen\" in the spotlight as 79th Annual Academy Award nominations announced.",
+              "statValue": "May 31, 1930",
+              "statLabel": "American actor and filmmaker (1930–2026)",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "motionData": {
+                "collagePhotos": [
+                  "doc-assets/doc_my5v9iua_e517/img-1.jpg"
+                ]
+              },
+              "transitionIn": "rack-focus"
+            },
+            {
+              "id": "ch-2-b2",
+              "chapterIndex": 2,
+              "chapterTitle": "How It Started",
+              "chapterEra": "May 31, 1930",
+              "isChapterOpener": false,
+              "layout": "motion-chart",
+              "narration": "Kevin Bacon Explains Why Clint Eastwood Asked Him to Purposefully ‘Start Messing Up’ While Making “Mystic River”. ‘Mystic River’ first hit theaters in 2003.",
+              "durationInFrames": 327,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-4.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2160,
+                  "words": [
+                    {
+                      "text": "Kevin",
+                      "startMs": 20,
+                      "endMs": 240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Bacon",
+                      "startMs": 240,
+                      "endMs": 520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "explained",
+                      "startMs": 520,
+                      "endMs": 980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "why",
+                      "startMs": 980,
+                      "endMs": 1260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 1260,
+                      "endMs": 1540,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood",
+                      "startMs": 1540,
+                      "endMs": 2160,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2160,
+                  "endMs": 4740,
+                  "words": [
+                    {
+                      "text": "asked",
+                      "startMs": 2160,
+                      "endMs": 2720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "him",
+                      "startMs": 2720,
+                      "endMs": 2860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "to",
+                      "startMs": 2860,
+                      "endMs": 3020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "purposefully",
+                      "startMs": 3020,
+                      "endMs": 3640,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "start",
+                      "startMs": 3640,
+                      "endMs": 3980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "messing",
+                      "startMs": 3980,
+                      "endMs": 4360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "up",
+                      "startMs": 4360,
+                      "endMs": 4740,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 4740,
+                  "endMs": 8020,
+                  "words": [
+                    {
+                      "text": "while",
+                      "startMs": 4740,
+                      "endMs": 5180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "making",
+                      "startMs": 5180,
+                      "endMs": 5520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Mystic",
+                      "startMs": 5520,
+                      "endMs": 6040,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "River",
+                      "startMs": 6040,
+                      "endMs": 6320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Mystic",
+                      "startMs": 6900,
+                      "endMs": 7280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "River",
+                      "startMs": 7280,
+                      "endMs": 7520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "first",
+                      "startMs": 7520,
+                      "endMs": 8020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 8020,
+                  "endMs": 10600,
+                  "words": [
+                    {
+                      "text": "hit",
+                      "startMs": 8020,
+                      "endMs": 8260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "theaters",
+                      "startMs": 8260,
+                      "endMs": 8600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 8600,
+                      "endMs": 9180,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "2003",
+                      "startMs": 9180,
+                      "endMs": 10600,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-9.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: People",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-9.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: People"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: People",
+              "onScreenTitle": "Career",
+              "pressHeadline": "Career",
+              "highlightText": "Kevin Bacon Explains Why Clint Eastwood Asked Him to Purposefully ‘Start Messing Up’ While Making “Mystic River”.",
+              "statValue": "2003",
+              "statLabel": "Kevin Bacon Explains Why Clint Eastwood",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "chartPoints": [
+                  {
+                    "label": "May 31, 1930",
+                    "value": 22,
+                    "display": "22"
+                  },
+                  {
+                    "label": "RISE",
+                    "value": 48,
+                    "display": "48"
+                  },
+                  {
+                    "label": "SHIFT",
+                    "value": 74,
+                    "display": "74"
+                  },
+                  {
+                    "label": "PEAK",
+                    "value": 100,
+                    "display": "2003"
+                  }
+                ],
+                "chartUnit": "Kevin Bacon Explains Why Clint Eastwood"
+              },
+              "transitionIn": "crash-zoom-burn"
+            },
+            {
+              "id": "ch-3-b1",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": true,
+              "layout": "impact-word",
+              "narration": "Sarkozy makes Clint Eastwood's day; actor becomes \"Légion d'honneur\" Commander. Yesterday, French President Nicolas Sarkozy appointed the American actor Clint Eastwood Commander of the Légion d'honneur (Legion of Honour). The country's.",
+              "durationInFrames": 513,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-5.mp3",
+              "captions": [
+                {
+                  "startMs": 40,
+                  "endMs": 3020,
+                  "words": [
+                    {
+                      "text": "Sarkozy",
+                      "startMs": 40,
+                      "endMs": 520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "makes",
+                      "startMs": 520,
+                      "endMs": 880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 880,
+                      "endMs": 1240,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood's",
+                      "startMs": 1240,
+                      "endMs": 1980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "day",
+                      "startMs": 1980,
+                      "endMs": 2440,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Actor",
+                      "startMs": 2800,
+                      "endMs": 3020,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 3020,
+                  "endMs": 6340,
+                  "words": [
+                    {
+                      "text": "becomes",
+                      "startMs": 3020,
+                      "endMs": 3460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Legion",
+                      "startMs": 3460,
+                      "endMs": 3900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Donor",
+                      "startMs": 3900,
+                      "endMs": 4360,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Commander",
+                      "startMs": 4360,
+                      "endMs": 5140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Yesterday",
+                      "startMs": 5600,
+                      "endMs": 6340,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 6340,
+                  "endMs": 9300,
+                  "words": [
+                    {
+                      "text": "French",
+                      "startMs": 6340,
+                      "endMs": 6760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "President",
+                      "startMs": 6760,
+                      "endMs": 7220,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Nicolas",
+                      "startMs": 7220,
+                      "endMs": 7680,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Sarkozy",
+                      "startMs": 7680,
+                      "endMs": 8480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "appointed",
+                      "startMs": 8480,
+                      "endMs": 9300,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 9300,
+                  "endMs": 11840,
+                  "words": [
+                    {
+                      "text": "the",
+                      "startMs": 9300,
+                      "endMs": 9580,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "American",
+                      "startMs": 9580,
+                      "endMs": 9920,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "actor",
+                      "startMs": 9920,
+                      "endMs": 10420,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 10420,
+                      "endMs": 10840,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood",
+                      "startMs": 10840,
+                      "endMs": 11400,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Commander",
+                      "startMs": 10940,
+                      "endMs": 11840,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 11840,
+                  "endMs": 14340,
+                  "words": [
+                    {
+                      "text": "of",
+                      "startMs": 11840,
+                      "endMs": 12140,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 12140,
+                      "endMs": 12260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Legion",
+                      "startMs": 12260,
+                      "endMs": 12560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Donor",
+                      "startMs": 12560,
+                      "endMs": 13320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Legion",
+                      "startMs": 13320,
+                      "endMs": 13860,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 13860,
+                      "endMs": 14080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Honor",
+                      "startMs": 14080,
+                      "endMs": 14340,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 14780,
+                  "endMs": 15360,
+                  "words": [
+                    {
+                      "text": "The",
+                      "startMs": 14780,
+                      "endMs": 14940,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Countries",
+                      "startMs": 14940,
+                      "endMs": 15360,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-10.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: TV Show Ending Explained",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-10.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: TV Show Ending Explained"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: TV Show Ending Explained",
+              "onScreenTitle": "The Turning Point",
+              "pressHeadline": "The Turning Point",
+              "highlightText": "Sarkozy makes Clint Eastwood's day; actor becomes \"Légion d'honneur\" Commander.",
+              "statValue": "May 31, 1930",
+              "statLabel": "American actor and filmmaker (1930–2026)",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "transitionIn": "whip-pan"
+            },
+            {
+              "id": "ch-3-b2",
+              "chapterIndex": 3,
+              "chapterTitle": "The Turning Point",
+              "chapterEra": "TURNING POINT",
+              "isChapterOpener": false,
+              "layout": "motion-collage",
+              "narration": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”.",
+              "durationInFrames": 212,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-6.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 2420,
+                  "words": [
+                    {
+                      "text": "Scott",
+                      "startMs": 0,
+                      "endMs": 260,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood",
+                      "startMs": 260,
+                      "endMs": 660,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "speaks",
+                      "startMs": 660,
+                      "endMs": 980,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "out",
+                      "startMs": 980,
+                      "endMs": 1320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "after",
+                      "startMs": 1320,
+                      "endMs": 1780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Father",
+                      "startMs": 1780,
+                      "endMs": 2080,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Clint",
+                      "startMs": 2080,
+                      "endMs": 2420,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2420,
+                  "endMs": 5140,
+                  "words": [
+                    {
+                      "text": "Eastwood's",
+                      "startMs": 2420,
+                      "endMs": 3000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "death",
+                      "startMs": 3000,
+                      "endMs": 3460,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "says",
+                      "startMs": 3700,
+                      "endMs": 3900,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "family",
+                      "startMs": 3900,
+                      "endMs": 4320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "can",
+                      "startMs": 4320,
+                      "endMs": 4520,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "feel",
+                      "startMs": 4520,
+                      "endMs": 4880,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "the",
+                      "startMs": 4880,
+                      "endMs": 5140,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 5140,
+                  "endMs": 7000,
+                  "words": [
+                    {
+                      "text": "love",
+                      "startMs": 5140,
+                      "endMs": 5600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "and",
+                      "startMs": 5600,
+                      "endMs": 5960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "support",
+                      "startMs": 5960,
+                      "endMs": 7000,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/ai-clip-1.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 107,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/entity-6.jpg",
+              "bgImageAspect": 1.253,
+              "emphasisWords": [],
+              "sourceCredit": "Wan2.2 AI Cinema",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/ai-clip-1.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 107,
+                  "aspectRatio": 1.778,
+                  "credit": "Wan2.2 AI Cinema"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/entity-6.jpg",
+                  "aspectRatio": 1.253,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Wan2.2 AI Cinema",
+              "onScreenTitle": "Directorial style",
+              "pressHeadline": "Directorial style",
+              "highlightText": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "collagePhotos": [
+                  "doc-assets/doc_my5v9iua_e517/entity-6.jpg",
+                  "doc-assets/doc_my5v9iua_e517/img-1.jpg"
+                ]
+              },
+              "transitionIn": "shutter-snap"
+            },
+            {
+              "id": "ch-4-b1",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": true,
+              "layout": "narrative-flow",
+              "narration": "Clint Eastwood Becomes One of Most Streamed Actors Following His Death Aged 96.",
+              "durationInFrames": 192,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-7.mp3",
+              "captions": [
+                {
+                  "startMs": 0,
+                  "endMs": 2240,
+                  "words": [
+                    {
+                      "text": "Clint",
+                      "startMs": 0,
+                      "endMs": 200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood",
+                      "startMs": 200,
+                      "endMs": 700,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "becomes",
+                      "startMs": 700,
+                      "endMs": 1100,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "one",
+                      "startMs": 1100,
+                      "endMs": 1340,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "of",
+                      "startMs": 1340,
+                      "endMs": 1480,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "most",
+                      "startMs": 1480,
+                      "endMs": 1760,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "streamed",
+                      "startMs": 1760,
+                      "endMs": 2240,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2240,
+                  "endMs": 4940,
+                  "words": [
+                    {
+                      "text": "actors",
+                      "startMs": 2240,
+                      "endMs": 2560,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "following",
+                      "startMs": 2560,
+                      "endMs": 3020,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "his",
+                      "startMs": 3020,
+                      "endMs": 3300,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "death",
+                      "startMs": 3300,
+                      "endMs": 3600,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "aged",
+                      "startMs": 3600,
+                      "endMs": 3960,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "96",
+                      "startMs": 3960,
+                      "endMs": 4940,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-3.mp4",
+              "bgVideoStartFrame": 0,
+              "bgVideoDurationFrames": 427,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: Bang Showbiz",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-3.mp4",
+                  "videoStartFrame": 0,
+                  "videoDurationFrames": 427,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: Bang Showbiz",
+              "onScreenTitle": "Global Impact",
+              "pressHeadline": "Global Impact",
+              "highlightText": "Clint Eastwood Becomes One of Most Streamed Actors Following His Death Aged 96.",
+              "statValue": "May 31, 1930",
+              "statLabel": "American actor and filmmaker (1930–2026)",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "whoosh",
+              "shotRecipe": "kinetic-stat-burst",
+              "transitionIn": "rack-focus"
+            },
+            {
+              "id": "ch-4-b2",
+              "chapterIndex": 4,
+              "chapterTitle": "Global Impact",
+              "chapterEra": "SCALE",
+              "isChapterOpener": false,
+              "layout": "motion-process-flow",
+              "narration": "Clint Eastwood's co-star in 'Gran Torino' weighs in on film's complex legacy.",
+              "durationInFrames": 164,
+              "audioSrc": "doc-assets/doc_my5v9iua_e517/beat-8.mp3",
+              "captions": [
+                {
+                  "startMs": 20,
+                  "endMs": 2300,
+                  "words": [
+                    {
+                      "text": "Clint",
+                      "startMs": 20,
+                      "endMs": 200,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Eastwood's",
+                      "startMs": 200,
+                      "endMs": 780,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "co-star",
+                      "startMs": 780,
+                      "endMs": 1160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 1160,
+                      "endMs": 1500,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Gran",
+                      "startMs": 1500,
+                      "endMs": 1720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "Torino",
+                      "startMs": 1720,
+                      "endMs": 2300,
+                      "emphasis": "normal"
+                    }
+                  ]
+                },
+                {
+                  "startMs": 2300,
+                  "endMs": 4740,
+                  "words": [
+                    {
+                      "text": "weighs",
+                      "startMs": 2300,
+                      "endMs": 3000,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "in",
+                      "startMs": 3000,
+                      "endMs": 3160,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "on",
+                      "startMs": 3160,
+                      "endMs": 3280,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "film's",
+                      "startMs": 3280,
+                      "endMs": 3720,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "complex",
+                      "startMs": 3720,
+                      "endMs": 4320,
+                      "emphasis": "normal"
+                    },
+                    {
+                      "text": "legacy",
+                      "startMs": 4320,
+                      "endMs": 4740,
+                      "emphasis": "normal"
+                    }
+                  ]
+                }
+              ],
+              "bgVideoSrc": "doc-assets/doc_my5v9iua_e517/clip-9.mp4",
+              "bgVideoStartFrame": 150,
+              "bgVideoDurationFrames": 471,
+              "bgImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+              "bgImageAspect": 0.667,
+              "emphasisWords": [],
+              "sourceCredit": "Footage: People",
+              "visualCues": [
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-9.mp4",
+                  "videoStartFrame": 150,
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: People"
+                },
+                {
+                  "kind": "photo",
+                  "src": "doc-assets/doc_my5v9iua_e517/img-1.jpg",
+                  "aspectRatio": 0.667,
+                  "credit": ""
+                },
+                {
+                  "kind": "video",
+                  "src": "doc-assets/doc_my5v9iua_e517/clip-1.mp4",
+                  "videoDurationFrames": 471,
+                  "aspectRatio": 1.778,
+                  "credit": "Footage: Bang Showbiz"
+                }
+              ],
+              "mediaCredit": "Footage: People",
+              "onScreenTitle": "Politics",
+              "pressHeadline": "Politics",
+              "highlightText": "Clint Eastwood's co-star in 'Gran Torino' weighs in on film's complex legacy.",
+              "citationLabel": "[1] Wikipedia",
+              "sfx": "none",
+              "shotRecipe": "spotlight-quote-card",
+              "motionData": {
+                "flowSteps": [
+                  {
+                    "step": "01",
+                    "title": "Context",
+                    "detail": "Clint Eastwood's co-star in"
+                  },
+                  {
+                    "step": "02",
+                    "title": "Turning Point",
+                    "detail": "'Gran Torino' weighs in"
+                  },
+                  {
+                    "step": "03",
+                    "title": "Outcome",
+                    "detail": "on film's complex legacy."
+                  }
+                ]
+              },
+              "transitionIn": "whip-pan"
+            }
+          ],
+          "chapterTimestamps": [
+            {
+              "title": "The Catalyst",
+              "startSec": 3
+            },
+            {
+              "title": "How It Started",
+              "startSec": 35
+            },
+            {
+              "title": "The Turning Point",
+              "startSec": 64
+            },
+            {
+              "title": "Global Impact",
+              "startSec": 88
+            }
+          ],
+          "cursorFrames": 2962,
+          "musicSrc": "audio/music/doc-soul-lofi.mp3",
+          "heroImageSrc": "doc-assets/doc_my5v9iua_e517/img-1.jpg"
+        },
+        "render": {
+          "durationSec": 109
+        }
+      },
+      "createdAt": "2026-12-27T13:12:42.039Z",
+      "updatedAt": "2026-12-27T13:29:38.624Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=p0Q758d_kK0",
+      "completedAt": "2026-12-27T13:29:38.619Z"
+    },
     "doc_my5v7slz_86e4": {
       "jobId": "doc_my5v7slz_86e4",
       "action": "render-documentary",
