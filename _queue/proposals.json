@@ -1,5 +1,123 @@
 [
   {
+    "id": "prop_my5qq6jj_a476",
+    "createdAt": "2026-12-27T11:03:51.967Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "Tota",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "Tota"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/36667634-9177-4438-a0c3-0c7e7537dc42/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/totaamc/clip/BlitheLovelyTarsierPhilosoraptor-4xMVoRNhJZXMNVwJ",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:BlitheLovelyTarsierPhilosoraptor-4xMVoRNhJZXMNVwJ",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/totaamc/clip/BlitheLovelyTarsierPhilosoraptor-4xMVoRNhJZXMNVwJ",
+      "videoId": "2940111158",
+      "vodOffset": 2730,
+      "createdAt": "2026-12-02T15:22:04Z",
+      "gameId": "509672",
+      "titleKey": "",
+      "streamerName": "Tota",
+      "streamerHandle": "@TOTAAMC",
+      "platform": "TWITCH",
+      "title": "tota",
+      "viewCount": 383,
+      "durationSec": 60,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/36667634-9177-4438-a0c3-0c7e7537dc42/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "IRL",
+      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "Tota Loses Control On Stream! 🤯 #shorts",
+      "hookHeadline": "HE LOST CONTROL ON STREAM",
+      "thumbKicker": "TOTA",
+      "thumbHeadline": "TOTAL CHAOS",
+      "thumbPill": "WATCH THIS",
+      "thumbScenePrompt": "A gritty dark documentary studio shot of Tota shouting in disbelief, neon crimson and moody blue rim lighting, intense expression.",
+      "thumbDesign": {
+        "posterTheme": "dark-doc-top",
+        "primaryColor": "#95F61A",
+        "secondaryColor": "#050608",
+        "accentColor": "#FACC15",
+        "topLine": "TOTA",
+        "mainTitle": "TOTAL CHAOS",
+        "bottomLine": "PURE SHOCK",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "Gritty dark documentary studio framing of Tota reacting with extreme shock, studio lighting, highly detailed."
+      },
+      "highlightWindows": [
+        {
+          "startSec": 20,
+          "endSec": 38,
+          "reason": "chaotic reaction and intense shouting"
+        }
+      ],
+      "companionHighlightWindows": [],
+      "introVoText": "Wait until you hear what Tota shouts out on stream.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "45s · Full Moment",
+          "totalSec": 45,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "dark-doc-top",
+          "label": "Cover A (Poster)",
+          "posterTheme": "dark-doc-top",
+          "headline": "TOTAL CHAOS"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "TOTAL CHAOS"
+        }
+      ],
+      "hookReason": "The sudden escalation and chaotic shouting create an instant curiosity gap that forces viewers to stay until the end.",
+      "youtubeDescription": "Watch the exact moment Tota completely loses it on stream. Full credit to @TOTAAMC on Twitch! #tota #twitch #streamermoments #shorts"
+    }
+  },
+  {
     "id": "prop_my5av6sb_0945",
     "createdAt": "2026-12-27T03:39:51.708Z",
     "status": "PENDING",
@@ -3874,149 +3992,5 @@
     },
     "publishedAt": "2026-12-21T14:46:57.240Z",
     "youtubeUrl": "https://www.youtube.com/shorts/mZu_GpQyZEs"
-  },
-  {
-    "id": "prop_mxtm3uj3_5ed6",
-    "createdAt": "2026-12-18T23:21:17.391Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "sports",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8c3a2d09-631b-4ade-839b-26a290d042c4/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/ThoughtfulBoredEagleTriHard-_Mz_eHnbB1cV8rtd",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:ThoughtfulBoredEagleTriHard-_Mz_eHnbB1cV8rtd",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/ThoughtfulBoredEagleTriHard-_Mz_eHnbB1cV8rtd",
-      "videoId": "2940111158",
-      "vodOffset": 1577,
-      "createdAt": "2026-11-25T05:57:42Z",
-      "gameId": "509672",
-      "titleKey": "",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "CLIP",
-      "viewCount": 2841,
-      "durationSec": 20.8,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8c3a2d09-631b-4ade-839b-26a290d042c4/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [
-      {
-        "clipId": "twitch:ProudColdCarabeefArsonNoSexy-FLMCkBizYBCSZuN6",
-        "sourceType": "url",
-        "sourceUrl": "https://www.twitch.tv/totaamc/clip/ProudColdCarabeefArsonNoSexy-FLMCkBizYBCSZuN6",
-        "videoId": "2940111158",
-        "vodOffset": 15379,
-        "createdAt": "2026-11-25T09:47:40Z",
-        "gameId": "509672",
-        "titleKey": "tota::vvdsaaxgg",
-        "streamerName": "Tota",
-        "streamerHandle": "@TOTAAMC",
-        "platform": "TWITCH",
-        "title": "vvdsaaxgg",
-        "viewCount": 1854,
-        "durationSec": 30,
-        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/a9cb7faa-cab2-4e0f-84cc-a728c9fd322c/landscape/thumb/thumb-0000000000-480x272.jpg",
-        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-        "policyStatus": "OPEN_WITH_CREDIT",
-        "permissionProofUrl": "",
-        "templateHint": "split",
-        "gameName": "IRL",
-        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-      }
-    ],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota's Wild Brazilian Girl Moment on Twitch! 🤯 #shorts",
-      "hookHeadline": "TOTA UNLEASHES INSANE BRAZILIAN MOMENT",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "BRAZILIAN GIRL MOMENT",
-      "thumbPill": "TWITCH CLIP",
-      "thumbScenePrompt": "Dark documentary studio setup featuring streamer Tota illuminated under bright yellow and green neon rim lights in high energy pose.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-top",
-        "primaryColor": "#95F61A",
-        "secondaryColor": "#050608",
-        "accentColor": "#FACC15",
-        "topLine": "TOTA",
-        "mainTitle": "BRAZIL GIRL",
-        "bottomLine": "INSANE MOMENT",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "High intensity dark documentary studio photo of Tota reacting intensely, lit by neon lime green side lighting and dark vignette background."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 8.5,
-          "endSec": 18.5,
-          "reason": "intense play climax and hype celebration"
-        }
-      ],
-      "companionHighlightWindows": [
-        {
-          "startSec": 4.5,
-          "endSec": 22,
-          "reason": "funny interaction asking if he is cute and spelling instagra"
-        }
-      ],
-      "introVoText": "Tota could not believe what happened on a live-stream.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "irl",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "21s · Balanced",
-          "totalSec": 21,
-          "recommended": true
-        }
-      ],
-      "selectedDurationSec": 21,
-      "viralScore": 70,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-top",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-top",
-          "headline": "BRAZILIAN GIRL MOMENT"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "BRAZILIAN GIRL MOMENT"
-        }
-      ],
-      "hookReason": "Fast-paced stream reaction combined with high-energy Portuguese catchphrases creates instant viewer curiosity and scroll-stopping retention.",
-      "youtubeDescription": "Check out this wild moment from Tota on Twitch! Make sure to follow @TOTAAMC on TWITCH for more clips!\n\n#Tota #Twitch #Shorts #TwitchClips #IRL"
-    },
-    "publishedAt": "2026-12-21T15:23:16.951Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/g6HN5Sp9SrY"
   }
 ]

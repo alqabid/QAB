@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:49:14.739Z",
+  "updatedAt": "2026-12-27T11:14:10.906Z",
   "stories": [
     {
       "id": "wn_9558043740",
@@ -215,80 +215,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_31dc23e2e2",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Xbox Game Pass: All Games Coming Soon In January 2027",
-      "hookHeadline": "XBOX GAME PASS: ALL GAMES COMING SOON IN JANUARY 2027",
-      "viralTitle": "Xbox Game Pass: All Games Coming Soon In January 2027 #shorts",
-      "summary": "Xbox Game Pass: All Games Coming Soon In January 2027",
-      "sourceName": "Pure Xbox",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbUFEMnNiT2F4cGV5ay16by1Oc3M1SmlSOGd3NjNkWU1GRDU4M011d3FqbkZqVlRxc1hvVjYxX0RxRlRUN3NUekFBeDh1b2pPV2wtMlc2YW5qanRPMmwxcFhJY3E2Qk1kdmUtbGNYUG1BeHk3azU4cVZja2FTNWlaZDhxQ0xGaWVqM0wtWA?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 22:30:51 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T23:22:37.604Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#XboxGame",
-        "#Pass",
-        "#GamesComing",
-        "#Soon"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "XboxGame",
-        "Pass",
-        "GamesComing",
-        "Soon"
-      ],
-      "youtubeDescription": "Xbox Game Pass: All Games Coming Soon In January 2027\n\nReported via Pure Xbox.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #XboxGame #Pass #GamesComing #Soon",
-      "videoQueries": [
-        "Xbox Game Pass All Games news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Xbox Game Pass: All Games Coming Soon In January 2027.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "Pure Xbox",
-          "subjects": [],
-          "videoQuery": "xbox game pass games news footage",
-          "visualPrompt": "News broadcast footage for Xbox Game Pass: All Games Coming Soon In January 2027",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_f97b3685ca",
       "category": "politics",
       "region": "africa",
@@ -391,138 +317,6 @@
         }
       ],
       "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c7c5f862e2",
-      "category": "tech",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Final Fantasy 7 Rebirth's New Path Tracing Mod Is Incredible",
-      "hookHeadline": "FINAL FANTASY 7 REBIRTH PATH TRACING MOD REVEALED",
-      "viralTitle": "FF7 Rebirth's New Path Tracing Mod Is Incredible! #shorts",
-      "summary": "Digital Foundry highlighted an incredible new path tracing graphics mod for Final Fantasy 7 Rebirth.",
-      "sourceName": "Digital Foundry",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQV201OTNJNkE4U29rV2x4R3otZmU1Vy1FOUVZSXNDSUh3STBTcWVDUVc0VWQ0emRETVY3ZHk3MlVaYnk2cmV5cm5SUDkzVDRTdkJVODhWN09VYzdFdnZhaERLUWFkcU5ETWYzM21sSTUzMm14NjdKWjE3MjFyb01CSm1DRllHVmZ4U3VYampWbGpQSldHWTRaTGNQTzVkVUZY?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 15:00:00 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T17:20:30.583Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Path Tracing",
-          "canonicalTitle": "Path tracing",
-          "role": "Computer graphics method",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        }
-      ],
-      "hashtags": [
-        "#FF7Rebirth",
-        "#FinalFantasy",
-        "#DigitalFoundry",
-        "#PathTracing",
-        "#GamingNews",
-        "#GamingMods",
-        "#TechNews",
-        "#GraphicsMod",
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "Path Tracing",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "PathTracing",
-        "FinalFantasy",
-        "Rebirth",
-        "Incredible",
-        "FF7Rebirth",
-        "DigitalFoundry",
-        "GamingNews"
-      ],
-      "youtubeDescription": "Final Fantasy 7 Rebirth's New Path Tracing Mod Is Incredible\nDigital Foundry highlighted an incredible new path tracing graphics mod for Final Fantasy 7 Rebirth.\nReported via Digital Foundry.\nFollow @qabid1 for fast daily world news.\n#FF7Rebirth #FinalFantasy #DigitalFoundry #PathTracing #GamingNews #GamingMods #TechNews #GraphicsMod #shorts #viral #trending #technews",
-      "videoQueries": [
-        "Final Fantasy 7 Rebirth path tracing mod gameplay",
-        "Final Fantasy 7 Rebirth graphics mod comparison",
-        "Digital Foundry Final Fantasy 7 Rebirth review",
-        "Final Fantasy 7 Rebirth path tracing mod",
-        "Digital Foundry Final Fantasy 7 Rebirth",
-        "Final Fantasy 7 Rebirth graphics comparison"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Digital Foundry has showcased a brand-new path tracing mod for Final Fantasy 7 Rebirth.",
-          "layout": "full",
-          "videoQuery": "Final Fantasy 7 Rebirth path tracing mod gameplay",
-          "speakerName": "Anchor",
-          "speakerRole": "QAB Tech Presenter",
-          "subjects": [
-            {
-              "name": "Path Tracing",
-              "role": "Computer graphics method",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "High-tech news screen displaying gameplay footage of Final Fantasy 7 Rebirth with enhanced lighting effects.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The visual upgrade implements path tracing, an advanced computer graphics method for realistic lighting.",
-          "layout": "full",
-          "videoQuery": "Final Fantasy 7 Rebirth graphics mod comparison",
-          "speakerName": "Anchor",
-          "speakerRole": "QAB Tech Presenter",
-          "subjects": [
-            {
-              "name": "Path Tracing",
-              "role": "Computer graphics method",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Split-screen graphics showcasing side-by-side rendering showing path tracing lighting computer graphics tech.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Tech analysis outlet Digital Foundry examined the custom modification and branded the visual results incredible.",
-          "layout": "full",
-          "videoQuery": "Digital Foundry Final Fantasy 7 Rebirth review",
-          "speakerName": "Anchor",
-          "speakerRole": "QAB Tech Presenter",
-          "subjects": [
-            {
-              "name": "Path Tracing",
-              "role": "Computer graphics method",
-              "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Path_tracing_001.png/3840px-Path_tracing_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-            }
-          ],
-          "visualPrompt": "Digital Foundry presentation screen analyzing computer graphics performance and visual detail on screen.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.6-flash",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -655,103 +449,6 @@
         }
       ],
       "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_4bb57717a5",
-      "category": "genz",
-      "region": "global",
-      "newsStyle": "genz-culture",
-      "headline": "Ken Carson deaf note video with Playboi Carti",
-      "hookHeadline": "KEN CARSON DEAF NOTE VIDEO WITH PLAYBOI CARTI",
-      "viralTitle": "Ken Carson deaf note video with Playboi Carti #shorts",
-      "summary": "Ken Carson deaf note video with Playboi Carti",
-      "sourceName": "Respect My Region",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WT2g0OV85RWVZMTNSbERwejdqUTkwTG9EN2NGMzVMaDVsUzItbDYyYU9BcWltVDlILXpzODZiUXVwNDZUbXlRUnFsR0lidUtvU1QtZERkUW56SXZHbjFvQzRfQXdGZw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 10:50:45 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T11:01:51.675Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Ken Carson",
-          "canonicalTitle": "Ken Carson",
-          "role": "American rapper (born 2000)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "name": "Playboi Carti",
-          "canonicalTitle": "Playboi Carti",
-          "role": "American rapper (born 1990s)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Playboi_Carti%2C_Clout_Festival_2024_05_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#hiphopnews",
-        "#rapnews",
-        "#genznews",
-        "#popculture",
-        "#musicnews",
-        "#KenCarson",
-        "#PlayboiCarti",
-        "#Carson",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "gen z & hip-hop",
-        "daily news",
-        "qab",
-        "Ken Carson",
-        "Playboi Carti",
-        "hiphopnews",
-        "rapnews",
-        "genznews",
-        "popculture",
-        "musicnews",
-        "KenCarson",
-        "PlayboiCarti",
-        "Carson",
-        "fyp"
-      ],
-      "youtubeDescription": "Ken Carson deaf note video with Playboi Carti\n\nReported via Respect My Region.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #KenCarson #PlayboiCarti #Carson #fyp",
-      "videoQueries": [
-        "Ken Carson interview speech news",
-        "Ken Carson deaf note video news clip",
-        "Playboi Carti news interview"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Ken Carson deaf note video with Playboi Carti.",
-          "layout": "full",
-          "speakerName": "Ken Carson",
-          "speakerRole": "American rapper (born 2000)",
-          "subjects": [
-            {
-              "name": "Ken Carson",
-              "role": "American rapper (born 2000)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ken_Carson_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Ken Carson news footage",
-          "visualPrompt": "News broadcast footage for Ken Carson deaf note video with Playboi Carti",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -974,231 +671,41 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_74a4cba959",
-      "category": "tech",
-      "region": "europe",
-      "newsStyle": "tabloid-brief",
-      "headline": "German voice actors who fear being dubbed out of existence by AI",
-      "hookHeadline": "GERMAN VOICE ACTORS WHO FEAR BEING DUBBED OUT OF EXISTEN",
-      "viralTitle": "German voice actors who fear being dubbed out of existence by AI #shorts",
-      "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 00:15:05 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T04:17:27.730Z",
-      "heroImageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
-      "subjects": [],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#technews",
-        "#ainews",
-        "#innovation",
-        "#future",
-        "#trendingnow",
-        "#German",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "tech & viral",
-        "daily news",
-        "qab",
-        "technews",
-        "ainews",
-        "innovation",
-        "future",
-        "trendingnow",
-        "German",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "German voice actors who fear being dubbed out of existence by AI\n\nReported via BBC Technology.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #German #fyp #news",
-      "videoQueries": [
-        "German voice actors who fear news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "German voice actors who fear being dubbed out of existence by AI.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "BBC Technology",
-          "subjects": [],
-          "videoQuery": "german voice actors fear news footage",
-          "visualPrompt": "News broadcast footage for German voice actors who fear being dubbed out of existence by AI",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "beat-2",
-          "text": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
-          "layout": "full",
-          "speakerName": "",
-          "speakerRole": "BBC Technology",
-          "subjects": [],
-          "videoQuery": "german voice actors fear news",
-          "visualPrompt": "Direct news footage showing key figures in German voice actors who fear being dubbed out of existence by AI",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_462103f399",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
-      "hookHeadline": "BELICHICK MAY BOWL MYSTERY",
-      "viralTitle": "Will Belichick Take a Mayo Bath? #shorts",
-      "summary": "Duke's Mayo Bowl organizers ask if legendary coach Bill Belichick will partake in the traditional post-game mayonnaise bath.",
-      "sourceName": "The Mercury News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE45Y1J6SWNSQnNtbVNjbWRVeklqSmh6STRBaVZzcS1qbmV5N1lUejZkMnJvMW0yOE9YT2RkYi10dHRvbUVMR2lYVFg0a0JrRVI4RlpBQmpibW9ZUmQ1d3NiVEhhaUlzQVpBYUhfNlZaZ2JDZDc3bHlMczBR?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Fri, 25 Dec 2026 23:05:18 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-25T23:46:42.302Z",
-      "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Duke%27s_Mayo_Bowl_logo.svg/250px-Duke%27s_Mayo_Bowl_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "subjects": [
-        {
-          "name": "Mayo Bowl",
-          "canonicalTitle": "Duke's Mayo Bowl",
-          "role": "Annual college football bowl game played in Ch",
-          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Duke%27s_Mayo_Bowl_logo.svg/250px-Duke%27s_Mayo_Bowl_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "name": "Bill Belichick",
-          "canonicalTitle": "Bill Belichick",
-          "role": "American football coach (born 1952)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#CollegeFootball",
-        "#DukeMayoBowl",
-        "#Belichick",
-        "#NFL",
-        "#MayoBowl",
-        "#SportsTradition",
-        "#Coach",
-        "#Duke",
-        "#FootballSeason",
-        "#Viral",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "Mayo Bowl",
-        "Bill Belichick",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "MayoBowl",
-        "BillBelichick",
-        "Duke",
-        "WillBill",
-        "CollegeFootball",
-        "DukeMayoBowl",
-        "Belichick"
-      ],
-      "youtubeDescription": "The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?\nDuke's Mayo Bowl organizers ask if legendary coach Bill Belichick will partake in the traditional post-game mayonnaise bath.\nReported via The Mercury News.\nFollow @qabid1 for fast daily world news.\n#CollegeFootball #DukeMayoBowl #Belichick #NFL #MayoBowl #SportsTradition #Coach #Duke #FootballSeason #Viral #shorts #viral",
-      "videoQueries": [
-        "Bill Belichick Duke Mayo Bowl interview",
-        "Duke Mayo Bowl postgame tradition",
-        "Bill Belichick press conference mayo",
-        "Mayo Bowl interview speech news",
-        "The burning question Duke Mayo news clip",
-        "Bill Belichick news interview"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Duke Mayo Bowl asks if Belichick will bath in mayo",
-          "layout": "full",
-          "videoQuery": "Bill Belichick Duke Mayo Bowl interview",
-          "speakerName": "Duke Mayo Bowl Organizers",
-          "speakerRole": "Event Planners",
-          "subjects": [
-            {
-              "name": "Bill Belichick",
-              "role": "American football coach (born 1952)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "Tradition demands mayo bath for coach",
-          "layout": "full",
-          "videoQuery": "Duke Mayo Bowl postgame tradition",
-          "speakerName": "Bowl Spokesperson",
-          "speakerRole": "Media Contact",
-          "subjects": [
-            {
-              "name": "Bill Belichick",
-              "role": "American football coach (born 1952)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Belichick known for quirky sideline habits",
-          "layout": "full",
-          "videoQuery": "Bill Belichick press conference mayo",
-          "speakerName": "Sports Analyst",
-          "speakerRole": "Commentator",
-          "subjects": [
-            {
-              "name": "Bill Belichick",
-              "role": "American football coach (born 1952)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Photo_of_the_Day-_4-20_%2834163554775%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "visualPrompt": "Editorial footage for The burning question at Duke’s Mayo Bowl: Will Bill Belichick take a mayonnaise bath?",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_31dc23e2e2",
+      "headline": "Xbox Game Pass: All Games Coming Soon In January 2027",
+      "category": "tech",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-27T11:14:09.890Z"
+    },
+    {
+      "id": "wn_74a4cba959",
+      "headline": "German voice actors who fear being dubbed out of existence by AI",
+      "category": "tech",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-27T11:11:56.598Z"
+    },
+    {
+      "id": "wn_4bb57717a5",
+      "headline": "Ken Carson deaf note video with Playboi Carti",
+      "category": "genz",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-27T11:09:23.158Z"
+    },
+    {
+      "id": "wn_c7c5f862e2",
+      "headline": "Final Fantasy 7 Rebirth's New Path Tracing Mod Is Incredible",
+      "category": "tech",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-27T11:07:22.525Z"
+    },
     {
       "id": "wn_b666164e4d",
       "headline": "Kendrick Perkins snaps at ‘title contenders’ Boston Celtics being viewed as one-dimensional team",

@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "render-documentary",
-  "proposalId": "doc_my5ozxmd_1a18",
-  "runNumber": 368,
-  "runId": 52050994012,
+  "action": "propose",
+  "proposalId": "",
+  "runNumber": 371,
+  "runId": 52097385933,
   "attempt": 0,
   "maxAttempts": 2,
-  "category": "published",
+  "category": "",
   "errorSummary": "",
   "diagnosis": "",
   "fixSummary": "",
   "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T10:49:09.914Z"
+  "updatedAt": "2026-12-27T11:03:51.970Z"
 }
