@@ -1,17 +1,17 @@
 {
   "state": "healthy",
-  "action": "publish-wisdom",
-  "proposalId": "",
+  "action": "render-documentary",
+  "proposalId": "doc_my5v7slz_86e4",
   "runNumber": 372,
   "runId": 52103153849,
   "attempt": 2,
   "maxAttempts": 2,
-  "category": "completed",
+  "category": "published",
   "errorSummary": "",
-  "diagnosis": "Error: groq:llama-3.1-8b-instant: HTTP 404",
+  "diagnosis": "",
   "fixSummary": "",
-  "userActionRequired": "Auto-heal AI call failed (Error: groq:llama-3.1-8b-instant: HTTP 404). Check GitHub Actions logs for details.",
+  "userActionRequired": "",
   "fixedFiles": [],
   "commitSha": "",
-  "updatedAt": "2026-12-27T12:54:47.501Z"
+  "updatedAt": "2026-12-27T13:24:58.311Z"
 }
