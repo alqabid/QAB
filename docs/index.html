@@ -401,9 +401,9 @@
                 <select id="createEditStyleSelect" class="sb-pill-select" title="Choose editing style for Shorts">
                   <option value="ask" selected>Ask Me Every Time</option>
                   <option value="original">Keep Original Video (HD)</option>
-                  <option value="motion-graphics">Motion Graphics Overlay</option>
-                  <option value="animated-story">Full Animated Graphics Set</option>
-                  <option value="kinetic-minimal">Kinetic Minimal Editorial</option>
+                  <option value="motion-graphics">3D Motion Graphics Overlay</option>
+                  <option value="animated-story">Full 3D Animated Set</option>
+                  <option value="kinetic-minimal">3D Kinetic Minimal</option>
                 </select>
               </div>
               <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer">
@@ -765,7 +765,7 @@
                 <label for="docVisualStyleSelect">Animation &amp; Edit Style</label>
                 <select id="docVisualStyleSelect" class="field-input">
                   <option value="auto" selected>Auto-Rotate (Best Fit)</option>
-                  <option value="motion-graphics">Motion Graphics Pro (Vox / Johnny Harris)</option>
+                  <option value="motion-graphics">3D Motion Graphics Pro (Three.js / Fern)</option>
                   <option value="cinematic-hybrid">Cinematic Hybrid (Clips + Motion)</option>
                   <option value="animated-explainer">Animated Explainer (Vectors + Data)</option>
                   <option value="kinetic-editorial">Kinetic Editorial (Vox Style)</option>
@@ -1162,8 +1162,8 @@
             />
             <select id="newsStyleSelect" class="sb-pill-select" title="Video Style">
               <option value="tabloid-brief" selected>Style: Tabloid Brief</option>
-              <option value="motion-graphics">Style: Motion Graphics</option>
-              <option value="animated-story">Style: Animated Graphics</option>
+              <option value="motion-graphics">Style: 3D Motion Graphics</option>
+              <option value="animated-story">Style: 3D Animated Set</option>
               <option value="genz-culture">Style: Culture</option>
               <option value="auto">Style: Auto Mix</option>
               <option value="direct-clip">Style: Direct Clip</option>
@@ -1224,9 +1224,9 @@
               <select id="wisdomEditStyleSelect" class="sb-pill-select" title="Choose editing style when posting Wisdom clips">
                 <option value="ask" selected>Style: Ask Me Every Time</option>
                 <option value="original">Style: Keep Original Video</option>
-                <option value="motion-graphics">Style: Motion Graphics Overlay</option>
-                <option value="animated-story">Style: Full Animated Graphics</option>
-                <option value="kinetic-minimal">Style: Kinetic Minimal Editorial</option>
+                <option value="motion-graphics">Style: 3D Motion Graphics Overlay</option>
+                <option value="animated-story">Style: Full 3D Animated Set</option>
+                <option value="kinetic-minimal">Style: 3D Kinetic Minimal</option>
               </select>
               <button id="wisdomScanBtn" type="button" class="pill-btn pill-outline" style="padding:9px 16px; font-size:12.5px">
                 Scan Clips
@@ -1529,9 +1529,13 @@
         <section id="homeOpenStackCard" class="open-stack-card" aria-label="Active Production Engines">
           <div class="open-stack-head">
             <h3 class="open-stack-title">Active Production Engines</h3>
-            <span class="doc-mini-badge">15 Open-Source Modules</span>
+            <span class="doc-mini-badge">16 Open-Source Modules</span>
           </div>
           <div class="open-stack-list">
+            <div class="open-stack-row">
+              <div><strong>Three.js + @remotion/three</strong><span class="open-stack-role">Real 3D WebGL PBR towers, globe &amp; sculptures</span></div>
+              <span class="open-stack-lic">MIT</span>
+            </div>
             <div class="open-stack-row">
               <div><strong>Remotion Motion Suite</strong><span class="open-stack-role">paths, shapes, noise &amp; motion-blur scenes</span></div>
               <span class="open-stack-lic">OSS</span>
@@ -1662,19 +1666,19 @@
             <span class="edit-style-desc">Clean vivid full-color original footage with synced captions.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="motion-graphics">
-            <span class="edit-style-badge accent">HUD</span>
-            <strong class="edit-style-title">Motion Graphics Overlay</strong>
-            <span class="edit-style-desc">Original video + SVG corner traces, progress ring, audio wave &amp; keyword pops.</span>
+            <span class="edit-style-badge accent">3D HUD</span>
+            <strong class="edit-style-title">3D Motion Graphics Overlay</strong>
+            <span class="edit-style-desc">Original video + glassmorphic progress ring, live spectrum &amp; kinetic keyword pills.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="animated-story">
-            <span class="edit-style-badge glow">PRO</span>
-            <strong class="edit-style-title">Full Animated Graphics Set</strong>
-            <span class="edit-style-desc">Glowing constellation grid, spinning PiP speaker portal &amp; kinetic word stage.</span>
+            <span class="edit-style-badge glow">3D PRO</span>
+            <strong class="edit-style-title">Full 3D Animated Set</strong>
+            <span class="edit-style-desc">Real Three.js 3D lit WebGL sculpture, reflective grid, PiP speaker portal &amp; kinetic words.</span>
           </button>
           <button type="button" class="edit-style-card" data-pick-edit-style="kinetic-minimal">
-            <span class="edit-style-badge gold">STOIC</span>
-            <strong class="edit-style-title">Kinetic Minimal Editorial</strong>
-            <span class="edit-style-desc">Deep charcoal-gold canvas with bold serif quote reveals &amp; glowing underline.</span>
+            <span class="edit-style-badge gold">3D STOIC</span>
+            <strong class="edit-style-title">3D Kinetic Minimal</strong>
+            <span class="edit-style-desc">Gold/chrome interlocking 3D rings + faceted crystal behind bold serif quote reveals.</span>
           </button>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap;">
@@ -1689,6 +1693,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js?v=40"></script>
+    <script src="app.js?v=41"></script>
   </body>
 </html>

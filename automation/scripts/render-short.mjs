@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { PATHS, ffmpegPath, runCommand, tokens } from "./lib/env.mjs";
+import { PATHS, ffmpegPath, getRemotionChromiumOptions, runCommand, tokens } from "./lib/env.mjs";
 
 let cachedBundlePromise = null;
 
@@ -150,6 +150,7 @@ export async function renderShortProject({
     crf: 18,
     x264Preset: "veryfast",
     concurrency: renderConcurrency,
+    chromiumOptions: getRemotionChromiumOptions(),
     outputLocation: rawRenderedPath,
     inputProps,
     onProgress: ({ progress }) => {

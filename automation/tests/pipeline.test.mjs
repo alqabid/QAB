@@ -2221,3 +2221,41 @@ test("universal Choose Editing Style system works across Wisdom, News, and Short
   const appJsSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "app.js"), "utf8");
   assert.match(appJsSrc, /function promptEditStyleModal/);
 });
+
+test("Three.js + @remotion/three real 3D WebGL motion graphics stack and swangle CI config", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(AUTOMATION_ROOT, "package.json"), "utf8"));
+  assert.equal(pkg.dependencies?.["@remotion/three"], "4.0.548");
+  assert.ok(pkg.dependencies?.three, "Expected three in dependencies");
+  assert.ok(pkg.dependencies?.["@react-three/fiber"], "Expected @react-three/fiber in dependencies");
+
+  const stageSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ThreeDStage.tsx"), "utf8");
+  assert.match(stageSrc, /from "@remotion\/three"/);
+  assert.match(stageSrc, /ThreeCanvas/);
+  assert.match(stageSrc, /TubeGeometry/);
+  assert.match(stageSrc, /CatmullRomCurve3/);
+  assert.match(stageSrc, /export const ThreeDDataTowersBackdrop/);
+  assert.match(stageSrc, /export const ThreeDGlobeBackdrop/);
+  assert.match(stageSrc, /export const ThreeDStudioMonolithBackdrop/);
+  assert.match(stageSrc, /export const ThreeDShortStudioBackdrop/);
+  assert.equal(/\buseFrame\(/.test(stageSrc), false, "Must use deterministic useCurrentFrame(), never useFrame()");
+
+  const docMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "DocumentaryMotionScenes.tsx"), "utf8");
+  assert.match(docMotionSrc, /ThreeDDataTowersBackdrop/);
+  assert.match(docMotionSrc, /ThreeDGlobeBackdrop/);
+  assert.match(docMotionSrc, /ThreeDStudioMonolithBackdrop/);
+
+  const shortMotionSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "src", "motion", "ShortMotionGraphics.tsx"), "utf8");
+  assert.match(shortMotionSrc, /ThreeDShortStudioBackdrop/);
+
+  const remotionCfgSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "remotion.config.ts"), "utf8");
+  assert.match(remotionCfgSrc, /setChromiumOpenGlRenderer/);
+  assert.match(remotionCfgSrc, /swangle/);
+
+  const envSrc = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "scripts", "lib", "env.mjs"), "utf8");
+  assert.match(envSrc, /export function getRemotionChromiumOptions/);
+  assert.match(envSrc, /swangle/);
+
+  const indexHtml = fs.readFileSync(path.resolve(AUTOMATION_ROOT, "..", "docs", "index.html"), "utf8");
+  assert.match(indexHtml, /Three\.js \+ @remotion\/three/);
+  assert.match(indexHtml, /Full 3D Animated Set/);
+});

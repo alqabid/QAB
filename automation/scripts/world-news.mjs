@@ -7,6 +7,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import {
   PATHS,
   ffmpegPath,
+  getRemotionChromiumOptions,
   loadCalendarRows,
   loadProcessedClips,
   probeMedia,
@@ -3579,6 +3580,7 @@ export async function publishWorldNews({
     codec: "h264",
     crf: 18,
     pixelFormat: "yuv420p",
+    chromiumOptions: getRemotionChromiumOptions(),
     outputLocation: rawMp4,
     inputProps,
     onProgress: ({ progress }) => {

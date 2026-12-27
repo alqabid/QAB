@@ -354,3 +354,14 @@ export async function probeMedia(filePath) {
     videoCodec: videoStream?.codec_name || null,
   };
 }
+
+/**
+ * Returns WebGL-safe Chromium options for Remotion renders:
+ * - 'swangle' on Linux/CI (GitHub Actions lacks a physical GPU; SwiftShader via ANGLE renders Three.js cleanly)
+ * - 'angle' locally on Windows/macOS
+ */
+export function getRemotionChromiumOptions() {
+  return {
+    gl: process.env.CI || process.platform === "linux" ? "swangle" : "angle",
+  };
+}
