@@ -1,6 +1,126 @@
 {
-  "updatedAt": "2026-12-27T12:27:54.137Z",
+  "updatedAt": "2026-12-27T12:39:29.923Z",
   "items": [
+    {
+      "id": "wis_yt_ebh6zitij9_55ih",
+      "platform": "youtube",
+      "title": "MOTIVATION - Morgan Freeman",
+      "speaker": "Morgan Freeman",
+      "sourceUrl": "https://www.youtube.com/watch?v=EBH6zItij9o",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/EBH6zItij9o/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.321Z",
+      "vibe": "all",
+      "wisdomScore": 51
+    },
+    {
+      "id": "wis_yt_bvr7r510g7_55ih",
+      "platform": "youtube",
+      "title": "Lion Mindset - Powerful Morgan Freeman Speech",
+      "speaker": "Morgan Freeman",
+      "sourceUrl": "https://www.youtube.com/watch?v=bvr7r510g7k",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/bvr7r510g7k/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.321Z",
+      "vibe": "all",
+      "wisdomScore": 65
+    },
+    {
+      "id": "wis_dm_x7r608a_55f2",
+      "platform": "dailymotion",
+      "title": "Kobe Bryant: Basketball Legend, Mamba Mentality, Creative Genius, Family Man",
+      "speaker": "People",
+      "sourceUrl": "https://www.dailymotion.com/video/x7r608a",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/Ryhsg1gsoTd5lLIlN/x480",
+      "durationSec": 285,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 5m Long",
+        "detail": "285s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (5m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.198Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x7ky9eh_55f2",
+      "platform": "dailymotion",
+      "title": "Kobe Bryant Teaches AAU Team Mamba Mentality",
+      "speaker": "NESN",
+      "sourceUrl": "https://www.dailymotion.com/video/x7ky9eh",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s2.dmcdn.net/v/RKtGP1gvGn4rPmjb5/x480",
+      "durationSec": 97,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 2m Long",
+        "detail": "97s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (2m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.198Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_dm_x5y3eaz_55f1",
+      "platform": "dailymotion",
+      "title": "Kobe Bryant explains what ‘Mamba Mentality’ is",
+      "speaker": "INQUIRER.net",
+      "sourceUrl": "https://www.dailymotion.com/video/x5y3eaz",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://s1.dmcdn.net/v/LRm4h1gwmgbXswTnp/x480",
+      "durationSec": 228,
+      "formatAdvice": {
+        "recommendedMode": "choice",
+        "maxLongSec": 420,
+        "badge": "Choose: Short or 4m Long",
+        "detail": "228s is over the 60s Shorts cap. Trim the peak 55s highlight as a Short OR publish full-color wisdom (4m max 7m)."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.197Z",
+      "vibe": "all",
+      "wisdomScore": 71
+    },
+    {
+      "id": "wis_yt_yrhbgvjmau_55ih",
+      "platform": "youtube",
+      "title": "Morgan Freeman Speech - Real Life Motivation Lessons from the Master",
+      "speaker": "Morgan Freeman",
+      "sourceUrl": "https://www.youtube.com/watch?v=Y_rhbGVjMAU",
+      "directVideoUrl": "",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Y_rhbGVjMAU/hqdefault.jpg",
+      "durationSec": 0,
+      "formatAdvice": {
+        "recommendedMode": "short",
+        "maxLongSec": 420,
+        "badge": "Native Short Size",
+        "detail": "Keeps original color in crisp clarity with synced captions as a Short, or select multiple clips for a Countdown."
+      },
+      "status": "READY",
+      "createdAt": "2026-12-27T12:39:29.321Z",
+      "vibe": "all",
+      "wisdomScore": 72
+    },
     {
       "id": "wis_yt_y2nbbocplm_md5p",
       "platform": "youtube",
