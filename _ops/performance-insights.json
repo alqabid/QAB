@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-28T03:57:43.462Z",
-  "totalVideos": 230,
-  "totalViews": 42834,
+  "updatedAt": "2026-12-28T12:46:11.572Z",
+  "totalVideos": 231,
+  "totalViews": 42938,
   "avgViews": 186,
   "topFormats": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "clip",
       "count": 97,
-      "totalViews": 24797,
+      "totalViews": 24825,
       "avgViews": 256,
       "avgLikes": 3,
       "likeRatePct": 1.21
@@ -38,8 +38,8 @@
     },
     {
       "name": "news",
-      "count": 118,
-      "totalViews": 12664,
+      "count": 119,
+      "totalViews": 12740,
       "avgViews": 107,
       "avgLikes": 1,
       "likeRatePct": 1.3
@@ -49,18 +49,18 @@
     {
       "name": "Zabardast Action",
       "count": 2,
-      "totalViews": 9604,
-      "avgViews": 4802,
+      "totalViews": 9617,
+      "avgViews": 4809,
       "avgLikes": 55,
-      "likeRatePct": 1.15
+      "likeRatePct": 1.14
     },
     {
       "name": "Lee Majors",
       "count": 1,
-      "totalViews": 1444,
-      "avgViews": 1444,
+      "totalViews": 1445,
+      "avgViews": 1445,
       "avgLikes": 46,
-      "likeRatePct": 3.19
+      "likeRatePct": 3.18
     },
     {
       "name": "Kai Cenat vs Tylil",
@@ -102,10 +102,10 @@
       "url": "https://www.youtube.com/shorts/4nyWvCqHLXw",
       "format": "clip",
       "streamer": "Zabardast Action",
-      "views": 8544,
+      "views": 8556,
       "likes": 103,
       "comments": 1,
-      "likeRatePct": 1.21,
+      "likeRatePct": 1.2,
       "publishedAt": "2026-12-13T22:26:57Z"
     },
     {
@@ -145,17 +145,17 @@
       "publishedAt": "2026-12-06T13:48:34Z"
     },
     {
-      "videoId": "7wAYg7g_wuM",
-      "title": "Duke Dennis loses it on stream #shorts",
-      "url": "https://www.youtube.com/shorts/7wAYg7g_wuM",
-      "format": "clip",
-      "streamer": "Duke Dennis",
-      "views": 1444,
-      "likes": 30,
-      "comments": 0,
-      "likeRatePct": 2.08,
-      "publishedAt": "2026-12-07T08:13:48Z"
+      "videoId": "XHX1MQu8ZX0",
+      "title": "Hollywood Mourns Death of Actor Lee Majors at 87 #shorts",
+      "url": "https://www.youtube.com/shorts/XHX1MQu8ZX0",
+      "format": "news",
+      "streamer": "Lee Majors",
+      "views": 1445,
+      "likes": 46,
+      "comments": 3,
+      "likeRatePct": 3.18,
+      "publishedAt": "2026-12-13T20:01:35Z"
     }
   ],
-  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4802 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8544 views)."
+  "guidanceSummary": "Best-performing format on @qabid1 is RANKING (782 avg views across 3 Short(s)). Top-performing creator is Zabardast Action (4809 avg views). Top Short: \"Veer 4K Full Movie Salman Khan Zareen Khan 🤯 (Part 1/2) #shorts\" (8556 views)."
 }

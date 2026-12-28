@@ -1,6 +1,547 @@
 {
-  "updatedAt": "2026-12-28T04:05:44.513Z",
+  "updatedAt": "2026-12-28T12:58:20.165Z",
   "stories": [
+    {
+      "id": "wn_45d15b541c",
+      "category": "sports",
+      "region": "us",
+      "newsStyle": "tabloid-brief",
+      "headline": "Fourth Wisconsin alum records 1,000 NFL rushing yards in single season",
+      "hookHeadline": "WISCONSIN ALUM BREAKS NFL RECORD",
+      "viralTitle": "4th Badger Hits 1,000 NFL Yards #shorts",
+      "summary": "A fourth Wisconsin alumnus has officially recorded 1,000 rushing yards in a single NFL season.",
+      "sourceName": "Badgers Wire",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTXJXWVdCWVlwMWkxc2o1OWNaalJka2hyZ2Y4WUF0WEZiTFltZUg1MTI4LTI5dXUwb0V5TmxiUFQ0Q3pndGY0bjVPcFFMOTU4ZmQ5MHVuSG5GUUM3R3hudlN5ZFNrZGc2UnFGcHNQNTlwaTZGS1hUemtILVMwemlqTHFZUjBCaWFRS0tuY0hBWnhDZmRWeEZ2QUtjdXBqYUV4Q2dDbmFzVHBfY1hQSHJWVk94dlhXRUUzTHVSTjYta0hlSXRtTnFpR0lfUC1WSzJMRFE3X0tBMWpvR0hGUi1qUDd1ay0zOG9JM2JhWmF3NUU1d1psT3cw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 12:44:00 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Viral on X",
+      "createdAt": "2026-12-28T12:58:06.598Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#WisconsinBadgers",
+        "#NFL",
+        "#BadgersWire",
+        "#CollegeFootball",
+        "#FootballStats",
+        "#RushingYards",
+        "#SportsNews",
+        "#BadgerNation",
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#sportsnews"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "sports",
+        "daily news",
+        "qab",
+        "sportsnews",
+        "highlights",
+        "sportsshorts",
+        "athlete",
+        "breaking",
+        "FourthWisconsin",
+        "fyp",
+        "news",
+        "WisconsinBadgers",
+        "NFL",
+        "BadgersWire",
+        "CollegeFootball",
+        "FootballStats"
+      ],
+      "youtubeDescription": "Fourth Wisconsin alum records 1,000 NFL rushing yards in single season\nA fourth Wisconsin alumnus has officially recorded 1,000 rushing yards in a single NFL season.\nReported via Badgers Wire.\nFollow @qabid1 for fast daily world news.\n#WisconsinBadgers #NFL #BadgersWire #CollegeFootball #FootballStats #RushingYards #SportsNews #BadgerNation #shorts #viral #trending #sportsnews",
+      "videoQueries": [
+        "Wisconsin football player NFL rushing game action",
+        "Badgers Wire NFL stats report",
+        "NFL running back 1000 yard season celebration",
+        "Wisconsin alumni NFL performance highlights",
+        "Fourth Wisconsin alum records 000 news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "A fourth Wisconsin alumnus just recorded 1,000 rushing yards in a single NFL season.",
+          "layout": "full",
+          "videoQuery": "Wisconsin football player NFL rushing game action",
+          "speakerName": "Unknown",
+          "speakerRole": "Sports Reporter",
+          "subjects": [],
+          "visualPrompt": "High-energy montage of an NFL running back breaking tackles, overlaid with bold text '1,000 YARDS' and '4th Badger'.",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "This milestone confirms the program's continued dominance in producing elite professional running backs.",
+          "layout": "full",
+          "videoQuery": "Badgers Wire NFL stats report",
+          "speakerName": "Unknown",
+          "speakerRole": "Sports Analyst",
+          "subjects": [],
+          "visualPrompt": "Split screen: left side shows Wisconsin Badgers logo, right side shows a graph of rushing yards trending upward.",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Badgers Wire confirms this marks the fourth distinct player to achieve this career stat.",
+          "layout": "full",
+          "videoQuery": "NFL running back 1000 yard season celebration",
+          "speakerName": "Unknown",
+          "speakerRole": "Sports Reporter",
+          "subjects": [],
+          "visualPrompt": "News anchor desk or graphic showing a list of four names with checkmarks, emphasizing the specific count.",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "groq:qwen/qwen3.8-27b",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_fab17f77bd",
+      "category": "entertainment",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
+      "hookHeadline": "DINGDONG DANTES IMPRESSES WITH FILIPINO ACCENT IN NEW FILM S",
+      "viralTitle": "Brad Pitt Filipino accent impresses fans in Cliff Booth #shorts",
+      "summary": "Brad Pitt showcases a surprising Filipino accent in his upcoming 2026 film Cliff Booth, now streaming on Netflix.",
+      "sourceName": "Interaksyon",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSGJoZ1lSOXlPV0hzdW9nbGJDZm9fc0VkZXViaHVjT0syNUpxaDZpeGRubzBmQm1BQWZRUWphdXFpaXVDbkIxbFlMTnBTeUJvTGh5THlVcjNXTEVnNVpPanRDNDBQbDdvOVNnMnY1SjhVU0Vtcy1lVi1tMThzajNhSlJ0MTJKRXVad3h6VVJXQ1c5dlAwUzVESERucjRfbVlZTE4tSllsRjZBNTl6d3lZV08zdXlyTFJyZ0VfRmJwU25JY1pHMjc1OUVtc2FyYkU?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 04:47:19 GMT",
+      "isTrending": true,
+      "isXTrend": true,
+      "xTrendTopic": "Trending on X",
+      "createdAt": "2026-12-28T12:58:12.892Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Dingdong Dantes",
+          "canonicalTitle": "Dingdong Dantes",
+          "role": "Filipino actor and filmmaker (born 1980)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Brad Pitt",
+          "canonicalTitle": "Brad Pitt",
+          "role": "American actor (born 1963)",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Cliff Booth",
+          "canonicalTitle": "The Further Mis-Adventures of Cliff Booth",
+          "role": "2026 film by David Fincher",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#DingdongDantes",
+        "#BradPitt",
+        "#CliffBooth",
+        "#Netflix",
+        "#FilipinoAccent",
+        "#Entertainment",
+        "#MovieNews",
+        "#Trending",
+        "#StreamingNow",
+        "#Celebrity",
+        "#shorts",
+        "#viral"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "entertainment",
+        "daily news",
+        "qab",
+        "Dingdong Dantes",
+        "Brad Pitt",
+        "Cliff Booth",
+        "celebritynews",
+        "popculture",
+        "musicnews",
+        "celeb",
+        "DingdongDantes",
+        "BradPitt",
+        "CliffBooth",
+        "Filipino",
+        "Netflix",
+        "FilipinoAccent"
+      ],
+      "youtubeDescription": "Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix\nBrad Pitt showcases a surprising Filipino accent in his upcoming 2026 film Cliff Booth, now streaming on Netflix.\nReported via Interaksyon.\nFollow @qabid1 for fast daily world news.\n#DingdongDantes #BradPitt #CliffBooth #Netflix #FilipinoAccent #Entertainment #MovieNews #Trending #StreamingNow #Celebrity #shorts #viral",
+      "videoQueries": [
+        "Brad Pitt accent video",
+        "Dingdong Dantes film interview",
+        "Cliff Booth film scenes",
+        "Netflix trending movies",
+        "Dingdong Dantes interview speech news",
+        "Dingdong Dantes Brad Pitt impresses news clip"
+      ],
+      "beats": [
+        {
+          "id": 1,
+          "text": "Brad Pitt impresses with Filipino accent in Cliff Booth",
+          "layout": "full",
+          "videoQuery": "Brad Pitt accent video",
+          "speakerName": "Brad Pitt",
+          "speakerRole": "actor",
+          "subjects": [
+            {
+              "name": "Brad Pitt",
+              "role": "American actor (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Cliff Booth",
+              "role": "2026 film by David Fincher",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": 2,
+          "text": "Filipino actor Dingdong Dantes reacts to Pitt accent",
+          "layout": "full",
+          "videoQuery": "Dingdong Dantes film interview",
+          "speakerName": "Dingdong Dantes",
+          "speakerRole": "actor and filmmaker",
+          "subjects": [
+            {
+              "name": "Dingdong Dantes",
+              "role": "Filipino actor and filmmaker (born 1980)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dingdong_Dantes_-_2014_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Brad Pitt",
+              "role": "American actor (born 1963)",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
+          "transition": "none",
+          "sfx": "none"
+        },
+        {
+          "id": 3,
+          "text": "Cliff Booth film streams on Netflix worldwide",
+          "layout": "full",
+          "videoQuery": "Cliff Booth film scenes",
+          "speakerName": "Cliff Booth",
+          "speakerRole": "2026 film by David Fincher",
+          "subjects": [
+            {
+              "name": "Cliff Booth",
+              "role": "2026 film by David Fincher",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Further_Mis-Adventures_of_Cliff_Booth_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "visualPrompt": "Editorial footage for Dingdong Dantes? Brad Pitt impresses with Filipino accent in ‘Cliff Booth’ film streaming on Netflix",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "pollinations:openai-fast",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_b8fa54e314",
+      "category": "politics",
+      "region": "middle-east",
+      "newsStyle": "tabloid-brief",
+      "headline": "Dubai to host inaugural Global Readiness Summit in January",
+      "hookHeadline": "DUBAI TO HOST INAUGURAL GLOBAL READINESS SUMMIT IN JANUA",
+      "viralTitle": "Dubai to host inaugural Global Readiness Summit in January #shorts",
+      "summary": "Dubai to host inaugural Global Readiness Summit in January",
+      "sourceName": "Big News Network.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWklqU2w1b2F2ZC1oaDJHa1dJZWlVa0tBTzNiRU1WamNLNjlNeU9GbGdLb3lLcUlVaUVUY1RuRTJGOFRjbmRBbGZXbzdEdUN3N2tsclV0UFNTY1RGSDV0YlE3ek1sWFFuWVVKNUxTaUxNQWpudWgxdndvOVA2eV9qalpEeS1NbjlzVUloUldCQ0F0UjVWeGMxTDE2dFVKTThGZGw2RXlxRQ?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 11:26:00 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T12:58:13.883Z",
+      "heroImageUrl": "",
+      "subjects": [],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#politics",
+        "#worldpolitics",
+        "#breakingnews",
+        "#government",
+        "#headlines",
+        "#Dubai",
+        "#GlobalReadiness",
+        "#Summit",
+        "#January"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "politics",
+        "daily news",
+        "qab",
+        "worldpolitics",
+        "breakingnews",
+        "government",
+        "headlines",
+        "Dubai",
+        "GlobalReadiness",
+        "Summit",
+        "January"
+      ],
+      "youtubeDescription": "Dubai to host inaugural Global Readiness Summit in January\n\nReported via Big News Network.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #politics #worldpolitics #breakingnews #government #headlines #Dubai #GlobalReadiness #Summit #January",
+      "videoQueries": [
+        "Dubai host inaugural Global Readiness news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "Dubai to host inaugural Global Readiness Summit in January.",
+          "layout": "full",
+          "speakerName": "",
+          "speakerRole": "Big News Network.com",
+          "subjects": [],
+          "videoQuery": "dubai host inaugural global news footage",
+          "visualPrompt": "News broadcast footage for Dubai to host inaugural Global Readiness Summit in January",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_24f6dc1f8a",
+      "category": "tech",
+      "region": "global",
+      "newsStyle": "tabloid-brief",
+      "headline": "This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship",
+      "hookHeadline": "THIS COUPLE’S HUDSON HOME PAYS TRIBUTE TO THEIR REKINDLE",
+      "viralTitle": "This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship #shorts",
+      "summary": "This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQM3hzQVVIX1N6aU10cFMzVlUwT2RYU3ZNRmdoZjVSVUR6cHg0M1NoQXdEdFR1T04wLVdSeDlGVlllSE15dXA2d1lsZU92TEJkSHhGWTRpX0JwcFFWRTVXUHV1ZkNjMkJZZmkyZGtyd0wzeFBmUTVQVEJPXzJDOVRnaFcyeHBmdHpfRHd6bG9td1NtVkJJcWRidTVXME5DMTJLbVNCMzRfRHdZNjVzMlZMX3hMeE1pdw?oc=5",
+      "videoRefUrl": "",
+      "isVideoFirst": false,
+      "pubDate": "Mon, 28 Dec 2026 10:03:34 GMT",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T12:58:14.691Z",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/The_King_Pays_4-day_Visit_To_the_Home_Fleet._18_To_21_March_1943%2C_Scapa_Flow%2C_Wearing_the_Uniform_of_An_Admiral_of_the_Fleet%2C_the_King_Paid_a_4-day_Visit_To_the_Home_Fleet._A15274.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "subjects": [
+        {
+          "name": "Hudson Home Pays",
+          "role": "Public Figure",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/The_King_Pays_4-day_Visit_To_the_Home_Fleet._18_To_21_March_1943%2C_Scapa_Flow%2C_Wearing_the_Uniform_of_An_Admiral_of_the_Fleet%2C_the_King_Paid_a_4-day_Visit_To_the_Home_Fleet._A15274.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#technews",
+        "#ainews",
+        "#innovation",
+        "#future",
+        "#trendingnow",
+        "#HudsonHomePays",
+        "#ThisCouple",
+        "#HudsonHome",
+        "#PaysTribute"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "tech & viral",
+        "daily news",
+        "qab",
+        "Hudson Home Pays",
+        "technews",
+        "ainews",
+        "innovation",
+        "future",
+        "trendingnow",
+        "HudsonHomePays",
+        "ThisCouple",
+        "HudsonHome",
+        "PaysTribute"
+      ],
+      "youtubeDescription": "This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship\n\nReported via The New York Times.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #technews #ainews #innovation #future #trendingnow #HudsonHomePays #ThisCouple #HudsonHome #PaysTribute",
+      "videoQueries": [
+        "Hudson Home Pays interview speech news",
+        "This Couple Hudson Home Pays news clip"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship.",
+          "layout": "full",
+          "speakerName": "Hudson Home Pays",
+          "speakerRole": "Public Figure",
+          "subjects": [
+            {
+              "name": "Hudson Home Pays",
+              "role": "Public Figure",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/The_King_Pays_4-day_Visit_To_the_Home_Fleet._18_To_21_March_1943%2C_Scapa_Flow%2C_Wearing_the_Uniform_of_An_Admiral_of_the_Fleet%2C_the_King_Paid_a_4-day_Visit_To_the_Home_Fleet._A15274.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Hudson Home Pays news footage",
+          "visualPrompt": "News broadcast footage for This Couple’s Hudson Home Pays Tribute to Their Rekindled Relationship",
+          "transition": "none",
+          "sfx": "boom"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
+    {
+      "id": "wn_424f86c159",
+      "category": "genz",
+      "region": "middle-east",
+      "newsStyle": "genz-culture",
+      "headline": "@teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detailed unboxing here",
+      "hookHeadline": "@TEYANATAYLOR'S \"CONCRETE ROSE\" AIR JORDAN 3 MARCH 14 🌹",
+      "viralTitle": "@teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detaile #shorts",
+      "summary": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https://www.tiktok.com/@complex https://twitter.com/Complex https://www.facebook.com/complex COMPLEX is a community of creators and curators,",
+      "sourceName": "Complex",
+      "sourceUrl": "https://www.youtube.com/watch?v=ew63wdhfShE",
+      "videoRefUrl": "https://www.youtube.com/watch?v=ew63wdhfShE",
+      "isVideoFirst": true,
+      "pubDate": "2026-12-28T05:00:27+00:00",
+      "isTrending": false,
+      "isXTrend": false,
+      "xTrendTopic": "",
+      "createdAt": "2026-12-28T12:58:14.971Z",
+      "heroImageUrl": "https://i2.ytimg.com/vi/ew63wdhfShE/hqdefault.jpg",
+      "subjects": [
+        {
+          "name": "Concrete Rose",
+          "canonicalTitle": "Concrete Rose",
+          "role": "2004 studio album by Ashanti",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e8/Ashanti_-_Concrete_Rose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "name": "Air Jordan",
+          "canonicalTitle": "Air Jordan",
+          "role": "American basketball and sportswear brand by Ni",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Jumpman_logo.svg/330px-Jumpman_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ],
+      "hashtags": [
+        "#shorts",
+        "#viral",
+        "#trending",
+        "#hiphopnews",
+        "#rapnews",
+        "#genznews",
+        "#popculture",
+        "#musicnews",
+        "#ConcreteRose",
+        "#AirJordan",
+        "#Jordan",
+        "#March"
+      ],
+      "youtubeTags": [
+        "shorts",
+        "viral",
+        "trending",
+        "breaking news",
+        "gen z & hip-hop",
+        "daily news",
+        "qab",
+        "Concrete Rose",
+        "Air Jordan",
+        "hiphopnews",
+        "rapnews",
+        "genznews",
+        "popculture",
+        "musicnews",
+        "ConcreteRose",
+        "AirJordan",
+        "Jordan",
+        "March"
+      ],
+      "youtubeDescription": "@teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detailed unboxing here\n\nReported via Complex.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #hiphopnews #rapnews #genznews #popculture #musicnews #ConcreteRose #AirJordan #Jordan #March",
+      "videoQueries": [
+        "Concrete Rose interview speech news",
+        "teyanataylor Concrete Rose Air Jordan news clip",
+        "Air Jordan news interview"
+      ],
+      "beats": [
+        {
+          "id": "beat-1",
+          "text": "@teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detailed unboxing here.",
+          "layout": "full",
+          "speakerName": "Concrete Rose",
+          "speakerRole": "2004 studio album by Ashanti",
+          "subjects": [
+            {
+              "name": "Concrete Rose",
+              "role": "2004 studio album by Ashanti",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e8/Ashanti_-_Concrete_Rose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            }
+          ],
+          "videoQuery": "Concrete Rose news footage",
+          "visualPrompt": "News broadcast footage for @teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detailed unboxing here",
+          "transition": "none",
+          "sfx": "boom"
+        },
+        {
+          "id": "beat-2",
+          "text": "Subscribe to Complex on YouTube: https://www.youtube.com/@Complex?sub_confirmation=1 #complex Check out more of Complex here: http://www.complex.com http://instagram.com/complex https:/",
+          "layout": "split",
+          "speakerName": "Air Jordan",
+          "speakerRole": "American basketball and sportswear brand by Ni",
+          "subjects": [
+            {
+              "name": "Concrete Rose",
+              "role": "2004 studio album by Ashanti",
+              "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e8/Ashanti_-_Concrete_Rose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            },
+            {
+              "name": "Air Jordan",
+              "role": "American basketball and sportswear brand by Ni",
+              "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Jumpman_logo.svg/330px-Jumpman_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            }
+          ],
+          "videoQuery": "Air Jordan news",
+          "visualPrompt": "Direct news footage showing key figures in @teyanataylor's \"Concrete Rose\" Air Jordan 3 March 14 🌹Check out the full detailed unboxing here",
+          "transition": "none",
+          "sfx": "none"
+        }
+      ],
+      "llmProvider": "deterministic-fallback",
+      "status": "PENDING",
+      "youtubeUrl": ""
+    },
     {
       "id": "wn_7a8fd6fe9d",
       "category": "world",
@@ -103,95 +644,6 @@
         }
       ],
       "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_b97f01919d",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
-      "hookHeadline": "TREVOR LAWRENCE DODGES AND DEKES THE DALLAS DEFENSE ON 1",
-      "viralTitle": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move ch #shorts",
-      "summary": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
-      "sourceName": "NFL.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQc2pNMXNLOVFPOWpGcURVSmVaTkhDQjlKZnJranpqZi15NDhUUWg0TThBUlNSVFIzUk5TbVl6aGRWV1JFNlItSFZUbFByZUt4eGJ6WXlDX3dpZVgtTXp3ZUIyMEtZQ1Zsc2ZFejRzUzRVVVlubks3TXpJcjRuaHB5UmF0UG1FVjJXRWQtTmdCa0tUNGZrWUt2VVhGWDBQYlJ0OHhJTzRvMHNpbkE3VHFwZngyZw?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Mon, 28 Dec 2026 03:44:29 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Cowboys",
-      "createdAt": "2026-12-28T04:05:39.759Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Trevor Lawrence",
-          "canonicalTitle": "Trevor Lawrence",
-          "role": "American football player (born 1999)",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#TrevorLawrence",
-        "#Dallas",
-        "#fyp",
-        "#news"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Trevor Lawrence",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "TrevorLawrence",
-        "Dallas",
-        "fyp",
-        "news"
-      ],
-      "youtubeDescription": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains\n\nReported via NFL.com.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #TrevorLawrence #Dallas #fyp #news",
-      "videoQueries": [
-        "Trevor Lawrence interview speech news",
-        "Trevor Lawrence dodges and dekes news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains.",
-          "layout": "full",
-          "speakerName": "Trevor Lawrence",
-          "speakerRole": "American football player (born 1999)",
-          "subjects": [
-            {
-              "name": "Trevor Lawrence",
-              "role": "American football player (born 1999)",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Trevor_Lawrence_%2852377887812%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Trevor Lawrence news footage",
-          "visualPrompt": "News broadcast footage for Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
     },
@@ -540,93 +992,6 @@
           ],
           "videoQuery": "Baltimore Ravens news footage",
           "visualPrompt": "News broadcast footage for The Baltimore Ravens narrowly avoided a historic blown lead to the Browns",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_c45b3e3a1e",
-      "category": "entertainment",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)",
-      "hookHeadline": "WHY GILMORE GIRLS’ SCOTT PATTERSON KNEW MELISSA MCCARTHY",
-      "viralTitle": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie #shorts",
-      "summary": "Scott Patterson, aka Luke on 'Gilmore Girls,' chats with ET's Denny Directo at the taping of the 'Golden Eve' special in LA, which honored his fellow Stars Hollow resident, Melissa McCarthy, with the Carol Burnett Award. The ceremony airs on CBS and Paramount+ on Tuesday, Jan. 5, More from Entertainment Tonight: https:",
-      "sourceName": "Entertainment Tonight",
-      "sourceUrl": "https://www.youtube.com/watch?v=3QolsuhYoyQ",
-      "videoRefUrl": "https://www.youtube.com/watch?v=3QolsuhYoyQ",
-      "isVideoFirst": true,
-      "pubDate": "2026-12-27T20:00:17+00:00",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-27T23:32:03.169Z",
-      "heroImageUrl": "https://i4.ytimg.com/vi/3QolsuhYoyQ/hqdefault.jpg",
-      "subjects": [
-        {
-          "name": "Gilmore Girls",
-          "role": "Public Figure",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Gilmore_Girls_Studio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#celebritynews",
-        "#popculture",
-        "#entertainment",
-        "#musicnews",
-        "#celeb",
-        "#GilmoreGirls",
-        "#ScottPatterson",
-        "#KnewMelissa",
-        "#Would"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "entertainment",
-        "daily news",
-        "qab",
-        "Gilmore Girls",
-        "celebritynews",
-        "popculture",
-        "musicnews",
-        "celeb",
-        "GilmoreGirls",
-        "ScottPatterson",
-        "KnewMelissa",
-        "Would"
-      ],
-      "youtubeDescription": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)\n\nReported via Entertainment Tonight.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #GilmoreGirls #ScottPatterson #KnewMelissa #Would",
-      "videoQueries": [
-        "Gilmore Girls interview speech news",
-        "Why Gilmore Girls Scott Patterson news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive).",
-          "layout": "full",
-          "speakerName": "Gilmore Girls",
-          "speakerRole": "Public Figure",
-          "subjects": [
-            {
-              "name": "Gilmore Girls",
-              "role": "Public Figure",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Gilmore_Girls_Studio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Gilmore Girls news footage",
-          "visualPrompt": "News broadcast footage for Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)",
           "transition": "none",
           "sfx": "boom"
         }
@@ -1368,95 +1733,6 @@
       "youtubeUrl": ""
     },
     {
-      "id": "wn_4525e5f67a",
-      "category": "sports",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win",
-      "hookHeadline": "XABI ALONSO ORDERS CHELSEA STAR TO 'APOLOGISE' AFTER COV",
-      "viralTitle": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win #shorts",
-      "summary": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win",
-      "sourceName": "Metro.co.uk",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMTN6eUxkbG15WjJpRDVqdHRjdnZEZEVCUUFmZ2Q2TGFXY0tMS3hid3V1SzljcWhMT2F3eWxNSjl1bTFIMnlkTl96Mm9na0VhSEZCTzFGaEhLOEJadnVjN3cweGRSY2dzU2lOdHBhMzgtX3JzZ3N3TW1RVUwxaHVGdmdmVHJaaDE4dTZFLXJET2phcVNsTHFhNm5VWDJYMFhxamfSAacBQVVfeXFMUE1MWkJBV3BjYm1mRDNMcG5SZXVONDZQRWI2dmlQTEhwM1BtWmJHRGhseGY5OWM2NzRxX2VpWDVOdmc0V1VzX1htSWt5TzJLM05Gd2pjMnJyY19QQ2wxUVRSdDB4Ukl3WGdDOTljRGpGOVQwajJ1T0RvaG80MGxvV1ZzeEhCcm1MSTU4YjlyN1hlRllUMWItejdKRlM4S3RkYWJOX1c4cGM?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sun, 27 Dec 2026 17:43:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Fofana",
-      "createdAt": "2026-12-27T17:47:36.794Z",
-      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_%2839666778464%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "subjects": [
-        {
-          "name": "Xabi Alonso",
-          "canonicalTitle": "Xabi Alonso",
-          "role": "Spanish football manager and player (born 1981",
-          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_%2839666778464%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        }
-      ],
-      "hashtags": [
-        "#shorts",
-        "#viral",
-        "#trending",
-        "#sportsnews",
-        "#highlights",
-        "#sportsshorts",
-        "#athlete",
-        "#breaking",
-        "#XabiAlonso",
-        "#Chelsea",
-        "#CoventryCity",
-        "#fyp"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "sports",
-        "daily news",
-        "qab",
-        "Xabi Alonso",
-        "sportsnews",
-        "highlights",
-        "sportsshorts",
-        "athlete",
-        "breaking",
-        "XabiAlonso",
-        "Chelsea",
-        "CoventryCity",
-        "fyp"
-      ],
-      "youtubeDescription": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win\n\nReported via Metro.co.uk.\n\nFollow @qabid1 for fast daily world news.\n#shorts #viral #trending #sportsnews #highlights #sportsshorts #athlete #breaking #XabiAlonso #Chelsea #CoventryCity #fyp",
-      "videoQueries": [
-        "Xabi Alonso interview speech news",
-        "Xabi Alonso orders Chelsea star news clip"
-      ],
-      "beats": [
-        {
-          "id": "beat-1",
-          "text": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win.",
-          "layout": "full",
-          "speakerName": "Xabi Alonso",
-          "speakerRole": "Spanish football manager and player (born 1981",
-          "subjects": [
-            {
-              "name": "Xabi Alonso",
-              "role": "Spanish football manager and player (born 1981",
-              "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_%2839666778464%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-            }
-          ],
-          "videoQuery": "Xabi Alonso news footage",
-          "visualPrompt": "News broadcast footage for Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win",
-          "transition": "none",
-          "sfx": "boom"
-        }
-      ],
-      "llmProvider": "deterministic-fallback",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
       "id": "wn_ea32fee742",
       "category": "politics",
       "region": "global",
@@ -2041,328 +2317,37 @@
       "llmProvider": "deterministic-fallback",
       "status": "PENDING",
       "youtubeUrl": ""
-    },
-    {
-      "id": "wn_9558043740",
-      "category": "world",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Colts QB Anthony Richardson plays through apparent injury vs Bengals",
-      "hookHeadline": "COLTS QB ANTHONY RICHARDSON REFUSES TO LEAVE FIELD DESPITE A",
-      "viralTitle": "Anthony Richardson Plays Through Injury vs Bengals #shorts",
-      "summary": "Colts quarterback Anthony Richardson continued playing against the Bengals despite suffering an apparent injury.",
-      "sourceName": "Cincinnati Enquirer",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORlVjQWUzV2xpdDJFaVhBU2NZUGFRUUF2TVNuUmw5ODBYSG5XREk5Y09odFhnVFlmZEtZcVNjSE1LUG5wdVhrZWMwRnhyT0V2LS14T2VoYlh6b1NiSlFWX0liOXVuU3VQT1Yxa3o3Z1ZnMDRzcVpBSEtCUmN6d3dxQ2dLWGUtdUdxeWEwZUgzY2ZtRFJkbV9nQklMbXF3cUVEMTRaNHhWaUs5Z20zNVNtdDd0aEFxbXo4VWFDSk1FT3J3eHEyeDdj?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 23:17:00 GMT",
-      "isTrending": true,
-      "isXTrend": true,
-      "xTrendTopic": "Bengals",
-      "createdAt": "2026-12-26T23:22:24.494Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#AnthonyRichardson",
-        "#Colts",
-        "#Bengals",
-        "#NFL",
-        "#InjuryNews",
-        "#Football",
-        "#SportsNews",
-        "#QAB",
-        "#CincinnatiEnquirer",
-        "#Gridiron",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "world news",
-        "daily news",
-        "qab",
-        "worldnews",
-        "breakingnews",
-        "globalnews",
-        "newsupdate",
-        "dailynews",
-        "Colts",
-        "AnthonyRichardson",
-        "Bengals",
-        "fyp",
-        "NFL",
-        "InjuryNews",
-        "Football",
-        "SportsNews"
-      ],
-      "youtubeDescription": "Colts QB Anthony Richardson plays through apparent injury vs Bengals\nColts quarterback Anthony Richardson continued playing against the Bengals despite suffering an apparent injury.\nReported via Cincinnati Enquirer.\nFollow @qabid1 for fast daily world news.\n#AnthonyRichardson #Colts #Bengals #NFL #InjuryNews #Football #SportsNews #QAB #CincinnatiEnquirer #Gridiron #shorts #viral",
-      "videoQueries": [
-        "Anthony Richardson injury Colts vs Bengals",
-        "Anthony Richardson sideline reaction injury",
-        "Colts offense Anthony Richardson leadership",
-        "Anthony Richardson playing through pain NFL",
-        "Colts quarterback injury update Bengals game",
-        "Colts Anthony Richardson plays through news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "Colts quarterback Anthony Richardson played through an apparent injury during Sunday's game against the Bengals.",
-          "layout": "full",
-          "videoQuery": "Anthony Richardson injury Colts vs Bengals",
-          "speakerName": "Anthony Richardson",
-          "speakerRole": "Colts Quarterback",
-          "subjects": [],
-          "visualPrompt": "Anthony Richardson on field showing signs of pain, close-up of face, game action background, high energy, broadcast quality.",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "The Cincinnati Enquirer reports he refused to leave the field despite visible discomfort during the matchup.",
-          "layout": "full",
-          "videoQuery": "Anthony Richardson sideline reaction injury",
-          "speakerName": "Cincinnati Enquirer",
-          "speakerRole": "Sports Reporter",
-          "subjects": [],
-          "visualPrompt": "Split screen: Anthony Richardson looking at camera, text overlay 'Refused to leave field', serious tone, news style graphics.",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "This resilience highlights his determination to lead the Colts' offense against a tough Cincinnati defense.",
-          "layout": "full",
-          "videoQuery": "Colts offense Anthony Richardson leadership",
-          "speakerName": "Colts Team",
-          "speakerRole": "NFL Franchise",
-          "subjects": [],
-          "visualPrompt": "Wide shot of Colts offense lining up, Anthony Richardson in shotgun, intense atmosphere, stadium lights, dramatic music.",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "groq:qwen/qwen3.8-27b",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_980b5192d9",
-      "category": "politics",
-      "region": "global",
-      "newsStyle": "tabloid-brief",
-      "headline": "Important International Tourism Organisations and Forums",
-      "hookHeadline": "WORLD TOURISM LEADERS UNITE AT GLOBAL FORUM",
-      "viralTitle": "Top Tourism Leaders Meet at Global Forum #shorts",
-      "summary": "Key international tourism organisations and forums gathered for high-level talks.",
-      "sourceName": "GK Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcVdzZVBrQTVkMElZVVRQeDVDRU9RNHhkMEtncXE3M09xNnRONDRlbFltNkJ2dXo5MzVfYWhFSzRIX25RNW8zMGVrOEEza202UnBBMy0wa2xhME5RdHNRa05FWFBncGQyVzVnTF9XSDNpR0VuaEx5UDJTT1FpTllRLTlwYkoweUk?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 19:52:36 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T23:22:35.771Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#politics",
-        "#tourism",
-        "#globalforum",
-        "#leaders",
-        "#international",
-        "#economy",
-        "#news",
-        "#shorts",
-        "#world",
-        "#diplomacy",
-        "#viral",
-        "#trending"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "ImportantInternational",
-        "TourismOrganisations",
-        "Forums",
-        "fyp",
-        "tourism",
-        "globalforum",
-        "leaders",
-        "international",
-        "economy"
-      ],
-      "youtubeDescription": "Important International Tourism Organisations and Forums\nKey international tourism organisations and forums gathered for high-level talks.\nReported via GK Today.\nFollow @qabid1 for fast daily world news.\n#politics #tourism #globalforum #leaders #international #economy #news #shorts #world #diplomacy #viral #trending",
-      "videoQueries": [
-        "UNWTO Secretary General forum speech",
-        "World Travel and Tourism Council summit",
-        "UNWTO Executive Director press conference",
-        "International tourism leaders meeting",
-        "Important International Tourism Organisations and news clip"
-      ],
-      "beats": [
-        {
-          "id": 1,
-          "text": "UNWTO Secretary General leads global forum talks",
-          "layout": "full",
-          "videoQuery": "UNWTO Secretary General forum speech",
-          "speakerName": "UNWTO Secretary General",
-          "speakerRole": "Secretary General",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Important International Tourism Organisations and Forums",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": 2,
-          "text": "World Travel and Tourism Council holds summit talks",
-          "layout": "full",
-          "videoQuery": "World Travel and Tourism Council summit",
-          "speakerName": "World Travel and Tourism Council",
-          "speakerRole": "Council",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Important International Tourism Organisations and Forums",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": 3,
-          "text": "Key international tourism organisations convene",
-          "layout": "full",
-          "videoQuery": "UNWTO Executive Director press conference",
-          "speakerName": "UNWTO Executive Director",
-          "speakerRole": "Executive Director",
-          "subjects": [],
-          "visualPrompt": "Editorial footage for Important International Tourism Organisations and Forums",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "pollinations:openai-fast",
-      "status": "PENDING",
-      "youtubeUrl": ""
-    },
-    {
-      "id": "wn_f97b3685ca",
-      "category": "politics",
-      "region": "africa",
-      "newsStyle": "tabloid-brief",
-      "headline": "Nigeria’s 2027 Election and Dangerous Business of Buying Global Legitimacy",
-      "hookHeadline": "NIGERIA'S 2027 ELECTION BID",
-      "viralTitle": "Nigeria's 2027 Election and Buying Global Legitimacy #shorts",
-      "summary": "Realnews Magazine examines the dangerous business surrounding Nigeria's upcoming 2027 election and global legitimacy efforts.",
-      "sourceName": "Realnews Magazine",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeWd1Z28tMXNFUWlYRVFlSjFoX0lTVERyQ0hpVlhiUlVzRnNiQ3d1MXBVLVZYQ3ByV1FsQ0R4Y3VZa3hoZE9sUzZIR3I4VHR2QlplVmhOVko5NlF0dTFoamtDTUxYX1gydlhqUW1aNjhQM2hDLS1FMHpoZkFsWEQzTEpkSjBsVUZ5Vkl2WW1kS2M2SnJvbHZPdzVJOWJSem5Id2tWc1BR?oc=5",
-      "videoRefUrl": "",
-      "isVideoFirst": false,
-      "pubDate": "Sat, 26 Dec 2026 16:51:10 GMT",
-      "isTrending": false,
-      "isXTrend": false,
-      "xTrendTopic": "",
-      "createdAt": "2026-12-26T17:19:45.932Z",
-      "heroImageUrl": "",
-      "subjects": [],
-      "hashtags": [
-        "#Nigeria",
-        "#Nigeria2027",
-        "#Politics",
-        "#GlobalLegitimacy",
-        "#RealnewsMagazine",
-        "#AfricanPolitics",
-        "#News",
-        "#QAB",
-        "#Election2027",
-        "#CurrentEvents",
-        "#shorts",
-        "#viral"
-      ],
-      "youtubeTags": [
-        "shorts",
-        "viral",
-        "trending",
-        "breaking news",
-        "politics",
-        "daily news",
-        "qab",
-        "worldpolitics",
-        "breakingnews",
-        "government",
-        "headlines",
-        "Nigeria",
-        "Election",
-        "DangerousBusiness",
-        "BuyingGlobal",
-        "Nigeria2027",
-        "Politics",
-        "GlobalLegitimacy",
-        "RealnewsMagazine",
-        "AfricanPolitics"
-      ],
-      "youtubeDescription": "Nigeria’s 2027 Election and Dangerous Business of Buying Global Legitimacy\nRealnews Magazine examines the dangerous business surrounding Nigeria's upcoming 2027 election and global legitimacy efforts.\nReported via Realnews Magazine.\nFollow @qabid1 for fast daily world news.\n#Nigeria #Nigeria2027 #Politics #GlobalLegitimacy #RealnewsMagazine #AfricanPolitics #News #QAB #Election2027 #CurrentEvents #shorts #viral",
-      "videoQueries": [
-        "Nigeria 2027 election Realnews Magazine report",
-        "Nigeria global legitimacy political report",
-        "Nigerian politics election news update",
-        "Nigeria 2027 election Realnews Magazine",
-        "Nigeria 2027 Election and Dangerous news clip"
-      ],
-      "beats": [
-        {
-          "id": "1",
-          "text": "Nigeria faces intense scrutiny as preparations begin for the high-stakes 2027 general election.",
-          "layout": "full",
-          "videoQuery": "Nigeria 2027 election Realnews Magazine report",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Bold graphic map of Nigeria with 2027 election overlay",
-          "transition": "none",
-          "sfx": "boom"
-        },
-        {
-          "id": "2",
-          "text": "New reports highlight a dangerous business model focused on securing global legitimacy abroad.",
-          "layout": "full",
-          "videoQuery": "Nigeria global legitimacy political report",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Newspaper headlines highlighting global political influence and legitimacy",
-          "transition": "none",
-          "sfx": "none"
-        },
-        {
-          "id": "3",
-          "text": "Realnews Magazine exposes the strategy behind international image-building ahead of the vote.",
-          "layout": "full",
-          "videoQuery": "Nigerian politics election news update",
-          "speakerName": "QAB Anchor",
-          "speakerRole": "Broadcast Journalist",
-          "subjects": [],
-          "visualPrompt": "Magazine publication graphics detailing political strategy",
-          "transition": "none",
-          "sfx": "none"
-        }
-      ],
-      "llmProvider": "gemini:gemini-3.5-flash-lite",
-      "status": "PENDING",
-      "youtubeUrl": ""
     }
   ],
   "history": [
+    {
+      "id": "wn_4525e5f67a",
+      "headline": "Xabi Alonso orders Chelsea star to 'apologise' after Coventry City win",
+      "category": "sports",
+      "newsStyle": "tabloid-brief",
+      "status": "PUBLISHED",
+      "youtubeUrl": "https://www.youtube.com/shorts/dcxaHT5qt2I",
+      "usedSourceVideoIds": [
+        "dm:xc7d7l2"
+      ],
+      "finishedAt": "2026-12-28T12:58:00.319Z"
+    },
+    {
+      "id": "wn_c45b3e3a1e",
+      "headline": "Why Gilmore Girls’ Scott Patterson Knew Melissa McCarthy Would Be a ‘Massive Movie Star’ (Exclusive)",
+      "category": "entertainment",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-28T12:53:56.662Z"
+    },
+    {
+      "id": "wn_b97f01919d",
+      "headline": "Trevor Lawrence dodges and dekes the Dallas defense on 19-yard scramble to move chains",
+      "category": "sports",
+      "status": "SKIPPED_NO_VIDEO",
+      "youtubeUrl": "",
+      "finishedAt": "2026-12-28T12:50:59.376Z"
+    },
     {
       "id": "wn_84f8e4141c",
       "headline": "NFL Week 16 Recap: Cleveland Browns 20, Baltimore Ravens 23",

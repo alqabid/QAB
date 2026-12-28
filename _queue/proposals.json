@@ -1,5 +1,153 @@
 [
   {
+    "id": "prop_my79vteo_3af7",
+    "createdAt": "2026-12-28T12:47:53.760Z",
+    "status": "PENDING",
+    "format": "clip",
+    "vibeCategory": "irl",
+    "streamerName": "IShowSpeed",
+    "secondaryStreamerName": null,
+    "footageStreamers": [
+      "IShowSpeed"
+    ],
+    "authenticityVerified": true,
+    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bc9a00b6-3778-4af8-90f1-d137189753c9/landscape/thumb/thumb-0000000000-480x272.jpg",
+    "secondaryPreviewImageUrl": "",
+    "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/DreamyAlluringReubenTheRinger-4HPqISc9P14p-2Wb",
+    "secondarySourceUrl": "",
+    "candidate": {
+      "clipId": "twitch:DreamyAlluringReubenTheRinger-4HPqISc9P14p-2Wb",
+      "sourceType": "url",
+      "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/DreamyAlluringReubenTheRinger-4HPqISc9P14p-2Wb",
+      "videoId": "2908919980",
+      "vodOffset": 733,
+      "createdAt": "2026-12-27T08:32:59Z",
+      "gameId": "",
+      "titleKey": "ishowspeed::ishowspeed-meets-an-unexpected-fan-while-shopping-an-iphone",
+      "streamerName": "IShowSpeed",
+      "streamerHandle": "@ISHOWSPEED",
+      "platform": "TWITCH",
+      "title": "IShowSpeed meets an unexpected fan while shopping for an iPhone",
+      "viewCount": 18,
+      "durationSec": 30,
+      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/bc9a00b6-3778-4af8-90f1-d137189753c9/landscape/thumb/thumb-0000000000-480x272.jpg",
+      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+      "policyStatus": "OPEN_WITH_CREDIT",
+      "permissionProofUrl": "",
+      "templateHint": "split",
+      "gameName": "",
+      "gameBoxArtUrl": ""
+    },
+    "secondaryCandidate": null,
+    "companionCandidates": [
+      {
+        "clipId": "twitch:YawningToughMeerkatArsonNoSexy-yWkRFcnezVt8g72W",
+        "sourceType": "url",
+        "sourceUrl": "https://www.twitch.tv/ishowspeed/clip/YawningToughMeerkatArsonNoSexy-yWkRFcnezVt8g72W",
+        "videoId": "",
+        "vodOffset": null,
+        "createdAt": "2026-12-27T08:17:33Z",
+        "gameId": "509672",
+        "titleKey": "ishowspeed::ishowspeed-congratulates-winner-his-hide-seek-challenge",
+        "streamerName": "IShowSpeed",
+        "streamerHandle": "@ISHOWSPEED",
+        "platform": "TWITCH",
+        "title": "IShowSpeed congratulates the winner of his hide-and-seek challenge",
+        "viewCount": 28,
+        "durationSec": 50,
+        "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/187039ac-c7cb-404d-a078-31a3c0ad1664/landscape/thumb/thumb-0000000000-480x272.jpg",
+        "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/46a38d3a-a39c-4c43-ac12-c331b1c469c2-profile_image-300x300.png",
+        "policyStatus": "OPEN_WITH_CREDIT",
+        "permissionProofUrl": "",
+        "templateHint": "split",
+        "gameName": "IRL",
+        "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
+      }
+    ],
+    "brollCandidates": [],
+    "plan": {
+      "youtubeTitle": "IShowSpeed meets an unexpected fan while shopping for 🤯 #shorts",
+      "hookHeadline": "ISHOWSPEED MEETS AN UNEXPECTED FAN WHILE SHOPPIN",
+      "thumbKicker": "ISHOWSPEED",
+      "thumbHeadline": "RIGHT NAME THOUGH",
+      "thumbPill": "ON STREAM",
+      "thumbScenePrompt": "Cinematic dramatic poster of streamer IShowSpeed reacting intensely to \"IShowSpeed meets an unexpected fan while shopping for\" on stream, keeping exact likeness",
+      "thumbDesign": {
+        "posterTheme": "video-frame-3d-blue",
+        "primaryColor": "#00E5FF",
+        "secondaryColor": "#1D4ED8",
+        "accentColor": "#38BDF8",
+        "topLine": "ISHOWSPEED",
+        "mainTitle": "RIGHT NAME",
+        "bottomLine": "LIVE NOW",
+        "fighterA": "",
+        "fighterB": "",
+        "categoryBadge": "",
+        "sceneConcept": "IShowSpeed in a bespoke editorial portrait pose with warm rim lighting matching \"right name though all\""
+      },
+      "highlightWindows": [
+        {
+          "startSec": 2.5,
+          "endSec": 22.5,
+          "reason": "peak reaction"
+        }
+      ],
+      "companionHighlightWindows": [
+        {
+          "startSec": 0,
+          "endSec": 20,
+          "reason": "peak reaction"
+        }
+      ],
+      "introVoText": "Wait till you see what IShowSpeed just did live.",
+      "bridgeVoText": "",
+      "outroVoText": "",
+      "newsScript": "",
+      "template": "split",
+      "needsMusic": false,
+      "durationOptions": [
+        {
+          "id": "snappy",
+          "label": "18s · Snappy",
+          "totalSec": 18,
+          "recommended": false
+        },
+        {
+          "id": "balanced",
+          "label": "28s · Balanced",
+          "totalSec": 28,
+          "recommended": true
+        },
+        {
+          "id": "extended",
+          "label": "30s · Full Moment",
+          "totalSec": 30,
+          "recommended": false
+        }
+      ],
+      "selectedDurationSec": 28,
+      "viralScore": 80,
+      "heatmapPeakSec": null,
+      "sliceReason": "",
+      "thumbVariants": [
+        {
+          "id": "video-frame-3d-blue",
+          "label": "Cover A (Poster)",
+          "posterTheme": "video-frame-3d-blue",
+          "headline": "RIGHT NAME THOUGH"
+        },
+        {
+          "id": "blockbuster-impact",
+          "label": "Cover B (High Contrast)",
+          "posterTheme": "blockbuster-impact",
+          "headline": "RIGHT NAME THOUGH"
+        }
+      ],
+      "hookReason": "",
+      "youtubeDescription": "IShowSpeed caught everyone off guard — watch until the end!\nCredit: @ISHOWSPEED on TWITCH\nSource: https://www.twitch.tv/ishowspeed/clip/DreamyAlluringReubenTheRinger-4HPqISc9P14p-2Wb\nSubscribe to QAB (@qabid1) for daily viral moments & breaking stories.\n#shorts #viral #trending #celebritynews #popculture #entertainment #musicnews #celeb #IShowSpeed #fyp #news"
+    }
+  },
+  {
     "id": "prop_my6qztq2_cf51",
     "createdAt": "2026-12-28T03:59:08.090Z",
     "status": "PENDING",
@@ -3866,125 +4014,5 @@
     },
     "publishedAt": "2026-12-21T14:47:32.199Z",
     "youtubeUrl": "https://www.youtube.com/shorts/sAuHPqWYT8I"
-  },
-  {
-    "id": "prop_mxv04xk4_52f8",
-    "createdAt": "2026-12-19T22:41:48.772Z",
-    "status": "PUBLISHED",
-    "format": "clip",
-    "vibeCategory": "irl",
-    "streamerName": "Tota",
-    "secondaryStreamerName": null,
-    "footageStreamers": [
-      "Tota"
-    ],
-    "authenticityVerified": true,
-    "previewImageUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6d4d313e-3bf1-4b3f-90dc-6e518a30d564/landscape/thumb/thumb-0000000000-480x272.jpg",
-    "secondaryPreviewImageUrl": "",
-    "sourceUrl": "https://www.twitch.tv/totaamc/clip/LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
-    "secondarySourceUrl": "",
-    "candidate": {
-      "clipId": "twitch:LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
-      "sourceType": "url",
-      "sourceUrl": "https://www.twitch.tv/totaamc/clip/LightHealthyYogurtDuDudu-z_rFj1bqNwqMW-D-",
-      "videoId": "2940111158",
-      "vodOffset": 5218,
-      "createdAt": "2026-11-25T06:58:25Z",
-      "gameId": "509672",
-      "titleKey": "tota::kkkkkkkkkkkkkkkk",
-      "streamerName": "Tota",
-      "streamerHandle": "@TOTAAMC",
-      "platform": "TWITCH",
-      "title": "kkkkkkkkkkkkkkkk",
-      "viewCount": 752,
-      "durationSec": 49.4,
-      "thumbnailUrl": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/6d4d313e-3bf1-4b3f-90dc-6e518a30d564/landscape/thumb/thumb-0000000000-480x272.jpg",
-      "streamerAvatarUrl": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c29a5fa-679f-484e-9b3a-9d5e955e692b-profile_image-300x300.png",
-      "policyStatus": "OPEN_WITH_CREDIT",
-      "permissionProofUrl": "",
-      "templateHint": "split",
-      "gameName": "IRL",
-      "gameBoxArtUrl": "https://static-cdn.jtvnw.net/ttv-boxart/509672-1080x1440.jpg"
-    },
-    "secondaryCandidate": null,
-    "companionCandidates": [],
-    "brollCandidates": [],
-    "plan": {
-      "youtubeTitle": "Tota Reveals The Shocking Pain Behind His Split Tongue #shorts",
-      "hookHeadline": "HE REGRETS CUTTING HIS TONGUE",
-      "thumbKicker": "TOTA",
-      "thumbHeadline": "EXTREME BODY REGRET",
-      "thumbPill": "WATCH TRUTH",
-      "thumbScenePrompt": "Cinematic dark documentary studio portrait of Tota talking somberly into a broadcast mic under moody rim lighting.",
-      "thumbDesign": {
-        "posterTheme": "dark-doc-bottom",
-        "primaryColor": "#FACC15",
-        "secondaryColor": "#050608",
-        "accentColor": "#EF1A1A",
-        "topLine": "TOTA",
-        "mainTitle": "BIG REGRET",
-        "bottomLine": "TOTAL RUIN",
-        "fighterA": "",
-        "fighterB": "",
-        "categoryBadge": "",
-        "sceneConcept": "Tota sitting in front of a dark podcast studio microphone, hands gesturing in regret, shrouded in moody crimson shadows."
-      },
-      "highlightWindows": [
-        {
-          "startSec": 0,
-          "endSec": 42,
-          "reason": "bizarre confession about tongue bifurcation regret"
-        }
-      ],
-      "companionHighlightWindows": [],
-      "introVoText": "He permanently altered his body, but regrets it deeply.",
-      "bridgeVoText": "",
-      "outroVoText": "",
-      "newsScript": "",
-      "template": "split",
-      "needsMusic": false,
-      "durationOptions": [
-        {
-          "id": "snappy",
-          "label": "18s · Snappy",
-          "totalSec": 18,
-          "recommended": false
-        },
-        {
-          "id": "balanced",
-          "label": "28s · Balanced",
-          "totalSec": 28,
-          "recommended": true
-        },
-        {
-          "id": "extended",
-          "label": "45s · Full Moment",
-          "totalSec": 45,
-          "recommended": false
-        }
-      ],
-      "selectedDurationSec": 28,
-      "viralScore": 90,
-      "heatmapPeakSec": null,
-      "sliceReason": "",
-      "thumbVariants": [
-        {
-          "id": "dark-doc-bottom",
-          "label": "Cover A (Poster)",
-          "posterTheme": "dark-doc-bottom",
-          "headline": "EXTREME BODY REGRET"
-        },
-        {
-          "id": "blockbuster-impact",
-          "label": "Cover B (High Contrast)",
-          "posterTheme": "blockbuster-impact",
-          "headline": "EXTREME BODY REGRET"
-        }
-      ],
-      "hookReason": "A shocking real confession about extreme body modification creates instant curiosity and high retention.",
-      "youtubeDescription": "Tota discusses the intense pain and permanent speech damage from splitting his tongue. Streamer credit: @TOTAAMC on TWITCH.\n\n#shorts #tota #storytime #podcast #regret"
-    },
-    "publishedAt": "2026-12-21T14:44:53.605Z",
-    "youtubeUrl": "https://www.youtube.com/shorts/FleHttSWTVE"
   }
 ]
